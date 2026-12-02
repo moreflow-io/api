@@ -1,0 +1,62 @@
+{
+  "name": "@moreflow/api",
+  "version": "0.3.0",
+  "description": "Generated, typed ESM client for the Moreflow public operations API.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/moreflow-io/api.git"
+  },
+  "homepage": "https://github.com/moreflow-io/api#readme",
+  "bugs": {
+    "url": "https://github.com/moreflow-io/api/issues"
+  },
+  "keywords": [
+    "moreflow",
+    "api",
+    "client",
+    "typescript",
+    "esm"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "rm -rf dist && esbuild src/index.ts --bundle --format=esm --minify --outfile=dist/index.js && node ../../scripts/tsc-toolchain.mjs --singleThreaded -p tsconfig.build.json",
+    "typecheck": "node ../../scripts/tsc-toolchain.mjs --singleThreaded --noEmit",
+    "test": "vitest run",
+    "prepublishOnly": "bun run test && bun run build"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "typescript": "7.0.2",
+    "vitest": "5.1.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "moreflow": {
+    "moduleSize": {
+      "exclude": [
+        "src/index.ts"
+      ]
+    }
+  }
+}
