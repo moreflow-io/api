@@ -42,6 +42,28 @@ Successful calls return the operation output directly. For example,
 not add an `{ success: true, data }` envelope. Each operation is also available
 through the generic `invoke(operationId, input, options)` method.
 
+### Calling an operation without the generated catalog
+
+`@moreflow/api/transport` exports the transport the client is built on. It sends
+`POST /operations/<id>` for any operation id with the same bearer auth,
+idempotency key, retries and structured errors, and loads none of the generated
+methods and types, so it also reaches operations newer than the installed
+package. You state what the generated client would read from the contract:
+
+```ts
+import { MoreflowOperationTransport } from '@moreflow/api/transport';
+
+const transport = new MoreflowOperationTransport({ token: process.env.MOREFLOW_API_TOKEN });
+const page = await transport.callOperation(
+  'clients.list',
+  { limit: 25 },
+  { idempotencyRequired: false, replaySafe: true, declaredErrors: [] }
+);
+```
+
+Set `replaySafe` to `true` for a read, and for a write only when you send an
+idempotency key. The output is untyped; use `MoreflowApiClient` for typed calls.
+
 ## Credentials and scopes
 
 Create an account-bound integration token on the
@@ -57,7 +79,7 @@ every existing token and OAuth grant that holds the bundle. Discover what a toke
 The token selects the account: no method accepts `accountId`.
 `X-Moreflow-Account-Id` may select another authorized membership through the
 client `headers` option. Headless agents can mint narrower tokens with
-`apiTokensAgentCreate()` from a credential that holds the `admin:tokens` bundle;
+`accountApiTokensCreate()` from a credential that holds the `admin:tokens` bundle;
 scopes never widen. Hosted clients can use OAuth 2.1 with PKCE instead and pass
 the access token.
 

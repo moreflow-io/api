@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
   createMoreflowApiClient,
@@ -33,9 +33,16 @@ describe('@moreflow/api package distributions', () => {
   });
 
   it('declares exactly the operations supported by the generated source', () => {
-    const declaration = readFileSync(new URL('../dist/index.d.ts', import.meta.url), 'utf8');
-    const contract = declaration.split('export type PublicApiOperationId =')[0] ?? '';
-    const declaredIds = [...contract.matchAll(/^    "([^"]+)": \{/gm)].map((match) => match[1]);
+    const modulesDir = new URL('../dist/modules/', import.meta.url);
+    const declaredIds = (readdirSync(modulesDir) as string[])
+      .filter((file: string) => file.endsWith('.d.ts'))
+      .sort()
+      .flatMap((file: string) => {
+        const declaration = readFileSync(new URL(file, modulesDir), 'utf8');
+        const contract = declaration.split('export type ')[1] ?? '';
+        return [...contract.matchAll(/^    "([^"]+)": \{/gm)].map((match) => match[1]!);
+      })
+      .sort((left: string, right: string) => left.localeCompare(right));
     expect(declaredIds).toEqual(publicApiOperationIds);
   });
 
@@ -74,5 +81,22 @@ it('removes former API-only error codes instead of shipping compatibility aliase
     for (const oldCode of ['REQUEST_ABORTED', 'API_REQUEST_ERROR', 'API_SERVER_ERROR']) {
       expect(source).not.toContain(oldCode);
     }
+  }
+});
+
+it('references only real generated client methods in README.md', () => {
+  const readme = readFileSync(new URL('../README.md', import.meta.url), 'utf8');
+  expect(readme).not.toContain('apiTokensAgentCreate');
+  expect(readme).toContain('accountApiTokensCreate()');
+  const prototypeMethods = new Set(Object.getOwnPropertyNames(MoreflowApiClient.prototype));
+  for (const method of [
+    'accountApiTokensCreate',
+    'clientsList',
+    'clientsCreate',
+    'dealsUpdate',
+    'operationsList',
+    'operationsDescribe'
+  ]) {
+    expect(prototypeMethods.has(method)).toBe(true);
   }
 });

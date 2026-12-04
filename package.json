@@ -1,6 +1,6 @@
 {
   "name": "@moreflow/api",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Generated, typed ESM client for the Moreflow public operations API.",
   "license": "MIT",
   "repository": {
@@ -32,14 +32,25 @@
   "main": "./dist/index.js",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
+  "typesVersions": {
+    "*": {
+      "transport": [
+        "./dist/transport.d.ts"
+      ]
+    }
+  },
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
+    },
+    "./transport": {
+      "types": "./dist/transport.d.ts",
+      "import": "./dist/transport.js"
     }
   },
   "scripts": {
-    "build": "rm -rf dist && esbuild src/index.ts --bundle --format=esm --minify --outfile=dist/index.js && node ../../scripts/tsc-toolchain.mjs --singleThreaded -p tsconfig.build.json",
+    "build": "rm -rf dist && esbuild src/index.ts src/transport.ts --bundle --splitting --format=esm --minify --outdir=dist --chunk-names=chunks/[name]-[hash] && node ../../scripts/tsc-toolchain.mjs --singleThreaded -p tsconfig.build.json",
     "typecheck": "node ../../scripts/tsc-toolchain.mjs --singleThreaded --noEmit",
     "test": "vitest run",
     "prepublishOnly": "bun run test && bun run build"

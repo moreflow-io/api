@@ -1,5 +1,6 @@
 import { describe, expect, expectTypeOf, it } from 'vitest';
 import {
+  createClientsModuleClient,
   createMoreflowApiClient,
   type FetchLike,
   MoreflowApiError,
@@ -428,4 +429,25 @@ it('supports an empty baseUrl for a server fetchImpl that resolves relative requ
   await client.clientsList({});
   expect(client.baseUrl).toBe('');
   expect(url).toBe('/operations/clients.list');
+});
+
+it('exposes lazy per-module namespaces and standalone module sub-client factories', async () => {
+  const { requests, fetchImpl } = scriptedFetch([
+    Response.json({ items: [{ id: 'client-1' }], nextCursor: null }),
+    Response.json({ items: [{ id: 'client-2' }], nextCursor: null })
+  ]);
+  const client = createMoreflowApiClient({ baseUrl: 'http://mock.local', fetchImpl });
+
+  const clientsNs = client.clients;
+  expect(client.clients).toBe(clientsNs);
+  const first = await clientsNs.clientsList({});
+  expect(first.items).toEqual([{ id: 'client-1' }]);
+
+  const standalone = createClientsModuleClient(client);
+  const second = await standalone.clientsList({});
+  expect(second.items).toEqual([{ id: 'client-2' }]);
+  expect(requests.map((request) => request.url)).toEqual([
+    'http://mock.local/operations/clients.list',
+    'http://mock.local/operations/clients.list'
+  ]);
 });
