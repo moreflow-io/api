@@ -10,6 +10,16 @@ export type ApiOperationError<Code extends string> = {
         args?: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)> | undefined;
         requiredFields?: Array<string> | undefined;
     }) | (null);
+    nextAction?: {
+        kind: ("authenticate") | ("reauthorize") | ("retry") | ("approve") | ("discover");
+        instruction: string;
+        resourceMetadataPath?: string | undefined;
+        settingsPath?: string | undefined;
+        documentationPath?: string | undefined;
+        requiredScopes?: Array<string> | undefined;
+        retryAfterSeconds?: number | undefined;
+        idempotency?: ("same_key") | ("new_key") | ("add_header") | undefined;
+    } | undefined;
     details: ({
         fieldViolations?: Array<{
             field: string;
@@ -41,23 +51,6 @@ export type AccountApiTokensListOutputItems = {
     revokedAt: (string) | (null);
     lastUsedAt: (string) | (null);
     stale: boolean;
-};
-export type AccountApiTokensUsageGetOutput = {
-    id: string;
-    tokenId: string;
-    successCount: number;
-    errorCount: number;
-    operations: Array<{
-        operationId: string;
-        transport: (("http") | ("mcp")) | (null);
-        oauthClientId: (string) | (null);
-        oauthGrantingUserId: (string) | (null);
-        mcpToolName: (string) | (null);
-        successCount: number;
-        errorCount: number;
-        lastSuccessAt: (string) | (null);
-        lastErrorAt: (string) | (null);
-    }>;
 };
 export type AccountCompanyGetOutputCompany = {
     id: string;
@@ -173,7 +166,7 @@ export type ActivitiesCreateOutputDealDetails = {
 };
 export type AnalyticsAcquisitionBreakdownGetOutputMetrics = {
     currency: string;
-    stageCounts: Record<string, number>;
+    stageCounts: Record<"lead" | "contact_attempt" | "appointment_scheduled" | "appointment_attended" | "contract_sent" | "contract_viewed" | "contract_signed" | "paid", number>;
     leads: number;
     booked: number;
     attended: number;
@@ -192,6 +185,9 @@ export type AnalyticsAcquisitionBreakdownGetOutputMetrics = {
     costPerLeadCents: (number) | (null);
     costPerCustomerCents: (number) | (null);
     roas: (number) | (null);
+    customerLtvCents: (number) | (null);
+    ltvToCacRatio: (number) | (null);
+    cacPaybackDays: (number) | (null);
     rates: {
         bookedRate: (number) | (null);
         attendanceRate: (number) | (null);
@@ -236,6 +232,9 @@ export type AnalyticsAcquisitionSummaryGetOutputCurrent = {
     customers: number;
     untrackedLeads: number;
     trackingCoveragePercent: (number) | (null);
+    customerLtvCents: (number) | (null);
+    ltvToCacRatio: (number) | (null);
+    cacPaybackDays: (number) | (null);
     website: ({
         currency: string;
         visitors: number;
@@ -1218,6 +1217,10 @@ export type ChatbotsGetOutput = {
     funnelSettings: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>;
     supportSettings: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>;
     answerPolicy: ChatbotsGetOutputAnswerPolicy;
+    booking: {
+        enabled: boolean;
+        meetingTypeId: (string) | (null);
+    };
     avatarStorageId: (string) | (null);
     capabilities: {
         canUseSupportMode: boolean;
@@ -1451,6 +1454,7 @@ export type ClientsBatchDeleteOutputClients = {
         primary: boolean;
     }>;
     company: (string) | (null);
+    billingCcEmails: Array<string>;
     vatId: (string) | (null);
     buyerReference: (string) | (null);
     birthDate: (string) | (null);
@@ -1502,7 +1506,7 @@ export type ClientsBatchDeleteOutputCustomFields = {
 export type ClientsConsentEventBatchesCreateOutputEvents = {
     id: string;
     clientId: ApiClientId;
-    purpose: ("marketing_email") | ("email_tracking");
+    purpose: ("marketing_email") | ("email_tracking") | ("marketing_sms") | ("marketing_whatsapp");
     action: ("grant") | ("withdraw");
     channel: ("staff_manual") | ("form") | ("chatbot") | ("double_opt_in") | ("import") | ("preference_center") | ("legacy_record");
     evidenceId: (string) | (null);
@@ -1574,6 +1578,7 @@ export type ClientsCreateOutput = {
         primary: boolean;
     }>;
     company: (string) | (null);
+    billingCcEmails: Array<string>;
     vatId: (string) | (null);
     buyerReference: (string) | (null);
     birthDate: (string) | (null);
@@ -1660,6 +1665,7 @@ export type ClientsDeleteOutput = {
         primary: boolean;
     }>;
     company: (string) | (null);
+    billingCcEmails: Array<string>;
     vatId: (string) | (null);
     buyerReference: (string) | (null);
     birthDate: (string) | (null);
@@ -1861,6 +1867,19 @@ export type ClientsFollowUpsListOutputItems = {
         phoneNumber: (string) | (null);
     }) | (null);
 };
+export type ClientsInboundAssignmentGetOutputSla = {
+    enabled: boolean;
+    timeoutMinutes: number;
+    action: ("reassign_next") | ("notify_owner");
+    respectWorkingHours: boolean;
+    workingHoursStart: string;
+    workingHoursEnd: string;
+    workingDays: Array<number>;
+    timeZone: (string) | (null);
+    priorityGrade: (("warm") | ("hot") | ("sales_ready")) | (null);
+    priorityTimeoutMinutes: (number) | (null);
+    priorityUserIds: Array<string>;
+};
 export type ClientsListInputFilters = {
     field: string;
     operator: ("equals") | ("not_equals") | ("contains") | ("not_contains") | ("starts_with") | ("ends_with") | ("is_empty") | ("is_not_empty") | ("in") | ("not_in") | ("after") | ("before") | ("greater_than") | ("less_than");
@@ -1938,7 +1957,7 @@ export type ClientsTouchpointsGetOutput = {
     clientId: ApiClientId;
     channel: (string) | (null);
     leadSource: (string) | (null);
-    sourceType: ("form_entry") | ("slot_reservation") | ("chatbot_conversation") | ("ad_lead") | ("import") | ("manual") | ("whatsapp_message") | ("phone_call") | ("checkout") | ("outreach_event");
+    sourceType: ("form_entry") | ("slot_reservation") | ("chatbot_conversation") | ("ad_lead") | ("import") | ("manual") | ("whatsapp_message") | ("phone_call") | ("checkout") | ("outreach_event") | ("email_campaign_click");
     sourceId: string;
     occurredAt: string;
     utm: {
@@ -1972,6 +1991,7 @@ export type ClientsTouchpointsGetOutput = {
     landingPageUrl: (string) | (null);
     referrer: (string) | (null);
     visitorId: (string) | (null);
+    emailCampaignId: (string) | (null);
     createdAt: string;
 };
 export type CommunicationsConversationsCreateOutput = {
@@ -2032,6 +2052,44 @@ export type CommunicationsMessagesScheduledCancelOutput = {
     canEdit: boolean;
     canEditContent: boolean;
     canCancel: boolean;
+};
+export type CommunicationsMessagesScheduledCreateInputTemplate = {
+    templateId?: string | undefined;
+    name?: string | undefined;
+    language?: string | undefined;
+    variables?: Array<string> | undefined;
+    header?: ({
+        type: "text";
+        text: string;
+    }) | ({
+        type: "image";
+        storageObjectId?: string | undefined;
+        providerMediaId?: string | undefined;
+    }) | ({
+        type: "video";
+        storageObjectId?: string | undefined;
+        providerMediaId?: string | undefined;
+    }) | ({
+        type: "document";
+        storageObjectId?: string | undefined;
+        providerMediaId?: string | undefined;
+        fileName?: string | undefined;
+    }) | undefined;
+    buttons?: Array<({
+        subType: "url";
+        index: number;
+        parameters: Array<{
+            type: "text";
+            text: string;
+        }>;
+    }) | ({
+        subType: "quick_reply";
+        index: number;
+        parameters: Array<{
+            type: "payload";
+            payload: string;
+        }>;
+    })> | undefined;
 };
 export type CommunicationsReplyClassificationsCreateOutputDecision = {
     definition: string;
@@ -2183,6 +2241,100 @@ export type ContractsEnvelopesCompleteCompanyOutputRecipients = {
     createdAt: string;
     updatedAt: string;
 };
+export type ContractsFromDraftCreateInputInstallments = {
+    enabled: boolean;
+    maxDurationMonths: number;
+    minMonths?: number | undefined;
+    minAmountCents?: number | undefined;
+    currency?: string | undefined;
+    providerStrategies?: Array<("stripe_automatic") | ("paypal_automatic") | ("paypal_link") | ("manual")> | undefined;
+    upfrontPayment?: {
+        enabled: boolean;
+        type: ("fixed") | ("percentage");
+        value: number;
+    } | undefined;
+    interest?: {
+        enabled: boolean;
+        percentage: number;
+    } | undefined;
+    requireFailedAttempts?: number | undefined;
+};
+export type ContractsFromDraftCreateOutput = {
+    id: string;
+    clientId: ApiClientId;
+    templateId: (string) | (null);
+    productId: (string) | (null);
+    status: ("draft") | ("sent") | ("delivered") | ("delivery_delayed") | ("complained") | ("bounced") | ("opened") | ("clicked") | ("viewed") | ("signed") | ("withdrawn") | ("declined") | ("paid") | ("email_delivery_failed") | ("sms_delivery_failed") | ("cancelled") | ("warning_sent") | ("debt_collection_in_progress") | ("debt_collection_completed") | ("external_payment") | ("expired");
+    title: string;
+    deliveryMethod: ("email") | ("sms") | ("phone");
+    signatureMode: (("consent") | ("typed") | ("drawn")) | (null);
+    body: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>;
+    lineItems: Array<{
+        id: string;
+        productId: (string) | (null);
+        label: string;
+        description: (string) | (null);
+        quantity: number;
+        unitNetCents: number;
+        unitGrossCents: number;
+        taxRateBps: number;
+        priceBasis: ("net") | ("gross");
+        currency: string;
+    }>;
+    amountNetCents: number;
+    amountGrossCents: number;
+    totalNetCents: number;
+    totalGrossCents: number;
+    currency: string;
+    dueDateDays: number;
+    signedAt: (string) | (null);
+    sentAt: (string) | (null);
+    viewedAt: (string) | (null);
+    paidAt: (string) | (null);
+    cancelledAt: (string) | (null);
+    cancellationReason: (("price") | ("timing") | ("scope") | ("duplicate") | ("client_request") | ("other")) | (null);
+    cancellationReasonText: (string) | (null);
+    expiresAt: (string) | (null);
+    auditFileId: (string) | (null);
+    auditStorageId: (string) | (null);
+    documentFileId: (string) | (null);
+    documentStorageId: (string) | (null);
+    documentSha256: (string) | (null);
+    documentRenderedAt: (string) | (null);
+    clientName: (string) | (null);
+    sentToEmail: (string) | (null);
+    sentToPhone: (string) | (null);
+    paymentConfig: ({
+        allowedMethods: ({
+            card: (boolean) | (null);
+            klarna: (boolean) | (null);
+            paypal: (boolean) | (null);
+            wallet: (boolean) | (null);
+        }) | (null);
+        installments: (ContractsCancelOutputInstallments) | (null);
+    }) | (null);
+    customSigningCheckboxes: Array<{
+        id: string;
+        text: {
+            en: string;
+            de: string;
+        };
+        required: boolean;
+        checked: boolean;
+    }>;
+    failedPaymentAttempts: (number) | (null);
+    externalDebtCollection: ({
+        agencyName: string;
+        reference: (string) | (null);
+        note: (string) | (null);
+        handedOverAt: string;
+        outcome: (("collected") | ("partially_recovered") | ("uncollectible")) | (null);
+        completedAt: (string) | (null);
+    }) | (null);
+    deleted: boolean;
+    createdAt: string;
+    updatedAt: string;
+};
 export type ContractsGetOutputCapabilities = {
     canViewAuditLog: boolean;
     canResendEmail: boolean;
@@ -2323,7 +2475,7 @@ export type CrmWorkspaceTemplatesApplyInputChanges = {
     destructive: boolean;
 };
 export type CrmWorkspaceTemplatesApplyInputColumns = {
-    field: (("name") | ("email") | ("firstName") | ("lastName") | ("phoneNumber") | ("status") | ("source") | ("birthDate") | ("company") | ("vatId") | ("buyerReference") | ("recommender") | ("createdAt") | ("updatedAt") | ("lastActivityAt") | ("nextFollowUpAt") | ("lastEngagedAt") | ("engagementStatus") | ("utm_source") | ("utm_medium") | ("utm_campaign") | ("utm_term") | ("utm_content") | ("owner") | ("tags")) | (string);
+    field: (("name") | ("email") | ("firstName") | ("lastName") | ("phoneNumber") | ("status") | ("source") | ("birthDate") | ("company") | ("vatId") | ("buyerReference") | ("recommender") | ("createdAt") | ("updatedAt") | ("lastActivityAt") | ("nextFollowUpAt") | ("lastEngagedAt") | ("engagementStatus") | ("totalScore") | ("utm_source") | ("utm_medium") | ("utm_campaign") | ("utm_term") | ("utm_content") | ("owner") | ("tags")) | (string);
     width?: (number) | (null) | undefined;
     order: number;
 };
@@ -2367,6 +2519,21 @@ export type CrmWorkspaceTemplatesApplyInputConfig = {
     required?: boolean | undefined;
 };
 export type CrmWorkspaceTemplatesApplyInputConfig10 = {
+    goal: Array<({
+        type: "text";
+        content: string;
+    }) | ({
+        type: "variable";
+        id: string;
+        content?: (string) | (null) | undefined;
+        label?: (string) | (null) | undefined;
+        dataType?: (string) | (null) | undefined;
+        entity?: (string) | (null) | undefined;
+        iconName?: (string) | (null) | undefined;
+    })>;
+    name?: string | undefined;
+};
+export type CrmWorkspaceTemplatesApplyInputConfig11 = {
     bundleIds: Array<string>;
     memberId?: (Array<({
         type: "text";
@@ -2394,7 +2561,7 @@ export type CrmWorkspaceTemplatesApplyInputConfig10 = {
     })>) | (null) | undefined;
     name?: string | undefined;
 };
-export type CrmWorkspaceTemplatesApplyInputConfig11 = {
+export type CrmWorkspaceTemplatesApplyInputConfig12 = {
     courseIds: Array<string>;
     memberId?: (Array<({
         type: "text";
@@ -2422,7 +2589,7 @@ export type CrmWorkspaceTemplatesApplyInputConfig11 = {
     })>) | (null) | undefined;
     name?: string | undefined;
 };
-export type CrmWorkspaceTemplatesApplyInputConfig12 = {
+export type CrmWorkspaceTemplatesApplyInputConfig13 = {
     email: Array<({
         type: "text";
         content: string;
@@ -2461,7 +2628,7 @@ export type CrmWorkspaceTemplatesApplyInputConfig12 = {
     })>;
     name?: string | undefined;
 };
-export type CrmWorkspaceTemplatesApplyInputConfig13 = {
+export type CrmWorkspaceTemplatesApplyInputConfig14 = {
     email: Array<({
         type: "text";
         content: string;
@@ -2476,7 +2643,7 @@ export type CrmWorkspaceTemplatesApplyInputConfig13 = {
     })>;
     name?: string | undefined;
 };
-export type CrmWorkspaceTemplatesApplyInputConfig14 = {
+export type CrmWorkspaceTemplatesApplyInputConfig15 = {
     hubIds: Array<string>;
     memberId?: (Array<({
         type: "text";
@@ -2504,7 +2671,7 @@ export type CrmWorkspaceTemplatesApplyInputConfig14 = {
     })>) | (null) | undefined;
     name?: string | undefined;
 };
-export type CrmWorkspaceTemplatesApplyInputConfig15 = {
+export type CrmWorkspaceTemplatesApplyInputConfig16 = {
     dealId: Array<({
         type: "text";
         content: string;
@@ -2545,7 +2712,7 @@ export type CrmWorkspaceTemplatesApplyInputConfig15 = {
     })>) | (null) | undefined;
     name?: string | undefined;
 };
-export type CrmWorkspaceTemplatesApplyInputConfig16 = {
+export type CrmWorkspaceTemplatesApplyInputConfig17 = {
     dealId: Array<({
         type: "text";
         content: string;
@@ -2585,7 +2752,7 @@ export type CrmWorkspaceTemplatesApplyInputConfig16 = {
     pipelineId?: (string) | (null) | undefined;
     name?: string | undefined;
 };
-export type CrmWorkspaceTemplatesApplyInputConfig17 = {
+export type CrmWorkspaceTemplatesApplyInputConfig18 = {
     productId: string;
     templateId: string;
     clientId: ApiClientId;
@@ -2609,7 +2776,7 @@ export type CrmWorkspaceTemplatesApplyInputConfig17 = {
     amountGross?: (number) | (null) | undefined;
     name?: string | undefined;
 };
-export type CrmWorkspaceTemplatesApplyInputConfig18 = {
+export type CrmWorkspaceTemplatesApplyInputConfig19 = {
     recipientUserIds: Array<string>;
     title: Array<({
         type: "text";
@@ -2642,7 +2809,17 @@ export type CrmWorkspaceTemplatesApplyInputConfig18 = {
     channels?: Array<("in_app") | ("push")> | undefined;
     name?: string | undefined;
 };
-export type CrmWorkspaceTemplatesApplyInputConfig19 = {
+export type CrmWorkspaceTemplatesApplyInputConfig2 = {
+    connectionId: string;
+    toolId: string;
+    catalogRevision: number;
+    arguments?: Record<string, (null) | (string) | (number) | (boolean) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)> | undefined;
+    itemsPath: string;
+    itemIdPath: string;
+    intervalMinutes?: number | undefined;
+    name?: string | undefined;
+};
+export type CrmWorkspaceTemplatesApplyInputConfig20 = {
     mode: ("template") | ("draft");
     templateOfferId?: (string) | (null) | undefined;
     title?: (Array<({
@@ -2672,17 +2849,7 @@ export type CrmWorkspaceTemplatesApplyInputConfig19 = {
     })>) | (null) | undefined;
     name?: string | undefined;
 };
-export type CrmWorkspaceTemplatesApplyInputConfig2 = {
-    connectionId: string;
-    toolId: string;
-    catalogRevision: number;
-    arguments?: Record<string, (null) | (string) | (number) | (boolean) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)> | undefined;
-    itemsPath: string;
-    itemIdPath: string;
-    intervalMinutes?: number | undefined;
-    name?: string | undefined;
-};
-export type CrmWorkspaceTemplatesApplyInputConfig20 = {
+export type CrmWorkspaceTemplatesApplyInputConfig21 = {
     recipientLogic: string;
     recipientStaticPhone?: (Array<({
         type: "text";
@@ -2713,7 +2880,7 @@ export type CrmWorkspaceTemplatesApplyInputConfig20 = {
     providerAccountId?: (string) | (null) | undefined;
     name?: string | undefined;
 };
-export type CrmWorkspaceTemplatesApplyInputConfig21 = {
+export type CrmWorkspaceTemplatesApplyInputConfig22 = {
     templateName?: (string) | (null) | undefined;
     templateLanguage?: (string) | (null) | undefined;
     messageType?: (string) | (null) | undefined;
@@ -2771,7 +2938,7 @@ export type CrmWorkspaceTemplatesApplyInputConfig21 = {
     providerAccountId?: (string) | (null) | undefined;
     name?: string | undefined;
 };
-export type CrmWorkspaceTemplatesApplyInputConfig22 = {
+export type CrmWorkspaceTemplatesApplyInputConfig23 = {
     clientId?: (ApiClientId) | (null) | undefined;
     firstName?: (Array<({
         type: "text";
@@ -2836,7 +3003,7 @@ export type CrmWorkspaceTemplatesApplyInputConfig22 = {
     status?: (string) | (null) | undefined;
     name?: string | undefined;
 };
-export type CrmWorkspaceTemplatesApplyInputConfig23 = {
+export type CrmWorkspaceTemplatesApplyInputConfig24 = {
     url: Array<({
         type: "text";
         content: string;
@@ -2922,7 +3089,7 @@ export type CrmWorkspaceTemplatesApplyInputConfig23 = {
     retryOnStatus?: (Array<number>) | (null) | undefined;
     name?: string | undefined;
 };
-export type CrmWorkspaceTemplatesApplyInputConfig24 = {
+export type CrmWorkspaceTemplatesApplyInputConfig25 = {
     recipientInput: Array<({
         type: "text";
         content: string;
@@ -2972,7 +3139,7 @@ export type CrmWorkspaceTemplatesApplyInputConfig24 = {
     providerAccountId?: (string) | (null) | undefined;
     name?: string | undefined;
 };
-export type CrmWorkspaceTemplatesApplyInputConfig25 = {
+export type CrmWorkspaceTemplatesApplyInputConfig26 = {
     filterType?: ("if_condition") | (null) | undefined;
     conditionGroups?: (Array<{
         id?: (string) | (null) | undefined;
@@ -2982,7 +3149,7 @@ export type CrmWorkspaceTemplatesApplyInputConfig25 = {
     groupLogicOperator?: (("and") | ("or")) | (null) | undefined;
     name?: string | undefined;
 };
-export type CrmWorkspaceTemplatesApplyInputConfig26 = {
+export type CrmWorkspaceTemplatesApplyInputConfig27 = {
     tool?: (CrmWorkspaceTemplatesApplyInputTool) | (null) | undefined;
     arguments?: (Record<string, Array<({
         type: "text";
@@ -3174,6 +3341,7 @@ export type CrmWorkspaceTemplatesApplyInputConfig6 = {
         entity?: (string) | (null) | undefined;
         iconName?: (string) | (null) | undefined;
     })>) | (null) | undefined;
+    visibility?: (("private") | ("assigned") | ("global")) | (null) | undefined;
     name?: string | undefined;
 };
 export type CrmWorkspaceTemplatesApplyInputConfig7 = {
@@ -3217,7 +3385,8 @@ export type CrmWorkspaceTemplatesApplyInputConfig8 = {
     name?: string | undefined;
 };
 export type CrmWorkspaceTemplatesApplyInputConfig9 = {
-    goal: Array<({
+    clientId: ApiClientId;
+    reason?: (Array<({
         type: "text";
         content: string;
     }) | ({
@@ -3228,7 +3397,9 @@ export type CrmWorkspaceTemplatesApplyInputConfig9 = {
         dataType?: (string) | (null) | undefined;
         entity?: (string) | (null) | undefined;
         iconName?: (string) | (null) | undefined;
-    })>;
+    })>) | (null) | undefined;
+    priority?: (("low") | ("normal") | ("high")) | (null) | undefined;
+    assignedUserId?: (string) | (null) | undefined;
     name?: string | undefined;
 };
 export type CrmWorkspaceTemplatesApplyInputEdges = {
@@ -3258,7 +3429,7 @@ export type CrmWorkspaceTemplatesApplyInputExpected = {
 };
 export type CrmWorkspaceTemplatesApplyInputFilters = {
     id?: (string) | (null) | undefined;
-    field: (("name") | ("email") | ("firstName") | ("lastName") | ("phoneNumber") | ("status") | ("source") | ("birthDate") | ("company") | ("vatId") | ("buyerReference") | ("recommender") | ("createdAt") | ("updatedAt") | ("lastActivityAt") | ("nextFollowUpAt") | ("lastEngagedAt") | ("engagementStatus") | ("utm_source") | ("utm_medium") | ("utm_campaign") | ("utm_term") | ("utm_content") | ("owner") | ("tags")) | (string);
+    field: (("name") | ("email") | ("firstName") | ("lastName") | ("phoneNumber") | ("status") | ("source") | ("birthDate") | ("company") | ("vatId") | ("buyerReference") | ("recommender") | ("createdAt") | ("updatedAt") | ("lastActivityAt") | ("nextFollowUpAt") | ("lastEngagedAt") | ("engagementStatus") | ("totalScore") | ("utm_source") | ("utm_medium") | ("utm_campaign") | ("utm_term") | ("utm_content") | ("owner") | ("tags")) | (string);
     operator: ("equals") | ("not_equals") | ("contains") | ("not_contains") | ("starts_with") | ("ends_with") | ("is_empty") | ("is_not_empty") | ("in") | ("not_in") | ("after") | ("before") | ("greater_than") | ("less_than");
     value?: (string) | (null) | undefined;
     values?: (Array<string>) | (null) | undefined;
@@ -3268,7 +3439,7 @@ export type CrmWorkspaceTemplatesApplyInputFilters = {
     disabledReason?: (string) | (null) | undefined;
 };
 export type CrmWorkspaceTemplatesApplyInputGraph = {
-    nodes: Array<(CrmWorkspaceTemplatesApplyInputNodes) | (CrmWorkspaceTemplatesApplyInputNodes86) | (CrmWorkspaceTemplatesApplyInputNodes2) | (CrmWorkspaceTemplatesApplyInputNodes3) | (CrmWorkspaceTemplatesApplyInputNodes4) | (CrmWorkspaceTemplatesApplyInputNodes5) | (CrmWorkspaceTemplatesApplyInputNodes6) | (CrmWorkspaceTemplatesApplyInputNodes7) | (CrmWorkspaceTemplatesApplyInputNodes8) | (CrmWorkspaceTemplatesApplyInputNodes9) | (CrmWorkspaceTemplatesApplyInputNodes10) | (CrmWorkspaceTemplatesApplyInputNodes11) | (CrmWorkspaceTemplatesApplyInputNodes12) | (CrmWorkspaceTemplatesApplyInputNodes13) | (CrmWorkspaceTemplatesApplyInputNodes14) | (CrmWorkspaceTemplatesApplyInputNodes15) | (CrmWorkspaceTemplatesApplyInputNodes16) | (CrmWorkspaceTemplatesApplyInputNodes17) | (CrmWorkspaceTemplatesApplyInputNodes18) | (CrmWorkspaceTemplatesApplyInputNodes19) | (CrmWorkspaceTemplatesApplyInputNodes20) | (CrmWorkspaceTemplatesApplyInputNodes21) | (CrmWorkspaceTemplatesApplyInputNodes22) | (CrmWorkspaceTemplatesApplyInputNodes23) | (CrmWorkspaceTemplatesApplyInputNodes24) | (CrmWorkspaceTemplatesApplyInputNodes25) | (CrmWorkspaceTemplatesApplyInputNodes26) | (CrmWorkspaceTemplatesApplyInputNodes27) | (CrmWorkspaceTemplatesApplyInputNodes28) | (CrmWorkspaceTemplatesApplyInputNodes29) | (CrmWorkspaceTemplatesApplyInputNodes30) | (CrmWorkspaceTemplatesApplyInputNodes31) | (CrmWorkspaceTemplatesApplyInputNodes32) | (CrmWorkspaceTemplatesApplyInputNodes33) | (CrmWorkspaceTemplatesApplyInputNodes34) | (CrmWorkspaceTemplatesApplyInputNodes35) | (CrmWorkspaceTemplatesApplyInputNodes36) | (CrmWorkspaceTemplatesApplyInputNodes37) | (CrmWorkspaceTemplatesApplyInputNodes38) | (CrmWorkspaceTemplatesApplyInputNodes39) | (CrmWorkspaceTemplatesApplyInputNodes40) | (CrmWorkspaceTemplatesApplyInputNodes41) | (CrmWorkspaceTemplatesApplyInputNodes42) | (CrmWorkspaceTemplatesApplyInputNodes43) | (CrmWorkspaceTemplatesApplyInputNodes44) | (CrmWorkspaceTemplatesApplyInputNodes45) | (CrmWorkspaceTemplatesApplyInputNodes46) | (CrmWorkspaceTemplatesApplyInputNodes47) | (CrmWorkspaceTemplatesApplyInputNodes48) | (CrmWorkspaceTemplatesApplyInputNodes49) | (CrmWorkspaceTemplatesApplyInputNodes50) | (CrmWorkspaceTemplatesApplyInputNodes51) | (CrmWorkspaceTemplatesApplyInputNodes52) | (CrmWorkspaceTemplatesApplyInputNodes53) | (CrmWorkspaceTemplatesApplyInputNodes54) | (CrmWorkspaceTemplatesApplyInputNodes55) | (CrmWorkspaceTemplatesApplyInputNodes56) | (CrmWorkspaceTemplatesApplyInputNodes57) | (CrmWorkspaceTemplatesApplyInputNodes58) | (CrmWorkspaceTemplatesApplyInputNodes59) | (CrmWorkspaceTemplatesApplyInputNodes60) | (CrmWorkspaceTemplatesApplyInputNodes61) | (CrmWorkspaceTemplatesApplyInputNodes62) | (CrmWorkspaceTemplatesApplyInputNodes63) | (CrmWorkspaceTemplatesApplyInputNodes64) | (CrmWorkspaceTemplatesApplyInputNodes65) | (CrmWorkspaceTemplatesApplyInputNodes66) | (CrmWorkspaceTemplatesApplyInputNodes67) | (CrmWorkspaceTemplatesApplyInputNodes68) | (CrmWorkspaceTemplatesApplyInputNodes69) | (CrmWorkspaceTemplatesApplyInputNodes70) | (CrmWorkspaceTemplatesApplyInputNodes71) | (CrmWorkspaceTemplatesApplyInputNodes72) | (CrmWorkspaceTemplatesApplyInputNodes73) | (CrmWorkspaceTemplatesApplyInputNodes74) | (CrmWorkspaceTemplatesApplyInputNodes75) | (CrmWorkspaceTemplatesApplyInputNodes87) | (CrmWorkspaceTemplatesApplyInputNodes76) | (CrmWorkspaceTemplatesApplyInputNodes112) | (CrmWorkspaceTemplatesApplyInputNodes77) | (CrmWorkspaceTemplatesApplyInputNodes78) | (CrmWorkspaceTemplatesApplyInputNodes88) | (CrmWorkspaceTemplatesApplyInputNodes89) | (CrmWorkspaceTemplatesApplyInputNodes90) | (CrmWorkspaceTemplatesApplyInputNodes91) | (CrmWorkspaceTemplatesApplyInputNodes92) | (CrmWorkspaceTemplatesApplyInputNodes79) | (CrmWorkspaceTemplatesApplyInputNodes80) | (CrmWorkspaceTemplatesApplyInputNodes93) | (CrmWorkspaceTemplatesApplyInputNodes109) | (CrmWorkspaceTemplatesApplyInputNodes94) | (CrmWorkspaceTemplatesApplyInputNodes95) | (CrmWorkspaceTemplatesApplyInputNodes96) | (CrmWorkspaceTemplatesApplyInputNodes97) | (CrmWorkspaceTemplatesApplyInputNodes98) | (CrmWorkspaceTemplatesApplyInputNodes99) | (CrmWorkspaceTemplatesApplyInputNodes100) | (CrmWorkspaceTemplatesApplyInputNodes81) | (CrmWorkspaceTemplatesApplyInputNodes82) | (CrmWorkspaceTemplatesApplyInputNodes101) | (CrmWorkspaceTemplatesApplyInputNodes110) | (CrmWorkspaceTemplatesApplyInputNodes102) | (CrmWorkspaceTemplatesApplyInputNodes103) | (CrmWorkspaceTemplatesApplyInputNodes104) | (CrmWorkspaceTemplatesApplyInputNodes105) | (CrmWorkspaceTemplatesApplyInputNodes83) | (CrmWorkspaceTemplatesApplyInputNodes106) | (CrmWorkspaceTemplatesApplyInputNodes111) | (CrmWorkspaceTemplatesApplyInputNodes84) | (CrmWorkspaceTemplatesApplyInputNodes85) | (CrmWorkspaceTemplatesApplyInputNodes107) | (CrmWorkspaceTemplatesApplyInputNodes108)>;
+    nodes: Array<(CrmWorkspaceTemplatesApplyInputNodes) | (CrmWorkspaceTemplatesApplyInputNodes92) | (CrmWorkspaceTemplatesApplyInputNodes2) | (CrmWorkspaceTemplatesApplyInputNodes3) | (CrmWorkspaceTemplatesApplyInputNodes4) | (CrmWorkspaceTemplatesApplyInputNodes5) | (CrmWorkspaceTemplatesApplyInputNodes6) | (CrmWorkspaceTemplatesApplyInputNodes7) | (CrmWorkspaceTemplatesApplyInputNodes8) | (CrmWorkspaceTemplatesApplyInputNodes9) | (CrmWorkspaceTemplatesApplyInputNodes10) | (CrmWorkspaceTemplatesApplyInputNodes11) | (CrmWorkspaceTemplatesApplyInputNodes12) | (CrmWorkspaceTemplatesApplyInputNodes13) | (CrmWorkspaceTemplatesApplyInputNodes14) | (CrmWorkspaceTemplatesApplyInputNodes15) | (CrmWorkspaceTemplatesApplyInputNodes16) | (CrmWorkspaceTemplatesApplyInputNodes17) | (CrmWorkspaceTemplatesApplyInputNodes18) | (CrmWorkspaceTemplatesApplyInputNodes19) | (CrmWorkspaceTemplatesApplyInputNodes20) | (CrmWorkspaceTemplatesApplyInputNodes21) | (CrmWorkspaceTemplatesApplyInputNodes22) | (CrmWorkspaceTemplatesApplyInputNodes23) | (CrmWorkspaceTemplatesApplyInputNodes24) | (CrmWorkspaceTemplatesApplyInputNodes25) | (CrmWorkspaceTemplatesApplyInputNodes26) | (CrmWorkspaceTemplatesApplyInputNodes27) | (CrmWorkspaceTemplatesApplyInputNodes28) | (CrmWorkspaceTemplatesApplyInputNodes29) | (CrmWorkspaceTemplatesApplyInputNodes30) | (CrmWorkspaceTemplatesApplyInputNodes31) | (CrmWorkspaceTemplatesApplyInputNodes32) | (CrmWorkspaceTemplatesApplyInputNodes33) | (CrmWorkspaceTemplatesApplyInputNodes34) | (CrmWorkspaceTemplatesApplyInputNodes35) | (CrmWorkspaceTemplatesApplyInputNodes36) | (CrmWorkspaceTemplatesApplyInputNodes37) | (CrmWorkspaceTemplatesApplyInputNodes38) | (CrmWorkspaceTemplatesApplyInputNodes39) | (CrmWorkspaceTemplatesApplyInputNodes40) | (CrmWorkspaceTemplatesApplyInputNodes41) | (CrmWorkspaceTemplatesApplyInputNodes42) | (CrmWorkspaceTemplatesApplyInputNodes43) | (CrmWorkspaceTemplatesApplyInputNodes44) | (CrmWorkspaceTemplatesApplyInputNodes45) | (CrmWorkspaceTemplatesApplyInputNodes46) | (CrmWorkspaceTemplatesApplyInputNodes47) | (CrmWorkspaceTemplatesApplyInputNodes48) | (CrmWorkspaceTemplatesApplyInputNodes49) | (CrmWorkspaceTemplatesApplyInputNodes50) | (CrmWorkspaceTemplatesApplyInputNodes51) | (CrmWorkspaceTemplatesApplyInputNodes52) | (CrmWorkspaceTemplatesApplyInputNodes53) | (CrmWorkspaceTemplatesApplyInputNodes54) | (CrmWorkspaceTemplatesApplyInputNodes55) | (CrmWorkspaceTemplatesApplyInputNodes56) | (CrmWorkspaceTemplatesApplyInputNodes57) | (CrmWorkspaceTemplatesApplyInputNodes58) | (CrmWorkspaceTemplatesApplyInputNodes59) | (CrmWorkspaceTemplatesApplyInputNodes60) | (CrmWorkspaceTemplatesApplyInputNodes61) | (CrmWorkspaceTemplatesApplyInputNodes62) | (CrmWorkspaceTemplatesApplyInputNodes63) | (CrmWorkspaceTemplatesApplyInputNodes64) | (CrmWorkspaceTemplatesApplyInputNodes65) | (CrmWorkspaceTemplatesApplyInputNodes66) | (CrmWorkspaceTemplatesApplyInputNodes67) | (CrmWorkspaceTemplatesApplyInputNodes68) | (CrmWorkspaceTemplatesApplyInputNodes69) | (CrmWorkspaceTemplatesApplyInputNodes70) | (CrmWorkspaceTemplatesApplyInputNodes71) | (CrmWorkspaceTemplatesApplyInputNodes72) | (CrmWorkspaceTemplatesApplyInputNodes73) | (CrmWorkspaceTemplatesApplyInputNodes74) | (CrmWorkspaceTemplatesApplyInputNodes75) | (CrmWorkspaceTemplatesApplyInputNodes76) | (CrmWorkspaceTemplatesApplyInputNodes77) | (CrmWorkspaceTemplatesApplyInputNodes78) | (CrmWorkspaceTemplatesApplyInputNodes79) | (CrmWorkspaceTemplatesApplyInputNodes93) | (CrmWorkspaceTemplatesApplyInputNodes80) | (CrmWorkspaceTemplatesApplyInputNodes119) | (CrmWorkspaceTemplatesApplyInputNodes81) | (CrmWorkspaceTemplatesApplyInputNodes82) | (CrmWorkspaceTemplatesApplyInputNodes94) | (CrmWorkspaceTemplatesApplyInputNodes95) | (CrmWorkspaceTemplatesApplyInputNodes96) | (CrmWorkspaceTemplatesApplyInputNodes97) | (CrmWorkspaceTemplatesApplyInputNodes98) | (CrmWorkspaceTemplatesApplyInputNodes83) | (CrmWorkspaceTemplatesApplyInputNodes99) | (CrmWorkspaceTemplatesApplyInputNodes84) | (CrmWorkspaceTemplatesApplyInputNodes85) | (CrmWorkspaceTemplatesApplyInputNodes100) | (CrmWorkspaceTemplatesApplyInputNodes116) | (CrmWorkspaceTemplatesApplyInputNodes101) | (CrmWorkspaceTemplatesApplyInputNodes102) | (CrmWorkspaceTemplatesApplyInputNodes103) | (CrmWorkspaceTemplatesApplyInputNodes104) | (CrmWorkspaceTemplatesApplyInputNodes105) | (CrmWorkspaceTemplatesApplyInputNodes106) | (CrmWorkspaceTemplatesApplyInputNodes107) | (CrmWorkspaceTemplatesApplyInputNodes86) | (CrmWorkspaceTemplatesApplyInputNodes87) | (CrmWorkspaceTemplatesApplyInputNodes108) | (CrmWorkspaceTemplatesApplyInputNodes117) | (CrmWorkspaceTemplatesApplyInputNodes109) | (CrmWorkspaceTemplatesApplyInputNodes110) | (CrmWorkspaceTemplatesApplyInputNodes111) | (CrmWorkspaceTemplatesApplyInputNodes112) | (CrmWorkspaceTemplatesApplyInputNodes88) | (CrmWorkspaceTemplatesApplyInputNodes89) | (CrmWorkspaceTemplatesApplyInputNodes113) | (CrmWorkspaceTemplatesApplyInputNodes118) | (CrmWorkspaceTemplatesApplyInputNodes90) | (CrmWorkspaceTemplatesApplyInputNodes91) | (CrmWorkspaceTemplatesApplyInputNodes114) | (CrmWorkspaceTemplatesApplyInputNodes115)>;
     edges?: Array<CrmWorkspaceTemplatesApplyInputEdges> | undefined;
 };
 export type CrmWorkspaceTemplatesApplyInputHeaders = {
@@ -3340,12 +3511,110 @@ export type CrmWorkspaceTemplatesApplyInputNodes100 = {
     }) | (null) | undefined;
     next?: Array<string> | undefined;
     data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
-    definitionId: "move_deal_stage";
+    definitionId: "flow_start_run";
+    kind: "action";
+    configVersion?: (number) | (null) | undefined;
+    config: CrmWorkspaceTemplatesApplyInputConfig10;
+};
+export type CrmWorkspaceTemplatesApplyInputNodes101 = {
+    id: string;
+    type: string;
+    position?: ({
+        x: number;
+        y: number;
+    }) | (null) | undefined;
+    next?: Array<string> | undefined;
+    data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
+    definitionId: "learningsuite_add_bundles";
+    kind: "action";
+    configVersion?: (number) | (null) | undefined;
+    config: CrmWorkspaceTemplatesApplyInputConfig11;
+};
+export type CrmWorkspaceTemplatesApplyInputNodes102 = {
+    id: string;
+    type: string;
+    position?: ({
+        x: number;
+        y: number;
+    }) | (null) | undefined;
+    next?: Array<string> | undefined;
+    data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
+    definitionId: "learningsuite_add_courses";
+    kind: "action";
+    configVersion?: (number) | (null) | undefined;
+    config: CrmWorkspaceTemplatesApplyInputConfig12;
+};
+export type CrmWorkspaceTemplatesApplyInputNodes103 = {
+    id: string;
+    type: string;
+    position?: ({
+        x: number;
+        y: number;
+    }) | (null) | undefined;
+    next?: Array<string> | undefined;
+    data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
+    definitionId: "learningsuite_create_member";
+    kind: "action";
+    configVersion?: (number) | (null) | undefined;
+    config: CrmWorkspaceTemplatesApplyInputConfig13;
+};
+export type CrmWorkspaceTemplatesApplyInputNodes104 = {
+    id: string;
+    type: string;
+    position?: ({
+        x: number;
+        y: number;
+    }) | (null) | undefined;
+    next?: Array<string> | undefined;
+    data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
+    definitionId: "learningsuite_get_member_by_email";
+    kind: "action";
+    configVersion?: (number) | (null) | undefined;
+    config: CrmWorkspaceTemplatesApplyInputConfig14;
+};
+export type CrmWorkspaceTemplatesApplyInputNodes105 = {
+    id: string;
+    type: string;
+    position?: ({
+        x: number;
+        y: number;
+    }) | (null) | undefined;
+    next?: Array<string> | undefined;
+    data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
+    definitionId: "learningsuite_give_hub_access";
+    kind: "action";
+    configVersion?: (number) | (null) | undefined;
+    config: CrmWorkspaceTemplatesApplyInputConfig15;
+};
+export type CrmWorkspaceTemplatesApplyInputNodes106 = {
+    id: string;
+    type: string;
+    position?: ({
+        x: number;
+        y: number;
+    }) | (null) | undefined;
+    next?: Array<string> | undefined;
+    data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
+    definitionId: "mark_deal_outcome";
     kind: "action";
     configVersion?: (number) | (null) | undefined;
     config: CrmWorkspaceTemplatesApplyInputConfig16;
 };
-export type CrmWorkspaceTemplatesApplyInputNodes101 = {
+export type CrmWorkspaceTemplatesApplyInputNodes107 = {
+    id: string;
+    type: string;
+    position?: ({
+        x: number;
+        y: number;
+    }) | (null) | undefined;
+    next?: Array<string> | undefined;
+    data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
+    definitionId: "move_deal_stage";
+    kind: "action";
+    configVersion?: (number) | (null) | undefined;
+    config: CrmWorkspaceTemplatesApplyInputConfig17;
+};
+export type CrmWorkspaceTemplatesApplyInputNodes108 = {
     id: string;
     type: string;
     position?: ({
@@ -3357,9 +3626,9 @@ export type CrmWorkspaceTemplatesApplyInputNodes101 = {
     definitionId: "send_contract";
     kind: "action";
     configVersion?: (number) | (null) | undefined;
-    config: CrmWorkspaceTemplatesApplyInputConfig17;
+    config: CrmWorkspaceTemplatesApplyInputConfig18;
 };
-export type CrmWorkspaceTemplatesApplyInputNodes102 = {
+export type CrmWorkspaceTemplatesApplyInputNodes109 = {
     id: string;
     type: string;
     position?: ({
@@ -3371,119 +3640,7 @@ export type CrmWorkspaceTemplatesApplyInputNodes102 = {
     definitionId: "send_notification";
     kind: "action";
     configVersion?: (number) | (null) | undefined;
-    config: CrmWorkspaceTemplatesApplyInputConfig18;
-};
-export type CrmWorkspaceTemplatesApplyInputNodes103 = {
-    id: string;
-    type: string;
-    position?: ({
-        x: number;
-        y: number;
-    }) | (null) | undefined;
-    next?: Array<string> | undefined;
-    data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
-    definitionId: "send_offer";
-    kind: "action";
-    configVersion?: (number) | (null) | undefined;
     config: CrmWorkspaceTemplatesApplyInputConfig19;
-};
-export type CrmWorkspaceTemplatesApplyInputNodes104 = {
-    id: string;
-    type: string;
-    position?: ({
-        x: number;
-        y: number;
-    }) | (null) | undefined;
-    next?: Array<string> | undefined;
-    data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
-    definitionId: "send_sms";
-    kind: "action";
-    configVersion?: (number) | (null) | undefined;
-    config: CrmWorkspaceTemplatesApplyInputConfig20;
-};
-export type CrmWorkspaceTemplatesApplyInputNodes105 = {
-    id: string;
-    type: string;
-    position?: ({
-        x: number;
-        y: number;
-    }) | (null) | undefined;
-    next?: Array<string> | undefined;
-    data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
-    definitionId: "send_whatsapp";
-    kind: "action";
-    configVersion?: (number) | (null) | undefined;
-    config: CrmWorkspaceTemplatesApplyInputConfig21;
-};
-export type CrmWorkspaceTemplatesApplyInputNodes106 = {
-    id: string;
-    type: string;
-    position?: ({
-        x: number;
-        y: number;
-    }) | (null) | undefined;
-    next?: Array<string> | undefined;
-    data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
-    definitionId: "update_client";
-    kind: "action";
-    configVersion?: (number) | (null) | undefined;
-    config: CrmWorkspaceTemplatesApplyInputConfig22;
-};
-export type CrmWorkspaceTemplatesApplyInputNodes107 = {
-    id: string;
-    type: string;
-    position?: ({
-        x: number;
-        y: number;
-    }) | (null) | undefined;
-    next?: Array<string> | undefined;
-    data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
-    definitionId: "path_parent";
-    kind: "path";
-    configVersion?: (number) | (null) | undefined;
-    config: {
-        branches: Array<{
-            id: string;
-            name?: (string) | (null) | undefined;
-            targetNodeId?: (string) | (null) | undefined;
-            conditions?: (Array<CrmWorkspaceTemplatesApplyInputConditions>) | (null) | undefined;
-            logicOperator?: (("and") | ("or")) | (null) | undefined;
-        }>;
-        name?: string | undefined;
-    };
-};
-export type CrmWorkspaceTemplatesApplyInputNodes108 = {
-    id: string;
-    type: string;
-    position?: ({
-        x: number;
-        y: number;
-    }) | (null) | undefined;
-    next?: Array<string> | undefined;
-    data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
-    definitionId: "path_child";
-    kind: "path";
-    configVersion?: (number) | (null) | undefined;
-    config: {
-        name?: (string) | (null) | undefined;
-        labelLetter?: (string) | (null) | undefined;
-        conditions?: (Array<CrmWorkspaceTemplatesApplyInputConditions>) | (null) | undefined;
-        logicOperator?: (("and") | ("or")) | (null) | undefined;
-    };
-};
-export type CrmWorkspaceTemplatesApplyInputNodes109 = {
-    id: string;
-    type: string;
-    position?: ({
-        x: number;
-        y: number;
-    }) | (null) | undefined;
-    next?: Array<string> | undefined;
-    data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
-    definitionId: "http_request";
-    kind: "action";
-    configVersion?: (number) | (null) | undefined;
-    config: CrmWorkspaceTemplatesApplyInputConfig23;
 };
 export type CrmWorkspaceTemplatesApplyInputNodes11 = {
     id: string;
@@ -3510,12 +3667,124 @@ export type CrmWorkspaceTemplatesApplyInputNodes110 = {
     }) | (null) | undefined;
     next?: Array<string> | undefined;
     data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
-    definitionId: "send_email";
+    definitionId: "send_offer";
+    kind: "action";
+    configVersion?: (number) | (null) | undefined;
+    config: CrmWorkspaceTemplatesApplyInputConfig20;
+};
+export type CrmWorkspaceTemplatesApplyInputNodes111 = {
+    id: string;
+    type: string;
+    position?: ({
+        x: number;
+        y: number;
+    }) | (null) | undefined;
+    next?: Array<string> | undefined;
+    data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
+    definitionId: "send_sms";
+    kind: "action";
+    configVersion?: (number) | (null) | undefined;
+    config: CrmWorkspaceTemplatesApplyInputConfig21;
+};
+export type CrmWorkspaceTemplatesApplyInputNodes112 = {
+    id: string;
+    type: string;
+    position?: ({
+        x: number;
+        y: number;
+    }) | (null) | undefined;
+    next?: Array<string> | undefined;
+    data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
+    definitionId: "send_whatsapp";
+    kind: "action";
+    configVersion?: (number) | (null) | undefined;
+    config: CrmWorkspaceTemplatesApplyInputConfig22;
+};
+export type CrmWorkspaceTemplatesApplyInputNodes113 = {
+    id: string;
+    type: string;
+    position?: ({
+        x: number;
+        y: number;
+    }) | (null) | undefined;
+    next?: Array<string> | undefined;
+    data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
+    definitionId: "update_client";
+    kind: "action";
+    configVersion?: (number) | (null) | undefined;
+    config: CrmWorkspaceTemplatesApplyInputConfig23;
+};
+export type CrmWorkspaceTemplatesApplyInputNodes114 = {
+    id: string;
+    type: string;
+    position?: ({
+        x: number;
+        y: number;
+    }) | (null) | undefined;
+    next?: Array<string> | undefined;
+    data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
+    definitionId: "path_parent";
+    kind: "path";
+    configVersion?: (number) | (null) | undefined;
+    config: {
+        branches: Array<{
+            id: string;
+            name?: (string) | (null) | undefined;
+            targetNodeId?: (string) | (null) | undefined;
+            conditions?: (Array<CrmWorkspaceTemplatesApplyInputConditions>) | (null) | undefined;
+            logicOperator?: (("and") | ("or")) | (null) | undefined;
+        }>;
+        name?: string | undefined;
+    };
+};
+export type CrmWorkspaceTemplatesApplyInputNodes115 = {
+    id: string;
+    type: string;
+    position?: ({
+        x: number;
+        y: number;
+    }) | (null) | undefined;
+    next?: Array<string> | undefined;
+    data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
+    definitionId: "path_child";
+    kind: "path";
+    configVersion?: (number) | (null) | undefined;
+    config: {
+        name?: (string) | (null) | undefined;
+        labelLetter?: (string) | (null) | undefined;
+        conditions?: (Array<CrmWorkspaceTemplatesApplyInputConditions>) | (null) | undefined;
+        logicOperator?: (("and") | ("or")) | (null) | undefined;
+    };
+};
+export type CrmWorkspaceTemplatesApplyInputNodes116 = {
+    id: string;
+    type: string;
+    position?: ({
+        x: number;
+        y: number;
+    }) | (null) | undefined;
+    next?: Array<string> | undefined;
+    data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
+    definitionId: "http_request";
     kind: "action";
     configVersion?: (number) | (null) | undefined;
     config: CrmWorkspaceTemplatesApplyInputConfig24;
 };
-export type CrmWorkspaceTemplatesApplyInputNodes111 = {
+export type CrmWorkspaceTemplatesApplyInputNodes117 = {
+    id: string;
+    type: string;
+    position?: ({
+        x: number;
+        y: number;
+    }) | (null) | undefined;
+    next?: Array<string> | undefined;
+    data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
+    definitionId: "send_email";
+    kind: "action";
+    configVersion?: (number) | (null) | undefined;
+    config: CrmWorkspaceTemplatesApplyInputConfig25;
+};
+export type CrmWorkspaceTemplatesApplyInputNodes118 = {
     id: string;
     type: string;
     position?: ({
@@ -3527,9 +3796,9 @@ export type CrmWorkspaceTemplatesApplyInputNodes111 = {
     definitionId: "if_condition";
     kind: "filter";
     configVersion?: (number) | (null) | undefined;
-    config: CrmWorkspaceTemplatesApplyInputConfig25;
+    config: CrmWorkspaceTemplatesApplyInputConfig26;
 };
-export type CrmWorkspaceTemplatesApplyInputNodes112 = {
+export type CrmWorkspaceTemplatesApplyInputNodes119 = {
     id: string;
     type: string;
     position?: ({
@@ -3541,7 +3810,7 @@ export type CrmWorkspaceTemplatesApplyInputNodes112 = {
     definitionId: "call_external_tool";
     kind: "action";
     configVersion?: (number) | (null) | undefined;
-    config: CrmWorkspaceTemplatesApplyInputConfig26;
+    config: CrmWorkspaceTemplatesApplyInputConfig27;
 };
 export type CrmWorkspaceTemplatesApplyInputNodes12 = {
     id: string;
@@ -3587,10 +3856,11 @@ export type CrmWorkspaceTemplatesApplyInputNodes14 = {
     }) | (null) | undefined;
     next?: Array<string> | undefined;
     data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
-    definitionId: "client_owner_changed";
+    definitionId: "client_lifecycle_event";
     kind: "trigger";
     configVersion?: (number) | (null) | undefined;
     config: {
+        eventName?: (string) | (null) | undefined;
         name?: string | undefined;
     };
 };
@@ -3603,7 +3873,7 @@ export type CrmWorkspaceTemplatesApplyInputNodes15 = {
     }) | (null) | undefined;
     next?: Array<string> | undefined;
     data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
-    definitionId: "client_status_changed";
+    definitionId: "client_owner_changed";
     kind: "trigger";
     configVersion?: (number) | (null) | undefined;
     config: {
@@ -3619,7 +3889,7 @@ export type CrmWorkspaceTemplatesApplyInputNodes16 = {
     }) | (null) | undefined;
     next?: Array<string> | undefined;
     data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
-    definitionId: "client_updated";
+    definitionId: "client_status_changed";
     kind: "trigger";
     configVersion?: (number) | (null) | undefined;
     config: {
@@ -3627,6 +3897,22 @@ export type CrmWorkspaceTemplatesApplyInputNodes16 = {
     };
 };
 export type CrmWorkspaceTemplatesApplyInputNodes17 = {
+    id: string;
+    type: string;
+    position?: ({
+        x: number;
+        y: number;
+    }) | (null) | undefined;
+    next?: Array<string> | undefined;
+    data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
+    definitionId: "client_updated";
+    kind: "trigger";
+    configVersion?: (number) | (null) | undefined;
+    config: {
+        name?: string | undefined;
+    };
+};
+export type CrmWorkspaceTemplatesApplyInputNodes18 = {
     id: string;
     type: string;
     position?: ({
@@ -3644,22 +3930,6 @@ export type CrmWorkspaceTemplatesApplyInputNodes17 = {
         name?: string | undefined;
     };
 };
-export type CrmWorkspaceTemplatesApplyInputNodes18 = {
-    id: string;
-    type: string;
-    position?: ({
-        x: number;
-        y: number;
-    }) | (null) | undefined;
-    next?: Array<string> | undefined;
-    data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
-    definitionId: "contract_cancelled";
-    kind: "trigger";
-    configVersion?: (number) | (null) | undefined;
-    config: {
-        name?: string | undefined;
-    };
-};
 export type CrmWorkspaceTemplatesApplyInputNodes19 = {
     id: string;
     type: string;
@@ -3669,7 +3939,7 @@ export type CrmWorkspaceTemplatesApplyInputNodes19 = {
     }) | (null) | undefined;
     next?: Array<string> | undefined;
     data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
-    definitionId: "contract_opened";
+    definitionId: "contract_cancelled";
     kind: "trigger";
     configVersion?: (number) | (null) | undefined;
     config: {
@@ -3701,7 +3971,7 @@ export type CrmWorkspaceTemplatesApplyInputNodes20 = {
     }) | (null) | undefined;
     next?: Array<string> | undefined;
     data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
-    definitionId: "contract_sent";
+    definitionId: "contract_opened";
     kind: "trigger";
     configVersion?: (number) | (null) | undefined;
     config: {
@@ -3717,7 +3987,7 @@ export type CrmWorkspaceTemplatesApplyInputNodes21 = {
     }) | (null) | undefined;
     next?: Array<string> | undefined;
     data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
-    definitionId: "contract_signed";
+    definitionId: "contract_sent";
     kind: "trigger";
     configVersion?: (number) | (null) | undefined;
     config: {
@@ -3733,7 +4003,7 @@ export type CrmWorkspaceTemplatesApplyInputNodes22 = {
     }) | (null) | undefined;
     next?: Array<string> | undefined;
     data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
-    definitionId: "contract_viewed";
+    definitionId: "contract_signed";
     kind: "trigger";
     configVersion?: (number) | (null) | undefined;
     config: {
@@ -3749,7 +4019,7 @@ export type CrmWorkspaceTemplatesApplyInputNodes23 = {
     }) | (null) | undefined;
     next?: Array<string> | undefined;
     data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
-    definitionId: "deal_created";
+    definitionId: "contract_viewed";
     kind: "trigger";
     configVersion?: (number) | (null) | undefined;
     config: {
@@ -3757,6 +4027,22 @@ export type CrmWorkspaceTemplatesApplyInputNodes23 = {
     };
 };
 export type CrmWorkspaceTemplatesApplyInputNodes24 = {
+    id: string;
+    type: string;
+    position?: ({
+        x: number;
+        y: number;
+    }) | (null) | undefined;
+    next?: Array<string> | undefined;
+    data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
+    definitionId: "deal_created";
+    kind: "trigger";
+    configVersion?: (number) | (null) | undefined;
+    config: {
+        name?: string | undefined;
+    };
+};
+export type CrmWorkspaceTemplatesApplyInputNodes25 = {
     id: string;
     type: string;
     position?: ({
@@ -3773,7 +4059,7 @@ export type CrmWorkspaceTemplatesApplyInputNodes24 = {
         name?: string | undefined;
     };
 };
-export type CrmWorkspaceTemplatesApplyInputNodes25 = {
+export type CrmWorkspaceTemplatesApplyInputNodes26 = {
     id: string;
     type: string;
     position?: ({
@@ -3792,7 +4078,7 @@ export type CrmWorkspaceTemplatesApplyInputNodes25 = {
         name?: string | undefined;
     };
 };
-export type CrmWorkspaceTemplatesApplyInputNodes26 = {
+export type CrmWorkspaceTemplatesApplyInputNodes27 = {
     id: string;
     type: string;
     position?: ({
@@ -3808,7 +4094,7 @@ export type CrmWorkspaceTemplatesApplyInputNodes26 = {
         name?: string | undefined;
     };
 };
-export type CrmWorkspaceTemplatesApplyInputNodes27 = {
+export type CrmWorkspaceTemplatesApplyInputNodes28 = {
     id: string;
     type: string;
     position?: ({
@@ -3826,22 +4112,6 @@ export type CrmWorkspaceTemplatesApplyInputNodes27 = {
         name?: string | undefined;
     };
 };
-export type CrmWorkspaceTemplatesApplyInputNodes28 = {
-    id: string;
-    type: string;
-    position?: ({
-        x: number;
-        y: number;
-    }) | (null) | undefined;
-    next?: Array<string> | undefined;
-    data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
-    definitionId: "email_opened";
-    kind: "trigger";
-    configVersion?: (number) | (null) | undefined;
-    config: {
-        name?: string | undefined;
-    };
-};
 export type CrmWorkspaceTemplatesApplyInputNodes29 = {
     id: string;
     type: string;
@@ -3851,7 +4121,7 @@ export type CrmWorkspaceTemplatesApplyInputNodes29 = {
     }) | (null) | undefined;
     next?: Array<string> | undefined;
     data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
-    definitionId: "follow_up_completed";
+    definitionId: "email_opened";
     kind: "trigger";
     configVersion?: (number) | (null) | undefined;
     config: {
@@ -3883,7 +4153,7 @@ export type CrmWorkspaceTemplatesApplyInputNodes30 = {
     }) | (null) | undefined;
     next?: Array<string> | undefined;
     data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
-    definitionId: "follow_up_overdue";
+    definitionId: "follow_up_completed";
     kind: "trigger";
     configVersion?: (number) | (null) | undefined;
     config: {
@@ -3891,6 +4161,22 @@ export type CrmWorkspaceTemplatesApplyInputNodes30 = {
     };
 };
 export type CrmWorkspaceTemplatesApplyInputNodes31 = {
+    id: string;
+    type: string;
+    position?: ({
+        x: number;
+        y: number;
+    }) | (null) | undefined;
+    next?: Array<string> | undefined;
+    data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
+    definitionId: "follow_up_overdue";
+    kind: "trigger";
+    configVersion?: (number) | (null) | undefined;
+    config: {
+        name?: string | undefined;
+    };
+};
+export type CrmWorkspaceTemplatesApplyInputNodes32 = {
     id: string;
     type: string;
     position?: ({
@@ -3907,7 +4193,7 @@ export type CrmWorkspaceTemplatesApplyInputNodes31 = {
         name?: string | undefined;
     };
 };
-export type CrmWorkspaceTemplatesApplyInputNodes32 = {
+export type CrmWorkspaceTemplatesApplyInputNodes33 = {
     id: string;
     type: string;
     position?: ({
@@ -3923,7 +4209,7 @@ export type CrmWorkspaceTemplatesApplyInputNodes32 = {
         name?: string | undefined;
     };
 };
-export type CrmWorkspaceTemplatesApplyInputNodes33 = {
+export type CrmWorkspaceTemplatesApplyInputNodes34 = {
     id: string;
     type: string;
     position?: ({
@@ -3939,7 +4225,7 @@ export type CrmWorkspaceTemplatesApplyInputNodes33 = {
         name?: string | undefined;
     };
 };
-export type CrmWorkspaceTemplatesApplyInputNodes34 = {
+export type CrmWorkspaceTemplatesApplyInputNodes35 = {
     id: string;
     type: string;
     position?: ({
@@ -3955,7 +4241,7 @@ export type CrmWorkspaceTemplatesApplyInputNodes34 = {
         name?: string | undefined;
     };
 };
-export type CrmWorkspaceTemplatesApplyInputNodes35 = {
+export type CrmWorkspaceTemplatesApplyInputNodes36 = {
     id: string;
     type: string;
     position?: ({
@@ -3972,7 +4258,7 @@ export type CrmWorkspaceTemplatesApplyInputNodes35 = {
         name?: string | undefined;
     };
 };
-export type CrmWorkspaceTemplatesApplyInputNodes36 = {
+export type CrmWorkspaceTemplatesApplyInputNodes37 = {
     id: string;
     type: string;
     position?: ({
@@ -3988,7 +4274,7 @@ export type CrmWorkspaceTemplatesApplyInputNodes36 = {
         name?: string | undefined;
     };
 };
-export type CrmWorkspaceTemplatesApplyInputNodes37 = {
+export type CrmWorkspaceTemplatesApplyInputNodes38 = {
     id: string;
     type: string;
     position?: ({
@@ -4004,22 +4290,6 @@ export type CrmWorkspaceTemplatesApplyInputNodes37 = {
         name?: string | undefined;
     };
 };
-export type CrmWorkspaceTemplatesApplyInputNodes38 = {
-    id: string;
-    type: string;
-    position?: ({
-        x: number;
-        y: number;
-    }) | (null) | undefined;
-    next?: Array<string> | undefined;
-    data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
-    definitionId: "invoice_overdue";
-    kind: "trigger";
-    configVersion?: (number) | (null) | undefined;
-    config: {
-        name?: string | undefined;
-    };
-};
 export type CrmWorkspaceTemplatesApplyInputNodes39 = {
     id: string;
     type: string;
@@ -4029,7 +4299,7 @@ export type CrmWorkspaceTemplatesApplyInputNodes39 = {
     }) | (null) | undefined;
     next?: Array<string> | undefined;
     data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
-    definitionId: "meeting_booked";
+    definitionId: "invoice_overdue";
     kind: "trigger";
     configVersion?: (number) | (null) | undefined;
     config: {
@@ -4061,7 +4331,7 @@ export type CrmWorkspaceTemplatesApplyInputNodes40 = {
     }) | (null) | undefined;
     next?: Array<string> | undefined;
     data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
-    definitionId: "meeting_cancelled_by_guest";
+    definitionId: "meeting_booked";
     kind: "trigger";
     configVersion?: (number) | (null) | undefined;
     config: {
@@ -4077,7 +4347,7 @@ export type CrmWorkspaceTemplatesApplyInputNodes41 = {
     }) | (null) | undefined;
     next?: Array<string> | undefined;
     data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
-    definitionId: "meeting_cancelled_by_host";
+    definitionId: "meeting_cancelled_by_guest";
     kind: "trigger";
     configVersion?: (number) | (null) | undefined;
     config: {
@@ -4093,7 +4363,7 @@ export type CrmWorkspaceTemplatesApplyInputNodes42 = {
     }) | (null) | undefined;
     next?: Array<string> | undefined;
     data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
-    definitionId: "meeting_completed";
+    definitionId: "meeting_cancelled_by_host";
     kind: "trigger";
     configVersion?: (number) | (null) | undefined;
     config: {
@@ -4109,7 +4379,7 @@ export type CrmWorkspaceTemplatesApplyInputNodes43 = {
     }) | (null) | undefined;
     next?: Array<string> | undefined;
     data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
-    definitionId: "meeting_no_show";
+    definitionId: "meeting_completed";
     kind: "trigger";
     configVersion?: (number) | (null) | undefined;
     config: {
@@ -4117,6 +4387,22 @@ export type CrmWorkspaceTemplatesApplyInputNodes43 = {
     };
 };
 export type CrmWorkspaceTemplatesApplyInputNodes44 = {
+    id: string;
+    type: string;
+    position?: ({
+        x: number;
+        y: number;
+    }) | (null) | undefined;
+    next?: Array<string> | undefined;
+    data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
+    definitionId: "meeting_no_show";
+    kind: "trigger";
+    configVersion?: (number) | (null) | undefined;
+    config: {
+        name?: string | undefined;
+    };
+};
+export type CrmWorkspaceTemplatesApplyInputNodes45 = {
     id: string;
     type: string;
     position?: ({
@@ -4135,7 +4421,7 @@ export type CrmWorkspaceTemplatesApplyInputNodes44 = {
         name?: string | undefined;
     };
 };
-export type CrmWorkspaceTemplatesApplyInputNodes45 = {
+export type CrmWorkspaceTemplatesApplyInputNodes46 = {
     id: string;
     type: string;
     position?: ({
@@ -4151,7 +4437,7 @@ export type CrmWorkspaceTemplatesApplyInputNodes45 = {
         name?: string | undefined;
     };
 };
-export type CrmWorkspaceTemplatesApplyInputNodes46 = {
+export type CrmWorkspaceTemplatesApplyInputNodes47 = {
     id: string;
     type: string;
     position?: ({
@@ -4167,7 +4453,7 @@ export type CrmWorkspaceTemplatesApplyInputNodes46 = {
         name?: string | undefined;
     };
 };
-export type CrmWorkspaceTemplatesApplyInputNodes47 = {
+export type CrmWorkspaceTemplatesApplyInputNodes48 = {
     id: string;
     type: string;
     position?: ({
@@ -4183,22 +4469,6 @@ export type CrmWorkspaceTemplatesApplyInputNodes47 = {
         name?: string | undefined;
     };
 };
-export type CrmWorkspaceTemplatesApplyInputNodes48 = {
-    id: string;
-    type: string;
-    position?: ({
-        x: number;
-        y: number;
-    }) | (null) | undefined;
-    next?: Array<string> | undefined;
-    data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
-    definitionId: "offer_declined";
-    kind: "trigger";
-    configVersion?: (number) | (null) | undefined;
-    config: {
-        name?: string | undefined;
-    };
-};
 export type CrmWorkspaceTemplatesApplyInputNodes49 = {
     id: string;
     type: string;
@@ -4208,7 +4478,7 @@ export type CrmWorkspaceTemplatesApplyInputNodes49 = {
     }) | (null) | undefined;
     next?: Array<string> | undefined;
     data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
-    definitionId: "offer_expired";
+    definitionId: "offer_declined";
     kind: "trigger";
     configVersion?: (number) | (null) | undefined;
     config: {
@@ -4240,7 +4510,7 @@ export type CrmWorkspaceTemplatesApplyInputNodes50 = {
     }) | (null) | undefined;
     next?: Array<string> | undefined;
     data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
-    definitionId: "offer_finalized";
+    definitionId: "offer_expired";
     kind: "trigger";
     configVersion?: (number) | (null) | undefined;
     config: {
@@ -4256,7 +4526,7 @@ export type CrmWorkspaceTemplatesApplyInputNodes51 = {
     }) | (null) | undefined;
     next?: Array<string> | undefined;
     data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
-    definitionId: "offer_sent";
+    definitionId: "offer_finalized";
     kind: "trigger";
     configVersion?: (number) | (null) | undefined;
     config: {
@@ -4272,7 +4542,7 @@ export type CrmWorkspaceTemplatesApplyInputNodes52 = {
     }) | (null) | undefined;
     next?: Array<string> | undefined;
     data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
-    definitionId: "offer_viewed";
+    definitionId: "offer_sent";
     kind: "trigger";
     configVersion?: (number) | (null) | undefined;
     config: {
@@ -4288,7 +4558,7 @@ export type CrmWorkspaceTemplatesApplyInputNodes53 = {
     }) | (null) | undefined;
     next?: Array<string> | undefined;
     data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
-    definitionId: "outreach_lead_status_changed";
+    definitionId: "offer_viewed";
     kind: "trigger";
     configVersion?: (number) | (null) | undefined;
     config: {
@@ -4304,7 +4574,7 @@ export type CrmWorkspaceTemplatesApplyInputNodes54 = {
     }) | (null) | undefined;
     next?: Array<string> | undefined;
     data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
-    definitionId: "outreach_video_viewed";
+    definitionId: "outreach_lead_status_changed";
     kind: "trigger";
     configVersion?: (number) | (null) | undefined;
     config: {
@@ -4320,7 +4590,7 @@ export type CrmWorkspaceTemplatesApplyInputNodes55 = {
     }) | (null) | undefined;
     next?: Array<string> | undefined;
     data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
-    definitionId: "payment_failed";
+    definitionId: "outreach_video_viewed";
     kind: "trigger";
     configVersion?: (number) | (null) | undefined;
     config: {
@@ -4336,7 +4606,7 @@ export type CrmWorkspaceTemplatesApplyInputNodes56 = {
     }) | (null) | undefined;
     next?: Array<string> | undefined;
     data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
-    definitionId: "payment_method_updated";
+    definitionId: "payment_failed";
     kind: "trigger";
     configVersion?: (number) | (null) | undefined;
     config: {
@@ -4344,6 +4614,22 @@ export type CrmWorkspaceTemplatesApplyInputNodes56 = {
     };
 };
 export type CrmWorkspaceTemplatesApplyInputNodes57 = {
+    id: string;
+    type: string;
+    position?: ({
+        x: number;
+        y: number;
+    }) | (null) | undefined;
+    next?: Array<string> | undefined;
+    data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
+    definitionId: "payment_method_updated";
+    kind: "trigger";
+    configVersion?: (number) | (null) | undefined;
+    config: {
+        name?: string | undefined;
+    };
+};
+export type CrmWorkspaceTemplatesApplyInputNodes58 = {
     id: string;
     type: string;
     position?: ({
@@ -4360,22 +4646,6 @@ export type CrmWorkspaceTemplatesApplyInputNodes57 = {
         name?: string | undefined;
     };
 };
-export type CrmWorkspaceTemplatesApplyInputNodes58 = {
-    id: string;
-    type: string;
-    position?: ({
-        x: number;
-        y: number;
-    }) | (null) | undefined;
-    next?: Array<string> | undefined;
-    data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
-    definitionId: "payment_refunded";
-    kind: "trigger";
-    configVersion?: (number) | (null) | undefined;
-    config: {
-        name?: string | undefined;
-    };
-};
 export type CrmWorkspaceTemplatesApplyInputNodes59 = {
     id: string;
     type: string;
@@ -4385,7 +4655,7 @@ export type CrmWorkspaceTemplatesApplyInputNodes59 = {
     }) | (null) | undefined;
     next?: Array<string> | undefined;
     data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
-    definitionId: "payment_upcoming";
+    definitionId: "payment_refunded";
     kind: "trigger";
     configVersion?: (number) | (null) | undefined;
     config: {
@@ -4417,7 +4687,7 @@ export type CrmWorkspaceTemplatesApplyInputNodes60 = {
     }) | (null) | undefined;
     next?: Array<string> | undefined;
     data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
-    definitionId: "plan_cancelled";
+    definitionId: "payment_upcoming";
     kind: "trigger";
     configVersion?: (number) | (null) | undefined;
     config: {
@@ -4433,7 +4703,7 @@ export type CrmWorkspaceTemplatesApplyInputNodes61 = {
     }) | (null) | undefined;
     next?: Array<string> | undefined;
     data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
-    definitionId: "plan_completed";
+    definitionId: "plan_cancelled";
     kind: "trigger";
     configVersion?: (number) | (null) | undefined;
     config: {
@@ -4449,7 +4719,7 @@ export type CrmWorkspaceTemplatesApplyInputNodes62 = {
     }) | (null) | undefined;
     next?: Array<string> | undefined;
     data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
-    definitionId: "plan_created";
+    definitionId: "plan_completed";
     kind: "trigger";
     configVersion?: (number) | (null) | undefined;
     config: {
@@ -4465,7 +4735,7 @@ export type CrmWorkspaceTemplatesApplyInputNodes63 = {
     }) | (null) | undefined;
     next?: Array<string> | undefined;
     data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
-    definitionId: "plan_revised";
+    definitionId: "plan_created";
     kind: "trigger";
     configVersion?: (number) | (null) | undefined;
     config: {
@@ -4473,6 +4743,22 @@ export type CrmWorkspaceTemplatesApplyInputNodes63 = {
     };
 };
 export type CrmWorkspaceTemplatesApplyInputNodes64 = {
+    id: string;
+    type: string;
+    position?: ({
+        x: number;
+        y: number;
+    }) | (null) | undefined;
+    next?: Array<string> | undefined;
+    data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
+    definitionId: "plan_revised";
+    kind: "trigger";
+    configVersion?: (number) | (null) | undefined;
+    config: {
+        name?: string | undefined;
+    };
+};
+export type CrmWorkspaceTemplatesApplyInputNodes65 = {
     id: string;
     type: string;
     position?: ({
@@ -4490,7 +4776,7 @@ export type CrmWorkspaceTemplatesApplyInputNodes64 = {
         name?: string | undefined;
     };
 };
-export type CrmWorkspaceTemplatesApplyInputNodes65 = {
+export type CrmWorkspaceTemplatesApplyInputNodes66 = {
     id: string;
     type: string;
     position?: ({
@@ -4508,7 +4794,7 @@ export type CrmWorkspaceTemplatesApplyInputNodes65 = {
         name?: string | undefined;
     };
 };
-export type CrmWorkspaceTemplatesApplyInputNodes66 = {
+export type CrmWorkspaceTemplatesApplyInputNodes67 = {
     id: string;
     type: string;
     position?: ({
@@ -4524,7 +4810,7 @@ export type CrmWorkspaceTemplatesApplyInputNodes66 = {
         name?: string | undefined;
     };
 };
-export type CrmWorkspaceTemplatesApplyInputNodes67 = {
+export type CrmWorkspaceTemplatesApplyInputNodes68 = {
     id: string;
     type: string;
     position?: ({
@@ -4541,7 +4827,7 @@ export type CrmWorkspaceTemplatesApplyInputNodes67 = {
         name?: string | undefined;
     };
 };
-export type CrmWorkspaceTemplatesApplyInputNodes68 = {
+export type CrmWorkspaceTemplatesApplyInputNodes69 = {
     id: string;
     type: string;
     position?: ({
@@ -4555,22 +4841,6 @@ export type CrmWorkspaceTemplatesApplyInputNodes68 = {
     configVersion?: (number) | (null) | undefined;
     config: {
         tagId?: (string) | (null) | undefined;
-        name?: string | undefined;
-    };
-};
-export type CrmWorkspaceTemplatesApplyInputNodes69 = {
-    id: string;
-    type: string;
-    position?: ({
-        x: number;
-        y: number;
-    }) | (null) | undefined;
-    next?: Array<string> | undefined;
-    data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
-    definitionId: "webinar_attendance_finalized";
-    kind: "trigger";
-    configVersion?: (number) | (null) | undefined;
-    config: {
         name?: string | undefined;
     };
 };
@@ -4600,10 +4870,13 @@ export type CrmWorkspaceTemplatesApplyInputNodes70 = {
     }) | (null) | undefined;
     next?: Array<string> | undefined;
     data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
-    definitionId: "webinar_attendee_joined";
+    definitionId: "video_share_watch_milestone_reached";
     kind: "trigger";
     configVersion?: (number) | (null) | undefined;
     config: {
+        milestone?: (("25") | ("50") | ("75") | ("100")) | (null) | undefined;
+        hostedVideoId?: (string) | (null) | undefined;
+        emailCampaignId?: (string) | (null) | undefined;
         name?: string | undefined;
     };
 };
@@ -4616,7 +4889,7 @@ export type CrmWorkspaceTemplatesApplyInputNodes71 = {
     }) | (null) | undefined;
     next?: Array<string> | undefined;
     data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
-    definitionId: "webinar_chat_message_sent";
+    definitionId: "webinar_attendance_finalized";
     kind: "trigger";
     configVersion?: (number) | (null) | undefined;
     config: {
@@ -4632,7 +4905,7 @@ export type CrmWorkspaceTemplatesApplyInputNodes72 = {
     }) | (null) | undefined;
     next?: Array<string> | undefined;
     data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
-    definitionId: "webinar_offer_clicked";
+    definitionId: "webinar_attendee_joined";
     kind: "trigger";
     configVersion?: (number) | (null) | undefined;
     config: {
@@ -4648,7 +4921,7 @@ export type CrmWorkspaceTemplatesApplyInputNodes73 = {
     }) | (null) | undefined;
     next?: Array<string> | undefined;
     data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
-    definitionId: "webinar_offer_purchased";
+    definitionId: "webinar_chat_message_sent";
     kind: "trigger";
     configVersion?: (number) | (null) | undefined;
     config: {
@@ -4656,6 +4929,70 @@ export type CrmWorkspaceTemplatesApplyInputNodes73 = {
     };
 };
 export type CrmWorkspaceTemplatesApplyInputNodes74 = {
+    id: string;
+    type: string;
+    position?: ({
+        x: number;
+        y: number;
+    }) | (null) | undefined;
+    next?: Array<string> | undefined;
+    data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
+    definitionId: "webinar_offer_clicked";
+    kind: "trigger";
+    configVersion?: (number) | (null) | undefined;
+    config: {
+        name?: string | undefined;
+    };
+};
+export type CrmWorkspaceTemplatesApplyInputNodes75 = {
+    id: string;
+    type: string;
+    position?: ({
+        x: number;
+        y: number;
+    }) | (null) | undefined;
+    next?: Array<string> | undefined;
+    data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
+    definitionId: "webinar_offer_purchased";
+    kind: "trigger";
+    configVersion?: (number) | (null) | undefined;
+    config: {
+        name?: string | undefined;
+    };
+};
+export type CrmWorkspaceTemplatesApplyInputNodes76 = {
+    id: string;
+    type: string;
+    position?: ({
+        x: number;
+        y: number;
+    }) | (null) | undefined;
+    next?: Array<string> | undefined;
+    data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
+    definitionId: "webinar_replay_published";
+    kind: "trigger";
+    configVersion?: (number) | (null) | undefined;
+    config: {
+        name?: string | undefined;
+    };
+};
+export type CrmWorkspaceTemplatesApplyInputNodes77 = {
+    id: string;
+    type: string;
+    position?: ({
+        x: number;
+        y: number;
+    }) | (null) | undefined;
+    next?: Array<string> | undefined;
+    data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
+    definitionId: "webinar_replay_registered";
+    kind: "trigger";
+    configVersion?: (number) | (null) | undefined;
+    config: {
+        name?: string | undefined;
+    };
+};
+export type CrmWorkspaceTemplatesApplyInputNodes78 = {
     id: string;
     type: string;
     position?: ({
@@ -4672,7 +5009,7 @@ export type CrmWorkspaceTemplatesApplyInputNodes74 = {
         name?: string | undefined;
     };
 };
-export type CrmWorkspaceTemplatesApplyInputNodes75 = {
+export type CrmWorkspaceTemplatesApplyInputNodes79 = {
     id: string;
     type: string;
     position?: ({
@@ -4687,76 +5024,6 @@ export type CrmWorkspaceTemplatesApplyInputNodes75 = {
     config: {
         clientId?: (ApiClientId) | (null) | undefined;
         tags: Array<string>;
-        name?: string | undefined;
-    };
-};
-export type CrmWorkspaceTemplatesApplyInputNodes76 = {
-    id: string;
-    type: string;
-    position?: ({
-        x: number;
-        y: number;
-    }) | (null) | undefined;
-    next?: Array<string> | undefined;
-    data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
-    definitionId: "assign_client_owner";
-    kind: "action";
-    configVersion?: (number) | (null) | undefined;
-    config: {
-        clientId?: (ApiClientId) | (null) | undefined;
-        ownerUserId: string;
-        name?: string | undefined;
-    };
-};
-export type CrmWorkspaceTemplatesApplyInputNodes77 = {
-    id: string;
-    type: string;
-    position?: ({
-        x: number;
-        y: number;
-    }) | (null) | undefined;
-    next?: Array<string> | undefined;
-    data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
-    definitionId: "change_client_status";
-    kind: "action";
-    configVersion?: (number) | (null) | undefined;
-    config: {
-        newStatus: string;
-        clientId?: (ApiClientId) | (null) | undefined;
-        name?: string | undefined;
-    };
-};
-export type CrmWorkspaceTemplatesApplyInputNodes78 = {
-    id: string;
-    type: string;
-    position?: ({
-        x: number;
-        y: number;
-    }) | (null) | undefined;
-    next?: Array<string> | undefined;
-    data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
-    definitionId: "complete_follow_up";
-    kind: "action";
-    configVersion?: (number) | (null) | undefined;
-    config: {
-        clientId: ApiClientId;
-        name?: string | undefined;
-    };
-};
-export type CrmWorkspaceTemplatesApplyInputNodes79 = {
-    id: string;
-    type: string;
-    position?: ({
-        x: number;
-        y: number;
-    }) | (null) | undefined;
-    next?: Array<string> | undefined;
-    data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
-    definitionId: "delete_client";
-    kind: "action";
-    configVersion?: (number) | (null) | undefined;
-    config: {
-        clientId: ApiClientId;
         name?: string | undefined;
     };
 };
@@ -4786,6 +5053,96 @@ export type CrmWorkspaceTemplatesApplyInputNodes80 = {
     }) | (null) | undefined;
     next?: Array<string> | undefined;
     data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
+    definitionId: "assign_client_owner";
+    kind: "action";
+    configVersion?: (number) | (null) | undefined;
+    config: {
+        clientId?: (ApiClientId) | (null) | undefined;
+        ownerUserId: string;
+        name?: string | undefined;
+    };
+};
+export type CrmWorkspaceTemplatesApplyInputNodes81 = {
+    id: string;
+    type: string;
+    position?: ({
+        x: number;
+        y: number;
+    }) | (null) | undefined;
+    next?: Array<string> | undefined;
+    data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
+    definitionId: "change_client_status";
+    kind: "action";
+    configVersion?: (number) | (null) | undefined;
+    config: {
+        newStatus: string;
+        clientId?: (ApiClientId) | (null) | undefined;
+        name?: string | undefined;
+    };
+};
+export type CrmWorkspaceTemplatesApplyInputNodes82 = {
+    id: string;
+    type: string;
+    position?: ({
+        x: number;
+        y: number;
+    }) | (null) | undefined;
+    next?: Array<string> | undefined;
+    data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
+    definitionId: "complete_follow_up";
+    kind: "action";
+    configVersion?: (number) | (null) | undefined;
+    config: {
+        clientId: ApiClientId;
+        name?: string | undefined;
+    };
+};
+export type CrmWorkspaceTemplatesApplyInputNodes83 = {
+    id: string;
+    type: string;
+    position?: ({
+        x: number;
+        y: number;
+    }) | (null) | undefined;
+    next?: Array<string> | undefined;
+    data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
+    definitionId: "delete_client";
+    kind: "action";
+    configVersion?: (number) | (null) | undefined;
+    config: {
+        clientId: ApiClientId;
+        name?: string | undefined;
+    };
+};
+export type CrmWorkspaceTemplatesApplyInputNodes84 = {
+    id: string;
+    type: string;
+    position?: ({
+        x: number;
+        y: number;
+    }) | (null) | undefined;
+    next?: Array<string> | undefined;
+    data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
+    definitionId: "enroll_in_sales_cadence";
+    kind: "action";
+    configVersion?: (number) | (null) | undefined;
+    config: {
+        cadenceId: string;
+        clientId: ApiClientId;
+        ownerUserId?: (string) | (null) | undefined;
+        skipIfAlreadyEnrolled?: (boolean) | (null) | undefined;
+        name?: string | undefined;
+    };
+};
+export type CrmWorkspaceTemplatesApplyInputNodes85 = {
+    id: string;
+    type: string;
+    position?: ({
+        x: number;
+        y: number;
+    }) | (null) | undefined;
+    next?: Array<string> | undefined;
+    data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
     definitionId: "enroll_in_sequence";
     kind: "action";
     configVersion?: (number) | (null) | undefined;
@@ -4795,7 +5152,7 @@ export type CrmWorkspaceTemplatesApplyInputNodes80 = {
         name?: string | undefined;
     };
 };
-export type CrmWorkspaceTemplatesApplyInputNodes81 = {
+export type CrmWorkspaceTemplatesApplyInputNodes86 = {
     id: string;
     type: string;
     position?: ({
@@ -4813,7 +5170,7 @@ export type CrmWorkspaceTemplatesApplyInputNodes81 = {
         name?: string | undefined;
     };
 };
-export type CrmWorkspaceTemplatesApplyInputNodes82 = {
+export type CrmWorkspaceTemplatesApplyInputNodes87 = {
     id: string;
     type: string;
     position?: ({
@@ -4831,7 +5188,25 @@ export type CrmWorkspaceTemplatesApplyInputNodes82 = {
         name?: string | undefined;
     };
 };
-export type CrmWorkspaceTemplatesApplyInputNodes83 = {
+export type CrmWorkspaceTemplatesApplyInputNodes88 = {
+    id: string;
+    type: string;
+    position?: ({
+        x: number;
+        y: number;
+    }) | (null) | undefined;
+    next?: Array<string> | undefined;
+    data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
+    definitionId: "stop_sales_cadence";
+    kind: "action";
+    configVersion?: (number) | (null) | undefined;
+    config: {
+        clientId: ApiClientId;
+        cadenceId?: (string) | (null) | undefined;
+        name?: string | undefined;
+    };
+};
+export type CrmWorkspaceTemplatesApplyInputNodes89 = {
     id: string;
     type: string;
     position?: ({
@@ -4848,97 +5223,6 @@ export type CrmWorkspaceTemplatesApplyInputNodes83 = {
         sequenceId?: (string) | (null) | undefined;
         name?: string | undefined;
     };
-};
-export type CrmWorkspaceTemplatesApplyInputNodes84 = {
-    id: string;
-    type: string;
-    position?: ({
-        x: number;
-        y: number;
-    }) | (null) | undefined;
-    next?: Array<string> | undefined;
-    data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
-    definitionId: "wait_until";
-    kind: "wait";
-    configVersion?: (number) | (null) | undefined;
-    config: {
-        durationValue: number;
-        unit: ("minutes") | ("hours") | ("days");
-        name?: string | undefined;
-    };
-};
-export type CrmWorkspaceTemplatesApplyInputNodes85 = {
-    id: string;
-    type: string;
-    position?: ({
-        x: number;
-        y: number;
-    }) | (null) | undefined;
-    next?: Array<string> | undefined;
-    data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
-    definitionId: "join";
-    kind: "join";
-    configVersion?: (number) | (null) | undefined;
-    config: {
-        mode?: ("any") | ("all") | undefined;
-        name?: string | undefined;
-    };
-};
-export type CrmWorkspaceTemplatesApplyInputNodes86 = {
-    id: string;
-    type: string;
-    position?: ({
-        x: number;
-        y: number;
-    }) | (null) | undefined;
-    next?: Array<string> | undefined;
-    data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
-    definitionId: "api_poll";
-    kind: "trigger";
-    configVersion?: (number) | (null) | undefined;
-    config: CrmWorkspaceTemplatesApplyInputConfig2;
-};
-export type CrmWorkspaceTemplatesApplyInputNodes87 = {
-    id: string;
-    type: string;
-    position?: ({
-        x: number;
-        y: number;
-    }) | (null) | undefined;
-    next?: Array<string> | undefined;
-    data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
-    definitionId: "ai_generate";
-    kind: "action";
-    configVersion?: (number) | (null) | undefined;
-    config: CrmWorkspaceTemplatesApplyInputConfig3;
-};
-export type CrmWorkspaceTemplatesApplyInputNodes88 = {
-    id: string;
-    type: string;
-    position?: ({
-        x: number;
-        y: number;
-    }) | (null) | undefined;
-    next?: Array<string> | undefined;
-    data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
-    definitionId: "create_client";
-    kind: "action";
-    configVersion?: (number) | (null) | undefined;
-    config: CrmWorkspaceTemplatesApplyInputConfig4;
-};
-export type CrmWorkspaceTemplatesApplyInputNodes89 = {
-    id: string;
-    type: string;
-    position?: ({
-        x: number;
-        y: number;
-    }) | (null) | undefined;
-    next?: Array<string> | undefined;
-    data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
-    definitionId: "create_deal";
-    kind: "action";
-    configVersion?: (number) | (null) | undefined;
-    config: CrmWorkspaceTemplatesApplyInputConfig5;
 };
 export type CrmWorkspaceTemplatesApplyInputNodes9 = {
     id: string;
@@ -4966,12 +5250,103 @@ export type CrmWorkspaceTemplatesApplyInputNodes90 = {
     }) | (null) | undefined;
     next?: Array<string> | undefined;
     data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
+    definitionId: "wait_until";
+    kind: "wait";
+    configVersion?: (number) | (null) | undefined;
+    config: {
+        durationValue: number;
+        unit: ("minutes") | ("hours") | ("days");
+        name?: string | undefined;
+    };
+};
+export type CrmWorkspaceTemplatesApplyInputNodes91 = {
+    id: string;
+    type: string;
+    position?: ({
+        x: number;
+        y: number;
+    }) | (null) | undefined;
+    next?: Array<string> | undefined;
+    data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
+    definitionId: "join";
+    kind: "join";
+    configVersion?: (number) | (null) | undefined;
+    config: {
+        mode?: ("any") | ("all") | undefined;
+        name?: string | undefined;
+    };
+};
+export type CrmWorkspaceTemplatesApplyInputNodes92 = {
+    id: string;
+    type: string;
+    position?: ({
+        x: number;
+        y: number;
+    }) | (null) | undefined;
+    next?: Array<string> | undefined;
+    data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
+    definitionId: "api_poll";
+    kind: "trigger";
+    configVersion?: (number) | (null) | undefined;
+    config: CrmWorkspaceTemplatesApplyInputConfig2;
+};
+export type CrmWorkspaceTemplatesApplyInputNodes93 = {
+    id: string;
+    type: string;
+    position?: ({
+        x: number;
+        y: number;
+    }) | (null) | undefined;
+    next?: Array<string> | undefined;
+    data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
+    definitionId: "ai_generate";
+    kind: "action";
+    configVersion?: (number) | (null) | undefined;
+    config: CrmWorkspaceTemplatesApplyInputConfig3;
+};
+export type CrmWorkspaceTemplatesApplyInputNodes94 = {
+    id: string;
+    type: string;
+    position?: ({
+        x: number;
+        y: number;
+    }) | (null) | undefined;
+    next?: Array<string> | undefined;
+    data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
+    definitionId: "create_client";
+    kind: "action";
+    configVersion?: (number) | (null) | undefined;
+    config: CrmWorkspaceTemplatesApplyInputConfig4;
+};
+export type CrmWorkspaceTemplatesApplyInputNodes95 = {
+    id: string;
+    type: string;
+    position?: ({
+        x: number;
+        y: number;
+    }) | (null) | undefined;
+    next?: Array<string> | undefined;
+    data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
+    definitionId: "create_deal";
+    kind: "action";
+    configVersion?: (number) | (null) | undefined;
+    config: CrmWorkspaceTemplatesApplyInputConfig5;
+};
+export type CrmWorkspaceTemplatesApplyInputNodes96 = {
+    id: string;
+    type: string;
+    position?: ({
+        x: number;
+        y: number;
+    }) | (null) | undefined;
+    next?: Array<string> | undefined;
+    data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
     definitionId: "create_follow_up";
     kind: "action";
     configVersion?: (number) | (null) | undefined;
     config: CrmWorkspaceTemplatesApplyInputConfig6;
 };
-export type CrmWorkspaceTemplatesApplyInputNodes91 = {
+export type CrmWorkspaceTemplatesApplyInputNodes97 = {
     id: string;
     type: string;
     position?: ({
@@ -4985,7 +5360,7 @@ export type CrmWorkspaceTemplatesApplyInputNodes91 = {
     configVersion?: (number) | (null) | undefined;
     config: CrmWorkspaceTemplatesApplyInputConfig7;
 };
-export type CrmWorkspaceTemplatesApplyInputNodes92 = {
+export type CrmWorkspaceTemplatesApplyInputNodes98 = {
     id: string;
     type: string;
     position?: ({
@@ -4999,90 +5374,6 @@ export type CrmWorkspaceTemplatesApplyInputNodes92 = {
     configVersion?: (number) | (null) | undefined;
     config: CrmWorkspaceTemplatesApplyInputConfig8;
 };
-export type CrmWorkspaceTemplatesApplyInputNodes93 = {
-    id: string;
-    type: string;
-    position?: ({
-        x: number;
-        y: number;
-    }) | (null) | undefined;
-    next?: Array<string> | undefined;
-    data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
-    definitionId: "flow_start_run";
-    kind: "action";
-    configVersion?: (number) | (null) | undefined;
-    config: CrmWorkspaceTemplatesApplyInputConfig9;
-};
-export type CrmWorkspaceTemplatesApplyInputNodes94 = {
-    id: string;
-    type: string;
-    position?: ({
-        x: number;
-        y: number;
-    }) | (null) | undefined;
-    next?: Array<string> | undefined;
-    data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
-    definitionId: "learningsuite_add_bundles";
-    kind: "action";
-    configVersion?: (number) | (null) | undefined;
-    config: CrmWorkspaceTemplatesApplyInputConfig10;
-};
-export type CrmWorkspaceTemplatesApplyInputNodes95 = {
-    id: string;
-    type: string;
-    position?: ({
-        x: number;
-        y: number;
-    }) | (null) | undefined;
-    next?: Array<string> | undefined;
-    data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
-    definitionId: "learningsuite_add_courses";
-    kind: "action";
-    configVersion?: (number) | (null) | undefined;
-    config: CrmWorkspaceTemplatesApplyInputConfig11;
-};
-export type CrmWorkspaceTemplatesApplyInputNodes96 = {
-    id: string;
-    type: string;
-    position?: ({
-        x: number;
-        y: number;
-    }) | (null) | undefined;
-    next?: Array<string> | undefined;
-    data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
-    definitionId: "learningsuite_create_member";
-    kind: "action";
-    configVersion?: (number) | (null) | undefined;
-    config: CrmWorkspaceTemplatesApplyInputConfig12;
-};
-export type CrmWorkspaceTemplatesApplyInputNodes97 = {
-    id: string;
-    type: string;
-    position?: ({
-        x: number;
-        y: number;
-    }) | (null) | undefined;
-    next?: Array<string> | undefined;
-    data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
-    definitionId: "learningsuite_get_member_by_email";
-    kind: "action";
-    configVersion?: (number) | (null) | undefined;
-    config: CrmWorkspaceTemplatesApplyInputConfig13;
-};
-export type CrmWorkspaceTemplatesApplyInputNodes98 = {
-    id: string;
-    type: string;
-    position?: ({
-        x: number;
-        y: number;
-    }) | (null) | undefined;
-    next?: Array<string> | undefined;
-    data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
-    definitionId: "learningsuite_give_hub_access";
-    kind: "action";
-    configVersion?: (number) | (null) | undefined;
-    config: CrmWorkspaceTemplatesApplyInputConfig14;
-};
 export type CrmWorkspaceTemplatesApplyInputNodes99 = {
     id: string;
     type: string;
@@ -5092,10 +5383,10 @@ export type CrmWorkspaceTemplatesApplyInputNodes99 = {
     }) | (null) | undefined;
     next?: Array<string> | undefined;
     data?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined;
-    definitionId: "mark_deal_outcome";
+    definitionId: "enqueue_power_dialer";
     kind: "action";
     configVersion?: (number) | (null) | undefined;
-    config: CrmWorkspaceTemplatesApplyInputConfig15;
+    config: CrmWorkspaceTemplatesApplyInputConfig9;
 };
 export type CrmWorkspaceTemplatesApplyInputParameters = {
     pointer: string;
@@ -5240,7 +5531,7 @@ export type CrmWorkspaceTemplatesExportOutputAutomations = {
     }) | (null);
 };
 export type CrmWorkspaceTemplatesExportOutputColumns = {
-    field: (("name") | ("email") | ("firstName") | ("lastName") | ("phoneNumber") | ("status") | ("source") | ("birthDate") | ("company") | ("vatId") | ("buyerReference") | ("recommender") | ("createdAt") | ("updatedAt") | ("lastActivityAt") | ("nextFollowUpAt") | ("lastEngagedAt") | ("engagementStatus") | ("utm_source") | ("utm_medium") | ("utm_campaign") | ("utm_term") | ("utm_content") | ("owner") | ("tags")) | (string);
+    field: (("name") | ("email") | ("firstName") | ("lastName") | ("phoneNumber") | ("status") | ("source") | ("birthDate") | ("company") | ("vatId") | ("buyerReference") | ("recommender") | ("createdAt") | ("updatedAt") | ("lastActivityAt") | ("nextFollowUpAt") | ("lastEngagedAt") | ("engagementStatus") | ("totalScore") | ("utm_source") | ("utm_medium") | ("utm_campaign") | ("utm_term") | ("utm_content") | ("owner") | ("tags")) | (string);
     width: (number) | (null);
     order: number;
 };
@@ -5284,6 +5575,45 @@ export type CrmWorkspaceTemplatesExportOutputConfig = {
     required: boolean;
 };
 export type CrmWorkspaceTemplatesExportOutputConfig10 = {
+    email: Array<({
+        type: "text";
+        content: string;
+    }) | ({
+        type: "variable";
+        id: string;
+        content: (string) | (null);
+        label: (string) | (null);
+        dataType: (string) | (null);
+        entity: (string) | (null);
+        iconName: (string) | (null);
+    })>;
+    firstName: Array<({
+        type: "text";
+        content: string;
+    }) | ({
+        type: "variable";
+        id: string;
+        content: (string) | (null);
+        label: (string) | (null);
+        dataType: (string) | (null);
+        entity: (string) | (null);
+        iconName: (string) | (null);
+    })>;
+    lastName: Array<({
+        type: "text";
+        content: string;
+    }) | ({
+        type: "variable";
+        id: string;
+        content: (string) | (null);
+        label: (string) | (null);
+        dataType: (string) | (null);
+        entity: (string) | (null);
+        iconName: (string) | (null);
+    })>;
+    name?: string | undefined;
+};
+export type CrmWorkspaceTemplatesExportOutputConfig11 = {
     hubIds: Array<string>;
     memberId: Array<({
         type: "text";
@@ -5311,7 +5641,7 @@ export type CrmWorkspaceTemplatesExportOutputConfig10 = {
     })>;
     name?: string | undefined;
 };
-export type CrmWorkspaceTemplatesExportOutputConfig11 = {
+export type CrmWorkspaceTemplatesExportOutputConfig12 = {
     dealId: Array<({
         type: "text";
         content: string;
@@ -5352,7 +5682,7 @@ export type CrmWorkspaceTemplatesExportOutputConfig11 = {
     })>;
     name?: string | undefined;
 };
-export type CrmWorkspaceTemplatesExportOutputConfig12 = {
+export type CrmWorkspaceTemplatesExportOutputConfig13 = {
     dealId: Array<({
         type: "text";
         content: string;
@@ -5392,7 +5722,7 @@ export type CrmWorkspaceTemplatesExportOutputConfig12 = {
     pipelineId: (string) | (null);
     name?: string | undefined;
 };
-export type CrmWorkspaceTemplatesExportOutputConfig13 = {
+export type CrmWorkspaceTemplatesExportOutputConfig14 = {
     productId: string;
     templateId: string;
     clientId: ApiClientId;
@@ -5416,7 +5746,7 @@ export type CrmWorkspaceTemplatesExportOutputConfig13 = {
     amountGross: number;
     name?: string | undefined;
 };
-export type CrmWorkspaceTemplatesExportOutputConfig14 = {
+export type CrmWorkspaceTemplatesExportOutputConfig15 = {
     recipientUserIds: Array<string>;
     title: Array<({
         type: "text";
@@ -5449,7 +5779,7 @@ export type CrmWorkspaceTemplatesExportOutputConfig14 = {
     channels: Array<("in_app") | ("push")>;
     name?: string | undefined;
 };
-export type CrmWorkspaceTemplatesExportOutputConfig15 = {
+export type CrmWorkspaceTemplatesExportOutputConfig16 = {
     mode: ("template") | ("draft");
     templateOfferId: (string) | (null);
     title: Array<({
@@ -5479,7 +5809,7 @@ export type CrmWorkspaceTemplatesExportOutputConfig15 = {
     })>;
     name?: string | undefined;
 };
-export type CrmWorkspaceTemplatesExportOutputConfig16 = {
+export type CrmWorkspaceTemplatesExportOutputConfig17 = {
     recipientLogic: string;
     recipientStaticPhone: Array<({
         type: "text";
@@ -5510,7 +5840,7 @@ export type CrmWorkspaceTemplatesExportOutputConfig16 = {
     providerAccountId: (string) | (null);
     name?: string | undefined;
 };
-export type CrmWorkspaceTemplatesExportOutputConfig17 = {
+export type CrmWorkspaceTemplatesExportOutputConfig18 = {
     templateName: (string) | (null);
     templateLanguage: (string) | (null);
     messageType: (string) | (null);
@@ -5568,7 +5898,7 @@ export type CrmWorkspaceTemplatesExportOutputConfig17 = {
     providerAccountId: (string) | (null);
     name?: string | undefined;
 };
-export type CrmWorkspaceTemplatesExportOutputConfig18 = {
+export type CrmWorkspaceTemplatesExportOutputConfig19 = {
     clientId: (ApiClientId) | (null);
     firstName: Array<({
         type: "text";
@@ -5633,22 +5963,6 @@ export type CrmWorkspaceTemplatesExportOutputConfig18 = {
     status: (string) | (null);
     name?: string | undefined;
 };
-export type CrmWorkspaceTemplatesExportOutputConfig19 = {
-    tool: (CrmWorkspaceTemplatesExportOutputTool) | (null);
-    arguments: (Record<string, Array<({
-        type: "text";
-        content: string;
-    }) | ({
-        type: "variable";
-        id: string;
-        content: (string) | (null);
-        label: (string) | (null);
-        dataType: (string) | (null);
-        entity: (string) | (null);
-        iconName: (string) | (null);
-    })>>) | (null);
-    name?: string | undefined;
-};
 export type CrmWorkspaceTemplatesExportOutputConfig2 = {
     prompt: Array<({
         type: "text";
@@ -5680,6 +5994,22 @@ export type CrmWorkspaceTemplatesExportOutputConfig2 = {
     name?: string | undefined;
 };
 export type CrmWorkspaceTemplatesExportOutputConfig20 = {
+    tool: (CrmWorkspaceTemplatesExportOutputTool) | (null);
+    arguments: (Record<string, Array<({
+        type: "text";
+        content: string;
+    }) | ({
+        type: "variable";
+        id: string;
+        content: (string) | (null);
+        label: (string) | (null);
+        dataType: (string) | (null);
+        entity: (string) | (null);
+        iconName: (string) | (null);
+    })>>) | (null);
+    name?: string | undefined;
+};
+export type CrmWorkspaceTemplatesExportOutputConfig21 = {
     url: Array<({
         type: "text";
         content: string;
@@ -5765,7 +6095,7 @@ export type CrmWorkspaceTemplatesExportOutputConfig20 = {
     retryOnStatus: Array<number>;
     name?: string | undefined;
 };
-export type CrmWorkspaceTemplatesExportOutputConfig21 = {
+export type CrmWorkspaceTemplatesExportOutputConfig22 = {
     recipientInput: Array<({
         type: "text";
         content: string;
@@ -5961,6 +6291,7 @@ export type CrmWorkspaceTemplatesExportOutputConfig5 = {
         entity: (string) | (null);
         iconName: (string) | (null);
     })>;
+    visibility: (("private") | ("assigned") | ("global")) | (null);
     name?: string | undefined;
 };
 export type CrmWorkspaceTemplatesExportOutputConfig6 = {
@@ -5988,6 +6319,24 @@ export type CrmWorkspaceTemplatesExportOutputConfig6 = {
     name?: string | undefined;
 };
 export type CrmWorkspaceTemplatesExportOutputConfig7 = {
+    clientId: ApiClientId;
+    reason: Array<({
+        type: "text";
+        content: string;
+    }) | ({
+        type: "variable";
+        id: string;
+        content: (string) | (null);
+        label: (string) | (null);
+        dataType: (string) | (null);
+        entity: (string) | (null);
+        iconName: (string) | (null);
+    })>;
+    priority: (("low") | ("normal") | ("high")) | (null);
+    assignedUserId: (string) | (null);
+    name?: string | undefined;
+};
+export type CrmWorkspaceTemplatesExportOutputConfig8 = {
     bundleIds: Array<string>;
     memberId: Array<({
         type: "text";
@@ -6015,7 +6364,7 @@ export type CrmWorkspaceTemplatesExportOutputConfig7 = {
     })>;
     name?: string | undefined;
 };
-export type CrmWorkspaceTemplatesExportOutputConfig8 = {
+export type CrmWorkspaceTemplatesExportOutputConfig9 = {
     courseIds: Array<string>;
     memberId: Array<({
         type: "text";
@@ -6030,45 +6379,6 @@ export type CrmWorkspaceTemplatesExportOutputConfig8 = {
         iconName: (string) | (null);
     })>;
     memberEmail: Array<({
-        type: "text";
-        content: string;
-    }) | ({
-        type: "variable";
-        id: string;
-        content: (string) | (null);
-        label: (string) | (null);
-        dataType: (string) | (null);
-        entity: (string) | (null);
-        iconName: (string) | (null);
-    })>;
-    name?: string | undefined;
-};
-export type CrmWorkspaceTemplatesExportOutputConfig9 = {
-    email: Array<({
-        type: "text";
-        content: string;
-    }) | ({
-        type: "variable";
-        id: string;
-        content: (string) | (null);
-        label: (string) | (null);
-        dataType: (string) | (null);
-        entity: (string) | (null);
-        iconName: (string) | (null);
-    })>;
-    firstName: Array<({
-        type: "text";
-        content: string;
-    }) | ({
-        type: "variable";
-        id: string;
-        content: (string) | (null);
-        label: (string) | (null);
-        dataType: (string) | (null);
-        entity: (string) | (null);
-        iconName: (string) | (null);
-    })>;
-    lastName: Array<({
         type: "text";
         content: string;
     }) | ({
@@ -6109,7 +6419,7 @@ export type CrmWorkspaceTemplatesExportOutputExpected = {
 };
 export type CrmWorkspaceTemplatesExportOutputFilters = {
     id: (string) | (null);
-    field: (("name") | ("email") | ("firstName") | ("lastName") | ("phoneNumber") | ("status") | ("source") | ("birthDate") | ("company") | ("vatId") | ("buyerReference") | ("recommender") | ("createdAt") | ("updatedAt") | ("lastActivityAt") | ("nextFollowUpAt") | ("lastEngagedAt") | ("engagementStatus") | ("utm_source") | ("utm_medium") | ("utm_campaign") | ("utm_term") | ("utm_content") | ("owner") | ("tags")) | (string);
+    field: (("name") | ("email") | ("firstName") | ("lastName") | ("phoneNumber") | ("status") | ("source") | ("birthDate") | ("company") | ("vatId") | ("buyerReference") | ("recommender") | ("createdAt") | ("updatedAt") | ("lastActivityAt") | ("nextFollowUpAt") | ("lastEngagedAt") | ("engagementStatus") | ("totalScore") | ("utm_source") | ("utm_medium") | ("utm_campaign") | ("utm_term") | ("utm_content") | ("owner") | ("tags")) | (string);
     operator: ("equals") | ("not_equals") | ("contains") | ("not_contains") | ("starts_with") | ("ends_with") | ("is_empty") | ("is_not_empty") | ("in") | ("not_in") | ("after") | ("before") | ("greater_than") | ("less_than");
     value: (string) | (null);
     values: Array<string>;
@@ -6119,7 +6429,7 @@ export type CrmWorkspaceTemplatesExportOutputFilters = {
     disabledReason: (string) | (null);
 };
 export type CrmWorkspaceTemplatesExportOutputGraph = {
-    nodes: Array<(CrmWorkspaceTemplatesExportOutputNodes) | (CrmWorkspaceTemplatesExportOutputNodes2) | (CrmWorkspaceTemplatesExportOutputNodes3) | (CrmWorkspaceTemplatesExportOutputNodes4) | (CrmWorkspaceTemplatesExportOutputNodes5) | (CrmWorkspaceTemplatesExportOutputNodes6) | (CrmWorkspaceTemplatesExportOutputNodes7) | (CrmWorkspaceTemplatesExportOutputNodes8) | (CrmWorkspaceTemplatesExportOutputNodes9) | (CrmWorkspaceTemplatesExportOutputNodes10) | (CrmWorkspaceTemplatesExportOutputNodes11) | (CrmWorkspaceTemplatesExportOutputNodes12) | (CrmWorkspaceTemplatesExportOutputNodes13) | (CrmWorkspaceTemplatesExportOutputNodes14) | (CrmWorkspaceTemplatesExportOutputNodes15) | (CrmWorkspaceTemplatesExportOutputNodes16) | (CrmWorkspaceTemplatesExportOutputNodes17) | (CrmWorkspaceTemplatesExportOutputNodes18) | (CrmWorkspaceTemplatesExportOutputNodes19) | (CrmWorkspaceTemplatesExportOutputNodes20) | (CrmWorkspaceTemplatesExportOutputNodes21) | (CrmWorkspaceTemplatesExportOutputNodes22) | (CrmWorkspaceTemplatesExportOutputNodes23) | (CrmWorkspaceTemplatesExportOutputNodes24) | (CrmWorkspaceTemplatesExportOutputNodes25) | (CrmWorkspaceTemplatesExportOutputNodes26) | (CrmWorkspaceTemplatesExportOutputNodes27) | (CrmWorkspaceTemplatesExportOutputNodes28) | (CrmWorkspaceTemplatesExportOutputNodes29) | (CrmWorkspaceTemplatesExportOutputNodes30) | (CrmWorkspaceTemplatesExportOutputNodes31) | (CrmWorkspaceTemplatesExportOutputNodes32) | (CrmWorkspaceTemplatesExportOutputNodes33) | (CrmWorkspaceTemplatesExportOutputNodes34) | (CrmWorkspaceTemplatesExportOutputNodes35) | (CrmWorkspaceTemplatesExportOutputNodes36) | (CrmWorkspaceTemplatesExportOutputNodes37) | (CrmWorkspaceTemplatesExportOutputNodes38) | (CrmWorkspaceTemplatesExportOutputNodes39) | (CrmWorkspaceTemplatesExportOutputNodes40) | (CrmWorkspaceTemplatesExportOutputNodes41) | (CrmWorkspaceTemplatesExportOutputNodes42) | (CrmWorkspaceTemplatesExportOutputNodes43) | (CrmWorkspaceTemplatesExportOutputNodes44) | (CrmWorkspaceTemplatesExportOutputNodes45) | (CrmWorkspaceTemplatesExportOutputNodes46) | (CrmWorkspaceTemplatesExportOutputNodes47) | (CrmWorkspaceTemplatesExportOutputNodes48) | (CrmWorkspaceTemplatesExportOutputNodes49) | (CrmWorkspaceTemplatesExportOutputNodes50) | (CrmWorkspaceTemplatesExportOutputNodes51) | (CrmWorkspaceTemplatesExportOutputNodes52) | (CrmWorkspaceTemplatesExportOutputNodes53) | (CrmWorkspaceTemplatesExportOutputNodes54) | (CrmWorkspaceTemplatesExportOutputNodes55) | (CrmWorkspaceTemplatesExportOutputNodes56) | (CrmWorkspaceTemplatesExportOutputNodes57) | (CrmWorkspaceTemplatesExportOutputNodes58) | (CrmWorkspaceTemplatesExportOutputNodes59) | (CrmWorkspaceTemplatesExportOutputNodes60) | (CrmWorkspaceTemplatesExportOutputNodes61) | (CrmWorkspaceTemplatesExportOutputNodes62) | (CrmWorkspaceTemplatesExportOutputNodes63) | (CrmWorkspaceTemplatesExportOutputNodes64) | (CrmWorkspaceTemplatesExportOutputNodes65) | (CrmWorkspaceTemplatesExportOutputNodes66) | (CrmWorkspaceTemplatesExportOutputNodes67) | (CrmWorkspaceTemplatesExportOutputNodes68) | (CrmWorkspaceTemplatesExportOutputNodes69) | (CrmWorkspaceTemplatesExportOutputNodes70) | (CrmWorkspaceTemplatesExportOutputNodes71) | (CrmWorkspaceTemplatesExportOutputNodes72) | (CrmWorkspaceTemplatesExportOutputNodes73) | (CrmWorkspaceTemplatesExportOutputNodes74) | (CrmWorkspaceTemplatesExportOutputNodes75) | (CrmWorkspaceTemplatesExportOutputNodes76) | (CrmWorkspaceTemplatesExportOutputNodes90) | (CrmWorkspaceTemplatesExportOutputNodes77) | (CrmWorkspaceTemplatesExportOutputNodes110) | (CrmWorkspaceTemplatesExportOutputNodes78) | (CrmWorkspaceTemplatesExportOutputNodes79) | (CrmWorkspaceTemplatesExportOutputNodes91) | (CrmWorkspaceTemplatesExportOutputNodes92) | (CrmWorkspaceTemplatesExportOutputNodes93) | (CrmWorkspaceTemplatesExportOutputNodes94) | (CrmWorkspaceTemplatesExportOutputNodes80) | (CrmWorkspaceTemplatesExportOutputNodes81) | (CrmWorkspaceTemplatesExportOutputNodes82) | (CrmWorkspaceTemplatesExportOutputNodes83) | (CrmWorkspaceTemplatesExportOutputNodes111) | (CrmWorkspaceTemplatesExportOutputNodes95) | (CrmWorkspaceTemplatesExportOutputNodes96) | (CrmWorkspaceTemplatesExportOutputNodes97) | (CrmWorkspaceTemplatesExportOutputNodes84) | (CrmWorkspaceTemplatesExportOutputNodes98) | (CrmWorkspaceTemplatesExportOutputNodes99) | (CrmWorkspaceTemplatesExportOutputNodes100) | (CrmWorkspaceTemplatesExportOutputNodes85) | (CrmWorkspaceTemplatesExportOutputNodes86) | (CrmWorkspaceTemplatesExportOutputNodes101) | (CrmWorkspaceTemplatesExportOutputNodes112) | (CrmWorkspaceTemplatesExportOutputNodes102) | (CrmWorkspaceTemplatesExportOutputNodes103) | (CrmWorkspaceTemplatesExportOutputNodes104) | (CrmWorkspaceTemplatesExportOutputNodes105) | (CrmWorkspaceTemplatesExportOutputNodes87) | (CrmWorkspaceTemplatesExportOutputNodes106) | (CrmWorkspaceTemplatesExportOutputNodes107) | (CrmWorkspaceTemplatesExportOutputNodes88) | (CrmWorkspaceTemplatesExportOutputNodes89) | (CrmWorkspaceTemplatesExportOutputNodes108) | (CrmWorkspaceTemplatesExportOutputNodes109)>;
+    nodes: Array<(CrmWorkspaceTemplatesExportOutputNodes) | (CrmWorkspaceTemplatesExportOutputNodes2) | (CrmWorkspaceTemplatesExportOutputNodes3) | (CrmWorkspaceTemplatesExportOutputNodes4) | (CrmWorkspaceTemplatesExportOutputNodes5) | (CrmWorkspaceTemplatesExportOutputNodes6) | (CrmWorkspaceTemplatesExportOutputNodes7) | (CrmWorkspaceTemplatesExportOutputNodes8) | (CrmWorkspaceTemplatesExportOutputNodes9) | (CrmWorkspaceTemplatesExportOutputNodes10) | (CrmWorkspaceTemplatesExportOutputNodes11) | (CrmWorkspaceTemplatesExportOutputNodes12) | (CrmWorkspaceTemplatesExportOutputNodes13) | (CrmWorkspaceTemplatesExportOutputNodes14) | (CrmWorkspaceTemplatesExportOutputNodes15) | (CrmWorkspaceTemplatesExportOutputNodes16) | (CrmWorkspaceTemplatesExportOutputNodes17) | (CrmWorkspaceTemplatesExportOutputNodes18) | (CrmWorkspaceTemplatesExportOutputNodes19) | (CrmWorkspaceTemplatesExportOutputNodes20) | (CrmWorkspaceTemplatesExportOutputNodes21) | (CrmWorkspaceTemplatesExportOutputNodes22) | (CrmWorkspaceTemplatesExportOutputNodes23) | (CrmWorkspaceTemplatesExportOutputNodes24) | (CrmWorkspaceTemplatesExportOutputNodes25) | (CrmWorkspaceTemplatesExportOutputNodes26) | (CrmWorkspaceTemplatesExportOutputNodes27) | (CrmWorkspaceTemplatesExportOutputNodes28) | (CrmWorkspaceTemplatesExportOutputNodes29) | (CrmWorkspaceTemplatesExportOutputNodes30) | (CrmWorkspaceTemplatesExportOutputNodes31) | (CrmWorkspaceTemplatesExportOutputNodes32) | (CrmWorkspaceTemplatesExportOutputNodes33) | (CrmWorkspaceTemplatesExportOutputNodes34) | (CrmWorkspaceTemplatesExportOutputNodes35) | (CrmWorkspaceTemplatesExportOutputNodes36) | (CrmWorkspaceTemplatesExportOutputNodes37) | (CrmWorkspaceTemplatesExportOutputNodes38) | (CrmWorkspaceTemplatesExportOutputNodes39) | (CrmWorkspaceTemplatesExportOutputNodes40) | (CrmWorkspaceTemplatesExportOutputNodes41) | (CrmWorkspaceTemplatesExportOutputNodes42) | (CrmWorkspaceTemplatesExportOutputNodes43) | (CrmWorkspaceTemplatesExportOutputNodes44) | (CrmWorkspaceTemplatesExportOutputNodes45) | (CrmWorkspaceTemplatesExportOutputNodes46) | (CrmWorkspaceTemplatesExportOutputNodes47) | (CrmWorkspaceTemplatesExportOutputNodes48) | (CrmWorkspaceTemplatesExportOutputNodes49) | (CrmWorkspaceTemplatesExportOutputNodes50) | (CrmWorkspaceTemplatesExportOutputNodes51) | (CrmWorkspaceTemplatesExportOutputNodes52) | (CrmWorkspaceTemplatesExportOutputNodes53) | (CrmWorkspaceTemplatesExportOutputNodes54) | (CrmWorkspaceTemplatesExportOutputNodes55) | (CrmWorkspaceTemplatesExportOutputNodes56) | (CrmWorkspaceTemplatesExportOutputNodes57) | (CrmWorkspaceTemplatesExportOutputNodes58) | (CrmWorkspaceTemplatesExportOutputNodes59) | (CrmWorkspaceTemplatesExportOutputNodes60) | (CrmWorkspaceTemplatesExportOutputNodes61) | (CrmWorkspaceTemplatesExportOutputNodes62) | (CrmWorkspaceTemplatesExportOutputNodes63) | (CrmWorkspaceTemplatesExportOutputNodes64) | (CrmWorkspaceTemplatesExportOutputNodes65) | (CrmWorkspaceTemplatesExportOutputNodes66) | (CrmWorkspaceTemplatesExportOutputNodes67) | (CrmWorkspaceTemplatesExportOutputNodes68) | (CrmWorkspaceTemplatesExportOutputNodes69) | (CrmWorkspaceTemplatesExportOutputNodes70) | (CrmWorkspaceTemplatesExportOutputNodes71) | (CrmWorkspaceTemplatesExportOutputNodes72) | (CrmWorkspaceTemplatesExportOutputNodes73) | (CrmWorkspaceTemplatesExportOutputNodes74) | (CrmWorkspaceTemplatesExportOutputNodes75) | (CrmWorkspaceTemplatesExportOutputNodes76) | (CrmWorkspaceTemplatesExportOutputNodes77) | (CrmWorkspaceTemplatesExportOutputNodes78) | (CrmWorkspaceTemplatesExportOutputNodes79) | (CrmWorkspaceTemplatesExportOutputNodes80) | (CrmWorkspaceTemplatesExportOutputNodes96) | (CrmWorkspaceTemplatesExportOutputNodes81) | (CrmWorkspaceTemplatesExportOutputNodes117) | (CrmWorkspaceTemplatesExportOutputNodes82) | (CrmWorkspaceTemplatesExportOutputNodes83) | (CrmWorkspaceTemplatesExportOutputNodes97) | (CrmWorkspaceTemplatesExportOutputNodes98) | (CrmWorkspaceTemplatesExportOutputNodes99) | (CrmWorkspaceTemplatesExportOutputNodes100) | (CrmWorkspaceTemplatesExportOutputNodes84) | (CrmWorkspaceTemplatesExportOutputNodes85) | (CrmWorkspaceTemplatesExportOutputNodes101) | (CrmWorkspaceTemplatesExportOutputNodes86) | (CrmWorkspaceTemplatesExportOutputNodes87) | (CrmWorkspaceTemplatesExportOutputNodes88) | (CrmWorkspaceTemplatesExportOutputNodes118) | (CrmWorkspaceTemplatesExportOutputNodes102) | (CrmWorkspaceTemplatesExportOutputNodes103) | (CrmWorkspaceTemplatesExportOutputNodes104) | (CrmWorkspaceTemplatesExportOutputNodes89) | (CrmWorkspaceTemplatesExportOutputNodes105) | (CrmWorkspaceTemplatesExportOutputNodes106) | (CrmWorkspaceTemplatesExportOutputNodes107) | (CrmWorkspaceTemplatesExportOutputNodes90) | (CrmWorkspaceTemplatesExportOutputNodes91) | (CrmWorkspaceTemplatesExportOutputNodes108) | (CrmWorkspaceTemplatesExportOutputNodes119) | (CrmWorkspaceTemplatesExportOutputNodes109) | (CrmWorkspaceTemplatesExportOutputNodes110) | (CrmWorkspaceTemplatesExportOutputNodes111) | (CrmWorkspaceTemplatesExportOutputNodes112) | (CrmWorkspaceTemplatesExportOutputNodes92) | (CrmWorkspaceTemplatesExportOutputNodes93) | (CrmWorkspaceTemplatesExportOutputNodes113) | (CrmWorkspaceTemplatesExportOutputNodes114) | (CrmWorkspaceTemplatesExportOutputNodes94) | (CrmWorkspaceTemplatesExportOutputNodes95) | (CrmWorkspaceTemplatesExportOutputNodes115) | (CrmWorkspaceTemplatesExportOutputNodes116)>;
     edges: Array<CrmWorkspaceTemplatesExportOutputEdges>;
 };
 export type CrmWorkspaceTemplatesExportOutputHeaders = {
@@ -6190,12 +6500,110 @@ export type CrmWorkspaceTemplatesExportOutputNodes100 = {
     }) | (null);
     next: Array<string>;
     data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
-    definitionId: "move_deal_stage";
+    definitionId: "create_invoice";
+    kind: "action";
+    configVersion: (number) | (null);
+    config: CrmWorkspaceTemplatesExportOutputConfig6;
+};
+export type CrmWorkspaceTemplatesExportOutputNodes101 = {
+    id: string;
+    type: string;
+    position: ({
+        x: number;
+        y: number;
+    }) | (null);
+    next: Array<string>;
+    data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
+    definitionId: "enqueue_power_dialer";
+    kind: "action";
+    configVersion: (number) | (null);
+    config: CrmWorkspaceTemplatesExportOutputConfig7;
+};
+export type CrmWorkspaceTemplatesExportOutputNodes102 = {
+    id: string;
+    type: string;
+    position: ({
+        x: number;
+        y: number;
+    }) | (null);
+    next: Array<string>;
+    data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
+    definitionId: "learningsuite_add_bundles";
+    kind: "action";
+    configVersion: (number) | (null);
+    config: CrmWorkspaceTemplatesExportOutputConfig8;
+};
+export type CrmWorkspaceTemplatesExportOutputNodes103 = {
+    id: string;
+    type: string;
+    position: ({
+        x: number;
+        y: number;
+    }) | (null);
+    next: Array<string>;
+    data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
+    definitionId: "learningsuite_add_courses";
+    kind: "action";
+    configVersion: (number) | (null);
+    config: CrmWorkspaceTemplatesExportOutputConfig9;
+};
+export type CrmWorkspaceTemplatesExportOutputNodes104 = {
+    id: string;
+    type: string;
+    position: ({
+        x: number;
+        y: number;
+    }) | (null);
+    next: Array<string>;
+    data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
+    definitionId: "learningsuite_create_member";
+    kind: "action";
+    configVersion: (number) | (null);
+    config: CrmWorkspaceTemplatesExportOutputConfig10;
+};
+export type CrmWorkspaceTemplatesExportOutputNodes105 = {
+    id: string;
+    type: string;
+    position: ({
+        x: number;
+        y: number;
+    }) | (null);
+    next: Array<string>;
+    data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
+    definitionId: "learningsuite_give_hub_access";
+    kind: "action";
+    configVersion: (number) | (null);
+    config: CrmWorkspaceTemplatesExportOutputConfig11;
+};
+export type CrmWorkspaceTemplatesExportOutputNodes106 = {
+    id: string;
+    type: string;
+    position: ({
+        x: number;
+        y: number;
+    }) | (null);
+    next: Array<string>;
+    data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
+    definitionId: "mark_deal_outcome";
     kind: "action";
     configVersion: (number) | (null);
     config: CrmWorkspaceTemplatesExportOutputConfig12;
 };
-export type CrmWorkspaceTemplatesExportOutputNodes101 = {
+export type CrmWorkspaceTemplatesExportOutputNodes107 = {
+    id: string;
+    type: string;
+    position: ({
+        x: number;
+        y: number;
+    }) | (null);
+    next: Array<string>;
+    data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
+    definitionId: "move_deal_stage";
+    kind: "action";
+    configVersion: (number) | (null);
+    config: CrmWorkspaceTemplatesExportOutputConfig13;
+};
+export type CrmWorkspaceTemplatesExportOutputNodes108 = {
     id: string;
     type: string;
     position: ({
@@ -6207,9 +6615,9 @@ export type CrmWorkspaceTemplatesExportOutputNodes101 = {
     definitionId: "send_contract";
     kind: "action";
     configVersion: (number) | (null);
-    config: CrmWorkspaceTemplatesExportOutputConfig13;
+    config: CrmWorkspaceTemplatesExportOutputConfig14;
 };
-export type CrmWorkspaceTemplatesExportOutputNodes102 = {
+export type CrmWorkspaceTemplatesExportOutputNodes109 = {
     id: string;
     type: string;
     position: ({
@@ -6221,128 +6629,7 @@ export type CrmWorkspaceTemplatesExportOutputNodes102 = {
     definitionId: "send_notification";
     kind: "action";
     configVersion: (number) | (null);
-    config: CrmWorkspaceTemplatesExportOutputConfig14;
-};
-export type CrmWorkspaceTemplatesExportOutputNodes103 = {
-    id: string;
-    type: string;
-    position: ({
-        x: number;
-        y: number;
-    }) | (null);
-    next: Array<string>;
-    data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
-    definitionId: "send_offer";
-    kind: "action";
-    configVersion: (number) | (null);
     config: CrmWorkspaceTemplatesExportOutputConfig15;
-};
-export type CrmWorkspaceTemplatesExportOutputNodes104 = {
-    id: string;
-    type: string;
-    position: ({
-        x: number;
-        y: number;
-    }) | (null);
-    next: Array<string>;
-    data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
-    definitionId: "send_sms";
-    kind: "action";
-    configVersion: (number) | (null);
-    config: CrmWorkspaceTemplatesExportOutputConfig16;
-};
-export type CrmWorkspaceTemplatesExportOutputNodes105 = {
-    id: string;
-    type: string;
-    position: ({
-        x: number;
-        y: number;
-    }) | (null);
-    next: Array<string>;
-    data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
-    definitionId: "send_whatsapp";
-    kind: "action";
-    configVersion: (number) | (null);
-    config: CrmWorkspaceTemplatesExportOutputConfig17;
-};
-export type CrmWorkspaceTemplatesExportOutputNodes106 = {
-    id: string;
-    type: string;
-    position: ({
-        x: number;
-        y: number;
-    }) | (null);
-    next: Array<string>;
-    data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
-    definitionId: "update_client";
-    kind: "action";
-    configVersion: (number) | (null);
-    config: CrmWorkspaceTemplatesExportOutputConfig18;
-};
-export type CrmWorkspaceTemplatesExportOutputNodes107 = {
-    id: string;
-    type: string;
-    position: ({
-        x: number;
-        y: number;
-    }) | (null);
-    next: Array<string>;
-    data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
-    definitionId: "if_condition";
-    kind: "filter";
-    configVersion: (number) | (null);
-    config: {
-        filterType: ("if_condition") | (null);
-        conditionGroups: Array<{
-            id: (string) | (null);
-            conditions: Array<CrmWorkspaceTemplatesExportOutputConditions>;
-            logicOperator: (("and") | ("or")) | (null);
-        }>;
-        groupLogicOperator: (("and") | ("or")) | (null);
-        name?: string | undefined;
-    };
-};
-export type CrmWorkspaceTemplatesExportOutputNodes108 = {
-    id: string;
-    type: string;
-    position: ({
-        x: number;
-        y: number;
-    }) | (null);
-    next: Array<string>;
-    data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
-    definitionId: "path_parent";
-    kind: "path";
-    configVersion: (number) | (null);
-    config: {
-        branches: Array<{
-            id: string;
-            name: (string) | (null);
-            targetNodeId: (string) | (null);
-            conditions: Array<CrmWorkspaceTemplatesExportOutputConditions>;
-            logicOperator: (("and") | ("or")) | (null);
-        }>;
-        name?: string | undefined;
-    };
-};
-export type CrmWorkspaceTemplatesExportOutputNodes109 = {
-    id: string;
-    type: string;
-    position: ({
-        x: number;
-        y: number;
-    }) | (null);
-    next: Array<string>;
-    data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
-    definitionId: "path_child";
-    kind: "path";
-    configVersion: (number) | (null);
-    config: {
-        name: (string) | (null);
-        labelLetter: (string) | (null);
-        conditions: Array<CrmWorkspaceTemplatesExportOutputConditions>;
-        logicOperator: (("and") | ("or")) | (null);
-    };
 };
 export type CrmWorkspaceTemplatesExportOutputNodes11 = {
     id: string;
@@ -6371,12 +6658,133 @@ export type CrmWorkspaceTemplatesExportOutputNodes110 = {
     }) | (null);
     next: Array<string>;
     data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
-    definitionId: "call_external_tool";
+    definitionId: "send_offer";
+    kind: "action";
+    configVersion: (number) | (null);
+    config: CrmWorkspaceTemplatesExportOutputConfig16;
+};
+export type CrmWorkspaceTemplatesExportOutputNodes111 = {
+    id: string;
+    type: string;
+    position: ({
+        x: number;
+        y: number;
+    }) | (null);
+    next: Array<string>;
+    data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
+    definitionId: "send_sms";
+    kind: "action";
+    configVersion: (number) | (null);
+    config: CrmWorkspaceTemplatesExportOutputConfig17;
+};
+export type CrmWorkspaceTemplatesExportOutputNodes112 = {
+    id: string;
+    type: string;
+    position: ({
+        x: number;
+        y: number;
+    }) | (null);
+    next: Array<string>;
+    data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
+    definitionId: "send_whatsapp";
+    kind: "action";
+    configVersion: (number) | (null);
+    config: CrmWorkspaceTemplatesExportOutputConfig18;
+};
+export type CrmWorkspaceTemplatesExportOutputNodes113 = {
+    id: string;
+    type: string;
+    position: ({
+        x: number;
+        y: number;
+    }) | (null);
+    next: Array<string>;
+    data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
+    definitionId: "update_client";
     kind: "action";
     configVersion: (number) | (null);
     config: CrmWorkspaceTemplatesExportOutputConfig19;
 };
-export type CrmWorkspaceTemplatesExportOutputNodes111 = {
+export type CrmWorkspaceTemplatesExportOutputNodes114 = {
+    id: string;
+    type: string;
+    position: ({
+        x: number;
+        y: number;
+    }) | (null);
+    next: Array<string>;
+    data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
+    definitionId: "if_condition";
+    kind: "filter";
+    configVersion: (number) | (null);
+    config: {
+        filterType: ("if_condition") | (null);
+        conditionGroups: Array<{
+            id: (string) | (null);
+            conditions: Array<CrmWorkspaceTemplatesExportOutputConditions>;
+            logicOperator: (("and") | ("or")) | (null);
+        }>;
+        groupLogicOperator: (("and") | ("or")) | (null);
+        name?: string | undefined;
+    };
+};
+export type CrmWorkspaceTemplatesExportOutputNodes115 = {
+    id: string;
+    type: string;
+    position: ({
+        x: number;
+        y: number;
+    }) | (null);
+    next: Array<string>;
+    data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
+    definitionId: "path_parent";
+    kind: "path";
+    configVersion: (number) | (null);
+    config: {
+        branches: Array<{
+            id: string;
+            name: (string) | (null);
+            targetNodeId: (string) | (null);
+            conditions: Array<CrmWorkspaceTemplatesExportOutputConditions>;
+            logicOperator: (("and") | ("or")) | (null);
+        }>;
+        name?: string | undefined;
+    };
+};
+export type CrmWorkspaceTemplatesExportOutputNodes116 = {
+    id: string;
+    type: string;
+    position: ({
+        x: number;
+        y: number;
+    }) | (null);
+    next: Array<string>;
+    data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
+    definitionId: "path_child";
+    kind: "path";
+    configVersion: (number) | (null);
+    config: {
+        name: (string) | (null);
+        labelLetter: (string) | (null);
+        conditions: Array<CrmWorkspaceTemplatesExportOutputConditions>;
+        logicOperator: (("and") | ("or")) | (null);
+    };
+};
+export type CrmWorkspaceTemplatesExportOutputNodes117 = {
+    id: string;
+    type: string;
+    position: ({
+        x: number;
+        y: number;
+    }) | (null);
+    next: Array<string>;
+    data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
+    definitionId: "call_external_tool";
+    kind: "action";
+    configVersion: (number) | (null);
+    config: CrmWorkspaceTemplatesExportOutputConfig20;
+};
+export type CrmWorkspaceTemplatesExportOutputNodes118 = {
     id: string;
     type: string;
     position: ({
@@ -6388,9 +6796,9 @@ export type CrmWorkspaceTemplatesExportOutputNodes111 = {
     definitionId: "http_request";
     kind: "action";
     configVersion: (number) | (null);
-    config: CrmWorkspaceTemplatesExportOutputConfig20;
+    config: CrmWorkspaceTemplatesExportOutputConfig21;
 };
-export type CrmWorkspaceTemplatesExportOutputNodes112 = {
+export type CrmWorkspaceTemplatesExportOutputNodes119 = {
     id: string;
     type: string;
     position: ({
@@ -6402,7 +6810,7 @@ export type CrmWorkspaceTemplatesExportOutputNodes112 = {
     definitionId: "send_email";
     kind: "action";
     configVersion: (number) | (null);
-    config: CrmWorkspaceTemplatesExportOutputConfig21;
+    config: CrmWorkspaceTemplatesExportOutputConfig22;
 };
 export type CrmWorkspaceTemplatesExportOutputNodes12 = {
     id: string;
@@ -6464,10 +6872,11 @@ export type CrmWorkspaceTemplatesExportOutputNodes15 = {
     }) | (null);
     next: Array<string>;
     data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
-    definitionId: "client_owner_changed";
+    definitionId: "client_lifecycle_event";
     kind: "trigger";
     configVersion: (number) | (null);
     config: {
+        eventName: (string) | (null);
         name?: string | undefined;
     };
 };
@@ -6480,7 +6889,7 @@ export type CrmWorkspaceTemplatesExportOutputNodes16 = {
     }) | (null);
     next: Array<string>;
     data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
-    definitionId: "client_status_changed";
+    definitionId: "client_owner_changed";
     kind: "trigger";
     configVersion: (number) | (null);
     config: {
@@ -6496,7 +6905,7 @@ export type CrmWorkspaceTemplatesExportOutputNodes17 = {
     }) | (null);
     next: Array<string>;
     data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
-    definitionId: "client_updated";
+    definitionId: "client_status_changed";
     kind: "trigger";
     configVersion: (number) | (null);
     config: {
@@ -6512,12 +6921,10 @@ export type CrmWorkspaceTemplatesExportOutputNodes18 = {
     }) | (null);
     next: Array<string>;
     data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
-    definitionId: "contract_anniversary";
+    definitionId: "client_updated";
     kind: "trigger";
     configVersion: (number) | (null);
     config: {
-        daysBefore: number;
-        runTime: string;
         name?: string | undefined;
     };
 };
@@ -6530,10 +6937,12 @@ export type CrmWorkspaceTemplatesExportOutputNodes19 = {
     }) | (null);
     next: Array<string>;
     data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
-    definitionId: "contract_cancelled";
+    definitionId: "contract_anniversary";
     kind: "trigger";
     configVersion: (number) | (null);
     config: {
+        daysBefore: number;
+        runTime: string;
         name?: string | undefined;
     };
 };
@@ -6569,7 +6978,7 @@ export type CrmWorkspaceTemplatesExportOutputNodes20 = {
     }) | (null);
     next: Array<string>;
     data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
-    definitionId: "contract_opened";
+    definitionId: "contract_cancelled";
     kind: "trigger";
     configVersion: (number) | (null);
     config: {
@@ -6585,7 +6994,7 @@ export type CrmWorkspaceTemplatesExportOutputNodes21 = {
     }) | (null);
     next: Array<string>;
     data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
-    definitionId: "contract_sent";
+    definitionId: "contract_opened";
     kind: "trigger";
     configVersion: (number) | (null);
     config: {
@@ -6601,7 +7010,7 @@ export type CrmWorkspaceTemplatesExportOutputNodes22 = {
     }) | (null);
     next: Array<string>;
     data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
-    definitionId: "contract_signed";
+    definitionId: "contract_sent";
     kind: "trigger";
     configVersion: (number) | (null);
     config: {
@@ -6617,7 +7026,7 @@ export type CrmWorkspaceTemplatesExportOutputNodes23 = {
     }) | (null);
     next: Array<string>;
     data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
-    definitionId: "contract_viewed";
+    definitionId: "contract_signed";
     kind: "trigger";
     configVersion: (number) | (null);
     config: {
@@ -6633,7 +7042,7 @@ export type CrmWorkspaceTemplatesExportOutputNodes24 = {
     }) | (null);
     next: Array<string>;
     data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
-    definitionId: "deal_created";
+    definitionId: "contract_viewed";
     kind: "trigger";
     configVersion: (number) | (null);
     config: {
@@ -6641,6 +7050,22 @@ export type CrmWorkspaceTemplatesExportOutputNodes24 = {
     };
 };
 export type CrmWorkspaceTemplatesExportOutputNodes25 = {
+    id: string;
+    type: string;
+    position: ({
+        x: number;
+        y: number;
+    }) | (null);
+    next: Array<string>;
+    data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
+    definitionId: "deal_created";
+    kind: "trigger";
+    configVersion: (number) | (null);
+    config: {
+        name?: string | undefined;
+    };
+};
+export type CrmWorkspaceTemplatesExportOutputNodes26 = {
     id: string;
     type: string;
     position: ({
@@ -6657,7 +7082,7 @@ export type CrmWorkspaceTemplatesExportOutputNodes25 = {
         name?: string | undefined;
     };
 };
-export type CrmWorkspaceTemplatesExportOutputNodes26 = {
+export type CrmWorkspaceTemplatesExportOutputNodes27 = {
     id: string;
     type: string;
     position: ({
@@ -6676,7 +7101,7 @@ export type CrmWorkspaceTemplatesExportOutputNodes26 = {
         name?: string | undefined;
     };
 };
-export type CrmWorkspaceTemplatesExportOutputNodes27 = {
+export type CrmWorkspaceTemplatesExportOutputNodes28 = {
     id: string;
     type: string;
     position: ({
@@ -6692,7 +7117,7 @@ export type CrmWorkspaceTemplatesExportOutputNodes27 = {
         name?: string | undefined;
     };
 };
-export type CrmWorkspaceTemplatesExportOutputNodes28 = {
+export type CrmWorkspaceTemplatesExportOutputNodes29 = {
     id: string;
     type: string;
     position: ({
@@ -6707,22 +7132,6 @@ export type CrmWorkspaceTemplatesExportOutputNodes28 = {
     config: {
         linkUrl: (string) | (null);
         linkUrlMatch: (("contains") | ("equals")) | (null);
-        name?: string | undefined;
-    };
-};
-export type CrmWorkspaceTemplatesExportOutputNodes29 = {
-    id: string;
-    type: string;
-    position: ({
-        x: number;
-        y: number;
-    }) | (null);
-    next: Array<string>;
-    data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
-    definitionId: "email_opened";
-    kind: "trigger";
-    configVersion: (number) | (null);
-    config: {
         name?: string | undefined;
     };
 };
@@ -6751,7 +7160,7 @@ export type CrmWorkspaceTemplatesExportOutputNodes30 = {
     }) | (null);
     next: Array<string>;
     data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
-    definitionId: "follow_up_completed";
+    definitionId: "email_opened";
     kind: "trigger";
     configVersion: (number) | (null);
     config: {
@@ -6767,7 +7176,7 @@ export type CrmWorkspaceTemplatesExportOutputNodes31 = {
     }) | (null);
     next: Array<string>;
     data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
-    definitionId: "follow_up_overdue";
+    definitionId: "follow_up_completed";
     kind: "trigger";
     configVersion: (number) | (null);
     config: {
@@ -6775,6 +7184,22 @@ export type CrmWorkspaceTemplatesExportOutputNodes31 = {
     };
 };
 export type CrmWorkspaceTemplatesExportOutputNodes32 = {
+    id: string;
+    type: string;
+    position: ({
+        x: number;
+        y: number;
+    }) | (null);
+    next: Array<string>;
+    data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
+    definitionId: "follow_up_overdue";
+    kind: "trigger";
+    configVersion: (number) | (null);
+    config: {
+        name?: string | undefined;
+    };
+};
+export type CrmWorkspaceTemplatesExportOutputNodes33 = {
     id: string;
     type: string;
     position: ({
@@ -6791,7 +7216,7 @@ export type CrmWorkspaceTemplatesExportOutputNodes32 = {
         name?: string | undefined;
     };
 };
-export type CrmWorkspaceTemplatesExportOutputNodes33 = {
+export type CrmWorkspaceTemplatesExportOutputNodes34 = {
     id: string;
     type: string;
     position: ({
@@ -6807,7 +7232,7 @@ export type CrmWorkspaceTemplatesExportOutputNodes33 = {
         name?: string | undefined;
     };
 };
-export type CrmWorkspaceTemplatesExportOutputNodes34 = {
+export type CrmWorkspaceTemplatesExportOutputNodes35 = {
     id: string;
     type: string;
     position: ({
@@ -6823,7 +7248,7 @@ export type CrmWorkspaceTemplatesExportOutputNodes34 = {
         name?: string | undefined;
     };
 };
-export type CrmWorkspaceTemplatesExportOutputNodes35 = {
+export type CrmWorkspaceTemplatesExportOutputNodes36 = {
     id: string;
     type: string;
     position: ({
@@ -6839,7 +7264,7 @@ export type CrmWorkspaceTemplatesExportOutputNodes35 = {
         name?: string | undefined;
     };
 };
-export type CrmWorkspaceTemplatesExportOutputNodes36 = {
+export type CrmWorkspaceTemplatesExportOutputNodes37 = {
     id: string;
     type: string;
     position: ({
@@ -6856,7 +7281,7 @@ export type CrmWorkspaceTemplatesExportOutputNodes36 = {
         name?: string | undefined;
     };
 };
-export type CrmWorkspaceTemplatesExportOutputNodes37 = {
+export type CrmWorkspaceTemplatesExportOutputNodes38 = {
     id: string;
     type: string;
     position: ({
@@ -6872,22 +7297,6 @@ export type CrmWorkspaceTemplatesExportOutputNodes37 = {
         name?: string | undefined;
     };
 };
-export type CrmWorkspaceTemplatesExportOutputNodes38 = {
-    id: string;
-    type: string;
-    position: ({
-        x: number;
-        y: number;
-    }) | (null);
-    next: Array<string>;
-    data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
-    definitionId: "incoming_webhook";
-    kind: "trigger";
-    configVersion: (number) | (null);
-    config: {
-        name?: string | undefined;
-    };
-};
 export type CrmWorkspaceTemplatesExportOutputNodes39 = {
     id: string;
     type: string;
@@ -6897,7 +7306,7 @@ export type CrmWorkspaceTemplatesExportOutputNodes39 = {
     }) | (null);
     next: Array<string>;
     data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
-    definitionId: "invoice_overdue";
+    definitionId: "incoming_webhook";
     kind: "trigger";
     configVersion: (number) | (null);
     config: {
@@ -6929,7 +7338,7 @@ export type CrmWorkspaceTemplatesExportOutputNodes40 = {
     }) | (null);
     next: Array<string>;
     data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
-    definitionId: "meeting_booked";
+    definitionId: "invoice_overdue";
     kind: "trigger";
     configVersion: (number) | (null);
     config: {
@@ -6945,7 +7354,7 @@ export type CrmWorkspaceTemplatesExportOutputNodes41 = {
     }) | (null);
     next: Array<string>;
     data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
-    definitionId: "meeting_cancelled_by_guest";
+    definitionId: "meeting_booked";
     kind: "trigger";
     configVersion: (number) | (null);
     config: {
@@ -6961,7 +7370,7 @@ export type CrmWorkspaceTemplatesExportOutputNodes42 = {
     }) | (null);
     next: Array<string>;
     data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
-    definitionId: "meeting_cancelled_by_host";
+    definitionId: "meeting_cancelled_by_guest";
     kind: "trigger";
     configVersion: (number) | (null);
     config: {
@@ -6977,7 +7386,7 @@ export type CrmWorkspaceTemplatesExportOutputNodes43 = {
     }) | (null);
     next: Array<string>;
     data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
-    definitionId: "meeting_completed";
+    definitionId: "meeting_cancelled_by_host";
     kind: "trigger";
     configVersion: (number) | (null);
     config: {
@@ -6993,7 +7402,7 @@ export type CrmWorkspaceTemplatesExportOutputNodes44 = {
     }) | (null);
     next: Array<string>;
     data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
-    definitionId: "meeting_no_show";
+    definitionId: "meeting_completed";
     kind: "trigger";
     configVersion: (number) | (null);
     config: {
@@ -7001,6 +7410,22 @@ export type CrmWorkspaceTemplatesExportOutputNodes44 = {
     };
 };
 export type CrmWorkspaceTemplatesExportOutputNodes45 = {
+    id: string;
+    type: string;
+    position: ({
+        x: number;
+        y: number;
+    }) | (null);
+    next: Array<string>;
+    data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
+    definitionId: "meeting_no_show";
+    kind: "trigger";
+    configVersion: (number) | (null);
+    config: {
+        name?: string | undefined;
+    };
+};
+export type CrmWorkspaceTemplatesExportOutputNodes46 = {
     id: string;
     type: string;
     position: ({
@@ -7019,7 +7444,7 @@ export type CrmWorkspaceTemplatesExportOutputNodes45 = {
         name?: string | undefined;
     };
 };
-export type CrmWorkspaceTemplatesExportOutputNodes46 = {
+export type CrmWorkspaceTemplatesExportOutputNodes47 = {
     id: string;
     type: string;
     position: ({
@@ -7035,7 +7460,7 @@ export type CrmWorkspaceTemplatesExportOutputNodes46 = {
         name?: string | undefined;
     };
 };
-export type CrmWorkspaceTemplatesExportOutputNodes47 = {
+export type CrmWorkspaceTemplatesExportOutputNodes48 = {
     id: string;
     type: string;
     position: ({
@@ -7051,22 +7476,6 @@ export type CrmWorkspaceTemplatesExportOutputNodes47 = {
         name?: string | undefined;
     };
 };
-export type CrmWorkspaceTemplatesExportOutputNodes48 = {
-    id: string;
-    type: string;
-    position: ({
-        x: number;
-        y: number;
-    }) | (null);
-    next: Array<string>;
-    data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
-    definitionId: "offer_accepted";
-    kind: "trigger";
-    configVersion: (number) | (null);
-    config: {
-        name?: string | undefined;
-    };
-};
 export type CrmWorkspaceTemplatesExportOutputNodes49 = {
     id: string;
     type: string;
@@ -7076,7 +7485,7 @@ export type CrmWorkspaceTemplatesExportOutputNodes49 = {
     }) | (null);
     next: Array<string>;
     data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
-    definitionId: "offer_declined";
+    definitionId: "offer_accepted";
     kind: "trigger";
     configVersion: (number) | (null);
     config: {
@@ -7108,7 +7517,7 @@ export type CrmWorkspaceTemplatesExportOutputNodes50 = {
     }) | (null);
     next: Array<string>;
     data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
-    definitionId: "offer_expired";
+    definitionId: "offer_declined";
     kind: "trigger";
     configVersion: (number) | (null);
     config: {
@@ -7124,7 +7533,7 @@ export type CrmWorkspaceTemplatesExportOutputNodes51 = {
     }) | (null);
     next: Array<string>;
     data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
-    definitionId: "offer_finalized";
+    definitionId: "offer_expired";
     kind: "trigger";
     configVersion: (number) | (null);
     config: {
@@ -7140,7 +7549,7 @@ export type CrmWorkspaceTemplatesExportOutputNodes52 = {
     }) | (null);
     next: Array<string>;
     data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
-    definitionId: "offer_sent";
+    definitionId: "offer_finalized";
     kind: "trigger";
     configVersion: (number) | (null);
     config: {
@@ -7156,7 +7565,7 @@ export type CrmWorkspaceTemplatesExportOutputNodes53 = {
     }) | (null);
     next: Array<string>;
     data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
-    definitionId: "offer_viewed";
+    definitionId: "offer_sent";
     kind: "trigger";
     configVersion: (number) | (null);
     config: {
@@ -7172,7 +7581,7 @@ export type CrmWorkspaceTemplatesExportOutputNodes54 = {
     }) | (null);
     next: Array<string>;
     data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
-    definitionId: "outreach_lead_status_changed";
+    definitionId: "offer_viewed";
     kind: "trigger";
     configVersion: (number) | (null);
     config: {
@@ -7188,7 +7597,7 @@ export type CrmWorkspaceTemplatesExportOutputNodes55 = {
     }) | (null);
     next: Array<string>;
     data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
-    definitionId: "outreach_video_viewed";
+    definitionId: "outreach_lead_status_changed";
     kind: "trigger";
     configVersion: (number) | (null);
     config: {
@@ -7204,7 +7613,7 @@ export type CrmWorkspaceTemplatesExportOutputNodes56 = {
     }) | (null);
     next: Array<string>;
     data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
-    definitionId: "payment_failed";
+    definitionId: "outreach_video_viewed";
     kind: "trigger";
     configVersion: (number) | (null);
     config: {
@@ -7220,7 +7629,7 @@ export type CrmWorkspaceTemplatesExportOutputNodes57 = {
     }) | (null);
     next: Array<string>;
     data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
-    definitionId: "payment_method_updated";
+    definitionId: "payment_failed";
     kind: "trigger";
     configVersion: (number) | (null);
     config: {
@@ -7236,11 +7645,10 @@ export type CrmWorkspaceTemplatesExportOutputNodes58 = {
     }) | (null);
     next: Array<string>;
     data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
-    definitionId: "payment_received";
+    definitionId: "payment_method_updated";
     kind: "trigger";
     configVersion: (number) | (null);
     config: {
-        productId: (string) | (null);
         name?: string | undefined;
     };
 };
@@ -7253,10 +7661,11 @@ export type CrmWorkspaceTemplatesExportOutputNodes59 = {
     }) | (null);
     next: Array<string>;
     data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
-    definitionId: "payment_refunded";
+    definitionId: "payment_received";
     kind: "trigger";
     configVersion: (number) | (null);
     config: {
+        productId: (string) | (null);
         name?: string | undefined;
     };
 };
@@ -7285,7 +7694,7 @@ export type CrmWorkspaceTemplatesExportOutputNodes60 = {
     }) | (null);
     next: Array<string>;
     data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
-    definitionId: "payment_upcoming";
+    definitionId: "payment_refunded";
     kind: "trigger";
     configVersion: (number) | (null);
     config: {
@@ -7301,7 +7710,7 @@ export type CrmWorkspaceTemplatesExportOutputNodes61 = {
     }) | (null);
     next: Array<string>;
     data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
-    definitionId: "plan_cancelled";
+    definitionId: "payment_upcoming";
     kind: "trigger";
     configVersion: (number) | (null);
     config: {
@@ -7317,7 +7726,7 @@ export type CrmWorkspaceTemplatesExportOutputNodes62 = {
     }) | (null);
     next: Array<string>;
     data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
-    definitionId: "plan_completed";
+    definitionId: "plan_cancelled";
     kind: "trigger";
     configVersion: (number) | (null);
     config: {
@@ -7333,7 +7742,7 @@ export type CrmWorkspaceTemplatesExportOutputNodes63 = {
     }) | (null);
     next: Array<string>;
     data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
-    definitionId: "plan_created";
+    definitionId: "plan_completed";
     kind: "trigger";
     configVersion: (number) | (null);
     config: {
@@ -7349,7 +7758,7 @@ export type CrmWorkspaceTemplatesExportOutputNodes64 = {
     }) | (null);
     next: Array<string>;
     data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
-    definitionId: "plan_revised";
+    definitionId: "plan_created";
     kind: "trigger";
     configVersion: (number) | (null);
     config: {
@@ -7357,6 +7766,22 @@ export type CrmWorkspaceTemplatesExportOutputNodes64 = {
     };
 };
 export type CrmWorkspaceTemplatesExportOutputNodes65 = {
+    id: string;
+    type: string;
+    position: ({
+        x: number;
+        y: number;
+    }) | (null);
+    next: Array<string>;
+    data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
+    definitionId: "plan_revised";
+    kind: "trigger";
+    configVersion: (number) | (null);
+    config: {
+        name?: string | undefined;
+    };
+};
+export type CrmWorkspaceTemplatesExportOutputNodes66 = {
     id: string;
     type: string;
     position: ({
@@ -7374,7 +7799,7 @@ export type CrmWorkspaceTemplatesExportOutputNodes65 = {
         name?: string | undefined;
     };
 };
-export type CrmWorkspaceTemplatesExportOutputNodes66 = {
+export type CrmWorkspaceTemplatesExportOutputNodes67 = {
     id: string;
     type: string;
     position: ({
@@ -7392,7 +7817,7 @@ export type CrmWorkspaceTemplatesExportOutputNodes66 = {
         name?: string | undefined;
     };
 };
-export type CrmWorkspaceTemplatesExportOutputNodes67 = {
+export type CrmWorkspaceTemplatesExportOutputNodes68 = {
     id: string;
     type: string;
     position: ({
@@ -7408,23 +7833,6 @@ export type CrmWorkspaceTemplatesExportOutputNodes67 = {
         name?: string | undefined;
     };
 };
-export type CrmWorkspaceTemplatesExportOutputNodes68 = {
-    id: string;
-    type: string;
-    position: ({
-        x: number;
-        y: number;
-    }) | (null);
-    next: Array<string>;
-    data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
-    definitionId: "tag_added";
-    kind: "trigger";
-    configVersion: (number) | (null);
-    config: {
-        tagId: (string) | (null);
-        name?: string | undefined;
-    };
-};
 export type CrmWorkspaceTemplatesExportOutputNodes69 = {
     id: string;
     type: string;
@@ -7434,7 +7842,7 @@ export type CrmWorkspaceTemplatesExportOutputNodes69 = {
     }) | (null);
     next: Array<string>;
     data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
-    definitionId: "tag_removed";
+    definitionId: "tag_added";
     kind: "trigger";
     configVersion: (number) | (null);
     config: {
@@ -7467,10 +7875,11 @@ export type CrmWorkspaceTemplatesExportOutputNodes70 = {
     }) | (null);
     next: Array<string>;
     data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
-    definitionId: "webinar_attendance_finalized";
+    definitionId: "tag_removed";
     kind: "trigger";
     configVersion: (number) | (null);
     config: {
+        tagId: (string) | (null);
         name?: string | undefined;
     };
 };
@@ -7483,10 +7892,13 @@ export type CrmWorkspaceTemplatesExportOutputNodes71 = {
     }) | (null);
     next: Array<string>;
     data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
-    definitionId: "webinar_attendee_joined";
+    definitionId: "video_share_watch_milestone_reached";
     kind: "trigger";
     configVersion: (number) | (null);
     config: {
+        milestone: (("25") | ("50") | ("75") | ("100")) | (null);
+        hostedVideoId: (string) | (null);
+        emailCampaignId: (string) | (null);
         name?: string | undefined;
     };
 };
@@ -7499,7 +7911,7 @@ export type CrmWorkspaceTemplatesExportOutputNodes72 = {
     }) | (null);
     next: Array<string>;
     data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
-    definitionId: "webinar_chat_message_sent";
+    definitionId: "webinar_attendance_finalized";
     kind: "trigger";
     configVersion: (number) | (null);
     config: {
@@ -7515,7 +7927,7 @@ export type CrmWorkspaceTemplatesExportOutputNodes73 = {
     }) | (null);
     next: Array<string>;
     data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
-    definitionId: "webinar_offer_clicked";
+    definitionId: "webinar_attendee_joined";
     kind: "trigger";
     configVersion: (number) | (null);
     config: {
@@ -7531,7 +7943,7 @@ export type CrmWorkspaceTemplatesExportOutputNodes74 = {
     }) | (null);
     next: Array<string>;
     data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
-    definitionId: "webinar_offer_purchased";
+    definitionId: "webinar_chat_message_sent";
     kind: "trigger";
     configVersion: (number) | (null);
     config: {
@@ -7547,11 +7959,10 @@ export type CrmWorkspaceTemplatesExportOutputNodes75 = {
     }) | (null);
     next: Array<string>;
     data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
-    definitionId: "webinar_watch_milestone_reached";
+    definitionId: "webinar_offer_clicked";
     kind: "trigger";
     configVersion: (number) | (null);
     config: {
-        milestone: (("25") | ("50") | ("75") | ("100")) | (null);
         name?: string | undefined;
     };
 };
@@ -7564,12 +7975,10 @@ export type CrmWorkspaceTemplatesExportOutputNodes76 = {
     }) | (null);
     next: Array<string>;
     data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
-    definitionId: "add_tag";
-    kind: "action";
+    definitionId: "webinar_offer_purchased";
+    kind: "trigger";
     configVersion: (number) | (null);
     config: {
-        clientId: (ApiClientId) | (null);
-        tags: Array<string>;
         name?: string | undefined;
     };
 };
@@ -7582,12 +7991,10 @@ export type CrmWorkspaceTemplatesExportOutputNodes77 = {
     }) | (null);
     next: Array<string>;
     data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
-    definitionId: "assign_client_owner";
-    kind: "action";
+    definitionId: "webinar_replay_published";
+    kind: "trigger";
     configVersion: (number) | (null);
     config: {
-        clientId: (ApiClientId) | (null);
-        ownerUserId: string;
         name?: string | undefined;
     };
 };
@@ -7600,12 +8007,10 @@ export type CrmWorkspaceTemplatesExportOutputNodes78 = {
     }) | (null);
     next: Array<string>;
     data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
-    definitionId: "change_client_status";
-    kind: "action";
+    definitionId: "webinar_replay_registered";
+    kind: "trigger";
     configVersion: (number) | (null);
     config: {
-        newStatus: string;
-        clientId?: ApiClientId | undefined;
         name?: string | undefined;
     };
 };
@@ -7618,11 +8023,11 @@ export type CrmWorkspaceTemplatesExportOutputNodes79 = {
     }) | (null);
     next: Array<string>;
     data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
-    definitionId: "complete_follow_up";
-    kind: "action";
+    definitionId: "webinar_watch_milestone_reached";
+    kind: "trigger";
     configVersion: (number) | (null);
     config: {
-        clientId: ApiClientId;
+        milestone: (("25") | ("50") | ("75") | ("100")) | (null);
         name?: string | undefined;
     };
 };
@@ -7652,6 +8057,77 @@ export type CrmWorkspaceTemplatesExportOutputNodes80 = {
     }) | (null);
     next: Array<string>;
     data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
+    definitionId: "add_tag";
+    kind: "action";
+    configVersion: (number) | (null);
+    config: {
+        clientId: (ApiClientId) | (null);
+        tags: Array<string>;
+        name?: string | undefined;
+    };
+};
+export type CrmWorkspaceTemplatesExportOutputNodes81 = {
+    id: string;
+    type: string;
+    position: ({
+        x: number;
+        y: number;
+    }) | (null);
+    next: Array<string>;
+    data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
+    definitionId: "assign_client_owner";
+    kind: "action";
+    configVersion: (number) | (null);
+    config: {
+        clientId: (ApiClientId) | (null);
+        ownerUserId: string;
+        name?: string | undefined;
+    };
+};
+export type CrmWorkspaceTemplatesExportOutputNodes82 = {
+    id: string;
+    type: string;
+    position: ({
+        x: number;
+        y: number;
+    }) | (null);
+    next: Array<string>;
+    data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
+    definitionId: "change_client_status";
+    kind: "action";
+    configVersion: (number) | (null);
+    config: {
+        newStatus: string;
+        clientId?: ApiClientId | undefined;
+        name?: string | undefined;
+    };
+};
+export type CrmWorkspaceTemplatesExportOutputNodes83 = {
+    id: string;
+    type: string;
+    position: ({
+        x: number;
+        y: number;
+    }) | (null);
+    next: Array<string>;
+    data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
+    definitionId: "complete_follow_up";
+    kind: "action";
+    configVersion: (number) | (null);
+    config: {
+        clientId: ApiClientId;
+        name?: string | undefined;
+    };
+};
+export type CrmWorkspaceTemplatesExportOutputNodes84 = {
+    id: string;
+    type: string;
+    position: ({
+        x: number;
+        y: number;
+    }) | (null);
+    next: Array<string>;
+    data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
     definitionId: "create_note";
     kind: "action";
     configVersion: (number) | (null);
@@ -7672,7 +8148,7 @@ export type CrmWorkspaceTemplatesExportOutputNodes80 = {
         name?: string | undefined;
     };
 };
-export type CrmWorkspaceTemplatesExportOutputNodes81 = {
+export type CrmWorkspaceTemplatesExportOutputNodes85 = {
     id: string;
     type: string;
     position: ({
@@ -7689,7 +8165,27 @@ export type CrmWorkspaceTemplatesExportOutputNodes81 = {
         name?: string | undefined;
     };
 };
-export type CrmWorkspaceTemplatesExportOutputNodes82 = {
+export type CrmWorkspaceTemplatesExportOutputNodes86 = {
+    id: string;
+    type: string;
+    position: ({
+        x: number;
+        y: number;
+    }) | (null);
+    next: Array<string>;
+    data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
+    definitionId: "enroll_in_sales_cadence";
+    kind: "action";
+    configVersion: (number) | (null);
+    config: {
+        cadenceId: string;
+        clientId: ApiClientId;
+        ownerUserId: (string) | (null);
+        skipIfAlreadyEnrolled: (boolean) | (null);
+        name?: string | undefined;
+    };
+};
+export type CrmWorkspaceTemplatesExportOutputNodes87 = {
     id: string;
     type: string;
     position: ({
@@ -7707,7 +8203,7 @@ export type CrmWorkspaceTemplatesExportOutputNodes82 = {
         name?: string | undefined;
     };
 };
-export type CrmWorkspaceTemplatesExportOutputNodes83 = {
+export type CrmWorkspaceTemplatesExportOutputNodes88 = {
     id: string;
     type: string;
     position: ({
@@ -7735,7 +8231,7 @@ export type CrmWorkspaceTemplatesExportOutputNodes83 = {
         name?: string | undefined;
     };
 };
-export type CrmWorkspaceTemplatesExportOutputNodes84 = {
+export type CrmWorkspaceTemplatesExportOutputNodes89 = {
     id: string;
     type: string;
     position: ({
@@ -7760,95 +8256,6 @@ export type CrmWorkspaceTemplatesExportOutputNodes84 = {
             entity: (string) | (null);
             iconName: (string) | (null);
         })>;
-        name?: string | undefined;
-    };
-};
-export type CrmWorkspaceTemplatesExportOutputNodes85 = {
-    id: string;
-    type: string;
-    position: ({
-        x: number;
-        y: number;
-    }) | (null);
-    next: Array<string>;
-    data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
-    definitionId: "reassign_follow_up";
-    kind: "action";
-    configVersion: (number) | (null);
-    config: {
-        clientId: ApiClientId;
-        assigneeUserId: string;
-        name?: string | undefined;
-    };
-};
-export type CrmWorkspaceTemplatesExportOutputNodes86 = {
-    id: string;
-    type: string;
-    position: ({
-        x: number;
-        y: number;
-    }) | (null);
-    next: Array<string>;
-    data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
-    definitionId: "remove_tag";
-    kind: "action";
-    configVersion: (number) | (null);
-    config: {
-        clientId: (ApiClientId) | (null);
-        tags: Array<string>;
-        name?: string | undefined;
-    };
-};
-export type CrmWorkspaceTemplatesExportOutputNodes87 = {
-    id: string;
-    type: string;
-    position: ({
-        x: number;
-        y: number;
-    }) | (null);
-    next: Array<string>;
-    data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
-    definitionId: "stop_sequence";
-    kind: "action";
-    configVersion: (number) | (null);
-    config: {
-        clientId: ApiClientId;
-        sequenceId: (string) | (null);
-        name?: string | undefined;
-    };
-};
-export type CrmWorkspaceTemplatesExportOutputNodes88 = {
-    id: string;
-    type: string;
-    position: ({
-        x: number;
-        y: number;
-    }) | (null);
-    next: Array<string>;
-    data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
-    definitionId: "wait_until";
-    kind: "wait";
-    configVersion: (number) | (null);
-    config: {
-        durationValue: number;
-        unit: ("minutes") | ("hours") | ("days");
-        name?: string | undefined;
-    };
-};
-export type CrmWorkspaceTemplatesExportOutputNodes89 = {
-    id: string;
-    type: string;
-    position: ({
-        x: number;
-        y: number;
-    }) | (null);
-    next: Array<string>;
-    data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
-    definitionId: "join";
-    kind: "join";
-    configVersion: (number) | (null);
-    config: {
-        mode: ("any") | ("all");
         name?: string | undefined;
     };
 };
@@ -7878,12 +8285,119 @@ export type CrmWorkspaceTemplatesExportOutputNodes90 = {
     }) | (null);
     next: Array<string>;
     data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
+    definitionId: "reassign_follow_up";
+    kind: "action";
+    configVersion: (number) | (null);
+    config: {
+        clientId: ApiClientId;
+        assigneeUserId: string;
+        name?: string | undefined;
+    };
+};
+export type CrmWorkspaceTemplatesExportOutputNodes91 = {
+    id: string;
+    type: string;
+    position: ({
+        x: number;
+        y: number;
+    }) | (null);
+    next: Array<string>;
+    data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
+    definitionId: "remove_tag";
+    kind: "action";
+    configVersion: (number) | (null);
+    config: {
+        clientId: (ApiClientId) | (null);
+        tags: Array<string>;
+        name?: string | undefined;
+    };
+};
+export type CrmWorkspaceTemplatesExportOutputNodes92 = {
+    id: string;
+    type: string;
+    position: ({
+        x: number;
+        y: number;
+    }) | (null);
+    next: Array<string>;
+    data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
+    definitionId: "stop_sales_cadence";
+    kind: "action";
+    configVersion: (number) | (null);
+    config: {
+        clientId: ApiClientId;
+        cadenceId: (string) | (null);
+        name?: string | undefined;
+    };
+};
+export type CrmWorkspaceTemplatesExportOutputNodes93 = {
+    id: string;
+    type: string;
+    position: ({
+        x: number;
+        y: number;
+    }) | (null);
+    next: Array<string>;
+    data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
+    definitionId: "stop_sequence";
+    kind: "action";
+    configVersion: (number) | (null);
+    config: {
+        clientId: ApiClientId;
+        sequenceId: (string) | (null);
+        name?: string | undefined;
+    };
+};
+export type CrmWorkspaceTemplatesExportOutputNodes94 = {
+    id: string;
+    type: string;
+    position: ({
+        x: number;
+        y: number;
+    }) | (null);
+    next: Array<string>;
+    data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
+    definitionId: "wait_until";
+    kind: "wait";
+    configVersion: (number) | (null);
+    config: {
+        durationValue: number;
+        unit: ("minutes") | ("hours") | ("days");
+        name?: string | undefined;
+    };
+};
+export type CrmWorkspaceTemplatesExportOutputNodes95 = {
+    id: string;
+    type: string;
+    position: ({
+        x: number;
+        y: number;
+    }) | (null);
+    next: Array<string>;
+    data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
+    definitionId: "join";
+    kind: "join";
+    configVersion: (number) | (null);
+    config: {
+        mode: ("any") | ("all");
+        name?: string | undefined;
+    };
+};
+export type CrmWorkspaceTemplatesExportOutputNodes96 = {
+    id: string;
+    type: string;
+    position: ({
+        x: number;
+        y: number;
+    }) | (null);
+    next: Array<string>;
+    data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
     definitionId: "ai_generate";
     kind: "action";
     configVersion: (number) | (null);
     config: CrmWorkspaceTemplatesExportOutputConfig2;
 };
-export type CrmWorkspaceTemplatesExportOutputNodes91 = {
+export type CrmWorkspaceTemplatesExportOutputNodes97 = {
     id: string;
     type: string;
     position: ({
@@ -7897,7 +8411,7 @@ export type CrmWorkspaceTemplatesExportOutputNodes91 = {
     configVersion: (number) | (null);
     config: CrmWorkspaceTemplatesExportOutputConfig3;
 };
-export type CrmWorkspaceTemplatesExportOutputNodes92 = {
+export type CrmWorkspaceTemplatesExportOutputNodes98 = {
     id: string;
     type: string;
     position: ({
@@ -7911,7 +8425,7 @@ export type CrmWorkspaceTemplatesExportOutputNodes92 = {
     configVersion: (number) | (null);
     config: CrmWorkspaceTemplatesExportOutputConfig4;
 };
-export type CrmWorkspaceTemplatesExportOutputNodes93 = {
+export type CrmWorkspaceTemplatesExportOutputNodes99 = {
     id: string;
     type: string;
     position: ({
@@ -7924,90 +8438,6 @@ export type CrmWorkspaceTemplatesExportOutputNodes93 = {
     kind: "action";
     configVersion: (number) | (null);
     config: CrmWorkspaceTemplatesExportOutputConfig5;
-};
-export type CrmWorkspaceTemplatesExportOutputNodes94 = {
-    id: string;
-    type: string;
-    position: ({
-        x: number;
-        y: number;
-    }) | (null);
-    next: Array<string>;
-    data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
-    definitionId: "create_invoice";
-    kind: "action";
-    configVersion: (number) | (null);
-    config: CrmWorkspaceTemplatesExportOutputConfig6;
-};
-export type CrmWorkspaceTemplatesExportOutputNodes95 = {
-    id: string;
-    type: string;
-    position: ({
-        x: number;
-        y: number;
-    }) | (null);
-    next: Array<string>;
-    data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
-    definitionId: "learningsuite_add_bundles";
-    kind: "action";
-    configVersion: (number) | (null);
-    config: CrmWorkspaceTemplatesExportOutputConfig7;
-};
-export type CrmWorkspaceTemplatesExportOutputNodes96 = {
-    id: string;
-    type: string;
-    position: ({
-        x: number;
-        y: number;
-    }) | (null);
-    next: Array<string>;
-    data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
-    definitionId: "learningsuite_add_courses";
-    kind: "action";
-    configVersion: (number) | (null);
-    config: CrmWorkspaceTemplatesExportOutputConfig8;
-};
-export type CrmWorkspaceTemplatesExportOutputNodes97 = {
-    id: string;
-    type: string;
-    position: ({
-        x: number;
-        y: number;
-    }) | (null);
-    next: Array<string>;
-    data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
-    definitionId: "learningsuite_create_member";
-    kind: "action";
-    configVersion: (number) | (null);
-    config: CrmWorkspaceTemplatesExportOutputConfig9;
-};
-export type CrmWorkspaceTemplatesExportOutputNodes98 = {
-    id: string;
-    type: string;
-    position: ({
-        x: number;
-        y: number;
-    }) | (null);
-    next: Array<string>;
-    data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
-    definitionId: "learningsuite_give_hub_access";
-    kind: "action";
-    configVersion: (number) | (null);
-    config: CrmWorkspaceTemplatesExportOutputConfig10;
-};
-export type CrmWorkspaceTemplatesExportOutputNodes99 = {
-    id: string;
-    type: string;
-    position: ({
-        x: number;
-        y: number;
-    }) | (null);
-    next: Array<string>;
-    data: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
-    definitionId: "mark_deal_outcome";
-    kind: "action";
-    configVersion: (number) | (null);
-    config: CrmWorkspaceTemplatesExportOutputConfig11;
 };
 export type CrmWorkspaceTemplatesExportOutputSettings = {
     resource: (("clients") | ("contracts") | ("deals")) | (null);
@@ -8168,6 +8598,12 @@ export type DealsArchiveOutput = {
         openFollowUps: number;
         comments: number;
     }) | (null);
+    attention: ({
+        pastExpectedClose: boolean;
+        stale: boolean;
+        needsAttention: boolean;
+        daysInStage: number;
+    }) | (null);
     customFields: Array<ClientsBatchDeleteOutputCustomFields>;
     source: ({
         status: ("credited") | ("untracked") | ("manual");
@@ -8184,7 +8620,7 @@ export type DealsArchiveOutput = {
     };
 };
 export type DealsArchiveOutputTouch = {
-    touchType: ("form_entry") | ("slot_reservation") | ("chatbot_conversation") | ("ad_lead") | ("import") | ("manual") | ("whatsapp_message") | ("phone_call") | ("checkout") | ("outreach_event");
+    touchType: ("form_entry") | ("slot_reservation") | ("chatbot_conversation") | ("ad_lead") | ("import") | ("manual") | ("whatsapp_message") | ("phone_call") | ("checkout") | ("outreach_event") | ("email_campaign_click");
     occurredAt: string;
     channel: (string) | (null);
     leadSource: (string) | (null);
@@ -8212,27 +8648,109 @@ export type DealsArchiveOutputTouch = {
         ctwaClid: (string) | (null);
     };
 };
-export type DealsPipelinesCreateOutput = {
+export type DealsCohortCloseRateExportOutputTotals = {
+    totalDeals: number;
+    wonCount: number;
+    lostCount: number;
+    pendingCount: number;
+    resolvedCloseRate: (number) | (null);
+    overallCloseRate: (number) | (null);
+    averageDaysToClose: (number) | (null);
+    byCurrency: Array<{
+        currency: string;
+        wonAmountCents: number;
+        lostAmountCents: number;
+        pendingAmountCents: number;
+    }>;
+};
+export type DealsFileLinksCreateOutputFile = {
+    id: string;
+    parentId: (string) | (null);
+    name: string;
+    folder: boolean;
+    storageObjectId: (string) | (null);
+    clientId: (ApiClientId) | (null);
+    contractId: (string) | (null);
+    invoiceId: (string) | (null);
+    userId: (ApiUserId) | (null);
+    documentType: (string) | (null);
+    mimeType: (string) | (null);
+    sizeBytes: (number) | (null);
+    uploadedByClient: boolean;
+    hiddenFromClient: boolean;
+    deleted: boolean;
+    metadata: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>;
+    path: Array<string>;
+    createdByActorId: (string) | (null);
     createdAt: string;
     updatedAt: string;
+    deletedAt: (string) | (null);
+    restoredAt: (string) | (null);
+};
+export type DealsPipelinesCreateOutputStages = {
+    createdAt: string;
+    updatedAt: string;
+    pipelineId: string;
     id: string;
     name: string;
-    default: boolean;
     position: number;
+    probability: number;
+    won: boolean;
+    lost: boolean;
+    requiredFields: Array<({
+        kind: "core";
+        field: ("dealValue") | ("expectedCloseDate") | ("clientEmail") | ("clientPhone");
+    }) | ({
+        kind: "deal_custom_field";
+        fieldId: string;
+    })>;
+    dealCount: number;
+};
+export type DealsPipelinesListOutputStages = {
+    createdAt: string;
+    updatedAt: string;
+    pipelineId: string;
+    id: string;
+    name: string;
+    position: number;
+    probability: number;
+    won: boolean;
+    lost: boolean;
+    requiredFields: Array<({
+        kind: "core";
+        field: ("dealValue") | ("expectedCloseDate") | ("clientEmail") | ("clientPhone");
+    }) | ({
+        kind: "deal_custom_field";
+        fieldId: string;
+    })>;
+};
+export type DealsPipelinesWonHandoffGetOutput = {
+    enabled: boolean;
+    activateClientPortal: boolean;
+    commercialAction: ("none") | ("create_offer_draft") | ("create_contract_draft") | ("create_invoice_draft");
+    onboardingTasks: Array<{
+        title: string;
+        dueOffsetDays: number;
+        type: ("call") | ("email") | ("meeting") | ("task");
+        priority: ("low") | ("normal") | ("high");
+    }>;
+    id: string;
+    pipelineId: string;
+    configured: boolean;
+    updatedAt: (string) | (null);
     capabilities: {
         canManage: boolean;
     };
-    stages: Array<{
-        createdAt: string;
-        updatedAt: string;
-        pipelineId: string;
-        id: string;
-        name: string;
-        position: number;
-        probability: number;
-        won: boolean;
-        lost: boolean;
-        dealCount: number;
+};
+export type DealsWonHandoffsCreateOutputConfig = {
+    enabled: boolean;
+    activateClientPortal: boolean;
+    commercialAction: ("none") | ("create_offer_draft") | ("create_contract_draft") | ("create_invoice_draft");
+    onboardingTasks: Array<{
+        title: string;
+        dueOffsetDays: number;
+        type: ("call") | ("email") | ("meeting") | ("task");
+        priority: ("low") | ("normal") | ("high");
     }>;
 };
 export type DomainsDnsDelegationVerifyOutputZone = {
@@ -8398,6 +8916,18 @@ export type EmailCampaignsCreateOutput = {
     }) | (null);
     abTest: (EmailCampaignsCreateOutputAbTest) | (null);
     warmup: (EmailCampaignsCreateOutputWarmup) | (null);
+    revenue: ({
+        currencies: Array<{
+            currency: string;
+            totalNetCents: number;
+            attributedPaymentCount: number;
+            revenuePerRecipientCents: (number) | (null);
+            revenuePerClickCents: (number) | (null);
+        }>;
+        attributedPaymentCount: number;
+        conversionRate: (number) | (null);
+        lookbackDays: number;
+    }) | (null);
 };
 export type EmailCampaignsCreateOutputAbTest = {
     config: {
@@ -8721,30 +9251,6 @@ export type EmailTrackingSettingsGetOutput = {
         canAcceptAllRecipients: boolean;
     };
 };
-export type FilesCreateOutput = {
-    id: string;
-    parentId: (string) | (null);
-    name: string;
-    folder: boolean;
-    storageObjectId: (string) | (null);
-    clientId: (ApiClientId) | (null);
-    contractId: (string) | (null);
-    invoiceId: (string) | (null);
-    userId: (ApiUserId) | (null);
-    documentType: (string) | (null);
-    mimeType: (string) | (null);
-    sizeBytes: (number) | (null);
-    uploadedByClient: boolean;
-    hiddenFromClient: boolean;
-    deleted: boolean;
-    metadata: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>;
-    path: Array<string>;
-    createdByActorId: (string) | (null);
-    createdAt: string;
-    updatedAt: string;
-    deletedAt: (string) | (null);
-    restoredAt: (string) | (null);
-};
 export type FlowEventsListOutputItems = {
     id: string;
     runId: string;
@@ -8833,6 +9339,33 @@ export type FlowFindingDismissalsCreateOutputReport = {
     };
     body: string;
 };
+export type FlowFollowUpCancellationsCreateOutputFollowUps = {
+    id: string;
+    kind: ("recheck") | ("act");
+    status: ("proposed") | ("ready") | ("running") | ("blocked") | ("review") | ("done") | ("dismissed");
+    title: string;
+    goal: string;
+    dueAt: string;
+    dueAtLocal: string;
+    timeZone: string;
+    objectiveId: (string) | (null);
+    threadId: (string) | (null);
+    originRunId: (string) | (null);
+    scheduledGoalId: (string) | (null);
+    plannedWrites: Array<{
+        operationId: string;
+        input: Record<string, ((string) | (number) | (boolean) | (null)) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>;
+    }>;
+    runId: (string) | (null);
+    outcome: ({
+        status: ("succeeded") | ("partially_completed") | ("failed");
+        summary: (string) | (null);
+        runId: (string) | (null);
+        completedAt: string;
+    }) | (null);
+    createdAt: string;
+    updatedAt: string;
+};
 export type FlowMemoriesCreateInputMemory = {
     scope: ("run") | ("thread") | ("user") | ("account") | ("agent") | ("episodic");
     scopeId: string;
@@ -8885,6 +9418,11 @@ export type FlowMessagesListOutputCadence = {
     recipients: Array<string>;
     channel: (("in_app") | ("email") | ("sms") | ("whatsapp")) | (null);
     continuity: (boolean) | (null);
+};
+export type FlowMessagesListOutputConnectionRequirements = {
+    continuationId: string;
+    recipeId: ("stripe") | ("paypal") | ("google_ads") | ("google_search_console") | ("bing_webmaster") | ("github") | ("meta_ads") | ("tiktok") | ("tiktok_ads") | ("openai_ads") | ("fahrplan") | ("learningsuite") | ("whatsapp") | ("instantly") | ("smartlead") | ("pitchlane") | ("content_instagram") | ("content_linkedin") | ("content_tiktok") | ("content_youtube") | ("content_google_analytics") | ("content_google_search_console") | ("external_mcp") | ("wordpress") | ("calendar") | ("mailbox");
+    issue: ("connect") | ("reconnect") | ("grant_access") | ("select_resource") | ("attention");
 };
 export type FlowMessagesListOutputConversationalIntent = {
     schemaVersion: 1;
@@ -9053,11 +9591,29 @@ export type FlowMessagesListOutputToolTrace = {
         args: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
         requiredFields: Array<string>;
     }) | (null);
+    connectionRequirements: Array<FlowMessagesListOutputConnectionRequirements>;
     latencyMs: (number) | (null);
     outcome: (("denied") | ("deferred") | ("expired") | ("rejected")) | (null);
     userConsent: (boolean) | (null);
     permissionMode: ("dangerously_skip_permissions") | (null);
     denyReason: (string) | (null);
+};
+export type FlowObjectivesGetOutputKpi = {
+    sourceOperationId: string;
+    metric: string;
+    direction: ("increase") | ("decrease");
+    baseline: number;
+    target: number;
+    window: string;
+    filter: ({
+        leadSource: (string) | (null);
+        utmKey: (string) | (null);
+        utmValue: (string) | (null);
+    }) | (null);
+    rate: ({
+        per: ("day") | ("week") | ("month");
+        target: number;
+    }) | (null);
 };
 export type FlowProposalsBoardListOutputFollowUp = {
     kind: ("recheck") | ("act");
@@ -9399,6 +9955,11 @@ export type FormsDraftGetOutputComponents = {
     clientFieldToMap: (string) | (null);
     sourceClientFieldId: (string) | (null);
     customFieldDropdown: (boolean) | (null);
+    defaultValue: (string) | (null);
+    tagMapping: ({
+        mode: ("allowlist") | ("match_existing");
+        allowedTagIds: Array<string>;
+    }) | (null);
 };
 export type FormsDraftGetOutputPages = {
     id: string;
@@ -9506,6 +10067,10 @@ export type FormsSubmissionsGetOutput = {
     payloadHash: (string) | (null);
     testMode: boolean;
     processing: (FormsSubmissionsGetOutputProcessing) | (null);
+    antiSpam: ({
+        reason: string;
+        errorCodes: Array<string>;
+    }) | (null);
     spamReview: ({
         disposition: ("restored") | ("discarded");
         reviewedAt: string;
@@ -9637,31 +10202,6 @@ export type InstallmentsGetOutputSchedule = {
     createdAt: string;
     updatedAt: string;
 };
-export type IntegrationsExternalToolsConnectionsAutomationUseUpdateOutput = {
-    id: string;
-    providerIntegrationId: string;
-    protocol: ("mcp") | ("openapi");
-    endpointUrl: string;
-    endpointHost: string;
-    displayName: (string) | (null);
-    authMode: ("none") | ("bearer") | ("secret_headers") | ("oauth2") | ("basic") | ("api_key");
-    issuer: (string) | (null);
-    resourceUri: (string) | (null);
-    serverMetadata: Record<string, (string) | (number) | (boolean) | (null) | (Array<string>)>;
-    ownerUserId: string;
-    createdByUserId: string;
-    ownershipMode: ("personal") | ("shared");
-    backgroundUseAllowed: boolean;
-    automationUseAllowed: boolean;
-    status: ("pending_auth") | ("connected") | ("paused") | ("reauth_required") | ("disconnected");
-    revision: number;
-    catalogRevision: number;
-    lastSuccessAt: (string) | (null);
-    lastErrorCode: (string) | (null);
-    disconnectedAt: (string) | (null);
-    createdAt: string;
-    updatedAt: string;
-};
 export type IntegrationsExternalToolsConnectionsToolsImportOutput = {
     id: string;
     connectionId: string;
@@ -9705,26 +10245,6 @@ export type IntegrationsExternalToolsConnectionsToolsImportOutputTools = {
     policy: ("disabled") | ("ask_before_use") | ("allow_automatically");
     status: ("active") | ("removed");
     requiresReview: boolean;
-    createdAt: string;
-    updatedAt: string;
-};
-export type IntegrationsExternalToolsOpenApiSpecsGetOutput = {
-    id: string;
-    connectionId: string;
-    sourceKind: ("url") | ("document");
-    sourceUrl: (string) | (null);
-    format: ("json") | ("yaml");
-    dialect: ("swagger_2") | ("openapi_3_0") | ("openapi_3_1");
-    specVersion: string;
-    title: (string) | (null);
-    apiVersion: (string) | (null);
-    fingerprint: string;
-    byteLength: number;
-    endpointCount: number;
-    serverUrl: string;
-    securitySchemeName: (string) | (null);
-    selectedEndpoints: Array<string>;
-    fetchedAt: string;
     createdAt: string;
     updatedAt: string;
 };
@@ -9796,6 +10316,19 @@ export type IntegrationsExternalToolsOpenApiSpecsPreviewOutputWarnings = {
     location: string;
     message: string;
 };
+export type IntegrationsFahrplanClientsCreateOutputClient = {
+    id: string;
+    event: string;
+    entityType: string;
+    entityId: string;
+    status: ("held") | ("pending") | ("processing") | ("succeeded") | ("skipped") | ("dead_letter");
+    attemptCount: number;
+    nextAttemptAt: string;
+    lastSuccessAt: (string) | (null);
+    lastHttpStatus: (number) | (null);
+    createdAt: string;
+    updatedAt: string;
+};
 export type InvoicesCancelOutput = {
     id: string;
     clientId: ApiClientId;
@@ -9813,6 +10346,7 @@ export type InvoicesCancelOutput = {
     clientLastName: (string) | (null);
     clientName: (string) | (null);
     sentToEmail: (string) | (null);
+    ccEmails: Array<string>;
     language: (("de") | ("en")) | (null);
     servicePeriodStartDate: (string) | (null);
     servicePeriodEndDate: (string) | (null);
@@ -9853,10 +10387,12 @@ export type MarketingAdsRecommendationApplicationsCreateOutputRecommendation = {
         kind: "pause";
     }) | ({
         kind: "set_daily_budget";
-        valueMinorUnits: number;
+        dailyBudgetCents: number;
+        currency: (string) | (null);
     }) | ({
         kind: "set_bid";
-        valueMinorUnits: number;
+        bidCents: number;
+        currency: (string) | (null);
     }) | ({
         kind: "add_negative_keywords";
         keywordCount: number;
@@ -10259,39 +10795,6 @@ export type MarketingTiktokAdsSparkPostAuthorizationsCreateOutputPost = {
     };
     usableForAdsCreate: boolean;
 };
-export type MediaAnalysisEvidenceGetOutputEvidence = {
-    durationSeconds: (number) | (null);
-    width: (number) | (null);
-    height: (number) | (null);
-    audioPresent: boolean;
-    silent: boolean;
-    scenes: Array<{
-        startSeconds: number;
-        endSeconds: number;
-        summary: (string) | (null);
-        confidence: (number) | (null);
-    }>;
-    transcript: Array<{
-        startSeconds: number;
-        endSeconds: number;
-        text: string;
-        confidence: (number) | (null);
-    }>;
-    uncertainty: (string) | (null);
-};
-export type MediaAnalysisStartInputQuote = {
-    quoteId: string;
-    inputFingerprint: string;
-    revisionFingerprint: string;
-    pricingVersion: string;
-    spendDomain: ("none") | ("ai_generation");
-    estimatedMicroCents: number;
-    estimatedCents: number;
-    currency?: "EUR" | undefined;
-    expiresAt: string;
-    reservedAt: (string) | (null);
-    settledAt: (string) | (null);
-};
 export type MediaAssetsCreateOutput = {
     id: string;
     ownerUserId: (string) | (null);
@@ -10315,6 +10818,19 @@ export type MediaAssetsCreateOutput = {
     updatedAt: string;
     archivedAt: (string) | (null);
 };
+export type MediaImagesCreateInputQuote = {
+    quoteId: string;
+    inputFingerprint: string;
+    revisionFingerprint: string;
+    pricingVersion: string;
+    spendDomain: ("none") | ("ai_generation");
+    estimatedMicroCents: number;
+    estimatedCents: number;
+    currency?: "EUR" | undefined;
+    expiresAt: string;
+    reservedAt: (string) | (null);
+    settledAt: (string) | (null);
+};
 export type MediaImagesEstimateOutput = {
     quote: {
         quoteId: string;
@@ -10332,7 +10848,7 @@ export type MediaImagesEstimateOutput = {
 };
 export type MediaJobsCancelOutput = {
     id: string;
-    kind: ("analysis") | ("generation") | ("transcription");
+    kind: ("generation") | ("transcription");
     currency: "EUR";
     reservedCents: (number) | (null);
     settledCents: (number) | (null);
@@ -10413,17 +10929,22 @@ export type MeetingsAttendanceUpdateOutput = {
     meetingTypeId: (string) | (null);
     calendarId: (string) | (null);
     clientId: (ApiClientId) | (null);
+    dealId: (string) | (null);
     title: string;
     status: ("scheduled") | ("rescheduled") | ("cancelled") | ("completed") | ("no_show");
     startsAt: string;
     endsAt: string;
     timezone: string;
     locationType: ("physical") | ("phone") | ("google_meet") | ("microsoft_teams") | ("fahrplan") | ("custom_link") | ("moreflow_room");
+    location: (string) | (null);
+    meetingLink: (string) | (null);
+    notes: (string) | (null);
     guestEmail: (string) | (null);
     guestName: (string) | (null);
     cancellationReason: (string) | (null);
     flowAssistant: (("off") | ("host_adds") | ("auto_join")) | (null);
     metadata: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>;
+    hostUserId: (string) | (null);
     createdAt: string;
     updatedAt: string;
     groupSessionId: (string) | (null);
@@ -10433,7 +10954,7 @@ export type MeetingsAvailabilityDaysListOutputCalendarIssue = {
     code: string;
     calendarId: string;
     calendarName: string;
-    provider: ("google") | ("outlook");
+    provider: ("google") | ("outlook") | ("apple");
     recovery: ({
         operation: string;
         args: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
@@ -10448,7 +10969,7 @@ export type MeetingsAvailabilityRulesListOutputItems = {
         day: ("monday") | ("tuesday") | ("wednesday") | ("thursday") | ("friday") | ("saturday") | ("sunday");
         start: string;
         end: string;
-        available: (boolean) | (null);
+        available: boolean;
     }>;
     dateOverrides: Array<{
         date: string;
@@ -10463,6 +10984,23 @@ export type MeetingsAvailabilityRulesListOutputItems = {
     };
     createdAt: string;
     updatedAt: string;
+};
+export type MeetingsContextGetOutputHandoff = {
+    clientLinked: boolean;
+    activeFollowUpPresent: boolean;
+    openContractPresent: boolean;
+    latestContract: ({
+        id: string;
+        clientId: ApiClientId;
+        status: string;
+        title: string;
+        amountGrossCents: number;
+        currency: string;
+        sentAt: (string) | (null);
+        signedAt: (string) | (null);
+        createdAt: string;
+    }) | (null);
+    nextBestAction: ("set_outcome") | ("create_follow_up") | ("send_contract") | ("view_client") | ("reschedule") | ("none");
 };
 export type MeetingsGroupSessionsCancellationsCreateOutputSession = {
     id: string;
@@ -10532,7 +11070,7 @@ export type MeetingsPublicBookingsCancelOutput = {
     id: string;
     accountId: ApiAccountId;
     title: string;
-    status: string;
+    status: ("scheduled") | ("rescheduled") | ("cancelled") | ("completed") | ("no_show");
     startsAt: string;
     endsAt: string;
     timezone: string;
@@ -10543,6 +11081,9 @@ export type MeetingsPublicBookingsCancelOutput = {
     meetingType: (MeetingsPublicBookingsCancelOutputMeetingType) | (null);
     canReschedule: boolean;
     canCancel: boolean;
+    guestManageCutoffMinutes: number;
+    guestManageCutoffAt: string;
+    blockedByCutoff: boolean;
 };
 export type MeetingsPublicBookingsCancelOutputMeetingType = {
     id: string;
@@ -10571,6 +11112,12 @@ export type MeetingsPublicBookingsCancelOutputMeetingType = {
         lastName: (string) | (null);
         avatarUrl: (string) | (null);
     }) | (null);
+    hostAssignmentMode: ("single") | ("round_robin");
+    hosts: Array<{
+        firstName: (string) | (null);
+        lastName: (string) | (null);
+        avatarUrl: (string) | (null);
+    }>;
     customBookingCheckboxes: Array<{
         id: string;
         text: {
@@ -10629,6 +11176,8 @@ export type MeetingsTypesArchiveOutput = {
         productId: (string) | (null);
         appearAtSeconds: (number) | (null);
     }>;
+    webinarAutoPublishReplay: (boolean) | (null);
+    webinarAutoPublishMode: (("session_replay") | ("evergreen")) | (null);
     color: (string) | (null);
     default: (boolean) | (null);
     type: (("setting") | ("closing") | ("consulting") | ("team")) | (null);
@@ -10638,6 +11187,7 @@ export type MeetingsTypesArchiveOutput = {
     paymentRequired: boolean;
     bufferBeforeMinutes: number;
     bufferAfterMinutes: number;
+    guestManageCutoffMinutes: number;
     calendarId: (string) | (null);
     location: (("physical") | ("phone") | ("google_meet") | ("microsoft_teams") | ("fahrplan") | ("custom_link") | ("moreflow_room")) | (null);
     locationAddress: ({
@@ -10664,26 +11214,82 @@ export type MeetingsTypesArchiveOutput = {
     }>;
     bookingPhoneField: (("required") | ("optional") | ("hidden")) | (null);
     flowAssistant: (("off") | ("host_adds") | ("auto_join")) | (null);
+    hostAssignmentMode: ("single") | ("round_robin");
+    hosts: Array<{
+        userId: ApiUserId;
+        position: number;
+        calendarId: (string) | (null);
+        calendarAvailabilityId: (string) | (null);
+        idsToCheck: Array<string>;
+        idToWrite: (string) | (null);
+        active: boolean;
+    }>;
     metadata: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>;
     createdAt: string;
     updatedAt: string;
 };
-export type MeetingsWorkbenchGetOutputHandoff = {
-    clientLinked: boolean;
-    activeFollowUpPresent: boolean;
-    openContractPresent: boolean;
-    latestContract: ({
-        id: string;
-        clientId: ApiClientId;
-        status: string;
+export type MeetingsWebinarFunnelsArchiveOutput = {
+    id: string;
+    slug: string;
+    title: string;
+    description: (string) | (null);
+    mode: ("session_replay") | ("evergreen");
+    status: ("draft") | ("published") | ("expired") | ("archived");
+    hostedVideoId: string;
+    meetingTypeId: (string) | (null);
+    groupSessionId: (string) | (null);
+    gate: {
+        requireName: boolean;
+        requirePrivacyConsent: boolean;
+    };
+    expiryHours: (number) | (null);
+    expiresAt: (string) | (null);
+    ctas: Array<MeetingsWebinarFunnelsArchiveOutputCtas>;
+    handouts: Array<({
         title: string;
-        amountGrossCents: number;
-        currency: string;
-        sentAt: (string) | (null);
-        signedAt: (string) | (null);
-        createdAt: string;
-    }) | (null);
-    nextBestAction: ("set_outcome") | ("create_follow_up") | ("send_contract") | ("view_client") | ("reschedule") | ("none");
+        url: string;
+    }) | ({
+        title: string;
+        storageObjectId: string;
+    })>;
+    captionLanguage: (string) | (null);
+    publishedAt: (string) | (null);
+    archivedAt: (string) | (null);
+    createdAt: string;
+    updatedAt: string;
+    publicPath: (string) | (null);
+    publicUrl: (string) | (null);
+    readiness: {
+        effectiveStatus: ("draft") | ("published") | ("expired") | ("archived");
+        open: boolean;
+        videoReady: boolean;
+        problems: Array<string>;
+    };
+    registrationCount: number;
+    canManage: boolean;
+};
+export type MeetingsWebinarFunnelsArchiveOutputCtas = {
+    key: string;
+    target: ({
+        kind: "offer";
+        offerId: string;
+    }) | ({
+        kind: "product";
+        productId: string;
+    }) | ({
+        kind: "booking";
+        bookingMeetingTypeId: string;
+    });
+    trigger: ({
+        kind: "at_seconds";
+        appearAtSeconds: number;
+    }) | ({
+        kind: "at_percent";
+        appearAtPercent: number;
+    }) | ({
+        kind: "video_end";
+    });
+    visibleForSeconds: (number) | (null);
 };
 export type MeetingsWorkbenchGetOutputItems = {
     meeting: MeetingsWorkbenchGetOutputMeeting;
@@ -10709,7 +11315,7 @@ export type MeetingsWorkbenchGetOutputItems = {
     }) | (null);
     calendar: ({
         id: string;
-        provider: ("google") | ("outlook") | ("manual");
+        provider: ("google") | ("outlook") | ("manual") | ("apple");
         displayName: string;
         timezone: string;
         selected: boolean;
@@ -10733,7 +11339,7 @@ export type MeetingsWorkbenchGetOutputItems = {
         signedAt: (string) | (null);
         createdAt: string;
     }) | (null);
-    handoff: MeetingsWorkbenchGetOutputHandoff;
+    handoff: MeetingsContextGetOutputHandoff;
 };
 export type MeetingsWorkbenchGetOutputMeeting = {
     id: string;
@@ -10750,6 +11356,24 @@ export type MeetingsWorkbenchGetOutputMeeting = {
     createdAt: string;
     updatedAt: string;
     groupSessionId: (string) | (null);
+};
+export type NotificationsReminderPreferencesUpdateOutputAccountReminderSettings = {
+    paymentReminderEnabled: (boolean) | (null);
+    warningEnabled: (boolean) | (null);
+    warningDays: ((3) | (5) | (7) | (14) | (30)) | (null);
+    contractReminderEnabled: (boolean) | (null);
+    paymentReminderIntervals: (string) | (null);
+    contractReminderIntervals: (string) | (null);
+    meetingReminderEnabled: (boolean) | (null);
+    meetingReminderIntervals: (string) | (null);
+    meetingReminderEmailEnabled: (boolean) | (null);
+    meetingReminderSmsEnabled: (boolean) | (null);
+    meetingReminderWhatsappEnabled: (boolean) | (null);
+    offerReminderEnabled: (boolean) | (null);
+    offerReminderIntervals: (string) | (null);
+    offerReminderSmsEnabled: (boolean) | (null);
+    contractReminderSmsEnabled: (boolean) | (null);
+    paymentReminderSmsEnabled: (boolean) | (null);
 };
 export type NotificationsUserListOutputItems = {
     id: string;
@@ -10770,50 +11394,7 @@ export type NotificationsUserListOutputItems = {
     metadata: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>;
     createdAt: string;
 };
-export type OffersCancelOutput = {
-    id: string;
-    clientId: ApiClientId;
-    status: ("draft") | ("sent") | ("viewed") | ("accepted") | ("declined") | ("expired") | ("cancelled");
-    title: string;
-    workflow: ("invoice_before_payment") | ("payment_before_invoice") | ("contract_before_payment");
-    currency: string;
-    amountNetCents: number;
-    amountGrossCents: number;
-    totalNetCents: number;
-    totalGrossCents: number;
-    latestVersionId: (string) | (null);
-    acceptedVersionId: (string) | (null);
-    acceptedSnapshot: OffersCancelOutputAcceptedSnapshot;
-    acceptedOptionIds: Array<string>;
-    generatedContractId: (string) | (null);
-    generatedInvoiceId: (string) | (null);
-    generatedPaymentId: (string) | (null);
-    shortLink: (string) | (null);
-    sentAt: (string) | (null);
-    viewedAt: (string) | (null);
-    acceptedAt: (string) | (null);
-    declinedAt: (string) | (null);
-    finalizedAt: (string) | (null);
-    sentToEmail: (string) | (null);
-    metadata: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>;
-    createdAt: string;
-    updatedAt: string;
-    latestVersion: ({
-        id: string;
-        offerId: string;
-        version: number;
-        content: OffersCancelOutputAcceptedSnapshot;
-        optionIds: Array<string>;
-        amountNetCents: number;
-        amountGrossCents: number;
-        totalNetCents: number;
-        totalGrossCents: number;
-        currency: string;
-        createdAt: string;
-    }) | (null);
-    validUntilAt: (string) | (null);
-};
-export type OffersCancelOutputAcceptedSnapshot = {
+export type OffersAcceptOutputAcceptedSnapshot = {
     sections: Array<Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>>;
     lineItems: Array<{
         id: string;
@@ -10833,6 +11414,50 @@ export type OffersCancelOutputAcceptedSnapshot = {
     }) | (null);
     terms: (string) | (null);
     ctaText: (string) | (null);
+};
+export type OffersCancelOutput = {
+    id: string;
+    clientId: ApiClientId;
+    status: ("draft") | ("sent") | ("viewed") | ("accepted") | ("declined") | ("expired") | ("cancelled");
+    title: string;
+    workflow: ("invoice_before_payment") | ("payment_before_invoice") | ("contract_before_payment");
+    currency: string;
+    amountNetCents: number;
+    amountGrossCents: number;
+    totalNetCents: number;
+    totalGrossCents: number;
+    latestVersionId: (string) | (null);
+    acceptedVersionId: (string) | (null);
+    acceptedSnapshot: OffersAcceptOutputAcceptedSnapshot;
+    acceptedOptionIds: Array<string>;
+    dealId: (string) | (null);
+    generatedContractId: (string) | (null);
+    generatedInvoiceId: (string) | (null);
+    generatedPaymentId: (string) | (null);
+    shortLink: (string) | (null);
+    sentAt: (string) | (null);
+    viewedAt: (string) | (null);
+    acceptedAt: (string) | (null);
+    declinedAt: (string) | (null);
+    finalizedAt: (string) | (null);
+    sentToEmail: (string) | (null);
+    metadata: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>;
+    createdAt: string;
+    updatedAt: string;
+    latestVersion: ({
+        id: string;
+        offerId: string;
+        version: number;
+        content: OffersAcceptOutputAcceptedSnapshot;
+        optionIds: Array<string>;
+        amountNetCents: number;
+        amountGrossCents: number;
+        totalNetCents: number;
+        totalGrossCents: number;
+        currency: string;
+        createdAt: string;
+    }) | (null);
+    validUntilAt: (string) | (null);
 };
 export type OffersCreateInputContent = ({
     sections?: Array<Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>> | undefined;
@@ -10975,7 +11600,7 @@ export type OutreachSettingsGetOutputSettings = {
     ownerUserId: (string) | (null);
     writeBack: {
         enabled: boolean;
-        statusMapping: Record<string, string>;
+        statusMapping: Partial<Record<"interested" | "not_interested" | "meeting_booked" | "meeting_completed" | "deal_won" | "deal_lost", string>>;
     };
     engagedSignals: {
         reply: boolean;
@@ -11988,6 +12613,16 @@ export type RepositoriesDisconnectOutput = {
     updatedAt: string;
     disconnectedAt: (string) | (null);
 };
+export type ResearchLeadsCandidatesListOutputContact = {
+    firstName: string;
+    lastName: string;
+    workEmail: (string) | (null);
+    jobTitle: (string) | (null);
+    workPhone: (string) | (null);
+    linkedinUrl: (string) | (null);
+    roleCategory: (("owner") | ("executive") | ("marketing") | ("sales") | ("operations") | ("other")) | (null);
+    confidence: (("high") | ("medium") | ("low")) | (null);
+};
 export type ResearchLeadsCrawlsCreateOutput = {
     id: string;
     status: ("queued") | ("running") | ("succeeded") | ("failed") | ("cancelled");
@@ -12010,6 +12645,212 @@ export type ResearchLeadsCrawlsCreateOutput = {
     pageCount: number;
     candidateCount: number;
     skippedUrlCount: number;
+    playbookId: (string) | (null);
+};
+export type ResearchLeadsDiscoveriesCreateInput = {
+    source?: ("web_search") | ("google_places") | ("url_list") | undefined;
+    queries?: Array<string> | undefined;
+    maxResultsPerQuery?: number | undefined;
+    country?: string | undefined;
+    regionCode?: string | undefined;
+    locationBias?: {
+        latitude: number;
+        longitude: number;
+        radiusMeters: number;
+    } | undefined;
+    urls?: Array<string> | undefined;
+};
+export type ResearchLeadsDiscoveriesCreateOutput = {
+    queries: Array<string>;
+    maxResultsPerQuery: number;
+    country: (string) | (null);
+    source: ("web_search") | ("google_places") | ("url_list");
+    regionCode: (string) | (null);
+    locationBias: ({
+        latitude: number;
+        longitude: number;
+        radiusMeters: number;
+    }) | (null);
+    domains: Array<ResearchLeadsDiscoveriesCreateOutputDomains>;
+    id: string;
+    status: ("queued") | ("running") | ("succeeded") | ("failed") | ("cancelled");
+    createdAt: string;
+    jobCount: number;
+    playbookId: (string) | (null);
+};
+export type ResearchLeadsDiscoveriesCreateOutputDomains = {
+    domain: string;
+    url: string;
+    title: string;
+    snippet: string;
+    query: string;
+    dedupeStatus: ("new") | ("existing_client") | ("suppressed") | ("already_discovered");
+    place: ({
+        placeId: string;
+        name: string;
+        rating: (number) | (null);
+        reviewCount: (number) | (null);
+        formattedAddress: (string) | (null);
+        phone: (string) | (null);
+    }) | (null);
+};
+export type ResearchLeadsPlaybooksCreateInputCrawlConfig = {
+    maxDepth?: number | undefined;
+    maxPages?: number | undefined;
+    customTechMatchers?: Array<{
+        slug: string;
+        category?: ("booking") | ("checkout") | ("crm") | ("cms") | ("courses") | ("forms") | ("ads") | ("analytics") | ("other") | undefined;
+        hostPatterns?: Array<string> | undefined;
+        urlPatterns?: Array<string> | undefined;
+        generatorPatterns?: Array<string> | undefined;
+    }> | undefined;
+};
+export type ResearchLeadsPlaybooksCreateInputImportConfig = {
+    tags?: Array<string> | undefined;
+    tagDetectedTechnologies?: boolean | undefined;
+    customFieldMappings?: Array<{
+        signal: ("outreach_hook") | ("detected_pain_point") | ("suggested_subject_line") | ("detected_technologies") | ("legal_notice_owner") | ("legal_notice_phone") | ("source_url");
+        fieldId: string;
+    }> | undefined;
+    suppressAntiSpamClause?: boolean | undefined;
+};
+export type ResearchLeadsPlaybooksCreateInputScoringCriteria = {
+    industries?: Array<string> | undefined;
+    countries?: Array<string> | undefined;
+    minimumEmployeeCount?: number | undefined;
+    maximumEmployeeCount?: number | undefined;
+    requireWorkEmail?: boolean | undefined;
+    anyTechnologies?: Array<string> | undefined;
+    requiredTechnologies?: Array<string> | undefined;
+    excludedTechnologies?: Array<string> | undefined;
+    requireLegalNotice?: boolean | undefined;
+    excludeAntiSpamClause?: boolean | undefined;
+    requiredCommercialSignals?: Array<("booking_widget") | ("checkout") | ("careers_page") | ("lead_magnet")> | undefined;
+    requireAdPixel?: boolean | undefined;
+    roleKeywords?: Array<string> | undefined;
+    leadSources?: Array<string> | undefined;
+    excludeFreemail?: boolean | undefined;
+    customFieldMatches?: Array<{
+        fieldId: string;
+        values: Array<string>;
+    }> | undefined;
+    weights?: ResearchLeadsPlaybooksCreateInputWeights | undefined;
+};
+export type ResearchLeadsPlaybooksCreateInputWeights = {
+    industries?: number | undefined;
+    countries?: number | undefined;
+    employeeCount?: number | undefined;
+    workEmail?: number | undefined;
+    anyTechnologies?: number | undefined;
+    requiredTechnologies?: number | undefined;
+    excludedTechnologies?: number | undefined;
+    legalNotice?: number | undefined;
+    antiSpamClause?: number | undefined;
+    commercialSignals?: number | undefined;
+    adPixel?: number | undefined;
+    roleKeywords?: number | undefined;
+    leadSources?: number | undefined;
+    freemail?: number | undefined;
+    customFields?: number | undefined;
+};
+export type ResearchLeadsPlaybooksCreateOutput = {
+    id: string;
+    name: string;
+    description: (string) | (null);
+    templateKey: (string) | (null);
+    discoveryConfig: ResearchLeadsPlaybooksCreateOutputDiscoveryConfig;
+    crawlConfig: ResearchLeadsPlaybooksCreateOutputCrawlConfig;
+    scoringCriteria: ResearchLeadsPlaybooksCreateOutputScoringCriteria;
+    personalizationConfig: ({
+        offer: string;
+        targetAngle: (string) | (null);
+        language: ("de") | ("en");
+        tone: ("friendly") | ("professional") | ("direct");
+    }) | (null);
+    importConfig: ResearchLeadsPlaybooksCreateOutputImportConfig;
+    defaultCadenceId: (string) | (null);
+    schedule: {
+        enabled: boolean;
+        frequency: (("weekly") | ("biweekly")) | (null);
+        maxNewDomainsPerRun: number;
+        minimumReviewScore: number;
+        nextRunAt: (string) | (null);
+        lastRunAt: (string) | (null);
+    };
+    createdAt: string;
+    updatedAt: string;
+};
+export type ResearchLeadsPlaybooksCreateOutputCrawlConfig = {
+    maxDepth: number;
+    maxPages: number;
+    customTechMatchers: Array<{
+        slug: string;
+        category: (("booking") | ("checkout") | ("crm") | ("cms") | ("courses") | ("forms") | ("ads") | ("analytics") | ("other")) | (null);
+        hostPatterns: Array<string>;
+        urlPatterns: Array<string>;
+        generatorPatterns: Array<string>;
+    }>;
+};
+export type ResearchLeadsPlaybooksCreateOutputDiscoveryConfig = {
+    source: ("web_search") | ("google_places") | ("url_list");
+    queries: (Array<string>) | (null);
+    maxResultsPerQuery: number;
+    country: (string) | (null);
+    regionCode: (string) | (null);
+    locationBias: ({
+        latitude: number;
+        longitude: number;
+        radiusMeters: number;
+    }) | (null);
+    urls: (Array<string>) | (null);
+};
+export type ResearchLeadsPlaybooksCreateOutputImportConfig = {
+    tags: Array<string>;
+    tagDetectedTechnologies: boolean;
+    customFieldMappings: Array<{
+        signal: ("outreach_hook") | ("detected_pain_point") | ("suggested_subject_line") | ("detected_technologies") | ("legal_notice_owner") | ("legal_notice_phone") | ("source_url");
+        fieldId: string;
+    }>;
+    suppressAntiSpamClause: boolean;
+};
+export type ResearchLeadsPlaybooksCreateOutputScoringCriteria = {
+    industries: Array<string>;
+    countries: Array<string>;
+    minimumEmployeeCount: (number) | (null);
+    maximumEmployeeCount: (number) | (null);
+    requireWorkEmail: boolean;
+    anyTechnologies: Array<string>;
+    requiredTechnologies: Array<string>;
+    excludedTechnologies: Array<string>;
+    requireLegalNotice: boolean;
+    excludeAntiSpamClause: boolean;
+    requiredCommercialSignals: Array<("booking_widget") | ("checkout") | ("careers_page") | ("lead_magnet")>;
+    requireAdPixel: boolean;
+    roleKeywords: Array<string>;
+    leadSources: Array<string>;
+    excludeFreemail: boolean;
+    customFieldMatches: Array<{
+        fieldId: string;
+        values: Array<string>;
+    }>;
+    weights: (ResearchLeadsPlaybooksCreateOutputWeights) | (null);
+};
+export type ResearchLeadsPlaybooksCreateOutputWeights = {
+    industries: (number) | (null);
+    countries: (number) | (null);
+    employeeCount: (number) | (null);
+    workEmail: (number) | (null);
+    anyTechnologies: (number) | (null);
+    requiredTechnologies: (number) | (null);
+    excludedTechnologies: (number) | (null);
+    legalNotice: (number) | (null);
+    antiSpamClause: (number) | (null);
+    commercialSignals: (number) | (null);
+    adPixel: (number) | (null);
+    roleKeywords: (number) | (null);
+    leadSources: (number) | (null);
+    freemail: (number) | (null);
+    customFields: (number) | (null);
 };
 export type SitesAnalyticsDisableOutput = {
     id: string;
@@ -12093,50 +12934,6 @@ export type SitesCreateOutputDeployment = {
     }) | (null);
     createdAt: string;
     updatedAt: string;
-};
-export type SitesDeploymentsApproveOutput = {
-    id: string;
-    siteId: string;
-    kind: ("preview") | ("production");
-    status: ("queued") | ("building") | ("uploading") | ("ready") | ("failed") | ("superseded");
-    fromFork: boolean;
-    awaitingApproval: boolean;
-    commitSha: string;
-    commitMessage: (string) | (null);
-    commitAuthor: ({
-        login: string;
-        avatarUrl: (string) | (null);
-    }) | (null);
-    branch: string;
-    pullRequestNumber: (number) | (null);
-    scriptName: string;
-    previewUrl: (string) | (null);
-    stablePreviewUrl: (string) | (null);
-    error: (string) | (null);
-    failureCategory: (("platform") | ("build")) | (null);
-    live: boolean;
-    servedFromStableScript: boolean;
-    readyAt: (string) | (null);
-    promotedAt: (string) | (null);
-    cancelledAt: (string) | (null);
-    scriptDeletedAt: (string) | (null);
-    restorable: boolean;
-    cancellable: boolean;
-    waitingFor: (({
-        deploymentId: string;
-        commitSha: string;
-        reason: "lane";
-    }) | ({
-        reason: "build_capacity";
-        startedAt: string;
-    })) | (null);
-    supersededBy: ({
-        deploymentId: string;
-        commitSha: string;
-    }) | (null);
-    createdAt: string;
-    updatedAt: string;
-    pipelineStarted: boolean;
 };
 export type SitesDeploymentsPublishOutputSite = {
     id: string;
@@ -12234,7 +13031,7 @@ export type SitesMigrationsBuildsCreateOutput = {
 };
 export type SitesMigrationsBuildsCreateOutputResult = {
     previewUrl: string;
-    stopReason: ("built") | ("parity_passed") | ("cap_reached") | ("iterations_exhausted") | ("parity_unavailable") | ("iteration_failed");
+    stopReason: ("built") | ("parity_passed") | ("cap_reached") | ("iterations_exhausted") | ("parity_unavailable") | ("iteration_failed") | ("parity_regressed");
     sessions: Array<SitesMigrationsBuildsCreateOutputSessions>;
     parity: ({
         verdict: ("pass") | ("fail") | ("partial");
@@ -12244,6 +13041,7 @@ export type SitesMigrationsBuildsCreateOutputResult = {
             verdict: ("pass") | ("fail") | ("error");
             maxDifferenceRatio: (number) | (null);
         }>;
+        styleMismatches: Array<string>;
     }) | (null);
     forms: Array<{
         sourcePath: string;
@@ -12276,6 +13074,7 @@ export type SitesMigrationsBuildsCreateOutputSessions = {
             verdict: ("pass") | ("fail") | ("error");
             maxDifferenceRatio: (number) | (null);
         }>;
+        styleMismatches: Array<string>;
     }) | (null);
     costMicroCents: number;
     currency: string;
@@ -12305,6 +13104,7 @@ export type SitesMigrationsCancelOutput = {
         visualChecked: boolean;
         checkedAt: string;
     }) | (null);
+    publishHost: (string) | (null);
     dnsWaitStartedAt: (string) | (null);
     watchingSinceAt: (string) | (null);
     previewUrl: (string) | (null);
@@ -12388,6 +13188,34 @@ export type SitesMigrationsCrawlsCreateOutputChrome = {
         href: string;
     }>;
     footerNote: (string) | (null);
+    footerCta: ({
+        title: string;
+        action: ({
+            label: string;
+            href: string;
+        }) | (null);
+    }) | (null);
+    footerColumns: Array<{
+        title: string;
+        links: Array<{
+            label: string;
+            href: string;
+        }>;
+    }>;
+    footerSocial: Array<{
+        network: string;
+        label: string;
+        href: string;
+    }>;
+    footerAbout: ({
+        text: Array<string>;
+        logo: ({
+            src: string;
+            alt: (string) | (null);
+            width: (number) | (null);
+            height: (number) | (null);
+        }) | (null);
+    }) | (null);
 };
 export type SitesMigrationsCrawlsCreateOutputPages = {
     path: string;
@@ -12419,6 +13247,12 @@ export type SitesMigrationsCrawlsCreateOutputPages = {
         height: (number) | (null);
         error: (string) | (null);
     }>;
+    design: Array<{
+        viewport: ("desktop") | ("mobile");
+        key: (string) | (null);
+        elementCount: (number) | (null);
+        error: (string) | (null);
+    }>;
     artefactKey: (string) | (null);
     error: (string) | (null);
 };
@@ -12434,6 +13268,7 @@ export type SitesMigrationsCrawlsCreateOutputResult = {
         family: string;
         source: ("google_fonts") | ("bunny_fonts") | ("adobe_fonts") | ("font_service") | ("self_hosted") | ("css");
         license: ("open") | ("commercial_or_unknown");
+        generic: (("serif") | ("sans_serif") | ("monospace") | ("cursive")) | (null);
     }>;
     flagged: Array<{
         kind: ("shop") | ("membership") | ("course") | ("font");
@@ -12462,6 +13297,14 @@ export type SitesMigrationsPlansGenerateOutputPages = {
     route: string;
     included: boolean;
     title: (string) | (null);
+    head: ({
+        description: (string) | (null);
+        social: Array<{
+            key: string;
+            content: string;
+        }>;
+        jsonLd: Array<string>;
+    }) | (null);
     blocks: Array<({
         type: "heading";
         level: number;
@@ -12469,12 +13312,15 @@ export type SitesMigrationsPlansGenerateOutputPages = {
     }) | ({
         type: ("paragraph") | ("list_item") | ("quote");
         text: string;
+        bold: Array<string>;
     })>;
     images: Array<{
         src: string;
         alt: (string) | (null);
         width: (number) | (null);
         height: (number) | (null);
+        blockIndex: (number) | (null);
+        background: (true) | (null);
     }>;
     sections: Array<({
         type: ("hero") | ("text") | ("features") | ("gallery") | ("testimonials") | ("team") | ("pricing") | ("faq") | ("cta") | ("posts") | ("custom");
@@ -12961,7 +13807,7 @@ export type SitesSeoAiImprovementsCreateOutputDiagnosis = {
 export type SitesSeoAiPromptsCreateOutput = {
     id: string;
     prompt: string;
-    models: Array<("chat_gpt:gpt-5.6-luna") | ("claude:claude-sonnet-5-5") | ("gemini:gemini-4-hydrogen") | ("perplexity:sonar-pro")>;
+    models: Array<("chat_gpt:gpt-5.6-luna") | ("claude:claude-sonnet-5-5") | ("gemini:gemini-4-hydrogen") | ("perplexity:sonar-pro") | ("google_ai_mode:ai-mode")>;
     webSearch: boolean;
     createdAt: string;
     removedAt: (string) | (null);
@@ -13823,7 +14669,7 @@ export type SitesSeoPublicationsCreateOutput = {
     createdAt: string;
     updatedAt: string;
     verification: (SitesSeoPublicationsCreateOutputVerification) | (null);
-    stateTimestamps: (Record<string, string>) | (null);
+    stateTimestamps: (Partial<Record<"prepared" | "approved" | "merged" | "deploy_not_seen" | "live" | "measuring" | "rolled_back" | "failed" | "external", string>>) | (null);
     liveCheck: ({
         mergedAt: string;
         attempts: number;
@@ -15175,13 +16021,44 @@ export type VideosImportsCreateInputPlayerConfig = {
         ctaId?: (string) | (null) | undefined;
     }) | (null) | undefined;
 };
+export type VideosSharesCreateInputPitch = {
+    highlights?: Array<{
+        text: string;
+    }> | undefined;
+    toolStack?: {
+        heading?: (string) | (null) | undefined;
+        summary?: (string) | (null) | undefined;
+        tools: Array<{
+            name: string;
+            replacementNote?: (string) | (null) | undefined;
+        }>;
+    } | undefined;
+    caseStudy?: {
+        heading?: (string) | (null) | undefined;
+        metric?: (string) | (null) | undefined;
+        quote: string;
+        authorName?: (string) | (null) | undefined;
+        authorRole?: (string) | (null) | undefined;
+        url?: (string) | (null) | undefined;
+    } | undefined;
+};
 export type VideosSharesCreateOutput = {
     id: string;
     hostedVideoId: string;
     clientId: (ApiClientId) | (null);
     emailCampaignId: (string) | (null);
+    salesCadenceId: (string) | (null);
     meetingTypeId: (string) | (null);
     personalMessage: (string) | (null);
+    headline: (string) | (null);
+    mergeFields: (Record<string, string>) | (null);
+    actionLink: ({
+        label: string;
+        url: string;
+    }) | (null);
+    showSender: boolean;
+    notifyOnEngagement: boolean;
+    pitch: (VideosSharesCreateOutputPitch) | (null);
     status: ("active") | ("revoked");
     createdAt: string;
     updatedAt: string;
@@ -15189,6 +16066,27 @@ export type VideosSharesCreateOutput = {
     views: VideosSharesCreateOutputViews;
     token: string;
     path: string;
+};
+export type VideosSharesCreateOutputPitch = {
+    highlights: Array<{
+        text: string;
+    }>;
+    toolStack: ({
+        heading: (string) | (null);
+        summary: (string) | (null);
+        tools: Array<{
+            name: string;
+            replacementNote: (string) | (null);
+        }>;
+    }) | (null);
+    caseStudy: ({
+        heading: (string) | (null);
+        metric: (string) | (null);
+        quote: string;
+        authorName: (string) | (null);
+        authorRole: (string) | (null);
+        url: (string) | (null);
+    }) | (null);
 };
 export type VideosSharesCreateOutputViews = {
     firstOpenedAt: (string) | (null);
@@ -15209,8 +16107,18 @@ export type VideosSharesGetOutput = {
     hostedVideoId: string;
     clientId: (ApiClientId) | (null);
     emailCampaignId: (string) | (null);
+    salesCadenceId: (string) | (null);
     meetingTypeId: (string) | (null);
     personalMessage: (string) | (null);
+    headline: (string) | (null);
+    mergeFields: (Record<string, string>) | (null);
+    actionLink: ({
+        label: string;
+        url: string;
+    }) | (null);
+    showSender: boolean;
+    notifyOnEngagement: boolean;
+    pitch: (VideosSharesCreateOutputPitch) | (null);
     status: ("active") | ("revoked");
     createdAt: string;
     updatedAt: string;

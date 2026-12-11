@@ -1,5 +1,5 @@
 import type { ApiJsonValue, ApiClientId, OperationInvoker, PublicApiOperationMetadata, RequestOptions } from '../client-core.js';
-import type { ApiOperationError, RepositoriesChangesCancelOutput, RepositoriesChangesProposeInputSeoEdit, SitesAnalyticsDisableOutput, SitesCreateOutputDeployment, SitesDeploymentsApproveOutput, SitesDeploymentsPublishOutputSite, SitesDomainsCreateOutput, SitesMigrationsBuildsCreateOutput, SitesMigrationsCancelOutput, SitesMigrationsCrawlsCreateOutput, SitesMigrationsPlansGenerateOutputPlan, SitesSeoActionsCreateOutput, SitesSeoActionsCreateOutputAiEvaluation, SitesSeoActionsCreateOutputImprovement, SitesSeoActionsCreateOutputLinks, SitesSeoActionsCreateOutputSpec, SitesSeoAiImprovementsCreateOutput, SitesSeoAiPromptsCreateOutput, SitesSeoAiPromptsRunOutput, SitesSeoAiPromptsRunOutputSnapshots, SitesSeoArticlesApproveOutput, SitesSeoArticlesApproveOutputBrief, SitesSeoArticlesCreateInputBrief, SitesSeoAuditFindingsAssignOutputEvidence, SitesSeoAuditFindingsAssignOutputFinding, SitesSeoAuditsCreateOutput, SitesSeoAuditsCreateOutputScope, SitesSeoBacklinksOverviewGetOutput, SitesSeoIndexCoverageScheduleRechecksOutputScheduled, SitesSeoLocalGridRunsCreateOutputPoints, SitesSeoOpportunitiesAssignOutputDemand, SitesSeoOpportunitiesAssignOutputOpportunity, SitesSeoOutcomesCreateOutputReport, SitesSeoOverviewGetOutputWork, SitesSeoPageSpeedChecksCreateOutput, SitesSeoPageSpeedChecksCreateOutputResults, SitesSeoPerformanceComparisonsCreateOutputAggregate, SitesSeoPerformanceObservationsImportOutputRecords, SitesSeoPlansGetOutput, SitesSeoPlansGetOutputAccepted, SitesSeoPlansGetOutputProposals, SitesSeoPlansGetOutputRejected, SitesSeoPublicationsCreateOutput, SitesSeoPublicationsCreateOutputVerification, SitesSeoRankTrackingOverviewGetOutputKeywords, SitesSeoRankTrackingRunOutput, SitesSeoRankTrackingRunOutputSnapshots, SitesSeoResearchFunnelGetOutputIdeas, SitesSeoSiteContextCreateOutput, SitesSeoSiteContextGetOutput, SitesSeoSiteContextGetOutputMissing, SitesSeoTargetsCreateOutput, SitesSeoWebsiteAnalysisCreateOutput, SitesSeoWorkActivityListOutputItems, SitesSeoWorkEvidenceListOutputItems } from '../shared-types.generated.js';
+import type { ApiOperationError, RepositoriesChangesCancelOutput, RepositoriesChangesProposeInputSeoEdit, SitesAnalyticsDisableOutput, SitesCreateOutputDeployment, SitesDeploymentsPublishOutputSite, SitesDomainsCreateOutput, SitesMigrationsBuildsCreateOutput, SitesMigrationsCancelOutput, SitesMigrationsCrawlsCreateOutput, SitesMigrationsPlansGenerateOutputPlan, SitesSeoActionsCreateOutput, SitesSeoActionsCreateOutputAiEvaluation, SitesSeoActionsCreateOutputImprovement, SitesSeoActionsCreateOutputLinks, SitesSeoActionsCreateOutputSpec, SitesSeoAiImprovementsCreateOutput, SitesSeoAiPromptsCreateOutput, SitesSeoAiPromptsRunOutput, SitesSeoAiPromptsRunOutputSnapshots, SitesSeoArticlesApproveOutput, SitesSeoArticlesApproveOutputBrief, SitesSeoArticlesCreateInputBrief, SitesSeoAuditFindingsAssignOutputEvidence, SitesSeoAuditFindingsAssignOutputFinding, SitesSeoAuditsCreateOutput, SitesSeoAuditsCreateOutputScope, SitesSeoBacklinksOverviewGetOutput, SitesSeoIndexCoverageScheduleRechecksOutputScheduled, SitesSeoLocalGridRunsCreateOutputPoints, SitesSeoOpportunitiesAssignOutputDemand, SitesSeoOpportunitiesAssignOutputOpportunity, SitesSeoOutcomesCreateOutputReport, SitesSeoOverviewGetOutputWork, SitesSeoPageSpeedChecksCreateOutput, SitesSeoPageSpeedChecksCreateOutputResults, SitesSeoPerformanceComparisonsCreateOutputAggregate, SitesSeoPerformanceObservationsImportOutputRecords, SitesSeoPlansGetOutput, SitesSeoPlansGetOutputAccepted, SitesSeoPlansGetOutputProposals, SitesSeoPlansGetOutputRejected, SitesSeoPublicationsCreateOutput, SitesSeoPublicationsCreateOutputVerification, SitesSeoRankTrackingOverviewGetOutputKeywords, SitesSeoRankTrackingRunOutput, SitesSeoRankTrackingRunOutputSnapshots, SitesSeoResearchFunnelGetOutputIdeas, SitesSeoSiteContextCreateOutput, SitesSeoSiteContextGetOutput, SitesSeoSiteContextGetOutputMissing, SitesSeoTargetsCreateOutput, SitesSeoWebsiteAnalysisCreateOutput, SitesSeoWorkActivityListOutputItems, SitesSeoWorkEvidenceListOutputItems } from '../shared-types.generated.js';
 export type SitesContractMap = {
     "sites.analytics.disable": {
         input: {
@@ -259,16 +259,6 @@ export type SitesContractMap = {
         output: Record<string, never>;
         error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SITE_NOT_FOUND") | ("SITE_DEPLOYMENT_IN_PROGRESS") | ("SITE_HOSTING_NOT_CONFIGURED") | ("SITE_HOSTING_PROVIDER_ERROR")>;
     };
-    "sites.deployments.approve": {
-        input: {
-            siteId: string;
-            deploymentId: string;
-        } & {
-            confirm?: true | undefined;
-        };
-        output: SitesDeploymentsApproveOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SITE_NOT_FOUND") | ("SITE_DEPLOYMENT_NOT_FOUND") | ("SITE_DEPLOYMENT_NOT_AWAITING_APPROVAL")>;
-    };
     "sites.deployments.cancel": {
         input: {
             siteId: string;
@@ -291,7 +281,50 @@ export type SitesContractMap = {
         } & {
             confirm?: true | undefined;
         };
-        output: SitesDeploymentsApproveOutput;
+        output: {
+            id: string;
+            siteId: string;
+            kind: ("preview") | ("production");
+            status: ("queued") | ("building") | ("uploading") | ("ready") | ("failed") | ("superseded");
+            fromFork: boolean;
+            awaitingApproval: boolean;
+            commitSha: string;
+            commitMessage: (string) | (null);
+            commitAuthor: ({
+                login: string;
+                avatarUrl: (string) | (null);
+            }) | (null);
+            branch: string;
+            pullRequestNumber: (number) | (null);
+            scriptName: string;
+            previewUrl: (string) | (null);
+            stablePreviewUrl: (string) | (null);
+            error: (string) | (null);
+            failureCategory: (("platform") | ("build")) | (null);
+            live: boolean;
+            servedFromStableScript: boolean;
+            readyAt: (string) | (null);
+            promotedAt: (string) | (null);
+            cancelledAt: (string) | (null);
+            scriptDeletedAt: (string) | (null);
+            restorable: boolean;
+            cancellable: boolean;
+            waitingFor: (({
+                deploymentId: string;
+                commitSha: string;
+                reason: "lane";
+            }) | ({
+                reason: "build_capacity";
+                startedAt: string;
+            })) | (null);
+            supersededBy: ({
+                deploymentId: string;
+                commitSha: string;
+            }) | (null);
+            createdAt: string;
+            updatedAt: string;
+            pipelineStarted: boolean;
+        };
         error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SITE_NOT_FOUND") | ("FORBIDDEN")>;
     };
     "sites.deployments.get": {
@@ -716,6 +749,7 @@ export type SitesContractMap = {
     "sites.migrations.publish": {
         input: {
             migrationId: string;
+            hostname?: string | undefined;
             domainMode?: ("managed_zone") | ("custom_hostname") | undefined;
             replaceDnsRecords?: boolean | undefined;
         } & {
@@ -725,7 +759,8 @@ export type SitesContractMap = {
             migration: SitesMigrationsCancelOutput;
             deployment: SitesCreateOutputDeployment;
             live: boolean;
-            domain: SitesDomainsCreateOutput;
+            hostname: string;
+            domain: (SitesDomainsCreateOutput) | (null);
             dnsSteps: Array<{
                 type: ("CNAME") | ("TXT");
                 name: string;
@@ -1685,7 +1720,7 @@ export type SitesContractMap = {
         input: {
             seoSiteId?: string | undefined;
             prompt: string;
-            models?: Array<("chat_gpt:gpt-5.6-luna") | ("claude:claude-sonnet-5-5") | ("gemini:gemini-4-hydrogen") | ("perplexity:sonar-pro")> | undefined;
+            models?: Array<("chat_gpt:gpt-5.6-luna") | ("claude:claude-sonnet-5-5") | ("gemini:gemini-4-hydrogen") | ("perplexity:sonar-pro") | ("google_ai_mode:ai-mode")> | undefined;
             webSearch?: boolean | undefined;
             intent?: ("shortlist") | ("comparison") | ("pricing") | ("use_case") | ("objection") | undefined;
             linkedKeyword?: string | undefined;
@@ -1742,7 +1777,7 @@ export type SitesContractMap = {
             webSearchCountryIsoCode?: string | undefined;
             pairs?: Array<{
                 promptId: string;
-                model: ("chat_gpt:gpt-5.6-luna") | ("claude:claude-sonnet-5-5") | ("gemini:gemini-4-hydrogen") | ("perplexity:sonar-pro");
+                model: ("chat_gpt:gpt-5.6-luna") | ("claude:claude-sonnet-5-5") | ("gemini:gemini-4-hydrogen") | ("perplexity:sonar-pro") | ("google_ai_mode:ai-mode");
             }> | undefined;
         } & {
             confirm?: true | undefined;
@@ -3863,7 +3898,7 @@ export type SitesContractMap = {
                 createdAt: string;
                 updatedAt: string;
                 verification: (SitesSeoPublicationsCreateOutputVerification) | (null);
-                stateTimestamps: (Record<string, string>) | (null);
+                stateTimestamps: (Partial<Record<"prepared" | "approved" | "merged" | "deploy_not_seen" | "live" | "measuring" | "rolled_back" | "failed" | "external", string>>) | (null);
                 liveCheck: ({
                     mergedAt: string;
                     attempts: number;
@@ -3912,7 +3947,7 @@ export type SitesContractMap = {
             createdAt: string;
             updatedAt: string;
             verification: (SitesSeoPublicationsCreateOutputVerification) | (null);
-            stateTimestamps: (Record<string, string>) | (null);
+            stateTimestamps: (Partial<Record<"prepared" | "approved" | "merged" | "deploy_not_seen" | "live" | "measuring" | "rolled_back" | "failed" | "external", string>>) | (null);
             liveCheck: ({
                 mergedAt: string;
                 attempts: number;
@@ -5149,10 +5184,13 @@ export type SitesContractMap = {
     };
 };
 export type SitesOperationId = keyof SitesContractMap;
-export declare const sitesOperationIds: readonly ["sites.analytics.disable", "sites.analytics.enable", "sites.audits.create", "sites.buildVariables.delete", "sites.buildVariables.list", "sites.buildVariables.update", "sites.capabilities.get", "sites.changes.propose", "sites.create", "sites.delete", "sites.deployments.approve", "sites.deployments.cancel", "sites.deployments.create", "sites.deployments.get", "sites.deployments.list", "sites.deployments.logs.list", "sites.deployments.publish", "sites.deployments.rollback", "sites.domains.create", "sites.domains.delete", "sites.domains.list", "sites.domains.update", "sites.domains.verify", "sites.get", "sites.list", "sites.logs.list", "sites.migrations.builds.create", "sites.migrations.builds.get", "sites.migrations.cancel", "sites.migrations.crawls.create", "sites.migrations.crawls.get", "sites.migrations.create", "sites.migrations.delete", "sites.migrations.estimate", "sites.migrations.get", "sites.migrations.handOver.run", "sites.migrations.list", "sites.migrations.ownership.verify", "sites.migrations.plans.generate", "sites.migrations.plans.get", "sites.migrations.plans.update", "sites.migrations.publish", "sites.migrations.staging.delete", "sites.migrations.start", "sites.parity.run", "sites.parity.visual.run", "sites.previews.protection.update", "sites.searchConsole.connection.status.get", "sites.searchConsole.diagnosis.get", "sites.searchConsole.indexingRequests.create", "sites.searchConsole.list", "sites.searchConsole.performance.get", "sites.searchConsole.sitemaps.create", "sites.searchConsole.sitemaps.list", "sites.searchConsole.urlInspection.get", "sites.seo.actions.create", "sites.seo.actions.execute", "sites.seo.actions.get", "sites.seo.actions.list", "sites.seo.actions.reconcile", "sites.seo.actions.update", "sites.seo.ai.answers.generate", "sites.seo.ai.answers.propose", "sites.seo.ai.answers.verify", "sites.seo.ai.improvements.create", "sites.seo.ai.improvements.get", "sites.seo.ai.keywords.volume.get", "sites.seo.ai.mentions.get", "sites.seo.ai.offsite.complete", "sites.seo.ai.offsite.propose", "sites.seo.ai.prompts.create", "sites.seo.ai.prompts.delete", "sites.seo.ai.prompts.estimate", "sites.seo.ai.prompts.list", "sites.seo.ai.prompts.run", "sites.seo.ai.prompts.runs.get", "sites.seo.ai.prompts.schedule.get", "sites.seo.ai.prompts.schedule.update", "sites.seo.ai.prompts.snapshots.list", "sites.seo.ai.prompts.suggestions.list", "sites.seo.ai.visibilityMatrix.get", "sites.seo.articles.approve", "sites.seo.articles.create", "sites.seo.articles.generate", "sites.seo.articles.generateRevision", "sites.seo.articles.get", "sites.seo.articles.list", "sites.seo.articles.update", "sites.seo.auditFindings.assign", "sites.seo.auditFindings.deferrals.create", "sites.seo.auditFindings.dismissals.create", "sites.seo.auditFindings.get", "sites.seo.auditFindings.list", "sites.seo.auditFindings.summary.get", "sites.seo.audits.create", "sites.seo.audits.get", "sites.seo.audits.list", "sites.seo.audits.run", "sites.seo.backlinks.overview.get", "sites.seo.backlinks.referringDomains.list", "sites.seo.connection.status.get", "sites.seo.content.get", "sites.seo.costHints.get", "sites.seo.crmOutcomes.import", "sites.seo.domain.overview.get", "sites.seo.domain.rankedKeywords.list", "sites.seo.indexCoverage.get", "sites.seo.indexCoverage.scheduleRechecks", "sites.seo.indexCoverage.submit", "sites.seo.indexCoverage.update", "sites.seo.indexNow.create", "sites.seo.indexNow.verify", "sites.seo.insights.generate", "sites.seo.inspections.run", "sites.seo.inventory.reconcile", "sites.seo.keywords.metrics.get", "sites.seo.keywords.search", "sites.seo.livePages.verify", "sites.seo.local.gridRuns.create", "sites.seo.local.gridRuns.estimate", "sites.seo.local.gridRuns.get", "sites.seo.local.gridRuns.list", "sites.seo.local.gridRuns.reconcile", "sites.seo.local.keywords.create", "sites.seo.local.keywords.delete", "sites.seo.local.locations.create", "sites.seo.local.locations.delete", "sites.seo.local.locations.list", "sites.seo.local.locations.update", "sites.seo.market.update", "sites.seo.opportunities.assign", "sites.seo.opportunities.create", "sites.seo.opportunities.delete", "sites.seo.opportunities.generate", "sites.seo.opportunities.generatePages", "sites.seo.opportunities.get", "sites.seo.opportunities.keyword.assign", "sites.seo.opportunities.list", "sites.seo.opportunities.update", "sites.seo.opportunityPlans.update", "sites.seo.outcomeEvents.import", "sites.seo.outcomes.create", "sites.seo.outcomes.list", "sites.seo.overview.get", "sites.seo.pages.get", "sites.seo.pages.list", "sites.seo.pages.reconcileDiagnosis", "sites.seo.pages.summary.get", "sites.seo.pages.update", "sites.seo.pageSpeed.checks.create", "sites.seo.pageSpeed.checks.estimate", "sites.seo.pageSpeed.checks.list", "sites.seo.pageSpeed.checks.update", "sites.seo.pageSpeed.results.list", "sites.seo.performance.comparisons.create", "sites.seo.performance.observations.import", "sites.seo.performance.observations.list", "sites.seo.plans.get", "sites.seo.plans.list", "sites.seo.plans.propose", "sites.seo.plans.run", "sites.seo.publications.create", "sites.seo.publications.get", "sites.seo.publications.list", "sites.seo.publications.reconcile", "sites.seo.publications.verify", "sites.seo.rankTracking.estimate", "sites.seo.rankTracking.keywords.create", "sites.seo.rankTracking.keywords.delete", "sites.seo.rankTracking.keywords.get", "sites.seo.rankTracking.keywords.import", "sites.seo.rankTracking.keywords.list", "sites.seo.rankTracking.overview.get", "sites.seo.rankTracking.run", "sites.seo.rankTracking.runs.get", "sites.seo.rankTracking.schedule.get", "sites.seo.rankTracking.schedule.update", "sites.seo.rankTracking.snapshots.list", "sites.seo.rankTracking.trend.get", "sites.seo.research.funnel.get", "sites.seo.research.history.get", "sites.seo.research.history.list", "sites.seo.research.opportunities.get", "sites.seo.serp.competitors.list", "sites.seo.serp.get", "sites.seo.shareOfVoice.get", "sites.seo.siteContext.create", "sites.seo.siteContext.get", "sites.seo.siteContext.list", "sites.seo.siteContext.readiness.get", "sites.seo.siteContext.update", "sites.seo.targets.create", "sites.seo.targets.get", "sites.seo.targets.reconcile", "sites.seo.websiteAnalysis.create", "sites.seo.websiteAnalysis.get", "sites.seo.websiteChanges.create", "sites.seo.work.activity.list", "sites.seo.work.create", "sites.seo.work.evidence.create", "sites.seo.work.evidence.list", "sites.seo.work.get", "sites.seo.work.list", "sites.seo.work.update", "sites.slots.list", "sites.update", "sites.variables.delete", "sites.variables.grants.create", "sites.variables.list"];
+export declare const sitesOperationIds: readonly ["sites.analytics.disable", "sites.analytics.enable", "sites.audits.create", "sites.buildVariables.delete", "sites.buildVariables.list", "sites.buildVariables.update", "sites.capabilities.get", "sites.changes.propose", "sites.create", "sites.delete", "sites.deployments.cancel", "sites.deployments.create", "sites.deployments.get", "sites.deployments.list", "sites.deployments.logs.list", "sites.deployments.publish", "sites.deployments.rollback", "sites.domains.create", "sites.domains.delete", "sites.domains.list", "sites.domains.update", "sites.domains.verify", "sites.get", "sites.list", "sites.logs.list", "sites.migrations.builds.create", "sites.migrations.builds.get", "sites.migrations.cancel", "sites.migrations.crawls.create", "sites.migrations.crawls.get", "sites.migrations.create", "sites.migrations.delete", "sites.migrations.estimate", "sites.migrations.get", "sites.migrations.handOver.run", "sites.migrations.list", "sites.migrations.ownership.verify", "sites.migrations.plans.generate", "sites.migrations.plans.get", "sites.migrations.plans.update", "sites.migrations.publish", "sites.migrations.staging.delete", "sites.migrations.start", "sites.parity.run", "sites.parity.visual.run", "sites.previews.protection.update", "sites.searchConsole.connection.status.get", "sites.searchConsole.diagnosis.get", "sites.searchConsole.indexingRequests.create", "sites.searchConsole.list", "sites.searchConsole.performance.get", "sites.searchConsole.sitemaps.create", "sites.searchConsole.sitemaps.list", "sites.searchConsole.urlInspection.get", "sites.seo.actions.create", "sites.seo.actions.execute", "sites.seo.actions.get", "sites.seo.actions.list", "sites.seo.actions.reconcile", "sites.seo.actions.update", "sites.seo.ai.answers.generate", "sites.seo.ai.answers.propose", "sites.seo.ai.answers.verify", "sites.seo.ai.improvements.create", "sites.seo.ai.improvements.get", "sites.seo.ai.keywords.volume.get", "sites.seo.ai.mentions.get", "sites.seo.ai.offsite.complete", "sites.seo.ai.offsite.propose", "sites.seo.ai.prompts.create", "sites.seo.ai.prompts.delete", "sites.seo.ai.prompts.estimate", "sites.seo.ai.prompts.list", "sites.seo.ai.prompts.run", "sites.seo.ai.prompts.runs.get", "sites.seo.ai.prompts.schedule.get", "sites.seo.ai.prompts.schedule.update", "sites.seo.ai.prompts.snapshots.list", "sites.seo.ai.prompts.suggestions.list", "sites.seo.ai.visibilityMatrix.get", "sites.seo.articles.approve", "sites.seo.articles.create", "sites.seo.articles.generate", "sites.seo.articles.generateRevision", "sites.seo.articles.get", "sites.seo.articles.list", "sites.seo.articles.update", "sites.seo.auditFindings.assign", "sites.seo.auditFindings.deferrals.create", "sites.seo.auditFindings.dismissals.create", "sites.seo.auditFindings.get", "sites.seo.auditFindings.list", "sites.seo.auditFindings.summary.get", "sites.seo.audits.create", "sites.seo.audits.get", "sites.seo.audits.list", "sites.seo.audits.run", "sites.seo.backlinks.overview.get", "sites.seo.backlinks.referringDomains.list", "sites.seo.connection.status.get", "sites.seo.content.get", "sites.seo.costHints.get", "sites.seo.crmOutcomes.import", "sites.seo.domain.overview.get", "sites.seo.domain.rankedKeywords.list", "sites.seo.indexCoverage.get", "sites.seo.indexCoverage.scheduleRechecks", "sites.seo.indexCoverage.submit", "sites.seo.indexCoverage.update", "sites.seo.indexNow.create", "sites.seo.indexNow.verify", "sites.seo.insights.generate", "sites.seo.inspections.run", "sites.seo.inventory.reconcile", "sites.seo.keywords.metrics.get", "sites.seo.keywords.search", "sites.seo.livePages.verify", "sites.seo.local.gridRuns.create", "sites.seo.local.gridRuns.estimate", "sites.seo.local.gridRuns.get", "sites.seo.local.gridRuns.list", "sites.seo.local.gridRuns.reconcile", "sites.seo.local.keywords.create", "sites.seo.local.keywords.delete", "sites.seo.local.locations.create", "sites.seo.local.locations.delete", "sites.seo.local.locations.list", "sites.seo.local.locations.update", "sites.seo.market.update", "sites.seo.opportunities.assign", "sites.seo.opportunities.create", "sites.seo.opportunities.delete", "sites.seo.opportunities.generate", "sites.seo.opportunities.generatePages", "sites.seo.opportunities.get", "sites.seo.opportunities.keyword.assign", "sites.seo.opportunities.list", "sites.seo.opportunities.update", "sites.seo.opportunityPlans.update", "sites.seo.outcomeEvents.import", "sites.seo.outcomes.create", "sites.seo.outcomes.list", "sites.seo.overview.get", "sites.seo.pages.get", "sites.seo.pages.list", "sites.seo.pages.reconcileDiagnosis", "sites.seo.pages.summary.get", "sites.seo.pages.update", "sites.seo.pageSpeed.checks.create", "sites.seo.pageSpeed.checks.estimate", "sites.seo.pageSpeed.checks.list", "sites.seo.pageSpeed.checks.update", "sites.seo.pageSpeed.results.list", "sites.seo.performance.comparisons.create", "sites.seo.performance.observations.import", "sites.seo.performance.observations.list", "sites.seo.plans.get", "sites.seo.plans.list", "sites.seo.plans.propose", "sites.seo.plans.run", "sites.seo.publications.create", "sites.seo.publications.get", "sites.seo.publications.list", "sites.seo.publications.reconcile", "sites.seo.publications.verify", "sites.seo.rankTracking.estimate", "sites.seo.rankTracking.keywords.create", "sites.seo.rankTracking.keywords.delete", "sites.seo.rankTracking.keywords.get", "sites.seo.rankTracking.keywords.import", "sites.seo.rankTracking.keywords.list", "sites.seo.rankTracking.overview.get", "sites.seo.rankTracking.run", "sites.seo.rankTracking.runs.get", "sites.seo.rankTracking.schedule.get", "sites.seo.rankTracking.schedule.update", "sites.seo.rankTracking.snapshots.list", "sites.seo.rankTracking.trend.get", "sites.seo.research.funnel.get", "sites.seo.research.history.get", "sites.seo.research.history.list", "sites.seo.research.opportunities.get", "sites.seo.serp.competitors.list", "sites.seo.serp.get", "sites.seo.shareOfVoice.get", "sites.seo.siteContext.create", "sites.seo.siteContext.get", "sites.seo.siteContext.list", "sites.seo.siteContext.readiness.get", "sites.seo.siteContext.update", "sites.seo.targets.create", "sites.seo.targets.get", "sites.seo.targets.reconcile", "sites.seo.websiteAnalysis.create", "sites.seo.websiteAnalysis.get", "sites.seo.websiteChanges.create", "sites.seo.work.activity.list", "sites.seo.work.create", "sites.seo.work.evidence.create", "sites.seo.work.evidence.list", "sites.seo.work.get", "sites.seo.work.list", "sites.seo.work.update", "sites.slots.list", "sites.update", "sites.variables.delete", "sites.variables.grants.create", "sites.variables.list"];
 export declare const sitesOperationMetadata: Readonly<Record<SitesOperationId, PublicApiOperationMetadata>>;
+/** `client.sites` and `createSitesClient()`: methods named without the `sites` prefix. */
 export interface SitesModuleClient {
     /**
+     * Disable sites analytics.
+     *
      * Unlinks the analytics site and rewrites the routing of the live deployment, so the router no
      * longer injects the tracker and no longer assigns the analytics site’s experiments or flags. The
      * analytics site and its data stay; sites.analytics.enable links it again. Disabling a website
@@ -5165,8 +5203,7569 @@ export interface SitesModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SITE_NOT_FOUND`: The site does not exist in this account. Recovery: `sites.list`.
+     * - `SITE_HOSTING_NOT_CONFIGURED`: The Cloudflare site hosting variables are missing on this API.
+     *   Recovery: `sites.list`.
+     * - `SITE_HOSTING_PROVIDER_ERROR`: Cloudflare rejected or did not answer the request; retry the
+     *   operation. Recovery: `operations.discovery.get`.
+     *
+     * @example Disable analytics
+     * ```ts
+     * await moreflow.sites.analyticsDisable({
+     *   siteId: "52000000-0000-4000-8000-000000000301"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    analyticsDisable(input: SitesContractMap["sites.analytics.disable"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.analytics.disable"]['output']>;
+    /**
+     * Enable sites analytics.
+     *
+     * Keeps a linked analytics site; otherwise links the active analytics site of the website’s
+     * serving hostname (its custom domain, else the default production host) or creates one named
+     * after the website. Then rewrites the routing of the live deployment, so the router injects the
+     * tracker script into every HTML page from now on; without a live deployment the next deployment
+     * picks it up. Calling it again repairs a failed routing write. Installing @moreflow/analytics in
+     * the website stays optional (identify, custom events, experiments in code).
+     *
+     * Operation `sites.analytics.enable` (mutation, beta, contract v2).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SITE_NOT_FOUND`: The site does not exist in this account. Recovery: `sites.list`.
+     * - `SITE_ANALYTICS_NOT_CONFIGURED`: Website analytics is not wired on this API; an operator must
+     *   configure it. Recovery: `sites.get`.
+     * - `SITE_ANALYTICS_HOSTNAME_UNAVAILABLE`: The website has no hostname analytics could track (no
+     *   custom domain and no default production host); connect a domain first. Recovery:
+     *   `sites.domains.create`.
+     * - `CONFLICT`: Another request changed the analytics site of this hostname at the same time; call
+     *   sites.analytics.enable again. Recovery: `sites.analytics.enable`.
+     * - `SITE_HOSTING_NOT_CONFIGURED`: The Cloudflare site hosting variables are missing on this API.
+     *   Recovery: `sites.list`.
+     * - `SITE_HOSTING_PROVIDER_ERROR`: Cloudflare rejected or did not answer the request; retry the
+     *   operation. Recovery: `operations.discovery.get`.
+     *
+     * @example Enable analytics
+     * ```ts
+     * await moreflow.sites.analyticsEnable({
+     *   siteId: "52000000-0000-4000-8000-000000000301"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    analyticsEnable(input: SitesContractMap["sites.analytics.enable"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.analytics.enable"]['output']>;
+    /**
+     * Create sites audit.
+     *
+     * Fetch a bounded set of public pages from a sitemap or URL list and report technical SEO and GEO
+     * findings, including crawl access, canonicals, JSON-LD, llms.txt, entity statements, FAQ
+     * coverage, AI bot directives, article authors, dates, and broken links. A run that exhausts its
+     * time budget returns a partial report with truncated true and truncationReason deadline.
+     *
+     * Operation `sites.audits.create` (mutation, beta, contract v2).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `WEBSITE_AUDIT_INPUT_INVALID`: Neither sitemapUrl nor at least one URL in urls was provided.
+     *   Recovery: `sites.audits.create`.
+     * - `WEBSITE_AUDIT_SITEMAP_UNREACHABLE`: The provided sitemapUrl could not be fetched or was
+     *   rejected. Recovery: `sites.audits.create`.
+     *
+     * @example Audit the public marketing site
+     * ```ts
+     * await moreflow.sites.auditsCreate({
+     *   sitemapUrl: "https://acme.example/sitemap.xml",
+     *   maximumPages: 25,
+     *   checkLinks: true
+     * });
+     * ```
+     *
+     * @example minimal request
+     * ```ts
+     * await moreflow.sites.auditsCreate({
+     *   sitemapUrl: "https://beispiel-coaching.de/seite",
+     *   llmsTxtUrl: "https://beispiel-coaching.de/seite",
+     *   entityName: "Autumn coaching report",
+     *   trackedPrompts: [
+     *     "trackedPrompt_value"
+     *   ],
+     *   urls: [
+     *     "https://beispiel-coaching.de/seite"
+     *   ],
+     *   maximumPages: 1,
+     *   crawlHistory: [
+     *     {
+     *       url: "https://beispiel-coaching.de/seite",
+     *       crawledAt: "2026-11-18T09:30:00.000Z"
+     *     }
+     *   ],
+     *   priorityUrls: [
+     *     "https://beispiel-coaching.de/seite"
+     *   ],
+     *   checkLinks: false,
+     *   maximumLinkChecks: 0
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    auditsCreate(input?: SitesContractMap["sites.audits.create"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.audits.create"]['output']>;
+    /**
+     * Delete sites build variable.
+     *
+     * Deletes the public build variable; the next build runs without it.
+     *
+     * Operation `sites.buildVariables.delete` (mutation, beta, contract v2).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SITE_NOT_FOUND`: The site does not exist in this account. Recovery: `sites.list`.
+     * - `SITE_BUILD_VARIABLE_NOT_FOUND`: The site has no public build variable with this name. Recovery:
+     *   `sites.buildVariables.list`.
+     *
+     * @example Unset public build variable
+     * ```ts
+     * await moreflow.sites.buildVariablesDelete({
+     *   siteId: "52000000-0000-4000-8000-000000000301",
+     *   name: "VITE_API_URL"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    buildVariablesDelete(input: SitesContractMap["sites.buildVariables.delete"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.buildVariables.delete"]['output']>;
+    /**
+     * List sites build variables.
+     *
+     * Returns name, plaintext value, target and timestamps of each public build variable. Values are
+     * public: they are inlined into the browser bundle, so they are never secrets. Secrets are listed
+     * by sites.variables.list instead.
+     *
+     * Operation `sites.buildVariables.list` (query, beta, contract v1).
+     * Cursor-paginated: `iterate("sites.buildVariables.list", input)` walks every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `SITE_NOT_FOUND`: The site does not exist in this account. Recovery: `sites.list`.
+     * - `INVALID_CURSOR`: The cursor is malformed, expired, or was issued for a different query.
+     *   Recovery: `sites.buildVariables.list`.
+     *
+     * @example List public build variables
+     * ```ts
+     * await moreflow.sites.buildVariablesList({
+     *   siteId: "52000000-0000-4000-8000-000000000301"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    buildVariablesList(input: SitesContractMap["sites.buildVariables.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.buildVariables.list"]['output']>;
+    /**
+     * Update sites build variable.
+     *
+     * Creates or replaces one public build variable. The value is stored in plaintext and inlined into
+     * the JavaScript bundle of the next build whose target matches; never store a secret here, use
+     * sites.variables.grants.create (write-only production secrets) for secrets.
+     *
+     * Operation `sites.buildVariables.update` (mutation, beta, contract v2).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SITE_NOT_FOUND`: The site does not exist in this account. Recovery: `sites.list`.
+     * - `SITE_BUILD_VARIABLE_NAME_NOT_PUBLIC`: The name does not start with VITE_ or PUBLIC_; it may be
+     *   a secret. Recovery: `sites.variables.grants.create`.
+     * - `SITE_BUILD_VARIABLE_LIMIT_REACHED`: The site already has the maximum number of public build
+     *   variables. Recovery: `sites.buildVariables.list`.
+     *
+     * @example Set public build variable
+     * ```ts
+     * await moreflow.sites.buildVariablesUpdate({
+     *   siteId: "52000000-0000-4000-8000-000000000301",
+     *   name: "VITE_API_URL",
+     *   value: "https://api.example.com"
+     * });
+     * ```
+     *
+     * @example Set preview-only public variable
+     * ```ts
+     * await moreflow.sites.buildVariablesUpdate({
+     *   siteId: "52000000-0000-4000-8000-000000000301",
+     *   name: "PUBLIC_CHECKOUT_MODE",
+     *   value: "test",
+     *   target: "preview"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    buildVariablesUpdate(input: SitesContractMap["sites.buildVariables.update"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.buildVariables.update"]['output']>;
+    /**
+     * Get sites capabilities.
+     *
+     * Returns canManage, the hosted-site allowance (siteLimit), whether a site can be created now
+     * (canCreateSite) and, when not, why (createSiteBlockedReason), the hosting state of the
+     * subscription (hostingState, suspendsAt), domainsPerSiteLimit, migrationPreviewLimit,
+     * activeUnverifiedMigrations, serverSecrets (whether write-only server secrets can be stored on
+     * this API, with the reason when not; check it before sending secret values) and previewSignIn
+     * (whether sign_in preview protection is ready on this API, with the reason when not; check it
+     * before choosing sign_in).
+     *
+     * Operation `sites.capabilities.get` (query, beta, contract v2).
+     *
+     * @example Site capabilities
+     * ```ts
+     * await moreflow.sites.capabilitiesGet({});
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    capabilitiesGet(input?: SitesContractMap["sites.capabilities.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.capabilities.get"]['output']>;
+    /**
+     * Propose sites change.
+     *
+     * This is how a person or agent asks for a change to the text or content of a hosted website.
+     * Moreflow runs it as a metered AI repository change (normal account AI usage, billed apart from
+     * hosting) on the site repository, limited to the target files: the text and content files under
+     * content/ and src/content/ unless targetPaths name others. The result is a preview deployment of
+     * a pull request. Follow the change with repositories.changes.get, find the preview with
+     * sites.deployments.list, and publish it in the moreflow web app (only a signed-in person can
+     * publish it).
+     *
+     * Operation `sites.changes.propose` (mutation, beta, contract v2).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SITE_NOT_FOUND`: The site does not exist in this account. Recovery: `sites.list`.
+     * - `SITE_CHANGE_PREVIEW_UNAVAILABLE`: The repository policy would not end the change as a pull
+     *   request preview: pull requests are never opened, or changes push to the production branch.
+     *   Recovery: `repositories.update`.
+     * - `SITE_CHANGE_TARGETS_REQUIRED`: No targetPaths were given and no text or content file under
+     *   content/ or src/content/ is allowed by the repository policy. Recovery: `sites.changes.propose`.
+     * - `SITE_CHANGE_REPOSITORY_UNREADABLE`: The production branch tree could not be read through the
+     *   GitHub App, so target files cannot be picked. Recovery: `repositories.verify`.
+     * - `SITE_CHANGE_NOT_CONFIGURED`: Repository changes are not wired on this API. Recovery:
+     *   `sites.list`.
+     * - `REPOSITORY_CONNECTION_NOT_FOUND`: The connection is absent or disconnected. Recovery:
+     *   `repositories.list`.
+     * - `REPOSITORY_LANE_PURPOSE_MISMATCH`: The connection purpose does not authorize the requested
+     *   lane. Recovery: `repositories.list`.
+     * - `REPOSITORY_CONNECTION_UNVERIFIED`: The connection must be verified before proposing a change.
+     *   Recovery: `repositories.verify`.
+     * - `REPOSITORY_READ_ONLY`: The connection has no configured push strategy. Recovery:
+     *   `repositories.update`.
+     * - `REPOSITORY_SUPPORT_POLICY_INVALID`: A support-remediation change needs a connection policy that
+     *   satisfies the support lane requirements. Recovery: `repositories.update`.
+     * - `REPOSITORY_CHANGE_ACTIVE`: Another change is still active on the connection. Recovery:
+     *   `repositories.changes.get`.
+     * - `REPOSITORY_CHANGE_NOT_FOUND`: The change is not available in this account. Recovery:
+     *   `repositories.changes.list`.
+     * - `REPOSITORY_CHANGE_QUOTA_EXCEEDED`: The account reached its active change-run limit or its
+     *   rolling 24-hour start limit. Recovery: `repositories.changes.list`.
+     * - `TEMPORAL_START_FAILED`: Temporal could not start the persisted change workflow. Recovery:
+     *   `repositories.changes.get`.
+     * - `SEO_PUBLICATION_AUTHORITY_REQUIRED`: The exact revision, baseline or current user authority
+     *   could not be validated. Recovery: `repositories.list`.
+     * - `SEO_FULL_AUTONOMY_MARKER_FORBIDDEN`: A caller supplied evidence reserved for the trusted SEO
+     *   executor. Recovery: `sites.seo.overview.get`.
+     * - `SEO_FULL_AUTONOMY_AUTHORITY_REQUIRED`: The trusted consent or its current publication authority
+     *   is invalid. Recovery: `sites.seo.overview.get`.
+     * - `SEO_ARTIFACT_BINDING_INVALID`: The artifact evidence does not match persisted content and file
+     *   writes. Recovery: `sites.seo.content.get`.
+     * - `WEBSITE_TASK_ROUTE_UNAVAILABLE`: Account policy cannot supply a paid agent website route.
+     *   Recovery: `billing.entitlements.get`.
+     * - `REPOSITORY_PATH_FORBIDDEN_PATH`: The proposed paths include unsafe or forbidden files.
+     *   Recovery: `repositories.get`.
+     * - `REPOSITORY_PATH_SCOPE_EXPANSION`: The plan is empty or exceeds the permitted path count.
+     *   Recovery: `repositories.get`.
+     * - `REPOSITORY_PATH_SKILLS_TOUCHED`: The plan modifies an immutable skills tree. Recovery:
+     *   `repositories.get`.
+     * - `REPOSITORY_PATH_MIGRATION_OR_SCHEMA_CHANGE`: The plan modifies database schema or migrations.
+     *   Recovery: `repositories.get`.
+     * - `REPOSITORY_PATH_SENSITIVE_TOPIC_DETECTED`: The plan includes secrets or credential files.
+     *   Recovery: `repositories.get`.
+     * - `REPOSITORY_PATH_CHANGED_TEST_MISSING`: The connection requires a regression test in the plan.
+     *   Recovery: `repositories.get`.
+     * - `REPOSITORY_PATH_PATH_NOT_ALLOWLISTED`: A proposed path is outside the connection allowlist.
+     *   Recovery: `repositories.get`.
+     *
+     * @example Change a headline
+     * ```ts
+     * await moreflow.sites.changesPropose({
+     *   siteId: "52000000-0000-4000-8000-000000000301",
+     *   description: "Change the pricing page headline to \"Plans for every team\".",
+     *   targetPaths: [
+     *     "content/pricing.mdx"
+     *   ]
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    changesPropose(input: SitesContractMap["sites.changes.propose"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.changes.propose"]['output']>;
+    /**
+     * Create site.
+     *
+     * Import step after repositories.github.list (reuse its connectionId) or repositories.connect
+     * (purpose website, the repositories.github.inspection.get proposal). Refused with
+     * SUBSCRIPTION_INACTIVE while the subscription is lapsed, and with SITE_LIMIT_REACHED once the
+     * account hosts as many sites as its plan includes (sites.list reports siteLimit and
+     * canCreateSite). Records the site with its build settings, then builds the head of the production
+     * branch as the first production deployment, which goes live when ready (deploy false skips it).
+     * When that deployment cannot start, the site is still created and initialDeployment.problem names
+     * the recovery. Deployability is not re-checked here: repositories.github.inspection.get reports
+     * it, and an undeployable repository fails its build with the reason in the build log. With
+     * migrationId (the website migration hand-over) the new site is linked to that verified migration
+     * and its first deployment is a preview: production happens only through sites.migrations.publish;
+     * staging is then removed with sites.migrations.staging.delete.
+     *
+     * Operation `sites.create` (mutation, beta, contract v2).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `REPOSITORY_CONNECTION_NOT_FOUND`: The repository connection does not exist or is disconnected.
+     *   Recovery: `repositories.list`.
+     * - `SITE_REPOSITORY_PURPOSE_MISMATCH`: The repository connection does not have purpose website.
+     *   Recovery: `repositories.update`.
+     * - `SITE_ALREADY_EXISTS`: The connection already has a site (recovery reads it), or the slug is
+     *   taken. Recovery: `sites.get`.
+     * - `SITE_LIMIT_REACHED`: The account hosts as many sites as its plan includes plus its extra sites
+     *   (context.limit, context.current): buy an extra site (EUR 10 net/month) or choose a larger plan.
+     *   Recovery: `billing.entitlements.get`.
+     *
+     * @example Import site
+     * ```ts
+     * await moreflow.sites.create({
+     *   repositoryConnectionId: "52000000-0000-4000-8000-000000000101",
+     *   productionBranch: "main"
+     * });
+     * ```
+     *
+     * @example Import monorepo app
+     * ```ts
+     * await moreflow.sites.create({
+     *   repositoryConnectionId: "52000000-0000-4000-8000-000000000101",
+     *   productionBranch: "main",
+     *   rootDirectory: "apps/web"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    create(input: SitesContractMap["sites.create"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.create"]['output']>;
+    /**
+     * Delete site.
+     *
+     * Irreversible. Detaches every domain and removes its routing, removes the default production host
+     * and each deployment preview host, deletes each deployment worker script, then deletes the site
+     * with its deployments, domains, server variables and build logs. Refused with
+     * SITE_DEPLOYMENT_IN_PROGRESS while a deployment is queued, building or uploading. The GitHub
+     * repository and the repository connection stay (repositories.disconnect removes the connection).
+     * Managed DNS zones and records stay unchanged, and the analytics site stays. A provider failure
+     * leaves the site intact; repeat the call to resume.
+     *
+     * Operation `sites.delete` (mutation, beta, contract v2).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SITE_NOT_FOUND`: The site does not exist in this account. Recovery: `sites.list`.
+     * - `SITE_DEPLOYMENT_IN_PROGRESS`: A deployment is queued, building or uploading. Wait until it is
+     *   ready or failed, then delete the site. Recovery: `sites.deployments.list`.
+     * - `SITE_HOSTING_NOT_CONFIGURED`: The Cloudflare site hosting variables are missing on this API.
+     *   Recovery: `sites.list`.
+     * - `SITE_HOSTING_PROVIDER_ERROR`: Cloudflare rejected or did not answer the request; retry the
+     *   operation. Recovery: `operations.discovery.get`.
+     *
+     * @example Delete website
+     * ```ts
+     * await moreflow.sites.delete({
+     *   siteId: "52000000-0000-4000-8000-000000000301"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    delete(input: SitesContractMap["sites.delete"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.delete"]['output']>;
+    /**
+     * Cancel sites deployment.
+     *
+     * Cancels the build workflow, which stops the build sandbox and deletes the checkout, then marks
+     * the deployment failed with cancelledAt and "Cancelled by <member>" as error. Only queued
+     * (including awaiting approval), building and uploading deployments can be cancelled (see
+     * cancellable); a finished one answers SITE_DEPLOYMENT_NOT_CANCELLABLE. Build the commit again
+     * with sites.deployments.create.
+     *
+     * Operation `sites.deployments.cancel` (mutation, beta, contract v2).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SITE_NOT_FOUND`: The site does not exist in this account. Recovery: `sites.list`.
+     * - `SITE_DEPLOYMENT_NOT_FOUND`: The deployment does not belong to this site. Recovery:
+     *   `sites.deployments.list`.
+     * - `SITE_DEPLOYMENT_NOT_CANCELLABLE`: The build already finished (ready, failed or superseded); a
+     *   ready deployment that went live is undone with sites.deployments.rollback. Recovery:
+     *   `sites.deployments.get`.
+     * - `SITE_BUILD_PIPELINE_UNAVAILABLE`: The build pipeline could not be reached to stop the build;
+     *   nothing changed, retry. Recovery: `sites.deployments.cancel`.
+     *
+     * @example Cancel build
+     * ```ts
+     * await moreflow.sites.deploymentsCancel({
+     *   siteId: "52000000-0000-4000-8000-000000000301",
+     *   deploymentId: "52000000-0000-4000-8000-000000000401"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    deploymentsCancel(input: SitesContractMap["sites.deployments.cancel"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.deployments.cancel"]['output']>;
+    /**
+     * Create sites deployment.
+     *
+     * Records a queued deployment with its worker script name and starts the build pipeline when it is
+     * available. Without commitSha it builds the current head of branch, read through the GitHub App
+     * like the first deployment of sites.create; this is the deploy step after sites.create with
+     * deploy false and the variable operations (sites.variables.grants.create for secrets,
+     * sites.buildVariables.update for public build variables). A head that cannot be read fails with
+     * NOT_FOUND (reason SITE_PRODUCTION_BRANCH_NOT_FOUND, SITE_BRANCH_NOT_FOUND or
+     * GITHUB_INSTALLATION_NOT_FOUND) or VALIDATION_ERROR (reason SITE_DEPLOY_SOURCE_UNSUPPORTED or
+     * SITE_BRANCH_HEAD_UNAVAILABLE: retry, or pass commitSha), with the recovery to follow. While the
+     * site has no live deployment, a production build goes live by itself once ready; after that,
+     * production deployments go live only through publish.
+     *
+     * Operation `sites.deployments.create` (mutation, beta, contract v2).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SITE_NOT_FOUND`: The site does not exist in this account. Recovery: `sites.list`.
+     *
+     * @example Preview deployment
+     * ```ts
+     * await moreflow.sites.deploymentsCreate({
+     *   siteId: "52000000-0000-4000-8000-000000000301",
+     *   commitSha: "a1b2c3d",
+     *   branch: "feature/hero",
+     *   pullRequestNumber: 12
+     * });
+     * ```
+     *
+     * @example Deploy production branch head
+     * ```ts
+     * await moreflow.sites.deploymentsCreate({
+     *   siteId: "52000000-0000-4000-8000-000000000301",
+     *   branch: "main",
+     *   kind: "production"
+     * });
+     * ```
+     *
+     * @example Redeploy a ready commit
+     * ```ts
+     * await moreflow.sites.deploymentsCreate({
+     *   siteId: "52000000-0000-4000-8000-000000000301",
+     *   commitSha: "a1b2c3d",
+     *   branch: "main",
+     *   redeploy: true
+     * });
+     * ```
+     *
+     * @example Build an experiment variant
+     * ```ts
+     * await moreflow.sites.deploymentsCreate({
+     *   siteId: "52000000-0000-4000-8000-000000000301",
+     *   commitSha: "a1b2c3d",
+     *   branch: "feature/hero",
+     *   pullRequestNumber: 12,
+     *   kind: "production",
+     *   promote: false
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    deploymentsCreate(input: SitesContractMap["sites.deployments.create"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.deployments.create"]['output']>;
+    /**
+     * Get sites deployment.
+     *
+     * Poll this while a deployment builds; it reports status, error and preview URL.
+     *
+     * Operation `sites.deployments.get` (query, beta, contract v1).
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `SITE_NOT_FOUND`: The site does not exist in this account. Recovery: `sites.list`.
+     * - `SITE_DEPLOYMENT_NOT_FOUND`: The deployment does not belong to this site. Recovery:
+     *   `sites.deployments.list`.
+     *
+     * @example Get deployment
+     * ```ts
+     * await moreflow.sites.deploymentsGet({
+     *   siteId: "52000000-0000-4000-8000-000000000301",
+     *   deploymentId: "52000000-0000-4000-8000-000000000401"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    deploymentsGet(input: SitesContractMap["sites.deployments.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.deployments.get"]['output']>;
+    /**
+     * List sites deployments.
+     *
+     * Returns preview and production deployments with their siteId, status, preview URL, which one is
+     * live, and the commit message (the pull request title for previews) and GitHub author from the
+     * webhook that started them. Without siteId it returns the newest deployments across every site of
+     * the account.
+     *
+     * Operation `sites.deployments.list` (query, beta, contract v1).
+     * Cursor-paginated: `iterate("sites.deployments.list", input)` walks every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `SITE_NOT_FOUND`: The site does not exist in this account. Recovery: `sites.list`.
+     * - `INVALID_CURSOR`: The cursor is malformed, expired, or was issued for a different query.
+     *   Recovery: `sites.deployments.list`.
+     *
+     * @example List deployments
+     * ```ts
+     * await moreflow.sites.deploymentsList({
+     *   siteId: "52000000-0000-4000-8000-000000000301"
+     * });
+     * ```
+     *
+     * @example List the newest deployments of the account
+     * ```ts
+     * await moreflow.sites.deploymentsList({
+     *   limit: 20
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    deploymentsList(input?: SitesContractMap["sites.deployments.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.deployments.list"]['output']>;
+    /**
+     * List sites deployments logs.
+     *
+     * Step entries mark clone, install, build and upload starting, succeeding or failing; output
+     * entries carry the sanitized command output. Page with cursor = nextCursor; while the deployment
+     * runs, poll with the last nextCursor for new entries. nextCursor is null once the deployment is
+     * finished and the last entry was returned.
+     *
+     * Operation `sites.deployments.logs.list` (query, beta, contract v1).
+     * Cursor-paginated: `iterate("sites.deployments.logs.list", input)` walks every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `SITE_NOT_FOUND`: The site does not exist in this account. Recovery: `sites.list`.
+     * - `SITE_DEPLOYMENT_NOT_FOUND`: The deployment does not belong to this site. Recovery:
+     *   `sites.deployments.list`.
+     * - `INVALID_CURSOR`: The cursor is malformed, expired, or was issued for a different query.
+     *   Recovery: `sites.deployments.logs.list`.
+     *
+     * @example Read build log
+     * ```ts
+     * await moreflow.sites.deploymentsLogsList({
+     *   siteId: "52000000-0000-4000-8000-000000000301",
+     *   deploymentId: "52000000-0000-4000-8000-000000000401"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    deploymentsLogsList(input: SitesContractMap["sites.deployments.logs.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.deployments.logs.list"]['output']>;
+    /**
+     * Publish sites deployment.
+     *
+     * Promotes the deployment onto the site's stable production script (its retained build, with the
+     * current server variables kept there), rewrites the routing config of every site domain to it,
+     * then moves the production pointer. Server variables are never rebuilt into a script, so a
+     * changed variable applies at once. Only deployments with restorable true can go live: outside the
+     * rollback window (the live one, the newest 10 other ready production deployments, and any ready
+     * within 30 days) the script is deleted and the call answers SITE_DEPLOYMENT_NOT_READY with reason
+     * SITE_DEPLOYMENT_SCRIPT_DELETED.
+     *
+     * Operation `sites.deployments.publish` (mutation, beta, contract v2).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SITE_NOT_FOUND`: The site does not exist in this account. Recovery: `sites.list`.
+     * - `SITE_DEPLOYMENT_NOT_FOUND`: The deployment does not belong to this site. Recovery:
+     *   `sites.deployments.list`.
+     * - `SITE_DEPLOYMENT_NOT_READY`: The deployment has not finished building or failed, or (reason
+     *   SITE_DEPLOYMENT_SCRIPT_DELETED) it is outside the rollback window and its worker script was
+     *   deleted; then the recovery builds the commit again. Recovery: `sites.deployments.get`.
+     * - `SITE_HOSTING_NOT_CONFIGURED`: The Cloudflare site hosting variables are missing on this API.
+     *   Recovery: `sites.list`.
+     * - `SITE_HOSTING_PROVIDER_ERROR`: Cloudflare rejected or did not answer the request; retry the
+     *   operation. Recovery: `operations.discovery.get`.
+     *
+     * @example Promote
+     * ```ts
+     * await moreflow.sites.deploymentsPublish({
+     *   siteId: "52000000-0000-4000-8000-000000000301",
+     *   deploymentId: "52000000-0000-4000-8000-000000000401"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    deploymentsPublish(input: SitesContractMap["sites.deployments.publish"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.deployments.publish"]['output']>;
+    /**
+     * Rollback sites deployment.
+     *
+     * One operation: without a deploymentId it returns to the previously live deployment whose worker
+     * script is still uploaded. The restored build runs with the current server variables (they live
+     * on the stable production script and are kept across promotions). Deployments outside the
+     * rollback window (restorable false) answer SITE_DEPLOYMENT_NOT_READY with reason
+     * SITE_DEPLOYMENT_SCRIPT_DELETED.
+     *
+     * Operation `sites.deployments.rollback` (mutation, beta, contract v2).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SITE_NOT_FOUND`: The site does not exist in this account. Recovery: `sites.list`.
+     * - `SITE_DEPLOYMENT_NOT_FOUND`: The deployment does not belong to this site. Recovery:
+     *   `sites.deployments.list`.
+     * - `SITE_DEPLOYMENT_NOT_READY`: The deployment has not finished building or failed, or (reason
+     *   SITE_DEPLOYMENT_SCRIPT_DELETED) it is outside the rollback window and its worker script was
+     *   deleted; then the recovery builds the commit again. Recovery: `sites.deployments.get`.
+     * - `SITE_HOSTING_NOT_CONFIGURED`: The Cloudflare site hosting variables are missing on this API.
+     *   Recovery: `sites.list`.
+     * - `SITE_HOSTING_PROVIDER_ERROR`: Cloudflare rejected or did not answer the request; retry the
+     *   operation. Recovery: `operations.discovery.get`.
+     * - `SITE_ROLLBACK_TARGET_MISSING`: No earlier live deployment exists to return to. Recovery:
+     *   `sites.deployments.list`.
+     *
+     * @example Rollback
+     * ```ts
+     * await moreflow.sites.deploymentsRollback({
+     *   siteId: "52000000-0000-4000-8000-000000000301"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    deploymentsRollback(input: SitesContractMap["sites.deployments.rollback"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.deployments.rollback"]['output']>;
+    /**
+     * Create sites domain.
+     *
+     * The given hostname becomes primary. A root domain must be a zone in moreflow DNS (no CNAME at
+     * the apex): the routing worker is attached to it and to www, which answers 308 to the root. A,
+     * AAAA or CNAME records already on those hosts answer CONFIRMATION_REQUIRED (reason
+     * SITE_DOMAIN_DNS_RECORDS_EXIST) until the call is repeated with replaceDnsRecords: true, which
+     * replaces exactly those records and keeps them for sites.domains.delete to restore. A www
+     * hostname in a managed zone is primary with the root redirecting to it. A subdomain at external
+     * DNS gets a Cloudflare for SaaS custom hostname and returns the exact CNAME and TXT records; poll
+     * sites.domains.verify until active. Switch the primary with sites.domains.update.
+     *
+     * Operation `sites.domains.create` (mutation, beta, contract v3).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SITE_NOT_FOUND`: The site does not exist in this account. Recovery: `sites.list`.
+     * - `SITE_DOMAIN_INVALID`: The hostname is not a valid domain name. Recovery:
+     *   `sites.domains.create`.
+     * - `SITE_DOMAIN_MODE_INVALID`: custom_hostname was requested for a root domain, which cannot be a
+     *   CNAME. Recovery: `sites.domains.create`.
+     * - `SITE_DOMAIN_TAKEN`: Another site or Cloudflare zone already serves the hostname; when it is the
+     *   redirect host of a domain of this site, recovery makes it primary. Recovery:
+     *   `sites.domains.list`.
+     * - `SITE_DOMAIN_LIMIT_REACHED`: The site already has the maximum number of domains. Recovery:
+     *   `sites.domains.delete`.
+     * - `SITE_DOMAIN_ZONE_NOT_FOUND`: The root domain is not a zone in moreflow DNS; import it first.
+     *   Recovery: `domains.dns.zones.import`.
+     * - `SITE_DOMAIN_ZONE_NOT_ACTIVE`: The zone exists but its nameservers do not point to moreflow yet.
+     *   Recovery: `domains.dns.zones.import`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Reason SITE_DOMAIN_DNS_RECORDS_EXIST: A, AAAA or CNAME records on the hostname or its root/www
+     *   counterpart point elsewhere (details.records); repeat with replaceDnsRecords: true after the
+     *   person confirmed. Recovery: `sites.domains.create`.
+     * - `SITE_HOSTING_NOT_CONFIGURED`: The Cloudflare site hosting variables are missing on this API.
+     *   Recovery: `sites.list`.
+     * - `SITE_HOSTING_PROVIDER_ERROR`: Cloudflare rejected or did not answer the request; retry the
+     *   operation. Recovery: `operations.discovery.get`.
+     *
+     * @example Root domain
+     * ```ts
+     * await moreflow.sites.domainsCreate({
+     *   siteId: "52000000-0000-4000-8000-000000000301",
+     *   hostname: "example.de"
+     * });
+     * ```
+     *
+     * @example Subdomain at external DNS
+     * ```ts
+     * await moreflow.sites.domainsCreate({
+     *   siteId: "52000000-0000-4000-8000-000000000301",
+     *   hostname: "shop.example.de"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    domainsCreate(input: SitesContractMap["sites.domains.create"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.domains.create"]['output']>;
+    /**
+     * Delete sites domain.
+     *
+     * Detaches the routing worker or deletes the custom hostname, restores the DNS records
+     * sites.domains.create replaced (replaceDnsRecords), removes the routing config and deletes the
+     * domain. Other DNS records in moreflow DNS are left unchanged.
+     *
+     * Operation `sites.domains.delete` (mutation, beta, contract v2).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SITE_NOT_FOUND`: The site does not exist in this account. Recovery: `sites.list`.
+     * - `SITE_DOMAIN_NOT_FOUND`: The domain does not belong to this site. Recovery:
+     *   `sites.domains.list`.
+     * - `SITE_HOSTING_NOT_CONFIGURED`: The Cloudflare site hosting variables are missing on this API.
+     *   Recovery: `sites.list`.
+     * - `SITE_HOSTING_PROVIDER_ERROR`: Cloudflare rejected or did not answer the request; retry the
+     *   operation. Recovery: `operations.discovery.get`.
+     *
+     * @example Remove domain
+     * ```ts
+     * await moreflow.sites.domainsDelete({
+     *   siteId: "52000000-0000-4000-8000-000000000301",
+     *   domainId: "52000000-0000-4000-8000-000000000501"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    domainsDelete(input: SitesContractMap["sites.domains.delete"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.domains.delete"]['output']>;
+    /**
+     * List sites domains.
+     *
+     * Returns each domain with its site, mode, status and the DNS records still to create. Without
+     * siteId it lists the domains of every site in the account, for example to show which website each
+     * domain serves.
+     *
+     * Operation `sites.domains.list` (query, beta, contract v1).
+     * Cursor-paginated: `iterate("sites.domains.list", input)` walks every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `SITE_NOT_FOUND`: The site does not exist in this account. Recovery: `sites.list`.
+     * - `INVALID_CURSOR`: The cursor is malformed, expired, or was issued for a different query.
+     *   Recovery: `sites.domains.list`.
+     *
+     * @example List domains
+     * ```ts
+     * await moreflow.sites.domainsList({
+     *   siteId: "52000000-0000-4000-8000-000000000301"
+     * });
+     * ```
+     *
+     * @example List every domain of the account
+     * ```ts
+     * await moreflow.sites.domainsList({});
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    domainsList(input?: SitesContractMap["sites.domains.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.domains.list"]['output']>;
+    /**
+     * Update sites domain.
+     *
+     * Swaps the primary hostname with its root/www counterpart from redirectHostnames and rewrites the
+     * routing config: the primary serves the live deployment, the counterpart answers 308 to it.
+     * Passing the current primary re-applies the routing.
+     *
+     * Operation `sites.domains.update` (mutation, beta, contract v2).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SITE_NOT_FOUND`: The site does not exist in this account. Recovery: `sites.list`.
+     * - `SITE_DOMAIN_NOT_FOUND`: The domain does not belong to this site. Recovery:
+     *   `sites.domains.list`.
+     * - `SITE_DOMAIN_PRIMARY_INVALID`: primaryHostname is neither the domain's hostname nor one of its
+     *   redirectHostnames. Recovery: `sites.domains.update`.
+     * - `SITE_DOMAIN_NOT_VERIFIED`: The domain is not active yet, so its hosts cannot serve HTTPS;
+     *   verify it first. Recovery: `sites.domains.verify`.
+     * - `SITE_HOSTING_NOT_CONFIGURED`: The Cloudflare site hosting variables are missing on this API.
+     *   Recovery: `sites.list`.
+     * - `SITE_HOSTING_PROVIDER_ERROR`: Cloudflare rejected or did not answer the request; retry the
+     *   operation. Recovery: `operations.discovery.get`.
+     *
+     * @example Make www primary
+     * ```ts
+     * await moreflow.sites.domainsUpdate({
+     *   siteId: "52000000-0000-4000-8000-000000000301",
+     *   domainId: "52000000-0000-4000-8000-000000000501",
+     *   primaryHostname: "www.example.de"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    domainsUpdate(input: SitesContractMap["sites.domains.update"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.domains.update"]['output']>;
+    /**
+     * Verify sites domain.
+     *
+     * Polls Cloudflare and stores the current status, the records still to create and any validation
+     * errors.
+     *
+     * Operation `sites.domains.verify` (mutation, beta, contract v2).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SITE_NOT_FOUND`: The site does not exist in this account. Recovery: `sites.list`.
+     * - `SITE_DOMAIN_NOT_FOUND`: The domain does not belong to this site. Recovery:
+     *   `sites.domains.list`.
+     * - `SITE_HOSTING_NOT_CONFIGURED`: The Cloudflare site hosting variables are missing on this API.
+     *   Recovery: `sites.list`.
+     * - `SITE_HOSTING_PROVIDER_ERROR`: Cloudflare rejected or did not answer the request; retry the
+     *   operation. Recovery: `operations.discovery.get`.
+     *
+     * @example Verify domain
+     * ```ts
+     * await moreflow.sites.domainsVerify({
+     *   siteId: "52000000-0000-4000-8000-000000000301",
+     *   domainId: "52000000-0000-4000-8000-000000000501"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    domainsVerify(input: SitesContractMap["sites.domains.verify"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.domains.verify"]['output']>;
+    /**
+     * Get site.
+     *
+     * Returns the site with its repository connection, production branch and live deployment.
+     *
+     * Operation `sites.get` (query, beta, contract v1).
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `SITE_NOT_FOUND`: The site does not exist in this account. Recovery: `sites.list`.
+     *
+     * @example Get site
+     * ```ts
+     * await moreflow.sites.get({
+     *   siteId: "52000000-0000-4000-8000-000000000301"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    get(input: SitesContractMap["sites.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.get"]['output']>;
+    /**
+     * List sites.
+     *
+     * Returns the sites with their production pointer, repository (owner/repo) and most recent
+     * deployment. The manage capability, the hosted-site allowance and the hosting state:
+     * sites.capabilities.get.
+     *
+     * Operation `sites.list` (query, beta, contract v1).
+     * Cursor-paginated: `iterate("sites.list", input)` walks every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `INVALID_CURSOR`: The cursor is malformed, expired, or was issued for a different query.
+     *   Recovery: `sites.list`.
+     *
+     * @example List sites
+     * ```ts
+     * await moreflow.sites.list({});
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    list(input?: SitesContractMap["sites.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.list"]['output']>;
+    /**
+     * List sites logs.
+     *
+     * Every request to the site’s production hosts and deployment URLs from the last 7 days: method,
+     * host, path, status, duration, country, Cloudflare colo, cache status, the deployment that served
+     * it and its console output and exceptions. Filter by time window, environment, status class or
+     * exact status, method, host, deployment, colo, ray id, URL text and console text; page with
+     * cursor = nextCursor. Build logs of a deployment are sites.deployments.logs.list.
+     *
+     * Operation `sites.logs.list` (query, beta, contract v2).
+     * Cursor-paginated: `iterate("sites.logs.list", input)` walks every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `SITE_NOT_FOUND`: The site does not exist in this account. Recovery: `sites.list`.
+     * - `SITE_HOSTING_NOT_CONFIGURED`: The Cloudflare site hosting variables are missing on this API.
+     *   Recovery: `sites.list`.
+     * - `SITE_HOSTING_PROVIDER_ERROR`: Cloudflare rejected or did not answer the request; retry the
+     *   operation. Recovery: `operations.discovery.get`.
+     * - `SITE_REQUEST_LOGS_NOT_CONFIGURED`: Request logs are not configured on this API (Cloudflare
+     *   token or Workers Observability access missing). Build logs stay readable. Recovery:
+     *   `sites.deployments.list`.
+     * - `SITE_REQUEST_LOGS_PROVIDER_ERROR`: Cloudflare Workers Logs failed or did not answer; retry the
+     *   operation. Recovery: `operations.discovery.get`.
+     * - `INVALID_CURSOR`: The cursor is malformed, expired, or was issued for a different query.
+     *   Recovery: `sites.logs.list`.
+     *
+     * @example Latest requests
+     * ```ts
+     * await moreflow.sites.logsList({
+     *   siteId: "52000000-0000-4000-8000-000000000301"
+     * });
+     * ```
+     *
+     * @example Server errors today
+     * ```ts
+     * await moreflow.sites.logsList({
+     *   siteId: "52000000-0000-4000-8000-000000000301",
+     *   statusClass: "5xx",
+     *   startAt: "2026-11-07T00:00:00.000Z"
+     * });
+     * ```
+     *
+     * @example Requests one deployment served
+     * ```ts
+     * await moreflow.sites.logsList({
+     *   siteId: "52000000-0000-4000-8000-000000000301",
+     *   deploymentId: "52000000-0000-4000-8000-000000000401"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    logsList(input: SitesContractMap["sites.logs.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.logs.list"]['output']>;
+    /**
+     * Create sites migrations build.
+     *
+     * Writes the plan into the repository as site_migration lane coding-agent sessions over the
+     * website starter: content/*.ts with the source text word for word, src/styles/tokens.css, the
+     * redirect map, the page list behind sitemap and llms.txt, and the routes and sections. npm run
+     * lint (design check) and npm run build must pass. preview builds the key pages into the moreflow
+     * staging repository (a signed-in, noindex preview); its contact forms render without submitting
+     * and booking links out. full needs verified ownership and the handed-over customer repository; it
+     * creates the moreflow forms and covers every page and post. Keep as is compares each preview with
+     * the source (sites.parity.visual.run) and repeats the session on the worst URLs until parity
+     * passes or the cap is spent; the result reports the verdict per URL. Runs in the background: poll
+     * sites.migrations.builds.get; the ready preview URL also appears on sites.migrations.get. A build
+     * already queued or running is returned instead of a second one.
+     *
+     * Operation `sites.migrations.builds.create` (mutation, beta, contract v4).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SITE_MIGRATION_NOT_FOUND`: No website migration with this id exists in the account (it was
+     *   deleted, or expired unverified). Recovery: `sites.migrations.list`.
+     * - `SITE_MIGRATION_OWNERSHIP_UNVERIFIED`: Ownership of the source website is not verified yet;
+     *   publish the DNS TXT record, meta tag or well-known file from sites.migrations.get, then verify.
+     *   Recovery: `sites.migrations.ownership.verify`.
+     * - `SITE_MIGRATION_CREDITS_INSUFFICIENT`: The AI usage balance is below the low estimate, or cannot
+     *   hold the confirmed maxChargeMicroCents. Nothing is charged; top up the wallet and repeat the
+     *   call. Recovery: `billing.wallet.get`.
+     * - `SITE_MIGRATION_STAGING_NOT_CONFIGURED`: Operator action: website migration staging storage (R2
+     *   object storage) is not configured on this environment, so no migration preview can be built. The
+     *   migration itself is kept. Recovery: `sites.migrations.get`.
+     * - `SITE_MIGRATION_BUILD_PLAN_MISSING`: The build scope has no plan yet (preview: the key_pages
+     *   plan, full: the full plan). Recovery: `sites.migrations.plans.generate`.
+     * - `SITE_MIGRATION_BUILD_PLAN_STALE`: planRevision is not the current plan revision; read the plan
+     *   again and confirm the build of the current one. Recovery: `sites.migrations.plans.get`.
+     * - `SITE_MIGRATION_CUSTOMER_REPOSITORY_REQUIRED`: A full build writes into the customer repository:
+     *   hand the migration over first, so it has a site on a customer-held connection. Recovery:
+     *   `sites.migrations.handOver.run`.
+     * - `SITE_MIGRATION_BUILD_NOT_CONFIGURED`: This runtime has no build worker (Temporal) wired.
+     *   Recovery: `sites.migrations.get`.
+     * - `SITE_MIGRATION_BUILD_START_FAILED`: The build could not be queued; it is recorded as failed and
+     *   its hold released. Retry. Recovery: `sites.migrations.builds.create`.
+     *
+     * @example Build the preview
+     * ```ts
+     * await moreflow.sites.migrationsBuildsCreate({
+     *   migrationId: "52000000-0000-4000-8000-000000000501",
+     *   scope: "preview",
+     *   maxChargeMicroCents: 400000000
+     * });
+     * ```
+     *
+     * @example Build the full site
+     * ```ts
+     * await moreflow.sites.migrationsBuildsCreate({
+     *   migrationId: "52000000-0000-4000-8000-000000000501",
+     *   scope: "full",
+     *   planRevision: 3,
+     *   maxChargeMicroCents: 2000000000
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    migrationsBuildsCreate(input: SitesContractMap["sites.migrations.builds.create"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.migrations.builds.create"]['output']>;
+    /**
+     * Get sites migrations build.
+     *
+     * Returns the build with its status. Once succeeded, result carries the preview URL, why the build
+     * stopped, each agent session (repository change, gates, parity), the last parity verdict per URL
+     * (Keep as is), the moreflow forms created (full) and what was charged. A failed build carries
+     * error {code, message}.
+     *
+     * Operation `sites.migrations.builds.get` (query, beta, contract v3).
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `SITE_MIGRATION_BUILD_NOT_FOUND`: No build with this id exists on the migration. Recovery:
+     *   `sites.migrations.get`.
+     *
+     * @example Get build
+     * ```ts
+     * await moreflow.sites.migrationsBuildsGet({
+     *   migrationId: "52000000-0000-4000-8000-000000000501",
+     *   buildId: "52000000-0000-4000-8000-000000000701"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    migrationsBuildsGet(input: SitesContractMap["sites.migrations.builds.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.migrations.builds.get"]['output']>;
+    /**
+     * Cancel sites migration.
+     *
+     * Cancels the migration sequence started by sites.migrations.start or sites.migrations.create
+     * (start preview) and the crawl or build it waits on, and returns once they have stopped, so a
+     * start right after is safe. The current stage is recorded as failed with
+     * SITE_MIGRATION_CANCELLED. A migration with nothing running is returned unchanged. Plans, crawls,
+     * builds and the preview stay.
+     *
+     * Operation `sites.migrations.cancel` (mutation, beta, contract v2).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SITE_MIGRATION_NOT_FOUND`: No website migration with this id exists in the account (it was
+     *   deleted, or expired unverified). Recovery: `sites.migrations.list`.
+     * - `SITE_MIGRATION_WORKFLOW_NOT_CONFIGURED`: This runtime has no migration worker (Temporal) wired;
+     *   run the steps one by one instead. Recovery: `sites.migrations.crawls.create`.
+     *
+     * @example Cancel
+     * ```ts
+     * await moreflow.sites.migrationsCancel({
+     *   migrationId: "52000000-0000-4000-8000-000000000501"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    migrationsCancel(input: SitesContractMap["sites.migrations.cancel"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.migrations.cancel"]['output']>;
+    /**
+     * Create sites migrations crawl.
+     *
+     * key_pages: the home page and the main navigation pages, at most 10, allowed before ownership is
+     * verified. full: every sitemap URL, linked page and WordPress post, at most 500; needs verified
+     * ownership. Each page yields its text structure, images with sizes, meta, canonical, structured
+     * data, internal links, forms, booking embeds, shop/membership/course plugins and fonts with a
+     * license class; Keep as is adds desktop and mobile screenshots of the key pages. Before
+     * verification robots.txt Disallow is respected. Runs in the background with at most two requests
+     * in flight; a crawl already queued or running for the same target and scope is returned instead
+     * of a second one.
+     *
+     * Operation `sites.migrations.crawls.create` (mutation, beta, contract v2).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SITE_MIGRATION_NOT_FOUND`: No website migration with this id exists in the account (it was
+     *   deleted, or expired unverified). Recovery: `sites.migrations.list`.
+     * - `SITE_MIGRATION_OWNERSHIP_UNVERIFIED`: Ownership of the source website is not verified yet;
+     *   publish the DNS TXT record, meta tag or well-known file from sites.migrations.get, then verify.
+     *   Recovery: `sites.migrations.ownership.verify`.
+     * - `SITE_MIGRATION_REFERENCE_CRAWL_NOT_AVAILABLE`: target reference needs a match_style migration
+     *   and scope key_pages (the reference site contributes its home page only). Recovery:
+     *   `sites.migrations.crawls.create`.
+     * - `SITE_MIGRATION_URL_NOT_PUBLIC`: The site to crawl no longer resolves to a public address
+     *   (private or local targets are refused). Recovery: `sites.migrations.delete`.
+     * - `SITE_MIGRATION_CRAWL_NOT_CONFIGURED`: This runtime has no crawl worker (Temporal) wired.
+     *   Recovery: `operations.discovery.get`.
+     * - `SITE_MIGRATION_CRAWL_START_FAILED`: The crawl could not be queued; the crawl is recorded as
+     *   failed. Retry. Recovery: `sites.migrations.crawls.create`.
+     *
+     * @example Crawl the key pages
+     * ```ts
+     * await moreflow.sites.migrationsCrawlsCreate({
+     *   migrationId: "52000000-0000-4000-8000-000000000501"
+     * });
+     * ```
+     *
+     * @example Crawl the reference style
+     * ```ts
+     * await moreflow.sites.migrationsCrawlsCreate({
+     *   migrationId: "52000000-0000-4000-8000-000000000501",
+     *   target: "reference"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    migrationsCrawlsCreate(input: SitesContractMap["sites.migrations.crawls.create"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.migrations.crawls.create"]['output']>;
+    /**
+     * Get sites migrations crawl.
+     *
+     * Returns the crawl with its status. Once succeeded, result lists every page (status, title,
+     * counts, forms, booking, plugins, screenshot keys, artefact key), the paths skipped by robots.txt
+     * or the page cap, fonts with license class, flagged items and, for a reference crawl, its style
+     * values. A failed crawl carries error {code, message}.
+     *
+     * Operation `sites.migrations.crawls.get` (query, beta, contract v1).
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `SITE_MIGRATION_CRAWL_NOT_FOUND`: No crawl with this id exists for the migration (it was deleted
+     *   with its migration). Recovery: `sites.migrations.crawls.create`.
+     *
+     * @example Get crawl
+     * ```ts
+     * await moreflow.sites.migrationsCrawlsGet({
+     *   migrationId: "52000000-0000-4000-8000-000000000501",
+     *   crawlId: "52000000-0000-4000-8000-000000000601"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    migrationsCrawlsGet(input: SitesContractMap["sites.migrations.crawls.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.migrations.crawls.get"]['output']>;
+    /**
+     * Create sites migration.
+     *
+     * Validates sourceUrl (and referenceUrl for match_style) as a public HTTPS website and stores its
+     * canonical form with the mode and a fresh ownership challenge token (ownership.token) for the DNS
+     * TXT record _moreflow-verification.<host>, the meta tag moreflow-site-verification or
+     * /.well-known/moreflow-verification.txt. The migration starts at stage created. While ownership
+     * is unverified it expires 14 days after creation, and an account holds at most 3 unverified
+     * migrations (SITE_MIGRATION_PREVIEW_LIMIT).
+     *
+     * Operation `sites.migrations.create` (mutation, beta, contract v2).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SITE_MIGRATION_URL_INVALID`: sourceUrl or referenceUrl (context.field) is not a website address
+     *   (a domain such as example.com, or an http(s):// URL) without credentials; bare domains and
+     *   http:// are read as https://. Recovery: `sites.migrations.create`.
+     * - `SITE_MIGRATION_URL_NOT_PUBLIC`: The host of sourceUrl or referenceUrl (context.field) does not
+     *   resolve, or resolves to a private or reserved address. Recovery: `sites.migrations.create`.
+     * - `SITE_MIGRATION_REFERENCE_REQUIRED`: mode match_style needs referenceUrl, the site whose style
+     *   is taken over. Recovery: `sites.migrations.create`.
+     * - `SITE_MIGRATION_REFERENCE_NOT_ALLOWED`: referenceUrl is only used by mode match_style; leave it
+     *   out or choose match_style. Recovery: `sites.migrations.create`.
+     * - `SITE_MIGRATION_PREVIEW_LIMIT`: The account already holds 3 unverified migrations
+     *   (context.active, context.limit). Verify ownership of one or delete one. Recovery:
+     *   `sites.migrations.list`.
+     * - `SITE_MIGRATION_OWNERSHIP_UNVERIFIED`: start preview needs verified ownership of the source
+     *   website; create without start, publish an ownership proof, verify it, then start. Recovery:
+     *   `sites.migrations.create`.
+     * - `SITE_MIGRATION_CUSTOMER_REPOSITORY_REQUIRED`: The requested start builds into the customer
+     *   repository, which the new migration does not have yet. Recovery: `sites.migrations.create`.
+     * - `SITE_MIGRATION_WORKFLOW_ACTOR_REQUIRED`: start preview runs its steps as the signed-in member;
+     *   an integration without a user creates the migration without start and runs the steps one by one.
+     *   Recovery: `sites.migrations.create`.
+     * - `SITE_MIGRATION_WORKFLOW_NOT_CONFIGURED`: This runtime has no migration worker, so start preview
+     *   is unavailable; create without start and run the steps one by one. Recovery:
+     *   `sites.migrations.create`.
+     * - `SITE_MIGRATION_WORKFLOW_START_FAILED`: The migration is saved, but its preview sequence could
+     *   not be queued; the failure is recorded on the migration. Start it again. Recovery:
+     *   `sites.migrations.start`.
+     *
+     * @example Modernize a site
+     * ```ts
+     * await moreflow.sites.migrationsCreate({
+     *   sourceUrl: "https://mpu-west.nrw",
+     *   mode: "modernize"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    migrationsCreate(input: SitesContractMap["sites.migrations.create"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.migrations.create"]['output']>;
+    /**
+     * Delete sites migration.
+     *
+     * Irreversible. Removes the staging repository, its preview scripts and routing and the crawl
+     * artefacts, then the migration. A failure removing them keeps the migration
+     * (SITE_MIGRATION_RESOURCES_UNAVAILABLE); repeat the call to resume. The same cleanup runs when an
+     * unverified migration expires.
+     *
+     * Operation `sites.migrations.delete` (mutation, beta, contract v2).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SITE_MIGRATION_NOT_FOUND`: No website migration with this id exists in the account (it was
+     *   deleted, or expired unverified). Recovery: `sites.migrations.list`.
+     * - `SITE_MIGRATION_RESOURCES_UNAVAILABLE`: The staging repository, preview or crawl artefacts could
+     *   not be removed; the migration is kept, so repeat the delete. Recovery:
+     *   `sites.migrations.delete`.
+     *
+     * @example Delete migration
+     * ```ts
+     * await moreflow.sites.migrationsDelete({
+     *   migrationId: "52000000-0000-4000-8000-000000000501"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    migrationsDelete(input: SitesContractMap["sites.migrations.delete"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.migrations.delete"]['output']>;
+    /**
+     * Estimate sites migration.
+     *
+     * Pricing is AI usage only. Quotes the expected plan and build tokens per page and mode at catalog
+     * prices; keep includes one to three parity iterations per page, so it costs more than modernize
+     * for the same pages. With a migrationId it prices the pages of the latest succeeded crawl and
+     * leaves out the plan when the scope already has a stored one (regeneratePlan true quotes it
+     * again). Returns lowMicroCents and highMicroCents and the remaining balance (for a wallet
+     * account, its available wallet balance). Confirm a cap (maxChargeMicroCents, usually
+     * highMicroCents) on sites.migrations.plans.generate and sites.migrations.builds.create: the
+     * reservation holds at most it and settlement charges actual usage only. A balance below
+     * lowMicroCents fails with SITE_MIGRATION_CREDITS_INSUFFICIENT; top up the usage wallet in the
+     * moreflow web app.
+     *
+     * Operation `sites.migrations.estimate` (query, beta, contract v1).
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `SITE_MIGRATION_URL_INVALID`: sourceUrl is not a website address (a domain such as example.com,
+     *   or an http(s):// URL) without credentials; bare domains and http:// are read as https://.
+     *   Recovery: `sites.migrations.estimate`.
+     * - `SITE_MIGRATION_NOT_FOUND`: No website migration with this id exists in the account (it was
+     *   deleted, or expired unverified). Recovery: `sites.migrations.list`.
+     * - `SITE_MIGRATION_CREDITS_INSUFFICIENT`: The AI usage balance is below the low estimate, or cannot
+     *   hold the confirmed maxChargeMicroCents. Nothing is charged; top up the wallet and repeat the
+     *   call. Recovery: `billing.wallet.get`.
+     *
+     * @example Estimate a preview
+     * ```ts
+     * await moreflow.sites.migrationsEstimate({
+     *   migrationId: "52000000-0000-4000-8000-000000000501",
+     *   mode: "keep",
+     *   scope: "key_pages"
+     * });
+     * ```
+     *
+     * @example Estimate before creating
+     * ```ts
+     * await moreflow.sites.migrationsEstimate({
+     *   sourceUrl: "https://mpu-west.nrw",
+     *   mode: "modernize",
+     *   scope: "full",
+     *   pageCount: 18
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    migrationsEstimate(input: SitesContractMap["sites.migrations.estimate"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.migrations.estimate"]['output']>;
+    /**
+     * Get sites migration.
+     *
+     * Returns the migration with its stage and stage status, the ownership challenge and state, the
+     * staging connection, the preview URL, when it expires unverified, and the newest preview and full
+     * build (id, status) for sites.migrations.builds.get.
+     *
+     * Operation `sites.migrations.get` (query, beta, contract v1).
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `SITE_MIGRATION_NOT_FOUND`: No website migration with this id exists in the account (it was
+     *   deleted, or expired unverified). Recovery: `sites.migrations.list`.
+     *
+     * @example Get migration
+     * ```ts
+     * await moreflow.sites.migrationsGet({
+     *   migrationId: "52000000-0000-4000-8000-000000000501"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    migrationsGet(input: SitesContractMap["sites.migrations.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.migrations.get"]['output']>;
+    /**
+     * Run sites migrations hand over.
+     *
+     * Needs verified ownership and a ready staging preview. Runs the steps in order and records its
+     * progress on the migration (handOver.state, nextStep, lastError): repositories.github.create with
+     * the migration (the staging tree becomes the first commit), repositories.github.inspection.get
+     * and repositories.connect, sites.create with migrationId and deploy false (production happens
+     * only through sites.migrations.publish), repositories.verify (the full build runs only on a
+     * verified connection; poll repositories.get) and sites.migrations.staging.delete. A failure at
+     * any step is returned with its own navigational error and kept in handOver.lastError; call this
+     * operation again (with installationId and name while no repository exists yet) and it reuses the
+     * repository, connection and site that already exist and runs the steps that did not finish, so
+     * nothing is created twice and staging is never left behind. Repeating it after it completed
+     * changes nothing. A migration whose customer site was deleted is closed
+     * (SITE_MIGRATION_SITE_DELETED).
+     *
+     * Operation `sites.migrations.handOver.run` (mutation, beta, contract v1).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SITE_MIGRATION_NOT_FOUND`: No website migration with this id exists in the account (it was
+     *   deleted, or expired unverified). Recovery: `sites.migrations.list`.
+     * - `SITE_MIGRATION_OWNERSHIP_UNVERIFIED`: Ownership of the source website is not verified yet;
+     *   publish the DNS TXT record, meta tag or well-known file from sites.migrations.get, then verify.
+     *   Recovery: `sites.migrations.ownership.verify`.
+     * - `SITE_MIGRATION_CUSTOMER_REPOSITORY_REQUIRED`: Reason SITE_MIGRATION_SITE_DELETED: the customer
+     *   site of this migration was deleted, which closes the migration. Start a new migration. Recovery:
+     *   `sites.migrations.create`.
+     * - `SITE_ALREADY_EXISTS`: The repository already has a site, or the migration is linked to another
+     *   one (reason SITE_MIGRATION_ALREADY_HANDED_OVER); a retry of the same hand-over links an existing
+     *   site itself. Recovery: `sites.migrations.handOver.run`.
+     * - `GITHUB_INSTALLATION_UNKNOWN`: The installation is not registered to this account
+     *   (repositories.github.installations.list). Recovery: `sites.migrations.handOver.run`.
+     * - `GITHUB_REPOSITORY_NAME_TAKEN`: The installation account has a repository with this name that
+     *   this hand-over did not create; choose another name. Recovery: `sites.migrations.handOver.run`.
+     * - `GITHUB_REPOSITORY_STARTER_COMMIT_FAILED`: The repository was created but the staging tree could
+     *   not be pushed; the repository is empty and the same call again retries the push. Recovery:
+     *   `sites.migrations.handOver.run`.
+     * - `GITHUB_APP_PERMISSION_MISSING`: The moreflow GitHub App lacks the Repository creation
+     *   permission on this installation. Recovery: `sites.migrations.handOver.run`.
+     * - `GITHUB_APP_NOT_CONFIGURED`: The GitHub App credentials are missing in this environment.
+     *   Recovery: `sites.migrations.handOver.run`.
+     * - `GITHUB_APP_UNREACHABLE`: GitHub failed or refused the provider request; repeat the call.
+     *   Recovery: `sites.migrations.handOver.run`.
+     * - `REPOSITORY_CONNECTION_LIMIT_REACHED`: The account already has the maximum number of connected
+     *   repositories. Recovery: `sites.migrations.handOver.run`.
+     * - `SITE_LIMIT_REACHED`: The plan has no capacity for another hosted site. Recovery:
+     *   `sites.migrations.handOver.run`.
+     * - `SITE_MIGRATION_STAGING_DELETE_FAILED`: Staging could not be removed; the customer site exists,
+     *   and the same call again resumes at that step. Recovery: `sites.migrations.handOver.run`.
+     * - `TEMPORAL_START_FAILED`: The verification workflow could not be started; the same call again
+     *   repeats that step. Recovery: `sites.migrations.handOver.run`.
+     * - `SITE_MIGRATION_HAND_OVER_UNAVAILABLE`: A step of the hand-over is not available on this API.
+     *   Recovery: `sites.migrations.handOver.run`.
+     *
+     * @example Hand over
+     * ```ts
+     * await moreflow.sites.migrationsHandOverRun({
+     *   migrationId: "52000000-0000-4000-8000-000000000501",
+     *   installationId: "4711",
+     *   name: "acme-website",
+     *   private: true
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    migrationsHandOverRun(input: SitesContractMap["sites.migrations.handOver.run"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.migrations.handOver.run"]['output']>;
+    /**
+     * List sites migrations.
+     *
+     * Returns the migrations, newest first. The unverified preview cap and how much of it is used:
+     * sites.capabilities.get.
+     *
+     * Operation `sites.migrations.list` (query, beta, contract v1).
+     * Cursor-paginated: `iterate("sites.migrations.list", input)` walks every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `INVALID_CURSOR`: The cursor is malformed, expired, or was issued for a different query.
+     *   Recovery: `sites.migrations.list`.
+     *
+     * @example List migrations
+     * ```ts
+     * await moreflow.sites.migrationsList({});
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    migrationsList(input?: SitesContractMap["sites.migrations.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.migrations.list"]['output']>;
+    /**
+     * Verify sites migrations ownership.
+     *
+     * Checks one method, or all of them in the order dns_txt, meta_tag, well_known_file, against the
+     * registrable host of sourceUrl (www and apex count as the same site). The first match marks the
+     * migration verified with that method and time, which unlocks the full crawl, hand-over and
+     * publish and ends the 14-day expiry. Already verified: returns the migration unchanged. No match:
+     * SITE_MIGRATION_OWNERSHIP_NOT_FOUND naming the exact record, tag or file to publish.
+     *
+     * Operation `sites.migrations.ownership.verify` (mutation, beta, contract v2).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SITE_MIGRATION_NOT_FOUND`: No website migration with this id exists in the account (it was
+     *   deleted, or expired unverified). Recovery: `sites.migrations.list`.
+     * - `SITE_MIGRATION_OWNERSHIP_NOT_FOUND`: No checked proof matched (context.checks). The message
+     *   names the exact DNS TXT record, meta tag or file to publish; publish it and call again.
+     *   Recovery: `sites.migrations.ownership.verify`.
+     *
+     * @example Verify by any method
+     * ```ts
+     * await moreflow.sites.migrationsOwnershipVerify({
+     *   migrationId: "52000000-0000-4000-8000-000000000501",
+     *   method: "all"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    migrationsOwnershipVerify(input: SitesContractMap["sites.migrations.ownership.verify"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.migrations.ownership.verify"]['output']>;
+    /**
+     * Generate sites migrations plan.
+     *
+     * Plans from the latest succeeded source crawl (and, for Match a style, the reference crawl, whose
+     * captures are deleted once the plan exists). The model chooses sections and design tokens only.
+     * Rules checked by moreflow on every plan: the text of each page is the crawl's, word for word
+     * (sections only split it); Match a style takes nothing from the reference site but colours, type
+     * scale, spacing and section types and order; site-specific sections only in Keep as is; fonts are
+     * open-license and self-hosted (commercial or unknown fonts are replaced and flagged "upload your
+     * licensed files to switch back"); media over 5 MB stays at its original URL, flagged; forms
+     * become moreflow forms at the full build, booking a moreflow scheduling link,
+     * shop/membership/course a flagged link to the old system. Replaces the stored plan of the crawl's
+     * scope.
+     *
+     * Operation `sites.migrations.plans.generate` (mutation, beta, contract v2).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SITE_MIGRATION_NOT_FOUND`: No website migration with this id exists in the account (it was
+     *   deleted, or expired unverified). Recovery: `sites.migrations.list`.
+     * - `SITE_MIGRATION_CRAWL_NOT_FOUND`: No crawl with this id exists for the migration (it was deleted
+     *   with its migration). Recovery: `sites.migrations.crawls.create`.
+     * - `SITE_MIGRATION_PLAN_CRAWL_MISSING`: No succeeded source crawl exists for the migration (or the
+     *   given crawlId has not succeeded). Recovery: `sites.migrations.crawls.create`.
+     * - `SITE_MIGRATION_PLAN_REFERENCE_CRAWL_MISSING`: A Match a style plan needs a succeeded crawl of
+     *   the reference site. Recovery: `sites.migrations.crawls.create`.
+     * - `SITE_MIGRATION_CREDITS_INSUFFICIENT`: The AI usage balance is below the low estimate, or cannot
+     *   hold the confirmed maxChargeMicroCents. Nothing is charged; top up the wallet and repeat the
+     *   call. Recovery: `billing.wallet.get`.
+     * - `SITE_MIGRATION_PLAN_NOT_CONFIGURED`: This runtime has no plan model or artefact storage.
+     *   Recovery: `operations.discovery.get`.
+     * - `SITE_MIGRATION_PLAN_MODEL_FAILED`: The model call failed; measured usage was charged. Retry.
+     *   Recovery: `sites.migrations.plans.generate`.
+     * - `SITE_MIGRATION_PLAN_INVALID_OUTPUT`: The model answered a plan that breaks the schema or the
+     *   mode rules (context.violations); nothing was stored and its usage was charged. Retry. Recovery:
+     *   `sites.migrations.plans.generate`.
+     *
+     * @example Generate the preview plan
+     * ```ts
+     * await moreflow.sites.migrationsPlansGenerate({
+     *   migrationId: "52000000-0000-4000-8000-000000000501",
+     *   maxChargeMicroCents: 250000000
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    migrationsPlansGenerate(input: SitesContractMap["sites.migrations.plans.generate"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.migrations.plans.generate"]['output']>;
+    /**
+     * Get sites migrations plan.
+     *
+     * Returns the stored plan of the migration for the scope (key_pages by default) with its revision;
+     * pass the revision to plans.update.
+     *
+     * Operation `sites.migrations.plans.get` (query, beta, contract v1).
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `SITE_MIGRATION_PLAN_NOT_FOUND`: No plan exists for the migration and scope yet. Recovery:
+     *   `sites.migrations.plans.generate`.
+     *
+     * @example Get the preview plan
+     * ```ts
+     * await moreflow.sites.migrationsPlansGet({
+     *   migrationId: "52000000-0000-4000-8000-000000000501"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    migrationsPlansGet(input: SitesContractMap["sites.migrations.plans.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.migrations.plans.get"]['output']>;
+    /**
+     * Update sites migrations plan.
+     *
+     * Applies page changes (included, route, content sections) and optionally replaces the redirects;
+     * routes, URL map and content files follow. Text, images, forms, booking and link-outs stay as the
+     * crawl gave them. Rules checked by moreflow on every plan: the text of each page is the crawl's,
+     * word for word (sections only split it); Match a style takes nothing from the reference site but
+     * colours, type scale, spacing and section types and order; site-specific sections only in Keep as
+     * is; fonts are open-license and self-hosted (commercial or unknown fonts are replaced and flagged
+     * "upload your licensed files to switch back"); media over 5 MB stays at its original URL,
+     * flagged; forms become moreflow forms at the full build, booking a moreflow scheduling link,
+     * shop/membership/course a flagged link to the old system. Rebuild the preview afterwards.
+     *
+     * Operation `sites.migrations.plans.update` (mutation, beta, contract v2).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SITE_MIGRATION_NOT_FOUND`: No website migration with this id exists in the account (it was
+     *   deleted, or expired unverified). Recovery: `sites.migrations.list`.
+     * - `SITE_MIGRATION_PLAN_NOT_FOUND`: No plan exists for the migration and scope yet. Recovery:
+     *   `sites.migrations.plans.generate`.
+     * - `SITE_MIGRATION_PLAN_RULES_VIOLATED`: The change breaks a plan rule (context.violations lists
+     *   path, rule and message) or names a page the plan does not have; nothing was saved. Recovery:
+     *   `sites.migrations.plans.get`.
+     * - `SITE_MIGRATION_PLAN_REVISION_CONFLICT`: The plan changed since expectedRevision; read it again
+     *   and repeat the change. Recovery: `sites.migrations.plans.get`.
+     *
+     * @example Exclude a page
+     * ```ts
+     * await moreflow.sites.migrationsPlansUpdate({
+     *   migrationId: "52000000-0000-4000-8000-000000000501",
+     *   expectedRevision: 1,
+     *   pages: [
+     *     {
+     *       sourcePath: "/impressum-alt/",
+     *       included: false
+     *     }
+     *   ]
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    migrationsPlansUpdate(input: SitesContractMap["sites.migrations.plans.update"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.migrations.plans.update"]['output']>;
+    /**
+     * Publish sites migration.
+     *
+     * The customer presses Go live after verification and parity. One publish of a migration runs at a
+     * time (SITE_MIGRATION_PUBLISH_IN_PROGRESS). Gates, each a navigational error: verified ownership
+     * (sites.migrations.ownership.verify), the hand-over to a site on your own repository
+     * (sites.migrations.handOver.run; REPOSITORY_CONNECTION_UNVERIFIED names repositories.verify), a
+     * succeeded full build of the current plan with its ready preview
+     * (sites.migrations.builds.create), and the parity report the full sequence recorded for exactly
+     * that build (SITE_MIGRATION_PARITY_REQUIRED while it is running or newer than the last check;
+     * SITE_MIGRATION_PARITY_FAILED or SITE_MIGRATION_VISUAL_PARITY_FAILED when it failed), and in Keep
+     * as is a signed-in person's confirmation of the side-by-side review of that build in the moreflow
+     * web app (SITE_MIGRATION_PARITY_FAILED with reason SITE_MIGRATION_REVIEW_REQUIRED). Parity is
+     * never run inside this call. The host is the source host unless hostname names another; the
+     * default production host of the site (productionUrl of sites.get) needs no domain or DNS, so a
+     * migration can go live there before the domain of the old site moves. Then the host is checked
+     * without writing anything: its mode, an active zone in moreflow DNS for a root domain
+     * (SITE_DOMAIN_ZONE_NOT_FOUND: domains.dns.zones.import), the address records that need
+     * confirmation (CONFIRMATION_REQUIRED: repeat with replaceDnsRecords) and whether another site
+     * serves it; a refusal leaves the production branch and the live site untouched. Only then it
+     * lands the built commit on the production branch of the site through the GitHub App (a
+     * fast-forward, or a merge commit when the branch only gained commits without file changes;
+     * changes of yours the build does not contain are never overwritten:
+     * SITE_MIGRATION_PUBLISH_BUILD_REQUIRED with reason SITE_MIGRATION_PRODUCTION_BRANCH_DIVERGED asks
+     * for a new build, which starts from the production branch) and deploys that commit to production
+     * (the 301s ship in public/_redirects and were just checked), attaches the host through
+     * sites.domains.create (not for the default production host) and returns the exact DNS records.
+     * Production for a migration happens only here; builds deploy previews. Repeat it safely, also
+     * after a failed deployment, DNS or 404 watch: nothing is built or attached twice and the watch
+     * restarts. Afterwards the baseline SEO audit runs on its own after the production deploy, and
+     * once the host serves the site parity runs again on it and 404s on the old URLs are reported on
+     * the migration for 14 days (stage publish: pending, running, succeeded or failed with
+     * stageError).
+     *
+     * Operation `sites.migrations.publish` (mutation, beta, contract v3).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SITE_MIGRATION_NOT_FOUND`: No website migration with this id exists in the account (it was
+     *   deleted, or expired unverified). Recovery: `sites.migrations.list`.
+     * - `SITE_MIGRATION_OWNERSHIP_UNVERIFIED`: Ownership of the source website is not verified yet;
+     *   publish the DNS TXT record, meta tag or well-known file from sites.migrations.get, then verify.
+     *   Recovery: `sites.migrations.ownership.verify`.
+     * - `SITE_MIGRATION_CUSTOMER_REPOSITORY_REQUIRED`: The migration is not handed over to a site on
+     *   your own repository yet. Recovery: `sites.migrations.handOver.run`.
+     * - `SITE_MIGRATION_PUBLISH_BUILD_REQUIRED`: No full build succeeded on the customer site, the
+     *   newest one failed, its preview deployment is gone, or (reason
+     *   SITE_MIGRATION_PRODUCTION_BRANCH_DIVERGED) the production branch gained changes the build does
+     *   not contain. Recovery: `sites.migrations.builds.create`.
+     * - `SITE_MIGRATION_PUBLISH_BUILD_IN_PROGRESS`: The newest full build is still queued or running, or
+     *   (reason SITE_MIGRATION_SEQUENCE_RUNNING) the full sequence is still crawling, planning, building
+     *   or checking parity. Recovery: `sites.migrations.builds.get`.
+     * - `SITE_MIGRATION_PUBLISH_BUILD_STALE`: The full plan changed after the newest full build; build
+     *   the current plan before going live. Recovery: `sites.migrations.builds.create`.
+     * - `SITE_MIGRATION_PARITY_FAILED`: The full sequence found the build different from the source site
+     *   page by page, or a 301 of the URL map missing (the message and sites.parity.run list them);
+     *   reason SITE_MIGRATION_PARITY_REQUIRED: no passed parity report covers the newest full build yet,
+     *   so the full phase has to run again; reason SITE_MIGRATION_REVIEW_REQUIRED (Keep as is): the
+     *   build passed its page parity check, but no signed-in person has confirmed its side-by-side
+     *   review yet, which a person does in the moreflow web app ("Looks right, publish"). Recovery:
+     *   `sites.parity.run`.
+     * - `SITE_MIGRATION_VISUAL_PARITY_FAILED`: Keep as is: the full sequence found a page of the build
+     *   different from the source in content, layout or design (the message names the differences); a
+     *   new full build iterates on the worst pages. Recovery: `sites.migrations.builds.create`.
+     * - `SITE_MIGRATION_PARITY_UNAVAILABLE`: The parity check (fetcher, or the browser worker for Keep
+     *   as is) is not available on this API. Recovery: `sites.migrations.get`.
+     * - `SITE_DEPLOYMENT_NOT_READY`: The production deployment could not be promoted
+     *   (sites.deployments.publish rules); the recovery reads or rebuilds it. Recovery:
+     *   `sites.deployments.get`.
+     * - `SITE_DOMAIN_ZONE_NOT_FOUND`: The source host is a root domain that is not a zone in moreflow
+     *   DNS: import the zone, or use the www host at your DNS provider. Recovery:
+     *   `domains.dns.zones.import`.
+     * - `SITE_DOMAIN_ZONE_NOT_ACTIVE`: The zone exists but its nameservers do not point to moreflow yet.
+     *   Recovery: `domains.dns.zones.import`.
+     * - `SITE_DOMAIN_MODE_INVALID`: custom_hostname was requested for a root domain, which cannot be a
+     *   CNAME. Recovery: `sites.migrations.publish`.
+     * - `SITE_DOMAIN_TAKEN`: Another site or Cloudflare zone already serves the source host. Recovery:
+     *   `sites.domains.list`.
+     * - `SITE_DOMAIN_LIMIT_REACHED`: The site already has the maximum number of domains. Recovery:
+     *   `sites.domains.delete`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Reason SITE_DOMAIN_DNS_RECORDS_EXIST: address records on the source host point elsewhere; repeat
+     *   with replaceDnsRecords: true after the person confirmed. Recovery: `sites.migrations.publish`.
+     * - `SITE_HOSTING_NOT_CONFIGURED`: The Cloudflare site hosting variables are missing on this API.
+     *   Recovery: `sites.list`.
+     * - `SITE_HOSTING_PROVIDER_ERROR`: Cloudflare rejected or did not answer the request; retry the
+     *   operation. Recovery: `operations.discovery.get`.
+     *
+     * @example Go live
+     * ```ts
+     * await moreflow.sites.migrationsPublish({
+     *   migrationId: "52000000-0000-4000-8000-000000000501"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    migrationsPublish(input: SitesContractMap["sites.migrations.publish"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.migrations.publish"]['output']>;
+    /**
+     * Delete sites migrations staging.
+     *
+     * Runs after sites.create with migrationId linked the migration to the customer site
+     * (migration.siteId). Deletes the staging site (scripts, routing), the staging git bundles in
+     * object storage and the moreflow_staging connection; the migration record, its crawls and plans
+     * stay for the full build on the customer site. Refused with
+     * SITE_MIGRATION_CUSTOMER_REPOSITORY_REQUIRED before the customer site exists. Repeating it after
+     * success changes nothing.
+     *
+     * Operation `sites.migrations.staging.delete` (mutation, beta, contract v2).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SITE_MIGRATION_NOT_FOUND`: No website migration with this id exists in the account (it was
+     *   deleted, or expired unverified). Recovery: `sites.migrations.list`.
+     * - `SITE_MIGRATION_CUSTOMER_REPOSITORY_REQUIRED`: Staging is kept until the customer site exists:
+     *   hand the migration over first (sites.migrations.handOver.run). Recovery:
+     *   `sites.migrations.handOver.run`.
+     * - `SITE_MIGRATION_STAGING_DELETE_FAILED`: The staging site, repository or connection could not be
+     *   removed; what was removed stays removed, so repeat the call. Recovery:
+     *   `sites.migrations.staging.delete`.
+     *
+     * @example Release staging
+     * ```ts
+     * await moreflow.sites.migrationsStagingDelete({
+     *   migrationId: "52000000-0000-4000-8000-000000000501"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    migrationsStagingDelete(input: SitesContractMap["sites.migrations.staging.delete"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.migrations.staging.delete"]['output']>;
+    /**
+     * Start sites migration.
+     *
+     * preview: crawl the key pages (and the reference style for match_style), generate the plan, build
+     * the preview. full, after hand-over: crawl everything, plan, build into your repository, then
+     * check parity with the live site (and visual parity for keep). Each step is the same operation
+     * you can call alone; the migration records stage, stageStatus and the navigational stageError of
+     * a failed step, which ends the sequence. One sequence runs per migration, whatever the phase:
+     * while one is running the start is refused with FORBIDDEN (reason SITE_MIGRATION_IN_PROGRESS),
+     * cancel it first; a finished or failed phase may be started again. When the phase's scope already
+     * has a stored plan, it starts at the build from that plan, keeping the plan's edits (crawl and
+     * plan are not run or charged again). With regeneratePlan: true it ignores the stored plan and
+     * runs a fresh crawl and plan generation (charged) before the build. Cancel with
+     * sites.migrations.cancel.
+     *
+     * Operation `sites.migrations.start` (mutation, beta, contract v2).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SITE_MIGRATION_NOT_FOUND`: No website migration with this id exists in the account (it was
+     *   deleted, or expired unverified). Recovery: `sites.migrations.list`.
+     * - `SITE_MIGRATION_OWNERSHIP_UNVERIFIED`: Ownership of the source website is not verified yet;
+     *   publish the DNS TXT record, meta tag or well-known file from sites.migrations.get, then verify.
+     *   Recovery: `sites.migrations.ownership.verify`.
+     * - `SITE_MIGRATION_CUSTOMER_REPOSITORY_REQUIRED`: phase full builds into the customer repository:
+     *   hand the migration over first, so it has a site on a customer-held connection. Recovery:
+     *   `sites.migrations.handOver.run`.
+     * - `SITE_MIGRATION_WORKFLOW_NOT_CONFIGURED`: This runtime has no migration worker (Temporal) wired;
+     *   run the steps one by one instead. Recovery: `sites.migrations.crawls.create`.
+     * - `SITE_MIGRATION_WORKFLOW_ACTOR_REQUIRED`: The sequence runs its steps as a signed-in member; an
+     *   integration without a user runs the steps one by one. Recovery:
+     *   `sites.migrations.crawls.create`.
+     * - `SITE_MIGRATION_WORKFLOW_START_FAILED`: The sequence could not be queued; the failure is
+     *   recorded on the migration. Retry. Recovery: `sites.migrations.start`.
+     *
+     * @example Straight to the preview
+     * ```ts
+     * await moreflow.sites.migrationsStart({
+     *   migrationId: "52000000-0000-4000-8000-000000000501",
+     *   phase: "preview",
+     *   maxChargeMicroCents: 600000000
+     * });
+     * ```
+     *
+     * @example Full migration after hand-over
+     * ```ts
+     * await moreflow.sites.migrationsStart({
+     *   migrationId: "52000000-0000-4000-8000-000000000501",
+     *   phase: "full",
+     *   maxChargeMicroCents: 2500000000
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    migrationsStart(input: SitesContractMap["sites.migrations.start"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.migrations.start"]['output']>;
+    /**
+     * Run sites parity.
+     *
+     * Fetches each URL (default: the reference sitemap) on both origins with GET only, at most two at
+     * a time, and returns every check with both values. Candidate values have the candidate origin
+     * replaced by the reference origin; JSON-LD is key-sorted. A run has a time budget and a window
+     * (cursor, limit); nextCursor continues it. Sitemap, robots.txt and the 301 map are checked in the
+     * first window. Screenshots are compared by sites.parity.visual.run over the same URL list and
+     * windows.
+     *
+     * Operation `sites.parity.run` (mutation, beta, contract v2).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SITE_NOT_FOUND`: The site does not exist in this account. Recovery: `sites.list`.
+     * - `SITE_PARITY_CANDIDATE_NOT_PREVIEW`: The candidate origin is not the preview URL of a deployment
+     *   of the given site. Recovery: `sites.deployments.list`.
+     * - `SITE_PARITY_SAME_ORIGIN`: Reference and candidate are the same origin. Recovery:
      *   `operations.discovery.get`.
+     * - `SITE_PARITY_SITEMAP_UNAVAILABLE`: The reference sitemap could not be read; pass urls instead.
+     *   Recovery: `sites.parity.run`.
+     * - `SITE_PARITY_NO_URLS`: No URL on the reference origin was found to check. Recovery:
+     *   `sites.parity.run`.
+     * - `SITE_PARITY_NOT_CONFIGURED`: The outbound fetcher for parity checks is not wired on this API.
+     *   Recovery: `operations.discovery.get`.
+     * - `INVALID_CURSOR`: The cursor is malformed, expired, or was issued for a different query.
+     *   Recovery: `sites.parity.run`.
+     *
+     * @example Preview against the live site
+     * ```ts
+     * await moreflow.sites.parityRun({
+     *   siteId: "52000000-0000-4000-8000-000000000301",
+     *   referenceOrigin: "https://mpu-west.nrw",
+     *   candidateOrigin: "https://a1b2c3d-mpu-west.preview.example.com"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    parityRun(input: SitesContractMap["sites.parity.run"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.parity.run"]['output']>;
+    /**
+     * Run sites parity visual.
+     *
+     * Loads each URL (default: the reference sitemap, the same list and windows as sites.parity.run)
+     * on both origins in one isolated browser session on the browser worker, one page at a time, at
+     * desktop 1440×900, mobile 390×844. Full-page screenshots up to 6000 px high are compared pixel by
+     * pixel; the compared area is the larger of both sizes, so a page that changed size differs by the
+     * missing area. A viewport passes when its differenceRatio is at most threshold; differenceBounds
+     * locates the change. maskSelectors hides dynamic regions on both sides. Screenshots are not
+     * stored. A run has a time budget and a window (cursor, limit); nextCursor continues it.
+     *
+     * Operation `sites.parity.visual.run` (mutation, beta, contract v2).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SITE_NOT_FOUND`: The site does not exist in this account. Recovery: `sites.list`.
+     * - `SITE_PARITY_CANDIDATE_NOT_PREVIEW`: The candidate origin is not the preview URL of a deployment
+     *   of the given site. Recovery: `sites.deployments.list`.
+     * - `SITE_PARITY_SAME_ORIGIN`: Reference and candidate are the same origin. Recovery:
+     *   `operations.discovery.get`.
+     * - `SITE_PARITY_SITEMAP_UNAVAILABLE`: The reference sitemap could not be read; pass urls instead.
+     *   Recovery: `sites.parity.visual.run`.
+     * - `SITE_PARITY_NO_URLS`: No URL on the reference origin was found to check. Recovery:
+     *   `sites.parity.visual.run`.
+     * - `SITE_PARITY_NOT_CONFIGURED`: The outbound fetcher that reads the sitemap is not wired on this
+     *   API. Recovery: `operations.discovery.get`.
+     * - `SITE_PARITY_VISUAL_NOT_CONFIGURED`: This runtime has no browser worker for screenshots; the SEO
+     *   check still runs. Recovery: `sites.parity.run`.
+     * - `SITE_PARITY_VISUAL_BROWSER_UNAVAILABLE`: The browser worker could not start a session
+     *   (capacity, drain or launch failure); retry later. Recovery: `sites.parity.visual.run`.
+     * - `INVALID_CURSOR`: The cursor is malformed, expired, or was issued for a different query.
+     *   Recovery: `sites.parity.visual.run`.
+     *
+     * @example Preview against the live site
+     * ```ts
+     * await moreflow.sites.parityVisualRun({
+     *   siteId: "52000000-0000-4000-8000-000000000301",
+     *   referenceOrigin: "https://mpu-west.nrw",
+     *   candidateOrigin: "https://a1b2c3d-mpu-west.preview.example.com"
+     * });
+     * ```
+     *
+     * @example Next window, desktop only, with a cookie banner masked
+     * ```ts
+     * await moreflow.sites.parityVisualRun({
+     *   referenceOrigin: "https://mpu-west.nrw",
+     *   candidateOrigin: "https://a1b2c3d-mpu-west.preview.example.com",
+     *   viewports: [
+     *     "desktop"
+     *   ],
+     *   maskSelectors: [
+     *     "#cookie-banner"
+     *   ]
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    parityVisualRun(input: SitesContractMap["sites.parity.visual.run"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.parity.visual.run"]['output']>;
+    /**
+     * Update sites previews protection.
+     *
+     * Preview hosts (each deployment URL on the platform zone) are always noindex. Mode off lets
+     * everyone in; sign_in sends visitors through moreflow sign-in and admits members of this account;
+     * password asks for a shared password, stored only as a hash. Rewrites the routing of every ready
+     * preview at once. Mode password without password keeps the current one.
+     *
+     * Operation `sites.previews.protection.update` (mutation, beta, contract v2).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SITE_NOT_FOUND`: The site does not exist in this account. Recovery: `sites.list`.
+     * - `SITE_PREVIEW_PASSWORD_REQUIRED`: Mode password was chosen without a password and the site has
+     *   none yet. Recovery: `sites.previews.protection.update`.
+     * - `SITE_HOSTING_NOT_CONFIGURED`: The Cloudflare site hosting variables are missing on this API.
+     *   Recovery: `sites.list`.
+     * - `SITE_HOSTING_PROVIDER_ERROR`: Cloudflare rejected or did not answer the request; retry the
+     *   operation. Recovery: `operations.discovery.get`.
+     *
+     * @example Password protect previews
+     * ```ts
+     * await moreflow.sites.previewsProtectionUpdate({
+     *   siteId: "52000000-0000-4000-8000-000000000301",
+     *   mode: "password",
+     *   password: "correct horse battery"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    previewsProtectionUpdate(input: SitesContractMap["sites.previews.protection.update"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.previews.protection.update"]['output']>;
+    /**
+     * Get Search Console connection status.
+     *
+     * Reports the account Google Search Console connection: status (disconnected,
+     * needs_site_selection, connected, needs_reconnect), the selected site, granted scopes, whether
+     * indexing and sitemap-write scopes were granted, missing scopes, whether a scope upgrade is
+     * required, when sites were last synced, a recovery operation id when action is needed, and
+     * whether the caller can manage the connection. Read-only; use it before listing sites, submitting
+     * sitemaps, or requesting indexing.
+     *
+     * Operation `sites.searchConsole.connection.status.get` (query, beta, contract v2).
+     *
+     * @example Check Search Console readiness for an account
+     * ```ts
+     * await moreflow.sites.searchConsoleConnectionStatusGet({});
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    searchConsoleConnectionStatusGet(input?: SitesContractMap["sites.searchConsole.connection.status.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.searchConsole.connection.status.get"]['output']>;
+    /**
+     * Get Search Console diagnosis.
+     *
+     * Reads Search Console performance for startDate..endDate and the equally long period before it
+     * (plus brandedClassification when supported by the property) and the sitemap list, and runs
+     * backend rules that produce anomaly signals plus positive-pattern and non-branded highlights.
+     * limit controls how many rows per dimension are read before the rules run. Nothing is changed.
+     *
+     * Operation `sites.searchConsole.diagnosis.get` (query, beta, contract v3).
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `SEARCH_CONSOLE_CONNECTION_REQUIRED`: Google Search Console is not connected for this account.
+     *   Recovery: `sites.searchConsole.connection.status.get`.
+     * - `SEARCH_CONSOLE_REAUTHENTICATION_REQUIRED`: The stored Google Search Console credential is
+     *   missing, ambiguous, or was rejected. Recovery: `sites.searchConsole.connection.status.get`.
+     * - `SEARCH_CONSOLE_SITE_SELECTION_REQUIRED`: No Search Console site property is selected for this
+     *   account. Recovery: `sites.searchConsole.list`.
+     * - `SEARCH_CONSOLE_QUOTA_EXCEEDED`: Google Search Console API quota is exhausted. Recovery:
+     *   `sites.searchConsole.connection.status.get`.
+     * - `SEARCH_CONSOLE_SITE_NOT_VERIFIED`: The connected Google account lacks verified access to the
+     *   selected property. Recovery: `sites.searchConsole.list`.
+     * - `SEARCH_CONSOLE_PROVIDER_ERROR`: Google Search Console returned an unexpected provider error.
+     *   Recovery: `sites.searchConsole.connection.status.get`.
+     *
+     * @example Diagnose the last 28 days
+     * ```ts
+     * await moreflow.sites.searchConsoleDiagnosisGet({
+     *   startDate: "2026-08-17",
+     *   endDate: "2026-09-13",
+     *   limit: 500
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    searchConsoleDiagnosisGet(input: SitesContractMap["sites.searchConsole.diagnosis.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.searchConsole.diagnosis.get"]['output']>;
+    /**
+     * Create sites search console indexing request.
+     *
+     * Retained for compatibility. After checking account management access, returns
+     * SEARCH_CONSOLE_INDEXING_API_DISABLED without resolving credentials, consuming quota, or
+     * contacting Google. Use sites.searchConsole.sitemaps.list and sites.searchConsole.sitemaps.create
+     * for page discovery.
+     *
+     * Operation `sites.searchConsole.indexingRequests.create` (mutation, beta, contract v2).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SEARCH_CONSOLE_INDEXING_API_DISABLED`: Google Indexing API submissions are disabled; submit or
+     *   inspect sitemaps instead. Recovery: `sites.searchConsole.sitemaps.list`.
+     *
+     * @example Request indexing of an updated page
+     * ```ts
+     * await moreflow.sites.searchConsoleIndexingRequestsCreate({
+     *   url: "https://coaching-mueller.de/angebot/fuehrungskraefte-coaching",
+     *   type: "url_updated"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    searchConsoleIndexingRequestsCreate(input: SitesContractMap["sites.searchConsole.indexingRequests.create"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.searchConsole.indexingRequests.create"]['output']>;
+    /**
+     * List Search Console sites.
+     *
+     * Refreshes the list of Google Search Console properties (site URLs with permission level) visible
+     * to the tenant’s connected Google account. Requires a completed Search Console connection;
+     * otherwise a connection-status recovery is suggested.
+     *
+     * Operation `sites.searchConsole.list` (query, beta, contract v3).
+     * Cursor-paginated: `iterate("sites.searchConsole.list", input)` walks every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `SEARCH_CONSOLE_CONNECTION_REQUIRED`: Google Search Console is not connected for this account.
+     *   Recovery: `sites.searchConsole.connection.status.get`.
+     * - `SEARCH_CONSOLE_REAUTHENTICATION_REQUIRED`: The stored Google Search Console credential is
+     *   missing, ambiguous, or was rejected. Recovery: `sites.searchConsole.connection.status.get`.
+     * - `SEARCH_CONSOLE_QUOTA_EXCEEDED`: Google Search Console API quota is exhausted. Recovery:
+     *   `sites.searchConsole.connection.status.get`.
+     * - `SEARCH_CONSOLE_SITE_NOT_VERIFIED`: The connected Google account lacks verified access.
+     *   Recovery: `sites.searchConsole.list`.
+     * - `SEARCH_CONSOLE_PROVIDER_ERROR`: Google Search Console returned an unexpected provider error.
+     *   Recovery: `sites.searchConsole.connection.status.get`.
+     * - `INVALID_CURSOR`: The cursor is malformed, expired, or was issued for a different query.
+     *   Recovery: `sites.searchConsole.list`.
+     *
+     * @example Pick the website property to report on
+     * ```ts
+     * await moreflow.sites.searchConsoleList({
+     *   limit: 50
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    searchConsoleList(input?: SitesContractMap["sites.searchConsole.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.searchConsole.list"]['output']>;
+    /**
+     * Get Search Console performance.
+     *
+     * Queries the Search Analytics of the connected Google Search Console site for startDate..endDate
+     * (YYYY-MM-DD) and returns rows with clicks, impressions, CTR, and average position, grouped by up
+     * to four dimensions (date, query, page, country, device, search_appearance; default date) and
+     * optionally filtered by dimension expressions or brandedClassification (branded or non_branded;
+     * cannot be combined with a query filter). searchType selects web, image, video, news, discover,
+     * or google_news. Returns up to limit rows unpaginated plus a reusable artifact reference.
+     *
+     * Operation `sites.searchConsole.performance.get` (query, beta, contract v3).
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `SEARCH_CONSOLE_CONNECTION_REQUIRED`: Google Search Console is not connected for this account.
+     *   Recovery: `sites.searchConsole.connection.status.get`.
+     * - `SEARCH_CONSOLE_REAUTHENTICATION_REQUIRED`: The stored Google Search Console credential is
+     *   missing, ambiguous, or was rejected. Recovery: `sites.searchConsole.connection.status.get`.
+     * - `SEARCH_CONSOLE_SITE_SELECTION_REQUIRED`: No Search Console site property is selected for this
+     *   account. Recovery: `sites.searchConsole.list`.
+     * - `SEARCH_CONSOLE_QUOTA_EXCEEDED`: Google Search Console API quota is exhausted. Recovery:
+     *   `sites.searchConsole.connection.status.get`.
+     * - `SEARCH_CONSOLE_SITE_NOT_VERIFIED`: The connected Google account lacks verified access to the
+     *   selected property. Recovery: `sites.searchConsole.list`.
+     * - `SEARCH_CONSOLE_PROVIDER_ERROR`: Google Search Console returned an unexpected provider error.
+     *   Recovery: `sites.searchConsole.connection.status.get`.
+     *
+     * @example Top queries of the last four weeks
+     * ```ts
+     * await moreflow.sites.searchConsolePerformanceGet({
+     *   startDate: "2026-08-17",
+     *   endDate: "2026-09-13",
+     *   dimensions: [
+     *     "query"
+     *   ],
+     *   filters: [
+     *     {
+     *       dimension: "country",
+     *       operator: "equals",
+     *       expression: "deu"
+     *     }
+     *   ],
+     *   limit: 100
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    searchConsolePerformanceGet(input: SitesContractMap["sites.searchConsole.performance.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.searchConsole.performance.get"]['output']>;
+    /**
+     * Create sites search console sitemap.
+     *
+     * Submits feedpath to the selected Google Search Console property. Existing connections with only
+     * the read-only Search Console scope remain usable for reads, but must reconnect before this write
+     * is allowed.
+     *
+     * Operation `sites.searchConsole.sitemaps.create` (mutation, beta, contract v2).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SEARCH_CONSOLE_CONNECTION_REQUIRED`: Google Search Console is not connected for this account.
+     *   Recovery: `sites.searchConsole.connection.status.get`.
+     * - `SEARCH_CONSOLE_REAUTHENTICATION_REQUIRED`: The Google Search Console OAuth connection expired
+     *   or was revoked. Recovery: `sites.searchConsole.connection.status.get`.
+     * - `SEARCH_CONSOLE_INSUFFICIENT_SCOPE`: The Search Console connection only has read-only scope and
+     *   must be reconnected for sitemap writes. Recovery: `sites.searchConsole.connection.status.get`.
+     * - `SEARCH_CONSOLE_SITE_SELECTION_REQUIRED`: No Google Search Console property is selected for this
+     *   account. Recovery: `sites.searchConsole.connection.status.get`.
+     * - `SEARCH_CONSOLE_SITE_NOT_VERIFIED`: The selected Google Search Console property is not verified.
+     *   Recovery: `sites.searchConsole.connection.status.get`.
+     * - `SEARCH_CONSOLE_SITE_NOT_ACCESSIBLE`: The connected Google account no longer has access to the
+     *   selected Search Console property. Recovery: `sites.searchConsole.connection.status.get`.
+     * - `SEARCH_CONSOLE_QUOTA_EXCEEDED`: Google Search Console API quota was exceeded. Recovery:
+     *   `operations.discovery.get`.
+     * - `SEARCH_CONSOLE_PROVIDER_ERROR`: Google Search Console returned an unexpected provider error.
+     *   Recovery: `sites.searchConsole.sitemaps.list`.
+     *
+     * @example Submit the public sitemap after a site change
+     * ```ts
+     * await moreflow.sites.searchConsoleSitemapsCreate({
+     *   feedpath: "https://www.nordlicht-consulting.example/sitemap.xml"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    searchConsoleSitemapsCreate(input: SitesContractMap["sites.searchConsole.sitemaps.create"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.searchConsole.sitemaps.create"]['output']>;
+    /**
+     * List Search Console sitemaps.
+     *
+     * Reads the sitemaps registered in Google Search Console for the connected site and returns each
+     * sitemap path with its type, last submission and download times, whether it is pending, and its
+     * error and warning counts. Requires a completed Search Console connection with a selected site.
+     *
+     * Operation `sites.searchConsole.sitemaps.list` (query, beta, contract v3).
+     * Cursor-paginated: `iterate("sites.searchConsole.sitemaps.list", input)` walks every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `SEARCH_CONSOLE_CONNECTION_REQUIRED`: Google Search Console is not connected for this account.
+     *   Recovery: `sites.searchConsole.connection.status.get`.
+     * - `SEARCH_CONSOLE_REAUTHENTICATION_REQUIRED`: The stored Google Search Console credential is
+     *   missing, ambiguous, or was rejected. Recovery: `sites.searchConsole.connection.status.get`.
+     * - `SEARCH_CONSOLE_SITE_SELECTION_REQUIRED`: No Search Console site property is selected for this
+     *   account. Recovery: `sites.searchConsole.list`.
+     * - `SEARCH_CONSOLE_QUOTA_EXCEEDED`: Google Search Console API quota is exhausted. Recovery:
+     *   `sites.searchConsole.connection.status.get`.
+     * - `SEARCH_CONSOLE_SITE_NOT_VERIFIED`: The connected Google account lacks verified access to the
+     *   selected property. Recovery: `sites.searchConsole.list`.
+     * - `SEARCH_CONSOLE_PROVIDER_ERROR`: Google Search Console returned an unexpected provider error.
+     *   Recovery: `sites.searchConsole.connection.status.get`.
+     * - `INVALID_CURSOR`: The cursor is malformed, expired, or was issued for a different query.
+     *   Recovery: `sites.searchConsole.sitemaps.list`.
+     *
+     * @example Check sitemap health
+     * ```ts
+     * await moreflow.sites.searchConsoleSitemapsList({
+     *   limit: 50
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    searchConsoleSitemapsList(input?: SitesContractMap["sites.searchConsole.sitemaps.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.searchConsole.sitemaps.list"]['output']>;
+    /**
+     * Inspect a Search Console URL.
+     *
+     * Calls the Search Console URL Inspection API for url, which must belong to the connected site,
+     * and returns whether it is indexed (verdict PASS), its coverage state, the Google-selected and
+     * user-declared canonical URLs, last crawl time, robots and indexing states, and the sitemaps that
+     * reference it. languageCode localizes the human-readable messages. Google Indexing API
+     * submissions are disabled; use the sitemap operations for page discovery.
+     *
+     * Operation `sites.searchConsole.urlInspection.get` (query, beta, contract v3).
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `SEARCH_CONSOLE_CONNECTION_REQUIRED`: Google Search Console is not connected for this account.
+     *   Recovery: `sites.searchConsole.connection.status.get`.
+     * - `SEARCH_CONSOLE_REAUTHENTICATION_REQUIRED`: The stored Google Search Console credential is
+     *   missing, ambiguous, or was rejected. Recovery: `sites.searchConsole.connection.status.get`.
+     * - `SEARCH_CONSOLE_SITE_SELECTION_REQUIRED`: No Search Console site property is selected for this
+     *   account. Recovery: `sites.searchConsole.list`.
+     * - `SEARCH_CONSOLE_QUOTA_EXCEEDED`: Google Search Console API quota is exhausted. Recovery:
+     *   `sites.searchConsole.connection.status.get`.
+     * - `SEARCH_CONSOLE_SITE_NOT_VERIFIED`: The connected Google account lacks verified access to the
+     *   selected property. Recovery: `sites.searchConsole.list`.
+     * - `SEARCH_CONSOLE_PROVIDER_ERROR`: Google Search Console returned an unexpected provider error.
+     *   Recovery: `sites.searchConsole.connection.status.get`.
+     * - `SEARCH_CONSOLE_SITE_NOT_ACCESSIBLE`: The requested URL does not belong to the selected Search
+     *   Console site property. Recovery: `sites.searchConsole.list`.
+     *
+     * @example Is the pricing page indexed
+     * ```ts
+     * await moreflow.sites.searchConsoleUrlInspectionGet({
+     *   url: "https://www.nordlicht-consulting.example/preise",
+     *   languageCode: "de"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    searchConsoleUrlInspectionGet(input: SitesContractMap["sites.searchConsole.urlInspection.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.searchConsole.urlInspection.get"]['output']>;
+    /**
+     * Create sites SEO action.
+     *
+     * Manage a fenced SEO action from planning through trusted evidence. Price rule: cached reads cost
+     * zero; provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.actions.create` (mutation, beta, contract v3).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SEO_ACTION_IDEMPOTENCY_CONFLICT`: The idempotency key was used with different action input.
+     *   Recovery: `operations.discovery.get`.
+     * - `SEO_ACTION_OPERATION_INVALID`: The operation allowlist contains an unknown or disallowed
+     *   operation. Recovery: `operations.discovery.get`.
+     * - `SEO_ACTION_BUDGET_EXCEEDED`: The estimate exceeds the configured action budget. Recovery:
+     *   `operations.discovery.get`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoActionsCreate({
+     *   workId: "seo-work-1",
+     *   title: "Measure the CRM page",
+     *   kind: "measurement",
+     *   allowedOperationIds: [
+     *     "sites.seo.performance.observations.list"
+     *   ],
+     *   fenceToken: "fence-1",
+     *   operationId: "sites.seo.performance.observations.list",
+     *   summary: "Capture a Search Console baseline."
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoActionsCreate(input: SitesContractMap["sites.seo.actions.create"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.actions.create"]['output']>;
+    /**
+     * Execute sites SEO action.
+     *
+     * Execute one approved SEO action through its typed executor. Price rule: cached reads cost zero;
+     * provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.actions.execute` (mutation, beta, contract v4).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SEO_ACTION_NOT_FOUND`: The action id does not exist in the current tenant. Recovery:
+     *   `operations.discovery.get`.
+     * - `SEO_ACTION_REVIEW_REQUIRED`: The current action revision requires approval before execution.
+     *   Recovery: `operations.discovery.get`.
+     * - `SEO_ACTION_EXECUTOR_MISSING`: The action has no stored executor specification. Recovery:
+     *   `operations.discovery.get`.
+     * - `SEO_ACTION_EXECUTOR_INVALID`: The stored executor is not registered. Recovery:
+     *   `operations.discovery.get`.
+     * - `SEO_ACTION_EXECUTOR_PARAMS_INVALID`: The stored executor parameters no longer validate, or an
+     *   AI recheck names no tracked question or one that is no longer tracked. Recovery:
+     *   `operations.discovery.get`.
+     * - `SEO_ACTION_OPERATION_INVALID`: The selected operation is not authorized by this action.
+     *   Recovery: `operations.discovery.get`.
+     * - `SEO_EXECUTOR_UNAVAILABLE`: The canonical dispatch or repository adapter is not configured.
+     *   Recovery: `operations.discovery.get`.
+     * - `SEO_ACTION_TAKEN_OVER`: A manual action cannot be dispatched by Flow or a service. Recovery:
+     *   `operations.discovery.get`.
+     * - `SEO_AUTOMATION_PAUSED`: A service or Flow tries to dispatch while site automation is paused.
+     *   Recovery: `operations.discovery.get`.
+     * - `SEO_FULL_AUTONOMY_APPROVAL_REVOKED`: The consent that approved this action is no longer valid.
+     *   Recovery: `sites.seo.actions.get`.
+     * - `SEO_ACTION_START_CONFLICT`: The action changes while starting or rechecking consent. Recovery:
+     *   `operations.discovery.get`.
+     * - `SEO_FULL_AUTONOMY_REVERT_PENDING`: A broken full-autonomy change must be reverted before new
+     *   work. Recovery: `sites.seo.overview.get`.
+     * - `SEO_IMPROVEMENT_BASELINE_REQUIRED`: The page improvement adapter cannot capture a valid
+     *   baseline. Recovery: `sites.seo.actions.get`.
+     * - `SEO_PLAN_REPOSITORY_REQUIRED`: The executor needs an active connected website repository.
+     *   Recovery: `sites.seo.siteContext.update`.
+     * - `SEO_ARTIFACT_BINDING_INVALID`: A file does not match the persisted artifact and approved path.
+     *   Recovery: `sites.seo.content.get`.
+     * - `SEO_ACTION_EXECUTION_LINK_FAILED`: The execution or its completed result cannot be durably
+     *   linked. Recovery: `operations.discovery.get`.
+     * - `SEO_ACTION_AUTHORITY_REVOKED`: The authority revision, fence, delegation or member permission
+     *   changes before dispatch. Recovery: `operations.discovery.get`.
+     * - `SEO_EXECUTOR_FAILED`: The invoked executor fails without a more specific declared domain
+     *   reason. Recovery: `operations.discovery.get`.
+     * - `SEO_ACTION_TARGET_REQUIRED`: The executor needs an exact editable website page. Recovery:
+     *   `sites.seo.targets.create`.
+     * - `SEO_BASELINE_REQUIRED`: A structured page edit requires an immutable baseline. Recovery:
+     *   `sites.seo.actions.get`.
+     * - `SEO_SEARCH_CONSOLE_PROPERTY_REQUIRED`: Index executors need the connected site Search Console
+     *   property. Recovery: `sites.seo.siteContext.update`.
+     * - `SEO_ACTION_ALREADY_TERMINAL`: A completed or cancelled action cannot start again. Recovery:
+     *   `operations.discovery.get`.
+     * - `SEO_ACTION_TRANSITION_INVALID`: The current action planning or execution state cannot start.
+     *   Recovery: `operations.discovery.get`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoActionsExecute({
+     *   actionId: "seo-action-1"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoActionsExecute(input: SitesContractMap["sites.seo.actions.execute"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.actions.execute"]['output']>;
+    /**
+     * Get sites SEO action.
+     *
+     * Manage a fenced SEO action from planning through trusted evidence. Price rule: cached reads cost
+     * zero; provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.actions.get` (query, beta, contract v2).
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `INVALID_CURSOR`: The cursor is malformed, expired, or was issued for a different query.
+     *   Recovery: `sites.seo.actions.get`.
+     * - `SEO_ACTION_INVALID_CURSOR`: Never returned any more; an unusable cursor returns INVALID_CURSOR.
+     *   Recovery: `operations.discovery.get`.
+     * - `SEO_ACTION_READ_FAILED`: The action repository is unavailable; retry the read. Recovery:
+     *   `operations.discovery.get`.
+     * - `SEO_ACTION_EVENT_INVALID`: The stored action history contains an event the read cannot apply.
+     *   Recovery: `operations.discovery.get`.
+     * - `SEO_ACTION_EXECUTION_CONFLICT`: A concurrent execution changed the action while it was read;
+     *   retry the read. Recovery: `operations.discovery.get`.
+     * - `SEO_ACTION_NOT_FOUND`: The action does not exist in the credential tenant. Recovery:
+     *   `sites.seo.actions.list`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoActionsGet({
+     *   actionId: "seo-action-1"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoActionsGet(input: SitesContractMap["sites.seo.actions.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.actions.get"]['output']>;
+    /**
+     * List sites SEO actions.
+     *
+     * Manage a fenced SEO action from planning through trusted evidence. Price rule: cached reads cost
+     * zero; provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.actions.list` (query, beta, contract v2).
+     * Cursor-paginated: `iterate("sites.seo.actions.list", input)` walks every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `INVALID_CURSOR`: The cursor is malformed, expired, or was issued for a different query.
+     *   Recovery: `sites.seo.actions.list`.
+     * - `SEO_ACTION_INVALID_CURSOR`: Never returned any more; an unusable cursor returns INVALID_CURSOR.
+     *   Recovery: `operations.discovery.get`.
+     * - `SEO_ACTION_READ_FAILED`: The action repository is unavailable; retry the read. Recovery:
+     *   `operations.discovery.get`.
+     * - `SEO_ACTION_EVENT_INVALID`: The stored action history contains an event the read cannot apply.
+     *   Recovery: `operations.discovery.get`.
+     * - `SEO_ACTION_EXECUTION_CONFLICT`: A concurrent execution changed the action while it was read;
+     *   retry the read. Recovery: `operations.discovery.get`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoActionsList({});
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoActionsList(input?: SitesContractMap["sites.seo.actions.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.actions.list"]['output']>;
+    /**
+     * Reconcile sites SEO action.
+     *
+     * Reconcile a repository-backed SEO action from its durable change state. Price rule: cached reads
+     * cost zero; provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.actions.reconcile` (mutation, beta, contract v3).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SEO_RECONCILE_UNAVAILABLE`: Repository reconciliation is not configured. Recovery:
+     *   `operations.discovery.get`.
+     * - `SEO_ACTION_NOT_FOUND`: The action does not exist in the tenant. Recovery:
+     *   `operations.discovery.get`.
+     * - `SEO_REPOSITORY_CHANGE_MISMATCH`: The change is not linked to this action. Recovery:
+     *   `operations.discovery.get`.
+     * - `SEO_REPOSITORY_CHANGE_NOT_FOUND`: The linked repository change does not exist. Recovery:
+     *   `operations.discovery.get`.
+     * - `SEO_ACTION_IDEMPOTENCY_CONFLICT`: The idempotency key has already been used for different
+     *   input. Recovery: `operations.discovery.get`.
+     * - `SEO_ACTION_REVISION_CONFLICT`: The action revision changes while recording reconciliation.
+     *   Recovery: `operations.discovery.get`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoActionsReconcile({
+     *   actionId: "seo-action-1",
+     *   repositoryChangeId: "repository-change-1"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoActionsReconcile(input: SitesContractMap["sites.seo.actions.reconcile"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.actions.reconcile"]['output']>;
+    /**
+     * Update sites SEO action.
+     *
+     * Manage a fenced SEO action from planning through trusted evidence. Price rule: cached reads cost
+     * zero; provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.actions.update` (mutation, beta, contract v3).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SEO_ACTION_IDEMPOTENCY_CONFLICT`: The idempotency key was used with different action input.
+     *   Recovery: `operations.discovery.get`.
+     * - `SEO_ACTION_OPERATION_INVALID`: The operation allowlist contains an unknown or disallowed
+     *   operation. Recovery: `operations.discovery.get`.
+     * - `SEO_ACTION_BUDGET_EXCEEDED`: The estimate exceeds the configured action budget. Recovery:
+     *   `operations.discovery.get`.
+     * - `SEO_ACTION_NOT_FOUND`: The action does not exist in the credential tenant. Recovery:
+     *   `sites.seo.actions.list`.
+     * - `SEO_ACTION_ALREADY_TERMINAL`: Completed or cancelled actions cannot be changed. Recovery:
+     *   `operations.discovery.get`.
+     * - `SEO_ACTION_CONTROL_DENIED`: Flow cannot take over work or assign manual control. Recovery:
+     *   `operations.discovery.get`.
+     * - `SEO_ACTION_REVISION_CONFLICT`: The action revision changed. Recovery: `sites.seo.actions.get`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoActionsUpdate({
+     *   actionId: "seo-action-1",
+     *   expectedRevision: 1
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoActionsUpdate(input: SitesContractMap["sites.seo.actions.update"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.actions.update"]['output']>;
+    /**
+     * Generate sites SEO AI answer.
+     *
+     * SEO managers only. Takes a tracked `promptId` (from sites.seo.ai.prompts.list) and the `pageUrl`
+     * that should carry the answer, grounds the answer in the saved website profile and the page text,
+     * and returns the answer with its JSON-LD. When the facts cannot support an answer it fails with
+     * SEO_AI_ANSWER_UNSUPPORTED; add offer and services with marketing.businessContext.update.
+     *
+     * Operation `sites.seo.ai.answers.generate` (mutation, beta, contract v3).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SEO_AI_PROMPT_NOT_FOUND`: The tracked question does not exist or is no longer tracked.
+     *   Recovery: `sites.seo.ai.prompts.list`.
+     * - `SEO_SITE_CONTEXT_REQUIRED`: No website profile is saved for the account. Recovery:
+     *   `sites.seo.siteContext.create`.
+     * - `SEO_AI_ANSWER_UNSUPPORTED`: The saved business facts cannot answer the question without
+     *   inventing claims. Recovery: `marketing.businessContext.update`.
+     * - `SEO_AI_ANSWER_UNAVAILABLE`: Answer generation is not configured or the model call failed.
+     *   Recovery: `operations.discovery.get`.
+     *
+     * @example Generate a ready-to-paste FAQ answer and FAQPage JSON-LD for a tracked AI question from verified business facts. Paid model call; nothing is stored or published.
+     * ```ts
+     * await moreflow.sites.seoAiAnswersGenerate({
+     *   promptId: "3f6d2a1e-8b4c-4e7a-9d15-6c2b8e0f4a71",
+     *   pageUrl: "https://beispiel-coaching.de/page"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoAiAnswersGenerate(input: SitesContractMap["sites.seo.ai.answers.generate"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.ai.answers.generate"]['output']>;
+    /**
+     * Propose sites SEO AI answer.
+     *
+     * SEO managers only. Takes a tracked `promptId`, diagnoses why current AI answers do not cite the
+     * website, and creates an SEO action on the matched page (or the home page). Needs a saved website
+     * domain and current answers: run sites.seo.ai.prompts.run first on SEO_AI_BASELINE_REQUIRED.
+     * Follow a paste-ready to-do with sites.seo.ai.answers.verify.
+     *
+     * Operation `sites.seo.ai.answers.propose` (mutation, beta, contract v3).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SEO_AI_PROMPT_NOT_FOUND`: The tracked question does not exist or is no longer tracked.
+     *   Recovery: `sites.seo.ai.prompts.list`.
+     * - `SEO_SITE_CONTEXT_REQUIRED`: No website profile with a domain is saved for the account.
+     *   Recovery: `sites.seo.siteContext.create`.
+     * - `SEO_AI_BASELINE_REQUIRED`: The question has no current AI answers to improve on. Recovery:
+     *   `sites.seo.ai.prompts.run`.
+     * - `SEO_AI_ANSWER_ALREADY_CITED`: Every current answer already cites the website. Recovery:
+     *   `sites.seo.ai.prompts.snapshots.list`.
+     * - `SEO_AI_ANSWER_NO_PAGE`: No page of the website is known to put the answer on. Recovery:
+     *   `sites.seo.audits.run`.
+     * - `SEO_ACTION_CREATE_FAILED`: The action could not be created. Recovery:
+     *   `operations.discovery.get`.
+     *
+     * @example Turn one tracked AI question the assistants answer without citing the website into the same action the autopilot plans: a repository change on a verified page, or a paste-ready answer to-do. Returns an open action for the question instead of creating a second one. No paid call.
+     * ```ts
+     * await moreflow.sites.seoAiAnswersPropose({
+     *   promptId: "3f6d2a1e-8b4c-4e7a-9d15-6c2b8e0f4a71"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoAiAnswersPropose(input: SitesContractMap["sites.seo.ai.answers.propose"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.ai.answers.propose"]['output']>;
+    /**
+     * Verify sites SEO AI answer.
+     *
+     * SEO managers only. Fetches the handoff page of the answer action `actionId` and, when the answer
+     * is found, marks the action live with its verification time. Returns SEO_AI_ANSWER_NOT_LIVE until
+     * the page is published; call it again after the customer pastes the answer. An already verified
+     * action is returned unchanged.
+     *
+     * Operation `sites.seo.ai.answers.verify` (mutation, beta, contract v3).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SEO_ACTION_NOT_FOUND`: The action does not exist in the current tenant. Recovery:
+     *   `operations.discovery.get`.
+     * - `SEO_AI_ANSWER_HANDOFF_MISSING`: The action has no generated answer waiting to be added to the
+     *   website. Recovery: `sites.seo.actions.execute`.
+     * - `SEO_LIVE_FETCH_FAILED`: The page could not be read. Recovery: `sites.seo.ai.answers.verify`.
+     * - `SEO_AI_ANSWER_NOT_LIVE`: The live page does not show the answer yet. Recovery:
+     *   `sites.seo.ai.answers.verify`.
+     * - `SEO_ACTION_REVISION_CONFLICT`: The action changed while the page was checked. Recovery:
+     *   `operations.discovery.get`.
+     *
+     * @example Check that the customer added the generated answer to the live page; once seen, the action is live and its AI recheck is scheduled.
+     * ```ts
+     * await moreflow.sites.seoAiAnswersVerify({
+     *   actionId: "c90586db-39e8-4a9a-924a-43647f3cf610"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoAiAnswersVerify(input: SitesContractMap["sites.seo.ai.answers.verify"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.ai.answers.verify"]['output']>;
+    /**
+     * Create sites SEO AI improvement.
+     *
+     * Create or reopen the editable content brief for a tracked AI prompt, preserving saved answer
+     * evidence and its baseline. No generation, publication or paid visibility check. Price rule:
+     * cached reads cost zero; provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.ai.improvements.create` (mutation, beta, contract v1).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     *
+     * @example Improve a tracked question
+     * ```ts
+     * await moreflow.sites.seoAiImprovementsCreate({
+     *   promptId: "12345678-1234-4234-8234-123456789abd"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoAiImprovementsCreate(input: SitesContractMap["sites.seo.ai.improvements.create"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.ai.improvements.create"]['output']>;
+    /**
+     * Get sites SEO AI improvement.
+     *
+     * Read a tracked AI prompt improvement brief, linked article and subsequent same-model
+     * observations against its saved baseline. Read-only; no provider call. Price rule: cached reads
+     * cost zero; provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.ai.improvements.get` (query, beta, contract v1).
+     *
+     * @example Improve a tracked question
+     * ```ts
+     * await moreflow.sites.seoAiImprovementsGet({
+     *   promptId: "12345678-1234-4234-8234-123456789abd"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoAiImprovementsGet(input: SitesContractMap["sites.seo.ai.improvements.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.ai.improvements.get"]['output']>;
+    /**
+     * Get sites SEO AI keywords volume.
+     *
+     * Read AI keyword search volume. Price rule: cached reads cost zero; provider calls stay within
+     * the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.ai.keywords.volume.get` (query, beta, contract v3).
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `SEO_MARKET_MISSING`: No saved market and no complete market override exists. Recovery:
+     *   `sites.seo.market.update`.
+     * - `SEO_MARKET_LANGUAGE_UNSUPPORTED`: The requested location and language pair is unsupported.
+     *   Recovery: `sites.seo.market.update`.
+     * - `SEO_PROVIDER_RATE_LIMITED`: DataForSEO refuses a request because its rate limit is reached.
+     *   Recovery: `operations.discovery.get`.
+     * - `SEO_PROVIDER_AUTH_FAILED`: DataForSEO credentials are rejected; an operator must repair
+     *   provider access. Recovery: `operations.discovery.get`.
+     * - `SEO_PROVIDER_ERROR`: DataForSEO returns a failed request or cannot be reached. Recovery:
+     *   `operations.discovery.get`.
+     * - `SEO_BILLING_SETTLEMENT_FAILED`: A provider charge cannot be recorded; reconcile billing before
+     *   retrying paid work. Recovery: `operations.discovery.get`.
+     * - `AI_QUOTA_EXCEEDED`: The account AI allowance cannot reserve the provider cost ceiling.
+     *   Recovery: `billing.entitlements.get`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoAiKeywordsVolumeGet({
+     *   keywords: [
+     *     "seo"
+     *   ]
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoAiKeywordsVolumeGet(input: SitesContractMap["sites.seo.ai.keywords.volume.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.ai.keywords.volume.get"]['output']>;
+    /**
+     * Get sites SEO AI mention.
+     *
+     * Measure assistant mentions and cited sources. Price rule: cached reads cost zero; provider calls
+     * stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.ai.mentions.get` (query, beta, contract v3).
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `SEO_MARKET_MISSING`: No saved market and no complete market override exists. Recovery:
+     *   `sites.seo.market.update`.
+     * - `SEO_MARKET_LANGUAGE_UNSUPPORTED`: The requested location and language pair is unsupported.
+     *   Recovery: `sites.seo.market.update`.
+     * - `SEO_PROVIDER_RATE_LIMITED`: DataForSEO refuses a request because its rate limit is reached.
+     *   Recovery: `operations.discovery.get`.
+     * - `SEO_PROVIDER_AUTH_FAILED`: DataForSEO credentials are rejected; an operator must repair
+     *   provider access. Recovery: `operations.discovery.get`.
+     * - `SEO_PROVIDER_ERROR`: DataForSEO returns a failed request or cannot be reached. Recovery:
+     *   `operations.discovery.get`.
+     * - `SEO_BILLING_SETTLEMENT_FAILED`: A provider charge cannot be recorded; reconcile billing before
+     *   retrying paid work. Recovery: `operations.discovery.get`.
+     * - `AI_QUOTA_EXCEEDED`: The account AI allowance cannot reserve the provider cost ceiling.
+     *   Recovery: `billing.entitlements.get`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoAiMentionsGet({
+     *   domain: "example.com",
+     *   competitors: [
+     *     "competitor.example"
+     *   ]
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoAiMentionsGet(input: SitesContractMap["sites.seo.ai.mentions.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.ai.mentions.get"]['output']>;
+    /**
+     * Complete sites SEO AI offsite.
+     *
+     * Use after the owner claimed, earned or contested the cited third-party page of an off-site AEO
+     * to-do from sites.seo.ai.offsite.propose. Marks the to-do live, keeps the optional completionNote
+     * on it and schedules a recheck of the same AI question on the same models 14 days later. The call
+     * itself makes no paid request.
+     *
+     * Operation `sites.seo.ai.offsite.complete` (mutation, beta, contract v2).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SEO_ACTION_NOT_FOUND`: The action does not exist in the current tenant. Recovery:
+     *   `operations.discovery.get`.
+     * - `SEO_AI_OFFSITE_HANDOFF_MISSING`: The action is not an off-site to-do, or it is not prepared
+     *   yet. Recovery: `sites.seo.actions.execute`.
+     * - `SEO_ACTION_ALREADY_TERMINAL`: The to-do was canceled. Recovery: `operations.discovery.get`.
+     * - `SEO_ACTION_REVISION_CONFLICT`: The action changed while it was marked done. Recovery:
+     *   `operations.discovery.get`.
+     *
+     * @example Mark a claimed profile done
+     * ```ts
+     * await moreflow.sites.seoAiOffsiteComplete({
+     *   actionId: "12345678-1234-4234-8234-123456789abe",
+     *   completionNote: "Claimed the hotel profile and updated the description."
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoAiOffsiteComplete(input: SitesContractMap["sites.seo.ai.offsite.complete"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.ai.offsite.complete"]['output']>;
+    /**
+     * Propose sites SEO AI offsite.
+     *
+     * Use when a tracked AI question is lost to third-party sources. Creates one manual off-site to-do
+     * on an exact cited page (claim the profile, earn a mention or contest the claim); pass sourceUrl
+     * to pick one of the cited sources, otherwise the top cited source is used. Returns the existing
+     * open or recent action for the question instead of a duplicate. No paid call; the owner marks it
+     * done with sites.seo.ai.offsite.complete.
+     *
+     * Operation `sites.seo.ai.offsite.propose` (mutation, beta, contract v2).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SEO_AI_PROMPT_NOT_FOUND`: The tracked question does not exist or is no longer tracked.
+     *   Recovery: `sites.seo.ai.prompts.list`.
+     * - `SEO_SITE_CONTEXT_REQUIRED`: No website profile with a domain is saved for the account.
+     *   Recovery: `sites.seo.siteContext.create`.
+     * - `SEO_AI_BASELINE_REQUIRED`: The question has no current AI answers to act on. Recovery:
+     *   `sites.seo.ai.prompts.run`.
+     * - `SEO_AI_ANSWER_ALREADY_CITED`: Every current answer already cites the website. Recovery:
+     *   `sites.seo.ai.prompts.snapshots.list`.
+     * - `SEO_AI_OFFSITE_SOURCE_REQUIRED`: The diagnosis does not call for off-site work, or names no
+     *   exact third-party page (or not the requested one). Recovery: `operations.discovery.get`.
+     * - `SEO_ACTION_CREATE_FAILED`: The action could not be created. Recovery:
+     *   `operations.discovery.get`.
+     *
+     * @example Create the off-site to-do for a tracked question
+     * ```ts
+     * await moreflow.sites.seoAiOffsitePropose({
+     *   promptId: "12345678-1234-4234-8234-123456789abd"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoAiOffsitePropose(input: SitesContractMap["sites.seo.ai.offsite.propose"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.ai.offsite.propose"]['output']>;
+    /**
+     * Create sites SEO AI prompt.
+     *
+     * Track a prompt for AI visibility. Price rule: cached reads cost zero; provider calls stay within
+     * the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.ai.prompts.create` (mutation, beta, contract v7).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SEO_AI_UNAVAILABLE`: AI prompt storage is not configured. Recovery: `operations.discovery.get`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoAiPromptsCreate({
+     *   prompt: "best seo tools",
+     *   models: [
+     *     "chat_gpt:gpt-5.6-luna"
+     *   ],
+     *   webSearch: true
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoAiPromptsCreate(input: SitesContractMap["sites.seo.ai.prompts.create"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.ai.prompts.create"]['output']>;
+    /**
+     * Delete sites SEO AI prompt.
+     *
+     * Remove a prompt while preserving its history. Price rule: cached reads cost zero; provider calls
+     * stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.ai.prompts.delete` (mutation, beta, contract v6).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SEO_AI_UNAVAILABLE`: AI prompt storage is not configured. Recovery: `operations.discovery.get`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoAiPromptsDelete({
+     *   promptId: "12345678-1234-4234-8234-123456789abd"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoAiPromptsDelete(input: SitesContractMap["sites.seo.ai.prompts.delete"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.ai.prompts.delete"]['output']>;
+    /**
+     * Estimate sites SEO AI prompt.
+     *
+     * Estimate tracked AI prompt spend. Price rule: cached reads cost zero; provider calls stay within
+     * the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.ai.prompts.estimate` (query, beta, contract v3).
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `SEO_AI_UNAVAILABLE`: AI prompt storage is not configured. Recovery: `operations.discovery.get`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoAiPromptsEstimate({
+     *   cadence: "monthly"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoAiPromptsEstimate(input?: SitesContractMap["sites.seo.ai.prompts.estimate"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.ai.prompts.estimate"]['output']>;
+    /**
+     * List sites SEO AI prompts.
+     *
+     * List tracked AI visibility prompts. Price rule: cached reads cost zero; provider calls stay
+     * within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.ai.prompts.list` (query, beta, contract v5).
+     * Cursor-paginated: `iterate("sites.seo.ai.prompts.list", input)` walks every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `SEO_AI_UNAVAILABLE`: AI prompt storage is not configured. Recovery: `operations.discovery.get`.
+     * - `INVALID_CURSOR`: The cursor is malformed, expired, or was issued for a different query.
+     *   Recovery: `sites.seo.ai.prompts.list`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoAiPromptsList({});
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoAiPromptsList(input?: SitesContractMap["sites.seo.ai.prompts.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.ai.prompts.list"]['output']>;
+    /**
+     * Run sites SEO AI prompt.
+     *
+     * Run tracked AI prompts under a caller ceiling. Price rule: cached reads cost zero; provider
+     * calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.ai.prompts.run` (mutation, beta, contract v6).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SEO_MARKET_MISSING`: No saved market and no complete market override exists. Recovery:
+     *   `sites.seo.market.update`.
+     * - `SEO_MARKET_LANGUAGE_UNSUPPORTED`: The requested location and language pair is unsupported.
+     *   Recovery: `sites.seo.market.update`.
+     * - `SEO_PROVIDER_RATE_LIMITED`: DataForSEO refuses a request because its rate limit is reached.
+     *   Recovery: `operations.discovery.get`.
+     * - `SEO_PROVIDER_AUTH_FAILED`: DataForSEO credentials are rejected; an operator must repair
+     *   provider access. Recovery: `operations.discovery.get`.
+     * - `SEO_PROVIDER_ERROR`: DataForSEO returns a failed request or cannot be reached. Recovery:
+     *   `operations.discovery.get`.
+     * - `SEO_BILLING_SETTLEMENT_FAILED`: A provider charge cannot be recorded; reconcile billing before
+     *   retrying paid work. Recovery: `operations.discovery.get`.
+     * - `AI_QUOTA_EXCEEDED`: The account AI allowance cannot reserve the provider cost ceiling.
+     *   Recovery: `billing.entitlements.get`.
+     * - `SEO_AI_UNAVAILABLE`: AI prompt storage is not configured. Recovery: `operations.discovery.get`.
+     * - `SEO_AI_RUN_OVER_CEILING`: The fresh AI prompt run estimate exceeds the requested run ceiling.
+     *   Recovery: `sites.seo.ai.prompts.estimate`.
+     * - `SEO_AI_CHECK_CANCELLED`: Cancellation stops the remaining paid prompt checks; completed charges
+     *   and snapshots are retained. Recovery: `operations.discovery.get`.
+     * - `SEO_AI_EMPTY_ANSWER`: An assistant returns no answer text; this is recorded in the per-model
+     *   failures and excluded from coverage. Recovery: `operations.discovery.get`.
+     * - `SEO_AI_CHECK_NOT_RUN`: Provider access, billing or cancellation stops queued checks; each
+     *   unstarted check is recorded in per-model failures. Recovery: `operations.discovery.get`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoAiPromptsRun({
+     *   domain: "example.com"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoAiPromptsRun(input?: SitesContractMap["sites.seo.ai.prompts.run"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.ai.prompts.run"]['output']>;
+    /**
+     * Get sites SEO AI prompts run.
+     *
+     * Read the durable completed AI visibility prompt run, its full snapshots, per-check failures and
+     * measured cost without contacting a provider. Price rule: cached reads cost zero; provider calls
+     * stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.ai.prompts.runs.get` (query, beta, contract v3).
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `SEO_RESEARCH_NOT_FOUND`: The saved run is missing, belongs to another account, or has a
+     *   different run kind. Recovery: `sites.seo.ai.prompts.run`.
+     *
+     * @example Read a completed run
+     * ```ts
+     * await moreflow.sites.seoAiPromptsRunsGet({
+     *   runId: "12345678-1234-4234-8234-123456789abd"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoAiPromptsRunsGet(input: SitesContractMap["sites.seo.ai.prompts.runs.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.ai.prompts.runs.get"]['output']>;
+    /**
+     * Get sites SEO AI prompts schedule.
+     *
+     * Read the saved AI prompt schedule. Price rule: cached reads cost zero; provider calls stay
+     * within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.ai.prompts.schedule.get` (query, beta, contract v3).
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoAiPromptsScheduleGet({});
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoAiPromptsScheduleGet(input?: SitesContractMap["sites.seo.ai.prompts.schedule.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.ai.prompts.schedule.get"]['output']>;
+    /**
+     * Update sites SEO AI prompts schedule.
+     *
+     * Set an approved AI prompt schedule. Price rule: cached reads cost zero; provider calls stay
+     * within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.ai.prompts.schedule.update` (mutation, beta, contract v4).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SEO_AI_UNAVAILABLE`: AI prompt storage is not configured. Recovery: `operations.discovery.get`.
+     * - `SEO_AI_OVER_CEILING`: The AI schedule estimate exceeds its monthly ceiling. Recovery:
+     *   `sites.seo.ai.prompts.estimate`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoAiPromptsScheduleUpdate({
+     *   cadence: "monthly"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoAiPromptsScheduleUpdate(input?: SitesContractMap["sites.seo.ai.prompts.schedule.update"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.ai.prompts.schedule.update"]['output']>;
+    /**
+     * List sites SEO AI prompts snapshots.
+     *
+     * List AI prompt visibility snapshots. Price rule: cached reads cost zero; provider calls stay
+     * within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.ai.prompts.snapshots.list` (query, beta, contract v4).
+     * Cursor-paginated: `iterate("sites.seo.ai.prompts.snapshots.list", input)` walks every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `SEO_AI_UNAVAILABLE`: AI prompt storage is not configured. Recovery: `operations.discovery.get`.
+     * - `INVALID_CURSOR`: The cursor is malformed, expired, or was issued for a different query.
+     *   Recovery: `sites.seo.ai.prompts.snapshots.list`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoAiPromptsSnapshotsList({});
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoAiPromptsSnapshotsList(input?: SitesContractMap["sites.seo.ai.prompts.snapshots.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.ai.prompts.snapshots.list"]['output']>;
+    /**
+     * List sites SEO AI prompts suggestions.
+     *
+     * Suggest buyer-decision AI questions to track (shortlist, comparison, pricing, use case,
+     * objection) from the site services, audience, competitors, tracked keywords and recurring CRM
+     * customer questions. At most 12 in total (paged with limit and cursor), balanced across the
+     * intents, each in the market language (item.language); questions already tracked are left out,
+     * and no question names the business brand or domain. Track one with sites.seo.ai.prompts.create,
+     * passing its intent and linkedKeyword. No provider call. Price rule: cached reads cost zero;
+     * provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.ai.prompts.suggestions.list` (query, beta, contract v4).
+     * Cursor-paginated: `iterate("sites.seo.ai.prompts.suggestions.list", input)` walks every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `SEO_AI_UNAVAILABLE`: AI prompt storage is not configured. Recovery: `operations.discovery.get`.
+     * - `INVALID_CURSOR`: The cursor is malformed, expired, or was issued for a different query.
+     *   Recovery: `sites.seo.ai.prompts.suggestions.list`.
+     *
+     * @example Suggest buyer questions
+     * ```ts
+     * await moreflow.sites.seoAiPromptsSuggestionsList({});
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoAiPromptsSuggestionsList(input?: SitesContractMap["sites.seo.ai.prompts.suggestions.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.ai.prompts.suggestions.list"]['output']>;
+    /**
+     * Get sites SEO AI visibility matrix.
+     *
+     * Read the prompts-by-assistant visibility matrix with excerpts and run trend. Price rule: cached
+     * reads cost zero; provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.ai.visibilityMatrix.get` (query, beta, contract v3).
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `SEO_AI_UNAVAILABLE`: AI prompt storage is not configured. Recovery: `operations.discovery.get`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoAiVisibilityMatrixGet({});
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoAiVisibilityMatrixGet(input?: SitesContractMap["sites.seo.ai.visibilityMatrix.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.ai.visibilityMatrix.get"]['output']>;
+    /**
+     * Approve sites SEO article.
+     *
+     * Approve the exact current SEO article revision for publication review. Price rule: cached reads
+     * cost zero; provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.articles.approve` (mutation, beta, contract v3).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SEO_ARTICLE_REVISION_NOT_FOUND`: The requested article revision was not found. Recovery:
+     *   `sites.seo.articles.get`.
+     * - `SEO_ARTICLE_STALE_REVISION`: The current article revision does not match the expected revision.
+     *   Recovery: `sites.seo.articles.get`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoArticlesApprove({
+     *   articleId: "12345678-1234-4234-8234-123456789abe",
+     *   expectedRevision: 1
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoArticlesApprove(input: SitesContractMap["sites.seo.articles.approve"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.articles.approve"]['output']>;
+    /**
+     * Create sites SEO article.
+     *
+     * Creates or replays a tenant-scoped article and validates the selected keyword is grounded in the
+     * submitted content. Price rule: cached reads cost zero; provider calls stay within the declared
+     * boundary and record billed cost.
+     *
+     * Operation `sites.seo.articles.create` (mutation, beta, contract v3).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SEO_ARTICLE_CREATE_FAILED`: The SEO article could not be created. Recovery:
+     *   `operations.discovery.get`.
+     * - `SEO_ARTICLE_IDEMPOTENCY_CONFLICT`: The article or revision idempotency key was already used for
+     *   different data. Recovery: `operations.discovery.get`.
+     * - `SEO_ARTICLE_KEYWORD_GROUNDING`: The submitted or generated content is not grounded in the
+     *   article primary keyword. Recovery: `operations.discovery.get`.
+     * - `SEO_ARTICLE_NOT_FOUND`: The article was not found. Recovery: `sites.seo.articles.list`.
+     * - `SEO_ARTICLE_STALE_REVISION`: The current article revision does not match the expected revision.
+     *   Recovery: `sites.seo.articles.get`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoArticlesCreate({
+     *   targetId: "12345678-1234-4234-8234-123456789ac3",
+     *   brief: {
+     *     primaryKeyword: "crm software",
+     *     secondaryKeywords: [
+     *       "customer relationships"
+     *     ],
+     *     searchIntent: "commercial",
+     *     locale: "en",
+     *     businessContext: "A SaaS company serving growing teams.",
+     *     sourceEvidence: [],
+     *     unsupportedFacts: []
+     *   },
+     *   content: {
+     *     title: "CRM software for growing teams",
+     *     slug: "crm-software",
+     *     metaTitle: "CRM software for growing teams",
+     *     metaDescription: "Compare CRM software for growing teams.",
+     *     outline: [
+     *       "What CRM software does",
+     *       "How to choose a CRM"
+     *     ],
+     *     body: "CRM software helps growing teams organize customer relationships."
+     *   }
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoArticlesCreate(input: SitesContractMap["sites.seo.articles.create"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.articles.create"]['output']>;
+    /**
+     * Generate sites SEO article.
+     *
+     * Uses the configured SEO article generation port, validates its structured result and records an
+     * immutable revision. Retries replay the stored revision before invoking AI again. Price rule:
+     * cached reads cost zero; provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.articles.generate` (mutation, beta, contract v3).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SEO_ARTICLE_CREATE_FAILED`: The SEO article could not be created. Recovery:
+     *   `operations.discovery.get`.
+     * - `SEO_ARTICLE_GENERATION_FAILED`: The SEO article could not be generated. Recovery:
+     *   `operations.discovery.get`.
+     * - `SEO_ARTICLE_GENERATION_INVALID`: The AI generation response did not match the SEO article
+     *   contract. Recovery: `operations.discovery.get`.
+     * - `SEO_ARTICLE_GENERATION_UNAVAILABLE`: The SEO article generation port is unavailable. Recovery:
+     *   `operations.discovery.get`.
+     * - `SEO_ARTICLE_IDEMPOTENCY_CONFLICT`: The article or revision idempotency key was already used for
+     *   different data. Recovery: `operations.discovery.get`.
+     * - `SEO_ARTICLE_KEYWORD_GROUNDING`: The submitted or generated content is not grounded in the
+     *   article primary keyword. Recovery: `operations.discovery.get`.
+     * - `SEO_ARTICLE_NOT_FOUND`: The article was not found. Recovery: `sites.seo.articles.list`.
+     * - `SEO_ARTICLE_STALE_REVISION`: The current article revision does not match the expected revision.
+     *   Recovery: `sites.seo.articles.get`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoArticlesGenerate({
+     *   targetId: "12345678-1234-4234-8234-123456789ac3",
+     *   targetUrl: "https://example.com/crm-software",
+     *   brief: {
+     *     primaryKeyword: "crm software",
+     *     secondaryKeywords: [
+     *       "customer relationships"
+     *     ],
+     *     searchIntent: "commercial",
+     *     locale: "en",
+     *     businessContext: "A SaaS company serving growing teams.",
+     *     sourceEvidence: [],
+     *     unsupportedFacts: []
+     *   }
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoArticlesGenerate(input: SitesContractMap["sites.seo.articles.generate"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.articles.generate"]['output']>;
+    /**
+     * Generate sites SEO article revision.
+     *
+     * Refine one exact article revision while asking the AI to preserve user edits. Price rule: cached
+     * reads cost zero; provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.articles.generateRevision` (mutation, beta, contract v3).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SEO_ARTICLE_IDEMPOTENCY_CONFLICT`: The article or revision idempotency key was already used for
+     *   different data. Recovery: `operations.discovery.get`.
+     * - `SEO_ARTICLE_KEYWORD_GROUNDING`: The submitted or generated content is not grounded in the
+     *   article primary keyword. Recovery: `operations.discovery.get`.
+     * - `SEO_ARTICLE_NOT_FOUND`: The article was not found. Recovery: `sites.seo.articles.list`.
+     * - `SEO_ARTICLE_REFINEMENT_FAILED`: The SEO article could not be refined. Recovery:
+     *   `operations.discovery.get`.
+     * - `SEO_ARTICLE_REFINEMENT_INVALID`: The AI generation response did not match the SEO article
+     *   contract. Recovery: `operations.discovery.get`.
+     * - `SEO_ARTICLE_REFINEMENT_UNAVAILABLE`: The SEO article refinement port is unavailable. Recovery:
+     *   `operations.discovery.get`.
+     * - `SEO_ARTICLE_REVISION_NOT_FOUND`: The requested article revision was not found. Recovery:
+     *   `sites.seo.articles.get`.
+     * - `SEO_ARTICLE_STALE_REVISION`: The current article revision does not match the expected revision.
+     *   Recovery: `sites.seo.articles.get`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoArticlesGenerateRevision({
+     *   articleId: "12345678-1234-4234-8234-123456789abe",
+     *   targetUrl: "https://example.com/crm-software",
+     *   expectedRevision: 1,
+     *   instruction: "Improve the introduction."
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoArticlesGenerateRevision(input: SitesContractMap["sites.seo.articles.generateRevision"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.articles.generateRevision"]['output']>;
+    /**
+     * Get sites SEO article.
+     *
+     * Read one SEO article and its current immutable revision. Price rule: cached reads cost zero;
+     * provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.articles.get` (query, beta, contract v2).
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `SEO_ARTICLE_NOT_FOUND`: The article was not found. Recovery: `sites.seo.articles.list`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoArticlesGet({
+     *   articleId: "12345678-1234-4234-8234-123456789abe"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoArticlesGet(input: SitesContractMap["sites.seo.articles.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.articles.get"]['output']>;
+    /**
+     * List sites SEO articles.
+     *
+     * List tenant-scoped SEO articles and their review status. Price rule: cached reads cost zero;
+     * provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.articles.list` (query, beta, contract v2).
+     * Cursor-paginated: `iterate("sites.seo.articles.list", input)` walks every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `INVALID_CURSOR`: The cursor is malformed; omit it to restart pagination. Recovery:
+     *   `operations.discovery.get`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoArticlesList({});
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoArticlesList(input?: SitesContractMap["sites.seo.articles.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.articles.list"]['output']>;
+    /**
+     * Update sites SEO article.
+     *
+     * Append a human edit only against the exact current revision. Price rule: cached reads cost zero;
+     * provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.articles.update` (mutation, beta, contract v3).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SEO_ARTICLE_IDEMPOTENCY_CONFLICT`: The article or revision idempotency key was already used for
+     *   different data. Recovery: `operations.discovery.get`.
+     * - `SEO_ARTICLE_KEYWORD_GROUNDING`: The submitted or generated content is not grounded in the
+     *   article primary keyword. Recovery: `operations.discovery.get`.
+     * - `SEO_ARTICLE_NOT_FOUND`: The article was not found. Recovery: `sites.seo.articles.list`.
+     * - `SEO_ARTICLE_STALE_REVISION`: The current article revision does not match the expected revision.
+     *   Recovery: `sites.seo.articles.get`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoArticlesUpdate({
+     *   articleId: "12345678-1234-4234-8234-123456789abe",
+     *   expectedRevision: 1,
+     *   content: {
+     *     title: "CRM software for growing teams",
+     *     slug: "crm-software",
+     *     metaTitle: "CRM software for growing teams",
+     *     metaDescription: "Compare CRM software for growing teams.",
+     *     outline: [
+     *       "What CRM software does",
+     *       "How to choose a CRM"
+     *     ],
+     *     body: "CRM software helps growing teams organize customer relationships."
+     *   }
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoArticlesUpdate(input: SitesContractMap["sites.seo.articles.update"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.articles.update"]['output']>;
+    /**
+     * Assign sites SEO audit finding.
+     *
+     * Run and manage bounded, evidence-backed SEO audit findings. Price rule: cached reads cost zero;
+     * provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.auditFindings.assign` (mutation, beta, contract v3).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SEO_AUDIT_FINDING_ALREADY_LINKED`: Audit finding already linked. Recovery:
+     *   `operations.discovery.get`.
+     * - `SEO_AUDIT_FINDING_CONFLICT`: Audit finding conflict. Recovery: `sites.seo.auditFindings.get`.
+     * - `SEO_AUDIT_FINDING_NOT_FOUND`: The audit finding was not found. Recovery:
+     *   `sites.seo.auditFindings.list`.
+     * - `SEO_AUDIT_IDEMPOTENCY_CONFLICT`: The idempotency key belongs to a recheck. Recovery:
+     *   `operations.discovery.get`.
+     * - `SEO_WORK_ACTION_UNAVAILABLE`: An authenticated user and task adapter are required. Recovery:
+     *   `operations.discovery.get`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoAuditFindingsAssign({
+     *   findingId: "12345678-1234-4234-8234-123456789ac0",
+     *   expectedRevision: 1
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoAuditFindingsAssign(input: SitesContractMap["sites.seo.auditFindings.assign"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.auditFindings.assign"]['output']>;
+    /**
+     * Create sites SEO audit findings deferral.
+     *
+     * Run and manage bounded, evidence-backed SEO audit findings. Price rule: cached reads cost zero;
+     * provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.auditFindings.deferrals.create` (mutation, beta, contract v1).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SEO_AUDIT_FINDING_CONFLICT`: The audit finding revision is stale. Recovery:
+     *   `sites.seo.auditFindings.get`.
+     * - `SEO_AUDIT_FINDING_NOT_FOUND`: The audit finding was not found. Recovery:
+     *   `sites.seo.auditFindings.list`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoAuditFindingsDeferralsCreate({
+     *   findingId: "12345678-1234-4234-8234-123456789ac0",
+     *   expectedRevision: 1
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoAuditFindingsDeferralsCreate(input: SitesContractMap["sites.seo.auditFindings.deferrals.create"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.auditFindings.deferrals.create"]['output']>;
+    /**
+     * Create sites SEO audit findings dismissal.
+     *
+     * Run and manage bounded, evidence-backed SEO audit findings. Price rule: cached reads cost zero;
+     * provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.auditFindings.dismissals.create` (mutation, beta, contract v1).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SEO_AUDIT_FINDING_CONFLICT`: The audit finding revision is stale. Recovery:
+     *   `sites.seo.auditFindings.get`.
+     * - `SEO_AUDIT_FINDING_NOT_FOUND`: The audit finding was not found. Recovery:
+     *   `sites.seo.auditFindings.list`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoAuditFindingsDismissalsCreate({
+     *   findingId: "12345678-1234-4234-8234-123456789ac0",
+     *   expectedRevision: 1
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoAuditFindingsDismissalsCreate(input: SitesContractMap["sites.seo.auditFindings.dismissals.create"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.auditFindings.dismissals.create"]['output']>;
+    /**
+     * Get sites SEO audit finding.
+     *
+     * Run and manage bounded, evidence-backed SEO audit findings. Price rule: cached reads cost zero;
+     * provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.auditFindings.get` (query, beta, contract v2).
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `SEO_AUDIT_FINDING_CONFLICT`: Audit finding conflict. Recovery: `sites.seo.auditFindings.get`.
+     * - `SEO_AUDIT_FINDING_NOT_FOUND`: The audit finding was not found. Recovery:
+     *   `sites.seo.auditFindings.list`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoAuditFindingsGet({
+     *   findingId: "12345678-1234-4234-8234-123456789ac0"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoAuditFindingsGet(input: SitesContractMap["sites.seo.auditFindings.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.auditFindings.get"]['output']>;
+    /**
+     * List sites SEO audit findings.
+     *
+     * Run and manage bounded, evidence-backed SEO audit findings. Price rule: cached reads cost zero;
+     * provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.auditFindings.list` (query, beta, contract v2).
+     * Cursor-paginated: `iterate("sites.seo.auditFindings.list", input)` walks every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `INVALID_CURSOR`: The cursor is malformed; omit it to restart pagination. Recovery:
+     *   `operations.discovery.get`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoAuditFindingsList({
+     *   auditId: "12345678-1234-4234-8234-123456789abf"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoAuditFindingsList(input?: SitesContractMap["sites.seo.auditFindings.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.auditFindings.list"]['output']>;
+    /**
+     * Get sites SEO audit findings summary.
+     *
+     * Run and manage bounded, evidence-backed SEO audit findings. Price rule: cached reads cost zero;
+     * provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.auditFindings.summary.get` (query, beta, contract v2).
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoAuditFindingsSummaryGet({
+     *   auditId: "12345678-1234-4234-8234-123456789abf"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoAuditFindingsSummaryGet(input?: SitesContractMap["sites.seo.auditFindings.summary.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.auditFindings.summary.get"]['output']>;
+    /**
+     * Create sites SEO audit.
+     *
+     * Run and manage bounded, evidence-backed SEO audit findings. Price rule: cached reads cost zero;
+     * provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.audits.create` (mutation, beta, contract v3).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SEO_AUDIT_IDEMPOTENCY_CONFLICT`: The idempotency key belongs to a recheck, or to another
+     *   website. Recovery: `operations.discovery.get`.
+     * - `SEO_AUDIT_NOT_FOUND`: The source audit report was not found. Recovery: `sites.seo.audits.list`.
+     * - `SEO_AUDIT_RESULT_INVALID`: Audit result invalid. Recovery: `operations.discovery.get`.
+     * - `SEO_AUDIT_RUN_FAILED`: The website audit could not be completed. Recovery:
+     *   `operations.discovery.get`.
+     * - `SEO_AUDIT_SCOPE_MISMATCH`: Audit scope mismatch. Recovery: `operations.discovery.get`.
+     * - `SEO_AUDIT_UNAVAILABLE`: The bounded audit runner is not configured. Recovery:
+     *   `operations.discovery.get`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoAuditsCreate({
+     *   siteDomain: "example.com",
+     *   requestedUrls: [
+     *     "https://example.com/"
+     *   ],
+     *   maximumPages: 10
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoAuditsCreate(input?: SitesContractMap["sites.seo.audits.create"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.audits.create"]['output']>;
+    /**
+     * Get sites SEO audit.
+     *
+     * Run and manage bounded, evidence-backed SEO audit findings. Price rule: cached reads cost zero;
+     * provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.audits.get` (query, beta, contract v2).
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `SEO_AUDIT_NOT_FOUND`: The source audit report was not found. Recovery: `sites.seo.audits.list`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoAuditsGet({
+     *   auditId: "12345678-1234-4234-8234-123456789abf"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoAuditsGet(input: SitesContractMap["sites.seo.audits.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.audits.get"]['output']>;
+    /**
+     * List sites SEO audits.
+     *
+     * Run and manage bounded, evidence-backed SEO audit findings. Price rule: cached reads cost zero;
+     * provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.audits.list` (query, beta, contract v2).
+     * Cursor-paginated: `iterate("sites.seo.audits.list", input)` walks every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `INVALID_CURSOR`: The cursor is malformed; omit it to restart pagination. Recovery:
+     *   `operations.discovery.get`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoAuditsList({});
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoAuditsList(input?: SitesContractMap["sites.seo.audits.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.audits.list"]['output']>;
+    /**
+     * Run sites SEO audit.
+     *
+     * Run and manage bounded, evidence-backed SEO audit findings. Price rule: cached reads cost zero;
+     * provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.audits.run` (mutation, beta, contract v3).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SEO_AUDIT_IDEMPOTENCY_CONFLICT`: The idempotency key belongs to a recheck. Recovery:
+     *   `operations.discovery.get`.
+     * - `SEO_AUDIT_NOT_FOUND`: The source audit report was not found. Recovery: `sites.seo.audits.list`.
+     * - `SEO_AUDIT_RESULT_INVALID`: Audit result invalid. Recovery: `operations.discovery.get`.
+     * - `SEO_AUDIT_RUN_FAILED`: The website audit could not be completed. Recovery:
+     *   `operations.discovery.get`.
+     * - `SEO_AUDIT_SCOPE_MISMATCH`: Audit scope mismatch. Recovery: `operations.discovery.get`.
+     * - `SEO_AUDIT_UNAVAILABLE`: The bounded audit runner is not configured. Recovery:
+     *   `operations.discovery.get`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoAuditsRun({
+     *   auditId: "12345678-1234-4234-8234-123456789abf"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoAuditsRun(input: SitesContractMap["sites.seo.audits.run"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.audits.run"]['output']>;
+    /**
+     * Get sites SEO backlinks overview.
+     *
+     * Read backlink summary and monthly history for a domain. A fresh read contacts the paid SEO
+     * provider and stores a complete research snapshot; a cache hit replays it without a provider
+     * call. Price rule: cached reads cost zero; provider calls stay within the declared boundary and
+     * record billed cost.
+     *
+     * Operation `sites.seo.backlinks.overview.get` (query, beta, contract v3).
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `SEO_MARKET_MISSING`: No saved market and no complete market override exists. Recovery:
+     *   `sites.seo.market.update`.
+     * - `SEO_MARKET_LANGUAGE_UNSUPPORTED`: The requested location and language pair is unsupported.
+     *   Recovery: `sites.seo.market.update`.
+     * - `SEO_PROVIDER_RATE_LIMITED`: DataForSEO refuses a request because its rate limit is reached.
+     *   Recovery: `operations.discovery.get`.
+     * - `SEO_PROVIDER_AUTH_FAILED`: DataForSEO credentials are rejected; an operator must repair
+     *   provider access. Recovery: `operations.discovery.get`.
+     * - `SEO_PROVIDER_ERROR`: DataForSEO returns a failed request or cannot be reached. Recovery:
+     *   `operations.discovery.get`.
+     * - `SEO_BILLING_SETTLEMENT_FAILED`: A provider charge cannot be recorded; reconcile billing before
+     *   retrying paid work. Recovery: `operations.discovery.get`.
+     * - `AI_QUOTA_EXCEEDED`: The account AI allowance cannot reserve the provider cost ceiling.
+     *   Recovery: `billing.entitlements.get`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoBacklinksOverviewGet({
+     *   target: "example.com"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoBacklinksOverviewGet(input: SitesContractMap["sites.seo.backlinks.overview.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.backlinks.overview.get"]['output']>;
+    /**
+     * List sites SEO backlinks referring domains.
+     *
+     * Read referring domains while hiding spam by default. A fresh read contacts the paid SEO provider
+     * and stores a complete research snapshot; a cache hit replays it without a provider call.
+     * maxResults bounds the initial provider selection; limit and cursor page only that saved
+     * selection. nextCursor is null when the selected snapshot is exhausted. Each row names its
+     * researchId; sites.seo.research.history.get returns the snapshot cost, freshness, provider corpus
+     * count (sourceTotalCount), log and failures. Price rule: cached reads cost zero; provider calls
+     * stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.backlinks.referringDomains.list` (query, beta, contract v3).
+     * Cursor-paginated: `iterate("sites.seo.backlinks.referringDomains.list", input)` walks every
+     * page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `SEO_MARKET_MISSING`: No saved market and no complete market override exists. Recovery:
+     *   `sites.seo.market.update`.
+     * - `SEO_MARKET_LANGUAGE_UNSUPPORTED`: The requested location and language pair is unsupported.
+     *   Recovery: `sites.seo.market.update`.
+     * - `SEO_PROVIDER_RATE_LIMITED`: DataForSEO refuses a request because its rate limit is reached.
+     *   Recovery: `operations.discovery.get`.
+     * - `SEO_PROVIDER_AUTH_FAILED`: DataForSEO credentials are rejected; an operator must repair
+     *   provider access. Recovery: `operations.discovery.get`.
+     * - `SEO_PROVIDER_ERROR`: DataForSEO returns a failed request or cannot be reached. Recovery:
+     *   `operations.discovery.get`.
+     * - `SEO_BILLING_SETTLEMENT_FAILED`: A provider charge cannot be recorded; reconcile billing before
+     *   retrying paid work. Recovery: `operations.discovery.get`.
+     * - `AI_QUOTA_EXCEEDED`: The account AI allowance cannot reserve the provider cost ceiling.
+     *   Recovery: `billing.entitlements.get`.
+     * - `SEO_RESEARCH_NOT_FOUND`: The saved result does not belong to this account, no longer exists, or
+     *   is the wrong research kind. Recovery: `sites.seo.research.history.list`.
+     * - `INVALID_CURSOR`: The cursor is malformed, expired, or was issued for a different query.
+     *   Recovery: `sites.seo.backlinks.referringDomains.list`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoBacklinksReferringDomainsList({
+     *   target: "example.com"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoBacklinksReferringDomainsList(input: SitesContractMap["sites.seo.backlinks.referringDomains.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.backlinks.referringDomains.list"]['output']>;
+    /**
+     * Get sites SEO connection status.
+     *
+     * Read DataForSEO connection and market readiness. Price rule: cached reads cost zero; provider
+     * calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.connection.status.get` (query, beta, contract v2).
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoConnectionStatusGet({});
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoConnectionStatusGet(input?: SitesContractMap["sites.seo.connection.status.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.connection.status.get"]['output']>;
+    /**
+     * Get sites SEO content.
+     *
+     * Read a persisted SEO content artifact. Price rule: cached reads cost zero; provider calls stay
+     * within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.content.get` (query, beta, contract v2).
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `SEO_CONTENT_ARTIFACT_NOT_FOUND`: No artifact with the requested id exists in the authenticated
+     *   tenant. Recovery: `sites.seo.actions.get`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoContentGet({
+     *   artifactId: "12345678-1234-4234-8234-123456789abd"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoContentGet(input: SitesContractMap["sites.seo.content.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.content.get"]['output']>;
+    /**
+     * Get sites SEO cost hint.
+     *
+     * Read list-price cost hints and month-to-date SEO spend without a provider call. Price rule:
+     * cached reads cost zero; provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.costHints.get` (query, beta, contract v3).
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoCostHintsGet({});
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoCostHintsGet(input?: SitesContractMap["sites.seo.costHints.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.costHints.get"]['output']>;
+    /**
+     * Import sites SEO crm outcomes.
+     *
+     * Reads optional CRM instrumentation and stores only explicitly matched lead, booking, and revenue
+     * outcomes. Price rule: cached reads cost zero; provider calls stay within the declared boundary
+     * and record billed cost.
+     *
+     * Operation `sites.seo.crmOutcomes.import` (mutation, beta, contract v3).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input). The
+     *   request has no Idempotency-Key header; resend it with one.
+     * - `SEO_CRM_INSTRUMENTATION_UNAVAILABLE`: No CRM outcome adapter is configured; lead and revenue
+     *   measurement remains unavailable. Recovery: `operations.discovery.get`.
+     * - `SEO_CRM_OUTCOMES_INGESTION_FAILED`: CRM outcomes were not stored because the CRM read failed.
+     *   Recovery: `operations.discovery.get`.
+     *
+     * @example Collect CRM outcomes
+     * ```ts
+     * await moreflow.sites.seoCrmOutcomesImport({
+     *   siteUrl: "https://acme.test",
+     *   fromDate: "2026-09-01",
+     *   toDate: "2026-09-07"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoCrmOutcomesImport(input: SitesContractMap["sites.seo.crmOutcomes.import"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.crmOutcomes.import"]['output']>;
+    /**
+     * Get sites SEO domain overview.
+     *
+     * Read organic visibility for a domain. A fresh read contacts the paid SEO provider and stores a
+     * complete research snapshot; a cache hit replays it without a provider call. maxResults bounds
+     * the initial provider selection; limit and cursor page only that saved selection. nextCursor is
+     * null when the selected snapshot is exhausted. Each row names its researchId;
+     * sites.seo.research.history.get returns the snapshot cost, freshness, provider corpus count
+     * (sourceTotalCount), log and failures. Price rule: cached reads cost zero; provider calls stay
+     * within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.domain.overview.get` (query, beta, contract v3).
+     * Cursor-paginated: `iterate("sites.seo.domain.overview.get", input)` walks every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `SEO_MARKET_MISSING`: No saved market and no complete market override exists. Recovery:
+     *   `sites.seo.market.update`.
+     * - `SEO_MARKET_LANGUAGE_UNSUPPORTED`: The requested location and language pair is unsupported.
+     *   Recovery: `sites.seo.market.update`.
+     * - `SEO_PROVIDER_RATE_LIMITED`: DataForSEO refuses a request because its rate limit is reached.
+     *   Recovery: `operations.discovery.get`.
+     * - `SEO_PROVIDER_AUTH_FAILED`: DataForSEO credentials are rejected; an operator must repair
+     *   provider access. Recovery: `operations.discovery.get`.
+     * - `SEO_PROVIDER_ERROR`: DataForSEO returns a failed request or cannot be reached. Recovery:
+     *   `operations.discovery.get`.
+     * - `SEO_BILLING_SETTLEMENT_FAILED`: A provider charge cannot be recorded; reconcile billing before
+     *   retrying paid work. Recovery: `operations.discovery.get`.
+     * - `AI_QUOTA_EXCEEDED`: The account AI allowance cannot reserve the provider cost ceiling.
+     *   Recovery: `billing.entitlements.get`.
+     * - `SEO_RESEARCH_NOT_FOUND`: The saved result does not belong to this account, no longer exists, or
+     *   is the wrong research kind. Recovery: `sites.seo.research.history.list`.
+     * - `INVALID_CURSOR`: The cursor is malformed, expired, or was issued for a different query.
+     *   Recovery: `sites.seo.domain.overview.get`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoDomainOverviewGet({
+     *   target: "example.com"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoDomainOverviewGet(input: SitesContractMap["sites.seo.domain.overview.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.domain.overview.get"]['output']>;
+    /**
+     * List sites SEO domain ranked keywords.
+     *
+     * Read the keywords a domain ranks for. A fresh read contacts the paid SEO provider and stores a
+     * complete research snapshot; a cache hit replays it without a provider call. maxResults bounds
+     * the initial provider selection; limit and cursor page only that saved selection. nextCursor is
+     * null when the selected snapshot is exhausted. Each row names its researchId;
+     * sites.seo.research.history.get returns the snapshot cost, freshness, provider corpus count
+     * (sourceTotalCount), log and failures. Price rule: cached reads cost zero; provider calls stay
+     * within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.domain.rankedKeywords.list` (query, beta, contract v3).
+     * Cursor-paginated: `iterate("sites.seo.domain.rankedKeywords.list", input)` walks every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `SEO_MARKET_MISSING`: No saved market and no complete market override exists. Recovery:
+     *   `sites.seo.market.update`.
+     * - `SEO_MARKET_LANGUAGE_UNSUPPORTED`: The requested location and language pair is unsupported.
+     *   Recovery: `sites.seo.market.update`.
+     * - `SEO_PROVIDER_RATE_LIMITED`: DataForSEO refuses a request because its rate limit is reached.
+     *   Recovery: `operations.discovery.get`.
+     * - `SEO_PROVIDER_AUTH_FAILED`: DataForSEO credentials are rejected; an operator must repair
+     *   provider access. Recovery: `operations.discovery.get`.
+     * - `SEO_PROVIDER_ERROR`: DataForSEO returns a failed request or cannot be reached. Recovery:
+     *   `operations.discovery.get`.
+     * - `SEO_BILLING_SETTLEMENT_FAILED`: A provider charge cannot be recorded; reconcile billing before
+     *   retrying paid work. Recovery: `operations.discovery.get`.
+     * - `AI_QUOTA_EXCEEDED`: The account AI allowance cannot reserve the provider cost ceiling.
+     *   Recovery: `billing.entitlements.get`.
+     * - `SEO_RESEARCH_NOT_FOUND`: The saved result does not belong to this account, no longer exists, or
+     *   is the wrong research kind. Recovery: `sites.seo.research.history.list`.
+     * - `INVALID_CURSOR`: The cursor is malformed, expired, or was issued for a different query.
+     *   Recovery: `sites.seo.domain.rankedKeywords.list`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoDomainRankedKeywordsList({
+     *   target: "example.com"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoDomainRankedKeywordsList(input: SitesContractMap["sites.seo.domain.rankedKeywords.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.domain.rankedKeywords.list"]['output']>;
+    /**
+     * Get sites SEO index coverage.
+     *
+     * Read index coverage inspection and IndexNow settings. Price rule: cached reads cost zero;
+     * provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.indexCoverage.get` (query, beta, contract v2).
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoIndexCoverageGet({
+     *   siteUrl: "https://acme.test"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoIndexCoverageGet(input: SitesContractMap["sites.seo.indexCoverage.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.indexCoverage.get"]['output']>;
+    /**
+     * Schedule sites SEO index coverage rechecks.
+     *
+     * Schedule Search Console rechecks after a fix or submission. Price rule: cached reads cost zero;
+     * provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.indexCoverage.scheduleRechecks` (mutation, beta, contract v4).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoIndexCoverageScheduleRechecks({
+     *   siteUrl: "https://acme.test",
+     *   urls: [
+     *     "https://acme.test/services"
+     *   ]
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoIndexCoverageScheduleRechecks(input: SitesContractMap["sites.seo.indexCoverage.scheduleRechecks"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.indexCoverage.scheduleRechecks"]['output']>;
+    /**
+     * Submit sites SEO index coverage.
+     *
+     * Submit eligible URLs through IndexNow or a sitemap. Direct Google Indexing API submissions are
+     * disabled. Price rule: cached reads cost zero; provider calls stay within the declared boundary
+     * and record billed cost.
+     *
+     * Operation `sites.seo.indexCoverage.submit` (mutation, beta, contract v3).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SEARCH_CONSOLE_CONNECTION_REQUIRED`: No usable selected Search Console connection exists.
+     *   Recovery: `sites.searchConsole.connection.status.get`.
+     * - `SEARCH_CONSOLE_SITE_NOT_ACCESSIBLE`: The requested property or URL differs from the selected
+     *   accessible property. Recovery: `sites.searchConsole.list`.
+     * - `SEARCH_CONSOLE_SITE_SELECTION_REQUIRED`: The connection has no selected site. Recovery:
+     *   `sites.searchConsole.list`.
+     * - `SEARCH_CONSOLE_REAUTHENTICATION_REQUIRED`: The stored credential cannot be refreshed. Recovery:
+     *   `sites.searchConsole.connection.status.get`.
+     * - `SEARCH_CONSOLE_PROVIDER_ERROR`: The Search Console credential provider is unavailable; retry
+     *   later. Recovery: `operations.discovery.get`.
+     * - `SEARCH_CONSOLE_QUOTA_EXCEEDED`: The provider rejected the credential refresh quota; retry
+     *   later. Recovery: `operations.discovery.get`.
+     * - `SEARCH_CONSOLE_SITE_NOT_VERIFIED`: The provider rejected access to the selected property.
+     *   Recovery: `sites.searchConsole.list`.
+     * - `SEO_INDEXING_API_NOT_ENABLED`: Direct Google Indexing API submissions are disabled, including
+     *   for old grants and saved opt-ins. Recovery: `sites.searchConsole.sitemaps.list`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoIndexCoverageSubmit({
+     *   siteUrl: "https://acme.test",
+     *   urls: [
+     *     "https://acme.test/services"
+     *   ],
+     *   channels: [
+     *     "indexnow"
+     *   ]
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoIndexCoverageSubmit(input: SitesContractMap["sites.seo.indexCoverage.submit"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.indexCoverage.submit"]['output']>;
+    /**
+     * Update sites SEO index coverage.
+     *
+     * Update the bounded daily URL Inspection budget. Price rule: cached reads cost zero; provider
+     * calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.indexCoverage.update` (mutation, beta, contract v3).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SEO_SETTINGS_REVISION_CONFLICT`: Inspection settings changed concurrently. Recovery:
+     *   `sites.seo.indexCoverage.get`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoIndexCoverageUpdate({
+     *   siteUrl: "https://acme.test",
+     *   dailyInspectionBudget: 300
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoIndexCoverageUpdate(input: SitesContractMap["sites.seo.indexCoverage.update"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.indexCoverage.update"]['output']>;
+    /**
+     * Create sites SEO index now.
+     *
+     * Create the IndexNow key artifact to add to the connected repository. Price rule: cached reads
+     * cost zero; provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.indexNow.create` (mutation, beta, contract v3).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoIndexNowCreate({
+     *   siteUrl: "https://acme.test"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoIndexNowCreate(input: SitesContractMap["sites.seo.indexNow.create"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.indexNow.create"]['output']>;
+    /**
+     * Verify sites SEO index now.
+     *
+     * Verify the published IndexNow key file on the site. Price rule: cached reads cost zero; provider
+     * calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.indexNow.verify` (mutation, beta, contract v3).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SEO_INDEXNOW_KEY_NOT_PREPARED`: No prepared key or live-page fetch adapter exists. Recovery:
+     *   `sites.seo.indexNow.create`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoIndexNowVerify({
+     *   siteUrl: "https://acme.test"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoIndexNowVerify(input: SitesContractMap["sites.seo.indexNow.verify"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.indexNow.verify"]['output']>;
+    /**
+     * Generate sites SEO insight.
+     *
+     * Generate an AI narrative with keyword and prompt suggestions. Price rule: cached reads cost
+     * zero; provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.insights.generate` (mutation, beta, contract v4).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SEO_AI_INSIGHTS_UNAVAILABLE`: The metered AI insight adapter is not configured. Recovery:
+     *   `operations.discovery.get`.
+     * - `SEO_AI_INSIGHTS_FAILED`: Generation fails or returns an invalid structured result. Recovery:
+     *   `sites.seo.rankTracking.overview.get`.
+     * - `AI_QUOTA_EXCEEDED`: The account AI allowance cannot fund generation. Recovery:
+     *   `sites.seo.rankTracking.overview.get`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoInsightsGenerate({
+     *   language: "de"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoInsightsGenerate(input?: SitesContractMap["sites.seo.insights.generate"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.insights.generate"]['output']>;
+    /**
+     * Run sites SEO inspection.
+     *
+     * Inspect due URLs against Google Search Console within the daily budget. Price rule: cached reads
+     * cost zero; provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.inspections.run` (mutation, beta, contract v4).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SEARCH_CONSOLE_CONNECTION_REQUIRED`: No usable selected Search Console connection exists.
+     *   Recovery: `sites.searchConsole.connection.status.get`.
+     * - `SEARCH_CONSOLE_SITE_NOT_ACCESSIBLE`: The requested property or URL differs from the selected
+     *   accessible property. Recovery: `sites.searchConsole.list`.
+     * - `SEARCH_CONSOLE_SITE_SELECTION_REQUIRED`: The connection has no selected site. Recovery:
+     *   `sites.searchConsole.list`.
+     * - `SEARCH_CONSOLE_REAUTHENTICATION_REQUIRED`: The stored credential cannot be refreshed. Recovery:
+     *   `sites.searchConsole.connection.status.get`.
+     * - `SEARCH_CONSOLE_PROVIDER_ERROR`: The Search Console credential provider is unavailable; retry
+     *   later. Recovery: `operations.discovery.get`.
+     * - `SEARCH_CONSOLE_QUOTA_EXCEEDED`: The provider rejected the credential refresh quota; retry
+     *   later. Recovery: `operations.discovery.get`.
+     * - `SEARCH_CONSOLE_SITE_NOT_VERIFIED`: The provider rejected access to the selected property.
+     *   Recovery: `sites.searchConsole.list`.
+     * - `SEO_INDEX_INSPECTION_BUDGET_EXHAUSTED`: No daily inspection capacity remains. Recovery:
+     *   `sites.seo.indexCoverage.update`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoInspectionsRun({
+     *   siteUrl: "https://acme.test",
+     *   limit: 20
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoInspectionsRun(input: SitesContractMap["sites.seo.inspections.run"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.inspections.run"]['output']>;
+    /**
+     * Reconcile sites SEO inventory.
+     *
+     * Synchronize Search Console, sitemap, analytics, and crawl page inventory. Price rule: cached
+     * reads cost zero; provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.inventory.reconcile` (mutation, beta, contract v3).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SEARCH_CONSOLE_CONNECTION_REQUIRED`: No usable selected Search Console connection exists.
+     *   Recovery: `sites.searchConsole.connection.status.get`.
+     * - `SEARCH_CONSOLE_SITE_NOT_ACCESSIBLE`: The requested property or URL differs from the selected
+     *   accessible property. Recovery: `sites.searchConsole.list`.
+     * - `SEARCH_CONSOLE_SITE_SELECTION_REQUIRED`: The connection has no selected site. Recovery:
+     *   `sites.searchConsole.list`.
+     * - `SEARCH_CONSOLE_REAUTHENTICATION_REQUIRED`: The stored credential cannot be refreshed. Recovery:
+     *   `sites.searchConsole.connection.status.get`.
+     * - `SEARCH_CONSOLE_PROVIDER_ERROR`: The Search Console credential provider is unavailable; retry
+     *   later. Recovery: `operations.discovery.get`.
+     * - `SEARCH_CONSOLE_QUOTA_EXCEEDED`: The provider rejected the credential refresh quota; retry
+     *   later. Recovery: `operations.discovery.get`.
+     * - `SEARCH_CONSOLE_SITE_NOT_VERIFIED`: The provider rejected access to the selected property.
+     *   Recovery: `sites.searchConsole.list`.
+     * - `SEO_SITE_URL_REQUIRED`: No requested site or saved context identifies a website. Recovery:
+     *   `sites.seo.siteContext.get`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoInventoryReconcile({
+     *   siteUrl: "https://acme.test"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoInventoryReconcile(input?: SitesContractMap["sites.seo.inventory.reconcile"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.inventory.reconcile"]['output']>;
+    /**
+     * Get sites SEO keywords metrics.
+     *
+     * Read keyword demand and competition metrics. A fresh read contacts the paid SEO provider and
+     * stores a complete research snapshot; a cache hit replays it without a provider call. Price rule:
+     * cached reads cost zero; provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.keywords.metrics.get` (query, beta, contract v3).
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `SEO_MARKET_MISSING`: No saved market and no complete market override exists. Recovery:
+     *   `sites.seo.market.update`.
+     * - `SEO_MARKET_LANGUAGE_UNSUPPORTED`: The requested location and language pair is unsupported.
+     *   Recovery: `sites.seo.market.update`.
+     * - `SEO_PROVIDER_RATE_LIMITED`: DataForSEO refuses a request because its rate limit is reached.
+     *   Recovery: `operations.discovery.get`.
+     * - `SEO_PROVIDER_AUTH_FAILED`: DataForSEO credentials are rejected; an operator must repair
+     *   provider access. Recovery: `operations.discovery.get`.
+     * - `SEO_PROVIDER_ERROR`: DataForSEO returns a failed request or cannot be reached. Recovery:
+     *   `operations.discovery.get`.
+     * - `SEO_BILLING_SETTLEMENT_FAILED`: A provider charge cannot be recorded; reconcile billing before
+     *   retrying paid work. Recovery: `operations.discovery.get`.
+     * - `AI_QUOTA_EXCEEDED`: The account AI allowance cannot reserve the provider cost ceiling.
+     *   Recovery: `billing.entitlements.get`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoKeywordsMetricsGet({
+     *   keywords: [
+     *     "seo"
+     *   ]
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoKeywordsMetricsGet(input: SitesContractMap["sites.seo.keywords.metrics.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.keywords.metrics.get"]['output']>;
+    /**
+     * Search sites SEO keywords.
+     *
+     * Research SEO keyword ideas from bounded seeds. A fresh read contacts the paid SEO provider and
+     * stores a complete research snapshot; a cache hit replays it without a provider call. maxResults
+     * bounds the initial provider selection; limit and cursor page only that saved selection.
+     * nextCursor is null when the selected snapshot is exhausted. Each row names its researchId;
+     * sites.seo.research.history.get returns the snapshot cost, freshness, provider corpus count
+     * (sourceTotalCount), log and failures. Price rule: cached reads cost zero; provider calls stay
+     * within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.keywords.search` (query, beta, contract v3).
+     * Cursor-paginated: `iterate("sites.seo.keywords.search", input)` walks every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `SEO_MARKET_MISSING`: No saved market and no complete market override exists. Recovery:
+     *   `sites.seo.market.update`.
+     * - `SEO_MARKET_LANGUAGE_UNSUPPORTED`: The requested location and language pair is unsupported.
+     *   Recovery: `sites.seo.market.update`.
+     * - `SEO_PROVIDER_RATE_LIMITED`: DataForSEO refuses a request because its rate limit is reached.
+     *   Recovery: `operations.discovery.get`.
+     * - `SEO_PROVIDER_AUTH_FAILED`: DataForSEO credentials are rejected; an operator must repair
+     *   provider access. Recovery: `operations.discovery.get`.
+     * - `SEO_PROVIDER_ERROR`: DataForSEO returns a failed request or cannot be reached. Recovery:
+     *   `operations.discovery.get`.
+     * - `SEO_BILLING_SETTLEMENT_FAILED`: A provider charge cannot be recorded; reconcile billing before
+     *   retrying paid work. Recovery: `operations.discovery.get`.
+     * - `AI_QUOTA_EXCEEDED`: The account AI allowance cannot reserve the provider cost ceiling.
+     *   Recovery: `billing.entitlements.get`.
+     * - `SEO_RESEARCH_NOT_FOUND`: The saved result does not belong to this account, no longer exists, or
+     *   is the wrong research kind. Recovery: `sites.seo.research.history.list`.
+     * - `INVALID_CURSOR`: The cursor is malformed, expired, or was issued for a different query.
+     *   Recovery: `sites.seo.keywords.search`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoKeywordsSearch({
+     *   seeds: [
+     *     "seo"
+     *   ]
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoKeywordsSearch(input: SitesContractMap["sites.seo.keywords.search"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.keywords.search"]['output']>;
+    /**
+     * Verify sites SEO live page.
+     *
+     * Verify a live URL status and content hash through the safe page-fetch adapter. Price rule:
+     * cached reads cost zero; provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.livePages.verify` (query, beta, contract v2).
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `SEO_LIVE_FETCH_FAILED`: Safe URL fetching rejects the URL or cannot read the page. Recovery:
+     *   `sites.seo.livePages.verify`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoLivePagesVerify({
+     *   url: "https://acme.test/services"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoLivePagesVerify(input: SitesContractMap["sites.seo.livePages.verify"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.livePages.verify"]['output']>;
+    /**
+     * Create sites SEO local grid run.
+     *
+     * Run an on-demand 5x5 or 7x7 Maps rank grid after confirming its estimate. Maps rank grids are
+     * list-priced per point; the provider cost is recorded per run. Price rule: cached reads cost
+     * zero; provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.local.gridRuns.create` (job, beta, contract v4).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SEO_LOCAL_KEYWORD_NOT_FOUND`: The requested keyword does not exist or has been removed.
+     *   Recovery: `sites.seo.local.locations.list`.
+     * - `SEO_LOCAL_LOCATION_NOT_FOUND`: The keyword location does not exist or has been removed.
+     *   Recovery: `sites.seo.local.locations.list`.
+     * - `SEO_BILLING_SETTLEMENT_FAILED`: The provider charge for this grid run could not be recorded;
+     *   reconcile billing before retrying paid work. Recovery: `operations.discovery.get`.
+     * - `LOCAL_GRID_ESTIMATE_TOKEN_EXPIRED`: The estimate token expired; request a fresh estimate.
+     *   Recovery: `sites.seo.local.gridRuns.estimate`.
+     * - `LOCAL_GRID_ESTIMATE_TOKEN_INVALID`: The estimate token does not match this keyword or account;
+     *   request a fresh estimate. Recovery: `sites.seo.local.gridRuns.estimate`.
+     * - `SEO_LOCAL_COST_NOT_CONFIRMED`: confirmedCostCents differs from the estimate; a reused run is
+     *   not charged. Recovery: `sites.seo.local.gridRuns.estimate`.
+     * - `SEO_LOCAL_LOCATION_COORDINATE_INVALID`: The saved coordinates cannot form a supported grid.
+     *   Recovery: `operations.discovery.get`.
+     * - `SEO_LOCAL_PROVIDER_UNAVAILABLE`: The Maps provider is not configured. Recovery:
+     *   `operations.discovery.get`.
+     * - `AI_QUOTA_EXCEEDED`: The account cannot reserve the confirmed provider charge. Recovery:
+     *   `sites.seo.local.gridRuns.estimate`.
+     * - `SEO_LOCAL_PROVIDER_ERROR`: No provider post outcome was recorded; read existing runs before
+     *   retrying. Recovery: `sites.seo.local.gridRuns.list`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoLocalGridRunsCreate({
+     *   keywordId: "12345678-1234-4234-8234-123456789abd",
+     *   size: 7,
+     *   spacingMeters: 1000,
+     *   confirmedCostCents: 1,
+     *   estimateToken: "lgest1.example.signature"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoLocalGridRunsCreate(input: SitesContractMap["sites.seo.local.gridRuns.create"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.local.gridRuns.create"]['output']>;
+    /**
+     * Estimate sites SEO local grid run.
+     *
+     * Estimate the list-price cost of an on-demand Maps rank grid. Maps rank grids are list-priced per
+     * point; the provider cost is recorded per run. Price rule: cached reads cost zero; provider calls
+     * stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.local.gridRuns.estimate` (query, beta, contract v3).
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `LOCAL_GRID_ESTIMATE_UNAVAILABLE`: The grid cost cannot be estimated right now; retry the
+     *   estimate. Recovery: `operations.discovery.get`.
+     * - `SEO_LOCAL_KEYWORD_NOT_FOUND`: The requested keyword does not exist or has been removed.
+     *   Recovery: `sites.seo.local.locations.list`.
+     * - `SEO_LOCAL_LOCATION_NOT_FOUND`: The keyword location does not exist or has been removed.
+     *   Recovery: `sites.seo.local.locations.list`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoLocalGridRunsEstimate({
+     *   keywordId: "12345678-1234-4234-8234-123456789abd",
+     *   size: 7,
+     *   spacingMeters: 1000
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoLocalGridRunsEstimate(input: SitesContractMap["sites.seo.local.gridRuns.estimate"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.local.gridRuns.estimate"]['output']>;
+    /**
+     * Get sites SEO local grid run.
+     *
+     * Read one Maps rank grid run with its points and summary metrics. Maps rank grids are list-priced
+     * per point; the provider cost is recorded per run. Price rule: cached reads cost zero; provider
+     * calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.local.gridRuns.get` (query, beta, contract v3).
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `SEO_LOCAL_RUN_NOT_FOUND`: The run does not exist in the credential tenant. Recovery:
+     *   `sites.seo.local.gridRuns.list`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoLocalGridRunsGet({
+     *   runId: "12345678-1234-4234-8234-123456789abd"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoLocalGridRunsGet(input: SitesContractMap["sites.seo.local.gridRuns.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.local.gridRuns.get"]['output']>;
+    /**
+     * List sites SEO local grid runs.
+     *
+     * List Maps rank grid runs for trend reading. Maps rank grids are list-priced per point; the
+     * provider cost is recorded per run. Price rule: cached reads cost zero; provider calls stay
+     * within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.local.gridRuns.list` (query, beta, contract v3).
+     * Cursor-paginated: `iterate("sites.seo.local.gridRuns.list", input)` walks every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `INVALID_CURSOR`: The cursor is malformed, expired, or was issued for a different query.
+     *   Recovery: `sites.seo.local.gridRuns.list`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoLocalGridRunsList({
+     *   keywordId: "12345678-1234-4234-8234-123456789abd",
+     *   limit: 20
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoLocalGridRunsList(input?: SitesContractMap["sites.seo.local.gridRuns.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.local.gridRuns.list"]['output']>;
+    /**
+     * Reconcile sites SEO local grid run.
+     *
+     * Collect finished results of a queued Maps rank grid run. Maps rank grids are list-priced per
+     * point; the provider cost is recorded per run. Price rule: cached reads cost zero; provider calls
+     * stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.local.gridRuns.reconcile` (mutation, beta, contract v4).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SEO_LOCAL_RUN_NOT_FOUND`: The run does not exist in the credential tenant. Recovery:
+     *   `sites.seo.local.gridRuns.list`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoLocalGridRunsReconcile({
+     *   runId: "12345678-1234-4234-8234-123456789abd"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoLocalGridRunsReconcile(input: SitesContractMap["sites.seo.local.gridRuns.reconcile"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.local.gridRuns.reconcile"]['output']>;
+    /**
+     * Create sites SEO local keyword.
+     *
+     * Track a local keyword for a location. Local rank grids are list-priced Google Maps checks;
+     * provider cost is recorded per run. Price rule: cached reads cost zero; provider calls stay
+     * within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.local.keywords.create` (mutation, beta, contract v4).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SEO_LOCAL_LOCATION_NOT_FOUND`: The location does not exist or has been removed. Recovery:
+     *   `sites.seo.local.locations.list`.
+     * - `SEO_LOCAL_KEYWORD_LIMIT`: The location already tracks fifty keywords. Recovery:
+     *   `operations.discovery.get`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoLocalKeywordsCreate({
+     *   locationId: "12345678-1234-4234-8234-123456789abd",
+     *   keyword: "zahnarzt berlin mitte",
+     *   languageCode: "de"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoLocalKeywordsCreate(input: SitesContractMap["sites.seo.local.keywords.create"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.local.keywords.create"]['output']>;
+    /**
+     * Delete sites SEO local keyword.
+     *
+     * Stop tracking a local keyword; stored grid runs are kept. Local rank grids are list-priced
+     * Google Maps checks; provider cost is recorded per run. Price rule: cached reads cost zero;
+     * provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.local.keywords.delete` (mutation, beta, contract v4).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SEO_LOCAL_KEYWORD_NOT_FOUND`: The keyword does not exist in the credential tenant. Recovery:
+     *   `sites.seo.local.locations.list`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoLocalKeywordsDelete({
+     *   keywordId: "12345678-1234-4234-8234-123456789abd"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoLocalKeywordsDelete(input: SitesContractMap["sites.seo.local.keywords.delete"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.local.keywords.delete"]['output']>;
+    /**
+     * Create sites SEO local location.
+     *
+     * Add a business location for Google Maps rank grids. Local rank grids are list-priced Google Maps
+     * checks; provider cost is recorded per run. Price rule: cached reads cost zero; provider calls
+     * stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.local.locations.create` (mutation, beta, contract v4).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SEO_LOCAL_LOCATION_NOT_FOUND`: The location does not exist or has been removed. Recovery:
+     *   `sites.seo.local.locations.list`.
+     * - `SEO_LOCAL_LOCATION_COORDINATE_INVALID`: The coordinates cannot form a supported grid. Recovery:
+     *   `operations.discovery.get`.
+     * - `SEO_LOCAL_LOCATION_LIMIT`: The account already has fifty locations. Recovery:
+     *   `operations.discovery.get`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoLocalLocationsCreate({
+     *   name: "Filiale Mitte",
+     *   lat: 52.52,
+     *   lng: 13.405,
+     *   websiteDomain: "example.de"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoLocalLocationsCreate(input: SitesContractMap["sites.seo.local.locations.create"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.local.locations.create"]['output']>;
+    /**
+     * Delete sites SEO local location.
+     *
+     * Remove a local location while keeping its grid history. Local rank grids are list-priced Google
+     * Maps checks; provider cost is recorded per run. Price rule: cached reads cost zero; provider
+     * calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.local.locations.delete` (mutation, beta, contract v4).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SEO_LOCAL_LOCATION_NOT_FOUND`: The location does not exist or has been removed. Recovery:
+     *   `sites.seo.local.locations.list`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoLocalLocationsDelete({
+     *   locationId: "12345678-1234-4234-8234-123456789abd"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoLocalLocationsDelete(input: SitesContractMap["sites.seo.local.locations.delete"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.local.locations.delete"]['output']>;
+    /**
+     * List sites SEO local locations.
+     *
+     * List local SEO locations and their tracked keywords. Local rank grids are list-priced Google
+     * Maps checks; provider cost is recorded per run. Price rule: cached reads cost zero; provider
+     * calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.local.locations.list` (query, beta, contract v3).
+     * Cursor-paginated: `iterate("sites.seo.local.locations.list", input)` walks every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `INVALID_CURSOR`: The cursor is malformed, expired, or was issued for a different query.
+     *   Recovery: `sites.seo.local.locations.list`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoLocalLocationsList({});
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoLocalLocationsList(input?: SitesContractMap["sites.seo.local.locations.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.local.locations.list"]['output']>;
+    /**
+     * Update sites SEO local location.
+     *
+     * Update a local business location. Local rank grids are list-priced Google Maps checks; provider
+     * cost is recorded per run. Price rule: cached reads cost zero; provider calls stay within the
+     * declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.local.locations.update` (mutation, beta, contract v4).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SEO_LOCAL_LOCATION_NOT_FOUND`: The location does not exist or has been removed. Recovery:
+     *   `sites.seo.local.locations.list`.
+     * - `SEO_LOCAL_LOCATION_COORDINATE_INVALID`: The coordinates cannot form a supported grid. Recovery:
+     *   `operations.discovery.get`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoLocalLocationsUpdate({
+     *   locationId: "12345678-1234-4234-8234-123456789abd",
+     *   lat: 52.52
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoLocalLocationsUpdate(input: SitesContractMap["sites.seo.local.locations.update"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.local.locations.update"]['output']>;
+    /**
+     * Update sites SEO market.
+     *
+     * Set the account market used by SEO research. Price rule: cached reads cost zero; provider calls
+     * stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.market.update` (mutation, beta, contract v4).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SEO_MARKET_LANGUAGE_UNSUPPORTED`: The selected location does not support the requested market
+     *   language. Recovery: `sites.seo.market.update`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoMarketUpdate({
+     *   locationCode: 2276,
+     *   languageCode: "de"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoMarketUpdate(input: SitesContractMap["sites.seo.market.update"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.market.update"]['output']>;
+    /**
+     * Assign sites SEO opportunity.
+     *
+     * Manage durable SEO opportunities and editable plans. Price rule: cached reads cost zero;
+     * provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.opportunities.assign` (mutation, beta, contract v4).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SEO_OPPORTUNITY_ALREADY_LINKED`: The opportunity already has linked work. Recovery:
+     *   `operations.discovery.get`.
+     * - `SEO_OPPORTUNITY_CONFLICT`: The opportunity changed; refresh and retry. Recovery:
+     *   `sites.seo.opportunities.get`.
+     * - `SEO_OPPORTUNITY_IDEMPOTENCY_CONFLICT`: The idempotency key was reused for different opportunity
+     *   input. Recovery: `operations.discovery.get`.
+     * - `SEO_OPPORTUNITY_NOT_FOUND`: The SEO opportunity was not found. Recovery:
+     *   `sites.seo.opportunities.list`.
+     * - `SEO_WORK_ACTION_UNAVAILABLE`: An authenticated user and task adapter are required. Recovery:
+     *   `operations.discovery.get`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoOpportunitiesAssign({
+     *   opportunityId: "12345678-1234-4234-8234-123456789ac1",
+     *   expectedRevision: 1
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoOpportunitiesAssign(input: SitesContractMap["sites.seo.opportunities.assign"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.opportunities.assign"]['output']>;
+    /**
+     * Create sites SEO opportunity.
+     *
+     * Manage durable SEO opportunities and editable plans. Price rule: cached reads cost zero;
+     * provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.opportunities.create` (mutation, beta, contract v4).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SEO_OPPORTUNITY_IDEMPOTENCY_CONFLICT`: The idempotency key was reused for different opportunity
+     *   input. Recovery: `operations.discovery.get`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoOpportunitiesCreate({
+     *   siteDomain: "example.com",
+     *   title: "Improve CRM page",
+     *   rationale: "The page targets a relevant commercial query."
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoOpportunitiesCreate(input: SitesContractMap["sites.seo.opportunities.create"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.opportunities.create"]['output']>;
+    /**
+     * Delete sites SEO opportunity.
+     *
+     * Manage durable SEO opportunities and editable plans. Price rule: cached reads cost zero;
+     * provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.opportunities.delete` (mutation, beta, contract v3).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SEO_OPPORTUNITY_ALREADY_LINKED`: The opportunity already has linked work. Recovery:
+     *   `operations.discovery.get`.
+     * - `SEO_OPPORTUNITY_CONFLICT`: The opportunity changed; refresh and retry. Recovery:
+     *   `sites.seo.opportunities.get`.
+     * - `SEO_OPPORTUNITY_IDEMPOTENCY_CONFLICT`: The idempotency key was reused for different opportunity
+     *   input. Recovery: `operations.discovery.get`.
+     * - `SEO_OPPORTUNITY_NOT_FOUND`: The SEO opportunity was not found. Recovery:
+     *   `sites.seo.opportunities.list`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoOpportunitiesDelete({
+     *   opportunityId: "12345678-1234-4234-8234-123456789ac1",
+     *   expectedRevision: 1
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoOpportunitiesDelete(input: SitesContractMap["sites.seo.opportunities.delete"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.opportunities.delete"]['output']>;
+    /**
+     * Generate sites SEO opportunity.
+     *
+     * Manage durable SEO opportunities and editable plans. Price rule: cached reads cost zero;
+     * provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.opportunities.generate` (mutation, beta, contract v4).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SEO_OPPORTUNITY_IDEMPOTENCY_CONFLICT`: The idempotency key was reused for different opportunity
+     *   input. Recovery: `operations.discovery.get`.
+     * - `SEO_RESEARCH_NOT_FOUND`: One or more saved research results were not found. Recovery:
+     *   `operations.discovery.get`.
+     * - `SEO_RESEARCH_UNAVAILABLE`: Saved SEO research storage is not configured. Recovery:
+     *   `operations.discovery.get`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoOpportunitiesGenerate({
+     *   siteDomain: "example.com",
+     *   resultIds: [
+     *     "12345678-1234-4234-8234-123456789ac6"
+     *   ]
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoOpportunitiesGenerate(input: SitesContractMap["sites.seo.opportunities.generate"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.opportunities.generate"]['output']>;
+    /**
+     * Generate sites SEO opportunity pages.
+     *
+     * Manage durable SEO opportunities and editable plans. Price rule: cached reads cost zero;
+     * provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.opportunities.generatePages` (mutation, beta, contract v4).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SEO_OPPORTUNITY_IDEMPOTENCY_CONFLICT`: The idempotency key was reused for different opportunity
+     *   input. Recovery: `operations.discovery.get`.
+     * - `SEO_PAGE_SCORING_NO_OBSERVATIONS`: No Search Console property is linked to this SEO site, so
+     *   there are no stored page observations to score. Recovery:
+     *   `sites.seo.performance.observations.import`.
+     * - `SEO_PAGE_SCORING_UNAVAILABLE`: Search Console observation, outcome and site context storage are
+     *   required to score pages. Recovery: `operations.discovery.get`.
+     * - `SEO_SITE_CONTEXT_INCOMPLETE`: The SEO site has no domain to score pages for. Recovery:
+     *   `sites.seo.siteContext.update`.
+     * - `SEO_SITE_CONTEXT_NOT_FOUND`: The SEO site was not found for this account. Recovery:
+     *   `sites.seo.siteContext.create`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoOpportunitiesGeneratePages({
+     *   seoSiteId: "12345678-1234-4234-8234-123456789abd"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoOpportunitiesGeneratePages(input?: SitesContractMap["sites.seo.opportunities.generatePages"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.opportunities.generatePages"]['output']>;
+    /**
+     * Get sites SEO opportunity.
+     *
+     * Manage durable SEO opportunities and editable plans. Price rule: cached reads cost zero;
+     * provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.opportunities.get` (query, beta, contract v3).
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `SEO_OPPORTUNITY_NOT_FOUND`: The SEO opportunity was not found. Recovery:
+     *   `sites.seo.opportunities.list`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoOpportunitiesGet({
+     *   opportunityId: "12345678-1234-4234-8234-123456789ac1"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoOpportunitiesGet(input: SitesContractMap["sites.seo.opportunities.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.opportunities.get"]['output']>;
+    /**
+     * Assign sites SEO opportunities keyword.
+     *
+     * Manage durable SEO opportunities and editable plans. Price rule: cached reads cost zero;
+     * provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.opportunities.keyword.assign` (mutation, beta, contract v4).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SEO_OPPORTUNITY_CONFLICT`: The opportunity changed; refresh and retry. Recovery:
+     *   `sites.seo.opportunities.get`.
+     * - `SEO_OPPORTUNITY_NOT_FOUND`: The SEO opportunity was not found. Recovery:
+     *   `sites.seo.opportunities.list`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoOpportunitiesKeywordAssign({
+     *   opportunityId: "12345678-1234-4234-8234-123456789ac1",
+     *   expectedRevision: 1,
+     *   keywordId: "keyword-1"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoOpportunitiesKeywordAssign(input: SitesContractMap["sites.seo.opportunities.keyword.assign"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.opportunities.keyword.assign"]['output']>;
+    /**
+     * List sites SEO opportunities.
+     *
+     * Manage durable SEO opportunities and editable plans. Price rule: cached reads cost zero;
+     * provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.opportunities.list` (query, beta, contract v3).
+     * Cursor-paginated: `iterate("sites.seo.opportunities.list", input)` walks every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `INVALID_CURSOR`: The cursor is malformed; omit it to restart pagination. Recovery:
+     *   `operations.discovery.get`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoOpportunitiesList({});
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoOpportunitiesList(input?: SitesContractMap["sites.seo.opportunities.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.opportunities.list"]['output']>;
+    /**
+     * Update sites SEO opportunity.
+     *
+     * Manage durable SEO opportunities and editable plans. Price rule: cached reads cost zero;
+     * provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.opportunities.update` (mutation, beta, contract v4).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SEO_OPPORTUNITY_CONFLICT`: The opportunity changed; refresh and retry. Recovery:
+     *   `sites.seo.opportunities.get`.
+     * - `SEO_OPPORTUNITY_NOT_FOUND`: The SEO opportunity was not found. Recovery:
+     *   `sites.seo.opportunities.list`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoOpportunitiesUpdate({
+     *   opportunityId: "12345678-1234-4234-8234-123456789ac1",
+     *   expectedRevision: 1,
+     *   title: "Improve CRM page"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoOpportunitiesUpdate(input: SitesContractMap["sites.seo.opportunities.update"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.opportunities.update"]['output']>;
+    /**
+     * Update sites SEO opportunity plan.
+     *
+     * Manage durable SEO opportunities and editable plans. Price rule: cached reads cost zero;
+     * provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.opportunityPlans.update` (mutation, beta, contract v3).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SEO_OPPORTUNITY_PLAN_CONFLICT`: Opportunity plan conflict. Recovery:
+     *   `sites.seo.opportunities.list`.
+     * - `SEO_OPPORTUNITY_PLAN_NOT_FOUND`: Opportunity plan not found. Recovery:
+     *   `operations.discovery.get`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoOpportunityPlansUpdate({
+     *   planId: "12345678-1234-4234-8234-123456789ac2",
+     *   expectedRevision: 1,
+     *   orderedOpportunityIds: [
+     *     "12345678-1234-4234-8234-123456789ac1"
+     *   ]
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoOpportunityPlansUpdate(input: SitesContractMap["sites.seo.opportunityPlans.update"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.opportunityPlans.update"]['output']>;
+    /**
+     * Import sites SEO outcome events.
+     *
+     * Reads key events from the site's owned analytics when the account tracks the site (no Google
+     * connection needed), otherwise from its GA4 connection; `source` names which. Stores
+     * provider-scoped events; AI-assistant referral sessions and key events are stored apart from them
+     * as aggregates in aiAssistant (null when the source did not read AI-assistant traffic); days the
+     * source did not cover stay not measured; page views and search clicks never become CRM outcomes.
+     * Price rule: cached reads cost zero; provider calls stay within the declared boundary and record
+     * billed cost.
+     *
+     * Operation `sites.seo.outcomeEvents.import` (mutation, beta, contract v3).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input). The
+     *   request has no Idempotency-Key header; resend it with one.
+     * - `SEO_OUTCOMES_INGESTION_FAILED`: Key events were not stored because the analytics read failed.
+     *   Recovery: `operations.discovery.get`.
+     * - `SEO_KEY_EVENT_INSTRUMENTATION_UNAVAILABLE`: Analytics key events cannot be read: connect Google
+     *   Analytics for this SEO site context or configure key events on the property, then retry the
+     *   import. Recovery: `sites.seo.siteContext.get`.
+     *
+     * @example Collect key events
+     * ```ts
+     * await moreflow.sites.seoOutcomeEventsImport({
+     *   siteUrl: "https://example.com",
+     *   fromDate: "2026-09-01",
+     *   toDate: "2026-09-07"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoOutcomeEventsImport(input: SitesContractMap["sites.seo.outcomeEvents.import"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.outcomeEvents.import"]['output']>;
+    /**
+     * Create sites SEO outcome.
+     *
+     * Uses scoped, deduplicated organic-search events and explicit CRM identity evidence. AI-assistant
+     * referral sessions and key events are reported separately in aiAssistant and never counted as
+     * organic. For a tracked site, organic bookings, contracts and payments (first touch of the linked
+     * visitors, identify and the D15 visit link) are in organicOutcomes, per landing page, and set
+     * counts.bookings and revenueByCurrency; unlinked outcomes are never organic. Missing
+     * instrumentation returns null outcome counts, never zero leads from traffic. Price rule: cached
+     * reads cost zero; provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.outcomes.create` (mutation, beta, contract v3).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input). The
+     *   request has no Idempotency-Key header; resend it with one.
+     * - `SEO_OUTCOME_REPORT_FAILED`: The SEO outcome report could not be persisted. Recovery:
+     *   `operations.discovery.get`.
+     *
+     * @example Build report
+     * ```ts
+     * await moreflow.sites.seoOutcomesCreate({
+     *   siteUrl: "https://acme.test",
+     *   fromDate: "2026-09-01",
+     *   toDate: "2026-09-07",
+     *   crmCaptureStatus: "not_measured"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoOutcomesCreate(input: SitesContractMap["sites.seo.outcomes.create"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.outcomes.create"]['output']>;
+    /**
+     * List sites SEO outcomes.
+     *
+     * List stored SEO outcome reports for reload-safe workspace continuity. Price rule: cached reads
+     * cost zero; provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.outcomes.list` (query, beta, contract v2).
+     * Cursor-paginated: `iterate("sites.seo.outcomes.list", input)` walks every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `INVALID_CURSOR`: The cursor is malformed; omit it to restart pagination. Recovery:
+     *   `operations.discovery.get`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoOutcomesList({});
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoOutcomesList(input?: SitesContractMap["sites.seo.outcomes.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.outcomes.list"]['output']>;
+    /**
+     * Get sites SEO overview.
+     *
+     * Read the saved SEO market, tracked resources, active work, and explicit supported or unavailable
+     * actions that Flow uses to establish an SEO goal. Price rule: cached reads cost zero; provider
+     * calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.overview.get` (query, beta, contract v3).
+     *
+     * @example Read SEO context
+     * ```ts
+     * await moreflow.sites.seoOverviewGet({});
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoOverviewGet(input?: SitesContractMap["sites.seo.overview.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.overview.get"]['output']>;
+    /**
+     * Get sites SEO page.
+     *
+     * Read one index coverage page. Price rule: cached reads cost zero; provider calls stay within the
+     * declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.pages.get` (query, beta, contract v3).
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `SEO_PAGE_NOT_FOUND`: The page does not exist in the credential tenant. Recovery:
+     *   `sites.seo.pages.list`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoPagesGet({
+     *   siteUrl: "https://acme.test",
+     *   url: "https://acme.test/services"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoPagesGet(input: SitesContractMap["sites.seo.pages.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.pages.get"]['output']>;
+    /**
+     * List sites SEO pages.
+     *
+     * List index coverage pages with lifecycle, coverage group, and exclusion filters. Price rule:
+     * cached reads cost zero; provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.pages.list` (query, beta, contract v3).
+     * Cursor-paginated: `iterate("sites.seo.pages.list", input)` walks every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `INVALID_CURSOR`: The cursor is malformed, expired, or was issued for a different query.
+     *   Recovery: `sites.seo.pages.list`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoPagesList({
+     *   siteUrl: "https://acme.test",
+     *   limit: 20
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoPagesList(input: SitesContractMap["sites.seo.pages.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.pages.list"]['output']>;
+    /**
+     * Reconcile sites SEO page diagnosis.
+     *
+     * Recompute the diagnosis for one URL from stored crawl and inspection signals. Price rule: cached
+     * reads cost zero; provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.pages.reconcileDiagnosis` (mutation, beta, contract v4).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SEO_PAGE_NOT_FOUND`: The page does not exist in the credential tenant. Recovery:
+     *   `sites.seo.pages.list`.
+     * - `SEO_PAGE_REVISION_CONFLICT`: The page changed during the write. Recovery:
+     *   `sites.seo.pages.get`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoPagesReconcileDiagnosis({
+     *   siteUrl: "https://acme.test",
+     *   url: "https://acme.test/services"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoPagesReconcileDiagnosis(input: SitesContractMap["sites.seo.pages.reconcileDiagnosis"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.pages.reconcileDiagnosis"]['output']>;
+    /**
+     * Get sites SEO pages summary.
+     *
+     * Count the index coverage pages of a site by coverage group (the groups sites.seo.pages.list
+     * filters by). Price rule: cached reads cost zero; provider calls stay within the declared
+     * boundary and record billed cost.
+     *
+     * Operation `sites.seo.pages.summary.get` (query, beta, contract v2).
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoPagesSummaryGet({
+     *   siteUrl: "https://acme.test"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoPagesSummaryGet(input: SitesContractMap["sites.seo.pages.summary.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.pages.summary.get"]['output']>;
+    /**
+     * Update sites SEO page.
+     *
+     * Exclude or include a URL from index coverage automation. Price rule: cached reads cost zero;
+     * provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.pages.update` (mutation, beta, contract v4).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SEO_PAGE_NOT_FOUND`: The page does not exist in the credential tenant. Recovery:
+     *   `sites.seo.pages.list`.
+     * - `SEO_PAGE_REVISION_CONFLICT`: The page changed during the write. Recovery:
+     *   `sites.seo.pages.get`.
+     * - `SEO_PAGE_INVALID_TRANSITION`: Stored lifecycle facts cannot admit the requested change.
+     *   Recovery: `sites.seo.pages.get`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoPagesUpdate({
+     *   siteUrl: "https://acme.test",
+     *   url: "https://acme.test/services",
+     *   excluded: false
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoPagesUpdate(input: SitesContractMap["sites.seo.pages.update"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.pages.update"]['output']>;
+    /**
+     * Create sites SEO page speed check.
+     *
+     * Post bounded Lighthouse page speed tasks for pages and devices; collect them later. Price rule:
+     * cached reads cost zero; provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.pageSpeed.checks.create` (job, beta, contract v3).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SEO_PAGE_SPEED_URL_OUTSIDE_SITE`: A supplied URL is not an HTTP page on the requested site.
+     *   Recovery: `sites.seo.pageSpeed.checks.estimate`.
+     * - `SEO_PAGE_SPEED_RUN_NOT_FOUND`: The run does not exist in the credential tenant. Recovery:
+     *   `operations.discovery.get`.
+     * - `SEO_BILLING_SETTLEMENT_FAILED`: The provider charge for this page speed check could not be
+     *   recorded; reconcile billing before retrying paid work. Recovery: `operations.discovery.get`.
+     * - `SEO_PAGE_SPEED_PROVIDER_UNAVAILABLE`: The provider refused the task post; retry with a fresh
+     *   estimate. Recovery: `operations.discovery.get`.
+     * - `SEO_PAGE_SPEED_RUN_FAILED`: A replayed run never had a provider task accepted. Recovery:
+     *   `sites.seo.pageSpeed.checks.estimate`.
+     * - `AI_QUOTA_EXCEEDED`: The account cannot reserve the bounded provider charge. Recovery:
+     *   `billing.entitlements.get`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoPageSpeedChecksCreate({
+     *   siteDomain: "example.com",
+     *   urls: [
+     *     "https://example.com/"
+     *   ],
+     *   devices: [
+     *     "mobile"
+     *   ]
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoPageSpeedChecksCreate(input?: SitesContractMap["sites.seo.pageSpeed.checks.create"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.pageSpeed.checks.create"]['output']>;
+    /**
+     * Estimate sites SEO page speed check.
+     *
+     * Estimate the cost of a page speed check before any provider task is posted. Price rule: cached
+     * reads cost zero; provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.pageSpeed.checks.estimate` (query, beta, contract v2).
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `SEO_PAGE_SPEED_URL_OUTSIDE_SITE`: A supplied URL is not an HTTP page on the requested site.
+     *   Recovery: `sites.seo.pageSpeed.checks.estimate`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoPageSpeedChecksEstimate({
+     *   siteDomain: "example.com",
+     *   urls: [
+     *     "https://example.com/"
+     *   ]
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoPageSpeedChecksEstimate(input?: SitesContractMap["sites.seo.pageSpeed.checks.estimate"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.pageSpeed.checks.estimate"]['output']>;
+    /**
+     * List sites SEO page speed checks.
+     *
+     * List page speed checks, newest first, optionally only those linked to one hosted website; each
+     * run carries its lab results and field vitals. Price rule: cached reads cost zero; provider calls
+     * stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.pageSpeed.checks.list` (query, beta, contract v3).
+     * Cursor-paginated: `iterate("sites.seo.pageSpeed.checks.list", input)` walks every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `INVALID_CURSOR`: The cursor is malformed, expired, or was issued for a different query.
+     *   Recovery: `sites.seo.pageSpeed.checks.list`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoPageSpeedChecksList({});
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoPageSpeedChecksList(input?: SitesContractMap["sites.seo.pageSpeed.checks.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.pageSpeed.checks.list"]['output']>;
+    /**
+     * Update sites SEO page speed check.
+     *
+     * Collect finished page speed tasks; when every task is done, record the findings as an audit
+     * report. Price rule: cached reads cost zero; provider calls stay within the declared boundary and
+     * record billed cost.
+     *
+     * Operation `sites.seo.pageSpeed.checks.update` (mutation, beta, contract v3).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SEO_PAGE_SPEED_RUN_NOT_FOUND`: The run does not exist in the credential tenant. Recovery:
+     *   `operations.discovery.get`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoPageSpeedChecksUpdate({
+     *   runId: "12345678-1234-4234-8234-123456789abd"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoPageSpeedChecksUpdate(input: SitesContractMap["sites.seo.pageSpeed.checks.update"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.pageSpeed.checks.update"]['output']>;
+    /**
+     * List sites SEO page speed results.
+     *
+     * List page speed lab results, newest first, optionally for one URL to compare over time. Price
+     * rule: cached reads cost zero; provider calls stay within the declared boundary and record billed
+     * cost.
+     *
+     * Operation `sites.seo.pageSpeed.results.list` (query, beta, contract v2).
+     * Cursor-paginated: `iterate("sites.seo.pageSpeed.results.list", input)` walks every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `INVALID_CURSOR`: The cursor is malformed, expired, or was issued for a different query.
+     *   Recovery: `sites.seo.pageSpeed.results.list`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoPageSpeedResultsList({});
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoPageSpeedResultsList(input?: SitesContractMap["sites.seo.pageSpeed.results.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.pageSpeed.results.list"]['output']>;
+    /**
+     * Create sites SEO performance comparison.
+     *
+     * Uses stored observations and preserves measured, partial, stale, unknown, and not-ready states;
+     * differences are descriptive and not causal proof. Price rule: cached reads cost zero; provider
+     * calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.performance.comparisons.create` (mutation, beta, contract v3).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input). The
+     *   request has no Idempotency-Key header; resend it with one.
+     * - `SEO_PERFORMANCE_COMPARISON_FAILED`: The comparison could not be persisted. Recovery:
+     *   `operations.discovery.get`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoPerformanceComparisonsCreate({
+     *   siteUrl: "sc-domain:acme.test",
+     *   scopeKey: "page:seo",
+     *   baselinePeriod: {
+     *     fromDate: "2026-08-24",
+     *     toDate: "2026-08-30"
+     *   },
+     *   currentPeriod: {
+     *     fromDate: "2026-09-01",
+     *     toDate: "2026-09-07"
+     *   },
+     *   publication: {
+     *     state: "live",
+     *     canonicalUrl: "https://acme.test/seo",
+     *     evidenceId: "live-1",
+     *     sourceOperationId: "sites.seo.publications.get",
+     *     verifiedAt: "2026-09-01T00:00:00Z",
+     *     disclosure: "verified"
+     *   }
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoPerformanceComparisonsCreate(input: SitesContractMap["sites.seo.performance.comparisons.create"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.performance.comparisons.create"]['output']>;
+    /**
+     * Import sites SEO performance observations.
+     *
+     * Reads an injected Search Console adapter and stores normalized rows. Provider failures write
+     * nothing and repeated idempotency keys replay the same batch. Price rule: cached reads cost zero;
+     * provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.performance.observations.import` (mutation, beta, contract v3).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input). The
+     *   request has no Idempotency-Key header; resend it with one.
+     * - `SEO_PERFORMANCE_INGESTION_FAILED`: Search Console observations were not stored because the
+     *   provider read failed. Recovery: `operations.discovery.get`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoPerformanceObservationsImport({
+     *   siteUrl: "sc-domain:acme.test",
+     *   fromDate: "2026-09-01",
+     *   toDate: "2026-09-07",
+     *   dimensions: [
+     *     "page"
+     *   ],
+     *   searchType: "web"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoPerformanceObservationsImport(input: SitesContractMap["sites.seo.performance.observations.import"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.performance.observations.import"]['output']>;
+    /**
+     * List sites SEO performance observations.
+     *
+     * Read tenant-scoped normalized Search Console observations. Price rule: cached reads cost zero;
+     * provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.performance.observations.list` (query, beta, contract v3).
+     * Cursor-paginated: `iterate("sites.seo.performance.observations.list", input)` walks every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `INVALID_CURSOR`: The cursor is malformed; omit it to restart pagination. Recovery:
+     *   `operations.discovery.get`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoPerformanceObservationsList({
+     *   siteUrl: "sc-domain:acme.test"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoPerformanceObservationsList(input: SitesContractMap["sites.seo.performance.observations.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.performance.observations.list"]['output']>;
+    /**
+     * Get sites SEO plan.
+     *
+     * Read a specific SEO plan. Price rule: cached reads cost zero; provider calls stay within the
+     * declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.plans.get` (query, beta, contract v2).
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `SEO_PLAN_NOT_FOUND`: No matching saved plan exists. Recovery: `sites.seo.plans.propose`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoPlansGet({
+     *   planId: "seo-plan-1"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoPlansGet(input: SitesContractMap["sites.seo.plans.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.plans.get"]['output']>;
+    /**
+     * List sites SEO plans.
+     *
+     * List recent SEO plans. Price rule: cached reads cost zero; provider calls stay within the
+     * declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.plans.list` (query, beta, contract v2).
+     * Cursor-paginated: `iterate("sites.seo.plans.list", input)` walks every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `INVALID_CURSOR`: The cursor is malformed, expired, or was issued for a different query.
+     *   Recovery: `sites.seo.plans.list`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoPlansList({
+     *   limit: 20
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoPlansList(input?: SitesContractMap["sites.seo.plans.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.plans.list"]['output']>;
+    /**
+     * Propose sites SEO plan.
+     *
+     * Propose a typed, site-specific SEO action plan from bounded evidence. Price rule: cached reads
+     * cost zero; provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.plans.propose` (mutation, beta, contract v3).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SEO_PLAN_SPONSOR_REQUIRED`: No active owner or administrator can sponsor the proposed work.
+     *   Recovery: `operations.discovery.get`.
+     * - `SEO_PLANNER_UNAVAILABLE`: Planner evidence is not configured; retry when it is available.
+     *   Recovery: `operations.discovery.get`.
+     * - `AI_QUOTA_EXCEEDED`: Deprecated: never returned since planning became deterministic; kept for
+     *   existing clients. Recovery: `billing.entitlements.get`.
+     * - `SEO_PLANNER_FAILED`: Deprecated: never returned since planning became deterministic; kept for
+     *   existing clients. Recovery: `operations.discovery.get`.
+     * - `SEO_PLANNER_INVALID_OUTPUT`: The playbook proposals do not satisfy the typed proposal contract.
+     *   Recovery: `operations.discovery.get`.
+     * - `SEO_PLAN_IDEMPOTENCY_CONFLICT`: The key was used with different plan input. Recovery:
+     *   `operations.discovery.get`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoPlansPropose({
+     *   seoSiteId: "12345678-1234-4234-8234-123456789abd"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoPlansPropose(input: SitesContractMap["sites.seo.plans.propose"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.plans.propose"]['output']>;
+    /**
+     * Run sites SEO plan.
+     *
+     * Start eligible actions from an SEO plan. Price rule: cached reads cost zero; provider calls stay
+     * within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.plans.run` (mutation, beta, contract v3).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SEO_PLAN_NOT_FOUND`: No matching saved plan exists. Recovery: `sites.seo.plans.propose`.
+     * - `SEO_PLAN_CONFLICT`: The plan changed during queue admission. Recovery: `sites.seo.plans.get`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoPlansRun({
+     *   planId: "seo-plan-1"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoPlansRun(input: SitesContractMap["sites.seo.plans.run"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.plans.run"]['output']>;
+    /**
+     * Create sites SEO publication.
+     *
+     * Link one exact article revision and prepared change to a publication receipt. Price rule: cached
+     * reads cost zero; provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.publications.create` (mutation, beta, contract v4).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoPublicationsCreate({
+     *   targetId: "12345678-1234-4234-8234-123456789ac3"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoPublicationsCreate(input: SitesContractMap["sites.seo.publications.create"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.publications.create"]['output']>;
+    /**
+     * Get sites SEO publication.
+     *
+     * Read publication state without treating a PR or preview as live. Price rule: cached reads cost
+     * zero; provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.publications.get` (query, beta, contract v3).
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `SEO_PUBLICATION_NOT_FOUND`: The publication receipt was not found. Recovery:
+     *   `sites.seo.publications.list`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoPublicationsGet({
+     *   publicationId: "12345678-1234-4234-8234-123456789ac4"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoPublicationsGet(input: SitesContractMap["sites.seo.publications.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.publications.get"]['output']>;
+    /**
+     * List sites SEO publications.
+     *
+     * List tenant-scoped publication receipts for workspace continuity. Price rule: cached reads cost
+     * zero; provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.publications.list` (query, beta, contract v3).
+     * Cursor-paginated: `iterate("sites.seo.publications.list", input)` walks every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `INVALID_CURSOR`: The cursor is malformed; omit it to restart pagination. Recovery:
+     *   `operations.discovery.get`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoPublicationsList({});
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoPublicationsList(input?: SitesContractMap["sites.seo.publications.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.publications.list"]['output']>;
+    /**
+     * Reconcile sites SEO publication.
+     *
+     * Record a user-reported publication made outside moreflow; verified provider evidence arrives
+     * through sites.seo.publications.verify. Price rule: cached reads cost zero; provider calls stay
+     * within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.publications.reconcile` (mutation, beta, contract v4).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SEO_PUBLICATION_NOT_FOUND`: The publication receipt was not found. Recovery:
+     *   `sites.seo.publications.list`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoPublicationsReconcile({
+     *   publicationId: "12345678-1234-4234-8234-123456789ac4",
+     *   occurredAt: "2026-09-10T10:00:00.000Z",
+     *   liveUrl: "https://example.com/blog/seo-article"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoPublicationsReconcile(input: SitesContractMap["sites.seo.publications.reconcile"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.publications.reconcile"]['output']>;
+    /**
+     * Verify sites SEO publication.
+     *
+     * Fetch provider-owned deployment evidence and the canonical page before recording live state.
+     * Pending deployment and stale caches remain retryable. Repeated verification uses the same
+     * deployment/commit event identity and returns an existing live receipt unchanged. Price rule:
+     * cached reads cost zero; provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.publications.verify` (mutation, beta, contract v4).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SEO_DEPLOYMENT_EVIDENCE_UNAVAILABLE`: Configure a supported production deployment evidence
+     *   adapter. Recovery: `operations.discovery.get`.
+     * - `SEO_PUBLICATION_DEPLOY_NOT_SEEN`: The change is on the default branch, but the public page does
+     *   not show it yet. Check that the website deployment runs, then verify again. Recovery:
+     *   `sites.seo.publications.verify`.
+     * - `SEO_PUBLICATION_NOT_FOUND`: The publication receipt was not found. Recovery:
+     *   `sites.seo.publications.list`.
+     * - `SEO_PUBLICATION_NOT_LIVE`: Publication not live. Recovery: `sites.seo.publications.verify`.
+     * - `SEO_PUBLICATION_REVISION_MISMATCH`: The deployment must prove the exact approved article
+     *   revision or reviewed code change linked to this publication. Recovery:
+     *   `operations.discovery.get`.
+     *
+     * @example Verify publication
+     * ```ts
+     * await moreflow.sites.seoPublicationsVerify({
+     *   publicationId: "publication-example"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoPublicationsVerify(input: SitesContractMap["sites.seo.publications.verify"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.publications.verify"]['output']>;
+    /**
+     * Estimate sites SEO rank tracking.
+     *
+     * Estimate rank tracking cost without running a check. Price rule: cached reads cost zero;
+     * provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.rankTracking.estimate` (query, beta, contract v3).
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoRankTrackingEstimate({
+     *   cadence: "monthly",
+     *   depth: 20,
+     *   devices: 1,
+     *   method: "queued"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoRankTrackingEstimate(input?: SitesContractMap["sites.seo.rankTracking.estimate"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.rankTracking.estimate"]['output']>;
+    /**
+     * Create sites SEO rank tracking keyword.
+     *
+     * Add a keyword to rank tracking. Price rule: cached reads cost zero; provider calls stay within
+     * the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.rankTracking.keywords.create` (mutation, beta, contract v4).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SEO_MARKET_MISSING`: No saved market and no complete market override exists. Recovery:
+     *   `sites.seo.market.update`.
+     * - `SEO_MARKET_LANGUAGE_UNSUPPORTED`: The requested location and language pair is unsupported.
+     *   Recovery: `sites.seo.market.update`.
+     * - `SEO_RANK_TRACKING_UNAVAILABLE`: Rank tracking storage is not configured. Recovery:
+     *   `operations.discovery.get`.
+     * - `SEO_AI_UNAVAILABLE`: AI prompt storage is not configured. Recovery: `operations.discovery.get`.
+     * - `SEO_RANK_TRACKING_KEYWORD_LIMIT`: Creating a tracked keyword would exceed 500 active
+     *   keyword/device pairs. Recovery: `sites.seo.rankTracking.keywords.list`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoRankTrackingKeywordsCreate({
+     *   keyword: "seo"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoRankTrackingKeywordsCreate(input: SitesContractMap["sites.seo.rankTracking.keywords.create"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.rankTracking.keywords.create"]['output']>;
+    /**
+     * Delete sites SEO rank tracking keyword.
+     *
+     * Remove a keyword while retaining history. Price rule: cached reads cost zero; provider calls
+     * stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.rankTracking.keywords.delete` (mutation, beta, contract v4).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SEO_RANK_TRACKING_UNAVAILABLE`: Rank tracking storage is not configured. Recovery:
+     *   `operations.discovery.get`.
+     * - `SEO_RANK_KEYWORD_NOT_FOUND`: The tracked keyword does not belong to this account or has been
+     *   removed. Recovery: `sites.seo.rankTracking.keywords.list`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoRankTrackingKeywordsDelete({
+     *   keywordId: "12345678-1234-4234-8234-123456789abd"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoRankTrackingKeywordsDelete(input: SitesContractMap["sites.seo.rankTracking.keywords.delete"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.rankTracking.keywords.delete"]['output']>;
+    /**
+     * Get sites SEO rank tracking keyword.
+     *
+     * Read one tracked keyword's full ranking history, URL changes, SERP features, and AI Overview
+     * citations. Price rule: cached reads cost zero; provider calls stay within the declared boundary
+     * and record billed cost.
+     *
+     * Operation `sites.seo.rankTracking.keywords.get` (query, beta, contract v3).
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `SEO_RANK_TRACKING_UNAVAILABLE`: Rank tracking storage is not configured. Recovery:
+     *   `operations.discovery.get`.
+     * - `SEO_RANK_KEYWORD_NOT_FOUND`: The tracked keyword does not belong to this account or has been
+     *   removed. Recovery: `sites.seo.rankTracking.keywords.list`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoRankTrackingKeywordsGet({
+     *   keywordId: "12345678-1234-4234-8234-123456789abd"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoRankTrackingKeywordsGet(input: SitesContractMap["sites.seo.rankTracking.keywords.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.rankTracking.keywords.get"]['output']>;
+    /**
+     * Import sites SEO rank tracking keywords.
+     *
+     * Track several keywords on desktop and/or mobile at once. Price rule: cached reads cost zero;
+     * provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.rankTracking.keywords.import` (mutation, beta, contract v4).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SEO_MARKET_MISSING`: No saved market and no complete market override exists. Recovery:
+     *   `sites.seo.market.update`.
+     * - `SEO_MARKET_LANGUAGE_UNSUPPORTED`: The requested location and language pair is unsupported.
+     *   Recovery: `sites.seo.market.update`.
+     * - `SEO_RANK_TRACKING_UNAVAILABLE`: Rank tracking storage is not configured. Recovery:
+     *   `operations.discovery.get`.
+     * - `SEO_AI_UNAVAILABLE`: AI prompt storage is not configured. Recovery: `operations.discovery.get`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoRankTrackingKeywordsImport({
+     *   keywords: [
+     *     "crm software",
+     *     "rechnung schreiben"
+     *   ],
+     *   devices: [
+     *     "desktop",
+     *     "mobile"
+     *   ]
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoRankTrackingKeywordsImport(input: SitesContractMap["sites.seo.rankTracking.keywords.import"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.rankTracking.keywords.import"]['output']>;
+    /**
+     * List sites SEO rank tracking keywords.
+     *
+     * List tracked ranking keywords. Price rule: cached reads cost zero; provider calls stay within
+     * the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.rankTracking.keywords.list` (query, beta, contract v3).
+     * Cursor-paginated: `iterate("sites.seo.rankTracking.keywords.list", input)` walks every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `INVALID_CURSOR`: The cursor is malformed, expired, or was issued for a different query.
+     *   Recovery: `sites.seo.rankTracking.keywords.list`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoRankTrackingKeywordsList({});
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoRankTrackingKeywordsList(input?: SitesContractMap["sites.seo.rankTracking.keywords.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.rankTracking.keywords.list"]['output']>;
+    /**
+     * Get sites SEO rank tracking overview.
+     *
+     * Read visibility score, keyword movement, movers, and highlights. Price rule: cached reads cost
+     * zero; provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.rankTracking.overview.get` (query, beta, contract v3).
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoRankTrackingOverviewGet({});
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoRankTrackingOverviewGet(input?: SitesContractMap["sites.seo.rankTracking.overview.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.rankTracking.overview.get"]['output']>;
+    /**
+     * Run sites SEO rank tracking.
+     *
+     * Run a bounded rank check. Price rule: cached reads cost zero; provider calls stay within the
+     * declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.rankTracking.run` (mutation, beta, contract v4).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SEO_PROVIDER_RATE_LIMITED`: DataForSEO refuses a request because its rate limit is reached.
+     *   Recovery: `operations.discovery.get`.
+     * - `SEO_PROVIDER_AUTH_FAILED`: DataForSEO credentials are rejected; an operator must repair
+     *   provider access. Recovery: `operations.discovery.get`.
+     * - `SEO_PROVIDER_ERROR`: DataForSEO returns a failed request or cannot be reached. Recovery:
+     *   `operations.discovery.get`.
+     * - `SEO_BILLING_SETTLEMENT_FAILED`: A provider charge cannot be recorded; reconcile billing before
+     *   retrying paid work. Recovery: `operations.discovery.get`.
+     * - `AI_QUOTA_EXCEEDED`: The account AI allowance cannot reserve the provider cost ceiling.
+     *   Recovery: `billing.entitlements.get`.
+     * - `SEO_RANK_TRACKING_UNAVAILABLE`: Rank tracking storage is not configured. Recovery:
+     *   `operations.discovery.get`.
+     * - `SEO_RANK_TRACKING_NO_KEYWORDS`: The account has no tracked keywords to check. Recovery:
+     *   `sites.seo.rankTracking.keywords.import`.
+     * - `SEO_RANK_TRACKING_OVER_CEILING`: The fresh rank check estimate exceeds the requested cost
+     *   ceiling. Recovery: `sites.seo.rankTracking.estimate`.
+     * - `SEO_RANK_TRACKING_RUN_ACTIVE`: Another rank check holds this account run lease. Recovery:
+     *   `sites.seo.rankTracking.snapshots.list`.
+     * - `SEO_RANK_TRACKING_RUN_LEASE_LOST`: Another rank check took over this run lease before
+     *   completion. Recovery: `sites.seo.rankTracking.snapshots.list`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoRankTrackingRun({});
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoRankTrackingRun(input?: SitesContractMap["sites.seo.rankTracking.run"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.rankTracking.run"]['output']>;
+    /**
+     * Get sites SEO rank tracking run.
+     *
+     * Read the durable completed rank-tracking run, its full snapshots, per-check failures and
+     * measured cost without contacting a provider. Price rule: cached reads cost zero; provider calls
+     * stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.rankTracking.runs.get` (query, beta, contract v3).
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `SEO_RESEARCH_NOT_FOUND`: The saved run is missing, belongs to another account, or has a
+     *   different run kind. Recovery: `sites.seo.rankTracking.run`.
+     *
+     * @example Read a completed run
+     * ```ts
+     * await moreflow.sites.seoRankTrackingRunsGet({
+     *   runId: "12345678-1234-4234-8234-123456789abd"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoRankTrackingRunsGet(input: SitesContractMap["sites.seo.rankTracking.runs.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.rankTracking.runs.get"]['output']>;
+    /**
+     * Get sites SEO rank tracking schedule.
+     *
+     * Read the saved rank tracking schedule. Price rule: cached reads cost zero; provider calls stay
+     * within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.rankTracking.schedule.get` (query, beta, contract v3).
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoRankTrackingScheduleGet({});
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoRankTrackingScheduleGet(input?: SitesContractMap["sites.seo.rankTracking.schedule.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.rankTracking.schedule.get"]['output']>;
+    /**
+     * Update sites SEO rank tracking schedule.
+     *
+     * Set an approved rank tracking schedule. Price rule: cached reads cost zero; provider calls stay
+     * within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.rankTracking.schedule.update` (mutation, beta, contract v4).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SEO_RANK_TRACKING_UNAVAILABLE`: Rank tracking storage is not configured. Recovery:
+     *   `operations.discovery.get`.
+     * - `SEO_RANK_TRACKING_OVER_CEILING`: The fresh rank check estimate exceeds the requested cost
+     *   ceiling. Recovery: `sites.seo.rankTracking.estimate`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoRankTrackingScheduleUpdate({
+     *   cadence: "monthly",
+     *   depth: 20
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoRankTrackingScheduleUpdate(input?: SitesContractMap["sites.seo.rankTracking.schedule.update"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.rankTracking.schedule.update"]['output']>;
+    /**
+     * List sites SEO rank tracking snapshots.
+     *
+     * List ranking snapshots and period changes. Price rule: cached reads cost zero; provider calls
+     * stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.rankTracking.snapshots.list` (query, beta, contract v3).
+     * Cursor-paginated: `iterate("sites.seo.rankTracking.snapshots.list", input)` walks every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `SEO_RANK_TRACKING_UNAVAILABLE`: Rank tracking storage is not configured. Recovery:
+     *   `operations.discovery.get`.
+     * - `INVALID_CURSOR`: The cursor is malformed, expired, or was issued for a different query.
+     *   Recovery: `sites.seo.rankTracking.snapshots.list`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoRankTrackingSnapshotsList({});
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoRankTrackingSnapshotsList(input?: SitesContractMap["sites.seo.rankTracking.snapshots.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.rankTracking.snapshots.list"]['output']>;
+    /**
+     * Get sites SEO rank tracking trend.
+     *
+     * Read the daily visibility, average position, and position band trend. Price rule: cached reads
+     * cost zero; provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.rankTracking.trend.get` (query, beta, contract v3).
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `SEO_RANK_TRACKING_UNAVAILABLE`: Rank tracking storage is not configured. Recovery:
+     *   `operations.discovery.get`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoRankTrackingTrendGet({
+     *   days: 28
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoRankTrackingTrendGet(input?: SitesContractMap["sites.seo.rankTracking.trend.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.rankTracking.trend.get"]['output']>;
+    /**
+     * Get sites SEO research funnel.
+     *
+     * Group a saved keyword research result by intent, demand, and difficulty. Price rule: cached
+     * reads cost zero; provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.research.funnel.get` (query, beta, contract v3).
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `SEO_RESEARCH_NOT_FOUND`: The saved result does not belong to this account, no longer exists, or
+     *   is the wrong research kind. Recovery: `sites.seo.research.history.list`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoResearchFunnelGet({});
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoResearchFunnelGet(input?: SitesContractMap["sites.seo.research.funnel.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.research.funnel.get"]['output']>;
+    /**
+     * Get sites SEO research history.
+     *
+     * Read a saved SEO research result. Price rule: cached reads cost zero; provider calls stay within
+     * the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.research.history.get` (query, beta, contract v3).
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `SEO_RESEARCH_NOT_FOUND`: The saved result does not belong to this account, no longer exists, or
+     *   is the wrong research kind. Recovery: `sites.seo.research.history.list`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoResearchHistoryGet({
+     *   resultId: "12345678-1234-4234-8234-123456789abd"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoResearchHistoryGet(input: SitesContractMap["sites.seo.research.history.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.research.history.get"]['output']>;
+    /**
+     * List sites SEO research history.
+     *
+     * List saved SEO research results. Price rule: cached reads cost zero; provider calls stay within
+     * the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.research.history.list` (query, beta, contract v3).
+     * Cursor-paginated: `iterate("sites.seo.research.history.list", input)` walks every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `INVALID_CURSOR`: The cursor is malformed, expired, or was issued for a different query.
+     *   Recovery: `sites.seo.research.history.list`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoResearchHistoryList({});
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoResearchHistoryList(input?: SitesContractMap["sites.seo.research.history.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.research.history.list"]['output']>;
+    /**
+     * Get sites SEO research opportunity.
+     *
+     * List striking-distance keywords and competitor keyword gaps. Price rule: cached reads cost zero;
+     * provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.research.opportunities.get` (query, beta, contract v3).
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `SEO_MARKET_MISSING`: No saved market and no complete market override exists. Recovery:
+     *   `sites.seo.market.update`.
+     * - `SEO_MARKET_LANGUAGE_UNSUPPORTED`: The requested location and language pair is unsupported.
+     *   Recovery: `sites.seo.market.update`.
+     * - `SEO_PROVIDER_RATE_LIMITED`: DataForSEO refuses a request because its rate limit is reached.
+     *   Recovery: `operations.discovery.get`.
+     * - `SEO_PROVIDER_AUTH_FAILED`: DataForSEO credentials are rejected; an operator must repair
+     *   provider access. Recovery: `operations.discovery.get`.
+     * - `SEO_PROVIDER_ERROR`: DataForSEO returns a failed request or cannot be reached. Recovery:
+     *   `operations.discovery.get`.
+     * - `SEO_BILLING_SETTLEMENT_FAILED`: A provider charge cannot be recorded; reconcile billing before
+     *   retrying paid work. Recovery: `operations.discovery.get`.
+     * - `AI_QUOTA_EXCEEDED`: The account AI allowance cannot reserve the provider cost ceiling.
+     *   Recovery: `billing.entitlements.get`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoResearchOpportunitiesGet({
+     *   domain: "example.com",
+     *   competitor: "competitor.example"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoResearchOpportunitiesGet(input: SitesContractMap["sites.seo.research.opportunities.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.research.opportunities.get"]['output']>;
+    /**
+     * List sites SEO serp competitors.
+     *
+     * Find domains competing for keywords. A fresh read contacts the paid SEO provider and stores a
+     * complete research snapshot; a cache hit replays it without a provider call. maxResults bounds
+     * the initial provider selection; limit and cursor page only that saved selection. nextCursor is
+     * null when the selected snapshot is exhausted. Each row names its researchId;
+     * sites.seo.research.history.get returns the snapshot cost, freshness, provider corpus count
+     * (sourceTotalCount), log and failures. Price rule: cached reads cost zero; provider calls stay
+     * within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.serp.competitors.list` (query, beta, contract v3).
+     * Cursor-paginated: `iterate("sites.seo.serp.competitors.list", input)` walks every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `SEO_MARKET_MISSING`: No saved market and no complete market override exists. Recovery:
+     *   `sites.seo.market.update`.
+     * - `SEO_MARKET_LANGUAGE_UNSUPPORTED`: The requested location and language pair is unsupported.
+     *   Recovery: `sites.seo.market.update`.
+     * - `SEO_PROVIDER_RATE_LIMITED`: DataForSEO refuses a request because its rate limit is reached.
+     *   Recovery: `operations.discovery.get`.
+     * - `SEO_PROVIDER_AUTH_FAILED`: DataForSEO credentials are rejected; an operator must repair
+     *   provider access. Recovery: `operations.discovery.get`.
+     * - `SEO_PROVIDER_ERROR`: DataForSEO returns a failed request or cannot be reached. Recovery:
+     *   `operations.discovery.get`.
+     * - `SEO_BILLING_SETTLEMENT_FAILED`: A provider charge cannot be recorded; reconcile billing before
+     *   retrying paid work. Recovery: `operations.discovery.get`.
+     * - `AI_QUOTA_EXCEEDED`: The account AI allowance cannot reserve the provider cost ceiling.
+     *   Recovery: `billing.entitlements.get`.
+     * - `SEO_RESEARCH_NOT_FOUND`: The saved result does not belong to this account, no longer exists, or
+     *   is the wrong research kind. Recovery: `sites.seo.research.history.list`.
+     * - `INVALID_CURSOR`: The cursor is malformed, expired, or was issued for a different query.
+     *   Recovery: `sites.seo.serp.competitors.list`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoSerpCompetitorsList({
+     *   keywords: [
+     *     "seo"
+     *   ]
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoSerpCompetitorsList(input: SitesContractMap["sites.seo.serp.competitors.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.serp.competitors.list"]['output']>;
+    /**
+     * Get sites SEO serp.
+     *
+     * Read organic SERP results for a keyword. Price rule: cached reads cost zero; provider calls stay
+     * within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.serp.get` (query, beta, contract v3).
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `SEO_MARKET_MISSING`: No saved market and no complete market override exists. Recovery:
+     *   `sites.seo.market.update`.
+     * - `SEO_MARKET_LANGUAGE_UNSUPPORTED`: The requested location and language pair is unsupported.
+     *   Recovery: `sites.seo.market.update`.
+     * - `SEO_PROVIDER_RATE_LIMITED`: DataForSEO refuses a request because its rate limit is reached.
+     *   Recovery: `operations.discovery.get`.
+     * - `SEO_PROVIDER_AUTH_FAILED`: DataForSEO credentials are rejected; an operator must repair
+     *   provider access. Recovery: `operations.discovery.get`.
+     * - `SEO_PROVIDER_ERROR`: DataForSEO returns a failed request or cannot be reached. Recovery:
+     *   `operations.discovery.get`.
+     * - `SEO_BILLING_SETTLEMENT_FAILED`: A provider charge cannot be recorded; reconcile billing before
+     *   retrying paid work. Recovery: `operations.discovery.get`.
+     * - `AI_QUOTA_EXCEEDED`: The account AI allowance cannot reserve the provider cost ceiling.
+     *   Recovery: `billing.entitlements.get`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoSerpGet({
+     *   keyword: "seo"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoSerpGet(input: SitesContractMap["sites.seo.serp.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.serp.get"]['output']>;
+    /**
+     * Get sites SEO share of voice.
+     *
+     * Compare organic share of voice against competitors on tracked keywords. Price rule: cached reads
+     * cost zero; provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.shareOfVoice.get` (query, beta, contract v3).
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `SEO_MARKET_MISSING`: No saved market and no complete market override exists. Recovery:
+     *   `sites.seo.market.update`.
+     * - `SEO_MARKET_LANGUAGE_UNSUPPORTED`: The requested location and language pair is unsupported.
+     *   Recovery: `sites.seo.market.update`.
+     * - `SEO_PROVIDER_RATE_LIMITED`: DataForSEO refuses a request because its rate limit is reached.
+     *   Recovery: `operations.discovery.get`.
+     * - `SEO_PROVIDER_AUTH_FAILED`: DataForSEO credentials are rejected; an operator must repair
+     *   provider access. Recovery: `operations.discovery.get`.
+     * - `SEO_PROVIDER_ERROR`: DataForSEO returns a failed request or cannot be reached. Recovery:
+     *   `operations.discovery.get`.
+     * - `SEO_BILLING_SETTLEMENT_FAILED`: A provider charge cannot be recorded; reconcile billing before
+     *   retrying paid work. Recovery: `operations.discovery.get`.
+     * - `AI_QUOTA_EXCEEDED`: The account AI allowance cannot reserve the provider cost ceiling.
+     *   Recovery: `billing.entitlements.get`.
+     * - `SEO_RANK_TRACKING_UNAVAILABLE`: Rank tracking storage is not configured. Recovery:
+     *   `operations.discovery.get`.
+     * - `SEO_RANK_TRACKING_NO_KEYWORDS`: The account has no tracked keywords to check. Recovery:
+     *   `sites.seo.rankTracking.keywords.import`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoShareOfVoiceGet({
+     *   domain: "example.com",
+     *   competitors: [
+     *     "competitor.example"
+     *   ]
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoShareOfVoiceGet(input: SitesContractMap["sites.seo.shareOfVoice.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.shareOfVoice.get"]['output']>;
+    /**
+     * Create sites SEO site context.
+     *
+     * Create the account-owned SEO site context for a hosted website (siteId from sites.list) and
+     * connector selections. Price rule: cached reads cost zero; provider calls stay within the
+     * declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.siteContext.create` (mutation, beta, contract v3).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SEO_SITE_CONTEXT_EXISTS`: This account already has a saved SEO context. Recovery:
+     *   `sites.seo.siteContext.get`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoSiteContextCreate({
+     *   name: "Example website",
+     *   domain: "example.com",
+     *   goals: [
+     *     "Increase organic visibility"
+     *   ],
+     *   competitors: [],
+     *   origin: "user_selected"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoSiteContextCreate(input: SitesContractMap["sites.seo.siteContext.create"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.siteContext.create"]['output']>;
+    /**
+     * Get sites SEO site context.
+     *
+     * Read the saved website, source links, and SEO setup requirements; audience, offer and services
+     * are read with marketing.businessContext.get. Price rule: cached reads cost zero; provider calls
+     * stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.siteContext.get` (query, beta, contract v2).
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `SEO_SITE_CONTEXT_NOT_FOUND`: The credential tenant has no matching saved context. Recovery:
+     *   `sites.seo.siteContext.create`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoSiteContextGet({});
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoSiteContextGet(input?: SitesContractMap["sites.seo.siteContext.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.siteContext.get"]['output']>;
+    /**
+     * List sites SEO site context.
+     *
+     * List the account’s SEO website contexts one page at a time, oldest first, with the hosted
+     * website each one is linked to; follow nextCursor for the rest. Price rule: cached reads cost
+     * zero; provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.siteContext.list` (query, beta, contract v2).
+     * Cursor-paginated: `iterate("sites.seo.siteContext.list", input)` walks every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `INVALID_CURSOR`: The cursor is malformed, expired, or was issued for a different query.
+     *   Recovery: `sites.seo.siteContext.list`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoSiteContextList({});
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoSiteContextList(input?: SitesContractMap["sites.seo.siteContext.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.siteContext.list"]['output']>;
+    /**
+     * Get sites SEO site context readiness.
+     *
+     * Check missing website, connector, repository, and content prerequisites. Price rule: cached
+     * reads cost zero; provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.siteContext.readiness.get` (query, beta, contract v1).
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `SEO_SITE_CONTEXT_NOT_FOUND`: The credential tenant has no matching saved context. Recovery:
+     *   `sites.seo.siteContext.get`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoSiteContextReadinessGet({});
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoSiteContextReadinessGet(input?: SitesContractMap["sites.seo.siteContext.readiness.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.siteContext.readiness.get"]['output']>;
+    /**
+     * Update sites SEO site context.
+     *
+     * Update the SEO site context with an exact revision; siteId links or unlinks the hosted website.
+     * Price rule: cached reads cost zero; provider calls stay within the declared boundary and record
+     * billed cost.
+     *
+     * Operation `sites.seo.siteContext.update` (mutation, beta, contract v3).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SEO_SITE_CONTEXT_NOT_FOUND`: The credential tenant has no matching saved context. Recovery:
+     *   `sites.seo.siteContext.get`.
+     * - `SEO_SITE_CONTEXT_CONFLICT`: The expected revision is stale. Recovery:
+     *   `sites.seo.siteContext.get`.
+     * - `OBJECTIVE_OWNS_SETTING`: A Flow objective governs the automation mode or indexing opt-in being
+     *   changed; details.fields names them. Take the setting over from the objective first. Recovery:
+     *   `flow.objectives.list`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoSiteContextUpdate({
+     *   seoSiteId: "12345678-1234-4234-8234-123456789ac5",
+     *   expectedRevision: 1,
+     *   competitors: [
+     *     "competitor.example"
+     *   ]
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoSiteContextUpdate(input: SitesContractMap["sites.seo.siteContext.update"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.siteContext.update"]['output']>;
+    /**
+     * Create sites SEO target.
+     *
+     * Persist an exact URL-to-source mapping only when the source is unambiguous, editable, and inside
+     * the connected repository path policy. Price rule: cached reads cost zero; provider calls stay
+     * within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.targets.create` (mutation, beta, contract v3).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SEO_REPOSITORY_CONNECTION_NOT_FOUND`: Repository connection not found. Recovery:
+     *   `repositories.get`.
+     * - `SEO_REPOSITORY_CONNECTION_UNAVAILABLE`: The repository connection could not be verified; no SEO
+     *   target was created. Recovery: `operations.discovery.get`.
+     * - `SEO_REPOSITORY_CONNECTION_UNSUPPORTED`: Repository connection unsupported. Recovery:
+     *   `repositories.get`.
+     * - `SEO_REPOSITORY_CONNECTION_UNVERIFIED`: Repository connection unverified. Recovery:
+     *   `repositories.get`.
+     * - `SEO_TARGET_AMBIGUOUS`: The target mapping is ambiguous and requires human resolution. Recovery:
+     *   `operations.discovery.get`.
+     * - `SEO_TARGET_DYNAMIC_ROUTE`: Dynamic routes require explicit human resolution. Recovery:
+     *   `operations.discovery.get`.
+     * - `SEO_TARGET_FORBIDDEN_PATH`: The resolved source path is forbidden. Recovery:
+     *   `operations.discovery.get`.
+     * - `SEO_TARGET_INVALID_URL`: The requested public page URL is invalid. Recovery:
+     *   `operations.discovery.get`.
+     * - `SEO_TARGET_NOT_FOUND`: The SEO target mapping was not found. Recovery:
+     *   `sites.seo.targets.create`.
+     * - `SEO_TARGET_READ_ONLY`: The target is read-only and cannot be changed. Recovery:
+     *   `repositories.get`.
+     * - `SEO_TARGET_REVALIDATION_UNAVAILABLE`: The repository source could not be revalidated; no change
+     *   was prepared. Recovery: `sites.seo.targets.get`.
+     * - `SEO_TARGET_SOURCE_NOT_ALLOWED`: The matched source is outside the connected repository editable
+     *   path policy. Recovery: `repositories.get`.
+     * - `SEO_TARGET_UNSUPPORTED`: The target does not have a supported SEO edit action. Recovery:
+     *   `operations.discovery.get`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoTargetsCreate({
+     *   connectionId: "repository-connection-1",
+     *   publicUrl: "https://example.com/crm-software",
+     *   candidates: [
+     *     {
+     *       publicUrl: "https://example.com/crm-software",
+     *       sourcePath: "content/crm-software.md",
+     *       contentType: "blog_article",
+     *       configFingerprint: "config-1",
+     *       supportedEditActions: [
+     *         "update_content"
+     *       ]
+     *     }
+     *   ]
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoTargetsCreate(input: SitesContractMap["sites.seo.targets.create"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.targets.create"]['output']>;
+    /**
+     * Get sites SEO target.
+     *
+     * Read a target mapping and revalidate its current repository base and configuration when
+     * possible. Price rule: cached reads cost zero; provider calls stay within the declared boundary
+     * and record billed cost.
+     *
+     * Operation `sites.seo.targets.get` (query, beta, contract v2).
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `SEO_TARGET_NOT_FOUND`: The target mapping was not found in the authenticated account. Recovery:
+     *   `sites.seo.targets.create`.
+     * - `SEO_TARGET_REVALIDATION_UNAVAILABLE`: The current repository source could not be read for
+     *   revalidation. Recovery: `sites.seo.targets.get`.
+     * - `SEO_TARGET_REFRESH_CONFLICT`: The saved target changed while it was being refreshed; resolve
+     *   the same URL again before retrying. Recovery: `sites.seo.targets.create`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoTargetsGet({
+     *   targetId: "12345678-1234-4234-8234-123456789ac3"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoTargetsGet(input: SitesContractMap["sites.seo.targets.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.targets.get"]['output']>;
+    /**
+     * Reconcile sites SEO target.
+     *
+     * Reads the linked website repository's file list once, matches each sitemap, Search Console or
+     * crawl page to its static Next.js or TanStack Start source, and saves a verified target for each
+     * unambiguous match. Pages already mapped are kept; dynamic routes and ambiguous sources are
+     * reported, never guessed.
+     *
+     * Operation `sites.seo.targets.reconcile` (mutation, beta, contract v3).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SEO_SITE_CONTEXT_NOT_FOUND`: The SEO site does not exist in this account. Recovery:
+     *   `sites.seo.siteContext.get`.
+     * - `SEO_SITE_REPOSITORY_NOT_LINKED`: The site has no linked website repository, so no page can be
+     *   mapped. Recovery: `sites.seo.siteContext.update`.
+     * - `SEO_REPOSITORY_CONNECTION_NOT_FOUND`: The linked repository connection is not active. Recovery:
+     *   `repositories.get`.
+     * - `SEO_REPOSITORY_CONNECTION_UNAVAILABLE`: Repository connections cannot be read in this
+     *   environment. Recovery: `operations.discovery.get`.
+     * - `SEO_REPOSITORY_CONNECTION_UNSUPPORTED`: The linked repository is not a website repository.
+     *   Recovery: `repositories.get`.
+     * - `SEO_REPOSITORY_CONNECTION_UNVERIFIED`: The linked repository is not verified. Recovery:
+     *   `repositories.get`.
+     * - `SEO_TARGET_READ_ONLY`: The linked repository is read-only. Recovery: `repositories.get`.
+     * - `SEO_TARGET_SOURCE_TREE_UNAVAILABLE`: The repository file list could not be read; retry later.
+     *   Recovery: `operations.discovery.get`.
+     * - `SEO_TARGET_SOURCE_NOT_ALLOWED`: A matched source file is outside the connected repository
+     *   editable path policy. Recovery: `repositories.get`.
+     *
+     * @example Map the pages of a site
+     * ```ts
+     * await moreflow.sites.seoTargetsReconcile({
+     *   seoSiteId: "22345678-1234-4234-8234-123456789abd"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoTargetsReconcile(input: SitesContractMap["sites.seo.targets.reconcile"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.targets.reconcile"]['output']>;
+    /**
+     * Create sites SEO website analysis.
+     *
+     * Read a website and suggest the search terms to track. Price rule: cached reads cost zero;
+     * provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.websiteAnalysis.create` (mutation, beta, contract v2).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SEO_WEBSITE_ANALYSIS_UNAVAILABLE`: Website fetch or metered generation is not configured.
+     *   Recovery: `operations.discovery.get`.
+     * - `SEO_WEBSITE_MISSING`: Neither the input nor saved site or company has a website. Recovery:
+     *   `sites.seo.siteContext.create`.
+     * - `SEO_WEBSITE_UNREACHABLE`: The safe page fetch rejects or cannot read the website. Recovery:
+     *   `sites.seo.siteContext.update`.
+     * - `SEO_WEBSITE_ANALYSIS_FAILED`: Generation fails or returns an invalid structured analysis.
+     *   Recovery: `sites.seo.websiteAnalysis.create`.
+     * - `AI_QUOTA_EXCEEDED`: The account cannot fund the metered analysis. Recovery:
+     *   `sites.seo.websiteAnalysis.create`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoWebsiteAnalysisCreate({
+     *   websiteUrl: "https://example.com"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoWebsiteAnalysisCreate(input?: SitesContractMap["sites.seo.websiteAnalysis.create"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.websiteAnalysis.create"]['output']>;
+    /**
+     * Get sites SEO website analysis.
+     *
+     * Read the newest saved website analysis. Price rule: cached reads cost zero; provider calls stay
+     * within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.websiteAnalysis.get` (query, beta, contract v2).
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `SEO_WEBSITE_ANALYSIS_NOT_FOUND`: No recent saved website analysis exists. Recovery:
+     *   `sites.seo.websiteAnalysis.create`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoWebsiteAnalysisGet({});
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoWebsiteAnalysisGet(input?: SitesContractMap["sites.seo.websiteAnalysis.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.websiteAnalysis.get"]['output']>;
+    /**
+     * Create sites SEO website change.
+     *
+     * Revalidate target freshness and connection policy, then delegate to the existing
+     * repository-change proposer. This operation never runs repository code itself. Price rule: cached
+     * reads cost zero; provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.websiteChanges.create` (mutation, beta, contract v3).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SEO_ARTICLE_REVISION_NOT_APPROVED`: The linked article revision is not the current approved
+     *   revision. Recovery: `sites.seo.articles.approve`.
+     * - `SEO_ARTICLE_REVISION_REQUIRED`: An article ID and its approved revision are required together.
+     *   Recovery: `operations.discovery.get`.
+     * - `SEO_BASELINE_REQUIRED`: Capture an immutable baseline for this page before preparing the
+     *   change. Recovery: `operations.discovery.get`.
+     * - `SEO_EDIT_AMBIGUOUS`: The approved source text must occur exactly once. Recovery:
+     *   `operations.discovery.get`.
+     * - `SEO_EDIT_EVIDENCE_REQUIRED`: The approved revision requires business facts and source evidence.
+     *   Recovery: `operations.discovery.get`.
+     * - `SEO_EDIT_FORBIDDEN_PATH`: Shared templates and configuration require explicit manual review.
+     *   Recovery: `operations.discovery.get`.
+     * - `SEO_EDIT_LINK_TARGET_REQUIRED`: The internal link must point to a verified existing page.
+     *   Recovery: `operations.discovery.get`.
+     * - `SEO_EDIT_NO_CHANGE`: The approved edit has no effect. Recovery: `operations.discovery.get`.
+     * - `SEO_EDIT_SCOPE_EXPANSION`: Headlines must contain literal text only. Recovery:
+     *   `operations.discovery.get`.
+     * - `SEO_EDIT_SEMANTIC_TARGET`: The exact reviewed text is not a static page headline. Recovery:
+     *   `operations.discovery.get`.
+     * - `SEO_EDIT_STALE_REVISION`: The repository base or exact source changed; review a fresh revision.
+     *   Recovery: `operations.discovery.get`.
+     * - `SEO_EDIT_TEXT_NOT_APPROVED`: The replacement must be the exact text from the approved revision.
+     *   Recovery: `operations.discovery.get`.
+     * - `SEO_EDIT_UNSUPPORTED_FORMAT`: Resolve a static Next.js page or Markdown/MDX document for this
+     *   edit. Recovery: `operations.discovery.get`.
+     * - `SEO_REPOSITORY_CONNECTION_NOT_FOUND`: Repository connection not found. Recovery:
+     *   `repositories.get`.
+     * - `SEO_REPOSITORY_CONNECTION_UNAVAILABLE`: The repository connection could not be verified; no SEO
+     *   target was created. Recovery: `operations.discovery.get`.
+     * - `SEO_REPOSITORY_CONNECTION_UNSUPPORTED`: Repository connection unsupported. Recovery:
+     *   `repositories.get`.
+     * - `SEO_REPOSITORY_CONNECTION_UNVERIFIED`: Repository connection unverified. Recovery:
+     *   `repositories.get`.
+     * - `SEO_TARGET_ACTION_UNSUPPORTED`: The exact target does not allow this SEO edit action. Recovery:
+     *   `operations.discovery.get`.
+     * - `SEO_TARGET_AMBIGUOUS`: The target mapping is ambiguous and requires human resolution. Recovery:
+     *   `operations.discovery.get`.
+     * - `SEO_TARGET_CONNECTION_MISMATCH`: The supplied repository connection does not match the target
+     *   mapping. Recovery: `operations.discovery.get`.
+     * - `SEO_TARGET_DYNAMIC_ROUTE`: Dynamic routes require explicit human resolution. Recovery:
+     *   `operations.discovery.get`.
+     * - `SEO_TARGET_NOT_FOUND`: The SEO target mapping was not found. Recovery:
+     *   `sites.seo.targets.create`.
+     * - `SEO_TARGET_READ_ONLY`: The target is read-only and cannot be changed. Recovery:
+     *   `repositories.get`.
+     * - `SEO_TARGET_REFRESH_CONFLICT`: The saved target changed while it was being refreshed. Resolve
+     *   the same URL again and review the current source before retrying. Recovery:
+     *   `sites.seo.targets.create`.
+     * - `SEO_TARGET_REVALIDATION_UNAVAILABLE`: The repository source could not be revalidated; no change
+     *   was prepared. Recovery: `sites.seo.targets.get`.
+     * - `SEO_TARGET_SCOPE_EXPANSION`: A website change may target only the resolved source path.
+     *   Recovery: `operations.discovery.get`.
+     * - `SEO_TARGET_SHARED_TEMPLATE`: This source serves multiple verified pages; review the shared
+     *   impact before editing. Recovery: `operations.discovery.get`.
+     * - `SEO_TARGET_SOURCE_NOT_ALLOWED`: The matched source is outside the connected repository editable
+     *   path policy. Recovery: `repositories.get`.
+     * - `SEO_TARGET_STALE_MAPPING`: The repository source path or authority changed. Resolve this same
+     *   public URL against the current repository, then update the action to the reviewed target before
+     *   retrying. Recovery: `sites.seo.targets.create`.
+     * - `SEO_TARGET_UNSUPPORTED`: The target does not have a supported SEO edit action. Recovery:
+     *   `operations.discovery.get`.
+     * - `SEO_WEBSITE_CHANGE_INVALID`: The repository change proposer returned an invalid safe result.
+     *   Recovery: `operations.discovery.get`.
+     * - `SEO_WEBSITE_CHANGE_UNAVAILABLE`: The repository change proposer is not configured. Recovery:
+     *   `operations.discovery.get`.
+     * - `SEO_WEBSITE_EDITING_REQUIRES_GITHUB`: Website changes need a GitHub repository in this test;
+     *   tracking and planning keep running. Recovery: `repositories.github.installLinks.create`.
+     * - `SEO_WEBSITE_EXECUTION_ROUTE_REQUIRED`: Website execution route required. Recovery:
+     *   `operations.discovery.get`.
+     *
+     * @example Typical request
+     * ```ts
+     * await moreflow.sites.seoWebsiteChangesCreate({
+     *   targetId: "12345678-1234-4234-8234-123456789ac3",
+     *   goal: "Improve the SEO content on the resolved page.",
+     *   targetPaths: [
+     *     "content/crm-software.md"
+     *   ],
+     *   requestPullRequest: true,
+     *   evidence: {}
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoWebsiteChangesCreate(input: SitesContractMap["sites.seo.websiteChanges.create"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.websiteChanges.create"]['output']>;
+    /**
+     * List sites SEO work activity.
+     *
+     * List the persisted Flow and manual activity trail of one SEO work loop, newest first.
+     * Executed-action evidence: sites.seo.work.evidence.list. Price rule: cached reads cost zero;
+     * provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.work.activity.list` (query, beta, contract v3).
+     * Cursor-paginated: `iterate("sites.seo.work.activity.list", input)` walks every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `SEO_WORK_UNAVAILABLE`: Durable work storage is not configured; retry after service recovery.
+     *   Recovery: `operations.discovery.get`.
+     * - `SEO_WORK_NOT_FOUND`: The work does not exist in the credential tenant. Recovery:
+     *   `sites.seo.work.list`.
+     * - `INVALID_CURSOR`: The cursor is malformed, expired, or was issued for a different query.
+     *   Recovery: `sites.seo.work.activity.list`.
+     *
+     * @example Read activity
+     * ```ts
+     * await moreflow.sites.seoWorkActivityList({
+     *   workId: "12345678-1234-4234-8234-123456789abd",
+     *   limit: 50
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoWorkActivityList(input: SitesContractMap["sites.seo.work.activity.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.work.activity.list"]['output']>;
+    /**
+     * Create sites SEO work.
+     *
+     * Start a manual or Flow-delegated SEO work loop with explicit scope, budget, evidence rules, and
+     * optional recurring Flow review. The result's schedule is the stored recurring review (weekDay 1
+     * = Monday) with its next run; describe that, not the requested arguments. Price rule: cached
+     * reads cost zero; provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.work.create` (mutation, beta, contract v4).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SEO_WORK_UNAVAILABLE`: Durable work storage is not configured; retry after service recovery.
+     *   Recovery: `operations.discovery.get`.
+     * - `SEO_WORK_SCHEDULE_REQUIRES_FLOW`: Recurring review requires delegated work. Recovery:
+     *   `operations.discovery.get`.
+     * - `SEO_FLOW_SCHEDULE_UNAVAILABLE`: No authenticated human or Flow scheduler can own the recurring
+     *   review. Recovery: `operations.discovery.get`.
+     * - `SEO_FLOW_SCHEDULE_FAILED`: Work was saved but recurring review setup failed. Recovery:
+     *   `sites.seo.work.get`.
+     *
+     * @example Delegate ongoing SEO
+     * ```ts
+     * await moreflow.sites.seoWorkCreate({
+     *   goal: "Improve organic visibility for our service pages",
+     *   control: "delegated",
+     *   constraints: {
+     *     maxMonthlyCostCents: 3000,
+     *     allowedOperationIds: []
+     *   },
+     *   scope: {
+     *     targetDomain: "example.com",
+     *     keywordIds: [],
+     *     promptIds: []
+     *   }
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoWorkCreate(input: SitesContractMap["sites.seo.work.create"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.work.create"]['output']>;
+    /**
+     * Create sites SEO work evidence.
+     *
+     * Record a bounded SEO action or measurement and reject improvement claims that lack an executed
+     * action and baseline/current measurements. Price rule: cached reads cost zero; provider calls
+     * stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.work.evidence.create` (mutation, beta, contract v4).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SEO_WORK_UNAVAILABLE`: Durable work storage is not configured; retry after service recovery.
+     *   Recovery: `operations.discovery.get`.
+     * - `SEO_WORK_NOT_FOUND`: The work does not exist in the credential tenant. Recovery:
+     *   `sites.seo.work.list`.
+     * - `SEO_WORK_MANUAL_CONTROL`: Flow cannot change manual or paused work. Recovery:
+     *   `sites.seo.work.get`.
+     * - `SEO_WORK_CONFLICT`: The revision or delegated authority changed. Recovery:
+     *   `sites.seo.work.get`.
+     * - `SEO_EVIDENCE_OPERATION_INVALID`: The evidence source is not an SEO operation. Recovery:
+     *   `operations.discovery.get`.
+     * - `SEO_EVIDENCE_INVALID`: The claimed outcome lacks executed work or comparable observations.
+     *   Recovery: `operations.discovery.get`.
+     *
+     * @example Record measurement
+     * ```ts
+     * await moreflow.sites.seoWorkEvidenceCreate({
+     *   workId: "12345678-1234-4234-8234-123456789abd",
+     *   expectedRevision: 1,
+     *   sourceOperationId: "sites.seo.domain.overview.get",
+     *   kind: "measurement",
+     *   executed: true,
+     *   claim: "unchanged",
+     *   summary: "Visibility baseline recorded.",
+     *   observations: [
+     *     {
+     *       metric: "organic_visibility",
+     *       baselineValue: 10,
+     *       currentValue: 10,
+     *       unit: "score"
+     *     }
+     *   ]
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoWorkEvidenceCreate(input: SitesContractMap["sites.seo.work.evidence.create"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.work.evidence.create"]['output']>;
+    /**
+     * List sites SEO work evidence.
+     *
+     * List the executed-action evidence of one SEO work loop, newest first. Price rule: cached reads
+     * cost zero; provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.work.evidence.list` (query, beta, contract v3).
+     * Cursor-paginated: `iterate("sites.seo.work.evidence.list", input)` walks every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `SEO_WORK_UNAVAILABLE`: Durable work storage is not configured; retry after service recovery.
+     *   Recovery: `operations.discovery.get`.
+     * - `SEO_WORK_NOT_FOUND`: The work does not exist in the credential tenant. Recovery:
+     *   `sites.seo.work.list`.
+     * - `INVALID_CURSOR`: The cursor is malformed, expired, or was issued for a different query.
+     *   Recovery: `sites.seo.work.evidence.list`.
+     *
+     * @example Read evidence
+     * ```ts
+     * await moreflow.sites.seoWorkEvidenceList({
+     *   workId: "12345678-1234-4234-8234-123456789abd",
+     *   limit: 50
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoWorkEvidenceList(input: SitesContractMap["sites.seo.work.evidence.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.work.evidence.list"]['output']>;
+    /**
+     * Get sites SEO work.
+     *
+     * Inspect the current SEO goal, authority, status, next action, stored Flow schedule (including
+     * its status and next run), activity, and evidence without changing autonomy. Describe the stored
+     * schedule in replies. Price rule: cached reads cost zero; provider calls stay within the declared
+     * boundary and record billed cost.
+     *
+     * Operation `sites.seo.work.get` (query, beta, contract v3).
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `SEO_WORK_UNAVAILABLE`: Durable work storage is not configured; retry after service recovery.
+     *   Recovery: `operations.discovery.get`.
+     * - `SEO_WORK_NOT_FOUND`: The work does not exist in the credential tenant. Recovery:
+     *   `sites.seo.work.list`.
+     *
+     * @example Inspect work
+     * ```ts
+     * await moreflow.sites.seoWorkGet({
+     *   workId: "12345678-1234-4234-8234-123456789abd"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoWorkGet(input: SitesContractMap["sites.seo.work.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.work.get"]['output']>;
+    /**
+     * List sites SEO work.
+     *
+     * List persisted SEO work loops and their current autonomy status so Flow and manual UI share the
+     * same state. Price rule: cached reads cost zero; provider calls stay within the declared boundary
+     * and record billed cost.
+     *
+     * Operation `sites.seo.work.list` (query, beta, contract v3).
+     * Cursor-paginated: `iterate("sites.seo.work.list", input)` walks every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `SEO_WORK_UNAVAILABLE`: Durable work storage is not configured; retry after service recovery.
+     *   Recovery: `operations.discovery.get`.
+     * - `INVALID_CURSOR`: The cursor is malformed, expired, or was issued for a different query.
+     *   Recovery: `sites.seo.work.list`.
+     *
+     * @example List active work
+     * ```ts
+     * await moreflow.sites.seoWorkList({
+     *   limit: 50
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoWorkList(input?: SitesContractMap["sites.seo.work.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.work.list"]['output']>;
+    /**
+     * Update sites SEO work.
+     *
+     * Explicitly steer, pause, resume, complete, redirect, block, or take over a persisted SEO work
+     * loop with revision checks; manual takeover pauses Flow scheduling. Price rule: cached reads cost
+     * zero; provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.work.update` (mutation, beta, contract v4).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SEO_WORK_UNAVAILABLE`: Durable work storage is not configured; retry after service recovery.
+     *   Recovery: `operations.discovery.get`.
+     * - `SEO_WORK_NOT_FOUND`: The work does not exist in the credential tenant. Recovery:
+     *   `sites.seo.work.list`.
+     * - `SEO_WORK_MANUAL_CONTROL`: Flow cannot change manual or paused work. Recovery:
+     *   `sites.seo.work.get`.
+     * - `SEO_WORK_CONFLICT`: The revision or delegated authority changed. Recovery:
+     *   `sites.seo.work.get`.
+     * - `SEO_FLOW_SCHEDULE_NOT_FOUND`: The linked recurring Flow review no longer exists. Recovery:
+     *   `sites.seo.work.get`.
+     *
+     * @example Pause Flow
+     * ```ts
+     * await moreflow.sites.seoWorkUpdate({
+     *   workId: "12345678-1234-4234-8234-123456789abd",
+     *   expectedRevision: 1,
+     *   status: "paused",
+     *   summary: "Pause while we review the site changes."
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoWorkUpdate(input: SitesContractMap["sites.seo.work.update"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.work.update"]['output']>;
+    /**
+     * List sites slots.
+     *
+     * Slots come from moreflow.slots.json at the site's app root, recorded by each deploy; the live
+     * production deployment's manifest is returned. Experiment content may only name these slot ids.
+     * kind says how the plain string value is meant: text copy, a link href, or an image media asset
+     * id.
+     *
+     * Operation `sites.slots.list` (query, beta, contract v1).
+     * Cursor-paginated: `iterate("sites.slots.list", input)` walks every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `SITE_NOT_FOUND`: The site does not exist in this account. Recovery: `sites.list`.
+     * - `INVALID_CURSOR`: The cursor is malformed, expired, or was issued for a different query.
+     *   Recovery: `sites.slots.list`.
+     *
+     * @example List slots
+     * ```ts
+     * await moreflow.sites.slotsList({
+     *   siteId: "52000000-0000-4000-8000-000000000301"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    slotsList(input: SitesContractMap["sites.slots.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.slots.list"]['output']>;
+    /**
+     * Update site.
+     *
+     * Linking checks that the analytics site belongs to the same account. Routing picks up the
+     * analytics key on the next deployment or publish; to turn analytics on or off at once (the site
+     * router injects the tracker), use sites.analytics.enable or sites.analytics.disable. Build
+     * settings apply from the next deployment; null returns a setting to detection.
+     *
+     * Operation `sites.update` (mutation, beta, contract v2).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SITE_NOT_FOUND`: The site does not exist in this account. Recovery: `sites.list`.
+     * - `SITE_ANALYTICS_SITE_NOT_FOUND`: The analytics site does not exist in this account. Recovery:
+     *   `analytics.properties.list`.
+     *
+     * @example Link analytics
+     * ```ts
+     * await moreflow.sites.update({
+     *   siteId: "52000000-0000-4000-8000-000000000301",
+     *   propertyId: "52000000-0000-4000-8000-000000000601"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    update(input: SitesContractMap["sites.update"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.update"]['output']>;
+    /**
+     * Delete sites variable.
+     *
+     * Deletes the secret from the production script in Cloudflare through the secrets broker, with a
+     * single-use delete grant this operation issues itself; production runs without it from then on.
+     * No value is needed or returned.
+     *
+     * Operation `sites.variables.delete` (mutation, beta, contract v2).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SITE_NOT_FOUND`: The site does not exist in this account. Recovery: `sites.list`.
+     * - `SITE_ENV_VAR_NOT_FOUND`: The production secrets have no secret with this name. Recovery:
+     *   `sites.variables.list`.
+     * - `SITE_HOSTING_NOT_CONFIGURED`: The Cloudflare site hosting variables are missing on this API.
+     *   Recovery: `sites.list`.
+     * - `SITE_HOSTING_PROVIDER_ERROR`: Cloudflare rejected or did not answer the request; retry the
+     *   operation. Recovery: `operations.discovery.get`.
+     *
+     * @example Remove secret
+     * ```ts
+     * await moreflow.sites.variablesDelete({
+     *   siteId: "52000000-0000-4000-8000-000000000301",
+     *   name: "STRIPE_SECRET_KEY"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    variablesDelete(input: SitesContractMap["sites.variables.delete"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.variables.delete"]['output']>;
+    /**
+     * Create sites variables grant.
+     *
+     * For a secret value, use this grant flow: no operation takes a secret value. It returns a grant
+     * and the broker request. Send the value yourself, in the body {"value":"..."}, with the returned
+     * method, url and headers, within one minute. The value never passes through moreflow: it is not
+     * sent to this API, stored or logged here. Set and delete apply to the production script of the
+     * site. Each grant works once. A set grant for a new name answers SITE_ENV_VAR_LIMIT_REACHED once
+     * the site has 100 secrets; delete one with sites.variables.delete first. A retry with the same
+     * idempotency key returns the same grant, which may already be used (the broker then answers
+     * GRANT_ALREADY_USED); use a new idempotency key for a new grant.
+     *
+     * Operation `sites.variables.grants.create` (mutation, beta, contract v2).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SITE_NOT_FOUND`: The site does not exist in this account. Recovery: `sites.list`.
+     * - `SITE_SECRETS_NOT_CONFIGURED`: The secret grant key and the secrets broker URL are not
+     *   configured on this API. Recovery: `sites.get`.
+     * - `SITE_ENV_VAR_LIMIT_REACHED`: A set grant for a new name while the site already has 100
+     *   production secrets; replacing an existing secret is always granted. Recovery:
+     *   `sites.variables.list`.
+     * - `SITE_HOSTING_NOT_CONFIGURED`: The Cloudflare site hosting variables are missing on this API.
+     *   Recovery: `sites.list`.
+     * - `SITE_HOSTING_PROVIDER_ERROR`: Cloudflare rejected or did not answer the request; retry the
+     *   operation. Recovery: `operations.discovery.get`.
+     *
+     * @example Grant a production secret
+     * ```ts
+     * await moreflow.sites.variablesGrantsCreate({
+     *   siteId: "52000000-0000-4000-8000-000000000301",
+     *   name: "STRIPE_SECRET_KEY",
+     *   action: "set"
+     * });
+     * ```
+     *
+     * @example Grant removal of a secret
+     * ```ts
+     * await moreflow.sites.variablesGrantsCreate({
+     *   siteId: "52000000-0000-4000-8000-000000000301",
+     *   name: "STRIPE_SECRET_KEY",
+     *   action: "delete"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    variablesGrantsCreate(input: SitesContractMap["sites.variables.grants.create"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.variables.grants.create"]['output']>;
+    /**
+     * List sites variables.
+     *
+     * Returns the names of the write-only production secrets, read from Cloudflare. Values can never
+     * be read back, and preview deployments run without these secrets. To set a value, call
+     * sites.variables.grants.create.
+     *
+     * Operation `sites.variables.list` (query, beta, contract v1).
+     * Cursor-paginated: `iterate("sites.variables.list", input)` walks every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `SITE_NOT_FOUND`: The site does not exist in this account. Recovery: `sites.list`.
+     * - `SITE_HOSTING_NOT_CONFIGURED`: The Cloudflare site hosting variables are missing on this API.
+     *   Recovery: `sites.list`.
+     * - `SITE_HOSTING_PROVIDER_ERROR`: Cloudflare rejected or did not answer the request; retry the
+     *   operation. Recovery: `operations.discovery.get`.
+     * - `INVALID_CURSOR`: The cursor is malformed, expired, or was issued for a different query.
+     *   Recovery: `sites.variables.list`.
+     *
+     * @example List secrets
+     * ```ts
+     * await moreflow.sites.variablesList({
+     *   siteId: "52000000-0000-4000-8000-000000000301"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    variablesList(input: SitesContractMap["sites.variables.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.variables.list"]['output']>;
+}
+/** The flat, module-prefixed methods `MoreflowApiClient` exposes for this module. */
+export interface SitesFlatMethods {
+    /**
+     * Disable sites analytics.
+     *
+     * Unlinks the analytics site and rewrites the routing of the live deployment, so the router no
+     * longer injects the tracker and no longer assigns the analytics site’s experiments or flags. The
+     * analytics site and its data stay; sites.analytics.enable links it again. Disabling a website
+     * without analytics only repeats the routing write.
+     *
+     * Operation `sites.analytics.disable` (mutation, beta, contract v2).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_NOT_FOUND`: The site does not exist in this account. Recovery: `sites.list`.
      * - `SITE_HOSTING_NOT_CONFIGURED`: The Cloudflare site hosting variables are missing on this API.
      *   Recovery: `sites.list`.
@@ -5184,6 +12783,8 @@ export interface SitesModuleClient {
      */
     sitesAnalyticsDisable(input: SitesContractMap["sites.analytics.disable"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.analytics.disable"]['output']>;
     /**
+     * Enable sites analytics.
+     *
      * Keeps a linked analytics site; otherwise links the active analytics site of the website’s
      * serving hostname (its custom domain, else the default production host) or creates one named
      * after the website. Then rewrites the routing of the live deployment, so the router injects the
@@ -5198,8 +12799,12 @@ export interface SitesModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_NOT_FOUND`: The site does not exist in this account. Recovery: `sites.list`.
      * - `SITE_ANALYTICS_NOT_CONFIGURED`: Website analytics is not wired on this API; an operator must
      *   configure it. Recovery: `sites.get`.
@@ -5224,22 +12829,26 @@ export interface SitesModuleClient {
      */
     sitesAnalyticsEnable(input: SitesContractMap["sites.analytics.enable"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.analytics.enable"]['output']>;
     /**
-     * Sites Audits Create.
+     * Create sites audit.
      *
      * Fetch a bounded set of public pages from a sitemap or URL list and report technical SEO and GEO
      * findings, including crawl access, canonicals, JSON-LD, llms.txt, entity statements, FAQ
      * coverage, AI bot directives, article authors, dates, and broken links. A run that exhausts its
      * time budget returns a partial report with truncated true and truncationReason deadline.
      *
-     * Operation `sites.audits.create` (mutation, beta, contract v1).
+     * Operation `sites.audits.create` (mutation, beta, contract v2).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `WEBSITE_AUDIT_INPUT_INVALID`: Neither sitemapUrl nor at least one URL in urls was provided.
      *   Recovery: `sites.audits.create`.
      * - `WEBSITE_AUDIT_SITEMAP_UNREACHABLE`: The provided sitemapUrl could not be fetched or was
@@ -5285,6 +12894,8 @@ export interface SitesModuleClient {
      */
     sitesAuditsCreate(input?: SitesContractMap["sites.audits.create"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.audits.create"]['output']>;
     /**
+     * Delete sites build variable.
+     *
      * Deletes the public build variable; the next build runs without it.
      *
      * Operation `sites.buildVariables.delete` (mutation, beta, contract v2).
@@ -5294,8 +12905,12 @@ export interface SitesModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_NOT_FOUND`: The site does not exist in this account. Recovery: `sites.list`.
      * - `SITE_BUILD_VARIABLE_NOT_FOUND`: The site has no public build variable with this name. Recovery:
      *   `sites.buildVariables.list`.
@@ -5312,6 +12927,8 @@ export interface SitesModuleClient {
      */
     sitesBuildVariablesDelete(input: SitesContractMap["sites.buildVariables.delete"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.buildVariables.delete"]['output']>;
     /**
+     * List sites build variables.
+     *
      * Returns name, plaintext value, target and timestamps of each public build variable. Values are
      * public: they are inlined into the browser bundle, so they are never secrets. Secrets are listed
      * by sites.variables.list instead.
@@ -5335,6 +12952,8 @@ export interface SitesModuleClient {
      */
     sitesBuildVariablesList(input: SitesContractMap["sites.buildVariables.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.buildVariables.list"]['output']>;
     /**
+     * Update sites build variable.
+     *
      * Creates or replaces one public build variable. The value is stored in plaintext and inlined into
      * the JavaScript bundle of the next build whose target matches; never store a secret here, use
      * sites.variables.grants.create (write-only production secrets) for secrets.
@@ -5346,8 +12965,12 @@ export interface SitesModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_NOT_FOUND`: The site does not exist in this account. Recovery: `sites.list`.
      * - `SITE_BUILD_VARIABLE_NAME_NOT_PUBLIC`: The name does not start with VITE_ or PUBLIC_; it may be
      *   a secret. Recovery: `sites.variables.grants.create`.
@@ -5377,6 +13000,8 @@ export interface SitesModuleClient {
      */
     sitesBuildVariablesUpdate(input: SitesContractMap["sites.buildVariables.update"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.buildVariables.update"]['output']>;
     /**
+     * Get sites capabilities.
+     *
      * Returns canManage, the hosted-site allowance (siteLimit), whether a site can be created now
      * (canCreateSite) and, when not, why (createSiteBlockedReason), the hosting state of the
      * subscription (hostingState, suspendsAt), domainsPerSiteLimit, migrationPreviewLimit,
@@ -5396,6 +13021,8 @@ export interface SitesModuleClient {
      */
     sitesCapabilitiesGet(input?: SitesContractMap["sites.capabilities.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.capabilities.get"]['output']>;
     /**
+     * Propose sites change.
+     *
      * This is how a person or agent asks for a change to the text or content of a hosted website.
      * Moreflow runs it as a metered AI repository change (normal account AI usage, billed apart from
      * hosting) on the site repository, limited to the target files: the text and content files under
@@ -5411,8 +13038,12 @@ export interface SitesModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_NOT_FOUND`: The site does not exist in this account. Recovery: `sites.list`.
      * - `SITE_CHANGE_PREVIEW_UNAVAILABLE`: The repository policy would not end the change as a pull
      *   request preview: pull requests are never opened, or changes push to the production branch.
@@ -5444,9 +13075,9 @@ export interface SitesModuleClient {
      * - `SEO_PUBLICATION_AUTHORITY_REQUIRED`: The exact revision, baseline or current user authority
      *   could not be validated. Recovery: `repositories.list`.
      * - `SEO_FULL_AUTONOMY_MARKER_FORBIDDEN`: A caller supplied evidence reserved for the trusted SEO
-     *   executor. Recovery: `operations.discovery.get`.
+     *   executor. Recovery: `sites.seo.overview.get`.
      * - `SEO_FULL_AUTONOMY_AUTHORITY_REQUIRED`: The trusted consent or its current publication authority
-     *   is invalid. Recovery: `operations.discovery.get`.
+     *   is invalid. Recovery: `sites.seo.overview.get`.
      * - `SEO_ARTIFACT_BINDING_INVALID`: The artifact evidence does not match persisted content and file
      *   writes. Recovery: `sites.seo.content.get`.
      * - `WEBSITE_TASK_ROUTE_UNAVAILABLE`: Account policy cannot supply a paid agent website route.
@@ -5481,6 +13112,8 @@ export interface SitesModuleClient {
      */
     sitesChangesPropose(input: SitesContractMap["sites.changes.propose"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.changes.propose"]['output']>;
     /**
+     * Create site.
+     *
      * Import step after repositories.github.list (reuse its connectionId) or repositories.connect
      * (purpose website, the repositories.github.inspection.get proposal). Refused with
      * SUBSCRIPTION_INACTIVE while the subscription is lapsed, and with SITE_LIMIT_REACHED once the
@@ -5501,8 +13134,12 @@ export interface SitesModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `REPOSITORY_CONNECTION_NOT_FOUND`: The repository connection does not exist or is disconnected.
      *   Recovery: `repositories.list`.
      * - `SITE_REPOSITORY_PURPOSE_MISMATCH`: The repository connection does not have purpose website.
@@ -5511,7 +13148,7 @@ export interface SitesModuleClient {
      *   taken. Recovery: `sites.get`.
      * - `SITE_LIMIT_REACHED`: The account hosts as many sites as its plan includes plus its extra sites
      *   (context.limit, context.current): buy an extra site (EUR 10 net/month) or choose a larger plan.
-     *   Recovery: `operations.discovery.get`.
+     *   Recovery: `billing.entitlements.get`.
      *
      * @example Import site
      * ```ts
@@ -5534,6 +13171,8 @@ export interface SitesModuleClient {
      */
     sitesCreate(input: SitesContractMap["sites.create"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.create"]['output']>;
     /**
+     * Delete site.
+     *
      * Irreversible. Detaches every domain and removes its routing, removes the default production host
      * and each deployment preview host, deletes each deployment worker script, then deletes the site
      * with its deployments, domains, server variables and build logs. Refused with
@@ -5549,8 +13188,12 @@ export interface SitesModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_NOT_FOUND`: The site does not exist in this account. Recovery: `sites.list`.
      * - `SITE_DEPLOYMENT_IN_PROGRESS`: A deployment is queued, building or uploading. Wait until it is
      *   ready or failed, then delete the site. Recovery: `sites.deployments.list`.
@@ -5570,35 +13213,8 @@ export interface SitesModuleClient {
      */
     sitesDelete(input: SitesContractMap["sites.delete"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.delete"]['output']>;
     /**
-     * Fork pull requests never build on their own: their preview stays queued with awaitingApproval
-     * true. Approving queues the build of exactly that commit; it runs without any site variables
-     * (runtime or build-time). A newer push to the pull request needs its own approval.
+     * Cancel sites deployment.
      *
-     * Operation `sites.deployments.approve` (mutation, beta, contract v2).
-     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
-     * set, and its retries reuse that key.
-     * Set `confirm: true` only after explicit user confirmation when a prior call returned
-     * `CONFIRMATION_REQUIRED`.
-     *
-     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `SITE_NOT_FOUND`: The site does not exist in this account. Recovery: `sites.list`.
-     * - `SITE_DEPLOYMENT_NOT_FOUND`: The deployment does not belong to this site. Recovery:
-     *   `sites.deployments.list`.
-     * - `SITE_DEPLOYMENT_NOT_AWAITING_APPROVAL`: The deployment is not a fork preview waiting for
-     *   approval (already approved, built or superseded). Recovery: `sites.deployments.get`.
-     *
-     * @example Approve fork preview
-     * ```ts
-     * await moreflow.sitesDeploymentsApprove({
-     *   siteId: "52000000-0000-4000-8000-000000000301",
-     *   deploymentId: "52000000-0000-4000-8000-000000000401"
-     * });
-     * ```
-     *
-     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
-     */
-    sitesDeploymentsApprove(input: SitesContractMap["sites.deployments.approve"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.deployments.approve"]['output']>;
-    /**
      * Cancels the build workflow, which stops the build sandbox and deletes the checkout, then marks
      * the deployment failed with cancelledAt and "Cancelled by <member>" as error. Only queued
      * (including awaiting approval), building and uploading deployments can be cancelled (see
@@ -5612,8 +13228,12 @@ export interface SitesModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_NOT_FOUND`: The site does not exist in this account. Recovery: `sites.list`.
      * - `SITE_DEPLOYMENT_NOT_FOUND`: The deployment does not belong to this site. Recovery:
      *   `sites.deployments.list`.
@@ -5635,6 +13255,8 @@ export interface SitesModuleClient {
      */
     sitesDeploymentsCancel(input: SitesContractMap["sites.deployments.cancel"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.deployments.cancel"]['output']>;
     /**
+     * Create sites deployment.
+     *
      * Records a queued deployment with its worker script name and starts the build pipeline when it is
      * available. Without commitSha it builds the current head of branch, read through the GitHub App
      * like the first deployment of sites.create; this is the deploy step after sites.create with
@@ -5653,8 +13275,12 @@ export interface SitesModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_NOT_FOUND`: The site does not exist in this account. Recovery: `sites.list`.
      *
      * @example Preview deployment
@@ -5702,6 +13328,8 @@ export interface SitesModuleClient {
      */
     sitesDeploymentsCreate(input: SitesContractMap["sites.deployments.create"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.deployments.create"]['output']>;
     /**
+     * Get sites deployment.
+     *
      * Poll this while a deployment builds; it reports status, error and preview URL.
      *
      * Operation `sites.deployments.get` (query, beta, contract v1).
@@ -5723,6 +13351,8 @@ export interface SitesModuleClient {
      */
     sitesDeploymentsGet(input: SitesContractMap["sites.deployments.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.deployments.get"]['output']>;
     /**
+     * List sites deployments.
+     *
      * Returns preview and production deployments with their siteId, status, preview URL, which one is
      * live, and the commit message (the pull request title for previews) and GitHub author from the
      * webhook that started them. Without siteId it returns the newest deployments across every site of
@@ -5754,6 +13384,8 @@ export interface SitesModuleClient {
      */
     sitesDeploymentsList(input?: SitesContractMap["sites.deployments.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.deployments.list"]['output']>;
     /**
+     * List sites deployments logs.
+     *
      * Step entries mark clone, install, build and upload starting, succeeding or failing; output
      * entries carry the sanitized command output. Page with cursor = nextCursor; while the deployment
      * runs, poll with the last nextCursor for new entries. nextCursor is null once the deployment is
@@ -5781,6 +13413,8 @@ export interface SitesModuleClient {
      */
     sitesDeploymentsLogsList(input: SitesContractMap["sites.deployments.logs.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.deployments.logs.list"]['output']>;
     /**
+     * Publish sites deployment.
+     *
      * Promotes the deployment onto the site's stable production script (its retained build, with the
      * current server variables kept there), rewrites the routing config of every site domain to it,
      * then moves the production pointer. Server variables are never rebuilt into a script, so a
@@ -5796,8 +13430,12 @@ export interface SitesModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_NOT_FOUND`: The site does not exist in this account. Recovery: `sites.list`.
      * - `SITE_DEPLOYMENT_NOT_FOUND`: The deployment does not belong to this site. Recovery:
      *   `sites.deployments.list`.
@@ -5821,6 +13459,8 @@ export interface SitesModuleClient {
      */
     sitesDeploymentsPublish(input: SitesContractMap["sites.deployments.publish"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.deployments.publish"]['output']>;
     /**
+     * Rollback sites deployment.
+     *
      * One operation: without a deploymentId it returns to the previously live deployment whose worker
      * script is still uploaded. The restored build runs with the current server variables (they live
      * on the stable production script and are kept across promotions). Deployments outside the
@@ -5834,8 +13474,12 @@ export interface SitesModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_NOT_FOUND`: The site does not exist in this account. Recovery: `sites.list`.
      * - `SITE_DEPLOYMENT_NOT_FOUND`: The deployment does not belong to this site. Recovery:
      *   `sites.deployments.list`.
@@ -5860,6 +13504,8 @@ export interface SitesModuleClient {
      */
     sitesDeploymentsRollback(input: SitesContractMap["sites.deployments.rollback"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.deployments.rollback"]['output']>;
     /**
+     * Create sites domain.
+     *
      * The given hostname becomes primary. A root domain must be a zone in moreflow DNS (no CNAME at
      * the apex): the routing worker is attached to it and to www, which answers 308 to the root. A,
      * AAAA or CNAME records already on those hosts answer CONFIRMATION_REQUIRED (reason
@@ -5876,6 +13522,8 @@ export interface SitesModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_NOT_FOUND`: The site does not exist in this account. Recovery: `sites.list`.
      * - `SITE_DOMAIN_INVALID`: The hostname is not a valid domain name. Recovery:
      *   `sites.domains.create`.
@@ -5890,8 +13538,10 @@ export interface SitesModuleClient {
      *   Recovery: `domains.dns.zones.import`.
      * - `SITE_DOMAIN_ZONE_NOT_ACTIVE`: The zone exists but its nameservers do not point to moreflow yet.
      *   Recovery: `domains.dns.zones.import`.
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Reason
-     *   SITE_DOMAIN_DNS_RECORDS_EXIST: A, AAAA or CNAME records on the hostname or its root/www
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Reason SITE_DOMAIN_DNS_RECORDS_EXIST: A, AAAA or CNAME records on the hostname or its root/www
      *   counterpart point elsewhere (details.records); repeat with replaceDnsRecords: true after the
      *   person confirmed. Recovery: `sites.domains.create`.
      * - `SITE_HOSTING_NOT_CONFIGURED`: The Cloudflare site hosting variables are missing on this API.
@@ -5919,6 +13569,8 @@ export interface SitesModuleClient {
      */
     sitesDomainsCreate(input: SitesContractMap["sites.domains.create"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.domains.create"]['output']>;
     /**
+     * Delete sites domain.
+     *
      * Detaches the routing worker or deletes the custom hostname, restores the DNS records
      * sites.domains.create replaced (replaceDnsRecords), removes the routing config and deletes the
      * domain. Other DNS records in moreflow DNS are left unchanged.
@@ -5930,8 +13582,12 @@ export interface SitesModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_NOT_FOUND`: The site does not exist in this account. Recovery: `sites.list`.
      * - `SITE_DOMAIN_NOT_FOUND`: The domain does not belong to this site. Recovery:
      *   `sites.domains.list`.
@@ -5952,6 +13608,8 @@ export interface SitesModuleClient {
      */
     sitesDomainsDelete(input: SitesContractMap["sites.domains.delete"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.domains.delete"]['output']>;
     /**
+     * List sites domains.
+     *
      * Returns each domain with its site, mode, status and the DNS records still to create. Without
      * siteId it lists the domains of every site in the account, for example to show which website each
      * domain serves.
@@ -5980,6 +13638,8 @@ export interface SitesModuleClient {
      */
     sitesDomainsList(input?: SitesContractMap["sites.domains.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.domains.list"]['output']>;
     /**
+     * Update sites domain.
+     *
      * Swaps the primary hostname with its root/www counterpart from redirectHostnames and rewrites the
      * routing config: the primary serves the live deployment, the counterpart answers 308 to it.
      * Passing the current primary re-applies the routing.
@@ -5991,8 +13651,12 @@ export interface SitesModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_NOT_FOUND`: The site does not exist in this account. Recovery: `sites.list`.
      * - `SITE_DOMAIN_NOT_FOUND`: The domain does not belong to this site. Recovery:
      *   `sites.domains.list`.
@@ -6018,6 +13682,8 @@ export interface SitesModuleClient {
      */
     sitesDomainsUpdate(input: SitesContractMap["sites.domains.update"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.domains.update"]['output']>;
     /**
+     * Verify sites domain.
+     *
      * Polls Cloudflare and stores the current status, the records still to create and any validation
      * errors.
      *
@@ -6028,8 +13694,12 @@ export interface SitesModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_NOT_FOUND`: The site does not exist in this account. Recovery: `sites.list`.
      * - `SITE_DOMAIN_NOT_FOUND`: The domain does not belong to this site. Recovery:
      *   `sites.domains.list`.
@@ -6050,6 +13720,8 @@ export interface SitesModuleClient {
      */
     sitesDomainsVerify(input: SitesContractMap["sites.domains.verify"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.domains.verify"]['output']>;
     /**
+     * Get site.
+     *
      * Returns the site with its repository connection, production branch and live deployment.
      *
      * Operation `sites.get` (query, beta, contract v1).
@@ -6068,6 +13740,8 @@ export interface SitesModuleClient {
      */
     sitesGet(input: SitesContractMap["sites.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.get"]['output']>;
     /**
+     * List sites.
+     *
      * Returns the sites with their production pointer, repository (owner/repo) and most recent
      * deployment. The manage capability, the hosted-site allowance and the hosting state:
      * sites.capabilities.get.
@@ -6088,6 +13762,8 @@ export interface SitesModuleClient {
      */
     sitesList(input?: SitesContractMap["sites.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.list"]['output']>;
     /**
+     * List sites logs.
+     *
      * Every request to the site’s production hosts and deployment URLs from the last 7 days: method,
      * host, path, status, duration, country, Cloudflare colo, cache status, the deployment that served
      * it and its console output and exceptions. Filter by time window, environment, status class or
@@ -6139,6 +13815,8 @@ export interface SitesModuleClient {
      */
     sitesLogsList(input: SitesContractMap["sites.logs.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.logs.list"]['output']>;
     /**
+     * Create sites migrations build.
+     *
      * Writes the plan into the repository as site_migration lane coding-agent sessions over the
      * website starter: content/*.ts with the source text word for word, src/styles/tokens.css, the
      * redirect map, the page list behind sitemap and llms.txt, and the routes and sections. npm run
@@ -6151,15 +13829,19 @@ export interface SitesModuleClient {
      * sites.migrations.builds.get; the ready preview URL also appears on sites.migrations.get. A build
      * already queued or running is returned instead of a second one.
      *
-     * Operation `sites.migrations.builds.create` (mutation, beta, contract v3).
+     * Operation `sites.migrations.builds.create` (mutation, beta, contract v4).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_MIGRATION_NOT_FOUND`: No website migration with this id exists in the account (it was
      *   deleted, or expired unverified). Recovery: `sites.migrations.list`.
      * - `SITE_MIGRATION_OWNERSHIP_UNVERIFIED`: Ownership of the source website is not verified yet;
@@ -6167,7 +13849,7 @@ export interface SitesModuleClient {
      *   Recovery: `sites.migrations.ownership.verify`.
      * - `SITE_MIGRATION_CREDITS_INSUFFICIENT`: The AI usage balance is below the low estimate, or cannot
      *   hold the confirmed maxChargeMicroCents. Nothing is charged; top up the wallet and repeat the
-     *   call. Recovery: `operations.discovery.get`.
+     *   call. Recovery: `billing.wallet.get`.
      * - `SITE_MIGRATION_STAGING_NOT_CONFIGURED`: Operator action: website migration staging storage (R2
      *   object storage) is not configured on this environment, so no migration preview can be built. The
      *   migration itself is kept. Recovery: `sites.migrations.get`.
@@ -6206,12 +13888,14 @@ export interface SitesModuleClient {
      */
     sitesMigrationsBuildsCreate(input: SitesContractMap["sites.migrations.builds.create"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.migrations.builds.create"]['output']>;
     /**
+     * Get sites migrations build.
+     *
      * Returns the build with its status. Once succeeded, result carries the preview URL, why the build
      * stopped, each agent session (repository change, gates, parity), the last parity verdict per URL
      * (Keep as is), the moreflow forms created (full) and what was charged. A failed build carries
      * error {code, message}.
      *
-     * Operation `sites.migrations.builds.get` (query, beta, contract v2).
+     * Operation `sites.migrations.builds.get` (query, beta, contract v3).
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
      * - `SITE_MIGRATION_BUILD_NOT_FOUND`: No build with this id exists on the migration. Recovery:
@@ -6229,6 +13913,8 @@ export interface SitesModuleClient {
      */
     sitesMigrationsBuildsGet(input: SitesContractMap["sites.migrations.builds.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.migrations.builds.get"]['output']>;
     /**
+     * Cancel sites migration.
+     *
      * Cancels the migration sequence started by sites.migrations.start or sites.migrations.create
      * (start preview) and the crawl or build it waits on, and returns once they have stopped, so a
      * start right after is safe. The current stage is recorded as failed with
@@ -6240,6 +13926,8 @@ export interface SitesModuleClient {
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_MIGRATION_NOT_FOUND`: No website migration with this id exists in the account (it was
      *   deleted, or expired unverified). Recovery: `sites.migrations.list`.
      * - `SITE_MIGRATION_WORKFLOW_NOT_CONFIGURED`: This runtime has no migration worker (Temporal) wired;
@@ -6256,6 +13944,8 @@ export interface SitesModuleClient {
      */
     sitesMigrationsCancel(input: SitesContractMap["sites.migrations.cancel"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.migrations.cancel"]['output']>;
     /**
+     * Create sites migrations crawl.
+     *
      * key_pages: the home page and the main navigation pages, at most 10, allowed before ownership is
      * verified. full: every sitemap URL, linked page and WordPress post, at most 500; needs verified
      * ownership. Each page yields its text structure, images with sizes, meta, canonical, structured
@@ -6270,6 +13960,8 @@ export interface SitesModuleClient {
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_MIGRATION_NOT_FOUND`: No website migration with this id exists in the account (it was
      *   deleted, or expired unverified). Recovery: `sites.migrations.list`.
      * - `SITE_MIGRATION_OWNERSHIP_UNVERIFIED`: Ownership of the source website is not verified yet;
@@ -6304,6 +13996,8 @@ export interface SitesModuleClient {
      */
     sitesMigrationsCrawlsCreate(input: SitesContractMap["sites.migrations.crawls.create"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.migrations.crawls.create"]['output']>;
     /**
+     * Get sites migrations crawl.
+     *
      * Returns the crawl with its status. Once succeeded, result lists every page (status, title,
      * counts, forms, booking, plugins, screenshot keys, artefact key), the paths skipped by robots.txt
      * or the page cap, fonts with license class, flagged items and, for a reference crawl, its style
@@ -6327,6 +14021,8 @@ export interface SitesModuleClient {
      */
     sitesMigrationsCrawlsGet(input: SitesContractMap["sites.migrations.crawls.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.migrations.crawls.get"]['output']>;
     /**
+     * Create sites migration.
+     *
      * Validates sourceUrl (and referenceUrl for match_style) as a public HTTPS website and stores its
      * canonical form with the mode and a fresh ownership challenge token (ownership.token) for the DNS
      * TXT record _moreflow-verification.<host>, the meta tag moreflow-site-verification or
@@ -6341,8 +14037,12 @@ export interface SitesModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_MIGRATION_URL_INVALID`: sourceUrl or referenceUrl (context.field) is not a website address
      *   (a domain such as example.com, or an http(s):// URL) without credentials; bare domains and
      *   http:// are read as https://. Recovery: `sites.migrations.create`.
@@ -6382,6 +14082,8 @@ export interface SitesModuleClient {
      */
     sitesMigrationsCreate(input: SitesContractMap["sites.migrations.create"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.migrations.create"]['output']>;
     /**
+     * Delete sites migration.
+     *
      * Irreversible. Removes the staging repository, its preview scripts and routing and the crawl
      * artefacts, then the migration. A failure removing them keeps the migration
      * (SITE_MIGRATION_RESOURCES_UNAVAILABLE); repeat the call to resume. The same cleanup runs when an
@@ -6394,8 +14096,12 @@ export interface SitesModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_MIGRATION_NOT_FOUND`: No website migration with this id exists in the account (it was
      *   deleted, or expired unverified). Recovery: `sites.migrations.list`.
      * - `SITE_MIGRATION_RESOURCES_UNAVAILABLE`: The staging repository, preview or crawl artefacts could
@@ -6413,6 +14119,8 @@ export interface SitesModuleClient {
      */
     sitesMigrationsDelete(input: SitesContractMap["sites.migrations.delete"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.migrations.delete"]['output']>;
     /**
+     * Estimate sites migration.
+     *
      * Pricing is AI usage only. Quotes the expected plan and build tokens per page and mode at catalog
      * prices; keep includes one to three parity iterations per page, so it costs more than modernize
      * for the same pages. With a migrationId it prices the pages of the latest succeeded crawl and
@@ -6434,7 +14142,7 @@ export interface SitesModuleClient {
      *   deleted, or expired unverified). Recovery: `sites.migrations.list`.
      * - `SITE_MIGRATION_CREDITS_INSUFFICIENT`: The AI usage balance is below the low estimate, or cannot
      *   hold the confirmed maxChargeMicroCents. Nothing is charged; top up the wallet and repeat the
-     *   call. Recovery: `operations.discovery.get`.
+     *   call. Recovery: `billing.wallet.get`.
      *
      * @example Estimate a preview
      * ```ts
@@ -6459,6 +14167,8 @@ export interface SitesModuleClient {
      */
     sitesMigrationsEstimate(input: SitesContractMap["sites.migrations.estimate"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.migrations.estimate"]['output']>;
     /**
+     * Get sites migration.
+     *
      * Returns the migration with its stage and stage status, the ownership challenge and state, the
      * staging connection, the preview URL, when it expires unverified, and the newest preview and full
      * build (id, status) for sites.migrations.builds.get.
@@ -6480,6 +14190,8 @@ export interface SitesModuleClient {
      */
     sitesMigrationsGet(input: SitesContractMap["sites.migrations.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.migrations.get"]['output']>;
     /**
+     * Run sites migrations hand over.
+     *
      * Needs verified ownership and a ready staging preview. Runs the steps in order and records its
      * progress on the migration (handOver.state, nextStep, lastError): repositories.github.create with
      * the migration (the staging tree becomes the first commit), repositories.github.inspection.get
@@ -6500,8 +14212,12 @@ export interface SitesModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_MIGRATION_NOT_FOUND`: No website migration with this id exists in the account (it was
      *   deleted, or expired unverified). Recovery: `sites.migrations.list`.
      * - `SITE_MIGRATION_OWNERSHIP_UNVERIFIED`: Ownership of the source website is not verified yet;
@@ -6551,6 +14267,8 @@ export interface SitesModuleClient {
      */
     sitesMigrationsHandOverRun(input: SitesContractMap["sites.migrations.handOver.run"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.migrations.handOver.run"]['output']>;
     /**
+     * List sites migrations.
+     *
      * Returns the migrations, newest first. The unverified preview cap and how much of it is used:
      * sites.capabilities.get.
      *
@@ -6570,6 +14288,8 @@ export interface SitesModuleClient {
      */
     sitesMigrationsList(input?: SitesContractMap["sites.migrations.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.migrations.list"]['output']>;
     /**
+     * Verify sites migrations ownership.
+     *
      * Checks one method, or all of them in the order dns_txt, meta_tag, well_known_file, against the
      * registrable host of sourceUrl (www and apex count as the same site). The first match marks the
      * migration verified with that method and time, which unlocks the full crawl, hand-over and
@@ -6581,6 +14301,8 @@ export interface SitesModuleClient {
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_MIGRATION_NOT_FOUND`: No website migration with this id exists in the account (it was
      *   deleted, or expired unverified). Recovery: `sites.migrations.list`.
      * - `SITE_MIGRATION_OWNERSHIP_NOT_FOUND`: No checked proof matched (context.checks). The message
@@ -6599,6 +14321,8 @@ export interface SitesModuleClient {
      */
     sitesMigrationsOwnershipVerify(input: SitesContractMap["sites.migrations.ownership.verify"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.migrations.ownership.verify"]['output']>;
     /**
+     * Generate sites migrations plan.
+     *
      * Plans from the latest succeeded source crawl (and, for Match a style, the reference crawl, whose
      * captures are deleted once the plan exists). The model chooses sections and design tokens only.
      * Rules checked by moreflow on every plan: the text of each page is the crawl's, word for word
@@ -6615,6 +14339,8 @@ export interface SitesModuleClient {
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_MIGRATION_NOT_FOUND`: No website migration with this id exists in the account (it was
      *   deleted, or expired unverified). Recovery: `sites.migrations.list`.
      * - `SITE_MIGRATION_CRAWL_NOT_FOUND`: No crawl with this id exists for the migration (it was deleted
@@ -6625,7 +14351,7 @@ export interface SitesModuleClient {
      *   the reference site. Recovery: `sites.migrations.crawls.create`.
      * - `SITE_MIGRATION_CREDITS_INSUFFICIENT`: The AI usage balance is below the low estimate, or cannot
      *   hold the confirmed maxChargeMicroCents. Nothing is charged; top up the wallet and repeat the
-     *   call. Recovery: `operations.discovery.get`.
+     *   call. Recovery: `billing.wallet.get`.
      * - `SITE_MIGRATION_PLAN_NOT_CONFIGURED`: This runtime has no plan model or artefact storage.
      *   Recovery: `operations.discovery.get`.
      * - `SITE_MIGRATION_PLAN_MODEL_FAILED`: The model call failed; measured usage was charged. Retry.
@@ -6646,6 +14372,8 @@ export interface SitesModuleClient {
      */
     sitesMigrationsPlansGenerate(input: SitesContractMap["sites.migrations.plans.generate"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.migrations.plans.generate"]['output']>;
     /**
+     * Get sites migrations plan.
+     *
      * Returns the stored plan of the migration for the scope (key_pages by default) with its revision;
      * pass the revision to plans.update.
      *
@@ -6666,6 +14394,8 @@ export interface SitesModuleClient {
      */
     sitesMigrationsPlansGet(input: SitesContractMap["sites.migrations.plans.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.migrations.plans.get"]['output']>;
     /**
+     * Update sites migrations plan.
+     *
      * Applies page changes (included, route, content sections) and optionally replaces the redirects;
      * routes, URL map and content files follow. Text, images, forms, booking and link-outs stay as the
      * crawl gave them. Rules checked by moreflow on every plan: the text of each page is the crawl's,
@@ -6681,6 +14411,8 @@ export interface SitesModuleClient {
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_MIGRATION_NOT_FOUND`: No website migration with this id exists in the account (it was
      *   deleted, or expired unverified). Recovery: `sites.migrations.list`.
      * - `SITE_MIGRATION_PLAN_NOT_FOUND`: No plan exists for the migration and scope yet. Recovery:
@@ -6709,6 +14441,8 @@ export interface SitesModuleClient {
      */
     sitesMigrationsPlansUpdate(input: SitesContractMap["sites.migrations.plans.update"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.migrations.plans.update"]['output']>;
     /**
+     * Publish sites migration.
+     *
      * The customer presses Go live after verification and parity. One publish of a migration runs at a
      * time (SITE_MIGRATION_PUBLISH_IN_PROGRESS). Gates, each a navigational error: verified ownership
      * (sites.migrations.ownership.verify), the hand-over to a site on your own repository
@@ -6716,32 +14450,39 @@ export interface SitesModuleClient {
      * succeeded full build of the current plan with its ready preview
      * (sites.migrations.builds.create), and the parity report the full sequence recorded for exactly
      * that build (SITE_MIGRATION_PARITY_REQUIRED while it is running or newer than the last check;
-     * SITE_MIGRATION_PARITY_FAILED or SITE_MIGRATION_VISUAL_PARITY_FAILED when it failed). Parity is
-     * never run inside this call. Then the source host is checked without writing anything: its mode,
-     * an active zone in moreflow DNS for a root domain (SITE_DOMAIN_ZONE_NOT_FOUND:
-     * domains.dns.zones.import), the address records that need confirmation (CONFIRMATION_REQUIRED:
-     * repeat with replaceDnsRecords) and whether another site serves it; a refusal leaves the
-     * production branch and the live site untouched. Only then it lands the built commit on the
-     * production branch of the site through the GitHub App (a fast-forward, or a merge commit when the
-     * branch only gained commits without file changes; changes of yours the build does not contain are
-     * never overwritten: SITE_MIGRATION_PUBLISH_BUILD_REQUIRED with reason
-     * SITE_MIGRATION_PRODUCTION_BRANCH_DIVERGED asks for a new build, which starts from the production
-     * branch) and deploys that commit to production (the 301s ship in public/_redirects and were just
-     * checked), attaches the source host through sites.domains.create and returns the exact DNS
-     * records. Production for a migration happens only here; builds deploy previews. Repeat it safely,
-     * also after a failed deployment, DNS or 404 watch: nothing is built or attached twice and the
-     * watch restarts. Afterwards the baseline SEO audit runs on its own after the production deploy,
-     * and once DNS points to the site parity runs again on the live host and 404s on the old URLs are
-     * reported on the migration for 14 days (stage publish: pending, running, succeeded or failed with
+     * SITE_MIGRATION_PARITY_FAILED or SITE_MIGRATION_VISUAL_PARITY_FAILED when it failed), and in Keep
+     * as is a signed-in person's confirmation of the side-by-side review of that build in the moreflow
+     * web app (SITE_MIGRATION_PARITY_FAILED with reason SITE_MIGRATION_REVIEW_REQUIRED). Parity is
+     * never run inside this call. The host is the source host unless hostname names another; the
+     * default production host of the site (productionUrl of sites.get) needs no domain or DNS, so a
+     * migration can go live there before the domain of the old site moves. Then the host is checked
+     * without writing anything: its mode, an active zone in moreflow DNS for a root domain
+     * (SITE_DOMAIN_ZONE_NOT_FOUND: domains.dns.zones.import), the address records that need
+     * confirmation (CONFIRMATION_REQUIRED: repeat with replaceDnsRecords) and whether another site
+     * serves it; a refusal leaves the production branch and the live site untouched. Only then it
+     * lands the built commit on the production branch of the site through the GitHub App (a
+     * fast-forward, or a merge commit when the branch only gained commits without file changes;
+     * changes of yours the build does not contain are never overwritten:
+     * SITE_MIGRATION_PUBLISH_BUILD_REQUIRED with reason SITE_MIGRATION_PRODUCTION_BRANCH_DIVERGED asks
+     * for a new build, which starts from the production branch) and deploys that commit to production
+     * (the 301s ship in public/_redirects and were just checked), attaches the host through
+     * sites.domains.create (not for the default production host) and returns the exact DNS records.
+     * Production for a migration happens only here; builds deploy previews. Repeat it safely, also
+     * after a failed deployment, DNS or 404 watch: nothing is built or attached twice and the watch
+     * restarts. Afterwards the baseline SEO audit runs on its own after the production deploy, and
+     * once the host serves the site parity runs again on it and 404s on the old URLs are reported on
+     * the migration for 14 days (stage publish: pending, running, succeeded or failed with
      * stageError).
      *
-     * Operation `sites.migrations.publish` (mutation, beta, contract v2).
+     * Operation `sites.migrations.publish` (mutation, beta, contract v3).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_MIGRATION_NOT_FOUND`: No website migration with this id exists in the account (it was
      *   deleted, or expired unverified). Recovery: `sites.migrations.list`.
      * - `SITE_MIGRATION_OWNERSHIP_UNVERIFIED`: Ownership of the source website is not verified yet;
@@ -6761,10 +14502,13 @@ export interface SitesModuleClient {
      * - `SITE_MIGRATION_PARITY_FAILED`: The full sequence found the build different from the source site
      *   page by page, or a 301 of the URL map missing (the message and sites.parity.run list them);
      *   reason SITE_MIGRATION_PARITY_REQUIRED: no passed parity report covers the newest full build yet,
-     *   so the full phase has to run again. Recovery: `sites.parity.run`.
-     * - `SITE_MIGRATION_VISUAL_PARITY_FAILED`: Keep as is: the full sequence found the build not
-     *   visually identical to the source (sites.parity.visual.run); a new full build iterates on the
-     *   worst pages. Recovery: `sites.migrations.builds.create`.
+     *   so the full phase has to run again; reason SITE_MIGRATION_REVIEW_REQUIRED (Keep as is): the
+     *   build passed its page parity check, but no signed-in person has confirmed its side-by-side
+     *   review yet, which a person does in the moreflow web app ("Looks right, publish"). Recovery:
+     *   `sites.parity.run`.
+     * - `SITE_MIGRATION_VISUAL_PARITY_FAILED`: Keep as is: the full sequence found a page of the build
+     *   different from the source in content, layout or design (the message names the differences); a
+     *   new full build iterates on the worst pages. Recovery: `sites.migrations.builds.create`.
      * - `SITE_MIGRATION_PARITY_UNAVAILABLE`: The parity check (fetcher, or the browser worker for Keep
      *   as is) is not available on this API. Recovery: `sites.migrations.get`.
      * - `SITE_DEPLOYMENT_NOT_READY`: The production deployment could not be promoted
@@ -6781,9 +14525,11 @@ export interface SitesModuleClient {
      *   `sites.domains.list`.
      * - `SITE_DOMAIN_LIMIT_REACHED`: The site already has the maximum number of domains. Recovery:
      *   `sites.domains.delete`.
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Reason
-     *   SITE_DOMAIN_DNS_RECORDS_EXIST: address records on the source host point elsewhere; repeat with
-     *   replaceDnsRecords: true after the person confirmed. Recovery: `sites.migrations.publish`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Reason SITE_DOMAIN_DNS_RECORDS_EXIST: address records on the source host point elsewhere; repeat
+     *   with replaceDnsRecords: true after the person confirmed. Recovery: `sites.migrations.publish`.
      * - `SITE_HOSTING_NOT_CONFIGURED`: The Cloudflare site hosting variables are missing on this API.
      *   Recovery: `sites.list`.
      * - `SITE_HOSTING_PROVIDER_ERROR`: Cloudflare rejected or did not answer the request; retry the
@@ -6800,6 +14546,8 @@ export interface SitesModuleClient {
      */
     sitesMigrationsPublish(input: SitesContractMap["sites.migrations.publish"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.migrations.publish"]['output']>;
     /**
+     * Delete sites migrations staging.
+     *
      * Runs after sites.create with migrationId linked the migration to the customer site
      * (migration.siteId). Deletes the staging site (scripts, routing), the staging git bundles in
      * object storage and the moreflow_staging connection; the migration record, its crawls and plans
@@ -6814,8 +14562,12 @@ export interface SitesModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_MIGRATION_NOT_FOUND`: No website migration with this id exists in the account (it was
      *   deleted, or expired unverified). Recovery: `sites.migrations.list`.
      * - `SITE_MIGRATION_CUSTOMER_REPOSITORY_REQUIRED`: Staging is kept until the customer site exists:
@@ -6836,6 +14588,8 @@ export interface SitesModuleClient {
      */
     sitesMigrationsStagingDelete(input: SitesContractMap["sites.migrations.staging.delete"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.migrations.staging.delete"]['output']>;
     /**
+     * Start sites migration.
+     *
      * preview: crawl the key pages (and the reference style for match_style), generate the plan, build
      * the preview. full, after hand-over: crawl everything, plan, build into your repository, then
      * check parity with the live site (and visual parity for keep). Each step is the same operation
@@ -6855,8 +14609,12 @@ export interface SitesModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_MIGRATION_NOT_FOUND`: No website migration with this id exists in the account (it was
      *   deleted, or expired unverified). Recovery: `sites.migrations.list`.
      * - `SITE_MIGRATION_OWNERSHIP_UNVERIFIED`: Ownership of the source website is not verified yet;
@@ -6895,6 +14653,8 @@ export interface SitesModuleClient {
      */
     sitesMigrationsStart(input: SitesContractMap["sites.migrations.start"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.migrations.start"]['output']>;
     /**
+     * Run sites parity.
+     *
      * Fetches each URL (default: the reference sitemap) on both origins with GET only, at most two at
      * a time, and returns every check with both values. Candidate values have the candidate origin
      * replaced by the reference origin; JSON-LD is key-sorted. A run has a time budget and a window
@@ -6907,6 +14667,8 @@ export interface SitesModuleClient {
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_NOT_FOUND`: The site does not exist in this account. Recovery: `sites.list`.
      * - `SITE_PARITY_CANDIDATE_NOT_PREVIEW`: The candidate origin is not the preview URL of a deployment
      *   of the given site. Recovery: `sites.deployments.list`.
@@ -6934,6 +14696,8 @@ export interface SitesModuleClient {
      */
     sitesParityRun(input: SitesContractMap["sites.parity.run"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.parity.run"]['output']>;
     /**
+     * Run sites parity visual.
+     *
      * Loads each URL (default: the reference sitemap, the same list and windows as sites.parity.run)
      * on both origins in one isolated browser session on the browser worker, one page at a time, at
      * desktop 1440×900, mobile 390×844. Full-page screenshots up to 6000 px high are compared pixel by
@@ -6947,6 +14711,8 @@ export interface SitesModuleClient {
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_NOT_FOUND`: The site does not exist in this account. Recovery: `sites.list`.
      * - `SITE_PARITY_CANDIDATE_NOT_PREVIEW`: The candidate origin is not the preview URL of a deployment
      *   of the given site. Recovery: `sites.deployments.list`.
@@ -6992,6 +14758,8 @@ export interface SitesModuleClient {
      */
     sitesParityVisualRun(input: SitesContractMap["sites.parity.visual.run"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.parity.visual.run"]['output']>;
     /**
+     * Update sites previews protection.
+     *
      * Preview hosts (each deployment URL on the platform zone) are always noindex. Mode off lets
      * everyone in; sign_in sends visitors through moreflow sign-in and admits members of this account;
      * password asks for a shared password, stored only as a hash. Rewrites the routing of every ready
@@ -7004,8 +14772,12 @@ export interface SitesModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_NOT_FOUND`: The site does not exist in this account. Recovery: `sites.list`.
      * - `SITE_PREVIEW_PASSWORD_REQUIRED`: Mode password was chosen without a password and the site has
      *   none yet. Recovery: `sites.previews.protection.update`.
@@ -7054,7 +14826,7 @@ export interface SitesModuleClient {
      * backend rules that produce anomaly signals plus positive-pattern and non-branded highlights.
      * limit controls how many rows per dimension are read before the rules run. Nothing is changed.
      *
-     * Operation `sites.searchConsole.diagnosis.get` (query, beta, contract v2).
+     * Operation `sites.searchConsole.diagnosis.get` (query, beta, contract v3).
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
      * - `SEARCH_CONSOLE_CONNECTION_REQUIRED`: Google Search Console is not connected for this account.
@@ -7083,18 +14855,20 @@ export interface SitesModuleClient {
      */
     sitesSearchConsoleDiagnosisGet(input: SitesContractMap["sites.searchConsole.diagnosis.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.searchConsole.diagnosis.get"]['output']>;
     /**
-     * Search Console Indexing Requests Create.
+     * Create sites search console indexing request.
      *
      * Retained for compatibility. After checking account management access, returns
      * SEARCH_CONSOLE_INDEXING_API_DISABLED without resolving credentials, consuming quota, or
      * contacting Google. Use sites.searchConsole.sitemaps.list and sites.searchConsole.sitemaps.create
      * for page discovery.
      *
-     * Operation `sites.searchConsole.indexingRequests.create` (mutation, beta, contract v1).
+     * Operation `sites.searchConsole.indexingRequests.create` (mutation, beta, contract v2).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEARCH_CONSOLE_INDEXING_API_DISABLED`: Google Indexing API submissions are disabled; submit or
      *   inspect sitemaps instead. Recovery: `sites.searchConsole.sitemaps.list`.
      *
@@ -7116,7 +14890,7 @@ export interface SitesModuleClient {
      * to the tenant’s connected Google account. Requires a completed Search Console connection;
      * otherwise a connection-status recovery is suggested.
      *
-     * Operation `sites.searchConsole.list` (query, beta, contract v2).
+     * Operation `sites.searchConsole.list` (query, beta, contract v3).
      * Cursor-paginated: `iterate("sites.searchConsole.list", input)` walks every page.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
@@ -7153,7 +14927,7 @@ export interface SitesModuleClient {
      * cannot be combined with a query filter). searchType selects web, image, video, news, discover,
      * or google_news. Returns up to limit rows unpaginated plus a reusable artifact reference.
      *
-     * Operation `sites.searchConsole.performance.get` (query, beta, contract v2).
+     * Operation `sites.searchConsole.performance.get` (query, beta, contract v3).
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
      * - `SEARCH_CONSOLE_CONNECTION_REQUIRED`: Google Search Console is not connected for this account.
@@ -7192,21 +14966,25 @@ export interface SitesModuleClient {
      */
     sitesSearchConsolePerformanceGet(input: SitesContractMap["sites.searchConsole.performance.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.searchConsole.performance.get"]['output']>;
     /**
-     * Search Console Sitemaps Create.
+     * Create sites search console sitemap.
      *
      * Submits feedpath to the selected Google Search Console property. Existing connections with only
      * the read-only Search Console scope remain usable for reads, but must reconnect before this write
      * is allowed.
      *
-     * Operation `sites.searchConsole.sitemaps.create` (mutation, beta, contract v1).
+     * Operation `sites.searchConsole.sitemaps.create` (mutation, beta, contract v2).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEARCH_CONSOLE_CONNECTION_REQUIRED`: Google Search Console is not connected for this account.
      *   Recovery: `sites.searchConsole.connection.status.get`.
      * - `SEARCH_CONSOLE_REAUTHENTICATION_REQUIRED`: The Google Search Console OAuth connection expired
@@ -7241,7 +15019,7 @@ export interface SitesModuleClient {
      * sitemap path with its type, last submission and download times, whether it is pending, and its
      * error and warning counts. Requires a completed Search Console connection with a selected site.
      *
-     * Operation `sites.searchConsole.sitemaps.list` (query, beta, contract v2).
+     * Operation `sites.searchConsole.sitemaps.list` (query, beta, contract v3).
      * Cursor-paginated: `iterate("sites.searchConsole.sitemaps.list", input)` walks every page.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
@@ -7271,7 +15049,7 @@ export interface SitesModuleClient {
      */
     sitesSearchConsoleSitemapsList(input?: SitesContractMap["sites.searchConsole.sitemaps.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.searchConsole.sitemaps.list"]['output']>;
     /**
-     * Inspect Search Console URL.
+     * Inspect a Search Console URL.
      *
      * Calls the Search Console URL Inspection API for url, which must belong to the connected site,
      * and returns whether it is indexed (verdict PASS), its coverage state, the Google-selected and
@@ -7279,7 +15057,7 @@ export interface SitesModuleClient {
      * reference it. languageCode localizes the human-readable messages. Google Indexing API
      * submissions are disabled; use the sitemap operations for page discovery.
      *
-     * Operation `sites.searchConsole.urlInspection.get` (query, beta, contract v2).
+     * Operation `sites.searchConsole.urlInspection.get` (query, beta, contract v3).
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
      * - `SEARCH_CONSOLE_CONNECTION_REQUIRED`: Google Search Console is not connected for this account.
@@ -7309,6 +15087,8 @@ export interface SitesModuleClient {
      */
     sitesSearchConsoleUrlInspectionGet(input: SitesContractMap["sites.searchConsole.urlInspection.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.searchConsole.urlInspection.get"]['output']>;
     /**
+     * Create sites SEO action.
+     *
      * Manage a fenced SEO action from planning through trusted evidence. Price rule: cached reads cost
      * zero; provider calls stay within the declared boundary and record billed cost.
      *
@@ -7319,8 +15099,12 @@ export interface SitesModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_ACTION_IDEMPOTENCY_CONFLICT`: The idempotency key was used with different action input.
      *   Recovery: `operations.discovery.get`.
      * - `SEO_ACTION_OPERATION_INVALID`: The operation allowlist contains an unknown or disallowed
@@ -7347,6 +15131,8 @@ export interface SitesModuleClient {
      */
     sitesSeoActionsCreate(input: SitesContractMap["sites.seo.actions.create"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.actions.create"]['output']>;
     /**
+     * Execute sites SEO action.
+     *
      * Execute one approved SEO action through its typed executor. Price rule: cached reads cost zero;
      * provider calls stay within the declared boundary and record billed cost.
      *
@@ -7357,8 +15143,12 @@ export interface SitesModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_ACTION_NOT_FOUND`: The action id does not exist in the current tenant. Recovery:
      *   `operations.discovery.get`.
      * - `SEO_ACTION_REVIEW_REQUIRED`: The current action revision requires approval before execution.
@@ -7379,13 +15169,13 @@ export interface SitesModuleClient {
      * - `SEO_AUTOMATION_PAUSED`: A service or Flow tries to dispatch while site automation is paused.
      *   Recovery: `operations.discovery.get`.
      * - `SEO_FULL_AUTONOMY_APPROVAL_REVOKED`: The consent that approved this action is no longer valid.
-     *   Recovery: `operations.discovery.get`.
+     *   Recovery: `sites.seo.actions.get`.
      * - `SEO_ACTION_START_CONFLICT`: The action changes while starting or rechecking consent. Recovery:
      *   `operations.discovery.get`.
      * - `SEO_FULL_AUTONOMY_REVERT_PENDING`: A broken full-autonomy change must be reverted before new
-     *   work. Recovery: `operations.discovery.get`.
+     *   work. Recovery: `sites.seo.overview.get`.
      * - `SEO_IMPROVEMENT_BASELINE_REQUIRED`: The page improvement adapter cannot capture a valid
-     *   baseline. Recovery: `operations.discovery.get`.
+     *   baseline. Recovery: `sites.seo.actions.get`.
      * - `SEO_PLAN_REPOSITORY_REQUIRED`: The executor needs an active connected website repository.
      *   Recovery: `sites.seo.siteContext.update`.
      * - `SEO_ARTIFACT_BINDING_INVALID`: A file does not match the persisted artifact and approved path.
@@ -7399,7 +15189,7 @@ export interface SitesModuleClient {
      * - `SEO_ACTION_TARGET_REQUIRED`: The executor needs an exact editable website page. Recovery:
      *   `sites.seo.targets.create`.
      * - `SEO_BASELINE_REQUIRED`: A structured page edit requires an immutable baseline. Recovery:
-     *   `operations.discovery.get`.
+     *   `sites.seo.actions.get`.
      * - `SEO_SEARCH_CONSOLE_PROPERTY_REQUIRED`: Index executors need the connected site Search Console
      *   property. Recovery: `sites.seo.siteContext.update`.
      * - `SEO_ACTION_ALREADY_TERMINAL`: A completed or cancelled action cannot start again. Recovery:
@@ -7418,6 +15208,8 @@ export interface SitesModuleClient {
      */
     sitesSeoActionsExecute(input: SitesContractMap["sites.seo.actions.execute"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.actions.execute"]['output']>;
     /**
+     * Get sites SEO action.
+     *
      * Manage a fenced SEO action from planning through trusted evidence. Price rule: cached reads cost
      * zero; provider calls stay within the declared boundary and record billed cost.
      *
@@ -7448,6 +15240,8 @@ export interface SitesModuleClient {
      */
     sitesSeoActionsGet(input: SitesContractMap["sites.seo.actions.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.actions.get"]['output']>;
     /**
+     * List sites SEO actions.
+     *
      * Manage a fenced SEO action from planning through trusted evidence. Price rule: cached reads cost
      * zero; provider calls stay within the declared boundary and record billed cost.
      *
@@ -7475,6 +15269,8 @@ export interface SitesModuleClient {
      */
     sitesSeoActionsList(input?: SitesContractMap["sites.seo.actions.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.actions.list"]['output']>;
     /**
+     * Reconcile sites SEO action.
+     *
      * Reconcile a repository-backed SEO action from its durable change state. Price rule: cached reads
      * cost zero; provider calls stay within the declared boundary and record billed cost.
      *
@@ -7485,8 +15281,12 @@ export interface SitesModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_RECONCILE_UNAVAILABLE`: Repository reconciliation is not configured. Recovery:
      *   `operations.discovery.get`.
      * - `SEO_ACTION_NOT_FOUND`: The action does not exist in the tenant. Recovery:
@@ -7512,6 +15312,8 @@ export interface SitesModuleClient {
      */
     sitesSeoActionsReconcile(input: SitesContractMap["sites.seo.actions.reconcile"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.actions.reconcile"]['output']>;
     /**
+     * Update sites SEO action.
+     *
      * Manage a fenced SEO action from planning through trusted evidence. Price rule: cached reads cost
      * zero; provider calls stay within the declared boundary and record billed cost.
      *
@@ -7522,8 +15324,12 @@ export interface SitesModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_ACTION_IDEMPOTENCY_CONFLICT`: The idempotency key was used with different action input.
      *   Recovery: `operations.discovery.get`.
      * - `SEO_ACTION_OPERATION_INVALID`: The operation allowlist contains an unknown or disallowed
@@ -7550,6 +15356,8 @@ export interface SitesModuleClient {
      */
     sitesSeoActionsUpdate(input: SitesContractMap["sites.seo.actions.update"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.actions.update"]['output']>;
     /**
+     * Generate sites SEO AI answer.
+     *
      * SEO managers only. Takes a tracked `promptId` (from sites.seo.ai.prompts.list) and the `pageUrl`
      * that should carry the answer, grounds the answer in the saved website profile and the page text,
      * and returns the answer with its JSON-LD. When the facts cannot support an answer it fails with
@@ -7562,8 +15370,12 @@ export interface SitesModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_AI_PROMPT_NOT_FOUND`: The tracked question does not exist or is no longer tracked.
      *   Recovery: `sites.seo.ai.prompts.list`.
      * - `SEO_SITE_CONTEXT_REQUIRED`: No website profile is saved for the account. Recovery:
@@ -7576,7 +15388,7 @@ export interface SitesModuleClient {
      * @example Generate a ready-to-paste FAQ answer and FAQPage JSON-LD for a tracked AI question from verified business facts. Paid model call; nothing is stored or published.
      * ```ts
      * await moreflow.sitesSeoAiAnswersGenerate({
-     *   promptId: "prompt_id",
+     *   promptId: "3f6d2a1e-8b4c-4e7a-9d15-6c2b8e0f4a71",
      *   pageUrl: "https://beispiel-coaching.de/page"
      * });
      * ```
@@ -7585,6 +15397,8 @@ export interface SitesModuleClient {
      */
     sitesSeoAiAnswersGenerate(input: SitesContractMap["sites.seo.ai.answers.generate"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.ai.answers.generate"]['output']>;
     /**
+     * Propose sites SEO AI answer.
+     *
      * SEO managers only. Takes a tracked `promptId`, diagnoses why current AI answers do not cite the
      * website, and creates an SEO action on the matched page (or the home page). Needs a saved website
      * domain and current answers: run sites.seo.ai.prompts.run first on SEO_AI_BASELINE_REQUIRED.
@@ -7597,8 +15411,12 @@ export interface SitesModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_AI_PROMPT_NOT_FOUND`: The tracked question does not exist or is no longer tracked.
      *   Recovery: `sites.seo.ai.prompts.list`.
      * - `SEO_SITE_CONTEXT_REQUIRED`: No website profile with a domain is saved for the account.
@@ -7615,7 +15433,7 @@ export interface SitesModuleClient {
      * @example Turn one tracked AI question the assistants answer without citing the website into the same action the autopilot plans: a repository change on a verified page, or a paste-ready answer to-do. Returns an open action for the question instead of creating a second one. No paid call.
      * ```ts
      * await moreflow.sitesSeoAiAnswersPropose({
-     *   promptId: "prompt_id"
+     *   promptId: "3f6d2a1e-8b4c-4e7a-9d15-6c2b8e0f4a71"
      * });
      * ```
      *
@@ -7623,6 +15441,8 @@ export interface SitesModuleClient {
      */
     sitesSeoAiAnswersPropose(input: SitesContractMap["sites.seo.ai.answers.propose"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.ai.answers.propose"]['output']>;
     /**
+     * Verify sites SEO AI answer.
+     *
      * SEO managers only. Fetches the handoff page of the answer action `actionId` and, when the answer
      * is found, marks the action live with its verification time. Returns SEO_AI_ANSWER_NOT_LIVE until
      * the page is published; call it again after the customer pastes the answer. An already verified
@@ -7635,8 +15455,12 @@ export interface SitesModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_ACTION_NOT_FOUND`: The action does not exist in the current tenant. Recovery:
      *   `operations.discovery.get`.
      * - `SEO_AI_ANSWER_HANDOFF_MISSING`: The action has no generated answer waiting to be added to the
@@ -7650,7 +15474,7 @@ export interface SitesModuleClient {
      * @example Check that the customer added the generated answer to the live page; once seen, the action is live and its AI recheck is scheduled.
      * ```ts
      * await moreflow.sitesSeoAiAnswersVerify({
-     *   actionId: "action_id"
+     *   actionId: "c90586db-39e8-4a9a-924a-43647f3cf610"
      * });
      * ```
      *
@@ -7658,6 +15482,8 @@ export interface SitesModuleClient {
      */
     sitesSeoAiAnswersVerify(input: SitesContractMap["sites.seo.ai.answers.verify"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.ai.answers.verify"]['output']>;
     /**
+     * Create sites SEO AI improvement.
+     *
      * Create or reopen the editable content brief for a tracked AI prompt, preserving saved answer
      * evidence and its baseline. No generation, publication or paid visibility check. Price rule:
      * cached reads cost zero; provider calls stay within the declared boundary and record billed cost.
@@ -7669,8 +15495,12 @@ export interface SitesModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Improve a tracked question
      * ```ts
@@ -7683,6 +15513,8 @@ export interface SitesModuleClient {
      */
     sitesSeoAiImprovementsCreate(input: SitesContractMap["sites.seo.ai.improvements.create"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.ai.improvements.create"]['output']>;
     /**
+     * Get sites SEO AI improvement.
+     *
      * Read a tracked AI prompt improvement brief, linked article and subsequent same-model
      * observations against its saved baseline. Read-only; no provider call. Price rule: cached reads
      * cost zero; provider calls stay within the declared boundary and record billed cost.
@@ -7700,10 +15532,12 @@ export interface SitesModuleClient {
      */
     sitesSeoAiImprovementsGet(input: SitesContractMap["sites.seo.ai.improvements.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.ai.improvements.get"]['output']>;
     /**
+     * Get sites SEO AI keywords volume.
+     *
      * Read AI keyword search volume. Price rule: cached reads cost zero; provider calls stay within
      * the declared boundary and record billed cost.
      *
-     * Operation `sites.seo.ai.keywords.volume.get` (query, beta, contract v2).
+     * Operation `sites.seo.ai.keywords.volume.get` (query, beta, contract v3).
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
      * - `SEO_MARKET_MISSING`: No saved market and no complete market override exists. Recovery:
@@ -7734,10 +15568,12 @@ export interface SitesModuleClient {
      */
     sitesSeoAiKeywordsVolumeGet(input: SitesContractMap["sites.seo.ai.keywords.volume.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.ai.keywords.volume.get"]['output']>;
     /**
+     * Get sites SEO AI mention.
+     *
      * Measure assistant mentions and cited sources. Price rule: cached reads cost zero; provider calls
      * stay within the declared boundary and record billed cost.
      *
-     * Operation `sites.seo.ai.mentions.get` (query, beta, contract v2).
+     * Operation `sites.seo.ai.mentions.get` (query, beta, contract v3).
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
      * - `SEO_MARKET_MISSING`: No saved market and no complete market override exists. Recovery:
@@ -7769,6 +15605,8 @@ export interface SitesModuleClient {
      */
     sitesSeoAiMentionsGet(input: SitesContractMap["sites.seo.ai.mentions.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.ai.mentions.get"]['output']>;
     /**
+     * Complete sites SEO AI offsite.
+     *
      * Use after the owner claimed, earned or contested the cited third-party page of an off-site AEO
      * to-do from sites.seo.ai.offsite.propose. Marks the to-do live, keeps the optional completionNote
      * on it and schedules a recheck of the same AI question on the same models 14 days later. The call
@@ -7781,8 +15619,12 @@ export interface SitesModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_ACTION_NOT_FOUND`: The action does not exist in the current tenant. Recovery:
      *   `operations.discovery.get`.
      * - `SEO_AI_OFFSITE_HANDOFF_MISSING`: The action is not an off-site to-do, or it is not prepared
@@ -7803,6 +15645,8 @@ export interface SitesModuleClient {
      */
     sitesSeoAiOffsiteComplete(input: SitesContractMap["sites.seo.ai.offsite.complete"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.ai.offsite.complete"]['output']>;
     /**
+     * Propose sites SEO AI offsite.
+     *
      * Use when a tracked AI question is lost to third-party sources. Creates one manual off-site to-do
      * on an exact cited page (claim the profile, earn a mention or contest the claim); pass sourceUrl
      * to pick one of the cited sources, otherwise the top cited source is used. Returns the existing
@@ -7816,8 +15660,12 @@ export interface SitesModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_AI_PROMPT_NOT_FOUND`: The tracked question does not exist or is no longer tracked.
      *   Recovery: `sites.seo.ai.prompts.list`.
      * - `SEO_SITE_CONTEXT_REQUIRED`: No website profile with a domain is saved for the account.
@@ -7842,18 +15690,24 @@ export interface SitesModuleClient {
      */
     sitesSeoAiOffsitePropose(input: SitesContractMap["sites.seo.ai.offsite.propose"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.ai.offsite.propose"]['output']>;
     /**
+     * Create sites SEO AI prompt.
+     *
      * Track a prompt for AI visibility. Price rule: cached reads cost zero; provider calls stay within
      * the declared boundary and record billed cost.
      *
-     * Operation `sites.seo.ai.prompts.create` (mutation, beta, contract v4).
+     * Operation `sites.seo.ai.prompts.create` (mutation, beta, contract v7).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_AI_UNAVAILABLE`: AI prompt storage is not configured. Recovery: `operations.discovery.get`.
      *
      * @example Typical request
@@ -7871,18 +15725,24 @@ export interface SitesModuleClient {
      */
     sitesSeoAiPromptsCreate(input: SitesContractMap["sites.seo.ai.prompts.create"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.ai.prompts.create"]['output']>;
     /**
+     * Delete sites SEO AI prompt.
+     *
      * Remove a prompt while preserving its history. Price rule: cached reads cost zero; provider calls
      * stay within the declared boundary and record billed cost.
      *
-     * Operation `sites.seo.ai.prompts.delete` (mutation, beta, contract v4).
+     * Operation `sites.seo.ai.prompts.delete` (mutation, beta, contract v6).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_AI_UNAVAILABLE`: AI prompt storage is not configured. Recovery: `operations.discovery.get`.
      *
      * @example Typical request
@@ -7896,10 +15756,12 @@ export interface SitesModuleClient {
      */
     sitesSeoAiPromptsDelete(input: SitesContractMap["sites.seo.ai.prompts.delete"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.ai.prompts.delete"]['output']>;
     /**
+     * Estimate sites SEO AI prompt.
+     *
      * Estimate tracked AI prompt spend. Price rule: cached reads cost zero; provider calls stay within
      * the declared boundary and record billed cost.
      *
-     * Operation `sites.seo.ai.prompts.estimate` (query, beta, contract v2).
+     * Operation `sites.seo.ai.prompts.estimate` (query, beta, contract v3).
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
      * - `SEO_AI_UNAVAILABLE`: AI prompt storage is not configured. Recovery: `operations.discovery.get`.
@@ -7915,10 +15777,12 @@ export interface SitesModuleClient {
      */
     sitesSeoAiPromptsEstimate(input?: SitesContractMap["sites.seo.ai.prompts.estimate"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.ai.prompts.estimate"]['output']>;
     /**
+     * List sites SEO AI prompts.
+     *
      * List tracked AI visibility prompts. Price rule: cached reads cost zero; provider calls stay
      * within the declared boundary and record billed cost.
      *
-     * Operation `sites.seo.ai.prompts.list` (query, beta, contract v3).
+     * Operation `sites.seo.ai.prompts.list` (query, beta, contract v5).
      * Cursor-paginated: `iterate("sites.seo.ai.prompts.list", input)` walks every page.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
@@ -7935,18 +15799,24 @@ export interface SitesModuleClient {
      */
     sitesSeoAiPromptsList(input?: SitesContractMap["sites.seo.ai.prompts.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.ai.prompts.list"]['output']>;
     /**
+     * Run sites SEO AI prompt.
+     *
      * Run tracked AI prompts under a caller ceiling. Price rule: cached reads cost zero; provider
      * calls stay within the declared boundary and record billed cost.
      *
-     * Operation `sites.seo.ai.prompts.run` (mutation, beta, contract v4).
+     * Operation `sites.seo.ai.prompts.run` (mutation, beta, contract v6).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_MARKET_MISSING`: No saved market and no complete market override exists. Recovery:
      *   `sites.seo.market.update`.
      * - `SEO_MARKET_LANGUAGE_UNSUPPORTED`: The requested location and language pair is unsupported.
@@ -7982,11 +15852,13 @@ export interface SitesModuleClient {
      */
     sitesSeoAiPromptsRun(input?: SitesContractMap["sites.seo.ai.prompts.run"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.ai.prompts.run"]['output']>;
     /**
+     * Get sites SEO AI prompts run.
+     *
      * Read the durable completed AI visibility prompt run, its full snapshots, per-check failures and
      * measured cost without contacting a provider. Price rule: cached reads cost zero; provider calls
      * stay within the declared boundary and record billed cost.
      *
-     * Operation `sites.seo.ai.prompts.runs.get` (query, beta, contract v2).
+     * Operation `sites.seo.ai.prompts.runs.get` (query, beta, contract v3).
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
      * - `SEO_RESEARCH_NOT_FOUND`: The saved run is missing, belongs to another account, or has a
@@ -8003,10 +15875,12 @@ export interface SitesModuleClient {
      */
     sitesSeoAiPromptsRunsGet(input: SitesContractMap["sites.seo.ai.prompts.runs.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.ai.prompts.runs.get"]['output']>;
     /**
+     * Get sites SEO AI prompts schedule.
+     *
      * Read the saved AI prompt schedule. Price rule: cached reads cost zero; provider calls stay
      * within the declared boundary and record billed cost.
      *
-     * Operation `sites.seo.ai.prompts.schedule.get` (query, beta, contract v2).
+     * Operation `sites.seo.ai.prompts.schedule.get` (query, beta, contract v3).
      *
      * @example Typical request
      * ```ts
@@ -8017,18 +15891,24 @@ export interface SitesModuleClient {
      */
     sitesSeoAiPromptsScheduleGet(input?: SitesContractMap["sites.seo.ai.prompts.schedule.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.ai.prompts.schedule.get"]['output']>;
     /**
+     * Update sites SEO AI prompts schedule.
+     *
      * Set an approved AI prompt schedule. Price rule: cached reads cost zero; provider calls stay
      * within the declared boundary and record billed cost.
      *
-     * Operation `sites.seo.ai.prompts.schedule.update` (mutation, beta, contract v3).
+     * Operation `sites.seo.ai.prompts.schedule.update` (mutation, beta, contract v4).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_AI_UNAVAILABLE`: AI prompt storage is not configured. Recovery: `operations.discovery.get`.
      * - `SEO_AI_OVER_CEILING`: The AI schedule estimate exceeds its monthly ceiling. Recovery:
      *   `sites.seo.ai.prompts.estimate`.
@@ -8044,10 +15924,12 @@ export interface SitesModuleClient {
      */
     sitesSeoAiPromptsScheduleUpdate(input?: SitesContractMap["sites.seo.ai.prompts.schedule.update"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.ai.prompts.schedule.update"]['output']>;
     /**
+     * List sites SEO AI prompts snapshots.
+     *
      * List AI prompt visibility snapshots. Price rule: cached reads cost zero; provider calls stay
      * within the declared boundary and record billed cost.
      *
-     * Operation `sites.seo.ai.prompts.snapshots.list` (query, beta, contract v3).
+     * Operation `sites.seo.ai.prompts.snapshots.list` (query, beta, contract v4).
      * Cursor-paginated: `iterate("sites.seo.ai.prompts.snapshots.list", input)` walks every page.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
@@ -8064,6 +15946,8 @@ export interface SitesModuleClient {
      */
     sitesSeoAiPromptsSnapshotsList(input?: SitesContractMap["sites.seo.ai.prompts.snapshots.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.ai.prompts.snapshots.list"]['output']>;
     /**
+     * List sites SEO AI prompts suggestions.
+     *
      * Suggest buyer-decision AI questions to track (shortlist, comparison, pricing, use case,
      * objection) from the site services, audience, competitors, tracked keywords and recurring CRM
      * customer questions. At most 12 in total (paged with limit and cursor), balanced across the
@@ -8072,7 +15956,7 @@ export interface SitesModuleClient {
      * passing its intent and linkedKeyword. No provider call. Price rule: cached reads cost zero;
      * provider calls stay within the declared boundary and record billed cost.
      *
-     * Operation `sites.seo.ai.prompts.suggestions.list` (query, beta, contract v3).
+     * Operation `sites.seo.ai.prompts.suggestions.list` (query, beta, contract v4).
      * Cursor-paginated: `iterate("sites.seo.ai.prompts.suggestions.list", input)` walks every page.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
@@ -8089,10 +15973,12 @@ export interface SitesModuleClient {
      */
     sitesSeoAiPromptsSuggestionsList(input?: SitesContractMap["sites.seo.ai.prompts.suggestions.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.ai.prompts.suggestions.list"]['output']>;
     /**
+     * Get sites SEO AI visibility matrix.
+     *
      * Read the prompts-by-assistant visibility matrix with excerpts and run trend. Price rule: cached
      * reads cost zero; provider calls stay within the declared boundary and record billed cost.
      *
-     * Operation `sites.seo.ai.visibilityMatrix.get` (query, beta, contract v2).
+     * Operation `sites.seo.ai.visibilityMatrix.get` (query, beta, contract v3).
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
      * - `SEO_AI_UNAVAILABLE`: AI prompt storage is not configured. Recovery: `operations.discovery.get`.
@@ -8106,6 +15992,8 @@ export interface SitesModuleClient {
      */
     sitesSeoAiVisibilityMatrixGet(input?: SitesContractMap["sites.seo.ai.visibilityMatrix.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.ai.visibilityMatrix.get"]['output']>;
     /**
+     * Approve sites SEO article.
+     *
      * Approve the exact current SEO article revision for publication review. Price rule: cached reads
      * cost zero; provider calls stay within the declared boundary and record billed cost.
      *
@@ -8116,8 +16004,12 @@ export interface SitesModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_ARTICLE_REVISION_NOT_FOUND`: The requested article revision was not found. Recovery:
      *   `sites.seo.articles.get`.
      * - `SEO_ARTICLE_STALE_REVISION`: The current article revision does not match the expected revision.
@@ -8135,6 +16027,8 @@ export interface SitesModuleClient {
      */
     sitesSeoArticlesApprove(input: SitesContractMap["sites.seo.articles.approve"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.articles.approve"]['output']>;
     /**
+     * Create sites SEO article.
+     *
      * Creates or replays a tenant-scoped article and validates the selected keyword is grounded in the
      * submitted content. Price rule: cached reads cost zero; provider calls stay within the declared
      * boundary and record billed cost.
@@ -8146,8 +16040,12 @@ export interface SitesModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_ARTICLE_CREATE_FAILED`: The SEO article could not be created. Recovery:
      *   `operations.discovery.get`.
      * - `SEO_ARTICLE_IDEMPOTENCY_CONFLICT`: The article or revision idempotency key was already used for
@@ -8191,6 +16089,8 @@ export interface SitesModuleClient {
      */
     sitesSeoArticlesCreate(input: SitesContractMap["sites.seo.articles.create"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.articles.create"]['output']>;
     /**
+     * Generate sites SEO article.
+     *
      * Uses the configured SEO article generation port, validates its structured result and records an
      * immutable revision. Retries replay the stored revision before invoking AI again. Price rule:
      * cached reads cost zero; provider calls stay within the declared boundary and record billed cost.
@@ -8202,8 +16102,12 @@ export interface SitesModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_ARTICLE_CREATE_FAILED`: The SEO article could not be created. Recovery:
      *   `operations.discovery.get`.
      * - `SEO_ARTICLE_GENERATION_FAILED`: The SEO article could not be generated. Recovery:
@@ -8243,6 +16147,8 @@ export interface SitesModuleClient {
      */
     sitesSeoArticlesGenerate(input: SitesContractMap["sites.seo.articles.generate"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.articles.generate"]['output']>;
     /**
+     * Generate sites SEO article revision.
+     *
      * Refine one exact article revision while asking the AI to preserve user edits. Price rule: cached
      * reads cost zero; provider calls stay within the declared boundary and record billed cost.
      *
@@ -8253,8 +16159,12 @@ export interface SitesModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_ARTICLE_IDEMPOTENCY_CONFLICT`: The article or revision idempotency key was already used for
      *   different data. Recovery: `operations.discovery.get`.
      * - `SEO_ARTICLE_KEYWORD_GROUNDING`: The submitted or generated content is not grounded in the
@@ -8285,6 +16195,8 @@ export interface SitesModuleClient {
      */
     sitesSeoArticlesGenerateRevision(input: SitesContractMap["sites.seo.articles.generateRevision"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.articles.generateRevision"]['output']>;
     /**
+     * Get sites SEO article.
+     *
      * Read one SEO article and its current immutable revision. Price rule: cached reads cost zero;
      * provider calls stay within the declared boundary and record billed cost.
      *
@@ -8304,6 +16216,8 @@ export interface SitesModuleClient {
      */
     sitesSeoArticlesGet(input: SitesContractMap["sites.seo.articles.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.articles.get"]['output']>;
     /**
+     * List sites SEO articles.
+     *
      * List tenant-scoped SEO articles and their review status. Price rule: cached reads cost zero;
      * provider calls stay within the declared boundary and record billed cost.
      *
@@ -8323,6 +16237,8 @@ export interface SitesModuleClient {
      */
     sitesSeoArticlesList(input?: SitesContractMap["sites.seo.articles.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.articles.list"]['output']>;
     /**
+     * Update sites SEO article.
+     *
      * Append a human edit only against the exact current revision. Price rule: cached reads cost zero;
      * provider calls stay within the declared boundary and record billed cost.
      *
@@ -8333,8 +16249,12 @@ export interface SitesModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_ARTICLE_IDEMPOTENCY_CONFLICT`: The article or revision idempotency key was already used for
      *   different data. Recovery: `operations.discovery.get`.
      * - `SEO_ARTICLE_KEYWORD_GROUNDING`: The submitted or generated content is not grounded in the
@@ -8366,6 +16286,8 @@ export interface SitesModuleClient {
      */
     sitesSeoArticlesUpdate(input: SitesContractMap["sites.seo.articles.update"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.articles.update"]['output']>;
     /**
+     * Assign sites SEO audit finding.
+     *
      * Run and manage bounded, evidence-backed SEO audit findings. Price rule: cached reads cost zero;
      * provider calls stay within the declared boundary and record billed cost.
      *
@@ -8376,8 +16298,12 @@ export interface SitesModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_AUDIT_FINDING_ALREADY_LINKED`: Audit finding already linked. Recovery:
      *   `operations.discovery.get`.
      * - `SEO_AUDIT_FINDING_CONFLICT`: Audit finding conflict. Recovery: `sites.seo.auditFindings.get`.
@@ -8400,6 +16326,8 @@ export interface SitesModuleClient {
      */
     sitesSeoAuditFindingsAssign(input: SitesContractMap["sites.seo.auditFindings.assign"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.auditFindings.assign"]['output']>;
     /**
+     * Create sites SEO audit findings deferral.
+     *
      * Run and manage bounded, evidence-backed SEO audit findings. Price rule: cached reads cost zero;
      * provider calls stay within the declared boundary and record billed cost.
      *
@@ -8410,8 +16338,12 @@ export interface SitesModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_AUDIT_FINDING_CONFLICT`: The audit finding revision is stale. Recovery:
      *   `sites.seo.auditFindings.get`.
      * - `SEO_AUDIT_FINDING_NOT_FOUND`: The audit finding was not found. Recovery:
@@ -8429,6 +16361,8 @@ export interface SitesModuleClient {
      */
     sitesSeoAuditFindingsDeferralsCreate(input: SitesContractMap["sites.seo.auditFindings.deferrals.create"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.auditFindings.deferrals.create"]['output']>;
     /**
+     * Create sites SEO audit findings dismissal.
+     *
      * Run and manage bounded, evidence-backed SEO audit findings. Price rule: cached reads cost zero;
      * provider calls stay within the declared boundary and record billed cost.
      *
@@ -8439,8 +16373,12 @@ export interface SitesModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_AUDIT_FINDING_CONFLICT`: The audit finding revision is stale. Recovery:
      *   `sites.seo.auditFindings.get`.
      * - `SEO_AUDIT_FINDING_NOT_FOUND`: The audit finding was not found. Recovery:
@@ -8458,6 +16396,8 @@ export interface SitesModuleClient {
      */
     sitesSeoAuditFindingsDismissalsCreate(input: SitesContractMap["sites.seo.auditFindings.dismissals.create"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.auditFindings.dismissals.create"]['output']>;
     /**
+     * Get sites SEO audit finding.
+     *
      * Run and manage bounded, evidence-backed SEO audit findings. Price rule: cached reads cost zero;
      * provider calls stay within the declared boundary and record billed cost.
      *
@@ -8479,6 +16419,8 @@ export interface SitesModuleClient {
      */
     sitesSeoAuditFindingsGet(input: SitesContractMap["sites.seo.auditFindings.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.auditFindings.get"]['output']>;
     /**
+     * List sites SEO audit findings.
+     *
      * Run and manage bounded, evidence-backed SEO audit findings. Price rule: cached reads cost zero;
      * provider calls stay within the declared boundary and record billed cost.
      *
@@ -8500,6 +16442,8 @@ export interface SitesModuleClient {
      */
     sitesSeoAuditFindingsList(input?: SitesContractMap["sites.seo.auditFindings.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.auditFindings.list"]['output']>;
     /**
+     * Get sites SEO audit findings summary.
+     *
      * Run and manage bounded, evidence-backed SEO audit findings. Price rule: cached reads cost zero;
      * provider calls stay within the declared boundary and record billed cost.
      *
@@ -8516,6 +16460,8 @@ export interface SitesModuleClient {
      */
     sitesSeoAuditFindingsSummaryGet(input?: SitesContractMap["sites.seo.auditFindings.summary.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.auditFindings.summary.get"]['output']>;
     /**
+     * Create sites SEO audit.
+     *
      * Run and manage bounded, evidence-backed SEO audit findings. Price rule: cached reads cost zero;
      * provider calls stay within the declared boundary and record billed cost.
      *
@@ -8526,8 +16472,12 @@ export interface SitesModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_AUDIT_IDEMPOTENCY_CONFLICT`: The idempotency key belongs to a recheck, or to another
      *   website. Recovery: `operations.discovery.get`.
      * - `SEO_AUDIT_NOT_FOUND`: The source audit report was not found. Recovery: `sites.seo.audits.list`.
@@ -8553,6 +16503,8 @@ export interface SitesModuleClient {
      */
     sitesSeoAuditsCreate(input?: SitesContractMap["sites.seo.audits.create"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.audits.create"]['output']>;
     /**
+     * Get sites SEO audit.
+     *
      * Run and manage bounded, evidence-backed SEO audit findings. Price rule: cached reads cost zero;
      * provider calls stay within the declared boundary and record billed cost.
      *
@@ -8572,6 +16524,8 @@ export interface SitesModuleClient {
      */
     sitesSeoAuditsGet(input: SitesContractMap["sites.seo.audits.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.audits.get"]['output']>;
     /**
+     * List sites SEO audits.
+     *
      * Run and manage bounded, evidence-backed SEO audit findings. Price rule: cached reads cost zero;
      * provider calls stay within the declared boundary and record billed cost.
      *
@@ -8591,6 +16545,8 @@ export interface SitesModuleClient {
      */
     sitesSeoAuditsList(input?: SitesContractMap["sites.seo.audits.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.audits.list"]['output']>;
     /**
+     * Run sites SEO audit.
+     *
      * Run and manage bounded, evidence-backed SEO audit findings. Price rule: cached reads cost zero;
      * provider calls stay within the declared boundary and record billed cost.
      *
@@ -8601,8 +16557,12 @@ export interface SitesModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_AUDIT_IDEMPOTENCY_CONFLICT`: The idempotency key belongs to a recheck. Recovery:
      *   `operations.discovery.get`.
      * - `SEO_AUDIT_NOT_FOUND`: The source audit report was not found. Recovery: `sites.seo.audits.list`.
@@ -8624,12 +16584,14 @@ export interface SitesModuleClient {
      */
     sitesSeoAuditsRun(input: SitesContractMap["sites.seo.audits.run"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.audits.run"]['output']>;
     /**
+     * Get sites SEO backlinks overview.
+     *
      * Read backlink summary and monthly history for a domain. A fresh read contacts the paid SEO
      * provider and stores a complete research snapshot; a cache hit replays it without a provider
      * call. Price rule: cached reads cost zero; provider calls stay within the declared boundary and
      * record billed cost.
      *
-     * Operation `sites.seo.backlinks.overview.get` (query, beta, contract v2).
+     * Operation `sites.seo.backlinks.overview.get` (query, beta, contract v3).
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
      * - `SEO_MARKET_MISSING`: No saved market and no complete market override exists. Recovery:
@@ -8658,6 +16620,8 @@ export interface SitesModuleClient {
      */
     sitesSeoBacklinksOverviewGet(input: SitesContractMap["sites.seo.backlinks.overview.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.backlinks.overview.get"]['output']>;
     /**
+     * List sites SEO backlinks referring domains.
+     *
      * Read referring domains while hiding spam by default. A fresh read contacts the paid SEO provider
      * and stores a complete research snapshot; a cache hit replays it without a provider call.
      * maxResults bounds the initial provider selection; limit and cursor page only that saved
@@ -8666,7 +16630,7 @@ export interface SitesModuleClient {
      * count (sourceTotalCount), log and failures. Price rule: cached reads cost zero; provider calls
      * stay within the declared boundary and record billed cost.
      *
-     * Operation `sites.seo.backlinks.referringDomains.list` (query, beta, contract v2).
+     * Operation `sites.seo.backlinks.referringDomains.list` (query, beta, contract v3).
      * Cursor-paginated: `iterate("sites.seo.backlinks.referringDomains.list", input)` walks every
      * page.
      *
@@ -8701,6 +16665,8 @@ export interface SitesModuleClient {
      */
     sitesSeoBacklinksReferringDomainsList(input: SitesContractMap["sites.seo.backlinks.referringDomains.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.backlinks.referringDomains.list"]['output']>;
     /**
+     * Get sites SEO connection status.
+     *
      * Read DataForSEO connection and market readiness. Price rule: cached reads cost zero; provider
      * calls stay within the declared boundary and record billed cost.
      *
@@ -8715,6 +16681,8 @@ export interface SitesModuleClient {
      */
     sitesSeoConnectionStatusGet(input?: SitesContractMap["sites.seo.connection.status.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.connection.status.get"]['output']>;
     /**
+     * Get sites SEO content.
+     *
      * Read a persisted SEO content artifact. Price rule: cached reads cost zero; provider calls stay
      * within the declared boundary and record billed cost.
      *
@@ -8735,10 +16703,12 @@ export interface SitesModuleClient {
      */
     sitesSeoContentGet(input: SitesContractMap["sites.seo.content.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.content.get"]['output']>;
     /**
+     * Get sites SEO cost hint.
+     *
      * Read list-price cost hints and month-to-date SEO spend without a provider call. Price rule:
      * cached reads cost zero; provider calls stay within the declared boundary and record billed cost.
      *
-     * Operation `sites.seo.costHints.get` (query, beta, contract v2).
+     * Operation `sites.seo.costHints.get` (query, beta, contract v3).
      *
      * @example Typical request
      * ```ts
@@ -8749,19 +16719,26 @@ export interface SitesModuleClient {
      */
     sitesSeoCostHintsGet(input?: SitesContractMap["sites.seo.costHints.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.costHints.get"]['output']>;
     /**
+     * Import sites SEO crm outcomes.
+     *
      * Reads optional CRM instrumentation and stores only explicitly matched lead, booking, and revenue
      * outcomes. Price rule: cached reads cost zero; provider calls stay within the declared boundary
      * and record billed cost.
      *
-     * Operation `sites.seo.crmOutcomes.import` (mutation, beta, contract v2).
+     * Operation `sites.seo.crmOutcomes.import` (mutation, beta, contract v3).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input). The
+     *   request has no Idempotency-Key header; resend it with one.
      * - `SEO_CRM_INSTRUMENTATION_UNAVAILABLE`: No CRM outcome adapter is configured; lead and revenue
      *   measurement remains unavailable. Recovery: `operations.discovery.get`.
      * - `SEO_CRM_OUTCOMES_INGESTION_FAILED`: CRM outcomes were not stored because the CRM read failed.
@@ -8780,6 +16757,8 @@ export interface SitesModuleClient {
      */
     sitesSeoCrmOutcomesImport(input: SitesContractMap["sites.seo.crmOutcomes.import"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.crmOutcomes.import"]['output']>;
     /**
+     * Get sites SEO domain overview.
+     *
      * Read organic visibility for a domain. A fresh read contacts the paid SEO provider and stores a
      * complete research snapshot; a cache hit replays it without a provider call. maxResults bounds
      * the initial provider selection; limit and cursor page only that saved selection. nextCursor is
@@ -8788,7 +16767,7 @@ export interface SitesModuleClient {
      * (sourceTotalCount), log and failures. Price rule: cached reads cost zero; provider calls stay
      * within the declared boundary and record billed cost.
      *
-     * Operation `sites.seo.domain.overview.get` (query, beta, contract v2).
+     * Operation `sites.seo.domain.overview.get` (query, beta, contract v3).
      * Cursor-paginated: `iterate("sites.seo.domain.overview.get", input)` walks every page.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
@@ -8822,6 +16801,8 @@ export interface SitesModuleClient {
      */
     sitesSeoDomainOverviewGet(input: SitesContractMap["sites.seo.domain.overview.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.domain.overview.get"]['output']>;
     /**
+     * List sites SEO domain ranked keywords.
+     *
      * Read the keywords a domain ranks for. A fresh read contacts the paid SEO provider and stores a
      * complete research snapshot; a cache hit replays it without a provider call. maxResults bounds
      * the initial provider selection; limit and cursor page only that saved selection. nextCursor is
@@ -8830,7 +16811,7 @@ export interface SitesModuleClient {
      * (sourceTotalCount), log and failures. Price rule: cached reads cost zero; provider calls stay
      * within the declared boundary and record billed cost.
      *
-     * Operation `sites.seo.domain.rankedKeywords.list` (query, beta, contract v2).
+     * Operation `sites.seo.domain.rankedKeywords.list` (query, beta, contract v3).
      * Cursor-paginated: `iterate("sites.seo.domain.rankedKeywords.list", input)` walks every page.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
@@ -8864,6 +16845,8 @@ export interface SitesModuleClient {
      */
     sitesSeoDomainRankedKeywordsList(input: SitesContractMap["sites.seo.domain.rankedKeywords.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.domain.rankedKeywords.list"]['output']>;
     /**
+     * Get sites SEO index coverage.
+     *
      * Read index coverage inspection and IndexNow settings. Price rule: cached reads cost zero;
      * provider calls stay within the declared boundary and record billed cost.
      *
@@ -8880,6 +16863,8 @@ export interface SitesModuleClient {
      */
     sitesSeoIndexCoverageGet(input: SitesContractMap["sites.seo.indexCoverage.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.indexCoverage.get"]['output']>;
     /**
+     * Schedule sites SEO index coverage rechecks.
+     *
      * Schedule Search Console rechecks after a fix or submission. Price rule: cached reads cost zero;
      * provider calls stay within the declared boundary and record billed cost.
      *
@@ -8890,8 +16875,12 @@ export interface SitesModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Typical request
      * ```ts
@@ -8907,6 +16896,8 @@ export interface SitesModuleClient {
      */
     sitesSeoIndexCoverageScheduleRechecks(input: SitesContractMap["sites.seo.indexCoverage.scheduleRechecks"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.indexCoverage.scheduleRechecks"]['output']>;
     /**
+     * Submit sites SEO index coverage.
+     *
      * Submit eligible URLs through IndexNow or a sitemap. Direct Google Indexing API submissions are
      * disabled. Price rule: cached reads cost zero; provider calls stay within the declared boundary
      * and record billed cost.
@@ -8918,16 +16909,20 @@ export interface SitesModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
-     * - `SEARCH_CONSOLE_CONNECTION_REQUIRED`: No usable selected Search Console connection exists.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
      *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SEARCH_CONSOLE_CONNECTION_REQUIRED`: No usable selected Search Console connection exists.
+     *   Recovery: `sites.searchConsole.connection.status.get`.
      * - `SEARCH_CONSOLE_SITE_NOT_ACCESSIBLE`: The requested property or URL differs from the selected
      *   accessible property. Recovery: `sites.searchConsole.list`.
      * - `SEARCH_CONSOLE_SITE_SELECTION_REQUIRED`: The connection has no selected site. Recovery:
      *   `sites.searchConsole.list`.
      * - `SEARCH_CONSOLE_REAUTHENTICATION_REQUIRED`: The stored credential cannot be refreshed. Recovery:
-     *   `operations.discovery.get`.
+     *   `sites.searchConsole.connection.status.get`.
      * - `SEARCH_CONSOLE_PROVIDER_ERROR`: The Search Console credential provider is unavailable; retry
      *   later. Recovery: `operations.discovery.get`.
      * - `SEARCH_CONSOLE_QUOTA_EXCEEDED`: The provider rejected the credential refresh quota; retry
@@ -8954,6 +16949,8 @@ export interface SitesModuleClient {
      */
     sitesSeoIndexCoverageSubmit(input: SitesContractMap["sites.seo.indexCoverage.submit"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.indexCoverage.submit"]['output']>;
     /**
+     * Update sites SEO index coverage.
+     *
      * Update the bounded daily URL Inspection budget. Price rule: cached reads cost zero; provider
      * calls stay within the declared boundary and record billed cost.
      *
@@ -8964,8 +16961,12 @@ export interface SitesModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_SETTINGS_REVISION_CONFLICT`: Inspection settings changed concurrently. Recovery:
      *   `sites.seo.indexCoverage.get`.
      *
@@ -8981,6 +16982,8 @@ export interface SitesModuleClient {
      */
     sitesSeoIndexCoverageUpdate(input: SitesContractMap["sites.seo.indexCoverage.update"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.indexCoverage.update"]['output']>;
     /**
+     * Create sites SEO index now.
+     *
      * Create the IndexNow key artifact to add to the connected repository. Price rule: cached reads
      * cost zero; provider calls stay within the declared boundary and record billed cost.
      *
@@ -8991,8 +16994,12 @@ export interface SitesModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Typical request
      * ```ts
@@ -9005,6 +17012,8 @@ export interface SitesModuleClient {
      */
     sitesSeoIndexNowCreate(input: SitesContractMap["sites.seo.indexNow.create"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.indexNow.create"]['output']>;
     /**
+     * Verify sites SEO index now.
+     *
      * Verify the published IndexNow key file on the site. Price rule: cached reads cost zero; provider
      * calls stay within the declared boundary and record billed cost.
      *
@@ -9015,8 +17024,12 @@ export interface SitesModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_INDEXNOW_KEY_NOT_PREPARED`: No prepared key or live-page fetch adapter exists. Recovery:
      *   `sites.seo.indexNow.create`.
      *
@@ -9031,18 +17044,24 @@ export interface SitesModuleClient {
      */
     sitesSeoIndexNowVerify(input: SitesContractMap["sites.seo.indexNow.verify"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.indexNow.verify"]['output']>;
     /**
+     * Generate sites SEO insight.
+     *
      * Generate an AI narrative with keyword and prompt suggestions. Price rule: cached reads cost
      * zero; provider calls stay within the declared boundary and record billed cost.
      *
-     * Operation `sites.seo.insights.generate` (mutation, beta, contract v3).
+     * Operation `sites.seo.insights.generate` (mutation, beta, contract v4).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_AI_INSIGHTS_UNAVAILABLE`: The metered AI insight adapter is not configured. Recovery:
      *   `operations.discovery.get`.
      * - `SEO_AI_INSIGHTS_FAILED`: Generation fails or returns an invalid structured result. Recovery:
@@ -9061,6 +17080,8 @@ export interface SitesModuleClient {
      */
     sitesSeoInsightsGenerate(input?: SitesContractMap["sites.seo.insights.generate"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.insights.generate"]['output']>;
     /**
+     * Run sites SEO inspection.
+     *
      * Inspect due URLs against Google Search Console within the daily budget. Price rule: cached reads
      * cost zero; provider calls stay within the declared boundary and record billed cost.
      *
@@ -9071,16 +17092,20 @@ export interface SitesModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
-     * - `SEARCH_CONSOLE_CONNECTION_REQUIRED`: No usable selected Search Console connection exists.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
      *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SEARCH_CONSOLE_CONNECTION_REQUIRED`: No usable selected Search Console connection exists.
+     *   Recovery: `sites.searchConsole.connection.status.get`.
      * - `SEARCH_CONSOLE_SITE_NOT_ACCESSIBLE`: The requested property or URL differs from the selected
      *   accessible property. Recovery: `sites.searchConsole.list`.
      * - `SEARCH_CONSOLE_SITE_SELECTION_REQUIRED`: The connection has no selected site. Recovery:
      *   `sites.searchConsole.list`.
      * - `SEARCH_CONSOLE_REAUTHENTICATION_REQUIRED`: The stored credential cannot be refreshed. Recovery:
-     *   `operations.discovery.get`.
+     *   `sites.searchConsole.connection.status.get`.
      * - `SEARCH_CONSOLE_PROVIDER_ERROR`: The Search Console credential provider is unavailable; retry
      *   later. Recovery: `operations.discovery.get`.
      * - `SEARCH_CONSOLE_QUOTA_EXCEEDED`: The provider rejected the credential refresh quota; retry
@@ -9102,6 +17127,8 @@ export interface SitesModuleClient {
      */
     sitesSeoInspectionsRun(input: SitesContractMap["sites.seo.inspections.run"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.inspections.run"]['output']>;
     /**
+     * Reconcile sites SEO inventory.
+     *
      * Synchronize Search Console, sitemap, analytics, and crawl page inventory. Price rule: cached
      * reads cost zero; provider calls stay within the declared boundary and record billed cost.
      *
@@ -9112,16 +17139,20 @@ export interface SitesModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
-     * - `SEARCH_CONSOLE_CONNECTION_REQUIRED`: No usable selected Search Console connection exists.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
      *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `SEARCH_CONSOLE_CONNECTION_REQUIRED`: No usable selected Search Console connection exists.
+     *   Recovery: `sites.searchConsole.connection.status.get`.
      * - `SEARCH_CONSOLE_SITE_NOT_ACCESSIBLE`: The requested property or URL differs from the selected
      *   accessible property. Recovery: `sites.searchConsole.list`.
      * - `SEARCH_CONSOLE_SITE_SELECTION_REQUIRED`: The connection has no selected site. Recovery:
      *   `sites.searchConsole.list`.
      * - `SEARCH_CONSOLE_REAUTHENTICATION_REQUIRED`: The stored credential cannot be refreshed. Recovery:
-     *   `operations.discovery.get`.
+     *   `sites.searchConsole.connection.status.get`.
      * - `SEARCH_CONSOLE_PROVIDER_ERROR`: The Search Console credential provider is unavailable; retry
      *   later. Recovery: `operations.discovery.get`.
      * - `SEARCH_CONSOLE_QUOTA_EXCEEDED`: The provider rejected the credential refresh quota; retry
@@ -9142,11 +17173,13 @@ export interface SitesModuleClient {
      */
     sitesSeoInventoryReconcile(input?: SitesContractMap["sites.seo.inventory.reconcile"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.inventory.reconcile"]['output']>;
     /**
+     * Get sites SEO keywords metrics.
+     *
      * Read keyword demand and competition metrics. A fresh read contacts the paid SEO provider and
      * stores a complete research snapshot; a cache hit replays it without a provider call. Price rule:
      * cached reads cost zero; provider calls stay within the declared boundary and record billed cost.
      *
-     * Operation `sites.seo.keywords.metrics.get` (query, beta, contract v2).
+     * Operation `sites.seo.keywords.metrics.get` (query, beta, contract v3).
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
      * - `SEO_MARKET_MISSING`: No saved market and no complete market override exists. Recovery:
@@ -9177,6 +17210,8 @@ export interface SitesModuleClient {
      */
     sitesSeoKeywordsMetricsGet(input: SitesContractMap["sites.seo.keywords.metrics.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.keywords.metrics.get"]['output']>;
     /**
+     * Search sites SEO keywords.
+     *
      * Research SEO keyword ideas from bounded seeds. A fresh read contacts the paid SEO provider and
      * stores a complete research snapshot; a cache hit replays it without a provider call. maxResults
      * bounds the initial provider selection; limit and cursor page only that saved selection.
@@ -9185,7 +17220,7 @@ export interface SitesModuleClient {
      * (sourceTotalCount), log and failures. Price rule: cached reads cost zero; provider calls stay
      * within the declared boundary and record billed cost.
      *
-     * Operation `sites.seo.keywords.search` (query, beta, contract v2).
+     * Operation `sites.seo.keywords.search` (query, beta, contract v3).
      * Cursor-paginated: `iterate("sites.seo.keywords.search", input)` walks every page.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
@@ -9221,6 +17256,8 @@ export interface SitesModuleClient {
      */
     sitesSeoKeywordsSearch(input: SitesContractMap["sites.seo.keywords.search"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.keywords.search"]['output']>;
     /**
+     * Verify sites SEO live page.
+     *
      * Verify a live URL status and content hash through the safe page-fetch adapter. Price rule:
      * cached reads cost zero; provider calls stay within the declared boundary and record billed cost.
      *
@@ -9241,19 +17278,25 @@ export interface SitesModuleClient {
      */
     sitesSeoLivePagesVerify(input: SitesContractMap["sites.seo.livePages.verify"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.livePages.verify"]['output']>;
     /**
+     * Create sites SEO local grid run.
+     *
      * Run an on-demand 5x5 or 7x7 Maps rank grid after confirming its estimate. Maps rank grids are
      * list-priced per point; the provider cost is recorded per run. Price rule: cached reads cost
      * zero; provider calls stay within the declared boundary and record billed cost.
      *
-     * Operation `sites.seo.local.gridRuns.create` (job, beta, contract v3).
+     * Operation `sites.seo.local.gridRuns.create` (job, beta, contract v4).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_LOCAL_KEYWORD_NOT_FOUND`: The requested keyword does not exist or has been removed.
      *   Recovery: `sites.seo.local.locations.list`.
      * - `SEO_LOCAL_LOCATION_NOT_FOUND`: The keyword location does not exist or has been removed.
@@ -9290,11 +17333,13 @@ export interface SitesModuleClient {
      */
     sitesSeoLocalGridRunsCreate(input: SitesContractMap["sites.seo.local.gridRuns.create"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.local.gridRuns.create"]['output']>;
     /**
+     * Estimate sites SEO local grid run.
+     *
      * Estimate the list-price cost of an on-demand Maps rank grid. Maps rank grids are list-priced per
      * point; the provider cost is recorded per run. Price rule: cached reads cost zero; provider calls
      * stay within the declared boundary and record billed cost.
      *
-     * Operation `sites.seo.local.gridRuns.estimate` (query, beta, contract v2).
+     * Operation `sites.seo.local.gridRuns.estimate` (query, beta, contract v3).
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
      * - `LOCAL_GRID_ESTIMATE_UNAVAILABLE`: The grid cost cannot be estimated right now; retry the
@@ -9317,11 +17362,13 @@ export interface SitesModuleClient {
      */
     sitesSeoLocalGridRunsEstimate(input: SitesContractMap["sites.seo.local.gridRuns.estimate"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.local.gridRuns.estimate"]['output']>;
     /**
+     * Get sites SEO local grid run.
+     *
      * Read one Maps rank grid run with its points and summary metrics. Maps rank grids are list-priced
      * per point; the provider cost is recorded per run. Price rule: cached reads cost zero; provider
      * calls stay within the declared boundary and record billed cost.
      *
-     * Operation `sites.seo.local.gridRuns.get` (query, beta, contract v2).
+     * Operation `sites.seo.local.gridRuns.get` (query, beta, contract v3).
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
      * - `SEO_LOCAL_RUN_NOT_FOUND`: The run does not exist in the credential tenant. Recovery:
@@ -9338,11 +17385,13 @@ export interface SitesModuleClient {
      */
     sitesSeoLocalGridRunsGet(input: SitesContractMap["sites.seo.local.gridRuns.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.local.gridRuns.get"]['output']>;
     /**
+     * List sites SEO local grid runs.
+     *
      * List Maps rank grid runs for trend reading. Maps rank grids are list-priced per point; the
      * provider cost is recorded per run. Price rule: cached reads cost zero; provider calls stay
      * within the declared boundary and record billed cost.
      *
-     * Operation `sites.seo.local.gridRuns.list` (query, beta, contract v2).
+     * Operation `sites.seo.local.gridRuns.list` (query, beta, contract v3).
      * Cursor-paginated: `iterate("sites.seo.local.gridRuns.list", input)` walks every page.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
@@ -9361,19 +17410,25 @@ export interface SitesModuleClient {
      */
     sitesSeoLocalGridRunsList(input?: SitesContractMap["sites.seo.local.gridRuns.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.local.gridRuns.list"]['output']>;
     /**
+     * Reconcile sites SEO local grid run.
+     *
      * Collect finished results of a queued Maps rank grid run. Maps rank grids are list-priced per
      * point; the provider cost is recorded per run. Price rule: cached reads cost zero; provider calls
      * stay within the declared boundary and record billed cost.
      *
-     * Operation `sites.seo.local.gridRuns.reconcile` (mutation, beta, contract v3).
+     * Operation `sites.seo.local.gridRuns.reconcile` (mutation, beta, contract v4).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_LOCAL_RUN_NOT_FOUND`: The run does not exist in the credential tenant. Recovery:
      *   `sites.seo.local.gridRuns.list`.
      *
@@ -9388,19 +17443,25 @@ export interface SitesModuleClient {
      */
     sitesSeoLocalGridRunsReconcile(input: SitesContractMap["sites.seo.local.gridRuns.reconcile"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.local.gridRuns.reconcile"]['output']>;
     /**
+     * Create sites SEO local keyword.
+     *
      * Track a local keyword for a location. Local rank grids are list-priced Google Maps checks;
      * provider cost is recorded per run. Price rule: cached reads cost zero; provider calls stay
      * within the declared boundary and record billed cost.
      *
-     * Operation `sites.seo.local.keywords.create` (mutation, beta, contract v3).
+     * Operation `sites.seo.local.keywords.create` (mutation, beta, contract v4).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_LOCAL_LOCATION_NOT_FOUND`: The location does not exist or has been removed. Recovery:
      *   `sites.seo.local.locations.list`.
      * - `SEO_LOCAL_KEYWORD_LIMIT`: The location already tracks fifty keywords. Recovery:
@@ -9419,19 +17480,25 @@ export interface SitesModuleClient {
      */
     sitesSeoLocalKeywordsCreate(input: SitesContractMap["sites.seo.local.keywords.create"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.local.keywords.create"]['output']>;
     /**
+     * Delete sites SEO local keyword.
+     *
      * Stop tracking a local keyword; stored grid runs are kept. Local rank grids are list-priced
      * Google Maps checks; provider cost is recorded per run. Price rule: cached reads cost zero;
      * provider calls stay within the declared boundary and record billed cost.
      *
-     * Operation `sites.seo.local.keywords.delete` (mutation, beta, contract v3).
+     * Operation `sites.seo.local.keywords.delete` (mutation, beta, contract v4).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_LOCAL_KEYWORD_NOT_FOUND`: The keyword does not exist in the credential tenant. Recovery:
      *   `sites.seo.local.locations.list`.
      *
@@ -9446,19 +17513,25 @@ export interface SitesModuleClient {
      */
     sitesSeoLocalKeywordsDelete(input: SitesContractMap["sites.seo.local.keywords.delete"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.local.keywords.delete"]['output']>;
     /**
+     * Create sites SEO local location.
+     *
      * Add a business location for Google Maps rank grids. Local rank grids are list-priced Google Maps
      * checks; provider cost is recorded per run. Price rule: cached reads cost zero; provider calls
      * stay within the declared boundary and record billed cost.
      *
-     * Operation `sites.seo.local.locations.create` (mutation, beta, contract v3).
+     * Operation `sites.seo.local.locations.create` (mutation, beta, contract v4).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_LOCAL_LOCATION_NOT_FOUND`: The location does not exist or has been removed. Recovery:
      *   `sites.seo.local.locations.list`.
      * - `SEO_LOCAL_LOCATION_COORDINATE_INVALID`: The coordinates cannot form a supported grid. Recovery:
@@ -9480,19 +17553,25 @@ export interface SitesModuleClient {
      */
     sitesSeoLocalLocationsCreate(input: SitesContractMap["sites.seo.local.locations.create"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.local.locations.create"]['output']>;
     /**
+     * Delete sites SEO local location.
+     *
      * Remove a local location while keeping its grid history. Local rank grids are list-priced Google
      * Maps checks; provider cost is recorded per run. Price rule: cached reads cost zero; provider
      * calls stay within the declared boundary and record billed cost.
      *
-     * Operation `sites.seo.local.locations.delete` (mutation, beta, contract v3).
+     * Operation `sites.seo.local.locations.delete` (mutation, beta, contract v4).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_LOCAL_LOCATION_NOT_FOUND`: The location does not exist or has been removed. Recovery:
      *   `sites.seo.local.locations.list`.
      *
@@ -9507,11 +17586,13 @@ export interface SitesModuleClient {
      */
     sitesSeoLocalLocationsDelete(input: SitesContractMap["sites.seo.local.locations.delete"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.local.locations.delete"]['output']>;
     /**
+     * List sites SEO local locations.
+     *
      * List local SEO locations and their tracked keywords. Local rank grids are list-priced Google
      * Maps checks; provider cost is recorded per run. Price rule: cached reads cost zero; provider
      * calls stay within the declared boundary and record billed cost.
      *
-     * Operation `sites.seo.local.locations.list` (query, beta, contract v2).
+     * Operation `sites.seo.local.locations.list` (query, beta, contract v3).
      * Cursor-paginated: `iterate("sites.seo.local.locations.list", input)` walks every page.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
@@ -9527,19 +17608,25 @@ export interface SitesModuleClient {
      */
     sitesSeoLocalLocationsList(input?: SitesContractMap["sites.seo.local.locations.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.local.locations.list"]['output']>;
     /**
+     * Update sites SEO local location.
+     *
      * Update a local business location. Local rank grids are list-priced Google Maps checks; provider
      * cost is recorded per run. Price rule: cached reads cost zero; provider calls stay within the
      * declared boundary and record billed cost.
      *
-     * Operation `sites.seo.local.locations.update` (mutation, beta, contract v3).
+     * Operation `sites.seo.local.locations.update` (mutation, beta, contract v4).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_LOCAL_LOCATION_NOT_FOUND`: The location does not exist or has been removed. Recovery:
      *   `sites.seo.local.locations.list`.
      * - `SEO_LOCAL_LOCATION_COORDINATE_INVALID`: The coordinates cannot form a supported grid. Recovery:
@@ -9557,18 +17644,24 @@ export interface SitesModuleClient {
      */
     sitesSeoLocalLocationsUpdate(input: SitesContractMap["sites.seo.local.locations.update"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.local.locations.update"]['output']>;
     /**
+     * Update sites SEO market.
+     *
      * Set the account market used by SEO research. Price rule: cached reads cost zero; provider calls
      * stay within the declared boundary and record billed cost.
      *
-     * Operation `sites.seo.market.update` (mutation, beta, contract v3).
+     * Operation `sites.seo.market.update` (mutation, beta, contract v4).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_MARKET_LANGUAGE_UNSUPPORTED`: The selected location does not support the requested market
      *   language. Recovery: `sites.seo.market.update`.
      *
@@ -9584,6 +17677,8 @@ export interface SitesModuleClient {
      */
     sitesSeoMarketUpdate(input: SitesContractMap["sites.seo.market.update"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.market.update"]['output']>;
     /**
+     * Assign sites SEO opportunity.
+     *
      * Manage durable SEO opportunities and editable plans. Price rule: cached reads cost zero;
      * provider calls stay within the declared boundary and record billed cost.
      *
@@ -9594,8 +17689,12 @@ export interface SitesModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_OPPORTUNITY_ALREADY_LINKED`: The opportunity already has linked work. Recovery:
      *   `operations.discovery.get`.
      * - `SEO_OPPORTUNITY_CONFLICT`: The opportunity changed; refresh and retry. Recovery:
@@ -9619,6 +17718,8 @@ export interface SitesModuleClient {
      */
     sitesSeoOpportunitiesAssign(input: SitesContractMap["sites.seo.opportunities.assign"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.opportunities.assign"]['output']>;
     /**
+     * Create sites SEO opportunity.
+     *
      * Manage durable SEO opportunities and editable plans. Price rule: cached reads cost zero;
      * provider calls stay within the declared boundary and record billed cost.
      *
@@ -9629,8 +17730,12 @@ export interface SitesModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_OPPORTUNITY_IDEMPOTENCY_CONFLICT`: The idempotency key was reused for different opportunity
      *   input. Recovery: `operations.discovery.get`.
      *
@@ -9647,6 +17752,8 @@ export interface SitesModuleClient {
      */
     sitesSeoOpportunitiesCreate(input: SitesContractMap["sites.seo.opportunities.create"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.opportunities.create"]['output']>;
     /**
+     * Delete sites SEO opportunity.
+     *
      * Manage durable SEO opportunities and editable plans. Price rule: cached reads cost zero;
      * provider calls stay within the declared boundary and record billed cost.
      *
@@ -9657,8 +17764,12 @@ export interface SitesModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_OPPORTUNITY_ALREADY_LINKED`: The opportunity already has linked work. Recovery:
      *   `operations.discovery.get`.
      * - `SEO_OPPORTUNITY_CONFLICT`: The opportunity changed; refresh and retry. Recovery:
@@ -9680,6 +17791,8 @@ export interface SitesModuleClient {
      */
     sitesSeoOpportunitiesDelete(input: SitesContractMap["sites.seo.opportunities.delete"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.opportunities.delete"]['output']>;
     /**
+     * Generate sites SEO opportunity.
+     *
      * Manage durable SEO opportunities and editable plans. Price rule: cached reads cost zero;
      * provider calls stay within the declared boundary and record billed cost.
      *
@@ -9690,8 +17803,12 @@ export interface SitesModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_OPPORTUNITY_IDEMPOTENCY_CONFLICT`: The idempotency key was reused for different opportunity
      *   input. Recovery: `operations.discovery.get`.
      * - `SEO_RESEARCH_NOT_FOUND`: One or more saved research results were not found. Recovery:
@@ -9713,6 +17830,8 @@ export interface SitesModuleClient {
      */
     sitesSeoOpportunitiesGenerate(input: SitesContractMap["sites.seo.opportunities.generate"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.opportunities.generate"]['output']>;
     /**
+     * Generate sites SEO opportunity pages.
+     *
      * Manage durable SEO opportunities and editable plans. Price rule: cached reads cost zero;
      * provider calls stay within the declared boundary and record billed cost.
      *
@@ -9723,8 +17842,12 @@ export interface SitesModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_OPPORTUNITY_IDEMPOTENCY_CONFLICT`: The idempotency key was reused for different opportunity
      *   input. Recovery: `operations.discovery.get`.
      * - `SEO_PAGE_SCORING_NO_OBSERVATIONS`: No Search Console property is linked to this SEO site, so
@@ -9748,6 +17871,8 @@ export interface SitesModuleClient {
      */
     sitesSeoOpportunitiesGeneratePages(input?: SitesContractMap["sites.seo.opportunities.generatePages"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.opportunities.generatePages"]['output']>;
     /**
+     * Get sites SEO opportunity.
+     *
      * Manage durable SEO opportunities and editable plans. Price rule: cached reads cost zero;
      * provider calls stay within the declared boundary and record billed cost.
      *
@@ -9768,6 +17893,8 @@ export interface SitesModuleClient {
      */
     sitesSeoOpportunitiesGet(input: SitesContractMap["sites.seo.opportunities.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.opportunities.get"]['output']>;
     /**
+     * Assign sites SEO opportunities keyword.
+     *
      * Manage durable SEO opportunities and editable plans. Price rule: cached reads cost zero;
      * provider calls stay within the declared boundary and record billed cost.
      *
@@ -9778,8 +17905,12 @@ export interface SitesModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_OPPORTUNITY_CONFLICT`: The opportunity changed; refresh and retry. Recovery:
      *   `sites.seo.opportunities.get`.
      * - `SEO_OPPORTUNITY_NOT_FOUND`: The SEO opportunity was not found. Recovery:
@@ -9798,6 +17929,8 @@ export interface SitesModuleClient {
      */
     sitesSeoOpportunitiesKeywordAssign(input: SitesContractMap["sites.seo.opportunities.keyword.assign"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.opportunities.keyword.assign"]['output']>;
     /**
+     * List sites SEO opportunities.
+     *
      * Manage durable SEO opportunities and editable plans. Price rule: cached reads cost zero;
      * provider calls stay within the declared boundary and record billed cost.
      *
@@ -9817,6 +17950,8 @@ export interface SitesModuleClient {
      */
     sitesSeoOpportunitiesList(input?: SitesContractMap["sites.seo.opportunities.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.opportunities.list"]['output']>;
     /**
+     * Update sites SEO opportunity.
+     *
      * Manage durable SEO opportunities and editable plans. Price rule: cached reads cost zero;
      * provider calls stay within the declared boundary and record billed cost.
      *
@@ -9827,8 +17962,12 @@ export interface SitesModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_OPPORTUNITY_CONFLICT`: The opportunity changed; refresh and retry. Recovery:
      *   `sites.seo.opportunities.get`.
      * - `SEO_OPPORTUNITY_NOT_FOUND`: The SEO opportunity was not found. Recovery:
@@ -9847,6 +17986,8 @@ export interface SitesModuleClient {
      */
     sitesSeoOpportunitiesUpdate(input: SitesContractMap["sites.seo.opportunities.update"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.opportunities.update"]['output']>;
     /**
+     * Update sites SEO opportunity plan.
+     *
      * Manage durable SEO opportunities and editable plans. Price rule: cached reads cost zero;
      * provider calls stay within the declared boundary and record billed cost.
      *
@@ -9857,8 +17998,12 @@ export interface SitesModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_OPPORTUNITY_PLAN_CONFLICT`: Opportunity plan conflict. Recovery:
      *   `sites.seo.opportunities.list`.
      * - `SEO_OPPORTUNITY_PLAN_NOT_FOUND`: Opportunity plan not found. Recovery:
@@ -9879,6 +18024,8 @@ export interface SitesModuleClient {
      */
     sitesSeoOpportunityPlansUpdate(input: SitesContractMap["sites.seo.opportunityPlans.update"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.opportunityPlans.update"]['output']>;
     /**
+     * Import sites SEO outcome events.
+     *
      * Reads key events from the site's owned analytics when the account tracks the site (no Google
      * connection needed), otherwise from its GA4 connection; `source` names which. Stores
      * provider-scoped events; AI-assistant referral sessions and key events are stored apart from them
@@ -9887,15 +18034,20 @@ export interface SitesModuleClient {
      * Price rule: cached reads cost zero; provider calls stay within the declared boundary and record
      * billed cost.
      *
-     * Operation `sites.seo.outcomeEvents.import` (mutation, beta, contract v2).
+     * Operation `sites.seo.outcomeEvents.import` (mutation, beta, contract v3).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input). The
+     *   request has no Idempotency-Key header; resend it with one.
      * - `SEO_OUTCOMES_INGESTION_FAILED`: Key events were not stored because the analytics read failed.
      *   Recovery: `operations.discovery.get`.
      * - `SEO_KEY_EVENT_INSTRUMENTATION_UNAVAILABLE`: Analytics key events cannot be read: connect Google
@@ -9915,6 +18067,8 @@ export interface SitesModuleClient {
      */
     sitesSeoOutcomeEventsImport(input: SitesContractMap["sites.seo.outcomeEvents.import"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.outcomeEvents.import"]['output']>;
     /**
+     * Create sites SEO outcome.
+     *
      * Uses scoped, deduplicated organic-search events and explicit CRM identity evidence. AI-assistant
      * referral sessions and key events are reported separately in aiAssistant and never counted as
      * organic. For a tracked site, organic bookings, contracts and payments (first touch of the linked
@@ -9923,15 +18077,20 @@ export interface SitesModuleClient {
      * instrumentation returns null outcome counts, never zero leads from traffic. Price rule: cached
      * reads cost zero; provider calls stay within the declared boundary and record billed cost.
      *
-     * Operation `sites.seo.outcomes.create` (mutation, beta, contract v2).
+     * Operation `sites.seo.outcomes.create` (mutation, beta, contract v3).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input). The
+     *   request has no Idempotency-Key header; resend it with one.
      * - `SEO_OUTCOME_REPORT_FAILED`: The SEO outcome report could not be persisted. Recovery:
      *   `operations.discovery.get`.
      *
@@ -9949,6 +18108,8 @@ export interface SitesModuleClient {
      */
     sitesSeoOutcomesCreate(input: SitesContractMap["sites.seo.outcomes.create"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.outcomes.create"]['output']>;
     /**
+     * List sites SEO outcomes.
+     *
      * List stored SEO outcome reports for reload-safe workspace continuity. Price rule: cached reads
      * cost zero; provider calls stay within the declared boundary and record billed cost.
      *
@@ -9968,11 +18129,13 @@ export interface SitesModuleClient {
      */
     sitesSeoOutcomesList(input?: SitesContractMap["sites.seo.outcomes.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.outcomes.list"]['output']>;
     /**
+     * Get sites SEO overview.
+     *
      * Read the saved SEO market, tracked resources, active work, and explicit supported or unavailable
      * actions that Flow uses to establish an SEO goal. Price rule: cached reads cost zero; provider
      * calls stay within the declared boundary and record billed cost.
      *
-     * Operation `sites.seo.overview.get` (query, beta, contract v2).
+     * Operation `sites.seo.overview.get` (query, beta, contract v3).
      *
      * @example Read SEO context
      * ```ts
@@ -9983,6 +18146,8 @@ export interface SitesModuleClient {
      */
     sitesSeoOverviewGet(input?: SitesContractMap["sites.seo.overview.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.overview.get"]['output']>;
     /**
+     * Get sites SEO page.
+     *
      * Read one index coverage page. Price rule: cached reads cost zero; provider calls stay within the
      * declared boundary and record billed cost.
      *
@@ -10004,6 +18169,8 @@ export interface SitesModuleClient {
      */
     sitesSeoPagesGet(input: SitesContractMap["sites.seo.pages.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.pages.get"]['output']>;
     /**
+     * List sites SEO pages.
+     *
      * List index coverage pages with lifecycle, coverage group, and exclusion filters. Price rule:
      * cached reads cost zero; provider calls stay within the declared boundary and record billed cost.
      *
@@ -10026,6 +18193,8 @@ export interface SitesModuleClient {
      */
     sitesSeoPagesList(input: SitesContractMap["sites.seo.pages.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.pages.list"]['output']>;
     /**
+     * Reconcile sites SEO page diagnosis.
+     *
      * Recompute the diagnosis for one URL from stored crawl and inspection signals. Price rule: cached
      * reads cost zero; provider calls stay within the declared boundary and record billed cost.
      *
@@ -10036,8 +18205,12 @@ export interface SitesModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_PAGE_NOT_FOUND`: The page does not exist in the credential tenant. Recovery:
      *   `sites.seo.pages.list`.
      * - `SEO_PAGE_REVISION_CONFLICT`: The page changed during the write. Recovery:
@@ -10055,6 +18228,8 @@ export interface SitesModuleClient {
      */
     sitesSeoPagesReconcileDiagnosis(input: SitesContractMap["sites.seo.pages.reconcileDiagnosis"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.pages.reconcileDiagnosis"]['output']>;
     /**
+     * Get sites SEO pages summary.
+     *
      * Count the index coverage pages of a site by coverage group (the groups sites.seo.pages.list
      * filters by). Price rule: cached reads cost zero; provider calls stay within the declared
      * boundary and record billed cost.
@@ -10072,6 +18247,8 @@ export interface SitesModuleClient {
      */
     sitesSeoPagesSummaryGet(input: SitesContractMap["sites.seo.pages.summary.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.pages.summary.get"]['output']>;
     /**
+     * Update sites SEO page.
+     *
      * Exclude or include a URL from index coverage automation. Price rule: cached reads cost zero;
      * provider calls stay within the declared boundary and record billed cost.
      *
@@ -10082,8 +18259,12 @@ export interface SitesModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_PAGE_NOT_FOUND`: The page does not exist in the credential tenant. Recovery:
      *   `sites.seo.pages.list`.
      * - `SEO_PAGE_REVISION_CONFLICT`: The page changed during the write. Recovery:
@@ -10104,6 +18285,8 @@ export interface SitesModuleClient {
      */
     sitesSeoPagesUpdate(input: SitesContractMap["sites.seo.pages.update"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.pages.update"]['output']>;
     /**
+     * Create sites SEO page speed check.
+     *
      * Post bounded Lighthouse page speed tasks for pages and devices; collect them later. Price rule:
      * cached reads cost zero; provider calls stay within the declared boundary and record billed cost.
      *
@@ -10114,8 +18297,12 @@ export interface SitesModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_PAGE_SPEED_URL_OUTSIDE_SITE`: A supplied URL is not an HTTP page on the requested site.
      *   Recovery: `sites.seo.pageSpeed.checks.estimate`.
      * - `SEO_PAGE_SPEED_RUN_NOT_FOUND`: The run does not exist in the credential tenant. Recovery:
@@ -10146,6 +18333,8 @@ export interface SitesModuleClient {
      */
     sitesSeoPageSpeedChecksCreate(input?: SitesContractMap["sites.seo.pageSpeed.checks.create"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.pageSpeed.checks.create"]['output']>;
     /**
+     * Estimate sites SEO page speed check.
+     *
      * Estimate the cost of a page speed check before any provider task is posted. Price rule: cached
      * reads cost zero; provider calls stay within the declared boundary and record billed cost.
      *
@@ -10169,6 +18358,8 @@ export interface SitesModuleClient {
      */
     sitesSeoPageSpeedChecksEstimate(input?: SitesContractMap["sites.seo.pageSpeed.checks.estimate"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.pageSpeed.checks.estimate"]['output']>;
     /**
+     * List sites SEO page speed checks.
+     *
      * List page speed checks, newest first, optionally only those linked to one hosted website; each
      * run carries its lab results and field vitals. Price rule: cached reads cost zero; provider calls
      * stay within the declared boundary and record billed cost.
@@ -10189,6 +18380,8 @@ export interface SitesModuleClient {
      */
     sitesSeoPageSpeedChecksList(input?: SitesContractMap["sites.seo.pageSpeed.checks.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.pageSpeed.checks.list"]['output']>;
     /**
+     * Update sites SEO page speed check.
+     *
      * Collect finished page speed tasks; when every task is done, record the findings as an audit
      * report. Price rule: cached reads cost zero; provider calls stay within the declared boundary and
      * record billed cost.
@@ -10198,6 +18391,8 @@ export interface SitesModuleClient {
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_PAGE_SPEED_RUN_NOT_FOUND`: The run does not exist in the credential tenant. Recovery:
      *   `operations.discovery.get`.
      *
@@ -10212,6 +18407,8 @@ export interface SitesModuleClient {
      */
     sitesSeoPageSpeedChecksUpdate(input: SitesContractMap["sites.seo.pageSpeed.checks.update"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.pageSpeed.checks.update"]['output']>;
     /**
+     * List sites SEO page speed results.
+     *
      * List page speed lab results, newest first, optionally for one URL to compare over time. Price
      * rule: cached reads cost zero; provider calls stay within the declared boundary and record billed
      * cost.
@@ -10232,19 +18429,26 @@ export interface SitesModuleClient {
      */
     sitesSeoPageSpeedResultsList(input?: SitesContractMap["sites.seo.pageSpeed.results.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.pageSpeed.results.list"]['output']>;
     /**
+     * Create sites SEO performance comparison.
+     *
      * Uses stored observations and preserves measured, partial, stale, unknown, and not-ready states;
      * differences are descriptive and not causal proof. Price rule: cached reads cost zero; provider
      * calls stay within the declared boundary and record billed cost.
      *
-     * Operation `sites.seo.performance.comparisons.create` (mutation, beta, contract v2).
+     * Operation `sites.seo.performance.comparisons.create` (mutation, beta, contract v3).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input). The
+     *   request has no Idempotency-Key header; resend it with one.
      * - `SEO_PERFORMANCE_COMPARISON_FAILED`: The comparison could not be persisted. Recovery:
      *   `operations.discovery.get`.
      *
@@ -10276,19 +18480,26 @@ export interface SitesModuleClient {
      */
     sitesSeoPerformanceComparisonsCreate(input: SitesContractMap["sites.seo.performance.comparisons.create"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.performance.comparisons.create"]['output']>;
     /**
+     * Import sites SEO performance observations.
+     *
      * Reads an injected Search Console adapter and stores normalized rows. Provider failures write
      * nothing and repeated idempotency keys replay the same batch. Price rule: cached reads cost zero;
      * provider calls stay within the declared boundary and record billed cost.
      *
-     * Operation `sites.seo.performance.observations.import` (mutation, beta, contract v2).
+     * Operation `sites.seo.performance.observations.import` (mutation, beta, contract v3).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input). The
+     *   request has no Idempotency-Key header; resend it with one.
      * - `SEO_PERFORMANCE_INGESTION_FAILED`: Search Console observations were not stored because the
      *   provider read failed. Recovery: `operations.discovery.get`.
      *
@@ -10309,10 +18520,12 @@ export interface SitesModuleClient {
      */
     sitesSeoPerformanceObservationsImport(input: SitesContractMap["sites.seo.performance.observations.import"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.performance.observations.import"]['output']>;
     /**
+     * List sites SEO performance observations.
+     *
      * Read tenant-scoped normalized Search Console observations. Price rule: cached reads cost zero;
      * provider calls stay within the declared boundary and record billed cost.
      *
-     * Operation `sites.seo.performance.observations.list` (query, beta, contract v2).
+     * Operation `sites.seo.performance.observations.list` (query, beta, contract v3).
      * Cursor-paginated: `iterate("sites.seo.performance.observations.list", input)` walks every page.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
@@ -10330,6 +18543,8 @@ export interface SitesModuleClient {
      */
     sitesSeoPerformanceObservationsList(input: SitesContractMap["sites.seo.performance.observations.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.performance.observations.list"]['output']>;
     /**
+     * Get sites SEO plan.
+     *
      * Read a specific SEO plan. Price rule: cached reads cost zero; provider calls stay within the
      * declared boundary and record billed cost.
      *
@@ -10349,6 +18564,8 @@ export interface SitesModuleClient {
      */
     sitesSeoPlansGet(input: SitesContractMap["sites.seo.plans.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.plans.get"]['output']>;
     /**
+     * List sites SEO plans.
+     *
      * List recent SEO plans. Price rule: cached reads cost zero; provider calls stay within the
      * declared boundary and record billed cost.
      *
@@ -10370,6 +18587,8 @@ export interface SitesModuleClient {
      */
     sitesSeoPlansList(input?: SitesContractMap["sites.seo.plans.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.plans.list"]['output']>;
     /**
+     * Propose sites SEO plan.
+     *
      * Propose a typed, site-specific SEO action plan from bounded evidence. Price rule: cached reads
      * cost zero; provider calls stay within the declared boundary and record billed cost.
      *
@@ -10380,8 +18599,12 @@ export interface SitesModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_PLAN_SPONSOR_REQUIRED`: No active owner or administrator can sponsor the proposed work.
      *   Recovery: `operations.discovery.get`.
      * - `SEO_PLANNER_UNAVAILABLE`: Planner evidence is not configured; retry when it is available.
@@ -10406,6 +18629,8 @@ export interface SitesModuleClient {
      */
     sitesSeoPlansPropose(input: SitesContractMap["sites.seo.plans.propose"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.plans.propose"]['output']>;
     /**
+     * Run sites SEO plan.
+     *
      * Start eligible actions from an SEO plan. Price rule: cached reads cost zero; provider calls stay
      * within the declared boundary and record billed cost.
      *
@@ -10416,8 +18641,12 @@ export interface SitesModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_PLAN_NOT_FOUND`: No matching saved plan exists. Recovery: `sites.seo.plans.propose`.
      * - `SEO_PLAN_CONFLICT`: The plan changed during queue admission. Recovery: `sites.seo.plans.get`.
      *
@@ -10432,6 +18661,8 @@ export interface SitesModuleClient {
      */
     sitesSeoPlansRun(input: SitesContractMap["sites.seo.plans.run"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.plans.run"]['output']>;
     /**
+     * Create sites SEO publication.
+     *
      * Link one exact article revision and prepared change to a publication receipt. Price rule: cached
      * reads cost zero; provider calls stay within the declared boundary and record billed cost.
      *
@@ -10442,8 +18673,12 @@ export interface SitesModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Typical request
      * ```ts
@@ -10456,6 +18691,8 @@ export interface SitesModuleClient {
      */
     sitesSeoPublicationsCreate(input: SitesContractMap["sites.seo.publications.create"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.publications.create"]['output']>;
     /**
+     * Get sites SEO publication.
+     *
      * Read publication state without treating a PR or preview as live. Price rule: cached reads cost
      * zero; provider calls stay within the declared boundary and record billed cost.
      *
@@ -10476,6 +18713,8 @@ export interface SitesModuleClient {
      */
     sitesSeoPublicationsGet(input: SitesContractMap["sites.seo.publications.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.publications.get"]['output']>;
     /**
+     * List sites SEO publications.
+     *
      * List tenant-scoped publication receipts for workspace continuity. Price rule: cached reads cost
      * zero; provider calls stay within the declared boundary and record billed cost.
      *
@@ -10495,6 +18734,8 @@ export interface SitesModuleClient {
      */
     sitesSeoPublicationsList(input?: SitesContractMap["sites.seo.publications.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.publications.list"]['output']>;
     /**
+     * Reconcile sites SEO publication.
+     *
      * Record a user-reported publication made outside moreflow; verified provider evidence arrives
      * through sites.seo.publications.verify. Price rule: cached reads cost zero; provider calls stay
      * within the declared boundary and record billed cost.
@@ -10506,8 +18747,12 @@ export interface SitesModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_PUBLICATION_NOT_FOUND`: The publication receipt was not found. Recovery:
      *   `sites.seo.publications.list`.
      *
@@ -10524,6 +18769,8 @@ export interface SitesModuleClient {
      */
     sitesSeoPublicationsReconcile(input: SitesContractMap["sites.seo.publications.reconcile"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.publications.reconcile"]['output']>;
     /**
+     * Verify sites SEO publication.
+     *
      * Fetch provider-owned deployment evidence and the canonical page before recording live state.
      * Pending deployment and stale caches remain retryable. Repeated verification uses the same
      * deployment/commit event identity and returns an existing live receipt unchanged. Price rule:
@@ -10536,8 +18783,12 @@ export interface SitesModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_DEPLOYMENT_EVIDENCE_UNAVAILABLE`: Configure a supported production deployment evidence
      *   adapter. Recovery: `operations.discovery.get`.
      * - `SEO_PUBLICATION_DEPLOY_NOT_SEEN`: The change is on the default branch, but the public page does
@@ -10561,10 +18812,12 @@ export interface SitesModuleClient {
      */
     sitesSeoPublicationsVerify(input: SitesContractMap["sites.seo.publications.verify"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.publications.verify"]['output']>;
     /**
+     * Estimate sites SEO rank tracking.
+     *
      * Estimate rank tracking cost without running a check. Price rule: cached reads cost zero;
      * provider calls stay within the declared boundary and record billed cost.
      *
-     * Operation `sites.seo.rankTracking.estimate` (query, beta, contract v2).
+     * Operation `sites.seo.rankTracking.estimate` (query, beta, contract v3).
      *
      * @example Typical request
      * ```ts
@@ -10580,18 +18833,24 @@ export interface SitesModuleClient {
      */
     sitesSeoRankTrackingEstimate(input?: SitesContractMap["sites.seo.rankTracking.estimate"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.rankTracking.estimate"]['output']>;
     /**
+     * Create sites SEO rank tracking keyword.
+     *
      * Add a keyword to rank tracking. Price rule: cached reads cost zero; provider calls stay within
      * the declared boundary and record billed cost.
      *
-     * Operation `sites.seo.rankTracking.keywords.create` (mutation, beta, contract v3).
+     * Operation `sites.seo.rankTracking.keywords.create` (mutation, beta, contract v4).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_MARKET_MISSING`: No saved market and no complete market override exists. Recovery:
      *   `sites.seo.market.update`.
      * - `SEO_MARKET_LANGUAGE_UNSUPPORTED`: The requested location and language pair is unsupported.
@@ -10613,18 +18872,24 @@ export interface SitesModuleClient {
      */
     sitesSeoRankTrackingKeywordsCreate(input: SitesContractMap["sites.seo.rankTracking.keywords.create"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.rankTracking.keywords.create"]['output']>;
     /**
+     * Delete sites SEO rank tracking keyword.
+     *
      * Remove a keyword while retaining history. Price rule: cached reads cost zero; provider calls
      * stay within the declared boundary and record billed cost.
      *
-     * Operation `sites.seo.rankTracking.keywords.delete` (mutation, beta, contract v3).
+     * Operation `sites.seo.rankTracking.keywords.delete` (mutation, beta, contract v4).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_RANK_TRACKING_UNAVAILABLE`: Rank tracking storage is not configured. Recovery:
      *   `operations.discovery.get`.
      * - `SEO_RANK_KEYWORD_NOT_FOUND`: The tracked keyword does not belong to this account or has been
@@ -10641,11 +18906,13 @@ export interface SitesModuleClient {
      */
     sitesSeoRankTrackingKeywordsDelete(input: SitesContractMap["sites.seo.rankTracking.keywords.delete"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.rankTracking.keywords.delete"]['output']>;
     /**
+     * Get sites SEO rank tracking keyword.
+     *
      * Read one tracked keyword's full ranking history, URL changes, SERP features, and AI Overview
      * citations. Price rule: cached reads cost zero; provider calls stay within the declared boundary
      * and record billed cost.
      *
-     * Operation `sites.seo.rankTracking.keywords.get` (query, beta, contract v2).
+     * Operation `sites.seo.rankTracking.keywords.get` (query, beta, contract v3).
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
      * - `SEO_RANK_TRACKING_UNAVAILABLE`: Rank tracking storage is not configured. Recovery:
@@ -10664,18 +18931,24 @@ export interface SitesModuleClient {
      */
     sitesSeoRankTrackingKeywordsGet(input: SitesContractMap["sites.seo.rankTracking.keywords.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.rankTracking.keywords.get"]['output']>;
     /**
+     * Import sites SEO rank tracking keywords.
+     *
      * Track several keywords on desktop and/or mobile at once. Price rule: cached reads cost zero;
      * provider calls stay within the declared boundary and record billed cost.
      *
-     * Operation `sites.seo.rankTracking.keywords.import` (mutation, beta, contract v3).
+     * Operation `sites.seo.rankTracking.keywords.import` (mutation, beta, contract v4).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_MARKET_MISSING`: No saved market and no complete market override exists. Recovery:
      *   `sites.seo.market.update`.
      * - `SEO_MARKET_LANGUAGE_UNSUPPORTED`: The requested location and language pair is unsupported.
@@ -10702,10 +18975,12 @@ export interface SitesModuleClient {
      */
     sitesSeoRankTrackingKeywordsImport(input: SitesContractMap["sites.seo.rankTracking.keywords.import"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.rankTracking.keywords.import"]['output']>;
     /**
+     * List sites SEO rank tracking keywords.
+     *
      * List tracked ranking keywords. Price rule: cached reads cost zero; provider calls stay within
      * the declared boundary and record billed cost.
      *
-     * Operation `sites.seo.rankTracking.keywords.list` (query, beta, contract v2).
+     * Operation `sites.seo.rankTracking.keywords.list` (query, beta, contract v3).
      * Cursor-paginated: `iterate("sites.seo.rankTracking.keywords.list", input)` walks every page.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
@@ -10721,10 +18996,12 @@ export interface SitesModuleClient {
      */
     sitesSeoRankTrackingKeywordsList(input?: SitesContractMap["sites.seo.rankTracking.keywords.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.rankTracking.keywords.list"]['output']>;
     /**
+     * Get sites SEO rank tracking overview.
+     *
      * Read visibility score, keyword movement, movers, and highlights. Price rule: cached reads cost
      * zero; provider calls stay within the declared boundary and record billed cost.
      *
-     * Operation `sites.seo.rankTracking.overview.get` (query, beta, contract v2).
+     * Operation `sites.seo.rankTracking.overview.get` (query, beta, contract v3).
      *
      * @example Typical request
      * ```ts
@@ -10735,18 +19012,24 @@ export interface SitesModuleClient {
      */
     sitesSeoRankTrackingOverviewGet(input?: SitesContractMap["sites.seo.rankTracking.overview.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.rankTracking.overview.get"]['output']>;
     /**
+     * Run sites SEO rank tracking.
+     *
      * Run a bounded rank check. Price rule: cached reads cost zero; provider calls stay within the
      * declared boundary and record billed cost.
      *
-     * Operation `sites.seo.rankTracking.run` (mutation, beta, contract v3).
+     * Operation `sites.seo.rankTracking.run` (mutation, beta, contract v4).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_PROVIDER_RATE_LIMITED`: DataForSEO refuses a request because its rate limit is reached.
      *   Recovery: `operations.discovery.get`.
      * - `SEO_PROVIDER_AUTH_FAILED`: DataForSEO credentials are rejected; an operator must repair
@@ -10777,11 +19060,13 @@ export interface SitesModuleClient {
      */
     sitesSeoRankTrackingRun(input?: SitesContractMap["sites.seo.rankTracking.run"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.rankTracking.run"]['output']>;
     /**
+     * Get sites SEO rank tracking run.
+     *
      * Read the durable completed rank-tracking run, its full snapshots, per-check failures and
      * measured cost without contacting a provider. Price rule: cached reads cost zero; provider calls
      * stay within the declared boundary and record billed cost.
      *
-     * Operation `sites.seo.rankTracking.runs.get` (query, beta, contract v2).
+     * Operation `sites.seo.rankTracking.runs.get` (query, beta, contract v3).
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
      * - `SEO_RESEARCH_NOT_FOUND`: The saved run is missing, belongs to another account, or has a
@@ -10798,10 +19083,12 @@ export interface SitesModuleClient {
      */
     sitesSeoRankTrackingRunsGet(input: SitesContractMap["sites.seo.rankTracking.runs.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.rankTracking.runs.get"]['output']>;
     /**
+     * Get sites SEO rank tracking schedule.
+     *
      * Read the saved rank tracking schedule. Price rule: cached reads cost zero; provider calls stay
      * within the declared boundary and record billed cost.
      *
-     * Operation `sites.seo.rankTracking.schedule.get` (query, beta, contract v2).
+     * Operation `sites.seo.rankTracking.schedule.get` (query, beta, contract v3).
      *
      * @example Typical request
      * ```ts
@@ -10812,18 +19099,24 @@ export interface SitesModuleClient {
      */
     sitesSeoRankTrackingScheduleGet(input?: SitesContractMap["sites.seo.rankTracking.schedule.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.rankTracking.schedule.get"]['output']>;
     /**
+     * Update sites SEO rank tracking schedule.
+     *
      * Set an approved rank tracking schedule. Price rule: cached reads cost zero; provider calls stay
      * within the declared boundary and record billed cost.
      *
-     * Operation `sites.seo.rankTracking.schedule.update` (mutation, beta, contract v3).
+     * Operation `sites.seo.rankTracking.schedule.update` (mutation, beta, contract v4).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_RANK_TRACKING_UNAVAILABLE`: Rank tracking storage is not configured. Recovery:
      *   `operations.discovery.get`.
      * - `SEO_RANK_TRACKING_OVER_CEILING`: The fresh rank check estimate exceeds the requested cost
@@ -10833,8 +19126,7 @@ export interface SitesModuleClient {
      * ```ts
      * await moreflow.sitesSeoRankTrackingScheduleUpdate({
      *   cadence: "monthly",
-     *   depth: 20,
-     *   method: "queued"
+     *   depth: 20
      * });
      * ```
      *
@@ -10842,10 +19134,12 @@ export interface SitesModuleClient {
      */
     sitesSeoRankTrackingScheduleUpdate(input?: SitesContractMap["sites.seo.rankTracking.schedule.update"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.rankTracking.schedule.update"]['output']>;
     /**
+     * List sites SEO rank tracking snapshots.
+     *
      * List ranking snapshots and period changes. Price rule: cached reads cost zero; provider calls
      * stay within the declared boundary and record billed cost.
      *
-     * Operation `sites.seo.rankTracking.snapshots.list` (query, beta, contract v2).
+     * Operation `sites.seo.rankTracking.snapshots.list` (query, beta, contract v3).
      * Cursor-paginated: `iterate("sites.seo.rankTracking.snapshots.list", input)` walks every page.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
@@ -10863,10 +19157,12 @@ export interface SitesModuleClient {
      */
     sitesSeoRankTrackingSnapshotsList(input?: SitesContractMap["sites.seo.rankTracking.snapshots.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.rankTracking.snapshots.list"]['output']>;
     /**
+     * Get sites SEO rank tracking trend.
+     *
      * Read the daily visibility, average position, and position band trend. Price rule: cached reads
      * cost zero; provider calls stay within the declared boundary and record billed cost.
      *
-     * Operation `sites.seo.rankTracking.trend.get` (query, beta, contract v2).
+     * Operation `sites.seo.rankTracking.trend.get` (query, beta, contract v3).
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
      * - `SEO_RANK_TRACKING_UNAVAILABLE`: Rank tracking storage is not configured. Recovery:
@@ -10883,10 +19179,12 @@ export interface SitesModuleClient {
      */
     sitesSeoRankTrackingTrendGet(input?: SitesContractMap["sites.seo.rankTracking.trend.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.rankTracking.trend.get"]['output']>;
     /**
+     * Get sites SEO research funnel.
+     *
      * Group a saved keyword research result by intent, demand, and difficulty. Price rule: cached
      * reads cost zero; provider calls stay within the declared boundary and record billed cost.
      *
-     * Operation `sites.seo.research.funnel.get` (query, beta, contract v2).
+     * Operation `sites.seo.research.funnel.get` (query, beta, contract v3).
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
      * - `SEO_RESEARCH_NOT_FOUND`: The saved result does not belong to this account, no longer exists, or
@@ -10901,10 +19199,12 @@ export interface SitesModuleClient {
      */
     sitesSeoResearchFunnelGet(input?: SitesContractMap["sites.seo.research.funnel.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.research.funnel.get"]['output']>;
     /**
+     * Get sites SEO research history.
+     *
      * Read a saved SEO research result. Price rule: cached reads cost zero; provider calls stay within
      * the declared boundary and record billed cost.
      *
-     * Operation `sites.seo.research.history.get` (query, beta, contract v2).
+     * Operation `sites.seo.research.history.get` (query, beta, contract v3).
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
      * - `SEO_RESEARCH_NOT_FOUND`: The saved result does not belong to this account, no longer exists, or
@@ -10921,10 +19221,12 @@ export interface SitesModuleClient {
      */
     sitesSeoResearchHistoryGet(input: SitesContractMap["sites.seo.research.history.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.research.history.get"]['output']>;
     /**
+     * List sites SEO research history.
+     *
      * List saved SEO research results. Price rule: cached reads cost zero; provider calls stay within
      * the declared boundary and record billed cost.
      *
-     * Operation `sites.seo.research.history.list` (query, beta, contract v2).
+     * Operation `sites.seo.research.history.list` (query, beta, contract v3).
      * Cursor-paginated: `iterate("sites.seo.research.history.list", input)` walks every page.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
@@ -10940,10 +19242,12 @@ export interface SitesModuleClient {
      */
     sitesSeoResearchHistoryList(input?: SitesContractMap["sites.seo.research.history.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.research.history.list"]['output']>;
     /**
+     * Get sites SEO research opportunity.
+     *
      * List striking-distance keywords and competitor keyword gaps. Price rule: cached reads cost zero;
      * provider calls stay within the declared boundary and record billed cost.
      *
-     * Operation `sites.seo.research.opportunities.get` (query, beta, contract v2).
+     * Operation `sites.seo.research.opportunities.get` (query, beta, contract v3).
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
      * - `SEO_MARKET_MISSING`: No saved market and no complete market override exists. Recovery:
@@ -10973,6 +19277,8 @@ export interface SitesModuleClient {
      */
     sitesSeoResearchOpportunitiesGet(input: SitesContractMap["sites.seo.research.opportunities.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.research.opportunities.get"]['output']>;
     /**
+     * List sites SEO serp competitors.
+     *
      * Find domains competing for keywords. A fresh read contacts the paid SEO provider and stores a
      * complete research snapshot; a cache hit replays it without a provider call. maxResults bounds
      * the initial provider selection; limit and cursor page only that saved selection. nextCursor is
@@ -10981,7 +19287,7 @@ export interface SitesModuleClient {
      * (sourceTotalCount), log and failures. Price rule: cached reads cost zero; provider calls stay
      * within the declared boundary and record billed cost.
      *
-     * Operation `sites.seo.serp.competitors.list` (query, beta, contract v2).
+     * Operation `sites.seo.serp.competitors.list` (query, beta, contract v3).
      * Cursor-paginated: `iterate("sites.seo.serp.competitors.list", input)` walks every page.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
@@ -11017,10 +19323,12 @@ export interface SitesModuleClient {
      */
     sitesSeoSerpCompetitorsList(input: SitesContractMap["sites.seo.serp.competitors.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.serp.competitors.list"]['output']>;
     /**
+     * Get sites SEO serp.
+     *
      * Read organic SERP results for a keyword. Price rule: cached reads cost zero; provider calls stay
      * within the declared boundary and record billed cost.
      *
-     * Operation `sites.seo.serp.get` (query, beta, contract v2).
+     * Operation `sites.seo.serp.get` (query, beta, contract v3).
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
      * - `SEO_MARKET_MISSING`: No saved market and no complete market override exists. Recovery:
@@ -11049,10 +19357,12 @@ export interface SitesModuleClient {
      */
     sitesSeoSerpGet(input: SitesContractMap["sites.seo.serp.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.serp.get"]['output']>;
     /**
+     * Get sites SEO share of voice.
+     *
      * Compare organic share of voice against competitors on tracked keywords. Price rule: cached reads
      * cost zero; provider calls stay within the declared boundary and record billed cost.
      *
-     * Operation `sites.seo.shareOfVoice.get` (query, beta, contract v2).
+     * Operation `sites.seo.shareOfVoice.get` (query, beta, contract v3).
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
      * - `SEO_MARKET_MISSING`: No saved market and no complete market override exists. Recovery:
@@ -11088,6 +19398,8 @@ export interface SitesModuleClient {
      */
     sitesSeoShareOfVoiceGet(input: SitesContractMap["sites.seo.shareOfVoice.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.shareOfVoice.get"]['output']>;
     /**
+     * Create sites SEO site context.
+     *
      * Create the account-owned SEO site context for a hosted website (siteId from sites.list) and
      * connector selections. Price rule: cached reads cost zero; provider calls stay within the
      * declared boundary and record billed cost.
@@ -11099,8 +19411,12 @@ export interface SitesModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_SITE_CONTEXT_EXISTS`: This account already has a saved SEO context. Recovery:
      *   `sites.seo.siteContext.get`.
      *
@@ -11121,6 +19437,8 @@ export interface SitesModuleClient {
      */
     sitesSeoSiteContextCreate(input: SitesContractMap["sites.seo.siteContext.create"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.siteContext.create"]['output']>;
     /**
+     * Get sites SEO site context.
+     *
      * Read the saved website, source links, and SEO setup requirements; audience, offer and services
      * are read with marketing.businessContext.get. Price rule: cached reads cost zero; provider calls
      * stay within the declared boundary and record billed cost.
@@ -11140,6 +19458,8 @@ export interface SitesModuleClient {
      */
     sitesSeoSiteContextGet(input?: SitesContractMap["sites.seo.siteContext.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.siteContext.get"]['output']>;
     /**
+     * List sites SEO site context.
+     *
      * List the account’s SEO website contexts one page at a time, oldest first, with the hosted
      * website each one is linked to; follow nextCursor for the rest. Price rule: cached reads cost
      * zero; provider calls stay within the declared boundary and record billed cost.
@@ -11160,6 +19480,8 @@ export interface SitesModuleClient {
      */
     sitesSeoSiteContextList(input?: SitesContractMap["sites.seo.siteContext.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.siteContext.list"]['output']>;
     /**
+     * Get sites SEO site context readiness.
+     *
      * Check missing website, connector, repository, and content prerequisites. Price rule: cached
      * reads cost zero; provider calls stay within the declared boundary and record billed cost.
      *
@@ -11178,6 +19500,8 @@ export interface SitesModuleClient {
      */
     sitesSeoSiteContextReadinessGet(input?: SitesContractMap["sites.seo.siteContext.readiness.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.siteContext.readiness.get"]['output']>;
     /**
+     * Update sites SEO site context.
+     *
      * Update the SEO site context with an exact revision; siteId links or unlinks the hosted website.
      * Price rule: cached reads cost zero; provider calls stay within the declared boundary and record
      * billed cost.
@@ -11189,15 +19513,19 @@ export interface SitesModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_SITE_CONTEXT_NOT_FOUND`: The credential tenant has no matching saved context. Recovery:
      *   `sites.seo.siteContext.get`.
      * - `SEO_SITE_CONTEXT_CONFLICT`: The expected revision is stale. Recovery:
      *   `sites.seo.siteContext.get`.
      * - `OBJECTIVE_OWNS_SETTING`: A Flow objective governs the automation mode or indexing opt-in being
      *   changed; details.fields names them. Take the setting over from the objective first. Recovery:
-     *   `operations.discovery.get`.
+     *   `flow.objectives.list`.
      *
      * @example Typical request
      * ```ts
@@ -11214,6 +19542,8 @@ export interface SitesModuleClient {
      */
     sitesSeoSiteContextUpdate(input: SitesContractMap["sites.seo.siteContext.update"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.siteContext.update"]['output']>;
     /**
+     * Create sites SEO target.
+     *
      * Persist an exact URL-to-source mapping only when the source is unambiguous, editable, and inside
      * the connected repository path policy. Price rule: cached reads cost zero; provider calls stay
      * within the declared boundary and record billed cost.
@@ -11225,8 +19555,12 @@ export interface SitesModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_REPOSITORY_CONNECTION_NOT_FOUND`: Repository connection not found. Recovery:
      *   `repositories.get`.
      * - `SEO_REPOSITORY_CONNECTION_UNAVAILABLE`: The repository connection could not be verified; no SEO
@@ -11277,6 +19611,8 @@ export interface SitesModuleClient {
      */
     sitesSeoTargetsCreate(input: SitesContractMap["sites.seo.targets.create"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.targets.create"]['output']>;
     /**
+     * Get sites SEO target.
+     *
      * Read a target mapping and revalidate its current repository base and configuration when
      * possible. Price rule: cached reads cost zero; provider calls stay within the declared boundary
      * and record billed cost.
@@ -11302,6 +19638,8 @@ export interface SitesModuleClient {
      */
     sitesSeoTargetsGet(input: SitesContractMap["sites.seo.targets.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.targets.get"]['output']>;
     /**
+     * Reconcile sites SEO target.
+     *
      * Reads the linked website repository's file list once, matches each sitemap, Search Console or
      * crawl page to its static Next.js or TanStack Start source, and saves a verified target for each
      * unambiguous match. Pages already mapped are kept; dynamic routes and ambiguous sources are
@@ -11314,8 +19652,12 @@ export interface SitesModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_SITE_CONTEXT_NOT_FOUND`: The SEO site does not exist in this account. Recovery:
      *   `sites.seo.siteContext.get`.
      * - `SEO_SITE_REPOSITORY_NOT_LINKED`: The site has no linked website repository, so no page can be
@@ -11345,18 +19687,24 @@ export interface SitesModuleClient {
      */
     sitesSeoTargetsReconcile(input: SitesContractMap["sites.seo.targets.reconcile"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.targets.reconcile"]['output']>;
     /**
+     * Create sites SEO website analysis.
+     *
      * Read a website and suggest the search terms to track. Price rule: cached reads cost zero;
      * provider calls stay within the declared boundary and record billed cost.
      *
-     * Operation `sites.seo.websiteAnalysis.create` (mutation, beta, contract v1).
+     * Operation `sites.seo.websiteAnalysis.create` (mutation, beta, contract v2).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_WEBSITE_ANALYSIS_UNAVAILABLE`: Website fetch or metered generation is not configured.
      *   Recovery: `operations.discovery.get`.
      * - `SEO_WEBSITE_MISSING`: Neither the input nor saved site or company has a website. Recovery:
@@ -11379,10 +19727,12 @@ export interface SitesModuleClient {
      */
     sitesSeoWebsiteAnalysisCreate(input?: SitesContractMap["sites.seo.websiteAnalysis.create"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.websiteAnalysis.create"]['output']>;
     /**
+     * Get sites SEO website analysis.
+     *
      * Read the newest saved website analysis. Price rule: cached reads cost zero; provider calls stay
      * within the declared boundary and record billed cost.
      *
-     * Operation `sites.seo.websiteAnalysis.get` (query, beta, contract v1).
+     * Operation `sites.seo.websiteAnalysis.get` (query, beta, contract v2).
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
      * - `SEO_WEBSITE_ANALYSIS_NOT_FOUND`: No recent saved website analysis exists. Recovery:
@@ -11397,6 +19747,8 @@ export interface SitesModuleClient {
      */
     sitesSeoWebsiteAnalysisGet(input?: SitesContractMap["sites.seo.websiteAnalysis.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.websiteAnalysis.get"]['output']>;
     /**
+     * Create sites SEO website change.
+     *
      * Revalidate target freshness and connection policy, then delegate to the existing
      * repository-change proposer. This operation never runs repository code itself. Price rule: cached
      * reads cost zero; provider calls stay within the declared boundary and record billed cost.
@@ -11408,8 +19760,12 @@ export interface SitesModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_ARTICLE_REVISION_NOT_APPROVED`: The linked article revision is not the current approved
      *   revision. Recovery: `sites.seo.articles.approve`.
      * - `SEO_ARTICLE_REVISION_REQUIRED`: An article ID and its approved revision are required together.
@@ -11497,11 +19853,13 @@ export interface SitesModuleClient {
      */
     sitesSeoWebsiteChangesCreate(input: SitesContractMap["sites.seo.websiteChanges.create"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.websiteChanges.create"]['output']>;
     /**
+     * List sites SEO work activity.
+     *
      * List the persisted Flow and manual activity trail of one SEO work loop, newest first.
      * Executed-action evidence: sites.seo.work.evidence.list. Price rule: cached reads cost zero;
      * provider calls stay within the declared boundary and record billed cost.
      *
-     * Operation `sites.seo.work.activity.list` (query, beta, contract v2).
+     * Operation `sites.seo.work.activity.list` (query, beta, contract v3).
      * Cursor-paginated: `iterate("sites.seo.work.activity.list", input)` walks every page.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
@@ -11524,20 +19882,26 @@ export interface SitesModuleClient {
      */
     sitesSeoWorkActivityList(input: SitesContractMap["sites.seo.work.activity.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.work.activity.list"]['output']>;
     /**
+     * Create sites SEO work.
+     *
      * Start a manual or Flow-delegated SEO work loop with explicit scope, budget, evidence rules, and
      * optional recurring Flow review. The result's schedule is the stored recurring review (weekDay 1
      * = Monday) with its next run; describe that, not the requested arguments. Price rule: cached
      * reads cost zero; provider calls stay within the declared boundary and record billed cost.
      *
-     * Operation `sites.seo.work.create` (mutation, beta, contract v3).
+     * Operation `sites.seo.work.create` (mutation, beta, contract v4).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_WORK_UNAVAILABLE`: Durable work storage is not configured; retry after service recovery.
      *   Recovery: `operations.discovery.get`.
      * - `SEO_WORK_SCHEDULE_REQUIRES_FLOW`: Recurring review requires delegated work. Recovery:
@@ -11568,19 +19932,25 @@ export interface SitesModuleClient {
      */
     sitesSeoWorkCreate(input: SitesContractMap["sites.seo.work.create"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.work.create"]['output']>;
     /**
+     * Create sites SEO work evidence.
+     *
      * Record a bounded SEO action or measurement and reject improvement claims that lack an executed
      * action and baseline/current measurements. Price rule: cached reads cost zero; provider calls
      * stay within the declared boundary and record billed cost.
      *
-     * Operation `sites.seo.work.evidence.create` (mutation, beta, contract v3).
+     * Operation `sites.seo.work.evidence.create` (mutation, beta, contract v4).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_WORK_UNAVAILABLE`: Durable work storage is not configured; retry after service recovery.
      *   Recovery: `operations.discovery.get`.
      * - `SEO_WORK_NOT_FOUND`: The work does not exist in the credential tenant. Recovery:
@@ -11619,10 +19989,12 @@ export interface SitesModuleClient {
      */
     sitesSeoWorkEvidenceCreate(input: SitesContractMap["sites.seo.work.evidence.create"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.work.evidence.create"]['output']>;
     /**
+     * List sites SEO work evidence.
+     *
      * List the executed-action evidence of one SEO work loop, newest first. Price rule: cached reads
      * cost zero; provider calls stay within the declared boundary and record billed cost.
      *
-     * Operation `sites.seo.work.evidence.list` (query, beta, contract v2).
+     * Operation `sites.seo.work.evidence.list` (query, beta, contract v3).
      * Cursor-paginated: `iterate("sites.seo.work.evidence.list", input)` walks every page.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
@@ -11645,12 +20017,14 @@ export interface SitesModuleClient {
      */
     sitesSeoWorkEvidenceList(input: SitesContractMap["sites.seo.work.evidence.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.work.evidence.list"]['output']>;
     /**
+     * Get sites SEO work.
+     *
      * Inspect the current SEO goal, authority, status, next action, stored Flow schedule (including
      * its status and next run), activity, and evidence without changing autonomy. Describe the stored
      * schedule in replies. Price rule: cached reads cost zero; provider calls stay within the declared
      * boundary and record billed cost.
      *
-     * Operation `sites.seo.work.get` (query, beta, contract v2).
+     * Operation `sites.seo.work.get` (query, beta, contract v3).
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
      * - `SEO_WORK_UNAVAILABLE`: Durable work storage is not configured; retry after service recovery.
@@ -11669,11 +20043,13 @@ export interface SitesModuleClient {
      */
     sitesSeoWorkGet(input: SitesContractMap["sites.seo.work.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.work.get"]['output']>;
     /**
+     * List sites SEO work.
+     *
      * List persisted SEO work loops and their current autonomy status so Flow and manual UI share the
      * same state. Price rule: cached reads cost zero; provider calls stay within the declared boundary
      * and record billed cost.
      *
-     * Operation `sites.seo.work.list` (query, beta, contract v2).
+     * Operation `sites.seo.work.list` (query, beta, contract v3).
      * Cursor-paginated: `iterate("sites.seo.work.list", input)` walks every page.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
@@ -11693,19 +20069,25 @@ export interface SitesModuleClient {
      */
     sitesSeoWorkList(input?: SitesContractMap["sites.seo.work.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.work.list"]['output']>;
     /**
+     * Update sites SEO work.
+     *
      * Explicitly steer, pause, resume, complete, redirect, block, or take over a persisted SEO work
      * loop with revision checks; manual takeover pauses Flow scheduling. Price rule: cached reads cost
      * zero; provider calls stay within the declared boundary and record billed cost.
      *
-     * Operation `sites.seo.work.update` (mutation, beta, contract v3).
+     * Operation `sites.seo.work.update` (mutation, beta, contract v4).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_WORK_UNAVAILABLE`: Durable work storage is not configured; retry after service recovery.
      *   Recovery: `operations.discovery.get`.
      * - `SEO_WORK_NOT_FOUND`: The work does not exist in the credential tenant. Recovery:
@@ -11731,6 +20113,8 @@ export interface SitesModuleClient {
      */
     sitesSeoWorkUpdate(input: SitesContractMap["sites.seo.work.update"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.work.update"]['output']>;
     /**
+     * List sites slots.
+     *
      * Slots come from moreflow.slots.json at the site's app root, recorded by each deploy; the live
      * production deployment's manifest is returned. Experiment content may only name these slot ids.
      * kind says how the plain string value is meant: text copy, a link href, or an image media asset
@@ -11755,6 +20139,8 @@ export interface SitesModuleClient {
      */
     sitesSlotsList(input: SitesContractMap["sites.slots.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.slots.list"]['output']>;
     /**
+     * Update site.
+     *
      * Linking checks that the analytics site belongs to the same account. Routing picks up the
      * analytics key on the next deployment or publish; to turn analytics on or off at once (the site
      * router injects the tracker), use sites.analytics.enable or sites.analytics.disable. Build
@@ -11767,8 +20153,12 @@ export interface SitesModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_NOT_FOUND`: The site does not exist in this account. Recovery: `sites.list`.
      * - `SITE_ANALYTICS_SITE_NOT_FOUND`: The analytics site does not exist in this account. Recovery:
      *   `analytics.properties.list`.
@@ -11785,6 +20175,8 @@ export interface SitesModuleClient {
      */
     sitesUpdate(input: SitesContractMap["sites.update"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.update"]['output']>;
     /**
+     * Delete sites variable.
+     *
      * Deletes the secret from the production script in Cloudflare through the secrets broker, with a
      * single-use delete grant this operation issues itself; production runs without it from then on.
      * No value is needed or returned.
@@ -11796,8 +20188,12 @@ export interface SitesModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_NOT_FOUND`: The site does not exist in this account. Recovery: `sites.list`.
      * - `SITE_ENV_VAR_NOT_FOUND`: The production secrets have no secret with this name. Recovery:
      *   `sites.variables.list`.
@@ -11818,6 +20214,8 @@ export interface SitesModuleClient {
      */
     sitesVariablesDelete(input: SitesContractMap["sites.variables.delete"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.variables.delete"]['output']>;
     /**
+     * Create sites variables grant.
+     *
      * For a secret value, use this grant flow: no operation takes a secret value. It returns a grant
      * and the broker request. Send the value yourself, in the body {"value":"..."}, with the returned
      * method, url and headers, within one minute. The value never passes through moreflow: it is not
@@ -11834,8 +20232,12 @@ export interface SitesModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_NOT_FOUND`: The site does not exist in this account. Recovery: `sites.list`.
      * - `SITE_SECRETS_NOT_CONFIGURED`: The secret grant key and the secrets broker URL are not
      *   configured on this API. Recovery: `sites.get`.
@@ -11869,6 +20271,8 @@ export interface SitesModuleClient {
      */
     sitesVariablesGrantsCreate(input: SitesContractMap["sites.variables.grants.create"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.variables.grants.create"]['output']>;
     /**
+     * List sites variables.
+     *
      * Returns the names of the write-only production secrets, read from Cloudflare. Values can never
      * be read back, and preview deployments run without these secrets. To set a value, call
      * sites.variables.grants.create.

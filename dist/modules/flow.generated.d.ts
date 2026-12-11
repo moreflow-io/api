@@ -1,5 +1,5 @@
 import type { ApiUserId, ApiJsonValue, ApiClientId, OperationInvoker, PublicApiOperationMetadata, RequestOptions } from '../client-core.js';
-import type { ApiOperationError, AttentionItemsListOutputApproval, AttentionItemsListOutputPackages, AttentionItemsListOutputRisk, FlowEventsListOutputItems, FlowFindingDismissalsCreateOutput, FlowMemoriesCreateInputMemory, FlowMemoriesListOutputItems, FlowMessagesListOutputConversationalIntent, FlowMessagesListOutputDurableRunProposal, FlowMessagesListOutputEvidenceCoverage, FlowMessagesListOutputObjectiveCommitment, FlowMessagesListOutputPendingAction, FlowMessagesListOutputPendingDelegation, FlowMessagesListOutputToolTrace, FlowProposalsBoardListOutputFollowUp, FlowProposalsCommentsCreateOutputProposal, FlowRunsGetOutputInputs, FlowRunsGetOutputRun, FlowSavedDefinitionsExecutionsListOutputItems, FlowSkillsCatalogListOutputSkill } from '../shared-types.generated.js';
+import type { ApiOperationError, AttentionItemsListOutputApproval, AttentionItemsListOutputPackages, AttentionItemsListOutputRisk, FlowEventsListOutputItems, FlowFindingDismissalsCreateOutput, FlowFollowUpCancellationsCreateOutputFollowUps, FlowMemoriesCreateInputMemory, FlowMemoriesListOutputItems, FlowMessagesListOutputCadence, FlowMessagesListOutputConversationalIntent, FlowMessagesListOutputDurableRunProposal, FlowMessagesListOutputEvidenceCoverage, FlowMessagesListOutputObjectiveCommitment, FlowMessagesListOutputPendingAction, FlowMessagesListOutputPendingDelegation, FlowMessagesListOutputToolTrace, FlowObjectivesGetOutputKpi, FlowProposalsBoardListOutputFollowUp, FlowProposalsCommentsCreateOutputProposal, FlowRunsGetOutputInputs, FlowRunsGetOutputRun, FlowSavedDefinitionsExecutionsListOutputItems, FlowSkillsCatalogListOutputSkill } from '../shared-types.generated.js';
 export type FlowContractMap = {
     "flow.agents.workspace.files.create": {
         input: {
@@ -151,6 +151,9 @@ export type FlowContractMap = {
                 copy: string;
             }>;
             id: string;
+            capabilities: {
+                canUpdateBrandKit: boolean;
+            };
         };
         error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
     };
@@ -236,6 +239,78 @@ export type FlowContractMap = {
         };
         error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
     };
+    "flow.followUpCancellations.create": {
+        input: {
+            followUpId?: string | undefined;
+            objectiveId?: string | undefined;
+            threadId?: string | undefined;
+        };
+        output: {
+            id: string;
+            followUps: Array<FlowFollowUpCancellationsCreateOutputFollowUps>;
+        };
+        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("CONFLICT") | ("FLOW_FOLLOW_UP_NOT_FOUND") | ("FLOW_FOLLOW_UP_RUNNING")>;
+    };
+    "flow.followUps.create": {
+        input: {
+            dueAt?: string | undefined;
+            dueAtLocal?: string | undefined;
+            kind: ("recheck") | ("act");
+            goal: string;
+            title?: string | undefined;
+            objectiveId?: string | undefined;
+            originRunId?: string | undefined;
+            threadId?: string | undefined;
+            scheduledGoalId?: string | undefined;
+            plannedWrites?: Array<{
+                operationId: string;
+                input: Record<string, ((string) | (number) | (boolean) | (null)) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>;
+            }> | undefined;
+        };
+        output: {
+            id: string;
+            kind: ("recheck") | ("act");
+            status: ("proposed") | ("ready") | ("running") | ("blocked") | ("review") | ("done") | ("dismissed");
+            title: string;
+            goal: string;
+            dueAt: string;
+            dueAtLocal: string;
+            timeZone: string;
+            objectiveId: (string) | (null);
+            threadId: (string) | (null);
+            originRunId: (string) | (null);
+            scheduledGoalId: (string) | (null);
+            plannedWrites: Array<{
+                operationId: string;
+                input: Record<string, ((string) | (number) | (boolean) | (null)) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>;
+            }>;
+            runId: (string) | (null);
+            outcome: ({
+                status: ("succeeded") | ("partially_completed") | ("failed");
+                summary: (string) | (null);
+                runId: (string) | (null);
+                completedAt: string;
+            }) | (null);
+            createdAt: string;
+            updatedAt: string;
+            created: boolean;
+        };
+        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("CONFLICT") | ("FLOW_FOLLOW_UP_DUE_INVALID") | ("FLOW_FOLLOW_UP_DUE_PAST") | ("FLOW_FOLLOW_UP_DUE_TOO_FAR") | ("FLOW_FOLLOW_UP_LIMIT") | ("FLOW_OBJECTIVE_NOT_FOUND") | ("FLOW_RUN_NOT_FOUND")>;
+    };
+    "flow.followUps.list": {
+        input: {
+            statuses?: Array<("proposed") | ("ready") | ("running") | ("blocked") | ("review") | ("done") | ("dismissed")> | undefined;
+            objectiveId?: string | undefined;
+            threadId?: string | undefined;
+            limit?: number | undefined;
+            cursor?: string | undefined;
+        };
+        output: {
+            items: Array<FlowFollowUpCancellationsCreateOutputFollowUps>;
+            nextCursor: (string) | (null);
+        };
+        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+    };
     "flow.memories.create": {
         input: {
             memory: FlowMemoriesCreateInputMemory;
@@ -258,7 +333,7 @@ export type FlowContractMap = {
             memoryIds: Array<string>;
             id: string;
         });
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FLOW_MEMORY_APPROVAL_UNAVAILABLE") | ("FLOW_MEMORY_FORBIDDEN") | ("FLOW_MEMORY_NOT_FOUND") | ("FLOW_MEMORY_PERSONAL_OFF") | ("MEMORY_CAPACITY_EXCEEDED")>;
+        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FLOW_MEMORY_APPROVAL_UNAVAILABLE") | ("FLOW_MEMORY_FORBIDDEN") | ("FLOW_MEMORY_NOT_FOUND") | ("FLOW_MEMORY_PERSONAL_OFF") | ("MEMORY_CAPACITY_EXCEEDED")>;
     };
     "flow.memories.delete": {
         input: {
@@ -318,6 +393,28 @@ export type FlowContractMap = {
         };
         error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FLOW_MEMORY_FORBIDDEN") | ("FLOW_MEMORY_NOT_FOUND") | ("FLOW_MEMORY_SEMANTIC_UNAVAILABLE") | ("INVALID_CURSOR")>;
     };
+    "flow.memories.summary.get": {
+        input: {
+            agentId?: string | undefined;
+        };
+        output: {
+            id: "summary";
+            personalMemoryEnabled: boolean;
+            gauges: Array<{
+                scope: ("account") | ("account_inference") | ("user") | ("agent");
+                usedCharacters: number;
+                characterLimit: number;
+                percentage: number;
+            }>;
+            autoAppliedMemories: Array<{
+                memoryId: string;
+                approvalId: string;
+                appliedAt: string;
+            }>;
+            canManageSharedMemory: boolean;
+        };
+        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FLOW_MEMORY_FORBIDDEN") | ("FLOW_MEMORY_NOT_FOUND")>;
+    };
     "flow.memories.update": {
         input: {
             memoryId: string;
@@ -341,7 +438,7 @@ export type FlowContractMap = {
             memoryIds: Array<string>;
             id: string;
         });
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("CONFLICT") | ("FLOW_MEMORY_APPROVAL_UNAVAILABLE") | ("FLOW_MEMORY_FORBIDDEN") | ("FLOW_MEMORY_NOT_FOUND") | ("FLOW_MEMORY_PERSONAL_OFF") | ("MEMORY_CAPACITY_EXCEEDED")>;
+        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("CONFLICT") | ("FLOW_MEMORY_APPROVAL_UNAVAILABLE") | ("FLOW_MEMORY_FORBIDDEN") | ("FLOW_MEMORY_NOT_FOUND") | ("FLOW_MEMORY_PERSONAL_OFF") | ("MEMORY_CAPACITY_EXCEEDED")>;
     };
     "flow.messages.list": {
         input: {
@@ -349,7 +446,7 @@ export type FlowContractMap = {
             userId?: ApiUserId | undefined;
             limit?: number | undefined;
             cursor?: string | undefined;
-            include?: Array<("attachments") | ("conversational_intent") | ("durable_run_proposal") | ("evidence_coverage") | ("follow_ups") | ("memory_updates") | ("objective_commitment") | ("pending_action") | ("pending_actions") | ("pending_delegation") | ("pending_question") | ("tool_results") | ("tool_trace")> | undefined;
+            include?: Array<("attachments") | ("conversational_intent") | ("durable_run_proposal") | ("evidence_coverage") | ("follow_ups") | ("memory_updates") | ("objective_commitment") | ("pending_action") | ("pending_actions") | ("pending_delegation") | ("pending_question") | ("tool_results") | ("tool_trace") | ("usage")> | undefined;
         };
         output: {
             items: Array<{
@@ -390,6 +487,12 @@ export type FlowContractMap = {
                     canConfirm: boolean;
                 }>;
                 answerLane: ("fast") | (null);
+                usage: ({
+                    totalTokens: number;
+                    chargeMicroCents: number;
+                    currency: string;
+                    providerCalls: number;
+                }) | (null);
                 attachments: Array<{
                     storageObjectId: string;
                     fileName: string;
@@ -402,6 +505,83 @@ export type FlowContractMap = {
             nextCursor: (string) | (null);
         };
         error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FLOW_AI_OWNER_RISK_CONSENT_REQUIRED") | ("INVALID_CURSOR")>;
+    };
+    "flow.objectives.capabilities.get": {
+        input: Record<string, never>;
+        output: {
+            id: "capabilities";
+            canManage: boolean;
+        };
+        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FLOW_OBJECTIVE_REPOSITORY_UNAVAILABLE")>;
+    };
+    "flow.objectives.get": {
+        input: {
+            objectiveId: string;
+        };
+        output: {
+            id: string;
+            parentId: (string) | (null);
+            kind: ("outcome") | ("area") | ("initiative");
+            title: string;
+            statement: string;
+            kpi: (FlowObjectivesGetOutputKpi) | (null);
+            horizon: (("standing") | ("deadline")) | (null);
+            operationDomains: Array<("clients") | ("contracts") | ("invoices") | ("meetings") | ("payments") | ("forms") | ("chatbots") | ("marketing") | ("flow")>;
+            priority: number;
+            autonomyTierOverride: (("read_only") | ("confirm_all") | ("assist") | ("full_auto")) | (null);
+            cadence: (FlowMessagesListOutputCadence) | (null);
+            status: ("proposed") | ("active") | ("paused") | ("at_risk") | ("achieved") | ("retired");
+            health: ("on_track") | ("at_risk") | ("off_track") | ("unmeasured");
+            provenance: ("owner") | ("strategy_review") | ("finding");
+            createdByUserId: string;
+            sourceThreadId: (string) | (null);
+            createdAt: string;
+            updatedAt: string;
+            lastReviewedAt: (string) | (null);
+            pauseTimeZone: (string) | (null);
+            capabilities: {
+                canManage: boolean;
+                canUpdate: boolean;
+                canPause: boolean;
+                canResume: boolean;
+                canRetire: boolean;
+            };
+        };
+        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FLOW_OBJECTIVE_REPOSITORY_UNAVAILABLE") | ("FLOW_OBJECTIVE_NOT_FOUND")>;
+    };
+    "flow.objectives.list": {
+        input: {
+            status?: ("proposed") | ("active") | ("paused") | ("at_risk") | ("achieved") | ("retired") | undefined;
+            parentId?: (string) | (null) | undefined;
+            limit?: number | undefined;
+            cursor?: string | undefined;
+        };
+        output: {
+            items: Array<{
+                id: string;
+                parentId: (string) | (null);
+                kind: ("outcome") | ("area") | ("initiative");
+                title: string;
+                statement: string;
+                kpi: (FlowObjectivesGetOutputKpi) | (null);
+                horizon: (("standing") | ("deadline")) | (null);
+                operationDomains: Array<("clients") | ("contracts") | ("invoices") | ("meetings") | ("payments") | ("forms") | ("chatbots") | ("marketing") | ("flow")>;
+                priority: number;
+                autonomyTierOverride: (("read_only") | ("confirm_all") | ("assist") | ("full_auto")) | (null);
+                cadence: (FlowMessagesListOutputCadence) | (null);
+                status: ("proposed") | ("active") | ("paused") | ("at_risk") | ("achieved") | ("retired");
+                health: ("on_track") | ("at_risk") | ("off_track") | ("unmeasured");
+                provenance: ("owner") | ("strategy_review") | ("finding");
+                createdByUserId: string;
+                sourceThreadId: (string) | (null);
+                createdAt: string;
+                updatedAt: string;
+                lastReviewedAt: (string) | (null);
+                pauseTimeZone: (string) | (null);
+            }>;
+            nextCursor: (string) | (null);
+        };
+        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FLOW_OBJECTIVE_REPOSITORY_UNAVAILABLE") | ("INVALID_CURSOR")>;
     };
     "flow.persona.get": {
         input: Record<string, never>;
@@ -574,6 +754,42 @@ export type FlowContractMap = {
             };
         };
         error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    };
+    "flow.questions.list": {
+        input: {
+            runId: string;
+            statuses?: Array<("open") | ("answered") | ("expired") | ("cancelled")> | undefined;
+            limit?: number | undefined;
+            cursor?: string | undefined;
+        };
+        output: {
+            items: Array<{
+                id: string;
+                runId: string;
+                planId: string;
+                key: string;
+                prompt: string;
+                choices: (Array<string>) | (null);
+                multiSelect: boolean;
+                reason: (string) | (null);
+                format: (("date") | ("date_time")) | (null);
+                suggestedAnswer: (string) | (null);
+                rangeEndKey: (string) | (null);
+                rangePresets: Array<{
+                    days: number;
+                    start: string;
+                    end: string;
+                }>;
+                skippable: boolean;
+                status: ("open") | ("answered") | ("expired") | ("cancelled");
+                answer: ((string) | (number) | (boolean) | (null)) | (Array<((string) | (number) | (boolean) | (null)) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (Record<string, ((string) | (number) | (boolean) | (null)) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>);
+                expiresAt: (string) | (null);
+                createdAt: string;
+                answeredAt: (string) | (null);
+            }>;
+            nextCursor: (string) | (null);
+        };
+        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FLOW_RUN_NOT_FOUND") | ("INVALID_CURSOR")>;
     };
     "flow.runs.attention.count.get": {
         input: Record<string, never>;
@@ -832,6 +1048,12 @@ export type FlowContractMap = {
                 alternativeOperationIds: Array<string>;
             }>;
             browserSessionId: (string) | (null);
+            usage: ({
+                totalTokens: number;
+                chargeMicroCents: number;
+                currency: "EUR";
+                providerCalls: number;
+            }) | (null);
             nextEventCursor: number;
         };
         error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FLOW_AGENT_UNAVAILABLE") | ("FLOW_RUN_NOT_FOUND")>;
@@ -1104,6 +1326,12 @@ export type FlowContractMap = {
                         canConfirm: boolean;
                     }>;
                     answerLane: ("fast") | (null);
+                    usage: ({
+                        totalTokens: number;
+                        chargeMicroCents: number;
+                        currency: string;
+                        providerCalls: number;
+                    }) | (null);
                     attachments: (Array<{
                         storageObjectId: string;
                         fileName: string;
@@ -1133,11 +1361,12 @@ export type FlowContractMap = {
     };
 };
 export type FlowOperationId = keyof FlowContractMap;
-export declare const flowOperationIds: readonly ["flow.agents.workspace.files.create", "flow.agents.workspace.files.delete", "flow.agents.workspace.files.get", "flow.agents.workspace.files.list", "flow.agents.workspace.files.update", "flow.approvals.list", "flow.brandKit.get", "flow.briefings.myDay.get", "flow.events.list", "flow.findingDismissals.create", "flow.findingFeedback.create", "flow.findings.get", "flow.findings.list", "flow.memories.create", "flow.memories.delete", "flow.memories.list", "flow.memories.matches.list", "flow.memories.update", "flow.messages.list", "flow.persona.get", "flow.proposals.board.list", "flow.proposals.comments.create", "flow.proposals.create", "flow.proposals.get", "flow.runs.attention.count.get", "flow.runs.get", "flow.runs.list", "flow.savedDefinitions.executions.list", "flow.savedDefinitions.list", "flow.skills.catalog.list", "flow.skills.list", "flow.skills.references.list", "flow.threads.list", "flow.threads.search"];
+export declare const flowOperationIds: readonly ["flow.agents.workspace.files.create", "flow.agents.workspace.files.delete", "flow.agents.workspace.files.get", "flow.agents.workspace.files.list", "flow.agents.workspace.files.update", "flow.approvals.list", "flow.brandKit.get", "flow.briefings.myDay.get", "flow.events.list", "flow.findingDismissals.create", "flow.findingFeedback.create", "flow.findings.get", "flow.findings.list", "flow.followUpCancellations.create", "flow.followUps.create", "flow.followUps.list", "flow.memories.create", "flow.memories.delete", "flow.memories.list", "flow.memories.matches.list", "flow.memories.summary.get", "flow.memories.update", "flow.messages.list", "flow.objectives.capabilities.get", "flow.objectives.get", "flow.objectives.list", "flow.persona.get", "flow.proposals.board.list", "flow.proposals.comments.create", "flow.proposals.create", "flow.proposals.get", "flow.questions.list", "flow.runs.attention.count.get", "flow.runs.get", "flow.runs.list", "flow.savedDefinitions.executions.list", "flow.savedDefinitions.list", "flow.skills.catalog.list", "flow.skills.list", "flow.skills.references.list", "flow.threads.list", "flow.threads.search"];
 export declare const flowOperationMetadata: Readonly<Record<FlowOperationId, PublicApiOperationMetadata>>;
+/** `client.flow` and `createFlowClient()`: methods named without the `flow` prefix. */
 export interface FlowModuleClient {
     /**
-     * Workspace Files Create.
+     * Create flow agents workspace file.
      *
      * Account and profile scoped text continuity with 64 KiB file, 512 KiB workspace, 256-file and
      * 90-day retention limits. Credentials are redacted. Not a filesystem or raw business upload.
@@ -1145,6 +1374,1490 @@ export interface FlowModuleClient {
      * Operation `flow.agents.workspace.files.create` (mutation, beta, contract v1).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     *
+     * @example Record an agent observation
+     * ```ts
+     * await moreflow.flow.agentsWorkspaceFilesCreate({
+     *   agentId: "79000000-0000-4000-8000-000000000001",
+     *   path: "journal.md",
+     *   content: "Checked the current campaign; no changes needed."
+     * });
+     * ```
+     *
+     * @example minimal request
+     * ```ts
+     * await moreflow.flow.agentsWorkspaceFilesCreate({
+     *   agentId: "77be3feb-b7f6-4a26-879a-575f1b95a2ac",
+     *   path: "Nordlicht Coaching",
+     *   content: "Nordlicht Coaching"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    agentsWorkspaceFilesCreate(input: FlowContractMap["flow.agents.workspace.files.create"]['input'], options?: RequestOptions): Promise<FlowContractMap["flow.agents.workspace.files.create"]['output']>;
+    /**
+     * Delete flow agents workspace file.
+     *
+     * Tombstones text while preserving bounded audit metadata and occurrence receipts.
+     *
+     * Operation `flow.agents.workspace.files.delete` (mutation, beta, contract v1).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     *
+     * @example Delete a temporary note
+     * ```ts
+     * await moreflow.flow.agentsWorkspaceFilesDelete({
+     *   agentId: "79000000-0000-4000-8000-000000000001",
+     *   path: "notes/temporary.md"
+     * });
+     * ```
+     *
+     * @example minimal request
+     * ```ts
+     * await moreflow.flow.agentsWorkspaceFilesDelete({
+     *   agentId: "77be3feb-b7f6-4a26-879a-575f1b95a2ac",
+     *   path: "Nordlicht Coaching"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    agentsWorkspaceFilesDelete(input: FlowContractMap["flow.agents.workspace.files.delete"]['input'], options?: RequestOptions): Promise<FlowContractMap["flow.agents.workspace.files.delete"]['output']>;
+    /**
+     * Get flow agents workspace file.
+     *
+     * Returns authorized text and retention metadata, or NOT_FOUND for unavailable files.
+     *
+     * Operation `flow.agents.workspace.files.get` (query, beta, contract v1).
+     *
+     * @example Read the journal
+     * ```ts
+     * await moreflow.flow.agentsWorkspaceFilesGet({
+     *   agentId: "79000000-0000-4000-8000-000000000001",
+     *   path: "journal.md"
+     * });
+     * ```
+     *
+     * @example minimal request
+     * ```ts
+     * await moreflow.flow.agentsWorkspaceFilesGet({
+     *   agentId: "77be3feb-b7f6-4a26-879a-575f1b95a2ac",
+     *   path: "Nordlicht Coaching"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    agentsWorkspaceFilesGet(input: FlowContractMap["flow.agents.workspace.files.get"]['input'], options?: RequestOptions): Promise<FlowContractMap["flow.agents.workspace.files.get"]['output']>;
+    /**
+     * List flow agents workspace files.
+     *
+     * Lists active file metadata without copying text bodies into discovery or model context.
+     *
+     * Operation `flow.agents.workspace.files.list` (query, beta, contract v1).
+     * Cursor-paginated: `iterate("flow.agents.workspace.files.list", input)` walks every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `INVALID_CURSOR`: The cursor is malformed, expired, or was issued for a different query.
+     *   Recovery: `flow.agents.workspace.files.list`.
+     *
+     * @example List journal files
+     * ```ts
+     * await moreflow.flow.agentsWorkspaceFilesList({
+     *   agentId: "79000000-0000-4000-8000-000000000001"
+     * });
+     * ```
+     *
+     * @example minimal request
+     * ```ts
+     * await moreflow.flow.agentsWorkspaceFilesList({
+     *   agentId: "77be3feb-b7f6-4a26-879a-575f1b95a2ac"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    agentsWorkspaceFilesList(input: FlowContractMap["flow.agents.workspace.files.list"]['input'], options?: RequestOptions): Promise<FlowContractMap["flow.agents.workspace.files.list"]['output']>;
+    /**
+     * Update flow agents workspace file.
+     *
+     * Account and profile scoped text continuity with 64 KiB file, 512 KiB workspace, 256-file and
+     * 90-day retention limits. Credentials are redacted. Not a filesystem or raw business upload.
+     *
+     * Operation `flow.agents.workspace.files.update` (mutation, beta, contract v1).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     *
+     * @example Record an agent observation
+     * ```ts
+     * await moreflow.flow.agentsWorkspaceFilesUpdate({
+     *   agentId: "79000000-0000-4000-8000-000000000001",
+     *   path: "journal.md",
+     *   content: "Checked the current campaign; no changes needed."
+     * });
+     * ```
+     *
+     * @example minimal request
+     * ```ts
+     * await moreflow.flow.agentsWorkspaceFilesUpdate({
+     *   agentId: "77be3feb-b7f6-4a26-879a-575f1b95a2ac",
+     *   path: "Nordlicht Coaching",
+     *   content: "Nordlicht Coaching"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    agentsWorkspaceFilesUpdate(input: FlowContractMap["flow.agents.workspace.files.update"]['input'], options?: RequestOptions): Promise<FlowContractMap["flow.agents.workspace.files.update"]['output']>;
+    /**
+     * List flow approvals.
+     *
+     * Returns the undecided, unexpired approvals of the durable Flow runs the caller may act on in the
+     * signed-in account (the caller's own runs, plus other members' runs whose approval the caller may
+     * decide), the same approvals flow.runs.attention.count.get counts. Each item carries its run, the
+     * approval preview, its risk (effects, reversibility, cost boundary), when it expires, and
+     * canDecide. Items are ordered by expiry, soonest first, then newest; pass nextCursor as cursor
+     * for the next page (null on the last page). Decide an item in the moreflow web app using its
+     * run.id and id. The account comes from the credential.
+     *
+     * Operation `flow.approvals.list` (query, beta, contract v2).
+     * Cursor-paginated: `iterate("flow.approvals.list", input)` walks every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `INVALID_CURSOR`: The cursor was not returned by this operation. Recovery:
+     *   `flow.approvals.list`.
+     *
+     * @example First page of approvals waiting on me
+     * ```ts
+     * await moreflow.flow.approvalsList({
+     *   limit: 20
+     * });
+     * ```
+     *
+     * @example minimal request
+     * ```ts
+     * await moreflow.flow.approvalsList({});
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    approvalsList(input?: FlowContractMap["flow.approvals.list"]['input'], options?: RequestOptions): Promise<FlowContractMap["flow.approvals.list"]['output']>;
+    /**
+     * Get flow brand kit.
+     *
+     * Returns the brand kit Flow uses when drafting marketing content for the account: brand voice and
+     * tone, value proposition, target audience, and related positioning fields, plus whether the
+     * caller may update it.
+     *
+     * Operation `flow.brandKit.get` (query, beta, contract v1).
+     *
+     * @example Load the brand voice before drafting a newsletter
+     * ```ts
+     * await moreflow.flow.brandKitGet({});
+     * ```
+     *
+     * @example minimal request
+     * ```ts
+     * await moreflow.flow.brandKitGet({});
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    brandKitGet(input?: FlowContractMap["flow.brandKit.get"]['input'], options?: RequestOptions): Promise<FlowContractMap["flow.brandKit.get"]['output']>;
+    /**
+     * Get flow briefings my day.
+     *
+     * Runs the canonical list operations for meetings, upcoming follow-ups, conversations, revenue
+     * journey, contracts, and overdue invoices for the given window (defaults to today in timeZone)
+     * and returns their results as named sections with explicit source coverage, so gaps are visible
+     * rather than silently missing. Optional clientId narrows the briefing to one client.
+     *
+     * Operation `flow.briefings.myDay.get` (query, beta, contract v2).
+     *
+     * @example Today in Berlin time
+     * ```ts
+     * await moreflow.flow.briefingsMyDayGet({
+     *   timeZone: "Europe/Berlin",
+     *   dateFromAt: "2026-09-14T00:00:00.000Z",
+     *   dateToAt: "2026-09-14T23:59:59.000Z"
+     * });
+     * ```
+     *
+     * @example minimal request
+     * ```ts
+     * await moreflow.flow.briefingsMyDayGet({});
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    briefingsMyDayGet(input?: FlowContractMap["flow.briefings.myDay.get"]['input'], options?: RequestOptions): Promise<FlowContractMap["flow.briefings.myDay.get"]['output']>;
+    /**
+     * List flow events.
+     *
+     * Returns run events in sequence order starting after afterSequence, up to limit per call, plus
+     * nextCursor (the last sequence seen, to pass as afterSequence). Call it after an SSE disconnect
+     * with the last sequence you processed to replay missed progress, questions, approvals, and
+     * completion events without gaps.
+     *
+     * Operation `flow.events.list` (query, beta, contract v2).
+     * Cursor-paginated: `iterate("flow.events.list", input)` walks every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `FLOW_RUN_NOT_FOUND`: The requested Flow run does not exist in this account. Recovery:
+     *   `flow.runs.list`.
+     * - `INVALID_CURSOR`: The cursor is malformed, expired, or was issued for a different query.
+     *   Recovery: `flow.events.list`.
+     *
+     * @example Replay events after sequence 42
+     * ```ts
+     * await moreflow.flow.eventsList({
+     *   runId: "b4d8f1c6-2a7e-4c3b-9f0d-5e6a7b8c9d01",
+     *   afterSequence: 42,
+     *   limit: 50
+     * });
+     * ```
+     *
+     * @example minimal request
+     * ```ts
+     * await moreflow.flow.eventsList({
+     *   runId: "77be3feb-b7f6-4a26-879a-575f1b95a2ac"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    eventsList(input: FlowContractMap["flow.events.list"]['input'], options?: RequestOptions): Promise<FlowContractMap["flow.events.list"]['output']>;
+    /**
+     * Create flow finding dismissal.
+     *
+     * Marks the finding dismissed and sets a cooldown for its operation domain so the same finding
+     * does not resurface right away. The returned finding can no longer be started; record whether it
+     * was useful with flow.findingFeedback.create.
+     *
+     * Operation `flow.findingDismissals.create` (mutation, beta, contract v2).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `FLOW_FINDING_NOT_FOUND`: The requested Flow finding does not exist in this account. Recovery:
+     *   `flow.findings.list`.
+     *
+     * @example Dismiss a finding
+     * ```ts
+     * await moreflow.flow.findingDismissalsCreate({
+     *   findingId: "8d2e4b17-3c6a-4f95-a0b8-71e9c25d4f63"
+     * });
+     * ```
+     *
+     * @example minimal request
+     * ```ts
+     * await moreflow.flow.findingDismissalsCreate({
+     *   findingId: "77be3feb-b7f6-4a26-879a-575f1b95a2ac"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    findingDismissalsCreate(input: FlowContractMap["flow.findingDismissals.create"]['input'], options?: RequestOptions): Promise<FlowContractMap["flow.findingDismissals.create"]['output']>;
+    /**
+     * Create flow finding feedback.
+     *
+     * Stores useful or not_useful for the signed-in user on the finding and feeds it into attention
+     * ranking, without changing autonomy policy. Fails with FLOW_FINDING_NOT_FOUND for an unknown id;
+     * flow.findings.list lists valid findings.
+     *
+     * Operation `flow.findingFeedback.create` (mutation, beta, contract v2).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `FLOW_FINDING_FEEDBACK_UNAVAILABLE`: Finding feedback storage is not configured for this
+     *   runtime. Recovery: `operations.discovery.get`.
+     * - `FLOW_FINDING_NOT_FOUND`: The requested Flow finding does not exist in this account. Recovery:
+     *   `flow.findings.list`.
+     *
+     * @example Mark a finding useful
+     * ```ts
+     * await moreflow.flow.findingFeedbackCreate({
+     *   findingId: "8d2e4b17-3c6a-4f95-a0b8-71e9c25d4f63",
+     *   value: "useful"
+     * });
+     * ```
+     *
+     * @example Mark a finding not useful
+     * ```ts
+     * await moreflow.flow.findingFeedbackCreate({
+     *   findingId: "8d2e4b17-3c6a-4f95-a0b8-71e9c25d4f63",
+     *   value: "not_useful"
+     * });
+     * ```
+     *
+     * @example minimal request
+     * ```ts
+     * await moreflow.flow.findingFeedbackCreate({
+     *   findingId: "77be3feb-b7f6-4a26-879a-575f1b95a2ac",
+     *   value: "useful"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    findingFeedbackCreate(input: FlowContractMap["flow.findingFeedback.create"]['input'], options?: RequestOptions): Promise<FlowContractMap["flow.findingFeedback.create"]['output']>;
+    /**
+     * Get flow finding.
+     *
+     * Returns the finding with its evidence, status, linked run, rendered report, feedback and the
+     * actions still open to the caller. Fails with FLOW_FINDING_NOT_FOUND for an unknown id; use
+     * flow.findings.list to find a valid findingId.
+     *
+     * Operation `flow.findings.get` (query, beta, contract v2).
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `FLOW_FINDING_NOT_FOUND`: The requested Flow finding does not exist in this account. Recovery:
+     *   `flow.findings.list`.
+     *
+     * @example Read one finding
+     * ```ts
+     * await moreflow.flow.findingsGet({
+     *   findingId: "8d2e4b17-3c6a-4f95-a0b8-71e9c25d4f63"
+     * });
+     * ```
+     *
+     * @example minimal request
+     * ```ts
+     * await moreflow.flow.findingsGet({
+     *   findingId: "77be3feb-b7f6-4a26-879a-575f1b95a2ac"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    findingsGet(input: FlowContractMap["flow.findings.get"]['input'], options?: RequestOptions): Promise<FlowContractMap["flow.findings.get"]['output']>;
+    /**
+     * List flow findings.
+     *
+     * Returns every attention finding of the account in one page with its status, report, feedback and
+     * per-item canStart/canDismiss capabilities. Dismissed findings are hidden unless includeDismissed
+     * is true. Open one with flow.findings.get, start it in the moreflow web app, or hide it with
+     * flow.findingDismissals.create.
+     *
+     * Operation `flow.findings.list` (query, beta, contract v2).
+     * Cursor-paginated: `iterate("flow.findings.list", input)` walks every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `INVALID_CURSOR`: The cursor is malformed, expired, or was issued for a different query.
+     *   Recovery: `flow.findings.list`.
+     *
+     * @example List open findings
+     * ```ts
+     * await moreflow.flow.findingsList({});
+     * ```
+     *
+     * @example List findings including dismissed ones
+     * ```ts
+     * await moreflow.flow.findingsList({
+     *   includeDismissed: true
+     * });
+     * ```
+     *
+     * @example minimal request
+     * ```ts
+     * await moreflow.flow.findingsList({});
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    findingsList(input?: FlowContractMap["flow.findings.list"]['input'], options?: RequestOptions): Promise<FlowContractMap["flow.findings.list"]['output']>;
+    /**
+     * Create flow follow up cancellation.
+     *
+     * Dismisses the matching follow-ups and returns them; an already cancelled follow-up counts as
+     * success. Name at least one of followUpId, objectiveId or threadId. A running follow-up fails
+     * with FLOW_FOLLOW_UP_RUNNING (read its run with flow.runs.get), and no match fails with
+     * FLOW_FOLLOW_UP_NOT_FOUND (find ids with flow.followUps.list). Requires an owner or admin.
+     *
+     * Operation `flow.followUpCancellations.create` (mutation, beta, contract v1).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `CONFLICT`: The follow-up already finished or changed state concurrently. Recovery:
+     *   `flow.followUps.list`.
+     * - `FLOW_FOLLOW_UP_NOT_FOUND`: No open follow-up matches the given id, objectiveId, or threadId.
+     *   Recovery: `flow.followUps.list`.
+     * - `FLOW_FOLLOW_UP_RUNNING`: A matching follow-up is currently running and cannot be cancelled.
+     *   Recovery: `flow.followUps.list`.
+     *
+     * @example Cancel one follow-up
+     * ```ts
+     * await moreflow.flow.followUpCancellationsCreate({
+     *   followUpId: "2f7a6d93-b148-4ec0-9a52-6d3e81c0f7b4"
+     * });
+     * ```
+     *
+     * @example Stop all checks of a thread
+     * ```ts
+     * await moreflow.flow.followUpCancellationsCreate({
+     *   threadId: "e18b4c72-9d05-4a3f-86e2-b7c9015d4a3e"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    followUpCancellationsCreate(input?: FlowContractMap["flow.followUpCancellations.create"]['input'], options?: RequestOptions): Promise<FlowContractMap["flow.followUpCancellations.create"]['output']>;
+    /**
+     * Create flow follow up.
+     *
+     * Creates one follow-up item, at most 30 days ahead, that the dispatcher runs once when due; an
+     * identical open follow-up is returned with created: false. A recheck is ready at once, an act is
+     * ready only under assist or full_auto and otherwise waits for owner acceptance. Requires an owner
+     * or admin; configure recurring scheduled goals in the moreflow web app and use
+     * flow.followUps.list to see what is scheduled.
+     *
+     * Operation `flow.followUps.create` (mutation, beta, contract v1).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `CONFLICT`: The idempotency key belongs to a non-follow-up proposal. Recovery:
+     *   `operations.discovery.get`.
+     * - `FLOW_FOLLOW_UP_DUE_INVALID`: The due time cannot be parsed as an instant with offset or local
+     *   wall time. Recovery: `operations.discovery.get`.
+     * - `FLOW_FOLLOW_UP_DUE_PAST`: The requested due time is in the past. Recovery:
+     *   `operations.discovery.get`.
+     * - `FLOW_FOLLOW_UP_DUE_TOO_FAR`: The requested due time is more than 30 days ahead. Recovery:
+     *   `operations.discovery.get`.
+     * - `FLOW_FOLLOW_UP_LIMIT`: The account already has the maximum number of open follow-ups. Recovery:
+     *   `flow.followUps.list`.
+     * - `FLOW_OBJECTIVE_NOT_FOUND`: The referenced objectiveId does not exist in this account. Recovery:
+     *   `operations.discovery.get`.
+     * - `FLOW_RUN_NOT_FOUND`: The referenced originRunId does not exist in this account. Recovery:
+     *   `operations.discovery.get`.
+     *
+     * @example Recheck tonight in local time
+     * ```ts
+     * await moreflow.flow.followUpsCreate({
+     *   dueAtLocal: "2026-11-24T20:00",
+     *   kind: "recheck",
+     *   goal: "Prüfe, ob die neue Landingpage für das Gruppencoaching heute Anfragen gebracht hat, und berichte kurz.",
+     *   threadId: "e18b4c72-9d05-4a3f-86e2-b7c9015d4a3e"
+     * });
+     * ```
+     *
+     * @example Act on an objective next week
+     * ```ts
+     * await moreflow.flow.followUpsCreate({
+     *   dueAt: "2026-12-01T09:00:00+01:00",
+     *   kind: "act",
+     *   goal: "Sende eine Erinnerung an alle Interessenten ohne gebuchtes Erstgespräch.",
+     *   title: "Erinnerung an offene Interessenten",
+     *   objectiveId: "c41f7a93-5e28-4b6d-9a0c-3e7b18f2d5a6"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    followUpsCreate(input: FlowContractMap["flow.followUps.create"]['input'], options?: RequestOptions): Promise<FlowContractMap["flow.followUps.create"]['output']>;
+    /**
+     * List flow follow ups.
+     *
+     * Returns up to limit follow-ups in one page with their due time in the account time zone, kind,
+     * status, planned writes and outcome. Defaults to open statuses (proposed, ready, running,
+     * blocked, review); filter by statuses, objectiveId or threadId. Cancel one with
+     * flow.followUpCancellations.create.
+     *
+     * Operation `flow.followUps.list` (query, beta, contract v1).
+     * Cursor-paginated: `iterate("flow.followUps.list", input)` walks every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `INVALID_CURSOR`: The cursor is malformed, expired, or was issued for a different query.
+     *   Recovery: `flow.followUps.list`.
+     *
+     * @example List open follow-ups
+     * ```ts
+     * await moreflow.flow.followUpsList({});
+     * ```
+     *
+     * @example List finished follow-ups of an objective
+     * ```ts
+     * await moreflow.flow.followUpsList({
+     *   statuses: [
+     *     "done",
+     *     "dismissed"
+     *   ],
+     *   objectiveId: "c41f7a93-5e28-4b6d-9a0c-3e7b18f2d5a6",
+     *   limit: 10
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    followUpsList(input?: FlowContractMap["flow.followUps.list"]['input'], options?: RequestOptions): Promise<FlowContractMap["flow.followUps.list"]['output']>;
+    /**
+     * Create flow memory.
+     *
+     * Store one durable declarative fact with its source, confidence, and visibility. The operation
+     * derives ownership from the authenticated actor, enforces shared-memory permissions and capacity,
+     * and applies or stages model-originated writes according to message provenance and account
+     * learning settings. A staged approval is already the write proposal; wait for its outcome instead
+     * of repeating the write.
+     *
+     * Operation `flow.memories.create` (mutation, beta, contract v3).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `FLOW_MEMORY_APPROVAL_UNAVAILABLE`: A model-originated memory write requires human approval
+     *   staging, but approval staging is not configured. Recovery: `operations.discovery.get`.
+     * - `FLOW_MEMORY_FORBIDDEN`: The caller is not allowed to write a memory in the requested scope
+     *   (such as shared account, agent, or episodic memory). Recovery: `operations.discovery.get`.
+     * - `FLOW_MEMORY_NOT_FOUND`: The target Flow agent profile for an agent-scoped memory was not found
+     *   in this account. Recovery: `operations.discovery.get`.
+     * - `FLOW_MEMORY_PERSONAL_OFF`: Personal memory is disabled for the calling user in the moreflow web
+     *   app. Recovery: `operations.discovery.get`.
+     * - `MEMORY_CAPACITY_EXCEEDED`: The bounded memory store for the target scope has reached its
+     *   capacity limit. Recovery: `flow.memories.list`.
+     *
+     * @example Remember a user preference observed in the current conversation
+     * ```ts
+     * await moreflow.flow.memoriesCreate({
+     *   memory: {
+     *     scope: "user",
+     *     scopeId: "6e4c2a8b-1d3f-4b5a-9c7e-2f6a8d4b0c91",
+     *     kind: "preference",
+     *     body: "User prefers concise updates.",
+     *     provenance: [
+     *       {
+     *         type: "model-observation",
+     *         id: "conversation-preference-1"
+     *       }
+     *     ],
+     *     confidence: 0.8,
+     *     confirmation: "unconfirmed",
+     *     sensitivity: "internal",
+     *     visibility: "owner"
+     *   }
+     * });
+     * ```
+     *
+     * @example minimal request
+     * ```ts
+     * await moreflow.flow.memoriesCreate({
+     *   memory: {
+     *     scope: "run",
+     *     scopeId: "77be3feb-b7f6-4a26-879a-575f1b95a2ac",
+     *     kind: "fact",
+     *     body: "Nordlicht Coaching",
+     *     provenance: [
+     *       {
+     *         type: "Nordlicht Coaching",
+     *         id: "77be3feb-b7f6-4a26-879a-575f1b95a2ac"
+     *       }
+     *     ],
+     *     confidence: 0,
+     *     confirmation: "unconfirmed",
+     *     sensitivity: "public",
+     *     visibility: "owner"
+     *   }
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    memoriesCreate(input: FlowContractMap["flow.memories.create"]['input'], options?: RequestOptions): Promise<FlowContractMap["flow.memories.create"]['output']>;
+    /**
+     * Delete flow memory.
+     *
+     * Soft-deletes one governed Flow memory so it no longer enters future context. Model-originated
+     * deletions are staged for human confirmation; shared account-scope deletions require an
+     * administrator.
+     *
+     * Operation `flow.memories.delete` (mutation, beta, contract v2).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `FLOW_MEMORY_APPROVAL_UNAVAILABLE`: A model-originated memory deletion requires human approval
+     *   staging, but approval staging is not configured. Recovery: `operations.discovery.get`.
+     * - `FLOW_MEMORY_FORBIDDEN`: The caller is not allowed to delete this memory (for example, shared
+     *   account or unmanaged agent memory). Recovery: `operations.discovery.get`.
+     * - `FLOW_MEMORY_NOT_FOUND`: The memory or its Flow agent profile was not found in this account.
+     *   Recovery: `flow.memories.list`.
+     *
+     * @example Delete an outdated personal memory
+     * ```ts
+     * await moreflow.flow.memoriesDelete({
+     *   memoryId: "6e4c2a8b-1d3f-4b5a-9c7e-2f6a8d4b0c91"
+     * });
+     * ```
+     *
+     * @example minimal request
+     * ```ts
+     * await moreflow.flow.memoriesDelete({
+     *   memoryId: "77be3feb-b7f6-4a26-879a-575f1b95a2ac"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    memoriesDelete(input: FlowContractMap["flow.memories.delete"]['input'], options?: RequestOptions): Promise<FlowContractMap["flow.memories.delete"]['output']>;
+    /**
+     * List flow memories.
+     *
+     * Lists the durable declarative memories the caller may see, optionally narrowed to memory scopes
+     * (run, thread, user, account, agent, episodic), specific scope ids, or one agent. Read the
+     * bounded store gauges (used and remaining capacity) with flow.memories.summary.get. Deleted
+     * memories are omitted unless includeDeleted is set; nothing is changed.
+     *
+     * Operation `flow.memories.list` (query, beta, contract v2).
+     * Cursor-paginated: `iterate("flow.memories.list", input)` walks every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `FLOW_MEMORY_FORBIDDEN`: Agent-scoped memories are requested without one explicit Flow agent
+     *   profile or by a caller who cannot manage that profile. Recovery: `operations.discovery.get`.
+     * - `FLOW_MEMORY_NOT_FOUND`: The requested Flow agent profile was not found in this account.
+     *   Recovery: `operations.discovery.get`.
+     * - `INVALID_CURSOR`: The cursor is malformed, expired, or was issued for a different query.
+     *   Recovery: `flow.memories.list`.
+     *
+     * @example Review account- and user-level memories before writing a new one
+     * ```ts
+     * await moreflow.flow.memoriesList({
+     *   scopes: [
+     *     "account",
+     *     "user"
+     *   ]
+     * });
+     * ```
+     *
+     * @example minimal request
+     * ```ts
+     * await moreflow.flow.memoriesList({});
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    memoriesList(input?: FlowContractMap["flow.memories.list"]['input'], options?: RequestOptions): Promise<FlowContractMap["flow.memories.list"]['output']>;
+    /**
+     * List flow memories matches.
+     *
+     * Ranks the durable memories the caller may use by semantic similarity to a query. Only account
+     * memories, the caller's own personal memories (while personal memory is on), and agent memories
+     * of a profile the caller may manage are searched. Core memories are left out unless includeCore
+     * is set, because they already enter every turn. Sensitivity is limited to the default per-turn
+     * levels, and unconfirmed inferences are never returned. Matches below the retriever's similarity
+     * threshold are omitted, so fewer than limit results is normal. Nothing is changed.
+     *
+     * Operation `flow.memories.matches.list` (query, beta, contract v2).
+     * Cursor-paginated: `iterate("flow.memories.matches.list", input)` walks every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `FLOW_MEMORY_FORBIDDEN`: Agent-scoped memory search is requested without agentId or by a caller
+     *   who cannot manage that agent profile. Recovery: `operations.discovery.get`.
+     * - `FLOW_MEMORY_NOT_FOUND`: The specified Flow agent profile for agent-scoped memory search was not
+     *   found in this account. Recovery: `operations.discovery.get`.
+     * - `FLOW_MEMORY_SEMANTIC_UNAVAILABLE`: Semantic memory search is not configured for this runtime.
+     *   Recovery: `flow.memories.list`.
+     * - `INVALID_CURSOR`: The cursor is malformed, expired, or was issued for a different query.
+     *   Recovery: `flow.memories.matches.list`.
+     *
+     * @example Look up a remembered fact the top five did not include
+     * ```ts
+     * await moreflow.flow.memoriesMatchesList({
+     *   query: "preferred invoice payment terms for the valie media account",
+     *   scopes: [
+     *     "account",
+     *     "user"
+     *   ],
+     *   limit: 5
+     * });
+     * ```
+     *
+     * @example minimal request
+     * ```ts
+     * await moreflow.flow.memoriesMatchesList({
+     *   query: "Nordlicht Coaching"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    memoriesMatchesList(input: FlowContractMap["flow.memories.matches.list"]['input'], options?: RequestOptions): Promise<FlowContractMap["flow.memories.matches.list"]['output']>;
+    /**
+     * Get flow memories summary.
+     *
+     * Returns the used and remaining capacity of each bounded memory store the caller can see
+     * (account, account inferences, the caller's personal store, or one agent store when agentId is
+     * given), measured over every stored memory so the next memory_capacity_exceeded refusal is
+     * predictable. It also lists the visible memories Flow saved automatically with the approval that
+     * reverts each, and whether the caller may decide account-wide memory. While the caller's personal
+     * memory switch is off, the personal store gauge is omitted. Nothing is changed.
+     *
+     * Operation `flow.memories.summary.get` (query, beta, contract v1).
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `FLOW_MEMORY_FORBIDDEN`: The agent store is requested by a caller who cannot manage that Flow
+     *   agent profile. Recovery: `operations.discovery.get`.
+     * - `FLOW_MEMORY_NOT_FOUND`: The requested Flow agent profile was not found in this account.
+     *   Recovery: `operations.discovery.get`.
+     *
+     * @example Check store capacity before writing a new memory
+     * ```ts
+     * await moreflow.flow.memoriesSummaryGet({});
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    memoriesSummaryGet(input?: FlowContractMap["flow.memories.summary.get"]['input'], options?: RequestOptions): Promise<FlowContractMap["flow.memories.summary.get"]['output']>;
+    /**
+     * Update flow memory.
+     *
+     * Supersedes one governed Flow memory with corrected content while keeping its history, so future
+     * context uses the corrected fact. Model-originated corrections are staged for human confirmation,
+     * and shared account-scope memories need an administrator; find the memory with flow.memories.list
+     * first.
+     *
+     * Operation `flow.memories.update` (mutation, beta, contract v3).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `CONFLICT`: The memory was already superseded by a newer replacement memory. Recovery:
+     *   `flow.memories.update`.
+     * - `FLOW_MEMORY_APPROVAL_UNAVAILABLE`: A model-originated memory update requires human approval
+     *   staging, but approval staging is not configured. Recovery: `operations.discovery.get`.
+     * - `FLOW_MEMORY_FORBIDDEN`: The caller is not allowed to update this memory or write to its target
+     *   scope. Recovery: `operations.discovery.get`.
+     * - `FLOW_MEMORY_NOT_FOUND`: The memory or its target Flow agent profile was not found in this
+     *   account. Recovery: `flow.memories.list`.
+     * - `FLOW_MEMORY_PERSONAL_OFF`: Personal memory is disabled for the calling user in the moreflow web
+     *   app. Recovery: `operations.discovery.get`.
+     * - `MEMORY_CAPACITY_EXCEEDED`: The bounded memory store for the target scope has reached its
+     *   capacity limit. Recovery: `flow.memories.list`.
+     *
+     * @example minimal request
+     * ```ts
+     * await moreflow.flow.memoriesUpdate({
+     *   memoryId: "77be3feb-b7f6-4a26-879a-575f1b95a2ac",
+     *   replacement: {
+     *     scope: "run",
+     *     scopeId: "77be3feb-b7f6-4a26-879a-575f1b95a2ac",
+     *     kind: "fact",
+     *     body: "Nordlicht Coaching",
+     *     provenance: [
+     *       {
+     *         type: "Nordlicht Coaching",
+     *         id: "77be3feb-b7f6-4a26-879a-575f1b95a2ac"
+     *       }
+     *     ],
+     *     confidence: 0,
+     *     confirmation: "unconfirmed",
+     *     sensitivity: "public",
+     *     visibility: "owner"
+     *   }
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    memoriesUpdate(input: FlowContractMap["flow.memories.update"]['input'], options?: RequestOptions): Promise<FlowContractMap["flow.memories.update"]['output']>;
+    /**
+     * List flow messages.
+     *
+     * Returns the messages of one thread in chronological order, including role, content, tool-call
+     * summaries, and attachments, up to limit entries (max 200). Fails with NOT_FOUND when the thread
+     * does not exist or belongs to another user. userId defaults to the caller; naming another member
+     * fails with FORBIDDEN.
+     *
+     * Operation `flow.messages.list` (query, beta, contract v6).
+     * Cursor-paginated: `iterate("flow.messages.list", input)` walks every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `FLOW_AI_OWNER_RISK_CONSENT_REQUIRED`: The account owner has not yet accepted the Flow AI risk
+     *   consent in the moreflow web app. Recovery: `operations.discovery.get`.
+     * - `INVALID_CURSOR`: The cursor is malformed, expired, or was issued for a different query.
+     *   Recovery: `flow.messages.list`.
+     *
+     * @example Reload a thread transcript
+     * ```ts
+     * await moreflow.flow.messagesList({
+     *   threadId: "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+     *   limit: 100
+     * });
+     * ```
+     *
+     * @example minimal request
+     * ```ts
+     * await moreflow.flow.messagesList({
+     *   threadId: "77be3feb-b7f6-4a26-879a-575f1b95a2ac"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    messagesList(input: FlowContractMap["flow.messages.list"]['input'], options?: RequestOptions): Promise<FlowContractMap["flow.messages.list"]['output']>;
+    /**
+     * Get flow objectives capabilities.
+     *
+     * Returns canManage: whether the caller may create objectives and change, pause, resume or retire
+     * them. Per-objective actions come with flow.objectives.get.
+     *
+     * Operation `flow.objectives.capabilities.get` (query, beta, contract v1).
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `FLOW_OBJECTIVE_REPOSITORY_UNAVAILABLE`: Flow objectives are not configured on this server.
+     *   Recovery: `operations.discovery.get`.
+     *
+     * @example Objective capabilities
+     * ```ts
+     * await moreflow.flow.objectivesCapabilitiesGet({});
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    objectivesCapabilitiesGet(input?: FlowContractMap["flow.objectives.capabilities.get"]['input'], options?: RequestOptions): Promise<FlowContractMap["flow.objectives.capabilities.get"]['output']>;
+    /**
+     * Get flow objective.
+     *
+     * Returns one objective with the lifecycle actions the caller may take on it (update, pause,
+     * resume, retire). Fails with FLOW_OBJECTIVE_NOT_FOUND for an unknown id; use flow.objectives.list
+     * to find one.
+     *
+     * Operation `flow.objectives.get` (query, beta, contract v1).
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `FLOW_OBJECTIVE_REPOSITORY_UNAVAILABLE`: Flow objectives are not configured on this server.
+     *   Recovery: `operations.discovery.get`.
+     * - `FLOW_OBJECTIVE_NOT_FOUND`: objectiveId does not name an objective of this account. Recovery:
+     *   `flow.objectives.list`.
+     *
+     * @example Read one objective
+     * ```ts
+     * await moreflow.flow.objectivesGet({
+     *   objectiveId: "c41f7a93-5e28-4b6d-9a0c-3e7b18f2d5a6"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    objectivesGet(input: FlowContractMap["flow.objectives.get"]['input'], options?: RequestOptions): Promise<FlowContractMap["flow.objectives.get"]['output']>;
+    /**
+     * List flow objectives.
+     *
+     * Pages through the standing Flow objectives (outcomes, areas and initiatives) of the account with
+     * status, health, KPI and operation domains. Filter by status or by parentId (null for top-level
+     * outcomes only). Use flow.objectives.get for one objective with the actions the caller may take,
+     * and flow.objectives.capabilities.get for whether the caller may manage objectives.
+     *
+     * Operation `flow.objectives.list` (query, beta, contract v1).
+     * Cursor-paginated: `iterate("flow.objectives.list", input)` walks every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `FLOW_OBJECTIVE_REPOSITORY_UNAVAILABLE`: Flow objectives are not configured on this server.
+     *   Recovery: `operations.discovery.get`.
+     * - `INVALID_CURSOR`: The cursor is malformed, expired, or was issued for a different query.
+     *   Recovery: `flow.objectives.list`.
+     *
+     * @example List active objectives
+     * ```ts
+     * await moreflow.flow.objectivesList({
+     *   status: "active"
+     * });
+     * ```
+     *
+     * @example List top-level objectives
+     * ```ts
+     * await moreflow.flow.objectivesList({
+     *   parentId: null,
+     *   limit: 50
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    objectivesList(input?: FlowContractMap["flow.objectives.list"]['input'], options?: RequestOptions): Promise<FlowContractMap["flow.objectives.list"]['output']>;
+    /**
+     * Get flow persona.
+     *
+     * Returns the writing persona Flow uses when drafting text on behalf of the calling user in this
+     * account: addressing (adaptive, informal, or formal), signOff, and free-text styleNotes, plus id,
+     * the calling member's account user id. Fields the user never set come back as their defaults.
+     * Read it before drafting e-mails or messages so the output matches how the user writes.
+     *
+     * Operation `flow.persona.get` (query, beta, contract v1).
+     *
+     * @example Load the persona before drafting a follow-up
+     * ```ts
+     * await moreflow.flow.personaGet({});
+     * ```
+     *
+     * @example minimal request
+     * ```ts
+     * await moreflow.flow.personaGet({});
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    personaGet(input?: FlowContractMap["flow.persona.get"]['input'], options?: RequestOptions): Promise<FlowContractMap["flow.persona.get"]['output']>;
+    /**
+     * List flow proposals board.
+     *
+     * Returns compact proposal summaries, newest change first, with status, goal preview, comment
+     * count, dependencies and outcome. Filter by statuses and page with limit and the returned
+     * nextCursor. Read one proposal in full with flow.proposals.get.
+     *
+     * Operation `flow.proposals.board.list` (query, beta, contract v2).
+     * Cursor-paginated: `iterate("flow.proposals.board.list", input)` walks every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `INVALID_CURSOR`: The cursor is malformed, expired, or was issued for a different query.
+     *   Recovery: `flow.proposals.board.list`.
+     *
+     * @example Read the open board
+     * ```ts
+     * await moreflow.flow.proposalsBoardList({
+     *   statuses: [
+     *     "proposed",
+     *     "ready",
+     *     "running",
+     *     "blocked",
+     *     "review"
+     *   ]
+     * });
+     * ```
+     *
+     * @example Read the next page of finished proposals
+     * ```ts
+     * await moreflow.flow.proposalsBoardList({
+     *   statuses: [
+     *     "done"
+     *   ],
+     *   limit: 20
+     * });
+     * ```
+     *
+     * @example minimal request
+     * ```ts
+     * await moreflow.flow.proposalsBoardList({});
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    proposalsBoardList(input?: FlowContractMap["flow.proposals.board.list"]['input'], options?: RequestOptions): Promise<FlowContractMap["flow.proposals.board.list"]['output']>;
+    /**
+     * Create flow proposals comment.
+     *
+     * Appends a comment, attributed to the owner or to Flow, and returns the updated proposal; owner
+     * comments are passed to the run when the ready proposal is dispatched. Requires an owner or
+     * admin; a full comment thread fails with CONFLICT. Read the thread with flow.proposals.get.
+     *
+     * Operation `flow.proposals.comments.create` (mutation, beta, contract v2).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `CONFLICT`: The proposal has reached its maximum number of comments. Recovery:
+     *   `flow.proposals.get`.
+     *
+     * @example Ask for a change
+     * ```ts
+     * await moreflow.flow.proposalsCommentsCreate({
+     *   proposalId: "9c3e5a18-74b2-4d6f-a0e9-1b8d62f5c437",
+     *   body: "Bitte den Betreff persönlicher formulieren und den Preis nicht nennen."
+     * });
+     * ```
+     *
+     * @example minimal request
+     * ```ts
+     * await moreflow.flow.proposalsCommentsCreate({
+     *   proposalId: "77be3feb-b7f6-4a26-879a-575f1b95a2ac",
+     *   body: "Nordlicht Coaching"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    proposalsCommentsCreate(input: FlowContractMap["flow.proposals.comments.create"]['input'], options?: RequestOptions): Promise<FlowContractMap["flow.proposals.comments.create"]['output']>;
+    /**
+     * Create flow proposal.
+     *
+     * Adds a proposal with title, goal, optional expected metric impact, target, dependencies and a
+     * typed marketing package whose drafts are artifacts of originRunId; it waits on the board until
+     * the owner accepts it. Requires an owner or admin and an idempotencyKey; a goal too long to run
+     * fails with FLOW_PROPOSAL_CONTEXT_TOO_LARGE. Discuss it with flow.proposals.comments.create.
+     *
+     * Operation `flow.proposals.create` (mutation, beta, contract v2).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `FLOW_OBJECTIVE_NOT_FOUND`: The referenced Flow objective does not exist in this account.
+     *   Recovery: `operations.discovery.get`.
+     * - `FLOW_PROPOSAL_ARTIFACT_NOT_FOUND`: One or more referenced draft or creative artifacts were not
+     *   found on originRunId. Recovery: `flow.runs.get`.
+     * - `FLOW_PROPOSAL_CONTEXT_TOO_LARGE`: The combined proposal title, goal, and package exceed the
+     *   maximum run context length. Recovery: `operations.discovery.get`.
+     * - `FLOW_PROPOSAL_PACKAGE_CHANNEL_BLOCKED`: The marketing channel required by the proposal package
+     *   is not ready or is blocked for this account. Recovery: `operations.discovery.get`.
+     * - `FLOW_RUNTIME_UNAVAILABLE`: The Flow runtime dependency needed to resolve the proposal package
+     *   is not configured. Recovery: `operations.discovery.get`.
+     * - `FLOW_RUN_NOT_FOUND`: The referenced originRunId does not exist in this account. Recovery:
+     *   `flow.runs.list`.
+     *
+     * @example Propose a follow-up campaign
+     * ```ts
+     * await moreflow.flow.proposalsCreate({
+     *   title: "Webinar-Nachfass-Mail an alle Teilnehmer",
+     *   goal: "Schreibe eine Nachfass-Mail an alle Teilnehmer des Webinars vom 20. November mit dem Angebot für ein kostenloses Erstgespräch.",
+     *   expectedMetricImpact: {
+     *     metric: "booked_meetings",
+     *     change: "+5"
+     *   }
+     * });
+     * ```
+     *
+     * @example minimal request
+     * ```ts
+     * await moreflow.flow.proposalsCreate({
+     *   title: "Nordlicht Coaching",
+     *   goal: "Nordlicht Coaching"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    proposalsCreate(input: FlowContractMap["flow.proposals.create"]['input'], options?: RequestOptions): Promise<FlowContractMap["flow.proposals.create"]['output']>;
+    /**
+     * Get flow proposal.
+     *
+     * Returns the full proposal with goal, comment thread, dependencies, run link, outcome, any
+     * marketing work package with its previews and decision, and the owner actions still open. Fails
+     * with NOT_FOUND for an unknown id; find ids with flow.proposals.board.list.
+     *
+     * Operation `flow.proposals.get` (query, beta, contract v2).
+     *
+     * @example Read one proposal
+     * ```ts
+     * await moreflow.flow.proposalsGet({
+     *   proposalId: "9c3e5a18-74b2-4d6f-a0e9-1b8d62f5c437"
+     * });
+     * ```
+     *
+     * @example minimal request
+     * ```ts
+     * await moreflow.flow.proposalsGet({
+     *   proposalId: "77be3feb-b7f6-4a26-879a-575f1b95a2ac"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    proposalsGet(input: FlowContractMap["flow.proposals.get"]['input'], options?: RequestOptions): Promise<FlowContractMap["flow.proposals.get"]['output']>;
+    /**
+     * List flow questions.
+     *
+     * Returns the questions of one Flow run with their prompt, offered choices, status and answer.
+     * Defaults to open questions, the ones the run waits on; filter by statuses for answered, expired
+     * or cancelled ones. Find waiting runs with flow.runs.list or flow.runs.attention.count.get, and
+     * read the whole timeline with flow.runs.get. The account comes from the credential.
+     *
+     * Operation `flow.questions.list` (query, beta, contract v1).
+     * Cursor-paginated: `iterate("flow.questions.list", input)` walks every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `FLOW_RUN_NOT_FOUND`: The requested Flow run does not exist in this account. Recovery:
+     *   `flow.runs.list`.
+     * - `INVALID_CURSOR`: The cursor is malformed, expired, or was issued for a different query.
+     *   Recovery: `flow.questions.list`.
+     *
+     * @example Open questions of a waiting run
+     * ```ts
+     * await moreflow.flow.questionsList({
+     *   runId: "b4d8f1c6-2a7e-4c3b-9f0d-5e6a7b8c9d01"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    questionsList(input: FlowContractMap["flow.questions.list"]['input'], options?: RequestOptions): Promise<FlowContractMap["flow.questions.list"]['output']>;
+    /**
+     * Get flow runs attention count.
+     *
+     * Returns a single count of unanswered questions and undecided approvals across the durable Flow
+     * runs the caller may act on in the account: questions of the caller's runs, and approvals of the
+     * caller's runs plus other members' runs the caller may decide. Cheap enough to poll for an inbox
+     * badge; use flow.runs.list and flow.runs.get to find the individual items.
+     *
+     * Operation `flow.runs.attention.count.get` (query, beta, contract v1).
+     *
+     * @example Attention badge for the current account
+     * ```ts
+     * await moreflow.flow.runsAttentionCountGet({});
+     * ```
+     *
+     * @example minimal request
+     * ```ts
+     * await moreflow.flow.runsAttentionCountGet({});
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    runsAttentionCountGet(input?: FlowContractMap["flow.runs.attention.count.get"]['input'], options?: RequestOptions): Promise<FlowContractMap["flow.runs.attention.count.get"]['output']>;
+    /**
+     * Get flow run.
+     *
+     * Returns the run record plus its ordered timeline: plan steps with their outcomes, open and
+     * answered questions, pending and decided approvals, artifacts, and child-run links. Use it to
+     * inspect why a run is waiting or what it has already changed before answering or approving.
+     *
+     * Operation `flow.runs.get` (query, beta, contract v2).
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `FLOW_AGENT_UNAVAILABLE`: The originating Flow agent for this run is unavailable or retired.
+     *   Recovery: `operations.discovery.get`.
+     * - `FLOW_RUN_NOT_FOUND`: The requested Flow run does not exist in this account. Recovery:
+     *   `flow.runs.list`.
+     *
+     * @example Inspect a waiting run
+     * ```ts
+     * await moreflow.flow.runsGet({
+     *   runId: "b4d8f1c6-2a7e-4c3b-9f0d-5e6a7b8c9d01"
+     * });
+     * ```
+     *
+     * @example minimal request
+     * ```ts
+     * await moreflow.flow.runsGet({
+     *   runId: "77be3feb-b7f6-4a26-879a-575f1b95a2ac"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    runsGet(input: FlowContractMap["flow.runs.get"]['input'], options?: RequestOptions): Promise<FlowContractMap["flow.runs.get"]['output']>;
+    /**
+     * List flow runs.
+     *
+     * Returns a page of durable Flow runs the caller may see in the account, each with status, goal,
+     * autonomy tier, and timing. Pass parentRunId to list only the child runs delegated by one parent
+     * run. Pass nextCursor from the response as cursor to fetch the following page.
+     *
+     * Operation `flow.runs.list` (query, beta, contract v2).
+     * Cursor-paginated: `iterate("flow.runs.list", input)` walks every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `FLOW_PARENT_RUN_ACTOR_MISMATCH`: The caller is not the owner who created the specified
+     *   parentRunId. Recovery: `operations.discovery.get`.
+     * - `FLOW_PARENT_RUN_NOT_FOUND`: The specified parentRunId does not exist in this account. Recovery:
+     *   `flow.runs.list`.
+     * - `FLOW_PARENT_RUN_TERMINAL`: The specified parentRunId is already in a terminal state, so child
+     *   controls are no longer available. Recovery: `flow.runs.get`.
+     * - `INVALID_CURSOR`: The cursor is malformed, expired, or was issued for a different query.
+     *   Recovery: `flow.runs.list`.
+     *
+     * @example First page of child runs for a parent run
+     * ```ts
+     * await moreflow.flow.runsList({
+     *   parentRunId: "b4d8f1c6-2a7e-4c3b-9f0d-5e6a7b8c9d01",
+     *   limit: 20
+     * });
+     * ```
+     *
+     * @example minimal request
+     * ```ts
+     * await moreflow.flow.runsList({});
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    runsList(input?: FlowContractMap["flow.runs.list"]['input'], options?: RequestOptions): Promise<FlowContractMap["flow.runs.list"]['output']>;
+    /**
+     * List flow saved definitions executions.
+     *
+     * Returns up to limit (default 10, max 50) executions of the scheduled goal identified by
+     * definitionId, newest first, including when each run happened, whether it succeeded, was skipped
+     * by its condition, or failed, and what was delivered. Use it to debug a goal that did not report.
+     * Read-only.
+     *
+     * Operation `flow.savedDefinitions.executions.list` (query, beta, contract v2).
+     * Cursor-paginated: `iterate("flow.savedDefinitions.executions.list", input)` walks every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `INVALID_CURSOR`: The cursor is malformed, expired, or was issued for a different query.
+     *   Recovery: `flow.savedDefinitions.executions.list`.
+     *
+     * @example Check the last five runs of a digest goal
+     * ```ts
+     * await moreflow.flow.savedDefinitionsExecutionsList({
+     *   definitionId: "9a4c7e1b-3d58-4b2f-8e6a-1c5d9f7b3e24",
+     *   limit: 5
+     * });
+     * ```
+     *
+     * @example minimal request
+     * ```ts
+     * await moreflow.flow.savedDefinitionsExecutionsList({
+     *   definitionId: "77be3feb-b7f6-4a26-879a-575f1b95a2ac"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    savedDefinitionsExecutionsList(input: FlowContractMap["flow.savedDefinitions.executions.list"]['input'], options?: RequestOptions): Promise<FlowContractMap["flow.savedDefinitions.executions.list"]['output']>;
+    /**
+     * List flow saved definitions.
+     *
+     * Returns up to limit (default 50) scheduled Flow goal definitions the caller may see: managers
+     * see every goal of the account, other members only their own. Each item carries name, goal,
+     * schedule, paused/archived state, and the latest execution outcome, plus capabilities that say
+     * whether the caller may manage goals. Read-only.
+     *
+     * Operation `flow.savedDefinitions.list` (query, beta, contract v2).
+     * Cursor-paginated: `iterate("flow.savedDefinitions.list", input)` walks every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `INVALID_CURSOR`: The cursor is malformed, expired, or was issued for a different query.
+     *   Recovery: `flow.savedDefinitions.list`.
+     *
+     * @example Show the first 20 recurring goals
+     * ```ts
+     * await moreflow.flow.savedDefinitionsList({
+     *   limit: 20
+     * });
+     * ```
+     *
+     * @example minimal request
+     * ```ts
+     * await moreflow.flow.savedDefinitionsList({});
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    savedDefinitionsList(input?: FlowContractMap["flow.savedDefinitions.list"]['input'], options?: RequestOptions): Promise<FlowContractMap["flow.savedDefinitions.list"]['output']>;
+    /**
+     * List flow skills catalog.
+     *
+     * Returns the reviewed, platform-provided skill catalog that Flow agent profiles may put on their
+     * skill allowlist, with each skill id, purpose, domain, and the operations it uses. Read it before
+     * creating or updating an agent profile in the moreflow web app to pick valid allowlist entries.
+     *
+     * Operation `flow.skills.catalog.list` (query, beta, contract v2).
+     * Cursor-paginated: `iterate("flow.skills.catalog.list", input)` walks every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `INVALID_CURSOR`: The cursor is malformed, expired, or was issued for a different query.
+     *   Recovery: `flow.skills.catalog.list`.
+     *
+     * @example Browse the catalog before creating an agent
+     * ```ts
+     * await moreflow.flow.skillsCatalogList({});
+     * ```
+     *
+     * @example minimal request
+     * ```ts
+     * await moreflow.flow.skillsCatalogList({});
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    skillsCatalogList(input?: FlowContractMap["flow.skills.catalog.list"]['input'], options?: RequestOptions): Promise<FlowContractMap["flow.skills.catalog.list"]['output']>;
+    /**
+     * List flow skills.
+     *
+     * Returns the skills the account has created or captured, with status (draft, probation, active,
+     * archived, retired), revision, pin state, recent usage counts, and outcome memory. Filter by
+     * status to review only probation or archived skills. Also reports whether the caller may manage
+     * skills.
+     *
+     * Operation `flow.skills.list` (query, beta, contract v2).
+     * Cursor-paginated: `iterate("flow.skills.list", input)` walks every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `INVALID_CURSOR`: The cursor is malformed, expired, or was issued for a different query.
+     *   Recovery: `flow.skills.list`.
+     *
+     * @example Skills waiting in probation
+     * ```ts
+     * await moreflow.flow.skillsList({
+     *   status: "probation"
+     * });
+     * ```
+     *
+     * @example minimal request
+     * ```ts
+     * await moreflow.flow.skillsList({});
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    skillsList(input?: FlowContractMap["flow.skills.list"]['input'], options?: RequestOptions): Promise<FlowContractMap["flow.skills.list"]['output']>;
+    /**
+     * List flow skills references.
+     *
+     * Returns the reference files attached to one tenant-owned Flow skill, each with storage object
+     * id, file name, content type, byte size, and upload time. Fails with NOT_FOUND when the skill id
+     * is unknown in the account.
+     *
+     * Operation `flow.skills.references.list` (query, beta, contract v2).
+     * Cursor-paginated: `iterate("flow.skills.references.list", input)` walks every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `INVALID_CURSOR`: The cursor is malformed, expired, or was issued for a different query.
+     *   Recovery: `flow.skills.references.list`.
+     *
+     * @example Reference files of the onboarding skill
+     * ```ts
+     * await moreflow.flow.skillsReferencesList({
+     *   skillId: "retainer-client-onboarding"
+     * });
+     * ```
+     *
+     * @example minimal request
+     * ```ts
+     * await moreflow.flow.skillsReferencesList({
+     *   skillId: "77be3feb-b7f6-4a26-879a-575f1b95a2ac"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    skillsReferencesList(input: FlowContractMap["flow.skills.references.list"]['input'], options?: RequestOptions): Promise<FlowContractMap["flow.skills.references.list"]['output']>;
+    /**
+     * List flow threads.
+     *
+     * Returns the caller's saved Flow chat threads (pinned first) with title, pin and archive state,
+     * and timestamps, plus nextCursor (always null; every saved chat up to limit is returned). userId
+     * defaults to the calling user; naming another member fails with FORBIDDEN because Flow chats are
+     * private to their member. Requires the account owner's Flow risk consent.
+     *
+     * Operation `flow.threads.list` (query, beta, contract v2).
+     * Cursor-paginated: `iterate("flow.threads.list", input)` walks every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `FLOW_AI_OWNER_RISK_CONSENT_REQUIRED`: The account owner has not yet accepted the Flow AI risk
+     *   consent in the moreflow web app. Recovery: `operations.discovery.get`.
+     * - `INVALID_CURSOR`: The cursor is malformed, expired, or was issued for a different query.
+     *   Recovery: `flow.threads.list`.
+     *
+     * @example Recent chats for the sidebar
+     * ```ts
+     * await moreflow.flow.threadsList({
+     *   limit: 20
+     * });
+     * ```
+     *
+     * @example minimal request
+     * ```ts
+     * await moreflow.flow.threadsList({});
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    threadsList(input?: FlowContractMap["flow.threads.list"]['input'], options?: RequestOptions): Promise<FlowContractMap["flow.threads.list"]['output']>;
+    /**
+     * Search flow threads.
+     *
+     * Searches the caller's saved Flow chats by message text, ordered by lastMessageAt descending and
+     * id descending. limit pages threads (1–100, default 20); pass nextCursor as cursor with the same
+     * filters to continue. Every returned thread contains its complete chronological messages, all
+     * matching anchors, and links, including persisted tool results and attachments. threadId reads
+     * one complete thread; aroundMessageId identifies an anchor without cutting its history. Empty or
+     * inaccessible searches return {items: [], nextCursor: null}. Requires active membership and the
+     * account owner's Flow risk consent; this read has no side effects.
+     *
+     * Operation `flow.threads.search` (query, beta, contract v5).
+     * Cursor-paginated: `iterate("flow.threads.search", input)` walks every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `FLOW_AI_OWNER_RISK_CONSENT_REQUIRED`: The account owner has not accepted Flow AI risk consent.
+     *   Recovery: `operations.discovery.get`.
+     * - `INVALID_CURSOR`: The cursor is malformed or belongs to another tenant, user, or search.
+     *   Recovery: `flow.threads.search`.
+     *
+     * @example Find an earlier conversation about a proposal
+     * ```ts
+     * await moreflow.flow.threadsSearch({
+     *   query: "Nordlicht onboarding proposal",
+     *   limit: 10
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    threadsSearch(input?: FlowContractMap["flow.threads.search"]['input'], options?: RequestOptions): Promise<FlowContractMap["flow.threads.search"]['output']>;
+}
+/** The flat, module-prefixed methods `MoreflowApiClient` exposes for this module. */
+export interface FlowFlatMethods {
+    /**
+     * Create flow agents workspace file.
+     *
+     * Account and profile scoped text continuity with 64 KiB file, 512 KiB workspace, 256-file and
+     * 90-day retention limits. Credentials are redacted. Not a filesystem or raw business upload.
+     *
+     * Operation `flow.agents.workspace.files.create` (mutation, beta, contract v1).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Record an agent observation
      * ```ts
@@ -1168,7 +2881,7 @@ export interface FlowModuleClient {
      */
     flowAgentsWorkspaceFilesCreate(input: FlowContractMap["flow.agents.workspace.files.create"]['input'], options?: RequestOptions): Promise<FlowContractMap["flow.agents.workspace.files.create"]['output']>;
     /**
-     * Workspace Files Delete.
+     * Delete flow agents workspace file.
      *
      * Tombstones text while preserving bounded audit metadata and occurrence receipts.
      *
@@ -1179,8 +2892,12 @@ export interface FlowModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Delete a temporary note
      * ```ts
@@ -1202,7 +2919,7 @@ export interface FlowModuleClient {
      */
     flowAgentsWorkspaceFilesDelete(input: FlowContractMap["flow.agents.workspace.files.delete"]['input'], options?: RequestOptions): Promise<FlowContractMap["flow.agents.workspace.files.delete"]['output']>;
     /**
-     * Workspace Files Get.
+     * Get flow agents workspace file.
      *
      * Returns authorized text and retention metadata, or NOT_FOUND for unavailable files.
      *
@@ -1228,7 +2945,7 @@ export interface FlowModuleClient {
      */
     flowAgentsWorkspaceFilesGet(input: FlowContractMap["flow.agents.workspace.files.get"]['input'], options?: RequestOptions): Promise<FlowContractMap["flow.agents.workspace.files.get"]['output']>;
     /**
-     * Workspace Files List.
+     * List flow agents workspace files.
      *
      * Lists active file metadata without copying text bodies into discovery or model context.
      *
@@ -1257,7 +2974,7 @@ export interface FlowModuleClient {
      */
     flowAgentsWorkspaceFilesList(input: FlowContractMap["flow.agents.workspace.files.list"]['input'], options?: RequestOptions): Promise<FlowContractMap["flow.agents.workspace.files.list"]['output']>;
     /**
-     * Workspace Files Update.
+     * Update flow agents workspace file.
      *
      * Account and profile scoped text continuity with 64 KiB file, 512 KiB workspace, 256-file and
      * 90-day retention limits. Credentials are redacted. Not a filesystem or raw business upload.
@@ -1265,6 +2982,10 @@ export interface FlowModuleClient {
      * Operation `flow.agents.workspace.files.update` (mutation, beta, contract v1).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Record an agent observation
      * ```ts
@@ -1288,7 +3009,7 @@ export interface FlowModuleClient {
      */
     flowAgentsWorkspaceFilesUpdate(input: FlowContractMap["flow.agents.workspace.files.update"]['input'], options?: RequestOptions): Promise<FlowContractMap["flow.agents.workspace.files.update"]['output']>;
     /**
-     * Flow Approvals List.
+     * List flow approvals.
      *
      * Returns the undecided, unexpired approvals of the durable Flow runs the caller may act on in the
      * signed-in account (the caller's own runs, plus other members' runs whose approval the caller may
@@ -1298,7 +3019,7 @@ export interface FlowModuleClient {
      * for the next page (null on the last page). Decide an item in the moreflow web app using its
      * run.id and id. The account comes from the credential.
      *
-     * Operation `flow.approvals.list` (query, beta, contract v1).
+     * Operation `flow.approvals.list` (query, beta, contract v2).
      * Cursor-paginated: `iterate("flow.approvals.list", input)` walks every page.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
@@ -1321,10 +3042,11 @@ export interface FlowModuleClient {
      */
     flowApprovalsList(input?: FlowContractMap["flow.approvals.list"]['input'], options?: RequestOptions): Promise<FlowContractMap["flow.approvals.list"]['output']>;
     /**
-     * Flow Brand Kit Get.
+     * Get flow brand kit.
      *
      * Returns the brand kit Flow uses when drafting marketing content for the account: brand voice and
-     * tone, value proposition, target audience, and related positioning fields.
+     * tone, value proposition, target audience, and related positioning fields, plus whether the
+     * caller may update it.
      *
      * Operation `flow.brandKit.get` (query, beta, contract v1).
      *
@@ -1342,14 +3064,14 @@ export interface FlowModuleClient {
      */
     flowBrandKitGet(input?: FlowContractMap["flow.brandKit.get"]['input'], options?: RequestOptions): Promise<FlowContractMap["flow.brandKit.get"]['output']>;
     /**
-     * Briefings My Day Get.
+     * Get flow briefings my day.
      *
      * Runs the canonical list operations for meetings, upcoming follow-ups, conversations, revenue
      * journey, contracts, and overdue invoices for the given window (defaults to today in timeZone)
      * and returns their results as named sections with explicit source coverage, so gaps are visible
      * rather than silently missing. Optional clientId narrows the briefing to one client.
      *
-     * Operation `flow.briefings.myDay.get` (query, beta, contract v1).
+     * Operation `flow.briefings.myDay.get` (query, beta, contract v2).
      *
      * @example Today in Berlin time
      * ```ts
@@ -1369,14 +3091,14 @@ export interface FlowModuleClient {
      */
     flowBriefingsMyDayGet(input?: FlowContractMap["flow.briefings.myDay.get"]['input'], options?: RequestOptions): Promise<FlowContractMap["flow.briefings.myDay.get"]['output']>;
     /**
-     * Flow Events List.
+     * List flow events.
      *
      * Returns run events in sequence order starting after afterSequence, up to limit per call, plus
-     * page.nextCursor (the last sequence seen). Call it after an SSE disconnect with the last sequence
-     * you processed to replay missed progress, questions, approvals, and completion events without
-     * gaps.
+     * nextCursor (the last sequence seen, to pass as afterSequence). Call it after an SSE disconnect
+     * with the last sequence you processed to replay missed progress, questions, approvals, and
+     * completion events without gaps.
      *
-     * Operation `flow.events.list` (query, beta, contract v1).
+     * Operation `flow.events.list` (query, beta, contract v2).
      * Cursor-paginated: `iterate("flow.events.list", input)` walks every page.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
@@ -1405,21 +3127,25 @@ export interface FlowModuleClient {
      */
     flowEventsList(input: FlowContractMap["flow.events.list"]['input'], options?: RequestOptions): Promise<FlowContractMap["flow.events.list"]['output']>;
     /**
-     * Flow Finding Dismissals Create.
+     * Create flow finding dismissal.
      *
      * Marks the finding dismissed and sets a cooldown for its operation domain so the same finding
      * does not resurface right away. The returned finding can no longer be started; record whether it
      * was useful with flow.findingFeedback.create.
      *
-     * Operation `flow.findingDismissals.create` (mutation, beta, contract v1).
+     * Operation `flow.findingDismissals.create` (mutation, beta, contract v2).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `FLOW_FINDING_NOT_FOUND`: The requested Flow finding does not exist in this account. Recovery:
      *   `flow.findings.list`.
      *
@@ -1441,21 +3167,25 @@ export interface FlowModuleClient {
      */
     flowFindingDismissalsCreate(input: FlowContractMap["flow.findingDismissals.create"]['input'], options?: RequestOptions): Promise<FlowContractMap["flow.findingDismissals.create"]['output']>;
     /**
-     * Flow Finding Feedback Create.
+     * Create flow finding feedback.
      *
      * Stores useful or not_useful for the signed-in user on the finding and feeds it into attention
      * ranking, without changing autonomy policy. Fails with FLOW_FINDING_NOT_FOUND for an unknown id;
      * flow.findings.list lists valid findings.
      *
-     * Operation `flow.findingFeedback.create` (mutation, beta, contract v1).
+     * Operation `flow.findingFeedback.create` (mutation, beta, contract v2).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `FLOW_FINDING_FEEDBACK_UNAVAILABLE`: Finding feedback storage is not configured for this
      *   runtime. Recovery: `operations.discovery.get`.
      * - `FLOW_FINDING_NOT_FOUND`: The requested Flow finding does not exist in this account. Recovery:
@@ -1489,13 +3219,13 @@ export interface FlowModuleClient {
      */
     flowFindingFeedbackCreate(input: FlowContractMap["flow.findingFeedback.create"]['input'], options?: RequestOptions): Promise<FlowContractMap["flow.findingFeedback.create"]['output']>;
     /**
-     * Flow Findings Get.
+     * Get flow finding.
      *
      * Returns the finding with its evidence, status, linked run, rendered report, feedback and the
      * actions still open to the caller. Fails with FLOW_FINDING_NOT_FOUND for an unknown id; use
      * flow.findings.list to find a valid findingId.
      *
-     * Operation `flow.findings.get` (query, beta, contract v1).
+     * Operation `flow.findings.get` (query, beta, contract v2).
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
      * - `FLOW_FINDING_NOT_FOUND`: The requested Flow finding does not exist in this account. Recovery:
@@ -1519,14 +3249,14 @@ export interface FlowModuleClient {
      */
     flowFindingsGet(input: FlowContractMap["flow.findings.get"]['input'], options?: RequestOptions): Promise<FlowContractMap["flow.findings.get"]['output']>;
     /**
-     * Flow Findings List.
+     * List flow findings.
      *
      * Returns every attention finding of the account in one page with its status, report, feedback and
      * per-item canStart/canDismiss capabilities. Dismissed findings are hidden unless includeDismissed
      * is true. Open one with flow.findings.get, start it in the moreflow web app, or hide it with
      * flow.findingDismissals.create.
      *
-     * Operation `flow.findings.list` (query, beta, contract v1).
+     * Operation `flow.findings.list` (query, beta, contract v2).
      * Cursor-paginated: `iterate("flow.findings.list", input)` walks every page.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
@@ -1554,7 +3284,136 @@ export interface FlowModuleClient {
      */
     flowFindingsList(input?: FlowContractMap["flow.findings.list"]['input'], options?: RequestOptions): Promise<FlowContractMap["flow.findings.list"]['output']>;
     /**
-     * Flow Memories Create.
+     * Create flow follow up cancellation.
+     *
+     * Dismisses the matching follow-ups and returns them; an already cancelled follow-up counts as
+     * success. Name at least one of followUpId, objectiveId or threadId. A running follow-up fails
+     * with FLOW_FOLLOW_UP_RUNNING (read its run with flow.runs.get), and no match fails with
+     * FLOW_FOLLOW_UP_NOT_FOUND (find ids with flow.followUps.list). Requires an owner or admin.
+     *
+     * Operation `flow.followUpCancellations.create` (mutation, beta, contract v1).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `CONFLICT`: The follow-up already finished or changed state concurrently. Recovery:
+     *   `flow.followUps.list`.
+     * - `FLOW_FOLLOW_UP_NOT_FOUND`: No open follow-up matches the given id, objectiveId, or threadId.
+     *   Recovery: `flow.followUps.list`.
+     * - `FLOW_FOLLOW_UP_RUNNING`: A matching follow-up is currently running and cannot be cancelled.
+     *   Recovery: `flow.followUps.list`.
+     *
+     * @example Cancel one follow-up
+     * ```ts
+     * await moreflow.flowFollowUpCancellationsCreate({
+     *   followUpId: "2f7a6d93-b148-4ec0-9a52-6d3e81c0f7b4"
+     * });
+     * ```
+     *
+     * @example Stop all checks of a thread
+     * ```ts
+     * await moreflow.flowFollowUpCancellationsCreate({
+     *   threadId: "e18b4c72-9d05-4a3f-86e2-b7c9015d4a3e"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    flowFollowUpCancellationsCreate(input?: FlowContractMap["flow.followUpCancellations.create"]['input'], options?: RequestOptions): Promise<FlowContractMap["flow.followUpCancellations.create"]['output']>;
+    /**
+     * Create flow follow up.
+     *
+     * Creates one follow-up item, at most 30 days ahead, that the dispatcher runs once when due; an
+     * identical open follow-up is returned with created: false. A recheck is ready at once, an act is
+     * ready only under assist or full_auto and otherwise waits for owner acceptance. Requires an owner
+     * or admin; configure recurring scheduled goals in the moreflow web app and use
+     * flow.followUps.list to see what is scheduled.
+     *
+     * Operation `flow.followUps.create` (mutation, beta, contract v1).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `CONFLICT`: The idempotency key belongs to a non-follow-up proposal. Recovery:
+     *   `operations.discovery.get`.
+     * - `FLOW_FOLLOW_UP_DUE_INVALID`: The due time cannot be parsed as an instant with offset or local
+     *   wall time. Recovery: `operations.discovery.get`.
+     * - `FLOW_FOLLOW_UP_DUE_PAST`: The requested due time is in the past. Recovery:
+     *   `operations.discovery.get`.
+     * - `FLOW_FOLLOW_UP_DUE_TOO_FAR`: The requested due time is more than 30 days ahead. Recovery:
+     *   `operations.discovery.get`.
+     * - `FLOW_FOLLOW_UP_LIMIT`: The account already has the maximum number of open follow-ups. Recovery:
+     *   `flow.followUps.list`.
+     * - `FLOW_OBJECTIVE_NOT_FOUND`: The referenced objectiveId does not exist in this account. Recovery:
+     *   `operations.discovery.get`.
+     * - `FLOW_RUN_NOT_FOUND`: The referenced originRunId does not exist in this account. Recovery:
+     *   `operations.discovery.get`.
+     *
+     * @example Recheck tonight in local time
+     * ```ts
+     * await moreflow.flowFollowUpsCreate({
+     *   dueAtLocal: "2026-11-24T20:00",
+     *   kind: "recheck",
+     *   goal: "Prüfe, ob die neue Landingpage für das Gruppencoaching heute Anfragen gebracht hat, und berichte kurz.",
+     *   threadId: "e18b4c72-9d05-4a3f-86e2-b7c9015d4a3e"
+     * });
+     * ```
+     *
+     * @example Act on an objective next week
+     * ```ts
+     * await moreflow.flowFollowUpsCreate({
+     *   dueAt: "2026-12-01T09:00:00+01:00",
+     *   kind: "act",
+     *   goal: "Sende eine Erinnerung an alle Interessenten ohne gebuchtes Erstgespräch.",
+     *   title: "Erinnerung an offene Interessenten",
+     *   objectiveId: "c41f7a93-5e28-4b6d-9a0c-3e7b18f2d5a6"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    flowFollowUpsCreate(input: FlowContractMap["flow.followUps.create"]['input'], options?: RequestOptions): Promise<FlowContractMap["flow.followUps.create"]['output']>;
+    /**
+     * List flow follow ups.
+     *
+     * Returns up to limit follow-ups in one page with their due time in the account time zone, kind,
+     * status, planned writes and outcome. Defaults to open statuses (proposed, ready, running,
+     * blocked, review); filter by statuses, objectiveId or threadId. Cancel one with
+     * flow.followUpCancellations.create.
+     *
+     * Operation `flow.followUps.list` (query, beta, contract v1).
+     * Cursor-paginated: `iterate("flow.followUps.list", input)` walks every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `INVALID_CURSOR`: The cursor is malformed, expired, or was issued for a different query.
+     *   Recovery: `flow.followUps.list`.
+     *
+     * @example List open follow-ups
+     * ```ts
+     * await moreflow.flowFollowUpsList({});
+     * ```
+     *
+     * @example List finished follow-ups of an objective
+     * ```ts
+     * await moreflow.flowFollowUpsList({
+     *   statuses: [
+     *     "done",
+     *     "dismissed"
+     *   ],
+     *   objectiveId: "c41f7a93-5e28-4b6d-9a0c-3e7b18f2d5a6",
+     *   limit: 10
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    flowFollowUpsList(input?: FlowContractMap["flow.followUps.list"]['input'], options?: RequestOptions): Promise<FlowContractMap["flow.followUps.list"]['output']>;
+    /**
+     * Create flow memory.
      *
      * Store one durable declarative fact with its source, confidence, and visibility. The operation
      * derives ownership from the authenticated actor, enforces shared-memory permissions and capacity,
@@ -1562,11 +3421,17 @@ export interface FlowModuleClient {
      * learning settings. A staged approval is already the write proposal; wait for its outcome instead
      * of repeating the write.
      *
-     * Operation `flow.memories.create` (mutation, beta, contract v1).
+     * Operation `flow.memories.create` (mutation, beta, contract v3).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `FLOW_MEMORY_APPROVAL_UNAVAILABLE`: A model-originated memory write requires human approval
      *   staging, but approval staging is not configured. Recovery: `operations.discovery.get`.
      * - `FLOW_MEMORY_FORBIDDEN`: The caller is not allowed to write a memory in the requested scope
@@ -1626,15 +3491,19 @@ export interface FlowModuleClient {
      */
     flowMemoriesCreate(input: FlowContractMap["flow.memories.create"]['input'], options?: RequestOptions): Promise<FlowContractMap["flow.memories.create"]['output']>;
     /**
+     * Delete flow memory.
+     *
      * Soft-deletes one governed Flow memory so it no longer enters future context. Model-originated
      * deletions are staged for human confirmation; shared account-scope deletions require an
      * administrator.
      *
-     * Operation `flow.memories.delete` (mutation, beta, contract v1).
+     * Operation `flow.memories.delete` (mutation, beta, contract v2).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `FLOW_MEMORY_APPROVAL_UNAVAILABLE`: A model-originated memory deletion requires human approval
      *   staging, but approval staging is not configured. Recovery: `operations.discovery.get`.
      * - `FLOW_MEMORY_FORBIDDEN`: The caller is not allowed to delete this memory (for example, shared
@@ -1660,15 +3529,14 @@ export interface FlowModuleClient {
      */
     flowMemoriesDelete(input: FlowContractMap["flow.memories.delete"]['input'], options?: RequestOptions): Promise<FlowContractMap["flow.memories.delete"]['output']>;
     /**
-     * Flow Memories List.
+     * List flow memories.
      *
      * Lists the durable declarative memories the caller may see, optionally narrowed to memory scopes
-     * (run, thread, user, account, agent, episodic), specific scope ids, or one agent. Alongside the
-     * entries it returns the bounded store gauges (used and remaining capacity) so a client can tell
-     * how close the next write is to a memory_capacity_exceeded refusal. Deleted memories are omitted
-     * unless includeDeleted is set; nothing is changed.
+     * (run, thread, user, account, agent, episodic), specific scope ids, or one agent. Read the
+     * bounded store gauges (used and remaining capacity) with flow.memories.summary.get. Deleted
+     * memories are omitted unless includeDeleted is set; nothing is changed.
      *
-     * Operation `flow.memories.list` (query, beta, contract v1).
+     * Operation `flow.memories.list` (query, beta, contract v2).
      * Cursor-paginated: `iterate("flow.memories.list", input)` walks every page.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
@@ -1698,7 +3566,7 @@ export interface FlowModuleClient {
      */
     flowMemoriesList(input?: FlowContractMap["flow.memories.list"]['input'], options?: RequestOptions): Promise<FlowContractMap["flow.memories.list"]['output']>;
     /**
-     * Memories Matches List.
+     * List flow memories matches.
      *
      * Ranks the durable memories the caller may use by semantic similarity to a query. Only account
      * memories, the caller's own personal memories (while personal memory is on), and agent memories
@@ -1707,7 +3575,7 @@ export interface FlowModuleClient {
      * levels, and unconfirmed inferences are never returned. Matches below the retriever's similarity
      * threshold are omitted, so fewer than limit results is normal. Nothing is changed.
      *
-     * Operation `flow.memories.matches.list` (query, beta, contract v1).
+     * Operation `flow.memories.matches.list` (query, beta, contract v2).
      * Cursor-paginated: `iterate("flow.memories.matches.list", input)` walks every page.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
@@ -1743,16 +3611,50 @@ export interface FlowModuleClient {
      */
     flowMemoriesMatchesList(input: FlowContractMap["flow.memories.matches.list"]['input'], options?: RequestOptions): Promise<FlowContractMap["flow.memories.matches.list"]['output']>;
     /**
-     * Flow Memories Update.
+     * Get flow memories summary.
      *
-     * Correct a durable declarative memory without rewriting history; a staged approval is already the
-     * write proposal.
+     * Returns the used and remaining capacity of each bounded memory store the caller can see
+     * (account, account inferences, the caller's personal store, or one agent store when agentId is
+     * given), measured over every stored memory so the next memory_capacity_exceeded refusal is
+     * predictable. It also lists the visible memories Flow saved automatically with the approval that
+     * reverts each, and whether the caller may decide account-wide memory. While the caller's personal
+     * memory switch is off, the personal store gauge is omitted. Nothing is changed.
      *
-     * Operation `flow.memories.update` (mutation, beta, contract v1).
+     * Operation `flow.memories.summary.get` (query, beta, contract v1).
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `FLOW_MEMORY_FORBIDDEN`: The agent store is requested by a caller who cannot manage that Flow
+     *   agent profile. Recovery: `operations.discovery.get`.
+     * - `FLOW_MEMORY_NOT_FOUND`: The requested Flow agent profile was not found in this account.
+     *   Recovery: `operations.discovery.get`.
+     *
+     * @example Check store capacity before writing a new memory
+     * ```ts
+     * await moreflow.flowMemoriesSummaryGet({});
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    flowMemoriesSummaryGet(input?: FlowContractMap["flow.memories.summary.get"]['input'], options?: RequestOptions): Promise<FlowContractMap["flow.memories.summary.get"]['output']>;
+    /**
+     * Update flow memory.
+     *
+     * Supersedes one governed Flow memory with corrected content while keeping its history, so future
+     * context uses the corrected fact. Model-originated corrections are staged for human confirmation,
+     * and shared account-scope memories need an administrator; find the memory with flow.memories.list
+     * first.
+     *
+     * Operation `flow.memories.update` (mutation, beta, contract v3).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: The memory was already superseded by a newer replacement memory. Recovery:
      *   `flow.memories.update`.
      * - `FLOW_MEMORY_APPROVAL_UNAVAILABLE`: A model-originated memory update requires human approval
@@ -1793,14 +3695,14 @@ export interface FlowModuleClient {
      */
     flowMemoriesUpdate(input: FlowContractMap["flow.memories.update"]['input'], options?: RequestOptions): Promise<FlowContractMap["flow.memories.update"]['output']>;
     /**
-     * Flow Messages List.
+     * List flow messages.
      *
      * Returns the messages of one thread in chronological order, including role, content, tool-call
      * summaries, and attachments, up to limit entries (max 200). Fails with NOT_FOUND when the thread
      * does not exist or belongs to another user. userId defaults to the caller; naming another member
      * fails with FORBIDDEN.
      *
-     * Operation `flow.messages.list` (query, beta, contract v2).
+     * Operation `flow.messages.list` (query, beta, contract v6).
      * Cursor-paginated: `iterate("flow.messages.list", input)` walks every page.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
@@ -1828,12 +3730,92 @@ export interface FlowModuleClient {
      */
     flowMessagesList(input: FlowContractMap["flow.messages.list"]['input'], options?: RequestOptions): Promise<FlowContractMap["flow.messages.list"]['output']>;
     /**
-     * Flow Persona Get.
+     * Get flow objectives capabilities.
+     *
+     * Returns canManage: whether the caller may create objectives and change, pause, resume or retire
+     * them. Per-objective actions come with flow.objectives.get.
+     *
+     * Operation `flow.objectives.capabilities.get` (query, beta, contract v1).
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `FLOW_OBJECTIVE_REPOSITORY_UNAVAILABLE`: Flow objectives are not configured on this server.
+     *   Recovery: `operations.discovery.get`.
+     *
+     * @example Objective capabilities
+     * ```ts
+     * await moreflow.flowObjectivesCapabilitiesGet({});
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    flowObjectivesCapabilitiesGet(input?: FlowContractMap["flow.objectives.capabilities.get"]['input'], options?: RequestOptions): Promise<FlowContractMap["flow.objectives.capabilities.get"]['output']>;
+    /**
+     * Get flow objective.
+     *
+     * Returns one objective with the lifecycle actions the caller may take on it (update, pause,
+     * resume, retire). Fails with FLOW_OBJECTIVE_NOT_FOUND for an unknown id; use flow.objectives.list
+     * to find one.
+     *
+     * Operation `flow.objectives.get` (query, beta, contract v1).
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `FLOW_OBJECTIVE_REPOSITORY_UNAVAILABLE`: Flow objectives are not configured on this server.
+     *   Recovery: `operations.discovery.get`.
+     * - `FLOW_OBJECTIVE_NOT_FOUND`: objectiveId does not name an objective of this account. Recovery:
+     *   `flow.objectives.list`.
+     *
+     * @example Read one objective
+     * ```ts
+     * await moreflow.flowObjectivesGet({
+     *   objectiveId: "c41f7a93-5e28-4b6d-9a0c-3e7b18f2d5a6"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    flowObjectivesGet(input: FlowContractMap["flow.objectives.get"]['input'], options?: RequestOptions): Promise<FlowContractMap["flow.objectives.get"]['output']>;
+    /**
+     * List flow objectives.
+     *
+     * Pages through the standing Flow objectives (outcomes, areas and initiatives) of the account with
+     * status, health, KPI and operation domains. Filter by status or by parentId (null for top-level
+     * outcomes only). Use flow.objectives.get for one objective with the actions the caller may take,
+     * and flow.objectives.capabilities.get for whether the caller may manage objectives.
+     *
+     * Operation `flow.objectives.list` (query, beta, contract v1).
+     * Cursor-paginated: `iterate("flow.objectives.list", input)` walks every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `FLOW_OBJECTIVE_REPOSITORY_UNAVAILABLE`: Flow objectives are not configured on this server.
+     *   Recovery: `operations.discovery.get`.
+     * - `INVALID_CURSOR`: The cursor is malformed, expired, or was issued for a different query.
+     *   Recovery: `flow.objectives.list`.
+     *
+     * @example List active objectives
+     * ```ts
+     * await moreflow.flowObjectivesList({
+     *   status: "active"
+     * });
+     * ```
+     *
+     * @example List top-level objectives
+     * ```ts
+     * await moreflow.flowObjectivesList({
+     *   parentId: null,
+     *   limit: 50
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    flowObjectivesList(input?: FlowContractMap["flow.objectives.list"]['input'], options?: RequestOptions): Promise<FlowContractMap["flow.objectives.list"]['output']>;
+    /**
+     * Get flow persona.
      *
      * Returns the writing persona Flow uses when drafting text on behalf of the calling user in this
-     * account: tone, formality, signature habits, and phrases to prefer or avoid, together with
-     * whether it was set explicitly or inferred. Read it before drafting e-mails or messages so the
-     * output matches how the user writes.
+     * account: addressing (adaptive, informal, or formal), signOff, and free-text styleNotes, plus id,
+     * the calling member's account user id. Fields the user never set come back as their defaults.
+     * Read it before drafting e-mails or messages so the output matches how the user writes.
      *
      * Operation `flow.persona.get` (query, beta, contract v1).
      *
@@ -1851,13 +3833,13 @@ export interface FlowModuleClient {
      */
     flowPersonaGet(input?: FlowContractMap["flow.persona.get"]['input'], options?: RequestOptions): Promise<FlowContractMap["flow.persona.get"]['output']>;
     /**
-     * Proposals Board List.
+     * List flow proposals board.
      *
      * Returns compact proposal summaries, newest change first, with status, goal preview, comment
      * count, dependencies and outcome. Filter by statuses and page with limit and the returned
      * nextCursor. Read one proposal in full with flow.proposals.get.
      *
-     * Operation `flow.proposals.board.list` (query, beta, contract v1).
+     * Operation `flow.proposals.board.list` (query, beta, contract v2).
      * Cursor-paginated: `iterate("flow.proposals.board.list", input)` walks every page.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
@@ -1896,17 +3878,19 @@ export interface FlowModuleClient {
      */
     flowProposalsBoardList(input?: FlowContractMap["flow.proposals.board.list"]['input'], options?: RequestOptions): Promise<FlowContractMap["flow.proposals.board.list"]['output']>;
     /**
-     * Proposals Comments Create.
+     * Create flow proposals comment.
      *
      * Appends a comment, attributed to the owner or to Flow, and returns the updated proposal; owner
      * comments are passed to the run when the ready proposal is dispatched. Requires an owner or
      * admin; a full comment thread fails with CONFLICT. Read the thread with flow.proposals.get.
      *
-     * Operation `flow.proposals.comments.create` (mutation, beta, contract v1).
+     * Operation `flow.proposals.comments.create` (mutation, beta, contract v2).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: The proposal has reached its maximum number of comments. Recovery:
      *   `flow.proposals.get`.
      *
@@ -1930,18 +3914,20 @@ export interface FlowModuleClient {
      */
     flowProposalsCommentsCreate(input: FlowContractMap["flow.proposals.comments.create"]['input'], options?: RequestOptions): Promise<FlowContractMap["flow.proposals.comments.create"]['output']>;
     /**
-     * Flow Proposals Create.
+     * Create flow proposal.
      *
      * Adds a proposal with title, goal, optional expected metric impact, target, dependencies and a
      * typed marketing package whose drafts are artifacts of originRunId; it waits on the board until
      * the owner accepts it. Requires an owner or admin and an idempotencyKey; a goal too long to run
      * fails with FLOW_PROPOSAL_CONTEXT_TOO_LARGE. Discuss it with flow.proposals.comments.create.
      *
-     * Operation `flow.proposals.create` (mutation, beta, contract v1).
+     * Operation `flow.proposals.create` (mutation, beta, contract v2).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `FLOW_OBJECTIVE_NOT_FOUND`: The referenced Flow objective does not exist in this account.
      *   Recovery: `operations.discovery.get`.
      * - `FLOW_PROPOSAL_ARTIFACT_NOT_FOUND`: One or more referenced draft or creative artifacts were not
@@ -1979,13 +3965,13 @@ export interface FlowModuleClient {
      */
     flowProposalsCreate(input: FlowContractMap["flow.proposals.create"]['input'], options?: RequestOptions): Promise<FlowContractMap["flow.proposals.create"]['output']>;
     /**
-     * Flow Proposals Get.
+     * Get flow proposal.
      *
      * Returns the full proposal with goal, comment thread, dependencies, run link, outcome, any
      * marketing work package with its previews and decision, and the owner actions still open. Fails
      * with NOT_FOUND for an unknown id; find ids with flow.proposals.board.list.
      *
-     * Operation `flow.proposals.get` (query, beta, contract v1).
+     * Operation `flow.proposals.get` (query, beta, contract v2).
      *
      * @example Read one proposal
      * ```ts
@@ -2005,7 +3991,34 @@ export interface FlowModuleClient {
      */
     flowProposalsGet(input: FlowContractMap["flow.proposals.get"]['input'], options?: RequestOptions): Promise<FlowContractMap["flow.proposals.get"]['output']>;
     /**
-     * Attention Count Get.
+     * List flow questions.
+     *
+     * Returns the questions of one Flow run with their prompt, offered choices, status and answer.
+     * Defaults to open questions, the ones the run waits on; filter by statuses for answered, expired
+     * or cancelled ones. Find waiting runs with flow.runs.list or flow.runs.attention.count.get, and
+     * read the whole timeline with flow.runs.get. The account comes from the credential.
+     *
+     * Operation `flow.questions.list` (query, beta, contract v1).
+     * Cursor-paginated: `iterate("flow.questions.list", input)` walks every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `FLOW_RUN_NOT_FOUND`: The requested Flow run does not exist in this account. Recovery:
+     *   `flow.runs.list`.
+     * - `INVALID_CURSOR`: The cursor is malformed, expired, or was issued for a different query.
+     *   Recovery: `flow.questions.list`.
+     *
+     * @example Open questions of a waiting run
+     * ```ts
+     * await moreflow.flowQuestionsList({
+     *   runId: "b4d8f1c6-2a7e-4c3b-9f0d-5e6a7b8c9d01"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    flowQuestionsList(input: FlowContractMap["flow.questions.list"]['input'], options?: RequestOptions): Promise<FlowContractMap["flow.questions.list"]['output']>;
+    /**
+     * Get flow runs attention count.
      *
      * Returns a single count of unanswered questions and undecided approvals across the durable Flow
      * runs the caller may act on in the account: questions of the caller's runs, and approvals of the
@@ -2028,13 +4041,13 @@ export interface FlowModuleClient {
      */
     flowRunsAttentionCountGet(input?: FlowContractMap["flow.runs.attention.count.get"]['input'], options?: RequestOptions): Promise<FlowContractMap["flow.runs.attention.count.get"]['output']>;
     /**
-     * Flow Runs Get.
+     * Get flow run.
      *
      * Returns the run record plus its ordered timeline: plan steps with their outcomes, open and
      * answered questions, pending and decided approvals, artifacts, and child-run links. Use it to
      * inspect why a run is waiting or what it has already changed before answering or approving.
      *
-     * Operation `flow.runs.get` (query, beta, contract v1).
+     * Operation `flow.runs.get` (query, beta, contract v2).
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
      * - `FLOW_AGENT_UNAVAILABLE`: The originating Flow agent for this run is unavailable or retired.
@@ -2060,13 +4073,13 @@ export interface FlowModuleClient {
      */
     flowRunsGet(input: FlowContractMap["flow.runs.get"]['input'], options?: RequestOptions): Promise<FlowContractMap["flow.runs.get"]['output']>;
     /**
-     * Flow Runs List.
+     * List flow runs.
      *
      * Returns a page of durable Flow runs the caller may see in the account, each with status, goal,
      * autonomy tier, and timing. Pass parentRunId to list only the child runs delegated by one parent
-     * run. Use page.nextCursor from the response as cursor to fetch the following page.
+     * run. Pass nextCursor from the response as cursor to fetch the following page.
      *
-     * Operation `flow.runs.list` (query, beta, contract v1).
+     * Operation `flow.runs.list` (query, beta, contract v2).
      * Cursor-paginated: `iterate("flow.runs.list", input)` walks every page.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
@@ -2096,14 +4109,14 @@ export interface FlowModuleClient {
      */
     flowRunsList(input?: FlowContractMap["flow.runs.list"]['input'], options?: RequestOptions): Promise<FlowContractMap["flow.runs.list"]['output']>;
     /**
-     * Saved Definitions Executions List.
+     * List flow saved definitions executions.
      *
      * Returns up to limit (default 10, max 50) executions of the scheduled goal identified by
      * definitionId, newest first, including when each run happened, whether it succeeded, was skipped
      * by its condition, or failed, and what was delivered. Use it to debug a goal that did not report.
      * Read-only.
      *
-     * Operation `flow.savedDefinitions.executions.list` (query, beta, contract v1).
+     * Operation `flow.savedDefinitions.executions.list` (query, beta, contract v2).
      * Cursor-paginated: `iterate("flow.savedDefinitions.executions.list", input)` walks every page.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
@@ -2129,14 +4142,14 @@ export interface FlowModuleClient {
      */
     flowSavedDefinitionsExecutionsList(input: FlowContractMap["flow.savedDefinitions.executions.list"]['input'], options?: RequestOptions): Promise<FlowContractMap["flow.savedDefinitions.executions.list"]['output']>;
     /**
-     * Flow Saved Definitions List.
+     * List flow saved definitions.
      *
      * Returns up to limit (default 50) scheduled Flow goal definitions the caller may see: managers
      * see every goal of the account, other members only their own. Each item carries name, goal,
      * schedule, paused/archived state, and the latest execution outcome, plus capabilities that say
      * whether the caller may manage goals. Read-only.
      *
-     * Operation `flow.savedDefinitions.list` (query, beta, contract v1).
+     * Operation `flow.savedDefinitions.list` (query, beta, contract v2).
      * Cursor-paginated: `iterate("flow.savedDefinitions.list", input)` walks every page.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
@@ -2159,13 +4172,13 @@ export interface FlowModuleClient {
      */
     flowSavedDefinitionsList(input?: FlowContractMap["flow.savedDefinitions.list"]['input'], options?: RequestOptions): Promise<FlowContractMap["flow.savedDefinitions.list"]['output']>;
     /**
-     * Skills Catalog List.
+     * List flow skills catalog.
      *
      * Returns the reviewed, platform-provided skill catalog that Flow agent profiles may put on their
      * skill allowlist, with each skill id, purpose, domain, and the operations it uses. Read it before
      * creating or updating an agent profile in the moreflow web app to pick valid allowlist entries.
      *
-     * Operation `flow.skills.catalog.list` (query, beta, contract v1).
+     * Operation `flow.skills.catalog.list` (query, beta, contract v2).
      * Cursor-paginated: `iterate("flow.skills.catalog.list", input)` walks every page.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
@@ -2186,14 +4199,14 @@ export interface FlowModuleClient {
      */
     flowSkillsCatalogList(input?: FlowContractMap["flow.skills.catalog.list"]['input'], options?: RequestOptions): Promise<FlowContractMap["flow.skills.catalog.list"]['output']>;
     /**
-     * Flow Skills List.
+     * List flow skills.
      *
      * Returns the skills the account has created or captured, with status (draft, probation, active,
      * archived, retired), revision, pin state, recent usage counts, and outcome memory. Filter by
      * status to review only probation or archived skills. Also reports whether the caller may manage
      * skills.
      *
-     * Operation `flow.skills.list` (query, beta, contract v1).
+     * Operation `flow.skills.list` (query, beta, contract v2).
      * Cursor-paginated: `iterate("flow.skills.list", input)` walks every page.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
@@ -2216,13 +4229,13 @@ export interface FlowModuleClient {
      */
     flowSkillsList(input?: FlowContractMap["flow.skills.list"]['input'], options?: RequestOptions): Promise<FlowContractMap["flow.skills.list"]['output']>;
     /**
-     * Skills References List.
+     * List flow skills references.
      *
      * Returns the reference files attached to one tenant-owned Flow skill, each with storage object
      * id, file name, content type, byte size, and upload time. Fails with NOT_FOUND when the skill id
      * is unknown in the account.
      *
-     * Operation `flow.skills.references.list` (query, beta, contract v1).
+     * Operation `flow.skills.references.list` (query, beta, contract v2).
      * Cursor-paginated: `iterate("flow.skills.references.list", input)` walks every page.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
@@ -2247,14 +4260,14 @@ export interface FlowModuleClient {
      */
     flowSkillsReferencesList(input: FlowContractMap["flow.skills.references.list"]['input'], options?: RequestOptions): Promise<FlowContractMap["flow.skills.references.list"]['output']>;
     /**
-     * Flow Threads List.
+     * List flow threads.
      *
      * Returns the caller's saved Flow chat threads (pinned first) with title, pin and archive state,
-     * and timestamps, plus a canCaptureSkill capability. userId defaults to the calling user; naming
-     * another member fails with FORBIDDEN because Flow chats are private to their member. Requires the
-     * account owner's Flow risk consent.
+     * and timestamps, plus nextCursor (always null; every saved chat up to limit is returned). userId
+     * defaults to the calling user; naming another member fails with FORBIDDEN because Flow chats are
+     * private to their member. Requires the account owner's Flow risk consent.
      *
-     * Operation `flow.threads.list` (query, beta, contract v1).
+     * Operation `flow.threads.list` (query, beta, contract v2).
      * Cursor-paginated: `iterate("flow.threads.list", input)` walks every page.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
@@ -2279,6 +4292,8 @@ export interface FlowModuleClient {
      */
     flowThreadsList(input?: FlowContractMap["flow.threads.list"]['input'], options?: RequestOptions): Promise<FlowContractMap["flow.threads.list"]['output']>;
     /**
+     * Search flow threads.
+     *
      * Searches the caller's saved Flow chats by message text, ordered by lastMessageAt descending and
      * id descending. limit pages threads (1–100, default 20); pass nextCursor as cursor with the same
      * filters to continue. Every returned thread contains its complete chronological messages, all
@@ -2287,7 +4302,7 @@ export interface FlowModuleClient {
      * inaccessible searches return {items: [], nextCursor: null}. Requires active membership and the
      * account owner's Flow risk consent; this read has no side effects.
      *
-     * Operation `flow.threads.search` (query, beta, contract v1).
+     * Operation `flow.threads.search` (query, beta, contract v5).
      * Cursor-paginated: `iterate("flow.threads.search", input)` walks every page.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):

@@ -20,6 +20,7 @@ export type AgentContractMap = {
 export type AgentOperationId = keyof AgentContractMap;
 export declare const agentOperationIds: readonly ["agent.approvals.get"];
 export declare const agentOperationMetadata: Readonly<Record<AgentOperationId, PublicApiOperationMetadata>>;
+/** `client.agent` and `createAgentClient()`: methods named without the `agent` prefix. */
 export interface AgentModuleClient {
     /**
      * Get agent approval status.
@@ -27,7 +28,28 @@ export interface AgentModuleClient {
      * Returns whether an external-agent approval is pending, approved, rejected, or expired, along
      * with safe timestamps. Scoped to the authenticated account.
      *
-     * Operation `agent.approvals.get` (query, beta, contract v2).
+     * Operation `agent.approvals.get` (query, beta, contract v3).
+     *
+     * @example Check approved external-agent action
+     * ```ts
+     * await moreflow.agent.approvalsGet({
+     *   approvalId: "3f1c7a92-4b58-4e2f-9a1d-7c8e2f4b6a10"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    approvalsGet(input: AgentContractMap["agent.approvals.get"]['input'], options?: RequestOptions): Promise<AgentContractMap["agent.approvals.get"]['output']>;
+}
+/** The flat, module-prefixed methods `MoreflowApiClient` exposes for this module. */
+export interface AgentFlatMethods {
+    /**
+     * Get agent approval status.
+     *
+     * Returns whether an external-agent approval is pending, approved, rejected, or expired, along
+     * with safe timestamps. Scoped to the authenticated account.
+     *
+     * Operation `agent.approvals.get` (query, beta, contract v3).
      *
      * @example Check approved external-agent action
      * ```ts

@@ -49,9 +49,91 @@ export type ConversionsContractMap = {
 export type ConversionsOperationId = keyof ConversionsContractMap;
 export declare const conversionsOperationIds: readonly ["conversions.dealWonSettings.get", "conversions.dealWonSettings.update", "conversions.health.get"];
 export declare const conversionsOperationMetadata: Readonly<Record<ConversionsOperationId, PublicApiOperationMetadata>>;
+/** `client.conversions` and `createConversionsClient()`: methods named without the `conversions` prefix. */
 export interface ConversionsModuleClient {
     /**
-     * Conversions Deal Won Settings Get.
+     * Get conversions deal won settings.
+     *
+     * Returns, per ad platform (Google Ads, Meta, TikTok), whether it is connected and which
+     * conversion action or event name a won deal is sent as. Null means disabled: won deals are not
+     * sent to that platform. Every platform is disabled until mapped. Change the mapping with
+     * conversions.dealWonSettings.update.
+     *
+     * Operation `conversions.dealWonSettings.get` (query, beta, contract v1).
+     *
+     * @example Show the deal-won conversion mapping
+     * ```ts
+     * await moreflow.conversions.dealWonSettingsGet({});
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    dealWonSettingsGet(input?: ConversionsContractMap["conversions.dealWonSettings.get"]['input'], options?: RequestOptions): Promise<ConversionsContractMap["conversions.dealWonSettings.get"]['output']>;
+    /**
+     * Update conversions deal won settings.
+     *
+     * Sets which Google Ads conversion action (googleAdsConversionAction, an UPLOAD_CLICKS action from
+     * forms.tracking.googleAdsConversionActions.list) and which Meta / TikTok event name
+     * (metaEventName, tiktokEventName) a won deal is sent as, with the deal amount as value and the
+     * click ids of the touch the deal is credited to. null disables a platform; omitted fields stay
+     * unchanged. A platform must be connected before it can be enabled (PROVIDER_NOT_CONNECTED). Only
+     * won deals after the change are sent. Requires integration-manage permission.
+     *
+     * Operation `conversions.dealWonSettings.update` (mutation, beta, contract v2).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `PROVIDER_NOT_CONNECTED`: A target ad platform (Google Ads, Meta Ads, or TikTok) is not
+     *   connected or missing a required pixel/account. Recovery: `conversions.dealWonSettings.get`.
+     *
+     * @example Send won deals to Google Ads and Meta
+     * ```ts
+     * await moreflow.conversions.dealWonSettingsUpdate({
+     *   googleAdsConversionAction: "customers/1234567890/conversionActions/987654321",
+     *   metaEventName: "DealWon"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    dealWonSettingsUpdate(input?: ConversionsContractMap["conversions.dealWonSettings.update"]['input'], options?: RequestOptions): Promise<ConversionsContractMap["conversions.dealWonSettings.update"]['output']>;
+    /**
+     * Get conversions health.
+     *
+     * Returns per-provider counts (`permanentFailures` over the last 7 days of `now`, `delivered` over
+     * the last 30 days of `now`), the dominant error for active or recent-window failures,
+     * `lastPermanentFailureAt` and `lastDeliveredAt` (all-time latest timestamps), and the oldest
+     * undelivered age; events count as stuck after `stuckAfterHours` (default policy when omitted).
+     * Historical permanent failures outside the 7-day window (or earlier than recent healthy
+     * deliveries) are not a current outage. Each provider carries its `recoveryOperationId` and
+     * `capabilities.canManage` says whether the caller (an active owner or admin) may run it in the
+     * moreflow app.
+     *
+     * Operation `conversions.health.get` (query, beta, contract v2).
+     *
+     * @example Read conversion health
+     * ```ts
+     * await moreflow.conversions.healthGet({});
+     * ```
+     *
+     * @example Flag events stuck for 12 hours
+     * ```ts
+     * await moreflow.conversions.healthGet({
+     *   stuckAfterHours: 12
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    healthGet(input?: ConversionsContractMap["conversions.health.get"]['input'], options?: RequestOptions): Promise<ConversionsContractMap["conversions.health.get"]['output']>;
+}
+/** The flat, module-prefixed methods `MoreflowApiClient` exposes for this module. */
+export interface ConversionsFlatMethods {
+    /**
+     * Get conversions deal won settings.
      *
      * Returns, per ad platform (Google Ads, Meta, TikTok), whether it is connected and which
      * conversion action or event name a won deal is sent as. Null means disabled: won deals are not
@@ -69,7 +151,7 @@ export interface ConversionsModuleClient {
      */
     conversionsDealWonSettingsGet(input?: ConversionsContractMap["conversions.dealWonSettings.get"]['input'], options?: RequestOptions): Promise<ConversionsContractMap["conversions.dealWonSettings.get"]['output']>;
     /**
-     * Conversions Deal Won Settings Update.
+     * Update conversions deal won settings.
      *
      * Sets which Google Ads conversion action (googleAdsConversionAction, an UPLOAD_CLICKS action from
      * forms.tracking.googleAdsConversionActions.list) and which Meta / TikTok event name
@@ -78,11 +160,13 @@ export interface ConversionsModuleClient {
      * unchanged. A platform must be connected before it can be enabled (PROVIDER_NOT_CONNECTED). Only
      * won deals after the change are sent. Requires integration-manage permission.
      *
-     * Operation `conversions.dealWonSettings.update` (mutation, beta, contract v1).
+     * Operation `conversions.dealWonSettings.update` (mutation, beta, contract v2).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `PROVIDER_NOT_CONNECTED`: A target ad platform (Google Ads, Meta Ads, or TikTok) is not
      *   connected or missing a required pixel/account. Recovery: `conversions.dealWonSettings.get`.
      *
@@ -98,7 +182,7 @@ export interface ConversionsModuleClient {
      */
     conversionsDealWonSettingsUpdate(input?: ConversionsContractMap["conversions.dealWonSettings.update"]['input'], options?: RequestOptions): Promise<ConversionsContractMap["conversions.dealWonSettings.update"]['output']>;
     /**
-     * Conversions Health Get.
+     * Get conversions health.
      *
      * Returns per-provider counts (`permanentFailures` over the last 7 days of `now`, `delivered` over
      * the last 30 days of `now`), the dominant error for active or recent-window failures,
@@ -109,7 +193,7 @@ export interface ConversionsModuleClient {
      * `capabilities.canManage` says whether the caller (an active owner or admin) may run it in the
      * moreflow app.
      *
-     * Operation `conversions.health.get` (query, beta, contract v1).
+     * Operation `conversions.health.get` (query, beta, contract v2).
      *
      * @example Read conversion health
      * ```ts

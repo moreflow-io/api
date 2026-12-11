@@ -36,21 +36,31 @@ describe('@moreflow/api', () => {
     const versionId = '00000000-0000-4000-8000-000000000102';
     const response = { id: versionId, versionId, keyframes: [] };
     const { requests, fetchImpl } = scriptedFetch([Response.json(response)]);
-    const client = createMoreflowApiClient({ baseUrl: 'http://mock.local', fetchImpl });
+    const client = createMoreflowApiClient({ baseUrl: 'https://mock.local', fetchImpl });
     const input = { videoId, versionId, sceneIds: ['scene-1'], expectedTotalCents: 2 };
     const result = await client.studioVideosKeyframesCreate(input);
     expectTypeOf(result.id).toEqualTypeOf<string>();
     expect(result).toEqual(response);
-    expect(requests[0]?.url).toBe('http://mock.local/operations/studio.videos.keyframes.create');
+    expect(requests[0]?.url).toBe('https://mock.local/operations/studio.videos.keyframes.create');
     expect(await requests[0]?.json()).toEqual(input);
+  });
+
+  it('names module namespace methods without the redundant module prefix', async () => {
+    const { requests, fetchImpl } = scriptedFetch([Response.json({ items: [], nextCursor: null })]);
+    const client = createMoreflowApiClient({ baseUrl: 'https://mock.local', fetchImpl });
+    await client.clients.list({});
+    expect(requests[0]?.url).toBe('https://mock.local/operations/clients.list');
+    expect(typeof client.clients.notesCreate).toBe('function');
+    expect('clientsList' in client.clients).toBe(false);
+    expect(typeof client.clientsList).toBe('function');
   });
 
   it('calls global search with its stateless query and retains unlinked source targets', async () => {
     const client = createMoreflowApiClient({
-      baseUrl: 'http://mock.local', token: 'search-test-token',
+      baseUrl: 'https://mock.local', token: 'search-test-token',
       fetchImpl: async (input, init) => {
         const request = new Request(input, init);
-        expect(request.url).toBe('http://mock.local/operations/search.records.search');
+        expect(request.url).toBe('https://mock.local/operations/search.records.search');
         expect(await request.json()).toEqual({ query: 'consultation', entityTypes: ['meeting'] });
         return Response.json({ items: [{
           entityType: 'meeting', id: '00000000-0000-4000-8000-000000000001',
@@ -97,7 +107,7 @@ describe('@moreflow/api', () => {
 
   it('adds idempotency headers and exposes typed recovery errors without a database', async () => {
     const client = createMoreflowApiClient({
-      baseUrl: 'http://mock.local',
+      baseUrl: 'https://mock.local',
       token: 'bearer-test-token',
       fetchImpl: async (_input, init) => {
         const request = new Request(_input, init);
@@ -142,7 +152,7 @@ describe('@moreflow/api', () => {
 
   it('falls back to the contract-declared recovery when the server sends none', async () => {
     const client = createMoreflowApiClient({
-      baseUrl: 'http://mock.local',
+      baseUrl: 'https://mock.local',
       token: 'bearer-test-token',
       fetchImpl: async () =>
         new Response(
@@ -178,7 +188,7 @@ describe('@moreflow/api', () => {
       { items: [{ id: 'client-2' }], nextCursor: null }
     ];
     const client = createMoreflowApiClient({
-      baseUrl: 'http://mock.local',
+      baseUrl: 'https://mock.local',
       fetchImpl: async (input, init) => {
         requests.push(new Request(input, init));
         const page = pages.shift();
@@ -202,7 +212,7 @@ describe('@moreflow/api', () => {
   describe('idempotency', () => {
     it('sends the key only as the Idempotency-Key header, never in the body', async () => {
       const { requests, fetchImpl } = scriptedFetch([dealOutput(), dealOutput(), dealOutput()]);
-      const client = createMoreflowApiClient({ baseUrl: 'http://mock.local', fetchImpl });
+      const client = createMoreflowApiClient({ baseUrl: 'https://mock.local', fetchImpl });
 
       // deals.update is strict and requires a key: the client generates one.
       await client.dealsUpdate(dealUpdate);
@@ -219,7 +229,7 @@ describe('@moreflow/api', () => {
 
     it('strips a caller-supplied body key from every operation', async () => {
       const { requests, fetchImpl } = scriptedFetch([Response.json({ id: 'client-1' })]);
-      const client = createMoreflowApiClient({ baseUrl: 'http://mock.local', fetchImpl });
+      const client = createMoreflowApiClient({ baseUrl: 'https://mock.local', fetchImpl });
 
       await client.clientsCreate({ firstName: 'Ada', lastName: 'Lovelace' }, { idempotencyKey: 'client-create-1' });
 
@@ -229,7 +239,7 @@ describe('@moreflow/api', () => {
 
     it('sends no key for a query unless the caller passes one', async () => {
       const { requests, fetchImpl } = scriptedFetch([Response.json({ items: [], nextCursor: null })]);
-      const client = createMoreflowApiClient({ baseUrl: 'http://mock.local', fetchImpl });
+      const client = createMoreflowApiClient({ baseUrl: 'https://mock.local', fetchImpl });
 
       await client.clientsList({});
 
@@ -244,7 +254,7 @@ describe('@moreflow/api', () => {
         errorResponse(409, 'IDEMPOTENCY_IN_PROGRESS', {}, { retryAfterSeconds: 0 }),
         dealOutput()
       ]);
-      const client = createMoreflowApiClient({ baseUrl: 'http://mock.local', fetchImpl });
+      const client = createMoreflowApiClient({ baseUrl: 'https://mock.local', fetchImpl });
 
       await expect(client.dealsUpdate(dealUpdate)).resolves.toEqual({ id: dealUpdate.dealId, version: 4 });
 
@@ -255,7 +265,7 @@ describe('@moreflow/api', () => {
 
     it('retries a network failure of a query', async () => {
       const { requests, fetchImpl } = scriptedFetch([new TypeError('fetch failed'), Response.json({ items: [], nextCursor: null })]);
-      const client = createMoreflowApiClient({ baseUrl: 'http://mock.local', fetchImpl });
+      const client = createMoreflowApiClient({ baseUrl: 'https://mock.local', fetchImpl });
 
       await expect(client.clientsList({})).resolves.toEqual({ items: [], nextCursor: null });
       expect(requests).toHaveLength(2);
@@ -266,7 +276,7 @@ describe('@moreflow/api', () => {
         errorResponse(503, 'PROVIDER_UNAVAILABLE', { 'retry-after': '0' }),
         errorResponse(503, 'PROVIDER_UNAVAILABLE', { 'retry-after': '0' })
       ]);
-      const client = createMoreflowApiClient({ baseUrl: 'http://mock.local', fetchImpl, maxRetries: 3 });
+      const client = createMoreflowApiClient({ baseUrl: 'https://mock.local', fetchImpl, maxRetries: 3 });
 
       await expect(client.clientsList({}, { maxRetries: 1 })).rejects.toMatchObject({ status: 503, code: 'PROVIDER_UNAVAILABLE' });
       expect(requests).toHaveLength(2);
@@ -278,7 +288,7 @@ describe('@moreflow/api', () => {
         errorResponse(429, 'RATE_LIMIT', { 'retry-after': '0' }),
         errorResponse(503, 'PROVIDER_UNAVAILABLE', { 'retry-after': '0' })
       ]);
-      const client = createMoreflowApiClient({ baseUrl: 'http://mock.local', fetchImpl });
+      const client = createMoreflowApiClient({ baseUrl: 'https://mock.local', fetchImpl });
 
       // forms.submissions.submit is the one public mutation whose key stays optional (pre-header custom-code snippets).
       expect(publicApiOperationMetadata['forms.submissions.submit']).toMatchObject({ kind: 'mutation', idempotencyRequired: false });
@@ -289,7 +299,7 @@ describe('@moreflow/api', () => {
 
     it('returns a Retry-After beyond the retry window to the caller', async () => {
       const { requests, fetchImpl } = scriptedFetch([errorResponse(429, 'RATE_LIMIT', { 'retry-after': '120' })]);
-      const client = createMoreflowApiClient({ baseUrl: 'http://mock.local', fetchImpl });
+      const client = createMoreflowApiClient({ baseUrl: 'https://mock.local', fetchImpl });
 
       const error = await client.clientsList({}).catch((cause: unknown) => cause);
       expect(error).toMatchObject({ status: 429, retryAfterSeconds: 120, retryable: true });
@@ -304,7 +314,7 @@ describe('@moreflow/api', () => {
       });
 
     it('aborts an attempt after timeoutMs', async () => {
-      const client = createMoreflowApiClient({ baseUrl: 'http://mock.local', fetchImpl: hangingFetch, timeoutMs: 20, maxRetries: 0 });
+      const client = createMoreflowApiClient({ baseUrl: 'https://mock.local', fetchImpl: hangingFetch, timeoutMs: 20, maxRetries: 0 });
 
       await expect(client.clientsList({})).rejects.toMatchObject({
         status: undefined,
@@ -316,7 +326,7 @@ describe('@moreflow/api', () => {
 
     it('honours the caller signal alongside the timeout and does not retry it', async () => {
       const controller = new AbortController();
-      const client = createMoreflowApiClient({ baseUrl: 'http://mock.local', fetchImpl: hangingFetch, timeoutMs: 5_000 });
+      const client = createMoreflowApiClient({ baseUrl: 'https://mock.local', fetchImpl: hangingFetch, timeoutMs: 5_000 });
       const pending = client.clientsList({}, { signal: controller.signal });
       controller.abort();
 
@@ -325,7 +335,7 @@ describe('@moreflow/api', () => {
 
     it('types an unstructured server failure as REQUEST_FAILED', async () => {
       const { fetchImpl } = scriptedFetch([new Response('<html>Bad gateway</html>', { status: 502 })]);
-      const client = createMoreflowApiClient({ baseUrl: 'http://mock.local', fetchImpl, maxRetries: 0 });
+      const client = createMoreflowApiClient({ baseUrl: 'https://mock.local', fetchImpl, maxRetries: 0 });
 
       const error = await client.clientsList({}).catch((cause: unknown) => cause);
       expect(error).toBeInstanceOf(MoreflowApiError);
@@ -341,7 +351,7 @@ describe('@moreflow/api', () => {
       Response.json({ items: [], nextCursor: null }),
       Response.json({ items: [], nextCursor: null })
     ]);
-    const client = createMoreflowApiClient({ baseUrl: 'http://mock.local', fetchImpl });
+    const client = createMoreflowApiClient({ baseUrl: 'https://mock.local', fetchImpl });
     const iterateWithoutInput = () => {
       // @ts-expect-error clients.notes.list requires a clientId.
       void client.iterate('clients.notes.list');
@@ -436,18 +446,57 @@ it('exposes lazy per-module namespaces and standalone module sub-client factorie
     Response.json({ items: [{ id: 'client-1' }], nextCursor: null }),
     Response.json({ items: [{ id: 'client-2' }], nextCursor: null })
   ]);
-  const client = createMoreflowApiClient({ baseUrl: 'http://mock.local', fetchImpl });
+  const client = createMoreflowApiClient({ baseUrl: 'https://mock.local', fetchImpl });
 
   const clientsNs = client.clients;
   expect(client.clients).toBe(clientsNs);
-  const first = await clientsNs.clientsList({});
+  const first = await clientsNs.list({});
   expect(first.items).toEqual([{ id: 'client-1' }]);
 
   const standalone = createClientsModuleClient(client);
-  const second = await standalone.clientsList({});
+  const second = await standalone.list({});
   expect(second.items).toEqual([{ id: 'client-2' }]);
   expect(requests.map((request) => request.url)).toEqual([
-    'http://mock.local/operations/clients.list',
-    'http://mock.local/operations/clients.list'
+    'https://mock.local/operations/clients.list',
+    'https://mock.local/operations/clients.list'
   ]);
+});
+
+describe('invokeWithMetadata', () => {
+  it('returns the typed output with its response metadata from invokeWithMetadata', async () => {
+    const { requests, fetchImpl } = scriptedFetch([
+      Response.json(
+        { id: dealUpdate.dealId, version: 4 },
+        {
+          headers: {
+            'X-Request-Id': 'req-meta',
+            'X-Trace-Id': 'trace-meta',
+            'X-Moreflow-Contract-Version': '2',
+            'Idempotency-Replayed': 'true',
+            RateLimit: '"caller";r=7;t=41',
+            'RateLimit-Policy': '"caller";q=120;w=60'
+          }
+        }
+      )
+    ]);
+    const client = createMoreflowApiClient({ baseUrl: 'https://mock.local', fetchImpl });
+
+    const response = await client.invokeWithMetadata('deals.update', dealUpdate, { idempotencyKey: 'deal-key' });
+
+    expectTypeOf(response.body.version).toEqualTypeOf<number>();
+    expect(response).toEqual({
+      body: { id: dealUpdate.dealId, version: 4 },
+      metadata: {
+        status: 200,
+        requestId: 'req-meta',
+        traceId: 'trace-meta',
+        contractVersion: 2,
+        idempotencyReplayed: true,
+        deprecation: undefined,
+        sunset: undefined,
+        rateLimit: { policy: 'caller', remaining: 7, resetSeconds: 41, quota: 120, windowSeconds: 60 }
+      }
+    });
+    expect(requests[0]?.headers.get('idempotency-key')).toBe('deal-key');
+  });
 });

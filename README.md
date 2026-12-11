@@ -12,7 +12,7 @@ registry description, examples, and declared errors.
 - [Quickstart](https://docs.moreflow.io/quickstart.md)
 - [OpenAPI document](https://api.moreflow.io/operations/openapi.json)
 - [Changelog](CHANGELOG.md)
-- [SDK overview](https://docs.moreflow.io/#sdks): the
+- [SDK overview](https://docs.moreflow.io/api/sdks): the
   browser SDKs for forms, booking, chatbots, and tracking, and the agent plugins.
 
 **SERVER-ONLY:** use this package in a trusted server runtime. Never ship the
@@ -37,10 +37,28 @@ for await (const client of moreflow.iterate('clients.list', { status: 'lead' }))
 }
 ```
 
+### One module only
+
+Each operation module is also its own package entry, `@moreflow/api/<module>`
+(for example `@moreflow/api/clients` or `@moreflow/api/invoices`), so a
+function that needs one or two modules loads only their code. An entry exports
+the module's operation types and metadata, `MoreflowApiErrorBase`, and a client
+for that module that takes the same options as `createMoreflowApiClient`:
+
+```ts
+import { createClientsClient } from '@moreflow/api/clients';
+
+const clients = createClientsClient({ token: process.env.MOREFLOW_API_TOKEN });
+await clients.get({ clientId });
+```
+
 Successful calls return the operation output directly. For example,
 `clientsList()` returns `{ items, nextCursor }` at the top level; the API does
 not add an `{ success: true, data }` envelope. Each operation is also available
-through the generic `invoke(operationId, input, options)` method.
+through the generic `invoke(operationId, input, options)` method. The full
+client keeps flat, module-prefixed methods (`moreflow.clientsList()`), and each
+module namespace drops the redundant prefix (`moreflow.clients.list()`,
+`moreflow.clients.notesCreate()`), as does a `create<Module>Client()` entry client.
 
 ### Calling an operation without the generated catalog
 
@@ -76,15 +94,31 @@ operation catalog, so an operation added to a bundle later becomes callable by
 every existing token and OAuth grant that holds the bundle. Discover what a token may call with `operationsList()` and
 `operationsDescribe({ id })`.
 
-The token selects the account: no method accepts `accountId`.
-`X-Moreflow-Account-Id` may select another authorized membership through the
-client `headers` option. Headless agents can mint narrower tokens with
+The token selects the account: no method accepts `accountId`. To act in
+another account the credential's user is an authorized member of, pass
+`targetAccountId`, for every call on the client or for one call:
+
+```ts
+const moreflow = createMoreflowApiClient({ token, targetAccountId: 'acc_partner' });
+await moreflow.clientsList({}, { targetAccountId: 'acc_other' }); // this call only
+```
+
+Omit it to act in the credential's own account. Headless agents can mint narrower tokens with
 `accountApiTokensCreate()` from a credential that holds the `admin:tokens` bundle;
 scopes never widen. Hosted clients can use OAuth 2.1 with PKCE instead and pass
 the access token.
 
 Pass either credential through `token`; it is sent as an HTTP
-`Authorization: Bearer` token. Pass `fetchImpl` to use a custom runtime or a
+`Authorization: Bearer` token. A long-running process on an OAuth grant can
+pass a function instead (`ApiTokenProvider`): the client calls it before every
+request, every page and every retry, so it can return a refreshed access token.
+An error the function throws reaches the caller unchanged.
+
+```ts
+const moreflow = createMoreflowApiClient({ token: async () => (await session.freshAccessToken()) });
+```
+
+Pass `fetchImpl` to use a custom runtime or a
 local test server. These are the only credential and fetch option names.
 
 ## Environments
@@ -131,6 +165,22 @@ falls back to the recovery the contract declares for the code when the server
 sent none. Every operation's declared errors are in
 `publicApiOperationMetadata[operationId].errors`.
 
+`isOperationError(error, operationId)` narrows a caught value to the error of
+one operation, so `error.code` and `error.error.details` keep that operation's
+types. `error.fieldViolations` lists the fields a `VALIDATION_ERROR` names
+(`{ field, code, description }`), and is empty for every other error:
+
+```ts
+import { isOperationError } from '@moreflow/api';
+
+try {
+  await moreflow.clientsCreate({ firstName: 'Ada', email: 'not-an-email' });
+} catch (error) {
+  if (!isOperationError(error, 'clients.create')) throw error;
+  for (const violation of error.fieldViolations) form.setError(violation.field, violation.description);
+}
+```
+
 `isMoreflowError(error)`, exported by this package, recognizes the shared `Symbol.for('moreflow.error')` brand across separately bundled `@moreflow/forms`, `@moreflow/chatbots`, `@moreflow/meetings` and `@moreflow/api`. It narrows a caught value to the common error shape below. Use `instanceof MoreflowApiError` when you also need API-specific fields such as `operationId`, `category`, `error`, `response`, `declaredRecovery` or `retryAfterSeconds`.
 
 | Field | Type | Meaning |
@@ -145,6 +195,34 @@ sent none. Every operation's declared errors are in
 | `responseBody` | `unknown` | Raw response body, unchanged. |
 
 When no structured error body was received, the client reports `NETWORK_ERROR`, `REQUEST_TIMEOUT`, `ABORTED` (caller cancellation), or `REQUEST_FAILED` (an HTTP error without a code). `REQUEST_TIMEOUT` is also retryable.
+
+## Response metadata
+
+`invoke` and the generated methods return the operation output only. When you
+also need what the response headers say, call `invokeWithMetadata` (or, on the
+catalog-free transport, `callOperationWithMetadata`). Both return
+`{ body, metadata }`, where `body` is the typed output:
+
+```ts
+const { body, metadata } = await client.invokeWithMetadata('deals.update', input, { idempotencyKey });
+if (metadata.deprecation) console.warn(`deals.update is deprecated; sunset ${metadata.sunset ?? 'unset'}`);
+```
+
+`metadata` (`ApiResponseMetadata`) holds:
+
+| Field | Header | Value |
+| --- | --- | --- |
+| `status` | | HTTP status of the response that answered (after any retry) |
+| `requestId` | `X-Request-Id` | Include it when reporting a response to support |
+| `traceId` | `X-Trace-Id` | Distributed trace id |
+| `contractVersion` | `X-Moreflow-Contract-Version` | Integer contract revision |
+| `idempotencyReplayed` | `Idempotency-Replayed` | `true` when the stored result of an earlier call with the same key was replayed |
+| `deprecation` | `Deprecation` | Deprecation date; `undefined` while the operation is current |
+| `sunset` | `Sunset` | HTTP date after which a deprecated operation may be removed |
+| `rateLimit` | `RateLimit`, `RateLimit-Policy` | `{ policy, remaining, resetSeconds, quota, windowSeconds }` of the limiting bucket, e.g. `"caller";r=0;t=41` and `"caller";q=120;w=60`; `undefined` when neither header is sent |
+
+A missing or malformed header leaves its field `undefined`. `callOperation` and
+`invoke` keep returning only the body.
 
 ## Retries and timeouts
 
@@ -209,6 +287,25 @@ returns `INVALID_CURSOR`.
 Some writes declare that a person must approve them. Set `confirm: true` only
 after explicit user confirmation, when a prior call returned
 `CONFIRMATION_REQUIRED`.
+
+An OAuth agent cannot confirm a gated write itself: the person who connected
+the agent approves it. The `CONFIRMATION_REQUIRED` error then exposes
+`error.agentApproval` with the `approvalToken` and where to review it
+(`reviewUrl`, or the app-relative `reviewPath`). Once they approve, retry the
+same input with the same idempotency key and the token, which the client sends
+in the `x-moreflow-agent-approval` header (exported as `agentApprovalHeader`
+from `@moreflow/api/transport`):
+
+```ts
+try {
+  await moreflow.clientsCreate(input, { idempotencyKey });
+} catch (error) {
+  const approval = error instanceof MoreflowApiError ? error.agentApproval : undefined;
+  if (!approval) throw error;
+  // Hand approval.reviewUrl ?? approval.reviewPath to the person; after they approve:
+  await moreflow.clientsCreate(input, { idempotencyKey, approvalToken: approval.approvalToken });
+}
+```
 
 ## Issues and contributing
 

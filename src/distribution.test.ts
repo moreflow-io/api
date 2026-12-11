@@ -57,7 +57,7 @@ describe('@moreflow/api package distributions', () => {
       overdueCount: 0
     };
     const client = createMoreflowApiClient({
-      baseUrl: 'http://sdk-distribution.test',
+      baseUrl: 'https://sdk-distribution.test',
       token: 'fixture-token',
       fetchImpl: async (input, init) => {
         requests.push(new Request(input, init));
@@ -68,7 +68,7 @@ describe('@moreflow/api package distributions', () => {
     await expect(client.dealsSummaryGet()).resolves.toEqual(summary);
     expect(requests).toHaveLength(1);
     expect(requests[0]?.url).toBe(
-      'http://sdk-distribution.test/operations/deals.summary.get'
+      'https://sdk-distribution.test/operations/deals.summary.get'
     );
     expect(requests[0]?.headers.get('authorization')).toBe('Bearer fixture-token');
     await expect(requests[0]?.json()).resolves.toEqual({});

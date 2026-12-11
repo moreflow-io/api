@@ -541,8 +541,641 @@ export type RepositoriesContractMap = {
 export type RepositoriesOperationId = keyof RepositoriesContractMap;
 export declare const repositoriesOperationIds: readonly ["repositories.capabilities.get", "repositories.changes.cancel", "repositories.changes.get", "repositories.changes.list", "repositories.changes.propose", "repositories.connect", "repositories.disconnect", "repositories.get", "repositories.github.access.get", "repositories.github.create", "repositories.github.inspection.get", "repositories.github.installations.list", "repositories.github.installLinks.create", "repositories.github.list", "repositories.list", "repositories.update", "repositories.verify"];
 export declare const repositoriesOperationMetadata: Readonly<Record<RepositoriesOperationId, PublicApiOperationMetadata>>;
+/** `client.repositories` and `createRepositoriesClient()`: methods named without the `repositories` prefix. */
 export interface RepositoriesModuleClient {
     /**
+     * Get repositories capabilities.
+     *
+     * Returns canManage, connectionLimit, installationLimit and whether the GitHub App install and API
+     * settings are present in this deployment.
+     *
+     * Operation `repositories.capabilities.get` (query, beta, contract v1).
+     *
+     * @example Repository capabilities
+     * ```ts
+     * await moreflow.repositories.capabilitiesGet({});
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    capabilitiesGet(input?: RepositoriesContractMap["repositories.capabilities.get"]['input'], options?: RequestOptions): Promise<RepositoriesContractMap["repositories.capabilities.get"]['output']>;
+    /**
+     * Cancel repositories change.
+     *
+     * Cancels an unpublished change and returns its updated resource. An already cancelled change is
+     * returned unchanged; publishing and terminal changes cannot be cancelled.
+     *
+     * Operation `repositories.changes.cancel` (mutation, stable, contract v1).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `REPOSITORY_CHANGE_NOT_FOUND`: The change is not available in this account. Recovery:
+     *   `repositories.changes.list`.
+     * - `REPOSITORY_CHANGE_NOT_CANCELLABLE`: The change is publishing or already finished. Recovery:
+     *   `repositories.changes.get`.
+     *
+     * @example Cancel an unpublished change
+     * ```ts
+     * await moreflow.repositories.changesCancel({
+     *   changeId: "52000000-0000-4000-8000-000000000201"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    changesCancel(input: RepositoriesContractMap["repositories.changes.cancel"]['input'], options?: RequestOptions): Promise<RepositoriesContractMap["repositories.changes.cancel"]['output']>;
+    /**
+     * Get repositories change.
+     *
+     * Returns the repository change run changeId for the account: its status, the connected
+     * repository, the working branch and latest commit, the preview deployment URL when one exists,
+     * and the linked pull request with its review state. Use it to follow a change that an agent
+     * started until it is merged, cancelled, or failed.
+     *
+     * Operation `repositories.changes.get` (query, stable, contract v1).
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `REPOSITORY_CHANGE_NOT_FOUND`: The change is not available in this account. Recovery:
+     *   `repositories.changes.list`.
+     *
+     * @example Follow a change run
+     * ```ts
+     * await moreflow.repositories.changesGet({
+     *   changeId: "e6b1d4c7-8a2f-4e3b-9c5d-0f1a2b3c4d5e"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    changesGet(input: RepositoriesContractMap["repositories.changes.get"]['input'], options?: RequestOptions): Promise<RepositoriesContractMap["repositories.changes.get"]['output']>;
+    /**
+     * List repositories changes.
+     *
+     * Returns the most recent repository change runs of the account (default 25, up to 100), newest
+     * first, optionally limited to one repository connection via connectionId or to runs that are
+     * still in progress via activeOnly. Each entry carries status, branch, commit, preview, and pull
+     * request information.
+     *
+     * Operation `repositories.changes.list` (query, stable, contract v1).
+     * Cursor-paginated: `iterate("repositories.changes.list", input)` walks every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `INVALID_CURSOR`: The cursor is malformed or cannot be decoded. Recovery:
+     *   `repositories.changes.list`.
+     *
+     * @example In-progress changes on one repository
+     * ```ts
+     * await moreflow.repositories.changesList({
+     *   connectionId: "f2a9c3e1-6d4b-4f8a-b7c5-3e2d1f0a9b8c",
+     *   activeOnly: true,
+     *   limit: 20
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    changesList(input?: RepositoriesContractMap["repositories.changes.list"]['input'], options?: RequestOptions): Promise<RepositoriesContractMap["repositories.changes.list"]['output']>;
+    /**
+     * Propose repositories change.
+     *
+     * Validates lane, verification, path and publication authority, persists a requested change and
+     * starts its Temporal workflow. Returns the change resource directly; poll its get operation to
+     * follow execution.
+     *
+     * Operation `repositories.changes.propose` (mutation, stable, contract v1).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `REPOSITORY_CONNECTION_NOT_FOUND`: The connection is absent or disconnected. Recovery:
+     *   `repositories.list`.
+     * - `REPOSITORY_LANE_PURPOSE_MISMATCH`: The connection purpose does not authorize the requested
+     *   lane. Recovery: `repositories.list`.
+     * - `REPOSITORY_CONNECTION_UNVERIFIED`: The connection must be verified before proposing a change.
+     *   Recovery: `repositories.verify`.
+     * - `REPOSITORY_READ_ONLY`: The connection has no configured push strategy. Recovery:
+     *   `repositories.update`.
+     * - `REPOSITORY_SUPPORT_POLICY_INVALID`: A support-remediation change needs a connection policy that
+     *   satisfies the support lane requirements. Recovery: `repositories.update`.
+     * - `REPOSITORY_CHANGE_ACTIVE`: Another change is still active on the connection. Recovery:
+     *   `repositories.changes.get`.
+     * - `REPOSITORY_CHANGE_NOT_FOUND`: The change is not available in this account. Recovery:
+     *   `repositories.changes.list`.
+     * - `REPOSITORY_CHANGE_QUOTA_EXCEEDED`: The account reached its active change-run limit or its
+     *   rolling 24-hour start limit. Recovery: `repositories.changes.list`.
+     * - `TEMPORAL_START_FAILED`: Temporal could not start the persisted change workflow. Recovery:
+     *   `repositories.changes.get`.
+     * - `SEO_PUBLICATION_AUTHORITY_REQUIRED`: The exact revision, baseline or current user authority
+     *   could not be validated. Recovery: `repositories.list`.
+     * - `SEO_FULL_AUTONOMY_MARKER_FORBIDDEN`: A caller supplied evidence reserved for the trusted SEO
+     *   executor. Recovery: `sites.seo.overview.get`.
+     * - `SEO_FULL_AUTONOMY_AUTHORITY_REQUIRED`: The trusted consent or its current publication authority
+     *   is invalid. Recovery: `sites.seo.overview.get`.
+     * - `SEO_ARTIFACT_BINDING_INVALID`: The artifact evidence does not match persisted content and file
+     *   writes. Recovery: `sites.seo.content.get`.
+     * - `WEBSITE_TASK_ROUTE_UNAVAILABLE`: Account policy cannot supply a paid agent website route.
+     *   Recovery: `billing.entitlements.get`.
+     * - `REPOSITORY_PATH_FORBIDDEN_PATH`: The proposed paths include unsafe or forbidden files.
+     *   Recovery: `repositories.get`.
+     * - `REPOSITORY_PATH_SCOPE_EXPANSION`: The plan is empty or exceeds the permitted path count.
+     *   Recovery: `repositories.get`.
+     * - `REPOSITORY_PATH_SKILLS_TOUCHED`: The plan modifies an immutable skills tree. Recovery:
+     *   `repositories.get`.
+     * - `REPOSITORY_PATH_MIGRATION_OR_SCHEMA_CHANGE`: The plan modifies database schema or migrations.
+     *   Recovery: `repositories.get`.
+     * - `REPOSITORY_PATH_SENSITIVE_TOPIC_DETECTED`: The plan includes secrets or credential files.
+     *   Recovery: `repositories.get`.
+     * - `REPOSITORY_PATH_CHANGED_TEST_MISSING`: The connection requires a regression test in the plan.
+     *   Recovery: `repositories.get`.
+     * - `REPOSITORY_PATH_PATH_NOT_ALLOWLISTED`: A proposed path is outside the connection allowlist.
+     *   Recovery: `repositories.get`.
+     *
+     * @example Update page metadata
+     * ```ts
+     * await moreflow.repositories.changesPropose({
+     *   connectionId: "52000000-0000-4000-8000-000000000101",
+     *   lane: "seo_website",
+     *   goal: "Improve the pricing page metadata.",
+     *   targetPaths: [
+     *     "app/pricing/page.tsx"
+     *   ]
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    changesPropose(input: RepositoriesContractMap["repositories.changes.propose"]['input'], options?: RequestOptions): Promise<RepositoriesContractMap["repositories.changes.propose"]['output']>;
+    /**
+     * Connect repository.
+     *
+     * Registers a credential reference and policy in this account; does not call the Git provider.
+     * Verification is requested separately.
+     *
+     * Operation `repositories.connect` (mutation, stable, contract v1).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `REPOSITORY_IDENTIFIER_INVALID`: The normalized GitHub identifier is not owner/name. Recovery:
+     *   `repositories.connect`.
+     * - `REPOSITORY_CLONE_URL_INVALID`: The derived clone URL is not a credential-free HTTPS or SSH URL.
+     *   Recovery: `repositories.connect`.
+     * - `GITHUB_INSTALLATION_UNKNOWN`: The credential names an installation not registered to this
+     *   account. Recovery: `repositories.github.installLinks.create`.
+     * - `REPOSITORY_CONNECTION_LIMIT_REACHED`: The account has reached its connected-repository limit.
+     *   Recovery: `repositories.disconnect`.
+     * - `REPOSITORY_ALREADY_CONNECTED`: An active connection already uses the normalized clone URL.
+     *   Recovery: `repositories.list`.
+     *
+     * @example Repository connect
+     * ```ts
+     * await moreflow.repositories.connect({
+     *   name: "Website",
+     *   provider: "github",
+     *   repository: "acme/site",
+     *   purposes: [
+     *     "website"
+     *   ],
+     *   credential: {
+     *     kind: "none"
+     *   }
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    connect(input: RepositoriesContractMap["repositories.connect"]['input'], options?: RequestOptions): Promise<RepositoriesContractMap["repositories.connect"]['output']>;
+    /**
+     * Disconnect repository.
+     *
+     * Soft-disconnects the account connection and returns its disconnected resource. Active changes
+     * must finish or be cancelled first; the Git provider installation is preserved.
+     *
+     * Operation `repositories.disconnect` (mutation, stable, contract v1).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `REPOSITORY_CONNECTION_NOT_FOUND`: The connection does not exist in this account. Recovery:
+     *   `repositories.list`.
+     * - `REPOSITORY_CHANGE_ACTIVE`: A change must finish or be cancelled before disconnecting. Recovery:
+     *   `repositories.changes.cancel`.
+     *
+     * @example Repository disconnect
+     * ```ts
+     * await moreflow.repositories.disconnect({
+     *   connectionId: "52000000-0000-4000-8000-000000000101"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    disconnect(input: RepositoriesContractMap["repositories.disconnect"]['input'], options?: RequestOptions): Promise<RepositoriesContractMap["repositories.disconnect"]['output']>;
+    /**
+     * Get repository.
+     *
+     * Returns the connection resource directly, including the active change summary and management
+     * capability; does not access the Git provider.
+     *
+     * Operation `repositories.get` (query, stable, contract v1).
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `REPOSITORY_CONNECTION_NOT_FOUND`: The connection does not exist in this account. Recovery:
+     *   `repositories.list`.
+     *
+     * @example Repository get
+     * ```ts
+     * await moreflow.repositories.get({
+     *   connectionId: "52000000-0000-4000-8000-000000000101"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    get(input: RepositoriesContractMap["repositories.get"]['input'], options?: RequestOptions): Promise<RepositoriesContractMap["repositories.get"]['output']>;
+    /**
+     * Get repositories GitHub access.
+     *
+     * Asks GitHub whether the connection credential installation still exists and still includes the
+     * repository, and returns ok or the failure status with the registered installations that reach
+     * it. When not ok, recovery names the repair: repositories.update with a candidate installation,
+     * or repositories.github.installLinks.create when none reaches the repository. Read-only; any
+     * account member may call it.
+     *
+     * Operation `repositories.github.access.get` (query, beta, contract v1).
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `REPOSITORY_CONNECTION_NOT_FOUND`: The connection is absent or disconnected in this account.
+     *   Recovery: `repositories.list`.
+     * - `GITHUB_APP_NOT_CONFIGURED`: The GitHub App credentials are missing in this environment.
+     *   Recovery: `repositories.list`.
+     * - `GITHUB_APP_UNREACHABLE`: GitHub failed or refused the provider request; retry the check.
+     *   Recovery: `repositories.github.access.get`.
+     *
+     * @example Check a repository connection
+     * ```ts
+     * await moreflow.repositories.githubAccessGet({
+     *   connectionId: "e6b1d4a8-3f2c-4a97-b5d0-8c1e7f2a9b36"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    githubAccessGet(input: RepositoriesContractMap["repositories.github.access.get"]['input'], options?: RequestOptions): Promise<RepositoriesContractMap["repositories.github.access.get"]['output']>;
+    /**
+     * Create repositories GitHub.
+     *
+     * Creates a repository under a registered GitHub App installation (an organization or user
+     * account), then writes its first commit on the default branch: the website starter with the site
+     * name, language and contact details written in (site), or the hand-over of a website migration
+     * (migrationId): the tree of its newest ready staging preview, copied unchanged, after ownership
+     * is verified. It does not connect the repository or create the site: run repositories.connect
+     * with the returned repository (credential github_app_installation, purposes website), then
+     * sites.create on that connection (with migrationId for a hand-over, which links the migration to
+     * the site), which starts the first deployment. A hand-over ends with
+     * sites.migrations.staging.delete.
+     *
+     * Operation `repositories.github.create` (mutation, beta, contract v2).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `GITHUB_INSTALLATION_UNKNOWN`: The installation is not registered to this account. Recovery:
+     *   `repositories.github.installations.list`.
+     * - `GITHUB_INSTALLATION_NOT_FOUND`: GitHub no longer recognizes the installation. Recovery:
+     *   `repositories.github.installations.list`.
+     * - `GITHUB_APP_PERMISSION_MISSING`: The moreflow GitHub App lacks the "Repository creation"
+     *   permission on this installation; the installation owner must approve the updated permissions.
+     *   Recovery: `repositories.github.installations.list`.
+     * - `GITHUB_REPOSITORY_NAME_TAKEN`: The account already has a repository with this name on GitHub.
+     *   Recovery: `repositories.github.create`.
+     * - `GITHUB_REPOSITORY_OWNER_MISMATCH`: GitHub created the repository under a different account than
+     *   the installation. Nothing was changed; check the repository on GitHub. Recovery:
+     *   `repositories.github.list`.
+     * - `GITHUB_REPOSITORY_STARTER_COMMIT_FAILED`: The repository was created but its first commit
+     *   failed; the context names it. For the starter, the repository exists with only GitHub's initial
+     *   README and retrying with the same name fails with GITHUB_REPOSITORY_NAME_TAKEN. For a migration,
+     *   the repository is still empty and the same call again retries the push. Recovery:
+     *   `repositories.github.list`.
+     * - `GITHUB_APP_NOT_CONFIGURED`: The GitHub App credentials are missing in this environment.
+     *   Recovery: `repositories.list`.
+     * - `GITHUB_APP_UNREACHABLE`: GitHub failed or refused the provider request. Recovery:
+     *   `repositories.github.installations.list`.
+     *
+     * @example Create a website repository
+     * ```ts
+     * await moreflow.repositories.githubCreate({
+     *   installationId: "4711",
+     *   name: "acme-website",
+     *   private: true,
+     *   site: {
+     *     siteName: "Acme GmbH",
+     *     language: "de",
+     *     contact: {
+     *       email: "hallo@acme.example"
+     *     }
+     *   }
+     * });
+     * ```
+     *
+     * @example Hand over a website migration
+     * ```ts
+     * await moreflow.repositories.githubCreate({
+     *   installationId: "4711",
+     *   name: "acme-website",
+     *   private: true,
+     *   migrationId: "52000000-0000-4000-8000-000000000501"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    githubCreate(input: RepositoriesContractMap["repositories.github.create"]['input'], options?: RequestOptions): Promise<RepositoriesContractMap["repositories.github.create"]['output']>;
+    /**
+     * Get repositories GitHub inspection.
+     *
+     * Reads one repository (owner/name) through a registered installation and detects its framework,
+     * package manager, default branch, branch protection and gate scripts. Returns a connect proposal
+     * to pass to repositories.connect as is or edited, whether the repository deploys as a TanStack
+     * Start website, with its root directory, package manager, build commands and the environment
+     * variable names found in its committed example env files and source code (a real .env is never
+     * read), and the GitHub App installation credential reference the connect step uses. Read-only:
+     * nothing is written to GitHub or to the account. Fails when the installation is not registered to
+     * the account or GitHub cannot read the repository.
+     *
+     * Operation `repositories.github.inspection.get` (query, beta, contract v1).
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `GITHUB_INSTALLATION_UNKNOWN`: The installation is not registered to this account. Recovery:
+     *   `repositories.github.installations.list`.
+     * - `GITHUB_APP_NOT_CONFIGURED`: The GitHub App credentials are missing in this environment.
+     *   Recovery: `repositories.list`.
+     * - `GITHUB_APP_UNREACHABLE`: GitHub failed or refused the provider request. Recovery:
+     *   `repositories.github.installations.list`.
+     * - `GITHUB_INSTALLATION_NOT_AUTHORIZED`: GitHub cannot authorize the returning user or installation
+     *   token. Recovery: `repositories.github.installLinks.create`.
+     * - `GITHUB_INSTALLATION_NOT_FOUND`: GitHub no longer recognizes the installation. Recovery:
+     *   `repositories.github.installLinks.create`.
+     * - `GITHUB_REPOSITORY_NOT_ACCESSIBLE`: The installation cannot access the requested repository.
+     *   Recovery: `repositories.github.list`.
+     *
+     * @example Inspect a marketing site before connecting it
+     * ```ts
+     * await moreflow.repositories.githubInspectionGet({
+     *   installationId: "4711",
+     *   repository: "acme/marketing-site"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    githubInspectionGet(input: RepositoriesContractMap["repositories.github.inspection.get"]['input'], options?: RequestOptions): Promise<RepositoriesContractMap["repositories.github.inspection.get"]['output']>;
+    /**
+     * List repositories GitHub installations.
+     *
+     * Returns the GitHub organizations and users on which the Flow app is registered for the account,
+     * paged with limit and cursor (nextCursor is null on the last page). Each item carries the
+     * installationId that repositories.github.list and repositories.github.inspection.get take.
+     * Whether the caller may manage installations, whether the GitHub App is configured and the
+     * installation limit: repositories.capabilities.get. Read-only.
+     *
+     * Operation `repositories.github.installations.list` (query, beta, contract v1).
+     * Cursor-paginated: `iterate("repositories.github.installations.list", input)` walks every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `INVALID_CURSOR`: The cursor is malformed or cannot be decoded. Recovery:
+     *   `repositories.github.installations.list`.
+     *
+     * @example Installations of the account
+     * ```ts
+     * await moreflow.repositories.githubInstallationsList({});
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    githubInstallationsList(input?: RepositoriesContractMap["repositories.github.installations.list"]['input'], options?: RequestOptions): Promise<RepositoriesContractMap["repositories.github.installations.list"]['output']>;
+    /**
+     * Create repositories GitHub install link.
+     *
+     * Returns a GitHub URL with a signed state bound to this account and user; a person opens it to
+     * install the app, and GitHub returns to the returnTo page in the browser where the installation
+     * completes (check repositories.github.installations.list afterward). Requires permission to
+     * manage integrations; fails with GITHUB_APP_NOT_CONFIGURED when the environment has no app
+     * credentials. Pass migrationId with returnTo websites to resume a website migration.
+     *
+     * Operation `repositories.github.installLinks.create` (mutation, beta, contract v1).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `GITHUB_APP_NOT_CONFIGURED`: The GitHub App credentials are missing in this environment.
+     *   Recovery: `repositories.list`.
+     *
+     * @example Install from repository settings
+     * ```ts
+     * await moreflow.repositories.githubInstallLinksCreate({});
+     * ```
+     *
+     * @example Install during a website migration
+     * ```ts
+     * await moreflow.repositories.githubInstallLinksCreate({
+     *   returnTo: "websites",
+     *   migrationId: "2f7c9e4b-6a1d-4d38-9b5e-3c0a8f6d1e72"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    githubInstallLinksCreate(input?: RepositoriesContractMap["repositories.github.installLinks.create"]['input'], options?: RequestOptions): Promise<RepositoriesContractMap["repositories.github.installLinks.create"]['output']>;
+    /**
+     * List repositories GitHub.
+     *
+     * Lists the repositories a registered installation can reach, newest push first, paged with limit
+     * and cursor. query keeps only the repositories whose owner/name contains it (case-insensitive);
+     * it filters all reachable repositories before paging, so keep the same query when following
+     * nextCursor. Each item carries the repository identity, private flag, last push, default branch
+     * and, for a repository already connected in this account, its connectionId. totalCount counts the
+     * matches. Fails when the installation is not registered to the account.
+     *
+     * Operation `repositories.github.list` (query, beta, contract v1).
+     * Cursor-paginated: `iterate("repositories.github.list", input)` walks every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `GITHUB_INSTALLATION_UNKNOWN`: The installation is not registered to this account. Recovery:
+     *   `repositories.github.installations.list`.
+     * - `GITHUB_APP_NOT_CONFIGURED`: The GitHub App credentials are missing in this environment.
+     *   Recovery: `repositories.list`.
+     * - `GITHUB_APP_UNREACHABLE`: GitHub failed or refused the provider request. Recovery:
+     *   `repositories.github.installations.list`.
+     * - `GITHUB_INSTALLATION_NOT_AUTHORIZED`: GitHub cannot authorize the returning user or installation
+     *   token. Recovery: `repositories.github.installLinks.create`.
+     * - `GITHUB_INSTALLATION_NOT_FOUND`: GitHub no longer recognizes the installation. Recovery:
+     *   `repositories.github.installLinks.create`.
+     * - `INVALID_CURSOR`: The cursor is malformed or cannot be decoded. Recovery:
+     *   `repositories.github.list`.
+     *
+     * @example Find the marketing site repository
+     * ```ts
+     * await moreflow.repositories.githubList({
+     *   installationId: "4711",
+     *   query: "marketing-site"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    githubList(input: RepositoriesContractMap["repositories.github.list"]['input'], options?: RequestOptions): Promise<RepositoriesContractMap["repositories.github.list"]['output']>;
+    /**
+     * List repositories.
+     *
+     * Returns one cursor page of account connections; disconnected records are excluded unless
+     * requested. The management capability and connection limit: repositories.capabilities.get.
+     *
+     * Operation `repositories.list` (query, stable, contract v1).
+     * Cursor-paginated: `iterate("repositories.list", input)` walks every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `INVALID_CURSOR`: The cursor is malformed or cannot be decoded. Recovery: `repositories.list`.
+     *
+     * @example Repository list
+     * ```ts
+     * await moreflow.repositories.list({
+     *   limit: 25
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    list(input?: RepositoriesContractMap["repositories.list"]['input'], options?: RequestOptions): Promise<RepositoriesContractMap["repositories.list"]['output']>;
+    /**
+     * Update repository.
+     *
+     * Merges changed fields into the active connection. Nested policy and credential objects merge
+     * recursively; arrays replace. Policy, credential and clone URL changes invalidate verification.
+     *
+     * Operation `repositories.update` (mutation, stable, contract v1).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `REPOSITORY_CONNECTION_NOT_FOUND`: The target connection is absent or disconnected. Recovery:
+     *   `repositories.list`.
+     * - `REPOSITORY_CHANGE_ACTIVE`: A running change prevents replacing its push policy. Recovery:
+     *   `repositories.changes.cancel`.
+     * - `GITHUB_INSTALLATION_UNKNOWN`: The replacement credential names an unregistered installation.
+     *   Recovery: `repositories.github.installLinks.create`.
+     *
+     * @example Repository update
+     * ```ts
+     * await moreflow.repositories.update({
+     *   connectionId: "52000000-0000-4000-8000-000000000101",
+     *   name: "Website",
+     *   policy: {
+     *     maxPaths: 5
+     *   }
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    update(input: RepositoriesContractMap["repositories.update"]['input'], options?: RequestOptions): Promise<RepositoriesContractMap["repositories.update"]['output']>;
+    /**
+     * Verify repository.
+     *
+     * Marks the connection verifying and starts its isolated Temporal verification workflow. Repeated
+     * requests reuse an active verification; provider credentials never leave the worker.
+     *
+     * Operation `repositories.verify` (mutation, stable, contract v1).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `REPOSITORY_CONNECTION_NOT_FOUND`: The target connection is absent or disconnected. Recovery:
+     *   `repositories.list`.
+     * - `TEMPORAL_START_FAILED`: Temporal could not start the verification workflow; retry verification.
+     *   Recovery: `repositories.verify`.
+     *
+     * @example Verify the connection
+     * ```ts
+     * await moreflow.repositories.verify({
+     *   connectionId: "52000000-0000-4000-8000-000000000101"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    verify(input: RepositoriesContractMap["repositories.verify"]['input'], options?: RequestOptions): Promise<RepositoriesContractMap["repositories.verify"]['output']>;
+}
+/** The flat, module-prefixed methods `MoreflowApiClient` exposes for this module. */
+export interface RepositoriesFlatMethods {
+    /**
+     * Get repositories capabilities.
+     *
      * Returns canManage, connectionLimit, installationLimit and whether the GitHub App install and API
      * settings are present in this deployment.
      *
@@ -557,6 +1190,8 @@ export interface RepositoriesModuleClient {
      */
     repositoriesCapabilitiesGet(input?: RepositoriesContractMap["repositories.capabilities.get"]['input'], options?: RequestOptions): Promise<RepositoriesContractMap["repositories.capabilities.get"]['output']>;
     /**
+     * Cancel repositories change.
+     *
      * Cancels an unpublished change and returns its updated resource. An already cancelled change is
      * returned unchanged; publishing and terminal changes cannot be cancelled.
      *
@@ -567,8 +1202,12 @@ export interface RepositoriesModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `REPOSITORY_CHANGE_NOT_FOUND`: The change is not available in this account. Recovery:
      *   `repositories.changes.list`.
      * - `REPOSITORY_CHANGE_NOT_CANCELLABLE`: The change is publishing or already finished. Recovery:
@@ -585,6 +1224,8 @@ export interface RepositoriesModuleClient {
      */
     repositoriesChangesCancel(input: RepositoriesContractMap["repositories.changes.cancel"]['input'], options?: RequestOptions): Promise<RepositoriesContractMap["repositories.changes.cancel"]['output']>;
     /**
+     * Get repositories change.
+     *
      * Returns the repository change run changeId for the account: its status, the connected
      * repository, the working branch and latest commit, the preview deployment URL when one exists,
      * and the linked pull request with its review state. Use it to follow a change that an agent
@@ -607,6 +1248,8 @@ export interface RepositoriesModuleClient {
      */
     repositoriesChangesGet(input: RepositoriesContractMap["repositories.changes.get"]['input'], options?: RequestOptions): Promise<RepositoriesContractMap["repositories.changes.get"]['output']>;
     /**
+     * List repositories changes.
+     *
      * Returns the most recent repository change runs of the account (default 25, up to 100), newest
      * first, optionally limited to one repository connection via connectionId or to runs that are
      * still in progress via activeOnly. Each entry carries status, branch, commit, preview, and pull
@@ -632,6 +1275,8 @@ export interface RepositoriesModuleClient {
      */
     repositoriesChangesList(input?: RepositoriesContractMap["repositories.changes.list"]['input'], options?: RequestOptions): Promise<RepositoriesContractMap["repositories.changes.list"]['output']>;
     /**
+     * Propose repositories change.
+     *
      * Validates lane, verification, path and publication authority, persists a requested change and
      * starts its Temporal workflow. Returns the change resource directly; poll its get operation to
      * follow execution.
@@ -643,8 +1288,12 @@ export interface RepositoriesModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `REPOSITORY_CONNECTION_NOT_FOUND`: The connection is absent or disconnected. Recovery:
      *   `repositories.list`.
      * - `REPOSITORY_LANE_PURPOSE_MISMATCH`: The connection purpose does not authorize the requested
@@ -666,9 +1315,9 @@ export interface RepositoriesModuleClient {
      * - `SEO_PUBLICATION_AUTHORITY_REQUIRED`: The exact revision, baseline or current user authority
      *   could not be validated. Recovery: `repositories.list`.
      * - `SEO_FULL_AUTONOMY_MARKER_FORBIDDEN`: A caller supplied evidence reserved for the trusted SEO
-     *   executor. Recovery: `operations.discovery.get`.
+     *   executor. Recovery: `sites.seo.overview.get`.
      * - `SEO_FULL_AUTONOMY_AUTHORITY_REQUIRED`: The trusted consent or its current publication authority
-     *   is invalid. Recovery: `operations.discovery.get`.
+     *   is invalid. Recovery: `sites.seo.overview.get`.
      * - `SEO_ARTIFACT_BINDING_INVALID`: The artifact evidence does not match persisted content and file
      *   writes. Recovery: `sites.seo.content.get`.
      * - `WEBSITE_TASK_ROUTE_UNAVAILABLE`: Account policy cannot supply a paid agent website route.
@@ -704,6 +1353,8 @@ export interface RepositoriesModuleClient {
      */
     repositoriesChangesPropose(input: RepositoriesContractMap["repositories.changes.propose"]['input'], options?: RequestOptions): Promise<RepositoriesContractMap["repositories.changes.propose"]['output']>;
     /**
+     * Connect repository.
+     *
      * Registers a credential reference and policy in this account; does not call the Git provider.
      * Verification is requested separately.
      *
@@ -714,8 +1365,12 @@ export interface RepositoriesModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `REPOSITORY_IDENTIFIER_INVALID`: The normalized GitHub identifier is not owner/name. Recovery:
      *   `repositories.connect`.
      * - `REPOSITORY_CLONE_URL_INVALID`: The derived clone URL is not a credential-free HTTPS or SSH URL.
@@ -746,6 +1401,8 @@ export interface RepositoriesModuleClient {
      */
     repositoriesConnect(input: RepositoriesContractMap["repositories.connect"]['input'], options?: RequestOptions): Promise<RepositoriesContractMap["repositories.connect"]['output']>;
     /**
+     * Disconnect repository.
+     *
      * Soft-disconnects the account connection and returns its disconnected resource. Active changes
      * must finish or be cancelled first; the Git provider installation is preserved.
      *
@@ -756,8 +1413,12 @@ export interface RepositoriesModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `REPOSITORY_CONNECTION_NOT_FOUND`: The connection does not exist in this account. Recovery:
      *   `repositories.list`.
      * - `REPOSITORY_CHANGE_ACTIVE`: A change must finish or be cancelled before disconnecting. Recovery:
@@ -774,6 +1435,8 @@ export interface RepositoriesModuleClient {
      */
     repositoriesDisconnect(input: RepositoriesContractMap["repositories.disconnect"]['input'], options?: RequestOptions): Promise<RepositoriesContractMap["repositories.disconnect"]['output']>;
     /**
+     * Get repository.
+     *
      * Returns the connection resource directly, including the active change summary and management
      * capability; does not access the Git provider.
      *
@@ -794,7 +1457,7 @@ export interface RepositoriesModuleClient {
      */
     repositoriesGet(input: RepositoriesContractMap["repositories.get"]['input'], options?: RequestOptions): Promise<RepositoriesContractMap["repositories.get"]['output']>;
     /**
-     * Github Access Get.
+     * Get repositories GitHub access.
      *
      * Asks GitHub whether the connection credential installation still exists and still includes the
      * repository, and returns ok or the failure status with the registered installations that reach
@@ -823,6 +1486,8 @@ export interface RepositoriesModuleClient {
      */
     repositoriesGithubAccessGet(input: RepositoriesContractMap["repositories.github.access.get"]['input'], options?: RequestOptions): Promise<RepositoriesContractMap["repositories.github.access.get"]['output']>;
     /**
+     * Create repositories GitHub.
+     *
      * Creates a repository under a registered GitHub App installation (an organization or user
      * account), then writes its first commit on the default branch: the website starter with the site
      * name, language and contact details written in (site), or the hand-over of a website migration
@@ -840,8 +1505,12 @@ export interface RepositoriesModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `GITHUB_INSTALLATION_UNKNOWN`: The installation is not registered to this account. Recovery:
      *   `repositories.github.installations.list`.
      * - `GITHUB_INSTALLATION_NOT_FOUND`: GitHub no longer recognizes the installation. Recovery:
@@ -894,6 +1563,8 @@ export interface RepositoriesModuleClient {
      */
     repositoriesGithubCreate(input: RepositoriesContractMap["repositories.github.create"]['input'], options?: RequestOptions): Promise<RepositoriesContractMap["repositories.github.create"]['output']>;
     /**
+     * Get repositories GitHub inspection.
+     *
      * Reads one repository (owner/name) through a registered installation and detects its framework,
      * package manager, default branch, branch protection and gate scripts. Returns a connect proposal
      * to pass to repositories.connect as is or edited, whether the repository deploys as a TanStack
@@ -931,6 +1602,8 @@ export interface RepositoriesModuleClient {
      */
     repositoriesGithubInspectionGet(input: RepositoriesContractMap["repositories.github.inspection.get"]['input'], options?: RequestOptions): Promise<RepositoriesContractMap["repositories.github.inspection.get"]['output']>;
     /**
+     * List repositories GitHub installations.
+     *
      * Returns the GitHub organizations and users on which the Flow app is registered for the account,
      * paged with limit and cursor (nextCursor is null on the last page). Each item carries the
      * installationId that repositories.github.list and repositories.github.inspection.get take.
@@ -953,7 +1626,7 @@ export interface RepositoriesModuleClient {
      */
     repositoriesGithubInstallationsList(input?: RepositoriesContractMap["repositories.github.installations.list"]['input'], options?: RequestOptions): Promise<RepositoriesContractMap["repositories.github.installations.list"]['output']>;
     /**
-     * Github Install Links Create.
+     * Create repositories GitHub install link.
      *
      * Returns a GitHub URL with a signed state bound to this account and user; a person opens it to
      * install the app, and GitHub returns to the returnTo page in the browser where the installation
@@ -968,8 +1641,12 @@ export interface RepositoriesModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `GITHUB_APP_NOT_CONFIGURED`: The GitHub App credentials are missing in this environment.
      *   Recovery: `repositories.list`.
      *
@@ -990,6 +1667,8 @@ export interface RepositoriesModuleClient {
      */
     repositoriesGithubInstallLinksCreate(input?: RepositoriesContractMap["repositories.github.installLinks.create"]['input'], options?: RequestOptions): Promise<RepositoriesContractMap["repositories.github.installLinks.create"]['output']>;
     /**
+     * List repositories GitHub.
+     *
      * Lists the repositories a registered installation can reach, newest push first, paged with limit
      * and cursor. query keeps only the repositories whose owner/name contains it (case-insensitive);
      * it filters all reachable repositories before paging, so keep the same query when following
@@ -1026,6 +1705,8 @@ export interface RepositoriesModuleClient {
      */
     repositoriesGithubList(input: RepositoriesContractMap["repositories.github.list"]['input'], options?: RequestOptions): Promise<RepositoriesContractMap["repositories.github.list"]['output']>;
     /**
+     * List repositories.
+     *
      * Returns one cursor page of account connections; disconnected records are excluded unless
      * requested. The management capability and connection limit: repositories.capabilities.get.
      *
@@ -1046,6 +1727,8 @@ export interface RepositoriesModuleClient {
      */
     repositoriesList(input?: RepositoriesContractMap["repositories.list"]['input'], options?: RequestOptions): Promise<RepositoriesContractMap["repositories.list"]['output']>;
     /**
+     * Update repository.
+     *
      * Merges changed fields into the active connection. Nested policy and credential objects merge
      * recursively; arrays replace. Policy, credential and clone URL changes invalidate verification.
      *
@@ -1056,8 +1739,12 @@ export interface RepositoriesModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `REPOSITORY_CONNECTION_NOT_FOUND`: The target connection is absent or disconnected. Recovery:
      *   `repositories.list`.
      * - `REPOSITORY_CHANGE_ACTIVE`: A running change prevents replacing its push policy. Recovery:
@@ -1080,6 +1767,8 @@ export interface RepositoriesModuleClient {
      */
     repositoriesUpdate(input: RepositoriesContractMap["repositories.update"]['input'], options?: RequestOptions): Promise<RepositoriesContractMap["repositories.update"]['output']>;
     /**
+     * Verify repository.
+     *
      * Marks the connection verifying and starts its isolated Temporal verification workflow. Repeated
      * requests reuse an active verification; provider credentials never leave the worker.
      *
@@ -1090,8 +1779,12 @@ export interface RepositoriesModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `REPOSITORY_CONNECTION_NOT_FOUND`: The target connection is absent or disconnected. Recovery:
      *   `repositories.list`.
      * - `TEMPORAL_START_FAILED`: Temporal could not start the verification workflow; retry verification.

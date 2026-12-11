@@ -165,9 +165,7 @@ export type AiContractMap = {
         error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
     };
     "ai.usage.summary.get": {
-        input: {
-            limit?: number | undefined;
-        };
+        input: Record<string, never>;
         output: {
             id: string;
             totalRequests: number;
@@ -182,16 +180,134 @@ export type AiContractMap = {
 export type AiOperationId = keyof AiContractMap;
 export declare const aiOperationIds: readonly ["ai.credits.summary.get", "ai.models.get", "ai.models.list", "ai.usage.limitCheck.get", "ai.usage.summary.get"];
 export declare const aiOperationMetadata: Readonly<Record<AiOperationId, PublicApiOperationMetadata>>;
+/** `client.ai` and `createAiClient()`: methods named without the `ai` prefix. */
 export interface AiModuleClient {
     /**
-     * Credits Summary Get.
+     * Get AI credits summary.
      *
      * Returns the euro usage of the allowance period, a per-feature breakdown with the included share,
      * and a page of billable AI calls marked as included or charged. Page with recordsLimit (up to
      * 100) and calls.nextCursor as cursor. capabilities.canTopUpAiUsage says whether the caller may
      * top up AI usage in the moreflow web app; omit period for the current allowance period.
      *
-     * Operation `ai.credits.summary.get` (query, beta, contract v1).
+     * Operation `ai.credits.summary.get` (query, beta, contract v2).
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `INVALID_CURSOR`: The cursor is malformed, expired, or was issued for a different query.
+     *   Recovery: `ai.credits.summary.get`.
+     *
+     * @example Current period summary
+     * ```ts
+     * await moreflow.ai.creditsSummaryGet({
+     *   recordsLimit: 25
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    creditsSummaryGet(input?: AiContractMap["ai.credits.summary.get"]['input'], options?: RequestOptions): Promise<AiContractMap["ai.credits.summary.get"]['output']>;
+    /**
+     * Get AI model.
+     *
+     * Returns the full entry for a modelId from ai.models.list. Media models carry aspect ratios,
+     * resolutions, durations, reference slots and limits under media. Prices are customer prices in
+     * EUR per unit. Unknown ids return AI_MODEL_NOT_FOUND with a recovery to ai.models.list.
+     *
+     * Operation `ai.models.get` (query, stable, contract v2).
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `AI_MODEL_NOT_FOUND`: No AI model has this id in the catalog. Recovery: `ai.models.list`.
+     *
+     * @example Describe the pro Seedance video model
+     * ```ts
+     * await moreflow.ai.modelsGet({
+     *   modelId: "dreamina-seedance-2-5-260628"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    modelsGet(input: AiContractMap["ai.models.get"]['input'], options?: RequestOptions): Promise<AiContractMap["ai.models.get"]['output']>;
+    /**
+     * List AI models.
+     *
+     * Returns model summaries only. Filter by modality, provider, lifecycle (active or preview) or
+     * role, which keeps only models the role may use. With a role, the result also names the model
+     * that role runs now (role.effectiveModelId) and whether a platform override or the code default
+     * chooses it. With a role, each item also carries fitWarnings: advisory reasons the model may suit
+     * the role poorly (always_reasons, slower, expensive), empty when it fits. Call ai.models.get with
+     * a modelId for capabilities and customer prices. Read-only.
+     *
+     * Operation `ai.models.list` (query, stable, contract v2).
+     * Cursor-paginated: `iterate("ai.models.list", input)` walks every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `INVALID_CURSOR`: The cursor is malformed, expired, or was issued for a different query.
+     *   Recovery: `ai.models.list`.
+     *
+     * @example List video models
+     * ```ts
+     * await moreflow.ai.modelsList({
+     *   modality: "video"
+     * });
+     * ```
+     *
+     * @example List models eligible for the studio video pro role
+     * ```ts
+     * await moreflow.ai.modelsList({
+     *   role: "studio.video.pro"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    modelsList(input?: AiContractMap["ai.models.list"]['input'], options?: RequestOptions): Promise<AiContractMap["ai.models.list"]['output']>;
+    /**
+     * Get AI usage limit check.
+     *
+     * Returns whether used euros have reached the allowance including top-ups, and the amounts in
+     * micro-euros. Omit period for the current allowance period. Requires account membership; call
+     * ai.credits.summary.get for the per-feature breakdown.
+     *
+     * Operation `ai.usage.limitCheck.get` (query, beta, contract v1).
+     *
+     * @example Check the current period
+     * ```ts
+     * await moreflow.ai.usageLimitCheckGet({});
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    usageLimitCheckGet(input?: AiContractMap["ai.usage.limitCheck.get"]['input'], options?: RequestOptions): Promise<AiContractMap["ai.usage.limitCheck.get"]['output']>;
+    /**
+     * Get AI usage summary.
+     *
+     * Returns request counts, success rate and token totals for the period, which defaults to the
+     * current calendar month. Requires account membership. For the included allowance and charged
+     * amounts per feature call ai.credits.summary.get.
+     *
+     * Operation `ai.usage.summary.get` (query, beta, contract v3).
+     *
+     * @example This month
+     * ```ts
+     * await moreflow.ai.usageSummaryGet({});
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    usageSummaryGet(input?: AiContractMap["ai.usage.summary.get"]['input'], options?: RequestOptions): Promise<AiContractMap["ai.usage.summary.get"]['output']>;
+}
+/** The flat, module-prefixed methods `MoreflowApiClient` exposes for this module. */
+export interface AiFlatMethods {
+    /**
+     * Get AI credits summary.
+     *
+     * Returns the euro usage of the allowance period, a per-feature breakdown with the included share,
+     * and a page of billable AI calls marked as included or charged. Page with recordsLimit (up to
+     * 100) and calls.nextCursor as cursor. capabilities.canTopUpAiUsage says whether the caller may
+     * top up AI usage in the moreflow web app; omit period for the current allowance period.
+     *
+     * Operation `ai.credits.summary.get` (query, beta, contract v2).
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
      * - `INVALID_CURSOR`: The cursor is malformed, expired, or was issued for a different query.
@@ -204,21 +320,12 @@ export interface AiModuleClient {
      * });
      * ```
      *
-     * @example October 2026 summary
-     * ```ts
-     * await moreflow.aiCreditsSummaryGet({
-     *   period: {
-     *     start: "2026-10-01T00:00:00Z",
-     *     end: "2026-11-01T00:00:00Z"
-     *   },
-     *   recordsLimit: 50
-     * });
-     * ```
-     *
      * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
      */
     aiCreditsSummaryGet(input?: AiContractMap["ai.credits.summary.get"]['input'], options?: RequestOptions): Promise<AiContractMap["ai.credits.summary.get"]['output']>;
     /**
+     * Get AI model.
+     *
      * Returns the full entry for a modelId from ai.models.list. Media models carry aspect ratios,
      * resolutions, durations, reference slots and limits under media. Prices are customer prices in
      * EUR per unit. Unknown ids return AI_MODEL_NOT_FOUND with a recovery to ai.models.list.
@@ -239,6 +346,8 @@ export interface AiModuleClient {
      */
     aiModelsGet(input: AiContractMap["ai.models.get"]['input'], options?: RequestOptions): Promise<AiContractMap["ai.models.get"]['output']>;
     /**
+     * List AI models.
+     *
      * Returns model summaries only. Filter by modality, provider, lifecycle (active or preview) or
      * role, which keeps only models the role may use. With a role, the result also names the model
      * that role runs now (role.effectiveModelId) and whether a platform override or the code default
@@ -271,12 +380,11 @@ export interface AiModuleClient {
      */
     aiModelsList(input?: AiContractMap["ai.models.list"]['input'], options?: RequestOptions): Promise<AiContractMap["ai.models.list"]['output']>;
     /**
-     * Usage Limit Check Get.
+     * Get AI usage limit check.
      *
-     * Returns whether the account has an AI usage limit, whether used euros have reached the allowance
-     * including top-ups, the amounts in micro-euros, and the auto-top-up outlook. Omit period for the
-     * current allowance period. Requires account membership; call ai.credits.summary.get for the
-     * per-feature breakdown.
+     * Returns whether used euros have reached the allowance including top-ups, and the amounts in
+     * micro-euros. Omit period for the current allowance period. Requires account membership; call
+     * ai.credits.summary.get for the per-feature breakdown.
      *
      * Operation `ai.usage.limitCheck.get` (query, beta, contract v1).
      *
@@ -285,43 +393,21 @@ export interface AiModuleClient {
      * await moreflow.aiUsageLimitCheckGet({});
      * ```
      *
-     * @example Check November 2026
-     * ```ts
-     * await moreflow.aiUsageLimitCheckGet({
-     *   period: {
-     *     start: "2026-11-01T00:00:00Z",
-     *     end: "2026-12-01T00:00:00Z"
-     *   }
-     * });
-     * ```
-     *
      * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
      */
     aiUsageLimitCheckGet(input?: AiContractMap["ai.usage.limitCheck.get"]['input'], options?: RequestOptions): Promise<AiContractMap["ai.usage.limitCheck.get"]['output']>;
     /**
-     * Usage Summary Get.
+     * Get AI usage summary.
      *
-     * Returns request counts, success rate, token totals, provider cost and euro charge, plus up to
-     * limit (max 500) raw usage records for the period, which defaults to the current calendar month.
-     * Requires account membership. For the included allowance and charged amounts per feature call
-     * ai.credits.summary.get.
+     * Returns request counts, success rate and token totals for the period, which defaults to the
+     * current calendar month. Requires account membership. For the included allowance and charged
+     * amounts per feature call ai.credits.summary.get.
      *
-     * Operation `ai.usage.summary.get` (query, beta, contract v1).
+     * Operation `ai.usage.summary.get` (query, beta, contract v3).
      *
      * @example This month
      * ```ts
      * await moreflow.aiUsageSummaryGet({});
-     * ```
-     *
-     * @example Last 200 calls in October 2026
-     * ```ts
-     * await moreflow.aiUsageSummaryGet({
-     *   period: {
-     *     start: "2026-10-01T00:00:00Z",
-     *     end: "2026-11-01T00:00:00Z"
-     *   },
-     *   limit: 200
-     * });
      * ```
      *
      * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.

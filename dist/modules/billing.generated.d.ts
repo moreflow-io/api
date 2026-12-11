@@ -25,32 +25,32 @@ export type BillingContractMap = {
             id: string;
             pricingPlanId: (string) | (null);
             tierSlug: (("base") | ("pro") | ("max") | ("enterprise")) | (null);
-            capabilities: Record<string, {
+            capabilities: Partial<Record<"power_dialer" | "chatbot_support_mode", {
                 allowed: boolean;
                 reason: (("plan_unresolved") | ("plan_inactive") | ("billing_onboarding_incomplete") | ("capability_not_included") | ("limit_reached") | ("ghost_only") | ("counter_unavailable")) | (null);
                 limit: (number) | (null);
                 current: (number) | (null);
                 remaining: (number) | (null);
-            }>;
-            usage: Record<string, {
+            }>>;
+            usage: Partial<Record<"email" | "sms" | "automation_runs" | "ai_usage" | "api_requests" | "users" | "chatbots" | "sending_domains" | "storage_bytes", {
                 allowed: boolean;
                 reason: (("plan_unresolved") | ("plan_inactive") | ("billing_onboarding_incomplete") | ("capability_not_included") | ("limit_reached") | ("ghost_only") | ("counter_unavailable")) | (null);
                 limit: (number) | (null);
                 current: (number) | (null);
                 remaining: (number) | (null);
-            }>;
-            doses: Record<string, {
+            }>>;
+            doses: Partial<Record<"creative_images" | "email_campaigns" | "email_campaign_recipients" | "power_dialer_sessions" | "power_dialer_calls_per_session" | "paywise_claims" | "ads_recommendation_applies" | "automation_scenarios" | "chatbot_rag_sources" | "flow_voice_minutes", {
                 allowed: boolean;
                 reason: (("plan_unresolved") | ("plan_inactive") | ("billing_onboarding_incomplete") | ("capability_not_included") | ("limit_reached") | ("ghost_only") | ("counter_unavailable")) | (null);
                 limit: (number) | (null);
                 current: (number) | (null);
                 remaining: (number) | (null);
-            }>;
-            features: Record<string, {
+            }>>;
+            features: Partial<Record<"client_portal" | "installments" | "dunning", {
                 available: boolean;
                 reason: (("plan") | ("plan_unresolved") | ("plan_inactive") | ("billing_onboarding_incomplete")) | (null);
                 upgradeTo: ("base") | ("pro") | ("max") | ("enterprise");
-            }>;
+            }>>;
         };
         error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
     };
@@ -145,7 +145,7 @@ export type BillingContractMap = {
             }>;
             daily: Array<{
                 date: string;
-                amounts: Record<string, number>;
+                amounts: Record<"calls" | "ai" | "video_generation" | "sms" | "seo" | "transcription" | "extra_emails" | "live_video" | "website_analytics", number>;
             }>;
             forecast: ({
                 currency: "EUR";
@@ -249,7 +249,6 @@ export type BillingContractMap = {
         output: {
             id: string;
             currency: "EUR";
-            billingModel: ("legacy") | ("wallet_v1");
             balanceMicroCents: number;
             creditMicroCents: number;
             topUpMicroCents: number;
@@ -277,12 +276,178 @@ export type BillingContractMap = {
 export type BillingOperationId = keyof BillingContractMap;
 export declare const billingOperationIds: readonly ["billing.aiAutonomyBudget.get", "billing.aiAutonomyBudget.update", "billing.entitlements.get", "billing.usage.activity.list", "billing.usage.breakdown.get", "billing.wallet.entries.list", "billing.wallet.get"];
 export declare const billingOperationMetadata: Readonly<Record<BillingOperationId, PublicApiOperationMetadata>>;
+/** `client.billing` and `createBillingClient()`: methods named without the `billing` prefix. */
 export interface BillingModuleClient {
     /**
-     * Billing Ai Autonomy Budget Get.
+     * Get billing AI autonomy budget.
      *
-     * Read the monthly autonomy budget for proactive Flow work, with month-to-date autonomous spend
-     * and remaining budget.
+     * Returns the monthly euro budget for proactive (autonomous) Flow work, whether one is configured,
+     * the allowed range and step, the current period's month-to-date autonomous spend and the
+     * remaining amount, plus canManage. Read-only; change it with billing.aiAutonomyBudget.update.
+     *
+     * Operation `billing.aiAutonomyBudget.get` (query, beta, contract v1).
+     *
+     * @example read autonomy budget
+     * ```ts
+     * await moreflow.billing.aiAutonomyBudgetGet({});
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    aiAutonomyBudgetGet(input?: BillingContractMap["billing.aiAutonomyBudget.get"]['input'], options?: RequestOptions): Promise<BillingContractMap["billing.aiAutonomyBudget.get"]['output']>;
+    /**
+     * Update billing AI autonomy budget.
+     *
+     * Sets the monthly EUR budget in cents that proactive Flow work may spend, within the limits
+     * billing.aiAutonomyBudget.get returns, or clears it with null. Only billing managers may change
+     * it; work the user starts directly is not capped by this budget.
+     *
+     * Operation `billing.aiAutonomyBudget.update` (mutation, beta, contract v2).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     *
+     * @example set monthly autonomy budget
+     * ```ts
+     * await moreflow.billing.aiAutonomyBudgetUpdate({
+     *   currency: "EUR",
+     *   budgetCents: 25000
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    aiAutonomyBudgetUpdate(input: BillingContractMap["billing.aiAutonomyBudget.update"]['input'], options?: RequestOptions): Promise<BillingContractMap["billing.aiAutonomyBudget.update"]['output']>;
+    /**
+     * Get billing entitlement.
+     *
+     * Returns capability, metered-usage and taste-model dose decisions. capabilities defaults to every
+     * capability key; usage, doses and features return {} unless their keys are listed in the input.
+     * Denials use the same reasons the enforcing mutations return as UPGRADE_REQUIRED, so a UI and an
+     * agent never disagree with the write path.
+     *
+     * Operation `billing.entitlements.get` (query, beta, contract v4).
+     *
+     * @example Can this account start a power dialer session and send another SMS?
+     * ```ts
+     * await moreflow.billing.entitlementsGet({
+     *   capabilities: [
+     *     "power_dialer"
+     *   ],
+     *   usage: [
+     *     "sms"
+     *   ]
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    entitlementsGet(input?: BillingContractMap["billing.entitlements.get"]['input'], options?: RequestOptions): Promise<BillingContractMap["billing.entitlements.get"]['output']>;
+    /**
+     * List billing usage activity.
+     *
+     * Returns one page of a billing period's wallet activity, newest first, selected by periodOffset
+     * (0 is the current period). Each charge says what it was for and who started it; top-ups and
+     * credits are included and many small AI uses are grouped into one row per day. Filter by
+     * category, feature or member.
+     *
+     * Operation `billing.usage.activity.list` (query, beta, contract v2).
+     * Cursor-paginated: `iterate("billing.usage.activity.list", input)` walks every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `USAGE_BREAKDOWN_UNAVAILABLE`: The usage activity read store is temporarily unavailable; retry
+     *   later. Recovery: `operations.discovery.get`.
+     * - `INVALID_CURSOR`: The cursor is malformed, expired, or was issued for a different query.
+     *   Recovery: `billing.usage.activity.list`.
+     *
+     * @example list usage activity
+     * ```ts
+     * await moreflow.billing.usageActivityList({
+     *   periodOffset: 0,
+     *   limit: 25
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    usageActivityList(input?: BillingContractMap["billing.usage.activity.list"]['input'], options?: RequestOptions): Promise<BillingContractMap["billing.usage.activity.list"]['output']>;
+    /**
+     * Get billing usage breakdown.
+     *
+     * Summarizes one billing period, selected by periodOffset (0 is the current period, in the account
+     * time zone): spend totals by category, a daily series, a period-end forecast, calls by
+     * destination and member, and AI, video and transcription usage by feature and trigger. Use
+     * billing.usage.activity.list for the individual entries.
+     *
+     * Operation `billing.usage.breakdown.get` (query, beta, contract v2).
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `USAGE_BREAKDOWN_UNAVAILABLE`: The usage breakdown read store is temporarily unavailable; retry
+     *   later. Recovery: `operations.discovery.get`.
+     *
+     * @example read current period usage breakdown
+     * ```ts
+     * await moreflow.billing.usageBreakdownGet({
+     *   periodOffset: 0
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    usageBreakdownGet(input?: BillingContractMap["billing.usage.breakdown.get"]['input'], options?: RequestOptions): Promise<BillingContractMap["billing.usage.breakdown.get"]['output']>;
+    /**
+     * List billing wallet entries.
+     *
+     * Returns one page of wallet ledger entries, newest first: monthly credits, top-ups, reservations,
+     * settlements and charges, each with its net amount and bucket. Use billing.usage.activity.list
+     * for spend explained by feature and member.
+     *
+     * Operation `billing.wallet.entries.list` (query, beta, contract v2).
+     * Cursor-paginated: `iterate("billing.wallet.entries.list", input)` walks every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `INVALID_CURSOR`: The cursor is malformed, expired, or was issued for a different query.
+     *   Recovery: `billing.wallet.entries.list`.
+     *
+     * @example list wallet ledger entries
+     * ```ts
+     * await moreflow.billing.walletEntriesList({
+     *   limit: 25
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    walletEntriesList(input?: BillingContractMap["billing.wallet.entries.list"]['input'], options?: RequestOptions): Promise<BillingContractMap["billing.wallet.entries.list"]['output']>;
+    /**
+     * Get billing wallet.
+     *
+     * Returns the account wallet: available balance, the monthly included credit, top-ups, the amount
+     * reserved for running work, and whether paid actions are currently blocked with the recovery step
+     * to unblock them. Read-only; list the ledger with billing.wallet.entries.list.
+     *
+     * Operation `billing.wallet.get` (query, beta, contract v2).
+     *
+     * @example read account wallet
+     * ```ts
+     * await moreflow.billing.walletGet({});
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    walletGet(input?: BillingContractMap["billing.wallet.get"]['input'], options?: RequestOptions): Promise<BillingContractMap["billing.wallet.get"]['output']>;
+}
+/** The flat, module-prefixed methods `MoreflowApiClient` exposes for this module. */
+export interface BillingFlatMethods {
+    /**
+     * Get billing AI autonomy budget.
+     *
+     * Returns the monthly euro budget for proactive (autonomous) Flow work, whether one is configured,
+     * the allowed range and step, the current period's month-to-date autonomous spend and the
+     * remaining amount, plus canManage. Read-only; change it with billing.aiAutonomyBudget.update.
      *
      * Operation `billing.aiAutonomyBudget.get` (query, beta, contract v1).
      *
@@ -295,14 +460,19 @@ export interface BillingModuleClient {
      */
     billingAiAutonomyBudgetGet(input?: BillingContractMap["billing.aiAutonomyBudget.get"]['input'], options?: RequestOptions): Promise<BillingContractMap["billing.aiAutonomyBudget.get"]['output']>;
     /**
-     * Billing Ai Autonomy Budget Update.
+     * Update billing AI autonomy budget.
      *
-     * Set or clear the monthly euro budget for autonomous Flow work. Only billing managers can change
-     * it.
+     * Sets the monthly EUR budget in cents that proactive Flow work may spend, within the limits
+     * billing.aiAutonomyBudget.get returns, or clears it with null. Only billing managers may change
+     * it; work the user starts directly is not capped by this budget.
      *
-     * Operation `billing.aiAutonomyBudget.update` (mutation, beta, contract v1).
+     * Operation `billing.aiAutonomyBudget.update` (mutation, beta, contract v2).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example set monthly autonomy budget
      * ```ts
@@ -316,12 +486,14 @@ export interface BillingModuleClient {
      */
     billingAiAutonomyBudgetUpdate(input: BillingContractMap["billing.aiAutonomyBudget.update"]['input'], options?: RequestOptions): Promise<BillingContractMap["billing.aiAutonomyBudget.update"]['output']>;
     /**
+     * Get billing entitlement.
+     *
      * Returns capability, metered-usage and taste-model dose decisions. capabilities defaults to every
      * capability key; usage, doses and features return {} unless their keys are listed in the input.
      * Denials use the same reasons the enforcing mutations return as UPGRADE_REQUIRED, so a UI and an
      * agent never disagree with the write path.
      *
-     * Operation `billing.entitlements.get` (query, beta, contract v2).
+     * Operation `billing.entitlements.get` (query, beta, contract v4).
      *
      * @example Can this account start a power dialer session and send another SMS?
      * ```ts
@@ -339,13 +511,14 @@ export interface BillingModuleClient {
      */
     billingEntitlementsGet(input?: BillingContractMap["billing.entitlements.get"]['input'], options?: RequestOptions): Promise<BillingContractMap["billing.entitlements.get"]['output']>;
     /**
-     * Usage Activity List.
+     * List billing usage activity.
      *
-     * List a billing period's wallet activity, newest first: each charge with what it was for and who
-     * started it, top-ups and credits, and many small AI uses as one row per day. Filter by category,
-     * feature or member.
+     * Returns one page of a billing period's wallet activity, newest first, selected by periodOffset
+     * (0 is the current period). Each charge says what it was for and who started it; top-ups and
+     * credits are included and many small AI uses are grouped into one row per day. Filter by
+     * category, feature or member.
      *
-     * Operation `billing.usage.activity.list` (query, beta, contract v1).
+     * Operation `billing.usage.activity.list` (query, beta, contract v2).
      * Cursor-paginated: `iterate("billing.usage.activity.list", input)` walks every page.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
@@ -366,13 +539,14 @@ export interface BillingModuleClient {
      */
     billingUsageActivityList(input?: BillingContractMap["billing.usage.activity.list"]['input'], options?: RequestOptions): Promise<BillingContractMap["billing.usage.activity.list"]['output']>;
     /**
-     * Usage Breakdown Get.
+     * Get billing usage breakdown.
      *
-     * Read where a billing period's wallet spend went: totals by category, a daily series, a forecast,
-     * calls by destination and member, and AI, video and transcription by feature and by who started
-     * it.
+     * Summarizes one billing period, selected by periodOffset (0 is the current period, in the account
+     * time zone): spend totals by category, a daily series, a period-end forecast, calls by
+     * destination and member, and AI, video and transcription usage by feature and trigger. Use
+     * billing.usage.activity.list for the individual entries.
      *
-     * Operation `billing.usage.breakdown.get` (query, beta, contract v1).
+     * Operation `billing.usage.breakdown.get` (query, beta, contract v2).
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
      * - `USAGE_BREAKDOWN_UNAVAILABLE`: The usage breakdown read store is temporarily unavailable; retry
@@ -389,12 +563,13 @@ export interface BillingModuleClient {
      */
     billingUsageBreakdownGet(input?: BillingContractMap["billing.usage.breakdown.get"]['input'], options?: RequestOptions): Promise<BillingContractMap["billing.usage.breakdown.get"]['output']>;
     /**
-     * Wallet Entries List.
+     * List billing wallet entries.
      *
-     * List the wallet ledger, newest first: every credit, top-up, reserved amount, settlement and
-     * charge with its net amount.
+     * Returns one page of wallet ledger entries, newest first: monthly credits, top-ups, reservations,
+     * settlements and charges, each with its net amount and bucket. Use billing.usage.activity.list
+     * for spend explained by feature and member.
      *
-     * Operation `billing.wallet.entries.list` (query, beta, contract v1).
+     * Operation `billing.wallet.entries.list` (query, beta, contract v2).
      * Cursor-paginated: `iterate("billing.wallet.entries.list", input)` walks every page.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
@@ -412,12 +587,13 @@ export interface BillingModuleClient {
      */
     billingWalletEntriesList(input?: BillingContractMap["billing.wallet.entries.list"]['input'], options?: RequestOptions): Promise<BillingContractMap["billing.wallet.entries.list"]['output']>;
     /**
-     * Billing Wallet Get.
+     * Get billing wallet.
      *
-     * Read the account wallet: balance, monthly credit, top-ups, reserved amount, and whether paid
-     * actions are blocked and how to fix it.
+     * Returns the account wallet: available balance, the monthly included credit, top-ups, the amount
+     * reserved for running work, and whether paid actions are currently blocked with the recovery step
+     * to unblock them. Read-only; list the ledger with billing.wallet.entries.list.
      *
-     * Operation `billing.wallet.get` (query, beta, contract v1).
+     * Operation `billing.wallet.get` (query, beta, contract v2).
      *
      * @example read account wallet
      * ```ts

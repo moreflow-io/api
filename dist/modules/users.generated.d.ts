@@ -12,7 +12,6 @@ export type UsersContractMap = {
             firstName: string;
             lastName: string;
             role: ("admin") | ("sales") | ("billing");
-            invitationToken?: string | undefined;
         } & {
             confirm?: true | undefined;
         };
@@ -38,7 +37,6 @@ export type UsersContractMap = {
                         firstName: string;
                         lastName: string;
                         role: ("admin") | ("sales") | ("billing");
-                        invitationToken: (string) | (null);
                     };
                     description: string;
                 };
@@ -278,8 +276,398 @@ export type UsersContractMap = {
 export type UsersOperationId = keyof UsersContractMap;
 export declare const usersOperationIds: readonly ["users.current.get", "users.invites.create", "users.invites.list", "users.invites.revoke", "users.invites.send", "users.memberships.batchGet", "users.memberships.capabilities.get", "users.memberships.delete", "users.memberships.disable", "users.memberships.enable", "users.memberships.get", "users.memberships.list", "users.memberships.ownedRecords.get", "users.memberships.role.update"];
 export declare const usersOperationMetadata: Readonly<Record<UsersOperationId, PublicApiOperationMetadata>>;
+/** `client.users` and `createUsersClient()`: methods named without the `users` prefix. */
 export interface UsersModuleClient {
     /**
+     * Get users current.
+     *
+     * Returns the authenticated user's own membership record for the given account (or the tenant
+     * account when accountId is omitted) together with the capabilities their role grants. Fails with
+     * NOT_FOUND when the caller has no membership in this account. Use it to decide which actions the
+     * UI or an agent may offer.
+     *
+     * Operation `users.current.get` (query, stable, contract v1).
+     *
+     * @example Who am I in this account
+     * ```ts
+     * await moreflow.users.currentGet({});
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    currentGet(input?: UsersContractMap["users.current.get"]['input'], options?: RequestOptions): Promise<UsersContractMap["users.current.get"]['output']>;
+    /**
+     * Create users invite.
+     *
+     * Creates a pending team invitation and sends an invitation email. Requires owner or admin role.
+     *
+     * Operation `users.invites.create` (mutation, beta, contract v3).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `CONFLICT`: A user with this email already exists or is a partner collaborator. Recovery:
+     *   `operations.discovery.get`.
+     * - `PROVIDER_ERROR`: The email delivery provider failed to enqueue the invitation email. Recovery:
+     *   `operations.discovery.get`.
+     *
+     * @example Invite a sales team member
+     * ```ts
+     * await moreflow.users.invitesCreate({
+     *   email: "alex@example.com",
+     *   firstName: "Alex",
+     *   lastName: "Miller",
+     *   role: "sales"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    invitesCreate(input: UsersContractMap["users.invites.create"]['input'], options?: RequestOptions): Promise<UsersContractMap["users.invites.create"]['output']>;
+    /**
+     * List users invites.
+     *
+     * Returns the invitations that have been sent for the account but not yet accepted, as account
+     * user records with status pending. Uses the tenant account. Requires membership in the account.
+     *
+     * Operation `users.invites.list` (query, beta, contract v2).
+     * Cursor-paginated: `iterate("users.invites.list", input)` walks every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `INVALID_CURSOR`: The cursor is malformed, expired, or was issued for a different query.
+     *   Recovery: `users.invites.list`.
+     *
+     * @example Show open invitations
+     * ```ts
+     * await moreflow.users.invitesList({});
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    invitesList(input?: UsersContractMap["users.invites.list"]['input'], options?: RequestOptions): Promise<UsersContractMap["users.invites.list"]['output']>;
+    /**
+     * Revoke users invite.
+     *
+     * Revokes a pending team invitation so its link can no longer be accepted and releases its
+     * reserved seat. Requires owner or admin role.
+     *
+     * Operation `users.invites.revoke` (mutation, beta, contract v2).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `CONFLICT`: The invitation is no longer pending, changed concurrently, or belongs to a partner
+     *   collaborator. Recovery: `operations.discovery.get`.
+     *
+     * @example Revoke invitation
+     * ```ts
+     * await moreflow.users.invitesRevoke({
+     *   memberId: "b7d2f6a1-4e8c-4a3b-9f5d-6c1e2a7b8d90"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    invitesRevoke(input: UsersContractMap["users.invites.revoke"]['input'], options?: RequestOptions): Promise<UsersContractMap["users.invites.revoke"]['output']>;
+    /**
+     * Send users invite.
+     *
+     * Mints a fresh invitation token and resends the invitation email. Previous links stop working.
+     * Requires owner or admin role.
+     *
+     * Operation `users.invites.send` (mutation, beta, contract v2).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `CONFLICT`: The target invitation is not pending or belongs to a partner collaborator. Recovery:
+     *   `operations.discovery.get`.
+     * - `PROVIDER_ERROR`: The email delivery provider failed to enqueue the invitation email. Recovery:
+     *   `operations.discovery.get`.
+     *
+     * @example Resend invitation
+     * ```ts
+     * await moreflow.users.invitesSend({
+     *   memberId: "b7d2f6a1-4e8c-4a3b-9f5d-6c1e2a7b8d90"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    invitesSend(input: UsersContractMap["users.invites.send"]['input'], options?: RequestOptions): Promise<UsersContractMap["users.invites.send"]['output']>;
+    /**
+     * Batch get users memberships.
+     *
+     * Returns the membership records of the given user ids within the account; records follow the
+     * request order, including repeated ids. Ids with no membership in the account (for example former
+     * members referenced by historical records) are left out of items and listed once each in
+     * missingUserIds, so one unknown id never fails the read. Requires membership in the account.
+     *
+     * Operation `users.memberships.batchGet` (query, stable, contract v1).
+     *
+     * @example Resolve the assignees of a deal list
+     * ```ts
+     * await moreflow.users.membershipsBatchGet({
+     *   userIds: [
+     *     "4f6a8c2e-1d3b-4e7f-9a0c-8b5d6e7f1a29",
+     *     "a9c1e3b5-7d2f-4a6c-8e0b-3f5d7a9c1e64"
+     *   ]
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    membershipsBatchGet(input: UsersContractMap["users.memberships.batchGet"]['input'], options?: RequestOptions): Promise<UsersContractMap["users.memberships.batchGet"]['output']>;
+    /**
+     * Get users memberships capabilities.
+     *
+     * Returns whether the caller may invite members, manage the team, transfer ownership and see last
+     * activity, the team permission keys each role grants (rolePermissions), and the effect of every
+     * role change (roleChanges: downgrade, lostPermissions, toRolePermissions) for the role-change
+     * confirmation.
+     *
+     * Operation `users.memberships.capabilities.get` (query, stable, contract v1).
+     *
+     * @example Team capabilities
+     * ```ts
+     * await moreflow.users.membershipsCapabilitiesGet({});
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    membershipsCapabilitiesGet(input?: UsersContractMap["users.memberships.capabilities.get"]['input'], options?: RequestOptions): Promise<UsersContractMap["users.memberships.capabilities.get"]['output']>;
+    /**
+     * Delete users membership.
+     *
+     * Permanently removes a team member from the account and optionally hands over owned clients,
+     * deals, and follow-ups. Requires owner or admin role.
+     *
+     * Operation `users.memberships.delete` (mutation, beta, contract v2).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `CONFLICT`: The target user is a partner collaborator managed through collaborations. Recovery:
+     *   `operations.discovery.get`.
+     * - `HANDOVER_SUCCESSOR_INVALID`: The chosen handover successor is not an active member of this
+     *   account. Recovery: `operations.discovery.get`.
+     * - `MEMBER_HAS_OWNED_RECORDS`: The member owns clients, deals, or follow-ups and requires a
+     *   handover choice. Recovery: `operations.discovery.get`.
+     *
+     * @example Remove team member
+     * ```ts
+     * await moreflow.users.membershipsDelete({
+     *   memberId: "b7d2f6a1-4e8c-4a3b-9f5d-6c1e2a7b8d90"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    membershipsDelete(input: UsersContractMap["users.memberships.delete"]['input'], options?: RequestOptions): Promise<UsersContractMap["users.memberships.delete"]['output']>;
+    /**
+     * Disable users membership.
+     *
+     * Disables a team member, releases their seat, optionally hands over owned records, and revokes
+     * active sessions. Requires owner or admin role.
+     *
+     * Operation `users.memberships.disable` (mutation, beta, contract v2).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `CONFLICT`: The target user is a partner collaborator managed through collaborations. Recovery:
+     *   `operations.discovery.get`.
+     * - `HANDOVER_SUCCESSOR_INVALID`: The chosen handover successor is not an active member of this
+     *   account. Recovery: `operations.discovery.get`.
+     * - `MEMBER_HAS_OWNED_RECORDS`: The member owns clients, deals, or follow-ups and requires a
+     *   handover choice. Recovery: `operations.discovery.get`.
+     * - `PROVIDER_ERROR`: The auth provider failed to ban or revoke the member sessions. Recovery:
+     *   `operations.discovery.get`.
+     *
+     * @example Disable team member
+     * ```ts
+     * await moreflow.users.membershipsDisable({
+     *   memberId: "b7d2f6a1-4e8c-4a3b-9f5d-6c1e2a7b8d90"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    membershipsDisable(input: UsersContractMap["users.memberships.disable"]['input'], options?: RequestOptions): Promise<UsersContractMap["users.memberships.disable"]['output']>;
+    /**
+     * Enable users membership.
+     *
+     * Reactivates a disabled team member, reserves a seat, and lifts the auth ban. Requires owner or
+     * admin role.
+     *
+     * Operation `users.memberships.enable` (mutation, beta, contract v2).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `CONFLICT`: The target user is a partner collaborator managed through collaborations. Recovery:
+     *   `operations.discovery.get`.
+     * - `PROVIDER_ERROR`: The auth provider failed to lift the member auth ban. Recovery:
+     *   `operations.discovery.get`.
+     *
+     * @example Re-enable team member
+     * ```ts
+     * await moreflow.users.membershipsEnable({
+     *   memberId: "b7d2f6a1-4e8c-4a3b-9f5d-6c1e2a7b8d90"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    membershipsEnable(input: UsersContractMap["users.memberships.enable"]['input'], options?: RequestOptions): Promise<UsersContractMap["users.memberships.enable"]['output']>;
+    /**
+     * Get users membership.
+     *
+     * Returns the account membership record of one user (name, e-mail, role, status, avatar) with
+     * per-user capabilities, plus the role-level capabilities of that member. Fails with NOT_FOUND
+     * when the user has no membership in this account. Requires membership in the account.
+     *
+     * Operation `users.memberships.get` (query, stable, contract v1).
+     *
+     * @example Read a colleague's membership
+     * ```ts
+     * await moreflow.users.membershipsGet({
+     *   userId: "4f6a8c2e-1d3b-4e7f-9a0c-8b5d6e7f1a29"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    membershipsGet(input: UsersContractMap["users.memberships.get"]['input'], options?: RequestOptions): Promise<UsersContractMap["users.memberships.get"]['output']>;
+    /**
+     * List users memberships.
+     *
+     * Returns team members for an account. User lastActiveAt is derived from the latest explicit
+     * presence heartbeat across team, client, and note locations and is retained for up to 24 hours.
+     * User livePresence is derived only from explicit team presence heartbeats and expires after
+     * activeWindowMs.
+     *
+     * Operation `users.memberships.list` (query, stable, contract v1).
+     * Cursor-paginated: `iterate("users.memberships.list", input)` walks every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `INVALID_CURSOR`: The membership cursor is malformed or expired. Recovery:
+     *   `users.memberships.list`.
+     *
+     * @example List the first page of account members
+     * ```ts
+     * await moreflow.users.membershipsList({
+     *   limit: 25
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    membershipsList(input?: UsersContractMap["users.memberships.list"]['input'], options?: RequestOptions): Promise<UsersContractMap["users.memberships.list"]['output']>;
+    /**
+     * Get users memberships owned record.
+     *
+     * Returns how many owned clients, open deals and open follow-ups would move if the member were
+     * removed or deactivated with a handover. Requires owner or admin rights.
+     *
+     * Operation `users.memberships.ownedRecords.get` (query, beta, contract v2).
+     *
+     * @example Count owned records for a member
+     * ```ts
+     * await moreflow.users.membershipsOwnedRecordsGet({
+     *   memberId: "b7d2f6a1-4e8c-4a3b-9f5d-6c1e2a7b8d90"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    membershipsOwnedRecordsGet(input: UsersContractMap["users.memberships.ownedRecords.get"]['input'], options?: RequestOptions): Promise<UsersContractMap["users.memberships.ownedRecords.get"]['output']>;
+    /**
+     * Update users memberships role.
+     *
+     * Updates a team member role to admin, sales, or billing. Requires owner or admin role.
+     *
+     * Operation `users.memberships.role.update` (mutation, beta, contract v2).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `CONFLICT`: The target user is a partner collaborator managed through collaborations. Recovery:
+     *   `operations.discovery.get`.
+     *
+     * @example Promote member to admin
+     * ```ts
+     * await moreflow.users.membershipsRoleUpdate({
+     *   memberId: "b7d2f6a1-4e8c-4a3b-9f5d-6c1e2a7b8d90",
+     *   newRole: "admin"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    membershipsRoleUpdate(input: UsersContractMap["users.memberships.role.update"]['input'], options?: RequestOptions): Promise<UsersContractMap["users.memberships.role.update"]['output']>;
+}
+/** The flat, module-prefixed methods `MoreflowApiClient` exposes for this module. */
+export interface UsersFlatMethods {
+    /**
+     * Get users current.
+     *
      * Returns the authenticated user's own membership record for the given account (or the tenant
      * account when accountId is omitted) together with the capabilities their role grants. Fails with
      * NOT_FOUND when the caller has no membership in this account. Use it to decide which actions the
@@ -296,19 +684,23 @@ export interface UsersModuleClient {
      */
     usersCurrentGet(input?: UsersContractMap["users.current.get"]['input'], options?: RequestOptions): Promise<UsersContractMap["users.current.get"]['output']>;
     /**
-     * Users Invites Create.
+     * Create users invite.
      *
      * Creates a pending team invitation and sends an invitation email. Requires owner or admin role.
      *
-     * Operation `users.invites.create` (mutation, beta, contract v1).
+     * Operation `users.invites.create` (mutation, beta, contract v3).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: A user with this email already exists or is a partner collaborator. Recovery:
      *   `operations.discovery.get`.
      * - `PROVIDER_ERROR`: The email delivery provider failed to enqueue the invitation email. Recovery:
@@ -328,12 +720,12 @@ export interface UsersModuleClient {
      */
     usersInvitesCreate(input: UsersContractMap["users.invites.create"]['input'], options?: RequestOptions): Promise<UsersContractMap["users.invites.create"]['output']>;
     /**
-     * Users Invites List.
+     * List users invites.
      *
      * Returns the invitations that have been sent for the account but not yet accepted, as account
      * user records with status pending. Uses the tenant account. Requires membership in the account.
      *
-     * Operation `users.invites.list` (query, beta, contract v1).
+     * Operation `users.invites.list` (query, beta, contract v2).
      * Cursor-paginated: `iterate("users.invites.list", input)` walks every page.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
@@ -349,20 +741,24 @@ export interface UsersModuleClient {
      */
     usersInvitesList(input?: UsersContractMap["users.invites.list"]['input'], options?: RequestOptions): Promise<UsersContractMap["users.invites.list"]['output']>;
     /**
-     * Users Invites Revoke.
+     * Revoke users invite.
      *
      * Revokes a pending team invitation so its link can no longer be accepted and releases its
      * reserved seat. Requires owner or admin role.
      *
-     * Operation `users.invites.revoke` (mutation, beta, contract v1).
+     * Operation `users.invites.revoke` (mutation, beta, contract v2).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: The invitation is no longer pending, changed concurrently, or belongs to a partner
      *   collaborator. Recovery: `operations.discovery.get`.
      *
@@ -377,20 +773,24 @@ export interface UsersModuleClient {
      */
     usersInvitesRevoke(input: UsersContractMap["users.invites.revoke"]['input'], options?: RequestOptions): Promise<UsersContractMap["users.invites.revoke"]['output']>;
     /**
-     * Users Invites Send.
+     * Send users invite.
      *
      * Mints a fresh invitation token and resends the invitation email. Previous links stop working.
      * Requires owner or admin role.
      *
-     * Operation `users.invites.send` (mutation, beta, contract v1).
+     * Operation `users.invites.send` (mutation, beta, contract v2).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: The target invitation is not pending or belongs to a partner collaborator. Recovery:
      *   `operations.discovery.get`.
      * - `PROVIDER_ERROR`: The email delivery provider failed to enqueue the invitation email. Recovery:
@@ -407,6 +807,8 @@ export interface UsersModuleClient {
      */
     usersInvitesSend(input: UsersContractMap["users.invites.send"]['input'], options?: RequestOptions): Promise<UsersContractMap["users.invites.send"]['output']>;
     /**
+     * Batch get users memberships.
+     *
      * Returns the membership records of the given user ids within the account; records follow the
      * request order, including repeated ids. Ids with no membership in the account (for example former
      * members referenced by historical records) are left out of items and listed once each in
@@ -428,6 +830,8 @@ export interface UsersModuleClient {
      */
     usersMembershipsBatchGet(input: UsersContractMap["users.memberships.batchGet"]['input'], options?: RequestOptions): Promise<UsersContractMap["users.memberships.batchGet"]['output']>;
     /**
+     * Get users memberships capabilities.
+     *
      * Returns whether the caller may invite members, manage the team, transfer ownership and see last
      * activity, the team permission keys each role grants (rolePermissions), and the effect of every
      * role change (roleChanges: downgrade, lostPermissions, toRolePermissions) for the role-change
@@ -444,20 +848,24 @@ export interface UsersModuleClient {
      */
     usersMembershipsCapabilitiesGet(input?: UsersContractMap["users.memberships.capabilities.get"]['input'], options?: RequestOptions): Promise<UsersContractMap["users.memberships.capabilities.get"]['output']>;
     /**
-     * Users Memberships Delete.
+     * Delete users membership.
      *
      * Permanently removes a team member from the account and optionally hands over owned clients,
      * deals, and follow-ups. Requires owner or admin role.
      *
-     * Operation `users.memberships.delete` (mutation, beta, contract v1).
+     * Operation `users.memberships.delete` (mutation, beta, contract v2).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: The target user is a partner collaborator managed through collaborations. Recovery:
      *   `operations.discovery.get`.
      * - `HANDOVER_SUCCESSOR_INVALID`: The chosen handover successor is not an active member of this
@@ -476,20 +884,24 @@ export interface UsersModuleClient {
      */
     usersMembershipsDelete(input: UsersContractMap["users.memberships.delete"]['input'], options?: RequestOptions): Promise<UsersContractMap["users.memberships.delete"]['output']>;
     /**
-     * Users Memberships Disable.
+     * Disable users membership.
      *
      * Disables a team member, releases their seat, optionally hands over owned records, and revokes
      * active sessions. Requires owner or admin role.
      *
-     * Operation `users.memberships.disable` (mutation, beta, contract v1).
+     * Operation `users.memberships.disable` (mutation, beta, contract v2).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: The target user is a partner collaborator managed through collaborations. Recovery:
      *   `operations.discovery.get`.
      * - `HANDOVER_SUCCESSOR_INVALID`: The chosen handover successor is not an active member of this
@@ -510,20 +922,24 @@ export interface UsersModuleClient {
      */
     usersMembershipsDisable(input: UsersContractMap["users.memberships.disable"]['input'], options?: RequestOptions): Promise<UsersContractMap["users.memberships.disable"]['output']>;
     /**
-     * Users Memberships Enable.
+     * Enable users membership.
      *
      * Reactivates a disabled team member, reserves a seat, and lifts the auth ban. Requires owner or
      * admin role.
      *
-     * Operation `users.memberships.enable` (mutation, beta, contract v1).
+     * Operation `users.memberships.enable` (mutation, beta, contract v2).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: The target user is a partner collaborator managed through collaborations. Recovery:
      *   `operations.discovery.get`.
      * - `PROVIDER_ERROR`: The auth provider failed to lift the member auth ban. Recovery:
@@ -540,6 +956,8 @@ export interface UsersModuleClient {
      */
     usersMembershipsEnable(input: UsersContractMap["users.memberships.enable"]['input'], options?: RequestOptions): Promise<UsersContractMap["users.memberships.enable"]['output']>;
     /**
+     * Get users membership.
+     *
      * Returns the account membership record of one user (name, e-mail, role, status, avatar) with
      * per-user capabilities, plus the role-level capabilities of that member. Fails with NOT_FOUND
      * when the user has no membership in this account. Requires membership in the account.
@@ -557,6 +975,8 @@ export interface UsersModuleClient {
      */
     usersMembershipsGet(input: UsersContractMap["users.memberships.get"]['input'], options?: RequestOptions): Promise<UsersContractMap["users.memberships.get"]['output']>;
     /**
+     * List users memberships.
+     *
      * Returns team members for an account. User lastActiveAt is derived from the latest explicit
      * presence heartbeat across team, client, and note locations and is retained for up to 24 hours.
      * User livePresence is derived only from explicit team presence heartbeats and expires after
@@ -580,10 +1000,12 @@ export interface UsersModuleClient {
      */
     usersMembershipsList(input?: UsersContractMap["users.memberships.list"]['input'], options?: RequestOptions): Promise<UsersContractMap["users.memberships.list"]['output']>;
     /**
+     * Get users memberships owned record.
+     *
      * Returns how many owned clients, open deals and open follow-ups would move if the member were
      * removed or deactivated with a handover. Requires owner or admin rights.
      *
-     * Operation `users.memberships.ownedRecords.get` (query, beta, contract v1).
+     * Operation `users.memberships.ownedRecords.get` (query, beta, contract v2).
      *
      * @example Count owned records for a member
      * ```ts
@@ -596,19 +1018,23 @@ export interface UsersModuleClient {
      */
     usersMembershipsOwnedRecordsGet(input: UsersContractMap["users.memberships.ownedRecords.get"]['input'], options?: RequestOptions): Promise<UsersContractMap["users.memberships.ownedRecords.get"]['output']>;
     /**
-     * Memberships Role Update.
+     * Update users memberships role.
      *
      * Updates a team member role to admin, sales, or billing. Requires owner or admin role.
      *
-     * Operation `users.memberships.role.update` (mutation, beta, contract v1).
+     * Operation `users.memberships.role.update` (mutation, beta, contract v2).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: The target user is a partner collaborator managed through collaborations. Recovery:
      *   `operations.discovery.get`.
      *

@@ -18,8 +18,6 @@ export type DunningContractMap = {
         input: {
             clientId: ApiClientId;
             customerType: (("consumer") | ("business")) | (null);
-        } & {
-            confirm?: true | undefined;
         };
         output: {
             id: string;
@@ -67,8 +65,6 @@ export type DunningContractMap = {
                     interestEnabled?: boolean | undefined;
                 }> | undefined;
             };
-        } & {
-            confirm?: true | undefined;
         };
         output: {
             id: string;
@@ -94,14 +90,105 @@ export type DunningContractMap = {
 export type DunningOperationId = keyof DunningContractMap;
 export declare const dunningOperationIds: readonly ["dunning.clientCustomerType.get", "dunning.clientCustomerType.update", "dunning.settings.get", "dunning.settings.update"];
 export declare const dunningOperationMetadata: Readonly<Record<DunningOperationId, PublicApiOperationMetadata>>;
+/** `client.dunning` and `createDunningClient()`: methods named without the `dunning` prefix. */
 export interface DunningModuleClient {
     /**
-     * Dunning Client Customer Type Get.
+     * Get dunning client customer type.
      *
      * Returns whether a client has an explicit consumer/business override and the effective customer
      * type applied by dunning and Paywise.
      *
-     * Operation `dunning.clientCustomerType.get` (query, beta, contract v1).
+     * Operation `dunning.clientCustomerType.get` (query, beta, contract v2).
+     *
+     * @example example
+     * ```ts
+     * await moreflow.dunning.clientCustomerTypeGet({
+     *   clientId: "52000000-0000-4000-8000-000000000001"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    clientCustomerTypeGet(input: DunningContractMap["dunning.clientCustomerType.get"]['input'], options?: RequestOptions): Promise<DunningContractMap["dunning.clientCustomerType.get"]['output']>;
+    /**
+     * Update dunning client customer type.
+     *
+     * Sets whether dunning treats a client as a consumer or business, or clears the override when
+     * customerType is null.
+     *
+     * Operation `dunning.clientCustomerType.update` (mutation, beta, contract v2).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     *
+     * @example example
+     * ```ts
+     * await moreflow.dunning.clientCustomerTypeUpdate({
+     *   clientId: "52000000-0000-4000-8000-000000000001",
+     *   customerType: "business"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    clientCustomerTypeUpdate(input: DunningContractMap["dunning.clientCustomerType.update"]['input'], options?: RequestOptions): Promise<DunningContractMap["dunning.clientCustomerType.update"]['output']>;
+    /**
+     * Get dunning settings.
+     *
+     * Returns the configured dunning settings for the account, per-client consumer/business overrides,
+     * and whether the caller can manage them.
+     *
+     * Operation `dunning.settings.get` (query, beta, contract v1).
+     *
+     * @example example
+     * ```ts
+     * await moreflow.dunning.settingsGet({});
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    settingsGet(input?: DunningContractMap["dunning.settings.get"]['input'], options?: RequestOptions): Promise<DunningContractMap["dunning.settings.get"]['output']>;
+    /**
+     * Update dunning settings.
+     *
+     * Replaces the account dunning configuration. Levels must have strictly increasing delays, and
+     * enabling default interest requires baseRatePercent.
+     *
+     * Operation `dunning.settings.update` (mutation, beta, contract v2).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     *
+     * @example example
+     * ```ts
+     * await moreflow.dunning.settingsUpdate({
+     *   settings: {
+     *     enabled: false,
+     *     businessFlatCompensation: false,
+     *     levels: []
+     *   }
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    settingsUpdate(input: DunningContractMap["dunning.settings.update"]['input'], options?: RequestOptions): Promise<DunningContractMap["dunning.settings.update"]['output']>;
+}
+/** The flat, module-prefixed methods `MoreflowApiClient` exposes for this module. */
+export interface DunningFlatMethods {
+    /**
+     * Get dunning client customer type.
+     *
+     * Returns whether a client has an explicit consumer/business override and the effective customer
+     * type applied by dunning and Paywise.
+     *
+     * Operation `dunning.clientCustomerType.get` (query, beta, contract v2).
      *
      * @example example
      * ```ts
@@ -114,16 +201,18 @@ export interface DunningModuleClient {
      */
     dunningClientCustomerTypeGet(input: DunningContractMap["dunning.clientCustomerType.get"]['input'], options?: RequestOptions): Promise<DunningContractMap["dunning.clientCustomerType.get"]['output']>;
     /**
-     * Dunning Client Customer Type Update.
+     * Update dunning client customer type.
      *
      * Sets whether dunning treats a client as a consumer or business, or clears the override when
      * customerType is null.
      *
-     * Operation `dunning.clientCustomerType.update` (mutation, beta, contract v1).
+     * Operation `dunning.clientCustomerType.update` (mutation, beta, contract v2).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
-     * Set `confirm: true` only after explicit user confirmation when a prior call returned
-     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example example
      * ```ts
@@ -137,7 +226,7 @@ export interface DunningModuleClient {
      */
     dunningClientCustomerTypeUpdate(input: DunningContractMap["dunning.clientCustomerType.update"]['input'], options?: RequestOptions): Promise<DunningContractMap["dunning.clientCustomerType.update"]['output']>;
     /**
-     * Dunning Settings Get.
+     * Get dunning settings.
      *
      * Returns the configured dunning settings for the account, per-client consumer/business overrides,
      * and whether the caller can manage them.
@@ -153,16 +242,18 @@ export interface DunningModuleClient {
      */
     dunningSettingsGet(input?: DunningContractMap["dunning.settings.get"]['input'], options?: RequestOptions): Promise<DunningContractMap["dunning.settings.get"]['output']>;
     /**
-     * Dunning Settings Update.
+     * Update dunning settings.
      *
      * Replaces the account dunning configuration. Levels must have strictly increasing delays, and
      * enabling default interest requires baseRatePercent.
      *
-     * Operation `dunning.settings.update` (mutation, beta, contract v1).
+     * Operation `dunning.settings.update` (mutation, beta, contract v2).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
-     * Set `confirm: true` only after explicit user confirmation when a prior call returned
-     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example example
      * ```ts

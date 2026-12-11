@@ -1,6 +1,6 @@
 {
   "name": "@moreflow/api",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "description": "Generated, typed ESM client for the Moreflow public operations API.",
   "license": "MIT",
   "repository": {
@@ -36,6 +36,162 @@
     "*": {
       "transport": [
         "./dist/transport.d.ts"
+      ],
+      "account": [
+        "./dist/entries/account.d.ts"
+      ],
+      "activities": [
+        "./dist/entries/activities.d.ts"
+      ],
+      "agent": [
+        "./dist/entries/agent.d.ts"
+      ],
+      "ai": [
+        "./dist/entries/ai.d.ts"
+      ],
+      "analytics": [
+        "./dist/entries/analytics.d.ts"
+      ],
+      "attention": [
+        "./dist/entries/attention.d.ts"
+      ],
+      "automations": [
+        "./dist/entries/automations.d.ts"
+      ],
+      "billing": [
+        "./dist/entries/billing.d.ts"
+      ],
+      "chatbots": [
+        "./dist/entries/chatbots.d.ts"
+      ],
+      "clients": [
+        "./dist/entries/clients.d.ts"
+      ],
+      "communications": [
+        "./dist/entries/communications.d.ts"
+      ],
+      "contracts": [
+        "./dist/entries/contracts.d.ts"
+      ],
+      "conversions": [
+        "./dist/entries/conversions.d.ts"
+      ],
+      "crm": [
+        "./dist/entries/crm.d.ts"
+      ],
+      "deals": [
+        "./dist/entries/deals.d.ts"
+      ],
+      "domains": [
+        "./dist/entries/domains.d.ts"
+      ],
+      "dunning": [
+        "./dist/entries/dunning.d.ts"
+      ],
+      "email": [
+        "./dist/entries/email.d.ts"
+      ],
+      "email-campaigns": [
+        "./dist/entries/email-campaigns.d.ts"
+      ],
+      "files": [
+        "./dist/entries/files.d.ts"
+      ],
+      "flow": [
+        "./dist/entries/flow.d.ts"
+      ],
+      "forms": [
+        "./dist/entries/forms.d.ts"
+      ],
+      "installments": [
+        "./dist/entries/installments.d.ts"
+      ],
+      "integrations": [
+        "./dist/entries/integrations.d.ts"
+      ],
+      "invoices": [
+        "./dist/entries/invoices.d.ts"
+      ],
+      "marketing": [
+        "./dist/entries/marketing.d.ts"
+      ],
+      "media": [
+        "./dist/entries/media.d.ts"
+      ],
+      "meetings": [
+        "./dist/entries/meetings.d.ts"
+      ],
+      "notifications": [
+        "./dist/entries/notifications.d.ts"
+      ],
+      "offers": [
+        "./dist/entries/offers.d.ts"
+      ],
+      "onboarding": [
+        "./dist/entries/onboarding.d.ts"
+      ],
+      "operations": [
+        "./dist/entries/operations.d.ts"
+      ],
+      "outreach": [
+        "./dist/entries/outreach.d.ts"
+      ],
+      "partners": [
+        "./dist/entries/partners.d.ts"
+      ],
+      "payments": [
+        "./dist/entries/payments.d.ts"
+      ],
+      "paywise": [
+        "./dist/entries/paywise.d.ts"
+      ],
+      "phone": [
+        "./dist/entries/phone.d.ts"
+      ],
+      "power-dialer": [
+        "./dist/entries/power-dialer.d.ts"
+      ],
+      "products": [
+        "./dist/entries/products.d.ts"
+      ],
+      "public": [
+        "./dist/entries/public.d.ts"
+      ],
+      "repositories": [
+        "./dist/entries/repositories.d.ts"
+      ],
+      "research": [
+        "./dist/entries/research.d.ts"
+      ],
+      "sandbox": [
+        "./dist/entries/sandbox.d.ts"
+      ],
+      "search": [
+        "./dist/entries/search.d.ts"
+      ],
+      "setup-wizard": [
+        "./dist/entries/setup-wizard.d.ts"
+      ],
+      "sites": [
+        "./dist/entries/sites.d.ts"
+      ],
+      "storage": [
+        "./dist/entries/storage.d.ts"
+      ],
+      "studio": [
+        "./dist/entries/studio.d.ts"
+      ],
+      "support": [
+        "./dist/entries/support.d.ts"
+      ],
+      "users": [
+        "./dist/entries/users.d.ts"
+      ],
+      "videos": [
+        "./dist/entries/videos.d.ts"
+      ],
+      "webhooks": [
+        "./dist/entries/webhooks.d.ts"
       ]
     }
   },
@@ -47,13 +203,221 @@
     "./transport": {
       "types": "./dist/transport.d.ts",
       "import": "./dist/transport.js"
+    },
+    "./account": {
+      "types": "./dist/entries/account.d.ts",
+      "import": "./dist/entries/account.js"
+    },
+    "./activities": {
+      "types": "./dist/entries/activities.d.ts",
+      "import": "./dist/entries/activities.js"
+    },
+    "./agent": {
+      "types": "./dist/entries/agent.d.ts",
+      "import": "./dist/entries/agent.js"
+    },
+    "./ai": {
+      "types": "./dist/entries/ai.d.ts",
+      "import": "./dist/entries/ai.js"
+    },
+    "./analytics": {
+      "types": "./dist/entries/analytics.d.ts",
+      "import": "./dist/entries/analytics.js"
+    },
+    "./attention": {
+      "types": "./dist/entries/attention.d.ts",
+      "import": "./dist/entries/attention.js"
+    },
+    "./automations": {
+      "types": "./dist/entries/automations.d.ts",
+      "import": "./dist/entries/automations.js"
+    },
+    "./billing": {
+      "types": "./dist/entries/billing.d.ts",
+      "import": "./dist/entries/billing.js"
+    },
+    "./chatbots": {
+      "types": "./dist/entries/chatbots.d.ts",
+      "import": "./dist/entries/chatbots.js"
+    },
+    "./clients": {
+      "types": "./dist/entries/clients.d.ts",
+      "import": "./dist/entries/clients.js"
+    },
+    "./communications": {
+      "types": "./dist/entries/communications.d.ts",
+      "import": "./dist/entries/communications.js"
+    },
+    "./contracts": {
+      "types": "./dist/entries/contracts.d.ts",
+      "import": "./dist/entries/contracts.js"
+    },
+    "./conversions": {
+      "types": "./dist/entries/conversions.d.ts",
+      "import": "./dist/entries/conversions.js"
+    },
+    "./crm": {
+      "types": "./dist/entries/crm.d.ts",
+      "import": "./dist/entries/crm.js"
+    },
+    "./deals": {
+      "types": "./dist/entries/deals.d.ts",
+      "import": "./dist/entries/deals.js"
+    },
+    "./domains": {
+      "types": "./dist/entries/domains.d.ts",
+      "import": "./dist/entries/domains.js"
+    },
+    "./dunning": {
+      "types": "./dist/entries/dunning.d.ts",
+      "import": "./dist/entries/dunning.js"
+    },
+    "./email": {
+      "types": "./dist/entries/email.d.ts",
+      "import": "./dist/entries/email.js"
+    },
+    "./email-campaigns": {
+      "types": "./dist/entries/email-campaigns.d.ts",
+      "import": "./dist/entries/email-campaigns.js"
+    },
+    "./files": {
+      "types": "./dist/entries/files.d.ts",
+      "import": "./dist/entries/files.js"
+    },
+    "./flow": {
+      "types": "./dist/entries/flow.d.ts",
+      "import": "./dist/entries/flow.js"
+    },
+    "./forms": {
+      "types": "./dist/entries/forms.d.ts",
+      "import": "./dist/entries/forms.js"
+    },
+    "./installments": {
+      "types": "./dist/entries/installments.d.ts",
+      "import": "./dist/entries/installments.js"
+    },
+    "./integrations": {
+      "types": "./dist/entries/integrations.d.ts",
+      "import": "./dist/entries/integrations.js"
+    },
+    "./invoices": {
+      "types": "./dist/entries/invoices.d.ts",
+      "import": "./dist/entries/invoices.js"
+    },
+    "./marketing": {
+      "types": "./dist/entries/marketing.d.ts",
+      "import": "./dist/entries/marketing.js"
+    },
+    "./media": {
+      "types": "./dist/entries/media.d.ts",
+      "import": "./dist/entries/media.js"
+    },
+    "./meetings": {
+      "types": "./dist/entries/meetings.d.ts",
+      "import": "./dist/entries/meetings.js"
+    },
+    "./notifications": {
+      "types": "./dist/entries/notifications.d.ts",
+      "import": "./dist/entries/notifications.js"
+    },
+    "./offers": {
+      "types": "./dist/entries/offers.d.ts",
+      "import": "./dist/entries/offers.js"
+    },
+    "./onboarding": {
+      "types": "./dist/entries/onboarding.d.ts",
+      "import": "./dist/entries/onboarding.js"
+    },
+    "./operations": {
+      "types": "./dist/entries/operations.d.ts",
+      "import": "./dist/entries/operations.js"
+    },
+    "./outreach": {
+      "types": "./dist/entries/outreach.d.ts",
+      "import": "./dist/entries/outreach.js"
+    },
+    "./partners": {
+      "types": "./dist/entries/partners.d.ts",
+      "import": "./dist/entries/partners.js"
+    },
+    "./payments": {
+      "types": "./dist/entries/payments.d.ts",
+      "import": "./dist/entries/payments.js"
+    },
+    "./paywise": {
+      "types": "./dist/entries/paywise.d.ts",
+      "import": "./dist/entries/paywise.js"
+    },
+    "./phone": {
+      "types": "./dist/entries/phone.d.ts",
+      "import": "./dist/entries/phone.js"
+    },
+    "./power-dialer": {
+      "types": "./dist/entries/power-dialer.d.ts",
+      "import": "./dist/entries/power-dialer.js"
+    },
+    "./products": {
+      "types": "./dist/entries/products.d.ts",
+      "import": "./dist/entries/products.js"
+    },
+    "./public": {
+      "types": "./dist/entries/public.d.ts",
+      "import": "./dist/entries/public.js"
+    },
+    "./repositories": {
+      "types": "./dist/entries/repositories.d.ts",
+      "import": "./dist/entries/repositories.js"
+    },
+    "./research": {
+      "types": "./dist/entries/research.d.ts",
+      "import": "./dist/entries/research.js"
+    },
+    "./sandbox": {
+      "types": "./dist/entries/sandbox.d.ts",
+      "import": "./dist/entries/sandbox.js"
+    },
+    "./search": {
+      "types": "./dist/entries/search.d.ts",
+      "import": "./dist/entries/search.js"
+    },
+    "./setup-wizard": {
+      "types": "./dist/entries/setup-wizard.d.ts",
+      "import": "./dist/entries/setup-wizard.js"
+    },
+    "./sites": {
+      "types": "./dist/entries/sites.d.ts",
+      "import": "./dist/entries/sites.js"
+    },
+    "./storage": {
+      "types": "./dist/entries/storage.d.ts",
+      "import": "./dist/entries/storage.js"
+    },
+    "./studio": {
+      "types": "./dist/entries/studio.d.ts",
+      "import": "./dist/entries/studio.js"
+    },
+    "./support": {
+      "types": "./dist/entries/support.d.ts",
+      "import": "./dist/entries/support.js"
+    },
+    "./users": {
+      "types": "./dist/entries/users.d.ts",
+      "import": "./dist/entries/users.js"
+    },
+    "./videos": {
+      "types": "./dist/entries/videos.d.ts",
+      "import": "./dist/entries/videos.js"
+    },
+    "./webhooks": {
+      "types": "./dist/entries/webhooks.d.ts",
+      "import": "./dist/entries/webhooks.js"
     }
   },
   "scripts": {
-    "build": "rm -rf dist && esbuild src/index.ts src/transport.ts --bundle --splitting --format=esm --minify --outdir=dist --chunk-names=chunks/[name]-[hash] && node ../../scripts/tsc-toolchain.mjs --singleThreaded -p tsconfig.build.json",
+    "build": "rm -rf dist && esbuild src/index.ts src/transport.ts 'src/entries/*.ts' --bundle --splitting --format=esm --minify --outdir=dist --chunk-names=chunks/[name]-[hash] && node ../../scripts/tsc-toolchain.mjs --singleThreaded -p tsconfig.build.json",
     "typecheck": "node ../../scripts/tsc-toolchain.mjs --singleThreaded --noEmit",
     "test": "vitest run",
-    "prepublishOnly": "bun run test && bun run build"
+    "prepublishOnly": "bun run build && bun run test"
   },
   "devDependencies": {
     "esbuild": "0.28.2",

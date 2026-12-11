@@ -1,4 +1,3 @@
-/* eslint-disable */
 // Generated from the public operation registry and committed contract snapshots by
 // scripts/generate-public-api-client.ts. Do not hand-edit this file.
 
@@ -102,7 +101,9 @@ export const webhooksOperationMetadata: Readonly<Record<WebhooksOperationId, Pub
     method: "webhooksCapabilitiesGet",
     contractUri: "moreflow://operations/webhooks.capabilities.get/contract",
     outputSchemaUri: "moreflow://operations/webhooks.capabilities.get/output-schema",
-    errors: declaredErrors("webhooks.capabilities.get", [0,1,2,3,4,5,6,7,8,9,10,11])
+    get errors() {
+      return declaredErrors("webhooks.capabilities.get", [22,25,16,0,2,3,4,7,8,9,10,11]);
+    }
   },
   "webhooks.deliveries.get": {
     kind: "query",
@@ -113,7 +114,9 @@ export const webhooksOperationMetadata: Readonly<Record<WebhooksOperationId, Pub
     method: "webhooksDeliveriesGet",
     contractUri: "moreflow://operations/webhooks.deliveries.get/contract",
     outputSchemaUri: "moreflow://operations/webhooks.deliveries.get/output-schema",
-    errors: declaredErrors("webhooks.deliveries.get", [0,1,2,4,5,6,7,8,9,10,11,2069])
+    get errors() {
+      return declaredErrors("webhooks.deliveries.get", [22,25,16,2,3,4,7,8,9,10,11,2138]);
+    }
   },
   "webhooks.deliveries.list": {
     kind: "query",
@@ -124,7 +127,9 @@ export const webhooksOperationMetadata: Readonly<Record<WebhooksOperationId, Pub
     method: "webhooksDeliveriesList",
     contractUri: "moreflow://operations/webhooks.deliveries.list/contract",
     outputSchemaUri: "moreflow://operations/webhooks.deliveries.list/output-schema",
-    errors: declaredErrors("webhooks.deliveries.list", [0,1,2,3,4,5,6,7,8,9,10,11,26])
+    get errors() {
+      return declaredErrors("webhooks.deliveries.list", [22,25,16,0,2,3,4,7,8,9,10,11,24]);
+    }
   },
   "webhooks.deliveries.redeliver": {
     kind: "mutation",
@@ -135,7 +140,9 @@ export const webhooksOperationMetadata: Readonly<Record<WebhooksOperationId, Pub
     method: "webhooksDeliveriesRedeliver",
     contractUri: "moreflow://operations/webhooks.deliveries.redeliver/contract",
     outputSchemaUri: "moreflow://operations/webhooks.deliveries.redeliver/output-schema",
-    errors: declaredErrors("webhooks.deliveries.redeliver", [0,1,2,12,4,5,6,14,7,8,9,10,11,2070,2071,2072])
+    get errors() {
+      return declaredErrors("webhooks.deliveries.redeliver", [22,25,16,1,2,3,4,6,7,8,9,10,11,2139,2140,2141]);
+    }
   },
   "webhooks.endpoints.create": {
     kind: "mutation",
@@ -146,7 +153,9 @@ export const webhooksOperationMetadata: Readonly<Record<WebhooksOperationId, Pub
     method: "webhooksEndpointsCreate",
     contractUri: "moreflow://operations/webhooks.endpoints.create/contract",
     outputSchemaUri: "moreflow://operations/webhooks.endpoints.create/output-schema",
-    errors: declaredErrors("webhooks.endpoints.create", [0,1,3,12,4,5,6,13,14,8,9,10,11,2073,2074,2075])
+    get errors() {
+      return declaredErrors("webhooks.endpoints.create", [22,25,0,1,2,3,4,5,6,8,9,10,11,2142,2143,2144]);
+    }
   },
   "webhooks.endpoints.delete": {
     kind: "mutation",
@@ -157,7 +166,9 @@ export const webhooksOperationMetadata: Readonly<Record<WebhooksOperationId, Pub
     method: "webhooksEndpointsDelete",
     contractUri: "moreflow://operations/webhooks.endpoints.delete/contract",
     outputSchemaUri: "moreflow://operations/webhooks.endpoints.delete/output-schema",
-    errors: declaredErrors("webhooks.endpoints.delete", [0,1,2,12,4,5,6,13,14,7,8,9,10,11,2076,2077])
+    get errors() {
+      return declaredErrors("webhooks.endpoints.delete", [22,25,16,1,2,3,4,5,6,7,8,9,10,11,2145,2146]);
+    }
   },
   "webhooks.endpoints.enabled.update": {
     kind: "mutation",
@@ -168,7 +179,9 @@ export const webhooksOperationMetadata: Readonly<Record<WebhooksOperationId, Pub
     method: "webhooksEndpointsEnabledUpdate",
     contractUri: "moreflow://operations/webhooks.endpoints.enabled.update/contract",
     outputSchemaUri: "moreflow://operations/webhooks.endpoints.enabled.update/output-schema",
-    errors: declaredErrors("webhooks.endpoints.enabled.update", [0,1,2,12,4,5,6,13,14,8,9,10,11,2076,2075])
+    get errors() {
+      return declaredErrors("webhooks.endpoints.enabled.update", [22,25,16,1,2,3,4,5,6,8,9,10,11,2145,2144]);
+    }
   },
   "webhooks.endpoints.get": {
     kind: "query",
@@ -179,7 +192,9 @@ export const webhooksOperationMetadata: Readonly<Record<WebhooksOperationId, Pub
     method: "webhooksEndpointsGet",
     contractUri: "moreflow://operations/webhooks.endpoints.get/contract",
     outputSchemaUri: "moreflow://operations/webhooks.endpoints.get/output-schema",
-    errors: declaredErrors("webhooks.endpoints.get", [0,1,2,4,5,6,7,8,9,10,11,2076])
+    get errors() {
+      return declaredErrors("webhooks.endpoints.get", [22,25,16,2,3,4,7,8,9,10,11,2145]);
+    }
   },
   "webhooks.endpoints.list": {
     kind: "query",
@@ -190,7 +205,9 @@ export const webhooksOperationMetadata: Readonly<Record<WebhooksOperationId, Pub
     method: "webhooksEndpointsList",
     contractUri: "moreflow://operations/webhooks.endpoints.list/contract",
     outputSchemaUri: "moreflow://operations/webhooks.endpoints.list/output-schema",
-    errors: declaredErrors("webhooks.endpoints.list", [0,1,2,3,4,5,6,7,8,9,10,11,26])
+    get errors() {
+      return declaredErrors("webhooks.endpoints.list", [22,25,16,0,2,3,4,7,8,9,10,11,24]);
+    }
   },
   "webhooks.endpoints.rotateSecret": {
     kind: "mutation",
@@ -201,7 +218,9 @@ export const webhooksOperationMetadata: Readonly<Record<WebhooksOperationId, Pub
     method: "webhooksEndpointsRotateSecret",
     contractUri: "moreflow://operations/webhooks.endpoints.rotateSecret/contract",
     outputSchemaUri: "moreflow://operations/webhooks.endpoints.rotateSecret/output-schema",
-    errors: declaredErrors("webhooks.endpoints.rotateSecret", [0,1,2,12,4,5,6,13,14,7,8,9,10,11,2076,2074,2078])
+    get errors() {
+      return declaredErrors("webhooks.endpoints.rotateSecret", [22,25,16,1,2,3,4,5,6,7,8,9,10,11,2145,2143,2147]);
+    }
   },
   "webhooks.endpoints.test": {
     kind: "mutation",
@@ -212,7 +231,9 @@ export const webhooksOperationMetadata: Readonly<Record<WebhooksOperationId, Pub
     method: "webhooksEndpointsTest",
     contractUri: "moreflow://operations/webhooks.endpoints.test/contract",
     outputSchemaUri: "moreflow://operations/webhooks.endpoints.test/output-schema",
-    errors: declaredErrors("webhooks.endpoints.test", [0,1,12,4,5,6,14,7,8,9,10,11,2076,2079,2080])
+    get errors() {
+      return declaredErrors("webhooks.endpoints.test", [22,25,1,2,3,4,6,7,8,9,10,11,2145,2148,2149]);
+    }
   },
   "webhooks.endpoints.update": {
     kind: "mutation",
@@ -223,7 +244,9 @@ export const webhooksOperationMetadata: Readonly<Record<WebhooksOperationId, Pub
     method: "webhooksEndpointsUpdate",
     contractUri: "moreflow://operations/webhooks.endpoints.update/contract",
     outputSchemaUri: "moreflow://operations/webhooks.endpoints.update/output-schema",
-    errors: declaredErrors("webhooks.endpoints.update", [0,1,12,4,5,6,13,14,7,8,9,10,11,2076,2081])
+    get errors() {
+      return declaredErrors("webhooks.endpoints.update", [22,25,1,2,3,4,5,6,7,8,9,10,11,2145,2150]);
+    }
   },
   "webhooks.events.list": {
     kind: "query",
@@ -234,12 +257,455 @@ export const webhooksOperationMetadata: Readonly<Record<WebhooksOperationId, Pub
     method: "webhooksEventsList",
     contractUri: "moreflow://operations/webhooks.events.list/contract",
     outputSchemaUri: "moreflow://operations/webhooks.events.list/output-schema",
-    errors: declaredErrors("webhooks.events.list", [0,1,2,3,4,5,6,7,8,9,10,11,26])
+    get errors() {
+      return declaredErrors("webhooks.events.list", [22,25,16,0,2,3,4,7,8,9,10,11,24]);
+    }
   },
 };
 
+/** `client.webhooks` and `createWebhooksClient()`: methods named without the `webhooks` prefix. */
 export interface WebhooksModuleClient {
   /**
+   * Get webhooks capabilities.
+   *
+   * Returns canManage, canCreate, canEnable and canRedeliver for the caller in this account;
+   * creating or enabling also needs a plan that includes webhooks. Any member may read it;
+   * integration tokens count as managers. Check it before webhooks.endpoints.create or
+   * webhooks.endpoints.enabled.update.
+   *
+   * Operation `webhooks.capabilities.get` (query, stable, contract v1).
+   *
+   * @example Whether the caller may manage, create, enable and redeliver webhooks.
+   * ```ts
+   * await moreflow.webhooks.capabilitiesGet({});
+   * ```
+   *
+   * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+   */
+  capabilitiesGet(
+    input?: WebhooksContractMap["webhooks.capabilities.get"]['input'],
+    options?: RequestOptions
+  ): Promise<WebhooksContractMap["webhooks.capabilities.get"]['output']>;
+
+  /**
+   * Get webhooks delivery.
+   *
+   * Returns one delivery attempt with its status, response diagnostics and
+   * capabilities.canRedeliver, which is true for the latest failed or exhausted attempt of an active
+   * endpoint when the caller may manage integrations. Signing secrets are never returned.
+   *
+   * Operation `webhooks.deliveries.get` (query, stable, contract v1).
+   *
+   * @example Get a webhook delivery attempt and its safe diagnostics.
+   * ```ts
+   * await moreflow.webhooks.deliveriesGet({
+   *   deliveryId: "ce04f214-d96d-4d94-a3ac-21e86346847e"
+   * });
+   * ```
+   *
+   * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+   */
+  deliveriesGet(
+    input: WebhooksContractMap["webhooks.deliveries.get"]['input'],
+    options?: RequestOptions
+  ): Promise<WebhooksContractMap["webhooks.deliveries.get"]['output']>;
+
+  /**
+   * List webhooks deliveries.
+   *
+   * Returns one page of delivery attempts with status and safe diagnostics, filtered by endpointId,
+   * eventId or statuses. Pass nextCursor back as cursor for the next page; read one attempt with
+   * webhooks.deliveries.get or retry a failed one with webhooks.deliveries.redeliver.
+   *
+   * Operation `webhooks.deliveries.list` (query, stable, contract v1).
+   * Cursor-paginated: `iterate("webhooks.deliveries.list", input)` walks every page.
+   *
+   * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+   * - `INVALID_CURSOR`: The cursor is malformed or expired. Recovery: `webhooks.deliveries.list`.
+   *
+   * @example List asynchronous webhook delivery attempts.
+   * ```ts
+   * await moreflow.webhooks.deliveriesList({
+   *   endpointId: "cd760a14-6026-4e16-a239-9dfa0117a5f3",
+   *   eventId: "1c1253b4-16f8-493f-9a3c-19087af4ea55",
+   *   statuses: [
+   *     "queued"
+   *   ],
+   *   limit: 1
+   * });
+   * ```
+   *
+   * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+   */
+  deliveriesList(
+    input?: WebhooksContractMap["webhooks.deliveries.list"]['input'],
+    options?: RequestOptions
+  ): Promise<WebhooksContractMap["webhooks.deliveries.list"]['output']>;
+
+  /**
+   * Redeliver webhooks delivery.
+   *
+   * Queues a new attempt of the same event for the latest failed or exhausted delivery and returns
+   * the new attempt. The endpoint must be active; other states fail with INVALID_STATE. Requires
+   * permission to manage integrations; check webhooks.deliveries.get capabilities.canRedeliver
+   * first.
+   *
+   * Operation `webhooks.deliveries.redeliver` (mutation, stable, contract v1).
+   * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+   * set, and its retries reuse that key.
+   * Set `confirm: true` only after explicit user confirmation when a prior call returned
+   * `CONFIRMATION_REQUIRED`.
+   *
+   * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+   * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+   *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+   *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+   *   Recovery: `operations.discovery.get`.
+   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+   * - `CONFLICT`: A newer delivery attempt exists or the attempt changed during redelivery admission.
+   *   Recovery: `webhooks.deliveries.list`.
+   *
+   * @example Queue a new attempt for a prior webhook delivery.
+   * ```ts
+   * await moreflow.webhooks.deliveriesRedeliver({
+   *   deliveryId: "d44dbfee-fa8b-49b8-ab63-5abc51ef5598"
+   * });
+   * ```
+   *
+   * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+   */
+  deliveriesRedeliver(
+    input: WebhooksContractMap["webhooks.deliveries.redeliver"]['input'],
+    options?: RequestOptions
+  ): Promise<WebhooksContractMap["webhooks.deliveries.redeliver"]['output']>;
+
+  /**
+   * Create webhooks endpoint.
+   *
+   * Validates the URL against the endpoint URL policy and the subscribed event types (see
+   * webhooks.events.list), then creates an active endpoint and returns its signing secret, shown
+   * only in this response. Requires permission to manage integrations and a plan that includes
+   * webhooks. Verify delivery afterwards with webhooks.endpoints.test.
+   *
+   * Operation `webhooks.endpoints.create` (mutation, stable, contract v1).
+   * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+   * set, and its retries reuse that key.
+   * Set `confirm: true` only after explicit user confirmation when a prior call returned
+   * `CONFIRMATION_REQUIRED`.
+   *
+   * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+   * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+   *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+   *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+   *   Recovery: `operations.discovery.get`.
+   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+   * - `CONFIGURATION_ERROR`: Signing-secret encryption is unavailable; an operator must configure it.
+   *
+   * @example Create an active webhook endpoint and reveal its signing secret once.
+   * ```ts
+   * await moreflow.webhooks.endpointsCreate({
+   *   name: "Anna Schmidt",
+   *   url: "https://beispiel-coaching.de/seite",
+   *   subscriptions: [
+   *     {
+   *       type: "client.created",
+   *       version: 1
+   *     }
+   *   ]
+   * });
+   * ```
+   *
+   * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+   */
+  endpointsCreate(
+    input: WebhooksContractMap["webhooks.endpoints.create"]['input'],
+    options?: RequestOptions
+  ): Promise<WebhooksContractMap["webhooks.endpoints.create"]['output']>;
+
+  /**
+   * Delete webhooks endpoint.
+   *
+   * Permanently removes the endpoint and its queued deliveries; this cannot be undone. Returns
+   * CONFLICT while delivery audit outcomes are still being recorded, so retry later. Requires
+   * permission to manage integrations; to pause deliveries instead, call
+   * webhooks.endpoints.enabled.update with enabled false.
+   *
+   * Operation `webhooks.endpoints.delete` (mutation, stable, contract v1).
+   * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+   * set, and its retries reuse that key.
+   * Set `confirm: true` only after explicit user confirmation when a prior call returned
+   * `CONFIRMATION_REQUIRED`.
+   *
+   * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+   * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+   *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+   *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+   *   Recovery: `operations.discovery.get`.
+   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+   * - `CONFLICT`: Delivery audit outcomes are pending reconciliation; retry deletion after
+   *   reconciliation. Recovery: `webhooks.endpoints.get`.
+   *
+   * @example Delete a webhook endpoint and its pending deliveries.
+   * ```ts
+   * await moreflow.webhooks.endpointsDelete({
+   *   endpointId: "48dc9685-79fb-4955-886d-5da0fdd0b8a7"
+   * });
+   * ```
+   *
+   * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+   */
+  endpointsDelete(
+    input: WebhooksContractMap["webhooks.endpoints.delete"]['input'],
+    options?: RequestOptions
+  ): Promise<WebhooksContractMap["webhooks.endpoints.delete"]['output']>;
+
+  /**
+   * Update webhooks endpoints enabled.
+   *
+   * Sets the endpoint to active (enabled true) or disabled (enabled false); a disabled endpoint
+   * receives no deliveries. Enabling needs a plan that includes webhooks, disabling does not.
+   * Requires permission to manage integrations.
+   *
+   * Operation `webhooks.endpoints.enabled.update` (mutation, stable, contract v1).
+   * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+   * set, and its retries reuse that key.
+   * Set `confirm: true` only after explicit user confirmation when a prior call returned
+   * `CONFIRMATION_REQUIRED`.
+   *
+   * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+   * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+   *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+   *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+   *   Recovery: `operations.discovery.get`.
+   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+   *
+   * @example Enable or disable a webhook endpoint; only enabling requires Pro.
+   * ```ts
+   * await moreflow.webhooks.endpointsEnabledUpdate({
+   *   endpointId: "d8408155-5a46-469e-ac7c-1d822d6ac7dc",
+   *   enabled: false
+   * });
+   * ```
+   *
+   * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+   */
+  endpointsEnabledUpdate(
+    input: WebhooksContractMap["webhooks.endpoints.enabled.update"]['input'],
+    options?: RequestOptions
+  ): Promise<WebhooksContractMap["webhooks.endpoints.enabled.update"]['output']>;
+
+  /**
+   * Get webhooks endpoint.
+   *
+   * Returns one endpoint with its URL, subscriptions, status and the webhook capabilities of the
+   * caller; the signing secret is never returned. Fails with NOT_FOUND for an unknown endpointId;
+   * find ids with webhooks.endpoints.list.
+   *
+   * Operation `webhooks.endpoints.get` (query, stable, contract v1).
+   *
+   * @example Get one webhook endpoint without exposing its secret.
+   * ```ts
+   * await moreflow.webhooks.endpointsGet({
+   *   endpointId: "55fb6462-4163-4cae-bb4e-a69a849c7494"
+   * });
+   * ```
+   *
+   * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+   */
+  endpointsGet(
+    input: WebhooksContractMap["webhooks.endpoints.get"]['input'],
+    options?: RequestOptions
+  ): Promise<WebhooksContractMap["webhooks.endpoints.get"]['output']>;
+
+  /**
+   * List webhooks endpoints.
+   *
+   * Returns one page of the webhook endpoints of the account with URL, subscriptions and status,
+   * optionally filtered by statuses; signing secrets are never returned. Pass nextCursor back as
+   * cursor for the next page. Any account member may read it.
+   *
+   * Operation `webhooks.endpoints.list` (query, stable, contract v1).
+   * Cursor-paginated: `iterate("webhooks.endpoints.list", input)` walks every page.
+   *
+   * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+   * - `INVALID_CURSOR`: The cursor is malformed or expired. Recovery: `webhooks.endpoints.list`.
+   *
+   * @example List webhook endpoints (capabilities: webhooks.capabilities.get).
+   * ```ts
+   * await moreflow.webhooks.endpointsList({
+   *   statuses: [
+   *     "active"
+   *   ],
+   *   limit: 1
+   * });
+   * ```
+   *
+   * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+   */
+  endpointsList(
+    input?: WebhooksContractMap["webhooks.endpoints.list"]['input'],
+    options?: RequestOptions
+  ): Promise<WebhooksContractMap["webhooks.endpoints.list"]['output']>;
+
+  /**
+   * Rotate webhooks endpoint secret.
+   *
+   * Issues a new signing secret, returned only in this response, and keeps the previous one valid
+   * for overlapMs (default one hour) so receivers can switch over. Requires permission to manage
+   * integrations; a concurrent rotation fails with CONFLICT, then read the endpoint with
+   * webhooks.endpoints.get and retry.
+   *
+   * Operation `webhooks.endpoints.rotateSecret` (mutation, stable, contract v1).
+   * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+   * set, and its retries reuse that key.
+   * Set `confirm: true` only after explicit user confirmation when a prior call returned
+   * `CONFIRMATION_REQUIRED`.
+   *
+   * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+   * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+   *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+   *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+   *   Recovery: `operations.discovery.get`.
+   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+   * - `CONFIGURATION_ERROR`: Signing-secret encryption is unavailable; an operator must configure it.
+   * - `CONFLICT`: The endpoint changed during signing-secret rotation. Recovery:
+   *   `webhooks.endpoints.get`.
+   *
+   * @example Rotate an endpoint signing secret and reveal the replacement once.
+   * ```ts
+   * await moreflow.webhooks.endpointsRotateSecret({
+   *   endpointId: "b364ba12-d188-4799-99b6-df8759344bfd",
+   *   overlapMs: 60000
+   * });
+   * ```
+   *
+   * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+   */
+  endpointsRotateSecret(
+    input: WebhooksContractMap["webhooks.endpoints.rotateSecret"]['input'],
+    options?: RequestOptions
+  ): Promise<WebhooksContractMap["webhooks.endpoints.rotateSecret"]['output']>;
+
+  /**
+   * Test webhooks endpoint.
+   *
+   * Queues one synthetic test event of eventType (default: the first subscription) for an active
+   * endpoint and returns the queued event; the dispatcher sends it shortly after. The event type
+   * must be one of the endpoint subscriptions. Follow the result with webhooks.deliveries.list
+   * filtered by endpointId.
+   *
+   * Operation `webhooks.endpoints.test` (mutation, stable, contract v1).
+   * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+   * set, and its retries reuse that key.
+   * Set `confirm: true` only after explicit user confirmation when a prior call returned
+   * `CONFIRMATION_REQUIRED`.
+   *
+   * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+   * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+   *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+   *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+   *   Recovery: `operations.discovery.get`.
+   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+   *
+   * @example Queue one synthetic subscribed event; the dispatcher sends it asynchronously.
+   * ```ts
+   * await moreflow.webhooks.endpointsTest({
+   *   endpointId: "6fc64b69-284e-4f50-ab4c-867174d8bdf1",
+   *   eventType: "client.created"
+   * });
+   * ```
+   *
+   * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+   */
+  endpointsTest(
+    input: WebhooksContractMap["webhooks.endpoints.test"]['input'],
+    options?: RequestOptions
+  ): Promise<WebhooksContractMap["webhooks.endpoints.test"]['output']>;
+
+  /**
+   * Update webhooks endpoint.
+   *
+   * Changes only the fields you pass: name, url (checked against the endpoint URL policy) or the
+   * full subscriptions list. Status and the signing secret stay as they are; use
+   * webhooks.endpoints.enabled.update and webhooks.endpoints.rotateSecret for those. Requires
+   * permission to manage integrations.
+   *
+   * Operation `webhooks.endpoints.update` (mutation, stable, contract v1).
+   * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+   * set, and its retries reuse that key.
+   * Set `confirm: true` only after explicit user confirmation when a prior call returned
+   * `CONFIRMATION_REQUIRED`.
+   *
+   * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+   * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+   *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+   *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+   *   Recovery: `operations.discovery.get`.
+   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+   *
+   * @example Update an endpoint name, URL, or subscribed event types.
+   * ```ts
+   * await moreflow.webhooks.endpointsUpdate({
+   *   endpointId: "b68e3619-5341-4539-9897-4d10e49602c0",
+   *   name: "Anna Schmidt",
+   *   url: "https://beispiel-coaching.de/seite",
+   *   subscriptions: [
+   *     {
+   *       type: "client.created",
+   *       version: 1
+   *     }
+   *   ]
+   * });
+   * ```
+   *
+   * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+   */
+  endpointsUpdate(
+    input: WebhooksContractMap["webhooks.endpoints.update"]['input'],
+    options?: RequestOptions
+  ): Promise<WebhooksContractMap["webhooks.endpoints.update"]['output']>;
+
+  /**
+   * List webhooks events.
+   *
+   * Returns one page of the supported outbound event types with versions, summaries and occurrence
+   * keys; level 2 adds each payload JSON schema. Use the type ids as subscriptions in
+   * webhooks.endpoints.create or webhooks.endpoints.update. Pass nextCursor back as cursor.
+   *
+   * Operation `webhooks.events.list` (query, stable, contract v1).
+   * Cursor-paginated: `iterate("webhooks.events.list", input)` walks every page.
+   *
+   * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+   * - `INVALID_CURSOR`: The cursor is malformed or expired. Recovery: `webhooks.events.list`.
+   *
+   * @example Discover per-event webhook versions, summaries, occurrence keys, and Level-2 payload schemas.
+   * ```ts
+   * await moreflow.webhooks.eventsList({
+   *   level: 1,
+   *   limit: 1
+   * });
+   * ```
+   *
+   * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+   */
+  eventsList(
+    input?: WebhooksContractMap["webhooks.events.list"]['input'],
+    options?: RequestOptions
+  ): Promise<WebhooksContractMap["webhooks.events.list"]['output']>;
+}
+
+/** The flat, module-prefixed methods `MoreflowApiClient` exposes for this module. */
+export interface WebhooksFlatMethods {
+  /**
+   * Get webhooks capabilities.
+   *
    * Returns canManage, canCreate, canEnable and canRedeliver for the caller in this account;
    * creating or enabling also needs a plan that includes webhooks. Any member may read it;
    * integration tokens count as managers. Check it before webhooks.endpoints.create or
@@ -260,6 +726,8 @@ export interface WebhooksModuleClient {
   ): Promise<WebhooksContractMap["webhooks.capabilities.get"]['output']>;
 
   /**
+   * Get webhooks delivery.
+   *
    * Returns one delivery attempt with its status, response diagnostics and
    * capabilities.canRedeliver, which is true for the latest failed or exhausted attempt of an active
    * endpoint when the caller may manage integrations. Signing secrets are never returned.
@@ -281,6 +749,8 @@ export interface WebhooksModuleClient {
   ): Promise<WebhooksContractMap["webhooks.deliveries.get"]['output']>;
 
   /**
+   * List webhooks deliveries.
+   *
    * Returns one page of delivery attempts with status and safe diagnostics, filtered by endpointId,
    * eventId or statuses. Pass nextCursor back as cursor for the next page; read one attempt with
    * webhooks.deliveries.get or retry a failed one with webhooks.deliveries.redeliver.
@@ -299,8 +769,7 @@ export interface WebhooksModuleClient {
    *   statuses: [
    *     "queued"
    *   ],
-   *   limit: 1,
-   *   cursor: "cursor"
+   *   limit: 1
    * });
    * ```
    *
@@ -312,6 +781,8 @@ export interface WebhooksModuleClient {
   ): Promise<WebhooksContractMap["webhooks.deliveries.list"]['output']>;
 
   /**
+   * Redeliver webhooks delivery.
+   *
    * Queues a new attempt of the same event for the latest failed or exhausted delivery and returns
    * the new attempt. The endpoint must be active; other states fail with INVALID_STATE. Requires
    * permission to manage integrations; check webhooks.deliveries.get capabilities.canRedeliver
@@ -324,8 +795,12 @@ export interface WebhooksModuleClient {
    * `CONFIRMATION_REQUIRED`.
    *
    * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-   * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-   *   `operations.discovery.get`.
+   * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+   *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+   *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+   *   Recovery: `operations.discovery.get`.
+   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: A newer delivery attempt exists or the attempt changed during redelivery admission.
    *   Recovery: `webhooks.deliveries.list`.
    *
@@ -344,6 +819,8 @@ export interface WebhooksModuleClient {
   ): Promise<WebhooksContractMap["webhooks.deliveries.redeliver"]['output']>;
 
   /**
+   * Create webhooks endpoint.
+   *
    * Validates the URL against the endpoint URL policy and the subscribed event types (see
    * webhooks.events.list), then creates an active endpoint and returns its signing secret, shown
    * only in this response. Requires permission to manage integrations and a plan that includes
@@ -356,8 +833,12 @@ export interface WebhooksModuleClient {
    * `CONFIRMATION_REQUIRED`.
    *
    * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-   * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-   *   `operations.discovery.get`.
+   * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+   *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+   *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+   *   Recovery: `operations.discovery.get`.
+   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFIGURATION_ERROR`: Signing-secret encryption is unavailable; an operator must configure it.
    *
    * @example Create an active webhook endpoint and reveal its signing secret once.
@@ -382,6 +863,8 @@ export interface WebhooksModuleClient {
   ): Promise<WebhooksContractMap["webhooks.endpoints.create"]['output']>;
 
   /**
+   * Delete webhooks endpoint.
+   *
    * Permanently removes the endpoint and its queued deliveries; this cannot be undone. Returns
    * CONFLICT while delivery audit outcomes are still being recorded, so retry later. Requires
    * permission to manage integrations; to pause deliveries instead, call
@@ -394,8 +877,12 @@ export interface WebhooksModuleClient {
    * `CONFIRMATION_REQUIRED`.
    *
    * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-   * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-   *   `operations.discovery.get`.
+   * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+   *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+   *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+   *   Recovery: `operations.discovery.get`.
+   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: Delivery audit outcomes are pending reconciliation; retry deletion after
    *   reconciliation. Recovery: `webhooks.endpoints.get`.
    *
@@ -414,6 +901,8 @@ export interface WebhooksModuleClient {
   ): Promise<WebhooksContractMap["webhooks.endpoints.delete"]['output']>;
 
   /**
+   * Update webhooks endpoints enabled.
+   *
    * Sets the endpoint to active (enabled true) or disabled (enabled false); a disabled endpoint
    * receives no deliveries. Enabling needs a plan that includes webhooks, disabling does not.
    * Requires permission to manage integrations.
@@ -425,8 +914,12 @@ export interface WebhooksModuleClient {
    * `CONFIRMATION_REQUIRED`.
    *
    * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-   * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-   *   `operations.discovery.get`.
+   * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+   *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+   *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+   *   Recovery: `operations.discovery.get`.
+   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    *
    * @example Enable or disable a webhook endpoint; only enabling requires Pro.
    * ```ts
@@ -444,6 +937,8 @@ export interface WebhooksModuleClient {
   ): Promise<WebhooksContractMap["webhooks.endpoints.enabled.update"]['output']>;
 
   /**
+   * Get webhooks endpoint.
+   *
    * Returns one endpoint with its URL, subscriptions, status and the webhook capabilities of the
    * caller; the signing secret is never returned. Fails with NOT_FOUND for an unknown endpointId;
    * find ids with webhooks.endpoints.list.
@@ -465,6 +960,8 @@ export interface WebhooksModuleClient {
   ): Promise<WebhooksContractMap["webhooks.endpoints.get"]['output']>;
 
   /**
+   * List webhooks endpoints.
+   *
    * Returns one page of the webhook endpoints of the account with URL, subscriptions and status,
    * optionally filtered by statuses; signing secrets are never returned. Pass nextCursor back as
    * cursor for the next page. Any account member may read it.
@@ -481,8 +978,7 @@ export interface WebhooksModuleClient {
    *   statuses: [
    *     "active"
    *   ],
-   *   limit: 1,
-   *   cursor: "cursor"
+   *   limit: 1
    * });
    * ```
    *
@@ -494,6 +990,8 @@ export interface WebhooksModuleClient {
   ): Promise<WebhooksContractMap["webhooks.endpoints.list"]['output']>;
 
   /**
+   * Rotate webhooks endpoint secret.
+   *
    * Issues a new signing secret, returned only in this response, and keeps the previous one valid
    * for overlapMs (default one hour) so receivers can switch over. Requires permission to manage
    * integrations; a concurrent rotation fails with CONFLICT, then read the endpoint with
@@ -506,8 +1004,12 @@ export interface WebhooksModuleClient {
    * `CONFIRMATION_REQUIRED`.
    *
    * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-   * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-   *   `operations.discovery.get`.
+   * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+   *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+   *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+   *   Recovery: `operations.discovery.get`.
+   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFIGURATION_ERROR`: Signing-secret encryption is unavailable; an operator must configure it.
    * - `CONFLICT`: The endpoint changed during signing-secret rotation. Recovery:
    *   `webhooks.endpoints.get`.
@@ -528,6 +1030,8 @@ export interface WebhooksModuleClient {
   ): Promise<WebhooksContractMap["webhooks.endpoints.rotateSecret"]['output']>;
 
   /**
+   * Test webhooks endpoint.
+   *
    * Queues one synthetic test event of eventType (default: the first subscription) for an active
    * endpoint and returns the queued event; the dispatcher sends it shortly after. The event type
    * must be one of the endpoint subscriptions. Follow the result with webhooks.deliveries.list
@@ -540,14 +1044,18 @@ export interface WebhooksModuleClient {
    * `CONFIRMATION_REQUIRED`.
    *
    * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-   * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-   *   `operations.discovery.get`.
+   * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+   *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+   *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+   *   Recovery: `operations.discovery.get`.
+   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    *
    * @example Queue one synthetic subscribed event; the dispatcher sends it asynchronously.
    * ```ts
    * await moreflow.webhooksEndpointsTest({
    *   endpointId: "6fc64b69-284e-4f50-ab4c-867174d8bdf1",
-   *   eventType: "event_type"
+   *   eventType: "client.created"
    * });
    * ```
    *
@@ -559,6 +1067,8 @@ export interface WebhooksModuleClient {
   ): Promise<WebhooksContractMap["webhooks.endpoints.test"]['output']>;
 
   /**
+   * Update webhooks endpoint.
+   *
    * Changes only the fields you pass: name, url (checked against the endpoint URL policy) or the
    * full subscriptions list. Status and the signing secret stay as they are; use
    * webhooks.endpoints.enabled.update and webhooks.endpoints.rotateSecret for those. Requires
@@ -571,8 +1081,12 @@ export interface WebhooksModuleClient {
    * `CONFIRMATION_REQUIRED`.
    *
    * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-   * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-   *   `operations.discovery.get`.
+   * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+   *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+   *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+   *   Recovery: `operations.discovery.get`.
+   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    *
    * @example Update an endpoint name, URL, or subscribed event types.
    * ```ts
@@ -597,6 +1111,8 @@ export interface WebhooksModuleClient {
   ): Promise<WebhooksContractMap["webhooks.endpoints.update"]['output']>;
 
   /**
+   * List webhooks events.
+   *
    * Returns one page of the supported outbound event types with versions, summaries and occurrence
    * keys; level 2 adds each payload JSON schema. Use the type ids as subscriptions in
    * webhooks.endpoints.create or webhooks.endpoints.update. Pass nextCursor back as cursor.
@@ -611,8 +1127,7 @@ export interface WebhooksModuleClient {
    * ```ts
    * await moreflow.webhooksEventsList({
    *   level: 1,
-   *   limit: 1,
-   *   cursor: "cursor"
+   *   limit: 1
    * });
    * ```
    *
@@ -642,43 +1157,43 @@ export const webhooksMethodEntries: ReadonlyArray<readonly [method: string, oper
 
 export function createWebhooksModuleClient(invoker: OperationInvoker): WebhooksModuleClient {
   return {
-    webhooksCapabilitiesGet(input = {}, options) {
+    capabilitiesGet(input = {}, options) {
       return invoker.invokeOperation("webhooks.capabilities.get", input, options) as Promise<WebhooksContractMap["webhooks.capabilities.get"]['output']>;
     },
-    webhooksDeliveriesGet(input, options) {
+    deliveriesGet(input, options) {
       return invoker.invokeOperation("webhooks.deliveries.get", input, options) as Promise<WebhooksContractMap["webhooks.deliveries.get"]['output']>;
     },
-    webhooksDeliveriesList(input = {}, options) {
+    deliveriesList(input = {}, options) {
       return invoker.invokeOperation("webhooks.deliveries.list", input, options) as Promise<WebhooksContractMap["webhooks.deliveries.list"]['output']>;
     },
-    webhooksDeliveriesRedeliver(input, options) {
+    deliveriesRedeliver(input, options) {
       return invoker.invokeOperation("webhooks.deliveries.redeliver", input, options) as Promise<WebhooksContractMap["webhooks.deliveries.redeliver"]['output']>;
     },
-    webhooksEndpointsCreate(input, options) {
+    endpointsCreate(input, options) {
       return invoker.invokeOperation("webhooks.endpoints.create", input, options) as Promise<WebhooksContractMap["webhooks.endpoints.create"]['output']>;
     },
-    webhooksEndpointsDelete(input, options) {
+    endpointsDelete(input, options) {
       return invoker.invokeOperation("webhooks.endpoints.delete", input, options) as Promise<WebhooksContractMap["webhooks.endpoints.delete"]['output']>;
     },
-    webhooksEndpointsEnabledUpdate(input, options) {
+    endpointsEnabledUpdate(input, options) {
       return invoker.invokeOperation("webhooks.endpoints.enabled.update", input, options) as Promise<WebhooksContractMap["webhooks.endpoints.enabled.update"]['output']>;
     },
-    webhooksEndpointsGet(input, options) {
+    endpointsGet(input, options) {
       return invoker.invokeOperation("webhooks.endpoints.get", input, options) as Promise<WebhooksContractMap["webhooks.endpoints.get"]['output']>;
     },
-    webhooksEndpointsList(input = {}, options) {
+    endpointsList(input = {}, options) {
       return invoker.invokeOperation("webhooks.endpoints.list", input, options) as Promise<WebhooksContractMap["webhooks.endpoints.list"]['output']>;
     },
-    webhooksEndpointsRotateSecret(input, options) {
+    endpointsRotateSecret(input, options) {
       return invoker.invokeOperation("webhooks.endpoints.rotateSecret", input, options) as Promise<WebhooksContractMap["webhooks.endpoints.rotateSecret"]['output']>;
     },
-    webhooksEndpointsTest(input, options) {
+    endpointsTest(input, options) {
       return invoker.invokeOperation("webhooks.endpoints.test", input, options) as Promise<WebhooksContractMap["webhooks.endpoints.test"]['output']>;
     },
-    webhooksEndpointsUpdate(input, options) {
+    endpointsUpdate(input, options) {
       return invoker.invokeOperation("webhooks.endpoints.update", input, options) as Promise<WebhooksContractMap["webhooks.endpoints.update"]['output']>;
     },
-    webhooksEventsList(input = {}, options) {
+    eventsList(input = {}, options) {
       return invoker.invokeOperation("webhooks.events.list", input, options) as Promise<WebhooksContractMap["webhooks.events.list"]['output']>;
     },
   };

@@ -38,6 +38,7 @@ export type OperationsContractMap = {
         input: {
             id: string;
             level?: (1) | (2) | undefined;
+            include?: Array<("output_schema") | ("platform_errors")> | undefined;
         };
         output: {
             id: string;
@@ -68,6 +69,8 @@ export type OperationsContractMap = {
             };
             requires: Array<string>;
             sideEffects: Array<string>;
+            confirmation: (("never") | ("policy") | ("always")) | (null);
+            reversibility: (("not_applicable") | ("reversible") | ("partially_reversible") | ("irreversible")) | (null);
             agent: ({
                 effect: ("read") | ("local_reversible_write") | ("bulk_write") | ("external_communication") | ("financial_commitment") | ("provider_administration") | ("irreversible_write");
                 confirmation: ("never") | ("policy") | ("always");
@@ -134,6 +137,16 @@ export type OperationsContractMap = {
                     args: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
                     requiredFields: Array<string>;
                 }) | (null);
+                nextAction: ({
+                    kind: ("authenticate") | ("reauthorize") | ("retry") | ("approve") | ("discover");
+                    instruction: string;
+                    resourceMetadataPath: (string) | (null);
+                    settingsPath: (string) | (null);
+                    documentationPath: (string) | (null);
+                    requiredScopes: Array<string>;
+                    retryAfterSeconds: (number) | (null);
+                    idempotency: (("same_key") | ("new_key") | ("add_header")) | (null);
+                }) | (null);
             }>;
             sharedSchemas: (Record<string, (string) | (number) | (boolean) | (null) | (Array<(string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>)>) | (null);
             idempotency: {
@@ -152,6 +165,7 @@ export type OperationsContractMap = {
                     message: string;
                 }) | (null);
             }) | (null);
+            sandboxPolicy: (("allow") | ("simulate") | ("deny")) | (null);
         };
         error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND")>;
     };
@@ -175,6 +189,8 @@ export type OperationsContractMap = {
                     module: string;
                     access: ("read") | ("write");
                 }) | (null);
+                reachable: (boolean) | (null);
+                sandboxPolicy: (("allow") | ("simulate") | ("deny")) | (null);
             }>;
             nextCursor: (string) | (null);
         };
@@ -262,6 +278,9 @@ export type OperationsContractMap = {
         output: {
             items: Array<{
                 id: string;
+                purpose: string;
+                operationCount: number;
+                reachable: (boolean) | (null);
             }>;
             nextCursor: (string) | (null);
         };
@@ -271,9 +290,191 @@ export type OperationsContractMap = {
 export type OperationsOperationId = keyof OperationsContractMap;
 export declare const operationsOperationIds: readonly ["operations.caller.get", "operations.discovery.get", "operations.discovery.list", "operations.discovery.supportedIds.get", "operations.events.list", "operations.invocations.list", "operations.modules.list"];
 export declare const operationsOperationMetadata: Readonly<Record<OperationsOperationId, PublicApiOperationMetadata>>;
+/** `client.operations` and `createOperationsClient()`: methods named without the `operations` prefix. */
 export interface OperationsModuleClient {
     /**
-     * Read Calling Credential.
+     * Read the calling credential.
+     *
+     * Returns the static API token or OAuth grant that made this call: its kind, the account it acts
+     * in (with the live or sandbox mode), the deployment environment, its granted scopes and, for an
+     * OAuth grant, the client, the reach and the user it acts as. It never returns the secret. Every
+     * valid API token and OAuth grant may call it, whatever its scopes; a signed-in session is refused
+     * and reads users.current.get instead. Call it before writing to confirm which account a
+     * credential acts in.
+     *
+     * Operation `operations.caller.get` (query, beta, contract v1).
+     *
+     * @example A static API token asks who it is
+     * ```ts
+     * await moreflow.operations.callerGet({});
+     * ```
+     *
+     * @example An OAuth grant of a connected agent asks who it is
+     * ```ts
+     * await moreflow.operations.callerGet({});
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    callerGet(input?: OperationsContractMap["operations.caller.get"]['input'], options?: RequestOptions): Promise<OperationsContractMap["operations.caller.get"]['output']>;
+    /**
+     * Inspect Operation.
+     *
+     * Returns what a caller needs to call one public operation: description, auth and required
+     * context, side effects, example inputs, idempotency, declared errors, and the input JSON Schema
+     * (draft 2020-12). outputSchema and errorSchema are null unless include lists output_schema, which
+     * also adds example outputs. Every $ref of the form #/sharedSchemas/<name> resolves in the
+     * sharedSchemas of the same response; a registered schema too large to repeat (such as
+     * WorkspaceTemplateAutomationGraph) is a $ref to its component in
+     * /operations/openapi.json?module=<module>. level 2 adds the agent planning metadata and related
+     * and next operations. An unknown id fails with NOT_FOUND; find valid ids with
+     * operations.discovery.list.
+     *
+     * Operation `operations.discovery.get` (query, stable, contract v1).
+     *
+     * @example Load serialized Zod input, output, and error metadata for one backend operation.
+     * ```ts
+     * await moreflow.operations.describe({
+     *   id: "invoices.create",
+     *   level: 1
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    describe(input: OperationsContractMap["operations.discovery.get"]['input'], options?: RequestOptions): Promise<OperationsContractMap["operations.discovery.get"]['output']>;
+    /**
+     * List Operations.
+     *
+     * Returns one page of operation summaries visible on the public surface, sorted by id or by
+     * relevance when query is set; filter by module from operations.modules.list. Pass nextCursor back
+     * as cursor for the next page. Call operations.discovery.get with an id for its input, output and
+     * error schemas.
+     *
+     * Operation `operations.discovery.list` (query, stable, contract v1).
+     * Cursor-paginated: `iterate("operations.discovery.list", input)` walks every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `INVALID_CURSOR`: The discovery cursor is malformed or expired. Recovery:
+     *   `operations.discovery.list`.
+     *
+     * @example List discoverable backend operation summaries.
+     * ```ts
+     * await moreflow.operations.list({
+     *   module: "invoices",
+     *   query: "invoice",
+     *   limit: 1
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    list(input?: OperationsContractMap["operations.discovery.list"]['input'], options?: RequestOptions): Promise<OperationsContractMap["operations.discovery.list"]['output']>;
+    /**
+     * List operation IDs.
+     *
+     * Returns the ids of every operation the caller can currently discover on the public surface, with
+     * no summaries or schemas. Use it to check whether an id exists; use operations.discovery.list to
+     * browse summaries and operations.discovery.get for one operation's schemas.
+     *
+     * Operation `operations.discovery.supportedIds.get` (query, beta, contract v1).
+     *
+     * @example List discoverable operation ids
+     * ```ts
+     * await moreflow.operations.discoverySupportedIdsGet({});
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    discoverySupportedIdsGet(input?: OperationsContractMap["operations.discovery.supportedIds.get"]['input'], options?: RequestOptions): Promise<OperationsContractMap["operations.discovery.supportedIds.get"]['output']>;
+    /**
+     * List operations events.
+     *
+     * Returns the operation invalidation events of the last seven days for the authenticated account,
+     * optionally filtered by operationIds; integration tokens only see events of operations their
+     * scopes grant. accountId must be the authenticated tenant. To resume a sync, pass the last seen
+     * event cursor as afterEventCursor; page on with nextCursor as cursor.
+     *
+     * Operation `operations.events.list` (query, stable, contract v1).
+     * Cursor-paginated: `iterate("operations.events.list", input)` walks every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `INVALID_CURSOR`: The cursor or afterEventCursor is malformed, or it is older than the seven-day
+     *   replay retention. Recovery: `operations.events.list`.
+     *
+     * @example Read retained operation events for one authenticated account.
+     * ```ts
+     * await moreflow.operations.eventsList({
+     *   operationIds: [
+     *     "invoices.create"
+     *   ],
+     *   limit: 1
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    eventsList(input?: OperationsContractMap["operations.events.list"]['input'], options?: RequestOptions): Promise<OperationsContractMap["operations.events.list"]['output']>;
+    /**
+     * List operations invocations.
+     *
+     * Returns one page of the audited operation calls made by the calling integration token or service
+     * principal in its own account, filtered by operationId, transport, outcome, requestId or an
+     * occurredAt range. accountId must be the authenticated tenant. Pass nextCursor back as cursor for
+     * the next page.
+     *
+     * Operation `operations.invocations.list` (query, stable, contract v1).
+     * Cursor-paginated: `iterate("operations.invocations.list", input)` walks every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `INVALID_CURSOR`: The cursor is malformed or expired. Recovery: `operations.invocations.list`.
+     *
+     * @example Read retained operation invocations for the authenticated machine principal.
+     * ```ts
+     * await moreflow.operations.invocationsList({
+     *   operationId: "invoices.create",
+     *   transport: "http",
+     *   outcome: "succeeded",
+     *   requestId: "req_cb240cc623ef",
+     *   occurredStartAt: "2026-11-18T09:30:00.000Z",
+     *   occurredEndAt: "2026-11-18T09:30:00.000Z",
+     *   limit: 1
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    invocationsList(input?: OperationsContractMap["operations.invocations.list"]['input'], options?: RequestOptions): Promise<OperationsContractMap["operations.invocations.list"]['output']>;
+    /**
+     * List operation modules.
+     *
+     * Returns every module with at least one public operation in one page, sorted by id: its purpose,
+     * how many operations it lists and, for a call with an API credential, whether that credential can
+     * call any of them. query matches module ids case-insensitively. Pass a module id to
+     * operations.discovery.list to list its operations.
+     *
+     * Operation `operations.modules.list` (query, stable, contract v1).
+     * Cursor-paginated: `iterate("operations.modules.list", input)` walks every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `INVALID_CURSOR`: The module cursor is malformed or expired. Recovery:
+     *   `operations.modules.list`.
+     *
+     * @example List modules that contain discoverable backend operations.
+     * ```ts
+     * await moreflow.operations.modulesList({
+     *   query: "meet"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    modulesList(input?: OperationsContractMap["operations.modules.list"]['input'], options?: RequestOptions): Promise<OperationsContractMap["operations.modules.list"]['output']>;
+}
+/** The flat, module-prefixed methods `MoreflowApiClient` exposes for this module. */
+export interface OperationsFlatMethods {
+    /**
+     * Read the calling credential.
      *
      * Returns the static API token or OAuth grant that made this call: its kind, the account it acts
      * in (with the live or sandbox mode), the deployment environment, its granted scopes and, for an
@@ -300,9 +501,14 @@ export interface OperationsModuleClient {
     /**
      * Inspect Operation.
      *
-     * Returns the full contract of one public operation: description, auth and required context, side
-     * effects, examples, idempotency, declared errors, and JSON schemas for input and output. level 2
-     * adds related and next operations. An unknown id fails with NOT_FOUND; find valid ids with
+     * Returns what a caller needs to call one public operation: description, auth and required
+     * context, side effects, example inputs, idempotency, declared errors, and the input JSON Schema
+     * (draft 2020-12). outputSchema and errorSchema are null unless include lists output_schema, which
+     * also adds example outputs. Every $ref of the form #/sharedSchemas/<name> resolves in the
+     * sharedSchemas of the same response; a registered schema too large to repeat (such as
+     * WorkspaceTemplateAutomationGraph) is a $ref to its component in
+     * /operations/openapi.json?module=<module>. level 2 adds the agent planning metadata and related
+     * and next operations. An unknown id fails with NOT_FOUND; find valid ids with
      * operations.discovery.list.
      *
      * Operation `operations.discovery.get` (query, stable, contract v1).
@@ -310,7 +516,7 @@ export interface OperationsModuleClient {
      * @example Load serialized Zod input, output, and error metadata for one backend operation.
      * ```ts
      * await moreflow.operationsDescribe({
-     *   id: "id",
+     *   id: "invoices.create",
      *   level: 1
      * });
      * ```
@@ -336,9 +542,8 @@ export interface OperationsModuleClient {
      * @example List discoverable backend operation summaries.
      * ```ts
      * await moreflow.operationsList({
-     *   module: "module",
-     *   query: "query",
-     *   cursor: "cursor",
+     *   module: "invoices",
+     *   query: "invoice",
      *   limit: 1
      * });
      * ```
@@ -347,9 +552,11 @@ export interface OperationsModuleClient {
      */
     operationsList(input?: OperationsContractMap["operations.discovery.list"]['input'], options?: RequestOptions): Promise<OperationsContractMap["operations.discovery.list"]['output']>;
     /**
-     * List Operation IDs.
+     * List operation IDs.
      *
-     * List all currently discoverable backend operation identifiers.
+     * Returns the ids of every operation the caller can currently discover on the public surface, with
+     * no summaries or schemas. Use it to check whether an id exists; use operations.discovery.list to
+     * browse summaries and operations.discovery.get for one operation's schemas.
      *
      * Operation `operations.discovery.supportedIds.get` (query, beta, contract v1).
      *
@@ -362,6 +569,8 @@ export interface OperationsModuleClient {
      */
     operationsDiscoverySupportedIdsGet(input?: OperationsContractMap["operations.discovery.supportedIds.get"]['input'], options?: RequestOptions): Promise<OperationsContractMap["operations.discovery.supportedIds.get"]['output']>;
     /**
+     * List operations events.
+     *
      * Returns the operation invalidation events of the last seven days for the authenticated account,
      * optionally filtered by operationIds; integration tokens only see events of operations their
      * scopes grant. accountId must be the authenticated tenant. To resume a sync, pass the last seen
@@ -378,10 +587,8 @@ export interface OperationsModuleClient {
      * ```ts
      * await moreflow.operationsEventsList({
      *   operationIds: [
-     *     "operation_id"
+     *     "invoices.create"
      *   ],
-     *   afterEventCursor: "after_event_cursor",
-     *   cursor: "cursor",
      *   limit: 1
      * });
      * ```
@@ -390,6 +597,8 @@ export interface OperationsModuleClient {
      */
     operationsEventsList(input?: OperationsContractMap["operations.events.list"]['input'], options?: RequestOptions): Promise<OperationsContractMap["operations.events.list"]['output']>;
     /**
+     * List operations invocations.
+     *
      * Returns one page of the audited operation calls made by the calling integration token or service
      * principal in its own account, filtered by operationId, transport, outcome, requestId or an
      * occurredAt range. accountId must be the authenticated tenant. Pass nextCursor back as cursor for
@@ -404,13 +613,12 @@ export interface OperationsModuleClient {
      * @example Read retained operation invocations for the authenticated machine principal.
      * ```ts
      * await moreflow.operationsInvocationsList({
-     *   operationId: "operation_id",
+     *   operationId: "invoices.create",
      *   transport: "http",
      *   outcome: "succeeded",
-     *   requestId: "request_id",
+     *   requestId: "req_cb240cc623ef",
      *   occurredStartAt: "2026-11-18T09:30:00.000Z",
      *   occurredEndAt: "2026-11-18T09:30:00.000Z",
-     *   cursor: "cursor",
      *   limit: 1
      * });
      * ```
@@ -419,10 +627,11 @@ export interface OperationsModuleClient {
      */
     operationsInvocationsList(input?: OperationsContractMap["operations.invocations.list"]['input'], options?: RequestOptions): Promise<OperationsContractMap["operations.invocations.list"]['output']>;
     /**
-     * List Operation Modules.
+     * List operation modules.
      *
-     * Returns one page of module ids, sorted alphabetically, that contain at least one public
-     * operation; query matches module ids case-insensitively. Pass a module id to
+     * Returns every module with at least one public operation in one page, sorted by id: its purpose,
+     * how many operations it lists and, for a call with an API credential, whether that credential can
+     * call any of them. query matches module ids case-insensitively. Pass a module id to
      * operations.discovery.list to list its operations.
      *
      * Operation `operations.modules.list` (query, stable, contract v1).
@@ -435,10 +644,7 @@ export interface OperationsModuleClient {
      * @example List modules that contain discoverable backend operations.
      * ```ts
      * await moreflow.operationsModulesList({
-     *   module: "module",
-     *   query: "query",
-     *   cursor: "cursor",
-     *   limit: 1
+     *   query: "meet"
      * });
      * ```
      *

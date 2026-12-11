@@ -245,6 +245,44 @@ export type PartnersContractMap = {
         };
         error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORBIDDEN")>;
     };
+    "partners.funnel.get": {
+        input: Record<string, never>;
+        output: {
+            id: "partner_funnel";
+            trackedLinkUrl: (string) | (null);
+            destinations: Array<("signup") | ("demo")>;
+            totals: {
+                clicks: number;
+                signups: number;
+                paying: number;
+                clickToSignupRate: (number) | (null);
+                signupToPayingRate: (number) | (null);
+                clickToPayingRate: (number) | (null);
+            };
+            subIdBreakdown: Array<{
+                subId: (string) | (null);
+                clicks: number;
+                signups: number;
+                paying: number;
+                clickToSignupRate: (number) | (null);
+                signupToPayingRate: (number) | (null);
+                clickToPayingRate: (number) | (null);
+            }>;
+            subIdBreakdownTruncated: boolean;
+            tierProgress: {
+                payingClientCount: number;
+                tier: ("registered") | ("silver") | ("gold");
+                rateBps: number;
+                nextTier: ({
+                    id: ("registered") | ("silver") | ("gold");
+                    minPayingClients: number;
+                    rateBps: number;
+                    clientsRemaining: number;
+                }) | (null);
+            };
+        };
+        error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORBIDDEN")>;
+    };
     "partners.get": {
         input: Record<string, never>;
         output: ({
@@ -389,8 +427,9 @@ export type PartnersContractMap = {
     };
 };
 export type PartnersOperationId = keyof PartnersContractMap;
-export declare const partnersOperationIds: readonly ["partners.alertRules.list", "partners.alertRules.update", "partners.clientAlerts.list", "partners.clients.health.list", "partners.clients.healthChecks.run", "partners.clients.list", "partners.collaborations.delete", "partners.collaborations.get", "partners.collaborations.list", "partners.collaborations.openings.create", "partners.collaborations.requests.create", "partners.collaboratorAssignments.create", "partners.collaboratorAssignments.delete", "partners.collaborators.list", "partners.commissions.list", "partners.commissions.summary.get", "partners.get", "partners.referrals.list", "partners.staff.list", "partners.workspaceTemplates.delete", "partners.workspaceTemplates.get", "partners.workspaceTemplates.list", "partners.workspaceTemplates.versions.create"];
+export declare const partnersOperationIds: readonly ["partners.alertRules.list", "partners.alertRules.update", "partners.clientAlerts.list", "partners.clients.health.list", "partners.clients.healthChecks.run", "partners.clients.list", "partners.collaborations.delete", "partners.collaborations.get", "partners.collaborations.list", "partners.collaborations.openings.create", "partners.collaborations.requests.create", "partners.collaboratorAssignments.create", "partners.collaboratorAssignments.delete", "partners.collaborators.list", "partners.commissions.list", "partners.commissions.summary.get", "partners.funnel.get", "partners.get", "partners.referrals.list", "partners.staff.list", "partners.workspaceTemplates.delete", "partners.workspaceTemplates.get", "partners.workspaceTemplates.list", "partners.workspaceTemplates.versions.create"];
 export declare const partnersOperationMetadata: Readonly<Record<PartnersOperationId, PublicApiOperationMetadata>>;
+/** `client.partners` and `createPartnersClient()`: methods named without the `partners` prefix. */
 export interface PartnersModuleClient {
     /**
      * List client alert rules.
@@ -398,7 +437,656 @@ export interface PartnersModuleClient {
      * Every rule is on by default. A rule without a stored setting shows its default threshold and
      * default true. capabilities.canManage says whether the caller may change the rule.
      *
-     * Operation `partners.alertRules.list` (query, beta, contract v2).
+     * Operation `partners.alertRules.list` (query, beta, contract v3).
+     * Cursor-paginated: `iterate("partners.alertRules.list", input)` walks every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `INVALID_CURSOR`: The cursor is malformed, expired, or was issued for a different query.
+     *   Recovery: `partners.alertRules.list`.
+     *
+     * @example List the alert rules
+     * ```ts
+     * await moreflow.partners.alertRulesList({
+     *   limit: 50
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    alertRulesList(input?: PartnersContractMap["partners.alertRules.list"]['input'], options?: RequestOptions): Promise<PartnersContractMap["partners.alertRules.list"]['output']>;
+    /**
+     * Update a client alert rule.
+     *
+     * Partner admins and relationship managers only. The change applies to the partner’s clients from
+     * the next health refresh. Thresholds are validated against the rule’s range; rules without a
+     * threshold reject one.
+     *
+     * Operation `partners.alertRules.update` (mutation, beta, contract v3).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     *
+     * @example Switch a rule off
+     * ```ts
+     * await moreflow.partners.alertRulesUpdate({
+     *   alertRuleId: "WALLET_LOW",
+     *   enabled: false
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    alertRulesUpdate(input: PartnersContractMap["partners.alertRules.update"]['input'], options?: RequestOptions): Promise<PartnersContractMap["partners.alertRules.update"]['output']>;
+    /**
+     * List partner client alerts.
+     *
+     * Open alerts show what needs attention now; resolved ones show why they closed (cleared, or
+     * access_ended when the client collaboration ended). Staff see the alerts of the clients they
+     * reach.
+     *
+     * Operation `partners.clientAlerts.list` (query, beta, contract v3).
+     * Cursor-paginated: `iterate("partners.clientAlerts.list", input)` walks every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `INVALID_CURSOR`: The cursor is malformed, expired, or was issued for a different query.
+     *   Recovery: `partners.clientAlerts.list`.
+     *
+     * @example List open alerts
+     * ```ts
+     * await moreflow.partners.clientAlertsList({
+     *   status: "open",
+     *   limit: 50
+     * });
+     * ```
+     *
+     * @example List the alerts of one client
+     * ```ts
+     * await moreflow.partners.clientAlertsList({
+     *   targetAccountId: "c1e0b5a4-6f2d-4a7b-8c9e-0d1f2a3b4c5d",
+     *   limit: 50
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    clientAlertsList(input?: PartnersContractMap["partners.clientAlerts.list"]['input'], options?: RequestOptions): Promise<PartnersContractMap["partners.clientAlerts.list"]['output']>;
+    /**
+     * Read partner client health.
+     *
+     * One row per reachable client from the stored health snapshots (refreshed hourly and on request).
+     * A client without a snapshot yet returns status pending_first_check. Partners see the exact
+     * wallet balance. attention is true while one of the partner’s enabled alert rules fires.
+     *
+     * Operation `partners.clients.health.list` (query, beta, contract v3).
+     * Cursor-paginated: `iterate("partners.clients.health.list", input)` walks every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `INVALID_CURSOR`: The cursor is malformed, expired, or was issued for a different query.
+     *   Recovery: `partners.clients.health.list`.
+     *
+     * @example Read the first page of client health
+     * ```ts
+     * await moreflow.partners.clientsHealthList({
+     *   limit: 50
+     * });
+     * ```
+     *
+     * @example Read only the clients that need attention
+     * ```ts
+     * await moreflow.partners.clientsHealthList({
+     *   attentionOnly: true,
+     *   limit: 50
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    clientsHealthList(input?: PartnersContractMap["partners.clients.health.list"]['input'], options?: RequestOptions): Promise<PartnersContractMap["partners.clients.health.list"]['output']>;
+    /**
+     * Refresh a client’s health.
+     *
+     * Reads the client’s facts now, stores the snapshot, and opens or resolves the caller’s alerts for
+     * that client. Allowed once per client every five minutes; a second call inside the window returns
+     * RATE_LIMITED with retryAfter.
+     *
+     * Operation `partners.clients.healthChecks.run` (mutation, beta, contract v3).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `RATE_LIMITED`: The client was checked less than five minutes ago
+     *   (PARTNER_CLIENT_HEALTH_RECENT); context.retryAfter gives the seconds until the next refresh.
+     *   Recovery: `partners.clients.health.list`.
+     *
+     * @example Refresh one client
+     * ```ts
+     * await moreflow.partners.clientsHealthChecksRun({
+     *   targetAccountId: "c1e0b5a4-6f2d-4a7b-8c9e-0d1f2a3b4c5d"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    clientsHealthChecksRun(input: PartnersContractMap["partners.clients.healthChecks.run"]['input'], options?: RequestOptions): Promise<PartnersContractMap["partners.clients.healthChecks.run"]['output']>;
+    /**
+     * List partner clients.
+     *
+     * Partner admins see every active client; other staff see the clients assigned to them. Pass
+     * targetAccountId from a row when you call a client-scoped operation through MCP. A row with
+     * anchorStatus none needs partners.collaborations.openings.create first (its next field). Pages of
+     * up to 100 rows: pass nextCursor back as cursor with the same limit.
+     *
+     * Operation `partners.clients.list` (query, beta, contract v3).
+     * Cursor-paginated: `iterate("partners.clients.list", input)` walks every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `INVALID_CURSOR`: The cursor is malformed, expired, or was issued for a different query.
+     *   Recovery: `partners.clients.list`.
+     *
+     * @example First page with an open and an unopened client
+     * ```ts
+     * await moreflow.partners.clientsList({
+     *   limit: 50
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    clientsList(input?: PartnersContractMap["partners.clients.list"]['input'], options?: RequestOptions): Promise<PartnersContractMap["partners.clients.list"]['output']>;
+    /**
+     * End client collaboration.
+     *
+     * Either side can end a collaboration. The partner-side collaborator access is revoked in the same
+     * change. Requires a partner admin or a staff member with the relationship permission
+     * (partners.staff.list shows who).
+     *
+     * Operation `partners.collaborations.delete` (mutation, beta, contract v3).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `CONFLICT`: The collaboration is no longer pending or active. Recovery:
+     *   `partners.collaborations.get`.
+     *
+     * @example End access to a client
+     * ```ts
+     * await moreflow.partners.collaborationsDelete({
+     *   targetAccountId: "7c1e5a2b-9d4f-4e8a-b3c6-1f2a3b4c5d6e"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    collaborationsDelete(input: PartnersContractMap["partners.collaborations.delete"]['input'], options?: RequestOptions): Promise<PartnersContractMap["partners.collaborations.delete"]['output']>;
+    /**
+     * Get a client collaboration.
+     *
+     * Staff see only the clients they reach. Fails with COLLABORATION_NOT_FOUND when the partner never
+     * requested the client or the caller does not reach it.
+     *
+     * Operation `partners.collaborations.get` (query, beta, contract v3).
+     *
+     * @example Active admin collaboration
+     * ```ts
+     * await moreflow.partners.collaborationsGet({
+     *   targetAccountId: "7c1e5a2b-9d4f-4e8a-b3c6-1f2a3b4c5d6e"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    collaborationsGet(input: PartnersContractMap["partners.collaborations.get"]['input'], options?: RequestOptions): Promise<PartnersContractMap["partners.collaborations.get"]['output']>;
+    /**
+     * List partner collaborations.
+     *
+     * Partner admins and relationship managers see every client; other staff see the clients assigned
+     * to them. Filter by status to see pending or active collaborations, and by query to find a client
+     * by company name or account ID. Pages of up to 100 rows: pass nextCursor back as cursor.
+     *
+     * Operation `partners.collaborations.list` (query, beta, contract v3).
+     * Cursor-paginated: `iterate("partners.collaborations.list", input)` walks every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `INVALID_CURSOR`: The cursor is malformed, expired, or was issued for a different query.
+     *   Recovery: `partners.collaborations.list`.
+     *
+     * @example List active collaborations
+     * ```ts
+     * await moreflow.partners.collaborationsList({
+     *   status: "active"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    collaborationsList(input?: PartnersContractMap["partners.collaborations.list"]['input'], options?: RequestOptions): Promise<PartnersContractMap["partners.collaborations.list"]['output']>;
+    /**
+     * Open client account as partner.
+     *
+     * Call it after you gain access, for example after a promotion to partner admin or an assignment.
+     * Reconciles the anchor in the same change, then switch to the client account in your session.
+     * Requires an Idempotency-Key: a repeated key returns the first result.
+     *
+     * Operation `partners.collaborations.openings.create` (mutation, beta, contract v4).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `CONFLICT`: The collaboration with the client is not active, or the caller login or e-mail
+     *   already belongs to a member of the client, so the partner access cannot be opened. Recovery:
+     *   `partners.clients.list`.
+     *
+     * @example Open a client account
+     * ```ts
+     * await moreflow.partners.collaborationsOpeningsCreate({
+     *   targetAccountId: "b7f0c5d2-4a1e-4c3b-9d8e-2f6a1b3c4d5e"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    collaborationsOpeningsCreate(input: PartnersContractMap["partners.collaborations.openings.create"]['input'], options?: RequestOptions): Promise<PartnersContractMap["partners.collaborations.openings.create"]['output']>;
+    /**
+     * Request client access.
+     *
+     * The client owner approves or declines and sets the final scope. A request is refused with the
+     * same error for an unknown account and a wrong code. Without a code, only a client you referred
+     * can be asked. At most two requests are pending per client. Failed codes are rate limited (five
+     * per client and partner per day). Requires a partner admin or a staff member with the
+     * relationship permission (partners.staff.list shows who).
+     *
+     * Operation `partners.collaborations.requests.create` (mutation, beta, contract v3).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `CONFLICT`: The partner requested its own account (SELF_COLLABORATION), the collaboration is
+     *   already active (COLLABORATION_ALREADY_ACTIVE), was declined (COLLABORATOR_REQUEST_DECLINED), or
+     *   a pending limit was reached. Recovery: `partners.collaborations.list`.
+     *
+     * @example Request admin access with a code
+     * ```ts
+     * await moreflow.partners.collaborationsRequestsCreate({
+     *   targetAccountId: "7c1e5a2b-9d4f-4e8a-b3c6-1f2a3b4c5d6e",
+     *   requestCode: "4821",
+     *   role: "admin"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    collaborationsRequestsCreate(input: PartnersContractMap["partners.collaborations.requests.create"]['input'], options?: RequestOptions): Promise<PartnersContractMap["partners.collaborations.requests.create"]['output']>;
+    /**
+     * Assign partner user to client.
+     *
+     * Relationship managers only. The collaboration must be active and the member an active partner
+     * member. Partner admins reach every client without an assignment.
+     *
+     * Operation `partners.collaboratorAssignments.create` (mutation, beta, contract v3).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `CONFLICT`: The client collaboration is not active (COLLABORATION_NOT_ACTIVE). Recovery:
+     *   `partners.clients.list`.
+     *
+     * @example Assign a staff member
+     * ```ts
+     * await moreflow.partners.collaboratorAssignmentsCreate({
+     *   targetAccountId: "b7f0c5d2-4a1e-4c3b-9d8e-2f6a1b3c4d5e",
+     *   partnerUserId: "5d9b3e7a-2c6f-4a18-b4e9-7f1c0d2a6b83"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    collaboratorAssignmentsCreate(input: PartnersContractMap["partners.collaboratorAssignments.create"]['input'], options?: RequestOptions): Promise<PartnersContractMap["partners.collaboratorAssignments.create"]['output']>;
+    /**
+     * Unassign partner user from client.
+     *
+     * Relationship managers only. A partner admin keeps access as admin; any other member loses it in
+     * the same change.
+     *
+     * Operation `partners.collaboratorAssignments.delete` (mutation, beta, contract v3).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     *
+     * @example Unassign a staff member
+     * ```ts
+     * await moreflow.partners.collaboratorAssignmentsDelete({
+     *   targetAccountId: "b7f0c5d2-4a1e-4c3b-9d8e-2f6a1b3c4d5e",
+     *   partnerUserId: "5d9b3e7a-2c6f-4a18-b4e9-7f1c0d2a6b83"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    collaboratorAssignmentsDelete(input: PartnersContractMap["partners.collaboratorAssignments.delete"]['input'], options?: RequestOptions): Promise<PartnersContractMap["partners.collaboratorAssignments.delete"]['output']>;
+    /**
+     * List partner users of a client.
+     *
+     * Relationship managers see every client. Other staff see the clients they reach. Fails with
+     * COLLABORATION_NOT_FOUND for a client the caller does not reach.
+     *
+     * Operation `partners.collaborators.list` (query, beta, contract v3).
+     * Cursor-paginated: `iterate("partners.collaborators.list", input)` walks every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `INVALID_CURSOR`: The cursor is malformed, expired, or was issued for a different query.
+     *   Recovery: `partners.collaborators.list`.
+     *
+     * @example Partner users of a client
+     * ```ts
+     * await moreflow.partners.collaboratorsList({
+     *   targetAccountId: "b7f0c5d2-4a1e-4c3b-9d8e-2f6a1b3c4d5e"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    collaboratorsList(input: PartnersContractMap["partners.collaborators.list"]['input'], options?: RequestOptions): Promise<PartnersContractMap["partners.collaborators.list"]['output']>;
+    /**
+     * List partner commissions.
+     *
+     * Accruals are commission on paid subscription invoices of referred clients (net of VAT);
+     * reversals take commission back after a refund or a lost dispute. State is pending (on hold),
+     * payable, in_payout (in a payout not transferred yet) or paid. Requires an active owner or admin.
+     * Pages with cursor and limit.
+     *
+     * Operation `partners.commissions.list` (query, beta, contract v3).
+     * Cursor-paginated: `iterate("partners.commissions.list", input)` walks every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `INVALID_CURSOR`: The cursor is malformed, expired, or was issued for a different query.
+     *   Recovery: `partners.commissions.list`.
+     *
+     * @example List the first page of commissions
+     * ```ts
+     * await moreflow.partners.commissionsList({});
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    commissionsList(input?: PartnersContractMap["partners.commissions.list"]['input'], options?: RequestOptions): Promise<PartnersContractMap["partners.commissions.list"]['output']>;
+    /**
+     * Summarize partner commissions.
+     *
+     * Amounts are cents of net commission in eur. The rank (registered 20%, silver 25% from 5, gold
+     * 30% from 15 active paying referred clients) is evaluated live; nextTier says how many paying
+     * clients are missing for the next rank (null at gold) and tiers lists the whole schedule.
+     * Requires an active owner or admin (canManagePartnerProgram on partners.get).
+     *
+     * Operation `partners.commissions.summary.get` (query, beta, contract v2).
+     *
+     * @example Summarize commissions
+     * ```ts
+     * await moreflow.partners.commissionsSummaryGet({});
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    commissionsSummaryGet(input?: PartnersContractMap["partners.commissions.summary.get"]['input'], options?: RequestOptions): Promise<PartnersContractMap["partners.commissions.summary.get"]['output']>;
+    /**
+     * Get partner funnel.
+     *
+     * All-time counts. Clicks come from the tracked link `<origin>/r/<partnerCode>?sub=<subId>`
+     * (trackedLinkUrl, the same base link as partners.get referralUrl; known bots excluded); signups
+     * are accounts that signed up with the partner code, attributed to the sub-ID of their link;
+     * paying are those with a first paid subscription invoice and an active subscription now. Rates
+     * are null when the step before has no events. tierProgress counts paying clients from every
+     * source, like partners.commissions.summary.get. Requires an active owner or admin
+     * (canManagePartnerProgram on partners.get) of an enrolled partner account.
+     *
+     * Operation `partners.funnel.get` (query, beta, contract v1).
+     *
+     * @example Read the funnel
+     * ```ts
+     * await moreflow.partners.funnelGet({});
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    funnelGet(input?: PartnersContractMap["partners.funnel.get"]['input'], options?: RequestOptions): Promise<PartnersContractMap["partners.funnel.get"]['output']>;
+    /**
+     * Get partner program.
+     *
+     * Returns status not_enrolled or enrolled; both carry capabilities, whose canManagePartnerProgram
+     * says whether the caller may enroll in the moreflow web app. Enrolled adds the partner code and
+     * the tracked referral link <origin>/r/<partnerCode>. Both carry terms: the Partner Program Terms
+     * version in force (currentVersion, text at /trust/partner-terms), the accepted version and time,
+     * and currentVersionAccepted; while it is false an enrolled partner accepts the current terms in
+     * the moreflow web app. An enrolled partner also carries standing (Terms Section 6): status
+     * active, suspended or terminated, a pending termination with its date, and whether referrals are
+     * accepted and payouts frozen; an owner or admin gives notice in the moreflow web app. Not being
+     * enrolled is a normal state, not an error. Any active member may read it; the tenant comes from
+     * the session.
+     *
+     * Operation `partners.get` (query, beta, contract v2).
+     *
+     * @example Show the referral link
+     * ```ts
+     * await moreflow.partners.get({});
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    get(input?: PartnersContractMap["partners.get"]['input'], options?: RequestOptions): Promise<PartnersContractMap["partners.get"]['output']>;
+    /**
+     * List partner referrals.
+     *
+     * Each referral is permanent: the client was attributed to the partner at signup (or from a legacy
+     * invite code) and cannot be moved. Each item carries the client company name (null without one).
+     * Requires an active owner or admin (canManagePartnerProgram on partners.get). Pages with cursor
+     * and limit.
+     *
+     * Operation `partners.referrals.list` (query, beta, contract v3).
+     * Cursor-paginated: `iterate("partners.referrals.list", input)` walks every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `INVALID_CURSOR`: The cursor is malformed, expired, or was issued for a different query.
+     *   Recovery: `partners.referrals.list`.
+     *
+     * @example List the first page of referrals
+     * ```ts
+     * await moreflow.partners.referralsList({});
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    referralsList(input?: PartnersContractMap["partners.referrals.list"]['input'], options?: RequestOptions): Promise<PartnersContractMap["partners.referrals.list"]['output']>;
+    /**
+     * List partner staff.
+     *
+     * Shows whether each member is a partner admin (reaches every client), may manage relationships
+     * (request, end, assign, unassign), and how many clients the partner assigned to them. Any active
+     * partner member may read it.
+     *
+     * Operation `partners.staff.list` (query, beta, contract v3).
+     * Cursor-paginated: `iterate("partners.staff.list", input)` walks every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `INVALID_CURSOR`: The cursor is malformed, expired, or was issued for a different query.
+     *   Recovery: `partners.staff.list`.
+     *
+     * @example List partner staff
+     * ```ts
+     * await moreflow.partners.staffList({});
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    staffList(input?: PartnersContractMap["partners.staff.list"]['input'], options?: RequestOptions): Promise<PartnersContractMap["partners.staff.list"]['output']>;
+    /**
+     * Delete partners workspace template.
+     *
+     * Requires an owner or admin of the partner account. Only the partner template is removed: client
+     * accounts that were set up from it keep their fields, views and automations.
+     *
+     * Operation `partners.workspaceTemplates.delete` (mutation, beta, contract v3).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     *
+     * @example Delete a partner template
+     * ```ts
+     * await moreflow.partners.workspaceTemplatesDelete({
+     *   partnerTemplateId: "3f8a1c2e-5b7d-4e9f-a1c3-5e7f9a1b3c5d"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    workspaceTemplatesDelete(input: PartnersContractMap["partners.workspaceTemplates.delete"]['input'], options?: RequestOptions): Promise<PartnersContractMap["partners.workspaceTemplates.delete"]['output']>;
+    /**
+     * Get partners workspace template.
+     *
+     * Any active staff member of an enrolled partner account may read it. Preview and apply the
+     * returned template to a client account in the moreflow web app.
+     *
+     * Operation `partners.workspaceTemplates.get` (query, beta, contract v10).
+     *
+     * @example Read one partner template
+     * ```ts
+     * await moreflow.partners.workspaceTemplatesGet({
+     *   partnerTemplateId: "3f8a1c2e-5b7d-4e9f-a1c3-5e7f9a1b3c5d"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    workspaceTemplatesGet(input: PartnersContractMap["partners.workspaceTemplates.get"]['input'], options?: RequestOptions): Promise<PartnersContractMap["partners.workspaceTemplates.get"]['output']>;
+    /**
+     * List partners workspace templates.
+     *
+     * Any active staff member of an enrolled partner account may read the templates. The result holds
+     * summaries; partners.workspaceTemplates.get returns the payload. A partner keeps at most 50
+     * templates, so the default page holds all of them.
+     *
+     * Operation `partners.workspaceTemplates.list` (query, beta, contract v3).
+     * Cursor-paginated: `iterate("partners.workspaceTemplates.list", input)` walks every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `INVALID_CURSOR`: The cursor is malformed, expired, or was issued for a different query.
+     *   Recovery: `partners.workspaceTemplates.list`.
+     *
+     * @example List the partner templates
+     * ```ts
+     * await moreflow.partners.workspaceTemplatesList({
+     *   limit: 50
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    workspaceTemplatesList(input?: PartnersContractMap["partners.workspaceTemplates.list"]['input'], options?: RequestOptions): Promise<PartnersContractMap["partners.workspaceTemplates.list"]['output']>;
+    /**
+     * Create partners workspace templates version.
+     *
+     * Stores the exported workspace template in the partner account, at the next version. The server
+     * computes what a client installed from the previous version still has (previous) and what the new
+     * version drops (retire). At most 50 templates per partner. Requires an owner or admin of an
+     * enrolled partner. Saves nothing in any client account.
+     *
+     * Operation `partners.workspaceTemplates.versions.create` (mutation, beta, contract v10).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `CONFLICT`: Another save came first (details.code PARTNER_TEMPLATE_VERSION_CONFLICT; read the
+     *   template again and save on top of it), or the partner already holds the maximum number of
+     *   templates (PARTNER_TEMPLATE_LIMIT_REACHED; delete one first). The failure recovery names the
+     *   exact next call. Recovery: `partners.workspaceTemplates.list`.
+     *
+     * @example Save a new template
+     * ```ts
+     * await moreflow.partners.workspaceTemplatesVersionsCreate({
+     *   template: {
+     *     schemaVersion: 1,
+     *     templateId: "workspace-export",
+     *     templateVersion: 1,
+     *     name: "Dental practice setup",
+     *     compatibility: {
+     *       minSchemaVersion: 1
+     *     },
+     *     fields: [],
+     *     views: [],
+     *     automations: [],
+     *     retire: []
+     *   }
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    workspaceTemplatesVersionsCreate(input: PartnersContractMap["partners.workspaceTemplates.versions.create"]['input'], options?: RequestOptions): Promise<PartnersContractMap["partners.workspaceTemplates.versions.create"]['output']>;
+}
+/** The flat, module-prefixed methods `MoreflowApiClient` exposes for this module. */
+export interface PartnersFlatMethods {
+    /**
+     * List client alert rules.
+     *
+     * Every rule is on by default. A rule without a stored setting shows its default threshold and
+     * default true. capabilities.canManage says whether the caller may change the rule.
+     *
+     * Operation `partners.alertRules.list` (query, beta, contract v3).
      * Cursor-paginated: `iterate("partners.alertRules.list", input)` walks every page.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
@@ -422,9 +1110,13 @@ export interface PartnersModuleClient {
      * the next health refresh. Thresholds are validated against the rule’s range; rules without a
      * threshold reject one.
      *
-     * Operation `partners.alertRules.update` (mutation, beta, contract v2).
+     * Operation `partners.alertRules.update` (mutation, beta, contract v3).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Switch a rule off
      * ```ts
@@ -444,7 +1136,7 @@ export interface PartnersModuleClient {
      * access_ended when the client collaboration ended). Staff see the alerts of the clients they
      * reach.
      *
-     * Operation `partners.clientAlerts.list` (query, beta, contract v2).
+     * Operation `partners.clientAlerts.list` (query, beta, contract v3).
      * Cursor-paginated: `iterate("partners.clientAlerts.list", input)` walks every page.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
@@ -477,7 +1169,7 @@ export interface PartnersModuleClient {
      * A client without a snapshot yet returns status pending_first_check. Partners see the exact
      * wallet balance. attention is true while one of the partner’s enabled alert rules fires.
      *
-     * Operation `partners.clients.health.list` (query, beta, contract v2).
+     * Operation `partners.clients.health.list` (query, beta, contract v3).
      * Cursor-paginated: `iterate("partners.clients.health.list", input)` walks every page.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
@@ -509,11 +1201,13 @@ export interface PartnersModuleClient {
      * that client. Allowed once per client every five minutes; a second call inside the window returns
      * RATE_LIMITED with retryAfter.
      *
-     * Operation `partners.clients.healthChecks.run` (mutation, beta, contract v2).
+     * Operation `partners.clients.healthChecks.run` (mutation, beta, contract v3).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `RATE_LIMITED`: The client was checked less than five minutes ago
      *   (PARTNER_CLIENT_HEALTH_RECENT); context.retryAfter gives the seconds until the next refresh.
      *   Recovery: `partners.clients.health.list`.
@@ -536,7 +1230,7 @@ export interface PartnersModuleClient {
      * anchorStatus none needs partners.collaborations.openings.create first (its next field). Pages of
      * up to 100 rows: pass nextCursor back as cursor with the same limit.
      *
-     * Operation `partners.clients.list` (query, beta, contract v2).
+     * Operation `partners.clients.list` (query, beta, contract v3).
      * Cursor-paginated: `iterate("partners.clients.list", input)` walks every page.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
@@ -560,15 +1254,19 @@ export interface PartnersModuleClient {
      * change. Requires a partner admin or a staff member with the relationship permission
      * (partners.staff.list shows who).
      *
-     * Operation `partners.collaborations.delete` (mutation, beta, contract v2).
+     * Operation `partners.collaborations.delete` (mutation, beta, contract v3).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: The collaboration is no longer pending or active. Recovery:
      *   `partners.collaborations.get`.
      *
@@ -588,7 +1286,7 @@ export interface PartnersModuleClient {
      * Staff see only the clients they reach. Fails with COLLABORATION_NOT_FOUND when the partner never
      * requested the client or the caller does not reach it.
      *
-     * Operation `partners.collaborations.get` (query, beta, contract v2).
+     * Operation `partners.collaborations.get` (query, beta, contract v3).
      *
      * @example Active admin collaboration
      * ```ts
@@ -607,7 +1305,7 @@ export interface PartnersModuleClient {
      * to them. Filter by status to see pending or active collaborations, and by query to find a client
      * by company name or account ID. Pages of up to 100 rows: pass nextCursor back as cursor.
      *
-     * Operation `partners.collaborations.list` (query, beta, contract v2).
+     * Operation `partners.collaborations.list` (query, beta, contract v3).
      * Cursor-paginated: `iterate("partners.collaborations.list", input)` walks every page.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
@@ -631,15 +1329,19 @@ export interface PartnersModuleClient {
      * Reconciles the anchor in the same change, then switch to the client account in your session.
      * Requires an Idempotency-Key: a repeated key returns the first result.
      *
-     * Operation `partners.collaborations.openings.create` (mutation, beta, contract v3).
+     * Operation `partners.collaborations.openings.create` (mutation, beta, contract v4).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: The collaboration with the client is not active, or the caller login or e-mail
      *   already belongs to a member of the client, so the partner access cannot be opened. Recovery:
      *   `partners.clients.list`.
@@ -663,15 +1365,19 @@ export interface PartnersModuleClient {
      * per client and partner per day). Requires a partner admin or a staff member with the
      * relationship permission (partners.staff.list shows who).
      *
-     * Operation `partners.collaborations.requests.create` (mutation, beta, contract v2).
+     * Operation `partners.collaborations.requests.create` (mutation, beta, contract v3).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: The partner requested its own account (SELF_COLLABORATION), the collaboration is
      *   already active (COLLABORATION_ALREADY_ACTIVE), was declined (COLLABORATOR_REQUEST_DECLINED), or
      *   a pending limit was reached. Recovery: `partners.collaborations.list`.
@@ -694,15 +1400,19 @@ export interface PartnersModuleClient {
      * Relationship managers only. The collaboration must be active and the member an active partner
      * member. Partner admins reach every client without an assignment.
      *
-     * Operation `partners.collaboratorAssignments.create` (mutation, beta, contract v2).
+     * Operation `partners.collaboratorAssignments.create` (mutation, beta, contract v3).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: The client collaboration is not active (COLLABORATION_NOT_ACTIVE). Recovery:
      *   `partners.clients.list`.
      *
@@ -723,15 +1433,19 @@ export interface PartnersModuleClient {
      * Relationship managers only. A partner admin keeps access as admin; any other member loses it in
      * the same change.
      *
-     * Operation `partners.collaboratorAssignments.delete` (mutation, beta, contract v2).
+     * Operation `partners.collaboratorAssignments.delete` (mutation, beta, contract v3).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Unassign a staff member
      * ```ts
@@ -750,7 +1464,7 @@ export interface PartnersModuleClient {
      * Relationship managers see every client. Other staff see the clients they reach. Fails with
      * COLLABORATION_NOT_FOUND for a client the caller does not reach.
      *
-     * Operation `partners.collaborators.list` (query, beta, contract v2).
+     * Operation `partners.collaborators.list` (query, beta, contract v3).
      * Cursor-paginated: `iterate("partners.collaborators.list", input)` walks every page.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
@@ -775,7 +1489,7 @@ export interface PartnersModuleClient {
      * payable, in_payout (in a payout not transferred yet) or paid. Requires an active owner or admin.
      * Pages with cursor and limit.
      *
-     * Operation `partners.commissions.list` (query, beta, contract v2).
+     * Operation `partners.commissions.list` (query, beta, contract v3).
      * Cursor-paginated: `iterate("partners.commissions.list", input)` walks every page.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
@@ -809,11 +1523,32 @@ export interface PartnersModuleClient {
      */
     partnersCommissionsSummaryGet(input?: PartnersContractMap["partners.commissions.summary.get"]['input'], options?: RequestOptions): Promise<PartnersContractMap["partners.commissions.summary.get"]['output']>;
     /**
+     * Get partner funnel.
+     *
+     * All-time counts. Clicks come from the tracked link `<origin>/r/<partnerCode>?sub=<subId>`
+     * (trackedLinkUrl, the same base link as partners.get referralUrl; known bots excluded); signups
+     * are accounts that signed up with the partner code, attributed to the sub-ID of their link;
+     * paying are those with a first paid subscription invoice and an active subscription now. Rates
+     * are null when the step before has no events. tierProgress counts paying clients from every
+     * source, like partners.commissions.summary.get. Requires an active owner or admin
+     * (canManagePartnerProgram on partners.get) of an enrolled partner account.
+     *
+     * Operation `partners.funnel.get` (query, beta, contract v1).
+     *
+     * @example Read the funnel
+     * ```ts
+     * await moreflow.partnersFunnelGet({});
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    partnersFunnelGet(input?: PartnersContractMap["partners.funnel.get"]['input'], options?: RequestOptions): Promise<PartnersContractMap["partners.funnel.get"]['output']>;
+    /**
      * Get partner program.
      *
      * Returns status not_enrolled or enrolled; both carry capabilities, whose canManagePartnerProgram
      * says whether the caller may enroll in the moreflow web app. Enrolled adds the partner code and
-     * the referral link /signup?code=<partnerCode>. Both carry terms: the Partner Program Terms
+     * the tracked referral link <origin>/r/<partnerCode>. Both carry terms: the Partner Program Terms
      * version in force (currentVersion, text at /trust/partner-terms), the accepted version and time,
      * and currentVersionAccepted; while it is false an enrolled partner accepts the current terms in
      * the moreflow web app. An enrolled partner also carries standing (Terms Section 6): status
@@ -840,7 +1575,7 @@ export interface PartnersModuleClient {
      * Requires an active owner or admin (canManagePartnerProgram on partners.get). Pages with cursor
      * and limit.
      *
-     * Operation `partners.referrals.list` (query, beta, contract v2).
+     * Operation `partners.referrals.list` (query, beta, contract v3).
      * Cursor-paginated: `iterate("partners.referrals.list", input)` walks every page.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
@@ -862,7 +1597,7 @@ export interface PartnersModuleClient {
      * (request, end, assign, unassign), and how many clients the partner assigned to them. Any active
      * partner member may read it.
      *
-     * Operation `partners.staff.list` (query, beta, contract v2).
+     * Operation `partners.staff.list` (query, beta, contract v3).
      * Cursor-paginated: `iterate("partners.staff.list", input)` walks every page.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
@@ -878,18 +1613,24 @@ export interface PartnersModuleClient {
      */
     partnersStaffList(input?: PartnersContractMap["partners.staff.list"]['input'], options?: RequestOptions): Promise<PartnersContractMap["partners.staff.list"]['output']>;
     /**
+     * Delete partners workspace template.
+     *
      * Requires an owner or admin of the partner account. Only the partner template is removed: client
      * accounts that were set up from it keep their fields, views and automations.
      *
-     * Operation `partners.workspaceTemplates.delete` (mutation, beta, contract v2).
+     * Operation `partners.workspaceTemplates.delete` (mutation, beta, contract v3).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect. Recovery:
-     *   `operations.discovery.get`.
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *   Recovery: `operations.discovery.get`.
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Delete a partner template
      * ```ts
@@ -902,10 +1643,12 @@ export interface PartnersModuleClient {
      */
     partnersWorkspaceTemplatesDelete(input: PartnersContractMap["partners.workspaceTemplates.delete"]['input'], options?: RequestOptions): Promise<PartnersContractMap["partners.workspaceTemplates.delete"]['output']>;
     /**
+     * Get partners workspace template.
+     *
      * Any active staff member of an enrolled partner account may read it. Preview and apply the
      * returned template to a client account in the moreflow web app.
      *
-     * Operation `partners.workspaceTemplates.get` (query, beta, contract v4).
+     * Operation `partners.workspaceTemplates.get` (query, beta, contract v10).
      *
      * @example Read one partner template
      * ```ts
@@ -918,11 +1661,13 @@ export interface PartnersModuleClient {
      */
     partnersWorkspaceTemplatesGet(input: PartnersContractMap["partners.workspaceTemplates.get"]['input'], options?: RequestOptions): Promise<PartnersContractMap["partners.workspaceTemplates.get"]['output']>;
     /**
+     * List partners workspace templates.
+     *
      * Any active staff member of an enrolled partner account may read the templates. The result holds
      * summaries; partners.workspaceTemplates.get returns the payload. A partner keeps at most 50
      * templates, so the default page holds all of them.
      *
-     * Operation `partners.workspaceTemplates.list` (query, beta, contract v2).
+     * Operation `partners.workspaceTemplates.list` (query, beta, contract v3).
      * Cursor-paginated: `iterate("partners.workspaceTemplates.list", input)` walks every page.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
@@ -940,16 +1685,20 @@ export interface PartnersModuleClient {
      */
     partnersWorkspaceTemplatesList(input?: PartnersContractMap["partners.workspaceTemplates.list"]['input'], options?: RequestOptions): Promise<PartnersContractMap["partners.workspaceTemplates.list"]['output']>;
     /**
+     * Create partners workspace templates version.
+     *
      * Stores the exported workspace template in the partner account, at the next version. The server
      * computes what a client installed from the previous version still has (previous) and what the new
      * version drops (retire). At most 50 templates per partner. Requires an owner or admin of an
      * enrolled partner. Saves nothing in any client account.
      *
-     * Operation `partners.workspaceTemplates.versions.create` (mutation, beta, contract v4).
+     * Operation `partners.workspaceTemplates.versions.create` (mutation, beta, contract v10).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
+     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: Another save came first (details.code PARTNER_TEMPLATE_VERSION_CONFLICT; read the
      *   template again and save on top of it), or the partner already holds the maximum number of
      *   templates (PARTNER_TEMPLATE_LIMIT_REACHED; delete one first). The failure recovery names the
