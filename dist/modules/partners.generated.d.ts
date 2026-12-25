@@ -1,5 +1,5 @@
-import type { ApiUserId, OperationInvoker, PublicApiOperationMetadata, RequestOptions } from '../client-core.js';
-import type { ApiOperationError, CrmWorkspaceTemplatesApplyInputTemplate, PartnersAlertRulesListOutputItems, PartnersClientsHealthListOutputItems, PartnersCollaborationsDeleteOutput, PartnersWorkspaceTemplatesGetOutput } from '../shared-types.generated.js';
+import type { ApiAccountId, OperationInvoker, PublicApiOperationMetadata, RequestOptions } from '../client-core.js';
+import type { ApiOperationError, StandardApiErrorCode, CrmWorkspaceTemplatesApplyInputTemplate, PartnersAlertRulesListOutputItems, PartnersClientsHealthListOutputItems, PartnersCollaborationsDeleteOutput, PartnersWorkspaceTemplatesGetOutput } from '../shared-types.generated.js';
 export type PartnersContractMap = {
     "partners.alertRules.list": {
         input: {
@@ -10,7 +10,7 @@ export type PartnersContractMap = {
             items: Array<PartnersAlertRulesListOutputItems>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
     };
     "partners.alertRules.update": {
         input: {
@@ -19,7 +19,7 @@ export type PartnersContractMap = {
             threshold?: number | undefined;
         };
         output: PartnersAlertRulesListOutputItems;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
     };
     "partners.clientAlerts.list": {
         input: {
@@ -41,10 +41,11 @@ export type PartnersContractMap = {
             }>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
     };
     "partners.clients.health.list": {
         input: {
+            include?: Array<("openAlerts") | ("signals") | ("integrations") | ("failures")> | undefined;
             targetAccountIds?: Array<string> | undefined;
             attentionOnly?: boolean | undefined;
             cursor?: string | undefined;
@@ -54,14 +55,14 @@ export type PartnersContractMap = {
             items: Array<PartnersClientsHealthListOutputItems>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
     };
     "partners.clients.healthChecks.run": {
         input: {
             targetAccountId: string;
         };
         output: PartnersClientsHealthListOutputItems;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("RATE_LIMITED")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "RATE_LIMITED">;
     };
     "partners.clients.list": {
         input: {
@@ -78,7 +79,7 @@ export type PartnersContractMap = {
                 lastUsedAt: (string) | (null);
                 expiresAt: (string) | (null);
                 assignedStaff: (Array<{
-                    userId: ApiUserId;
+                    userId: string;
                     name: string;
                 }>) | (null);
                 next: ({
@@ -90,7 +91,39 @@ export type PartnersContractMap = {
             }>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
+    };
+    "partners.clients.performance.list": {
+        input: {
+            startAt?: string | undefined;
+            endAt?: string | undefined;
+            clientAccountIds?: Array<string> | undefined;
+            cursor?: string | undefined;
+            limit?: number | undefined;
+        };
+        output: {
+            items: Array<{
+                startAt: string;
+                endAt: string;
+                targetAccountId: string;
+                clientName: (string) | (null);
+                approvedRole: (("admin") | ("sales")) | (null);
+                financialsVisible: boolean;
+                agentAccessStatus: ("allowed") | ("withheld") | ("not_applicable");
+                newLeadsCount: (number) | (null);
+                wonDealsCount: (number) | (null);
+                openDealsCount: (number) | (null);
+                activeStudioVideosCount: (number) | (null);
+                publishedPostsCount: (number) | (null);
+                revenueByCurrency: (Array<{
+                    currency: ("EUR") | ("USD");
+                    recognizedCents: number;
+                    invoicedCents: number;
+                }>) | (null);
+            }>;
+            nextCursor: (string) | (null);
+        };
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
     };
     "partners.collaborations.delete": {
         input: {
@@ -99,14 +132,14 @@ export type PartnersContractMap = {
             confirm?: true | undefined;
         };
         output: PartnersCollaborationsDeleteOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("CONFLICT")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "CONFLICT">;
     };
     "partners.collaborations.get": {
         input: {
             targetAccountId: string;
         };
         output: PartnersCollaborationsDeleteOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "partners.collaborations.list": {
         input: {
@@ -119,7 +152,7 @@ export type PartnersContractMap = {
             items: Array<PartnersCollaborationsDeleteOutput>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
     };
     "partners.collaborations.openings.create": {
         input: {
@@ -129,7 +162,7 @@ export type PartnersContractMap = {
         };
         output: {
             id: string;
-            targetAccountId: string;
+            targetAccountId: ApiAccountId;
             next: {
                 operation: "auth.activeAccount.set";
                 args: {
@@ -137,11 +170,12 @@ export type PartnersContractMap = {
                 };
             };
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("CONFLICT")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "CONFLICT">;
     };
     "partners.collaborations.requests.create": {
         input: {
-            targetAccountId: string;
+            targetAccountPublicId?: string | undefined;
+            targetAccountId?: ApiAccountId | undefined;
             requestCode?: string | undefined;
             role: ("admin") | ("sales");
             message?: string | undefined;
@@ -149,7 +183,7 @@ export type PartnersContractMap = {
             confirm?: true | undefined;
         };
         output: PartnersCollaborationsDeleteOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORBIDDEN") | ("CONFLICT")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "CONFLICT">;
     };
     "partners.collaboratorAssignments.create": {
         input: {
@@ -164,7 +198,7 @@ export type PartnersContractMap = {
             partnerUserId: string;
             outcome: ("assigned") | ("already_assigned");
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("CONFLICT")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "CONFLICT">;
     };
     "partners.collaboratorAssignments.delete": {
         input: {
@@ -174,7 +208,7 @@ export type PartnersContractMap = {
             confirm?: true | undefined;
         };
         output: Record<string, never>;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
     };
     "partners.collaborators.list": {
         input: {
@@ -192,7 +226,7 @@ export type PartnersContractMap = {
             }>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR") | ("NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
     };
     "partners.commissions.list": {
         input: {
@@ -217,7 +251,7 @@ export type PartnersContractMap = {
             }>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR") | ("FORBIDDEN")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
     };
     "partners.commissions.summary.get": {
         input: Record<string, never>;
@@ -229,6 +263,16 @@ export type PartnersContractMap = {
             inPayoutCents: number;
             paidCents: number;
             rateBps: number;
+            customDeal: ({
+                rateBps: number;
+                intro: ({
+                    rateBps: number;
+                    months: number;
+                    startsFrom: ("client_first_payment") | ("deal_start");
+                    endsAt: (string) | (null);
+                }) | (null);
+                startedAt: string;
+            }) | (null);
             payingClientCount: number;
             tier: ("registered") | ("silver") | ("gold");
             nextTier: ({
@@ -243,7 +287,7 @@ export type PartnersContractMap = {
                 rateBps: number;
             }>;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORBIDDEN")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "partners.funnel.get": {
         input: Record<string, never>;
@@ -273,6 +317,16 @@ export type PartnersContractMap = {
                 payingClientCount: number;
                 tier: ("registered") | ("silver") | ("gold");
                 rateBps: number;
+                customDeal: ({
+                    rateBps: number;
+                    intro: ({
+                        rateBps: number;
+                        months: number;
+                        startsFrom: ("client_first_payment") | ("deal_start");
+                        endsAt: (string) | (null);
+                    }) | (null);
+                    startedAt: string;
+                }) | (null);
                 nextTier: ({
                     id: ("registered") | ("silver") | ("gold");
                     minPayingClients: number;
@@ -281,7 +335,7 @@ export type PartnersContractMap = {
                 }) | (null);
             };
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORBIDDEN")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "partners.get": {
         input: Record<string, never>;
@@ -310,6 +364,10 @@ export type PartnersContractMap = {
                 partnerMode: ("referrer") | ("agency");
             };
             referralUrl: (string) | (null);
+            link: {
+                name: (string) | (null);
+                destination: ("signup") | ("demo");
+            };
             capabilities: {
                 canViewEarnings: boolean;
                 canManageRelationships: boolean;
@@ -333,7 +391,7 @@ export type PartnersContractMap = {
                 payoutsFrozen: boolean;
             };
         });
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "partners.referrals.list": {
         input: {
@@ -350,7 +408,7 @@ export type PartnersContractMap = {
             }>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR") | ("FORBIDDEN")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
     };
     "partners.staff.list": {
         input: {
@@ -359,7 +417,7 @@ export type PartnersContractMap = {
         };
         output: {
             items: Array<{
-                userId: ApiUserId;
+                userId: string;
                 name: string;
                 email: string;
                 role: ("owner") | ("admin") | ("sales") | ("billing");
@@ -369,7 +427,7 @@ export type PartnersContractMap = {
             }>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
     };
     "partners.workspaceTemplates.delete": {
         input: {
@@ -378,14 +436,14 @@ export type PartnersContractMap = {
             confirm?: true | undefined;
         };
         output: Record<string, never>;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
     };
     "partners.workspaceTemplates.get": {
         input: {
             partnerTemplateId: string;
         };
         output: PartnersWorkspaceTemplatesGetOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "partners.workspaceTemplates.list": {
         input: {
@@ -413,7 +471,7 @@ export type PartnersContractMap = {
             }>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
     };
     "partners.workspaceTemplates.versions.create": {
         input: {
@@ -423,11 +481,11 @@ export type PartnersContractMap = {
             sourceAccountId?: string | undefined;
         };
         output: PartnersWorkspaceTemplatesGetOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("CONFLICT")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "CONFLICT">;
     };
 };
 export type PartnersOperationId = keyof PartnersContractMap;
-export declare const partnersOperationIds: readonly ["partners.alertRules.list", "partners.alertRules.update", "partners.clientAlerts.list", "partners.clients.health.list", "partners.clients.healthChecks.run", "partners.clients.list", "partners.collaborations.delete", "partners.collaborations.get", "partners.collaborations.list", "partners.collaborations.openings.create", "partners.collaborations.requests.create", "partners.collaboratorAssignments.create", "partners.collaboratorAssignments.delete", "partners.collaborators.list", "partners.commissions.list", "partners.commissions.summary.get", "partners.funnel.get", "partners.get", "partners.referrals.list", "partners.staff.list", "partners.workspaceTemplates.delete", "partners.workspaceTemplates.get", "partners.workspaceTemplates.list", "partners.workspaceTemplates.versions.create"];
+export declare const partnersOperationIds: readonly ["partners.alertRules.list", "partners.alertRules.update", "partners.clientAlerts.list", "partners.clients.health.list", "partners.clients.healthChecks.run", "partners.clients.list", "partners.clients.performance.list", "partners.collaborations.delete", "partners.collaborations.get", "partners.collaborations.list", "partners.collaborations.openings.create", "partners.collaborations.requests.create", "partners.collaboratorAssignments.create", "partners.collaboratorAssignments.delete", "partners.collaborators.list", "partners.commissions.list", "partners.commissions.summary.get", "partners.funnel.get", "partners.get", "partners.referrals.list", "partners.staff.list", "partners.workspaceTemplates.delete", "partners.workspaceTemplates.get", "partners.workspaceTemplates.list", "partners.workspaceTemplates.versions.create"];
 export declare const partnersOperationMetadata: Readonly<Record<PartnersOperationId, PublicApiOperationMetadata>>;
 /** `client.partners` and `createPartnersClient()`: methods named without the `partners` prefix. */
 export interface PartnersModuleClient {
@@ -464,10 +522,6 @@ export interface PartnersModuleClient {
      * Operation `partners.alertRules.update` (mutation, beta, contract v3).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
-     *
-     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Switch a rule off
      * ```ts
@@ -517,8 +571,9 @@ export interface PartnersModuleClient {
      * Read partner client health.
      *
      * One row per reachable client from the stored health snapshots (refreshed hourly and on request).
-     * A client without a snapshot yet returns status pending_first_check. Partners see the exact
-     * wallet balance. attention is true while one of the partner’s enabled alert rules fires.
+     * Request integrations, failures, signals and openAlerts via include. A client without a snapshot
+     * yet returns status pending_first_check. Partners see the exact wallet balance. attention is true
+     * while one of the partner’s enabled alert rules fires.
      *
      * Operation `partners.clients.health.list` (query, beta, contract v3).
      * Cursor-paginated: `iterate("partners.clients.health.list", input)` walks every page.
@@ -557,8 +612,6 @@ export interface PartnersModuleClient {
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `RATE_LIMITED`: The client was checked less than five minutes ago
      *   (PARTNER_CLIENT_HEALTH_RECENT); context.retryAfter gives the seconds until the next refresh.
      *   Recovery: `partners.clients.health.list`.
@@ -599,6 +652,31 @@ export interface PartnersModuleClient {
      */
     clientsList(input?: PartnersContractMap["partners.clients.list"]['input'], options?: RequestOptions): Promise<PartnersContractMap["partners.clients.list"]['output']>;
     /**
+     * List partner client performance.
+     *
+     * Read one row per reachable client without targetAccountId. The default is the last 30 days.
+     * Dates include startAt and exclude endAt. Withheld clients have null metrics. Never combine
+     * currency totals.
+     *
+     * Operation `partners.clients.performance.list` (query, beta, contract v1).
+     * Cursor-paginated: `iterate("partners.clients.performance.list", input)` walks every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `INVALID_CURSOR`: The cursor is malformed, expired, or was issued for a different query.
+     *   Recovery: `partners.clients.performance.list`.
+     *
+     * @example Compare leads and revenue across clients
+     * ```ts
+     * await moreflow.partners.clientsPerformanceList({
+     *   startAt: "2026-10-01T00:00:00.000Z",
+     *   endAt: "2026-11-01T00:00:00.000Z"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    clientsPerformanceList(input?: PartnersContractMap["partners.clients.performance.list"]['input'], options?: RequestOptions): Promise<PartnersContractMap["partners.clients.performance.list"]['output']>;
+    /**
      * End client collaboration.
      *
      * Either side can end a collaboration. The partner-side collaborator access is revoked in the same
@@ -615,9 +693,6 @@ export interface PartnersModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: The collaboration is no longer pending or active. Recovery:
      *   `partners.collaborations.get`.
      *
@@ -690,9 +765,6 @@ export interface PartnersModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: The collaboration with the client is not active, or the caller login or e-mail
      *   already belongs to a member of the client, so the partner access cannot be opened. Recovery:
      *   `partners.clients.list`.
@@ -726,9 +798,6 @@ export interface PartnersModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: The partner requested its own account (SELF_COLLABORATION), the collaboration is
      *   already active (COLLABORATION_ALREADY_ACTIVE), was declined (COLLABORATOR_REQUEST_DECLINED), or
      *   a pending limit was reached. Recovery: `partners.collaborations.list`.
@@ -736,7 +805,7 @@ export interface PartnersModuleClient {
      * @example Request admin access with a code
      * ```ts
      * await moreflow.partners.collaborationsRequestsCreate({
-     *   targetAccountId: "7c1e5a2b-9d4f-4e8a-b3c6-1f2a3b4c5d6e",
+     *   targetAccountPublicId: "4829-1038-4726-1950",
      *   requestCode: "4821",
      *   role: "admin"
      * });
@@ -761,9 +830,6 @@ export interface PartnersModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: The client collaboration is not active (COLLABORATION_NOT_ACTIVE). Recovery:
      *   `partners.clients.list`.
      *
@@ -794,9 +860,6 @@ export interface PartnersModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Unassign a staff member
      * ```ts
@@ -860,8 +923,9 @@ export interface PartnersModuleClient {
      *
      * Amounts are cents of net commission in eur. The rank (registered 20%, silver 25% from 5, gold
      * 30% from 15 active paying referred clients) is evaluated live; nextTier says how many paying
-     * clients are missing for the next rank (null at gold) and tiers lists the whole schedule.
-     * Requires an active owner or admin (canManagePartnerProgram on partners.get).
+     * clients are missing for the next rank (null at gold) and tiers lists the whole schedule. A
+     * customDeal agreed with the partner replaces the rank rates. Requires an active owner or admin
+     * (canManagePartnerProgram on partners.get).
      *
      * Operation `partners.commissions.summary.get` (query, beta, contract v2).
      *
@@ -876,13 +940,13 @@ export interface PartnersModuleClient {
     /**
      * Get partner funnel.
      *
-     * All-time counts. Clicks come from the tracked link `<origin>/r/<partnerCode>?sub=<subId>`
-     * (trackedLinkUrl, the same base link as partners.get referralUrl; known bots excluded); signups
-     * are accounts that signed up with the partner code, attributed to the sub-ID of their link;
-     * paying are those with a first paid subscription invoice and an active subscription now. Rates
-     * are null when the step before has no events. tierProgress counts paying clients from every
-     * source, like partners.commissions.summary.get. Requires an active owner or admin
-     * (canManagePartnerProgram on partners.get) of an enrolled partner account.
+     * All-time counts. Clicks come from the tracked link `<origin>/r/<name>` (trackedLinkUrl, the same
+     * base link as partners.get referralUrl; known bots excluded); signups are accounts that signed up
+     * with the partner code. Both are grouped by source: `?sub=<subId>` on the link, otherwise
+     * utm_source or the referring site; paying are those with a first paid subscription invoice and an
+     * active subscription now. Rates are null when the step before has no events. tierProgress counts
+     * paying clients from every source, like partners.commissions.summary.get. Requires an active
+     * owner or admin (canManagePartnerProgram on partners.get) of an enrolled partner account.
      *
      * Operation `partners.funnel.get` (query, beta, contract v1).
      *
@@ -898,15 +962,15 @@ export interface PartnersModuleClient {
      * Get partner program.
      *
      * Returns status not_enrolled or enrolled; both carry capabilities, whose canManagePartnerProgram
-     * says whether the caller may enroll in the moreflow web app. Enrolled adds the partner code and
-     * the tracked referral link <origin>/r/<partnerCode>. Both carry terms: the Partner Program Terms
-     * version in force (currentVersion, text at /trust/partner-terms), the accepted version and time,
-     * and currentVersionAccepted; while it is false an enrolled partner accepts the current terms in
-     * the moreflow web app. An enrolled partner also carries standing (Terms Section 6): status
-     * active, suspended or terminated, a pending termination with its date, and whether referrals are
-     * accepted and payouts frozen; an owner or admin gives notice in the moreflow web app. Not being
-     * enrolled is a normal state, not an error. Any active member may read it; the tenant comes from
-     * the session.
+     * says whether the caller may enroll in the moreflow web app. Enrolled adds the partner code, the
+     * tracked referral link and its settings (link.name, link.destination). Both carry terms: the
+     * Partner Program Terms version in force (currentVersion, text at /trust/partner-terms), the
+     * accepted version and time, and currentVersionAccepted; while it is false an enrolled partner
+     * accepts the current terms in the moreflow web app. An enrolled partner also carries standing
+     * (Terms Section 6): status active, suspended or terminated, a pending termination with its date,
+     * and whether referrals are accepted and payouts frozen; an owner or admin gives notice in the
+     * moreflow web app. Not being enrolled is a normal state, not an error. Any active member may read
+     * it; the tenant comes from the session.
      *
      * Operation `partners.get` (query, beta, contract v2).
      *
@@ -979,9 +1043,6 @@ export interface PartnersModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Delete a partner template
      * ```ts
@@ -999,7 +1060,7 @@ export interface PartnersModuleClient {
      * Any active staff member of an enrolled partner account may read it. Preview and apply the
      * returned template to a client account in the moreflow web app.
      *
-     * Operation `partners.workspaceTemplates.get` (query, beta, contract v10).
+     * Operation `partners.workspaceTemplates.get` (query, beta, contract v14).
      *
      * @example Read one partner template
      * ```ts
@@ -1043,13 +1104,11 @@ export interface PartnersModuleClient {
      * version drops (retire). At most 50 templates per partner. Requires an owner or admin of an
      * enrolled partner. Saves nothing in any client account.
      *
-     * Operation `partners.workspaceTemplates.versions.create` (mutation, beta, contract v10).
+     * Operation `partners.workspaceTemplates.versions.create` (mutation, beta, contract v15).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: Another save came first (details.code PARTNER_TEMPLATE_VERSION_CONFLICT; read the
      *   template again and save on top of it), or the partner already holds the maximum number of
      *   templates (PARTNER_TEMPLATE_LIMIT_REACHED; delete one first). The failure recovery names the
@@ -1114,10 +1173,6 @@ export interface PartnersFlatMethods {
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      *
-     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
-     *
      * @example Switch a rule off
      * ```ts
      * await moreflow.partnersAlertRulesUpdate({
@@ -1166,8 +1221,9 @@ export interface PartnersFlatMethods {
      * Read partner client health.
      *
      * One row per reachable client from the stored health snapshots (refreshed hourly and on request).
-     * A client without a snapshot yet returns status pending_first_check. Partners see the exact
-     * wallet balance. attention is true while one of the partner’s enabled alert rules fires.
+     * Request integrations, failures, signals and openAlerts via include. A client without a snapshot
+     * yet returns status pending_first_check. Partners see the exact wallet balance. attention is true
+     * while one of the partner’s enabled alert rules fires.
      *
      * Operation `partners.clients.health.list` (query, beta, contract v3).
      * Cursor-paginated: `iterate("partners.clients.health.list", input)` walks every page.
@@ -1206,8 +1262,6 @@ export interface PartnersFlatMethods {
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `RATE_LIMITED`: The client was checked less than five minutes ago
      *   (PARTNER_CLIENT_HEALTH_RECENT); context.retryAfter gives the seconds until the next refresh.
      *   Recovery: `partners.clients.health.list`.
@@ -1248,6 +1302,31 @@ export interface PartnersFlatMethods {
      */
     partnersClientsList(input?: PartnersContractMap["partners.clients.list"]['input'], options?: RequestOptions): Promise<PartnersContractMap["partners.clients.list"]['output']>;
     /**
+     * List partner client performance.
+     *
+     * Read one row per reachable client without targetAccountId. The default is the last 30 days.
+     * Dates include startAt and exclude endAt. Withheld clients have null metrics. Never combine
+     * currency totals.
+     *
+     * Operation `partners.clients.performance.list` (query, beta, contract v1).
+     * Cursor-paginated: `iterate("partners.clients.performance.list", input)` walks every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `INVALID_CURSOR`: The cursor is malformed, expired, or was issued for a different query.
+     *   Recovery: `partners.clients.performance.list`.
+     *
+     * @example Compare leads and revenue across clients
+     * ```ts
+     * await moreflow.partnersClientsPerformanceList({
+     *   startAt: "2026-10-01T00:00:00.000Z",
+     *   endAt: "2026-11-01T00:00:00.000Z"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    partnersClientsPerformanceList(input?: PartnersContractMap["partners.clients.performance.list"]['input'], options?: RequestOptions): Promise<PartnersContractMap["partners.clients.performance.list"]['output']>;
+    /**
      * End client collaboration.
      *
      * Either side can end a collaboration. The partner-side collaborator access is revoked in the same
@@ -1264,9 +1343,6 @@ export interface PartnersFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: The collaboration is no longer pending or active. Recovery:
      *   `partners.collaborations.get`.
      *
@@ -1339,9 +1415,6 @@ export interface PartnersFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: The collaboration with the client is not active, or the caller login or e-mail
      *   already belongs to a member of the client, so the partner access cannot be opened. Recovery:
      *   `partners.clients.list`.
@@ -1375,9 +1448,6 @@ export interface PartnersFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: The partner requested its own account (SELF_COLLABORATION), the collaboration is
      *   already active (COLLABORATION_ALREADY_ACTIVE), was declined (COLLABORATOR_REQUEST_DECLINED), or
      *   a pending limit was reached. Recovery: `partners.collaborations.list`.
@@ -1385,7 +1455,7 @@ export interface PartnersFlatMethods {
      * @example Request admin access with a code
      * ```ts
      * await moreflow.partnersCollaborationsRequestsCreate({
-     *   targetAccountId: "7c1e5a2b-9d4f-4e8a-b3c6-1f2a3b4c5d6e",
+     *   targetAccountPublicId: "4829-1038-4726-1950",
      *   requestCode: "4821",
      *   role: "admin"
      * });
@@ -1410,9 +1480,6 @@ export interface PartnersFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: The client collaboration is not active (COLLABORATION_NOT_ACTIVE). Recovery:
      *   `partners.clients.list`.
      *
@@ -1443,9 +1510,6 @@ export interface PartnersFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Unassign a staff member
      * ```ts
@@ -1509,8 +1573,9 @@ export interface PartnersFlatMethods {
      *
      * Amounts are cents of net commission in eur. The rank (registered 20%, silver 25% from 5, gold
      * 30% from 15 active paying referred clients) is evaluated live; nextTier says how many paying
-     * clients are missing for the next rank (null at gold) and tiers lists the whole schedule.
-     * Requires an active owner or admin (canManagePartnerProgram on partners.get).
+     * clients are missing for the next rank (null at gold) and tiers lists the whole schedule. A
+     * customDeal agreed with the partner replaces the rank rates. Requires an active owner or admin
+     * (canManagePartnerProgram on partners.get).
      *
      * Operation `partners.commissions.summary.get` (query, beta, contract v2).
      *
@@ -1525,13 +1590,13 @@ export interface PartnersFlatMethods {
     /**
      * Get partner funnel.
      *
-     * All-time counts. Clicks come from the tracked link `<origin>/r/<partnerCode>?sub=<subId>`
-     * (trackedLinkUrl, the same base link as partners.get referralUrl; known bots excluded); signups
-     * are accounts that signed up with the partner code, attributed to the sub-ID of their link;
-     * paying are those with a first paid subscription invoice and an active subscription now. Rates
-     * are null when the step before has no events. tierProgress counts paying clients from every
-     * source, like partners.commissions.summary.get. Requires an active owner or admin
-     * (canManagePartnerProgram on partners.get) of an enrolled partner account.
+     * All-time counts. Clicks come from the tracked link `<origin>/r/<name>` (trackedLinkUrl, the same
+     * base link as partners.get referralUrl; known bots excluded); signups are accounts that signed up
+     * with the partner code. Both are grouped by source: `?sub=<subId>` on the link, otherwise
+     * utm_source or the referring site; paying are those with a first paid subscription invoice and an
+     * active subscription now. Rates are null when the step before has no events. tierProgress counts
+     * paying clients from every source, like partners.commissions.summary.get. Requires an active
+     * owner or admin (canManagePartnerProgram on partners.get) of an enrolled partner account.
      *
      * Operation `partners.funnel.get` (query, beta, contract v1).
      *
@@ -1547,15 +1612,15 @@ export interface PartnersFlatMethods {
      * Get partner program.
      *
      * Returns status not_enrolled or enrolled; both carry capabilities, whose canManagePartnerProgram
-     * says whether the caller may enroll in the moreflow web app. Enrolled adds the partner code and
-     * the tracked referral link <origin>/r/<partnerCode>. Both carry terms: the Partner Program Terms
-     * version in force (currentVersion, text at /trust/partner-terms), the accepted version and time,
-     * and currentVersionAccepted; while it is false an enrolled partner accepts the current terms in
-     * the moreflow web app. An enrolled partner also carries standing (Terms Section 6): status
-     * active, suspended or terminated, a pending termination with its date, and whether referrals are
-     * accepted and payouts frozen; an owner or admin gives notice in the moreflow web app. Not being
-     * enrolled is a normal state, not an error. Any active member may read it; the tenant comes from
-     * the session.
+     * says whether the caller may enroll in the moreflow web app. Enrolled adds the partner code, the
+     * tracked referral link and its settings (link.name, link.destination). Both carry terms: the
+     * Partner Program Terms version in force (currentVersion, text at /trust/partner-terms), the
+     * accepted version and time, and currentVersionAccepted; while it is false an enrolled partner
+     * accepts the current terms in the moreflow web app. An enrolled partner also carries standing
+     * (Terms Section 6): status active, suspended or terminated, a pending termination with its date,
+     * and whether referrals are accepted and payouts frozen; an owner or admin gives notice in the
+     * moreflow web app. Not being enrolled is a normal state, not an error. Any active member may read
+     * it; the tenant comes from the session.
      *
      * Operation `partners.get` (query, beta, contract v2).
      *
@@ -1628,9 +1693,6 @@ export interface PartnersFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Delete a partner template
      * ```ts
@@ -1648,7 +1710,7 @@ export interface PartnersFlatMethods {
      * Any active staff member of an enrolled partner account may read it. Preview and apply the
      * returned template to a client account in the moreflow web app.
      *
-     * Operation `partners.workspaceTemplates.get` (query, beta, contract v10).
+     * Operation `partners.workspaceTemplates.get` (query, beta, contract v14).
      *
      * @example Read one partner template
      * ```ts
@@ -1692,13 +1754,11 @@ export interface PartnersFlatMethods {
      * version drops (retire). At most 50 templates per partner. Requires an owner or admin of an
      * enrolled partner. Saves nothing in any client account.
      *
-     * Operation `partners.workspaceTemplates.versions.create` (mutation, beta, contract v10).
+     * Operation `partners.workspaceTemplates.versions.create` (mutation, beta, contract v15).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: Another save came first (details.code PARTNER_TEMPLATE_VERSION_CONFLICT; read the
      *   template again and save on top of it), or the partner already holds the maximum number of
      *   templates (PARTNER_TEMPLATE_LIMIT_REACHED; delete one first). The failure recovery names the

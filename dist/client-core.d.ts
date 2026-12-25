@@ -1,8 +1,8 @@
-import { MoreflowOperationTransport, type MoreflowApiClientOptions, type OperationCallResponse, type OperationCursorPage, type PublicApiDeclaredError, type RequestOptions } from './transport.js';
+import { type MoreflowApiClientOptions, MoreflowOperationTransport, type OperationCallResponse, type OperationCursorPage, type RequestOptions } from './transport.js';
+export { isMoreflowError } from './_internal/errors.js';
 export type { ApiFieldViolation } from './field-violations.js';
-export { isMoreflowError } from './internal/errors.js';
-export { type AgentApprovalDetails, agentApprovalHeader, type ApiClientError, type ApiClientErrorCode, type ApiErrorCategory, type ApiJsonObject, type ApiJsonPrimitive, type ApiJsonValue, type ApiNextAction, type ApiRateLimitMetadata, type ApiRecovery, type ApiResponseMetadata, type ApiTokenProvider, apiErrorCategories, createIdempotencyKey, type FetchLike, isOperationError, MoreflowApiErrorBase, type MoreflowApiClientOptions, type MoreflowApiErrorShape, type OperationCallResponse, type OperationCursorPage, type PublicApiDeclaredError, type RequestOptions, targetAccountHeader } from './transport.js';
-export { verifyWebhook, type VerifyWebhookInput, type WebhookHeaders, WEBHOOK_TOLERANCE_SECONDS } from './webhooks.js';
+export { type AgentApprovalDetails, type ApiClientError, type ApiClientErrorCode, type ApiErrorCategory, type ApiJsonObject, type ApiJsonPrimitive, type ApiJsonValue, type ApiNextAction, type ApiRateLimitMetadata, type ApiRecovery, type ApiResponseMetadata, type ApiTokenProvider, agentApprovalHeader, apiErrorCategories, createIdempotencyKey, type FetchLike, isOperationError, type MoreflowApiClientOptions, MoreflowApiErrorBase, type MoreflowApiErrorShape, type OperationCallResponse, type OperationCursorPage, type RequestOptions, targetAccountHeader, } from './transport.js';
+export { type VerifyWebhookInput, verifyWebhook, WEBHOOK_TOLERANCE_SECONDS, type WebhookHeaders } from './webhooks.js';
 /** Wire ids stay assignable to ordinary strings at the public package boundary. */
 export type ApiAccountId = string;
 export type ApiClientId = string;
@@ -16,7 +16,6 @@ export type PublicApiOperationMetadata = {
     method: string;
     contractUri: string;
     outputSchemaUri: string;
-    errors: readonly PublicApiDeclaredError[];
 };
 export interface OperationInvoker {
     invokeOperation(operationId: string, input: unknown, options?: RequestOptions): Promise<unknown>;

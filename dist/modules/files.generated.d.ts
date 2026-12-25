@@ -1,9 +1,9 @@
-import type { ApiJsonValue, ApiClientId, OperationInvoker, PublicApiOperationMetadata, RequestOptions } from '../client-core.js';
-import type { ApiOperationError, DealsFileLinksCreateOutputFile } from '../shared-types.generated.js';
+import type { ApiJsonValue, OperationInvoker, PublicApiOperationMetadata, RequestOptions } from '../client-core.js';
+import type { ApiOperationError, StandardApiErrorCode, DealsFileLinksCreateOutputFile } from '../shared-types.generated.js';
 export type FilesContractMap = {
     "files.batchDelete": {
         input: {
-            clientId: ApiClientId;
+            clientId: string;
             fileIds: Array<string>;
         } & {
             confirm?: true | undefined;
@@ -21,7 +21,7 @@ export type FilesContractMap = {
                 }) | (null);
             }>;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
     };
     "files.create": {
         input: {
@@ -29,7 +29,7 @@ export type FilesContractMap = {
             parentId?: string | undefined;
             name: string;
             storageObjectId?: string | undefined;
-            clientId?: ApiClientId | undefined;
+            clientId?: string | undefined;
             contractId?: string | undefined;
             invoiceId?: string | undefined;
             mimeType?: string | undefined;
@@ -41,7 +41,7 @@ export type FilesContractMap = {
             confirm?: true | undefined;
         };
         output: DealsFileLinksCreateOutputFile;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
     };
     "files.delete": {
         input: {
@@ -50,30 +50,32 @@ export type FilesContractMap = {
             confirm?: true | undefined;
         };
         output: Record<string, never>;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
     };
     "files.directoryEntries.list": {
         input: {
             parentId?: (string) | (null) | undefined;
-            clientId?: ApiClientId | undefined;
+            clientId?: string | undefined;
             contractId?: string | undefined;
             invoiceId?: string | undefined;
             deleted?: boolean | undefined;
+            query?: string | undefined;
             limit?: number | undefined;
             cursor?: string | undefined;
+            include?: Array<"metadata"> | undefined;
         };
         output: {
             items: Array<DealsFileLinksCreateOutputFile>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
     };
     "files.folders.create": {
         input: {
             id?: string | undefined;
             name: string;
             parentId?: string | undefined;
-            clientId?: ApiClientId | undefined;
+            clientId?: string | undefined;
             contractId?: string | undefined;
             invoiceId?: string | undefined;
             metadata?: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)> | undefined;
@@ -81,7 +83,7 @@ export type FilesContractMap = {
             confirm?: true | undefined;
         };
         output: DealsFileLinksCreateOutputFile;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
     };
     "files.folders.delete": {
         input: {
@@ -91,19 +93,20 @@ export type FilesContractMap = {
             confirm?: true | undefined;
         };
         output: Record<string, never>;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("VALIDATION_ERROR") | ("CONFLICT")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "CONFLICT">;
     };
     "files.folders.list": {
         input: {
-            clientId?: ApiClientId | undefined;
+            clientId?: string | undefined;
             limit?: number | undefined;
             cursor?: string | undefined;
+            include?: Array<"metadata"> | undefined;
         };
         output: {
             items: Array<DealsFileLinksCreateOutputFile>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
     };
     "files.location.update": {
         input: {
@@ -113,7 +116,7 @@ export type FilesContractMap = {
             confirm?: true | undefined;
         };
         output: DealsFileLinksCreateOutputFile;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("VALIDATION_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
     };
     "files.name.update": {
         input: {
@@ -123,7 +126,7 @@ export type FilesContractMap = {
             confirm?: true | undefined;
         };
         output: DealsFileLinksCreateOutputFile;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
     };
     "files.restore": {
         input: {
@@ -133,7 +136,7 @@ export type FilesContractMap = {
             confirm?: true | undefined;
         };
         output: DealsFileLinksCreateOutputFile;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
     };
     "files.update": {
         input: {
@@ -147,7 +150,7 @@ export type FilesContractMap = {
             confirm?: true | undefined;
         };
         output: DealsFileLinksCreateOutputFile;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("VALIDATION_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
     };
 };
 export type FilesOperationId = keyof FilesContractMap;
@@ -172,9 +175,6 @@ export interface FilesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Archive two outdated uploads for one client
      * ```ts
@@ -204,10 +204,6 @@ export interface FilesModuleClient {
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
      * `CONFIRMATION_REQUIRED`.
      *
-     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
-     *
      * @example Create client file metadata
      * ```ts
      * await moreflow.files.create({
@@ -233,10 +229,6 @@ export interface FilesModuleClient {
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
      * `CONFIRMATION_REQUIRED`.
      *
-     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
-     *
      * @example Archive a file
      * ```ts
      * await moreflow.files.delete({
@@ -253,7 +245,8 @@ export interface FilesModuleClient {
      * Requires account membership. Lists one folder level: parentId null or omitted is the root, a
      * folder id its children. Narrow by clientId, contractId or invoiceId; deleted true lists the
      * archived files of the scope across all folders instead. Up to 100 per page; pass nextCursor as
-     * cursor for the next page. Use files.folders.list to pick a move target.
+     * cursor for the next page. Use files.folders.list to pick a move target. Use include for
+     * metadata.
      *
      * Operation `files.directoryEntries.list` (query, beta, contract v2).
      * Cursor-paginated: `iterate("files.directoryEntries.list", input)` walks every page.
@@ -297,9 +290,6 @@ export interface FilesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Create a contracts folder for one client
      * ```ts
@@ -329,9 +319,6 @@ export interface FilesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: The folder is already deleted. Recovery: `files.restore`.
      *
      * @example Delete a folder and lift its children
@@ -351,7 +338,7 @@ export interface FilesModuleClient {
      * Requires account membership. Returns every active folder of the account across all levels, each
      * with its display path from the root, so a move target can be chosen without walking the tree;
      * clientId limits it to one client. Up to 100 per page; pass nextCursor as cursor. Browse one
-     * folder's contents with files.directoryEntries.list.
+     * folder's contents with files.directoryEntries.list. Use include for metadata.
      *
      * Operation `files.folders.list` (query, beta, contract v2).
      * Cursor-paginated: `iterate("files.folders.list", input)` walks every page.
@@ -392,9 +379,6 @@ export interface FilesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Move a file into a client folder
      * ```ts
@@ -424,9 +408,6 @@ export interface FilesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Rename a signed contract PDF
      * ```ts
@@ -456,9 +437,6 @@ export interface FilesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Restore a file that was archived by mistake
      * ```ts
@@ -482,10 +460,6 @@ export interface FilesModuleClient {
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
      * `CONFIRMATION_REQUIRED`.
-     *
-     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Hide a file from the client portal
      * ```ts
@@ -518,9 +492,6 @@ export interface FilesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Archive two outdated uploads for one client
      * ```ts
@@ -550,10 +521,6 @@ export interface FilesFlatMethods {
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
      * `CONFIRMATION_REQUIRED`.
      *
-     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
-     *
      * @example Create client file metadata
      * ```ts
      * await moreflow.filesCreate({
@@ -579,10 +546,6 @@ export interface FilesFlatMethods {
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
      * `CONFIRMATION_REQUIRED`.
      *
-     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
-     *
      * @example Archive a file
      * ```ts
      * await moreflow.filesDelete({
@@ -599,7 +562,8 @@ export interface FilesFlatMethods {
      * Requires account membership. Lists one folder level: parentId null or omitted is the root, a
      * folder id its children. Narrow by clientId, contractId or invoiceId; deleted true lists the
      * archived files of the scope across all folders instead. Up to 100 per page; pass nextCursor as
-     * cursor for the next page. Use files.folders.list to pick a move target.
+     * cursor for the next page. Use files.folders.list to pick a move target. Use include for
+     * metadata.
      *
      * Operation `files.directoryEntries.list` (query, beta, contract v2).
      * Cursor-paginated: `iterate("files.directoryEntries.list", input)` walks every page.
@@ -643,9 +607,6 @@ export interface FilesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Create a contracts folder for one client
      * ```ts
@@ -675,9 +636,6 @@ export interface FilesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: The folder is already deleted. Recovery: `files.restore`.
      *
      * @example Delete a folder and lift its children
@@ -697,7 +655,7 @@ export interface FilesFlatMethods {
      * Requires account membership. Returns every active folder of the account across all levels, each
      * with its display path from the root, so a move target can be chosen without walking the tree;
      * clientId limits it to one client. Up to 100 per page; pass nextCursor as cursor. Browse one
-     * folder's contents with files.directoryEntries.list.
+     * folder's contents with files.directoryEntries.list. Use include for metadata.
      *
      * Operation `files.folders.list` (query, beta, contract v2).
      * Cursor-paginated: `iterate("files.folders.list", input)` walks every page.
@@ -738,9 +696,6 @@ export interface FilesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Move a file into a client folder
      * ```ts
@@ -770,9 +725,6 @@ export interface FilesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Rename a signed contract PDF
      * ```ts
@@ -802,9 +754,6 @@ export interface FilesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Restore a file that was archived by mistake
      * ```ts
@@ -828,10 +777,6 @@ export interface FilesFlatMethods {
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
      * `CONFIRMATION_REQUIRED`.
-     *
-     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Hide a file from the client portal
      * ```ts

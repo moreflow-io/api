@@ -2,549 +2,569 @@
 // scripts/generate-public-api-client.ts. Do not hand-edit this file.
 
 import type { ApiUserId, ApiJsonValue, ApiClientId, ApiAccountId, OperationInvoker, PublicApiOperationMetadata, RequestOptions } from '../client-core.js';
-import { declaredErrors } from '../error-templates.generated.js';
-import type { ApiOperationError, MeetingsAttendanceUpdateOutput, MeetingsAvailabilityDaysListOutputCalendarIssue, MeetingsAvailabilityRulesListOutputItems, MeetingsContextGetOutputHandoff, MeetingsGroupSessionsCancellationsCreateOutputSession, MeetingsGroupSessionsEngagementGetOutputAttendee, MeetingsGroupSessionsWaitlistEntriesCreateOutput, MeetingsParticipantsDeleteOutput, MeetingsPublicBookingsCancelOutput, MeetingsPublicBookingsCancelOutputMeetingType, MeetingsRoomsAgentCreateOutputSession, MeetingsTypesArchiveOutput, MeetingsWebinarFunnelsArchiveOutput, MeetingsWebinarFunnelsArchiveOutputCtas, MeetingsWorkbenchGetOutputItems } from '../shared-types.generated.js';
+
+import type { ApiOperationError, StandardApiErrorCode, MeetingsAttendanceUpdateOutput, MeetingsAvailabilityDaysListOutputCalendarIssue, MeetingsAvailabilityRulesListOutputItems, MeetingsContextGetOutputHandoff, MeetingsGroupSessionsCancellationsCreateOutputSession, MeetingsGroupSessionsEngagementGetOutputAttendee, MeetingsGroupSessionsWaitlistEntriesCreateOutput, MeetingsParticipantsDeleteOutput, MeetingsPublicBookingsCancelOutput, MeetingsPublicBookingsCancelOutputMeetingType, MeetingsRoomsAgentCreateOutputSession, MeetingsRoomsSuggestionsAcceptOutput, MeetingsTypesArchiveOutput, MeetingsWebinarFunnelsArchiveOutput, MeetingsWebinarFunnelsArchiveOutputCtas, MeetingsWorkbenchGetOutputItems } from '../shared-types.generated.js';
 
 export type MeetingsContractMap = {
   "meetings.attendance.update": {
     input: { meetingId: string; attended: (boolean) | (null); } & { confirm?: true | undefined; };
     output: MeetingsAttendanceUpdateOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("MEETING_OUTCOME_TRANSITION_REJECTED")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "MEETING_OUTCOME_TRANSITION_REJECTED">;
   };
   "meetings.availability.days.list": {
-    input: { meetingTypeId: string; excludeMeetingId?: string | undefined; calendarId?: string | undefined; startDate: string; endDate: string; mode?: ("optimized") | ("all") | undefined; intervalMinutes?: number | undefined; bufferBeforeMinutes?: number | undefined; bufferAfterMinutes?: number | undefined; blockAllDayEvents?: boolean | undefined; cursor?: string | undefined; limit?: number | undefined; };
+    input: { meetingTypeId: string; excludeMeetingId?: string | undefined; calendarId?: string | undefined; startDate: string; endDate: string; mode?: ("optimized") | ("all") | undefined; intervalMinutes?: number | undefined; bufferBeforeMinutes?: number | undefined; bufferAfterMinutes?: number | undefined; blockAllDayEvents?: boolean | undefined; cursor?: string | undefined; limit?: number | undefined; include?: Array<"calendarIssue"> | undefined; };
     output: { items: Array<{ availabilityDate: string; slots: Array<string>; timezone: string; degraded: boolean; availabilitySources: { externalCalendar: ("available") | ("degraded") | ("not_required"); }; calendarIssue: (MeetingsAvailabilityDaysListOutputCalendarIssue) | (null); }>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("CONFLICT") | ("PROVIDER_AUTH_ERROR") | ("PROVIDER_ERROR") | ("PROVIDER_UNAVAILABLE") | ("INVALID_CURSOR")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFLICT" | "PROVIDER_AUTH_ERROR" | "PROVIDER_ERROR" | "PROVIDER_UNAVAILABLE" | "INVALID_CURSOR">;
   };
   "meetings.availability.get": {
     input: { meetingTypeId: string; excludeMeetingId?: string | undefined; calendarId?: string | undefined; availabilityDate: string; mode?: ("optimized") | ("all") | undefined; intervalMinutes?: number | undefined; bufferBeforeMinutes?: number | undefined; bufferAfterMinutes?: number | undefined; blockAllDayEvents?: boolean | undefined; };
     output: { timezone: string; slots: Array<string>; degraded: boolean; availabilitySources: { externalCalendar: ("available") | ("degraded") | ("not_required"); }; availabilityWindows: number; blockingMeetings: number; blockingReservations: number; blockingExternalEvents: number; slotSeats: (Record<string, number>) | (null); id: string; availabilityDate: string; slotStartsAt: Array<string>; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("CONFLICT") | ("PROVIDER_AUTH_ERROR") | ("PROVIDER_ERROR") | ("PROVIDER_UNAVAILABLE")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFLICT" | "PROVIDER_AUTH_ERROR" | "PROVIDER_ERROR" | "PROVIDER_UNAVAILABLE">;
   };
   "meetings.availability.nextSlot.get": {
     input: { meetingTypeId: string; excludeMeetingId?: string | undefined; calendarId?: string | undefined; fromDate: string; mode?: ("optimized") | ("all") | undefined; bufferBeforeMinutes?: number | undefined; bufferAfterMinutes?: number | undefined; blockAllDayEvents?: boolean | undefined; limit?: number | undefined; };
     output: { id: string; suggestions: Array<{ availabilityDate: string; time: string; startsAt: string; }>; windowEndDate: string; timezone: string; degraded: boolean; calendarIssue: (MeetingsAvailabilityDaysListOutputCalendarIssue) | (null); partial: boolean; scannedThroughDate: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("CONFLICT") | ("PROVIDER_AUTH_ERROR") | ("PROVIDER_ERROR") | ("PROVIDER_UNAVAILABLE")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFLICT" | "PROVIDER_AUTH_ERROR" | "PROVIDER_ERROR" | "PROVIDER_UNAVAILABLE">;
   };
   "meetings.availabilityRules.delete": {
     input: { availabilityRuleId: string; } & { confirm?: true | undefined; };
     output: Record<string, never>;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("CONFLICT")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "CONFLICT">;
   };
   "meetings.availabilityRules.list": {
-    input: { meetingTypeId?: string | undefined; cursor?: string | undefined; limit?: number | undefined; };
+    input: { meetingTypeId?: string | undefined; cursor?: string | undefined; limit?: number | undefined; include?: Array<("dateOverrides") | ("weeklyWindows")> | undefined; };
     output: { items: Array<MeetingsAvailabilityRulesListOutputItems>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("VALIDATION_ERROR") | ("INVALID_CURSOR")>;
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
   };
   "meetings.availabilityRules.update": {
     input: { availabilityRuleId?: string | undefined; meetingTypeId?: string | undefined; timezone?: string | undefined; weeklyWindows?: Array<{ day: ("monday") | ("tuesday") | ("wednesday") | ("thursday") | ("friday") | ("saturday") | ("sunday"); start: string; end: string; available: boolean; }> | undefined; dateOverrides?: Array<{ date: string; available: boolean; start?: string | undefined; end?: string | undefined; }> | undefined; metadata?: { name?: string | undefined; default?: boolean | undefined; global?: boolean | undefined; } | undefined; } & { confirm?: true | undefined; };
     output: MeetingsAvailabilityRulesListOutputItems;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("CONFLICT") | ("VALIDATION_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "CONFLICT">;
   };
   "meetings.bookingDomains.get": {
     input: Record<string, never>;
-    output: { id: string; allowedDomains: Array<string>; capabilities: { canManage: boolean; }; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    output: { id: ApiAccountId; allowedDomains: Array<string>; capabilities: { canManage: boolean; }; };
+    error: ApiOperationError<StandardApiErrorCode>;
   };
   "meetings.bookingDomains.update": {
     input: { domains: Array<string>; };
-    output: { id: string; allowedDomains: Array<string>; capabilities: { canManage: boolean; }; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("BOOKING_DOMAIN_INVALID") | ("BOOKING_DOMAIN_LIMIT_REACHED")>;
+    output: { id: ApiAccountId; allowedDomains: Array<string>; capabilities: { canManage: boolean; }; };
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "BOOKING_DOMAIN_INVALID" | "BOOKING_DOMAIN_LIMIT_REACHED">;
   };
   "meetings.calendars.events.list": {
     input: { calendarId: string; providerCalendarIds: Array<string>; startsAt: string; endsAt: string; limit?: number | undefined; cursor?: string | undefined; };
     output: { items: Array<{ id: string; providerCalendarId: string; status: (string) | (null); summary: (string) | (null); startsAt: (string) | (null); endsAt: (string) | (null); timezone: (string) | (null); allDay: boolean; transparency: (string) | (null); }>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("VALIDATION_ERROR") | ("INVALID_CURSOR")>;
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
   };
   "meetings.calendars.health.get": {
     input: Record<string, never>;
-    output: { id: string; items: Array<{ calendarId: string; provider: ("google") | ("outlook") | ("apple"); status: ("connected") | ("reconnect_required") | ("unavailable"); issue: (MeetingsAvailabilityDaysListOutputCalendarIssue) | (null); }>; checkedAt: string; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("CONFLICT") | ("PROVIDER_AUTH_ERROR") | ("PROVIDER_ERROR") | ("PROVIDER_UNAVAILABLE")>;
+    output: { id: ApiAccountId; items: Array<{ calendarId: string; provider: ("google") | ("outlook") | ("apple"); status: ("connected") | ("reconnect_required") | ("unavailable"); issue: (MeetingsAvailabilityDaysListOutputCalendarIssue) | (null); }>; checkedAt: string; };
+    error: ApiOperationError<StandardApiErrorCode | "CONFLICT" | "PROVIDER_AUTH_ERROR" | "PROVIDER_ERROR" | "PROVIDER_UNAVAILABLE">;
   };
   "meetings.calendars.list": {
-    input: { ownerUserId?: string | undefined; cursor?: string | undefined; limit?: number | undefined; };
+    input: { ownerUserId?: ApiUserId | undefined; cursor?: string | undefined; limit?: number | undefined; };
     output: { items: Array<{ id: string; provider: ("google") | ("outlook") | ("manual") | ("apple"); displayName: string; timezone: string; selected: boolean; createdAt: string; updatedAt: string; microsoftAccountKind: (("business") | ("personal") | ("unknown")) | (null); }>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("VALIDATION_ERROR") | ("INVALID_CURSOR")>;
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
   };
   "meetings.calendars.update": {
     input: { calendarId?: string | undefined; provider: ("google") | ("outlook") | ("manual") | ("apple"); displayName: string; timezone: string; selected?: boolean | undefined; };
     output: { id: string; provider: ("google") | ("outlook") | ("manual") | ("apple"); displayName: string; timezone: string; selected: boolean; createdAt: string; updatedAt: string; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
   };
   "meetings.cancel": {
     input: { meetingId: string; cancellationReason?: string | undefined; } & { confirm?: true | undefined; };
     output: MeetingsAttendanceUpdateOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("INVALID_STATE") | ("CONFLICT")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "IDEMPOTENCY_KEY_REQUIRED" | "INVALID_STATE" | "CONFLICT">;
   };
   "meetings.capabilities.get": {
     input: { meetingId?: string | undefined; };
     output: { id: "capabilities"; canManage: boolean; canManageParticipants: (boolean) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("MEETING_NOT_A_ROOM")>;
+    error: ApiOperationError<StandardApiErrorCode | "MEETING_NOT_A_ROOM">;
   };
   "meetings.context.get": {
     input: { meetingId: string; };
-    output: { meeting: { id: string; meetingTypeId: (string) | (null); calendarId: (string) | (null); clientId: (ApiClientId) | (null); dealId: (string) | (null); title: string; status: ("scheduled") | ("rescheduled") | ("cancelled") | ("completed") | ("no_show"); startsAt: string; endsAt: string; timezone: string; locationType: ("physical") | ("phone") | ("google_meet") | ("microsoft_teams") | ("fahrplan") | ("custom_link") | ("moreflow_room"); location: (string) | (null); meetingLink: (string) | (null); notes: (string) | (null); guestEmail: (string) | (null); guestName: (string) | (null); cancellationReason: (string) | (null); flowAssistant: (("off") | ("host_adds") | ("auto_join")) | (null); metadata: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>; hostUserId: (string) | (null); createdAt: string; updatedAt: string; groupSessionId: (string) | (null); canCancel: boolean; canReschedule: boolean; }; client: ({ id: string; firstName: string; lastName: string; displayName: string; email: (string) | (null); phoneNumber: (string) | (null); company: (string) | (null); status: string; blocked: boolean; }) | (null); meetingType: ({ id: string; title: string; slug: string; durationMinutes: number; timezone: string; status: ("draft") | ("published") | ("archived"); paymentRequired: boolean; }) | (null); calendar: ({ id: string; provider: ("google") | ("outlook") | ("manual") | ("apple"); displayName: string; timezone: string; selected: boolean; }) | (null); activeFollowUp: ({ id: string; clientId: ApiClientId; followUpAt: string; note: (string) | (null); completed: boolean; assignedToUserIds: Array<string>; }) | (null); latestContract: ({ id: string; clientId: ApiClientId; status: string; title: string; amountGrossCents: number; currency: string; sentAt: (string) | (null); signedAt: (string) | (null); createdAt: string; }) | (null); handoff: MeetingsContextGetOutputHandoff; id: string; recentFollowUps: Array<{ id: string; clientId: ApiClientId; followUpAt: string; note: (string) | (null); completed: boolean; assignedToUserIds: Array<string>; }>; relatedContracts: Array<{ id: string; clientId: ApiClientId; status: string; title: string; amountGrossCents: number; currency: string; sentAt: (string) | (null); signedAt: (string) | (null); createdAt: string; }>; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND")>;
+    output: { meeting: { id: string; meetingTypeId: (string) | (null); calendarId: (string) | (null); clientId: (ApiClientId) | (null); dealId: (string) | (null); title: string; status: ("scheduled") | ("rescheduled") | ("cancelled") | ("completed") | ("no_show"); startsAt: string; endsAt: string; timezone: string; locationType: ("physical") | ("phone") | ("google_meet") | ("microsoft_teams") | ("custom_link") | ("moreflow_room"); location: (string) | (null); meetingLink: (string) | (null); notes: (string) | (null); guestEmail: (string) | (null); guestName: (string) | (null); cancellationReason: (string) | (null); flowAssistant: (("off") | ("host_adds") | ("auto_join")) | (null); metadata: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>; hostUserId: (ApiUserId) | (null); createdAt: string; updatedAt: string; groupSessionId: (string) | (null); canCancel: boolean; canReschedule: boolean; }; client: ({ id: ApiClientId; firstName: string; lastName: string; displayName: string; email: (string) | (null); phoneNumber: (string) | (null); company: (string) | (null); status: string; blocked: boolean; }) | (null); meetingType: ({ id: string; title: string; slug: string; durationMinutes: number; timezone: string; status: ("draft") | ("published") | ("archived"); paymentRequired: boolean; }) | (null); calendar: ({ id: string; provider: ("google") | ("outlook") | ("manual") | ("apple"); displayName: string; timezone: string; selected: boolean; }) | (null); activeFollowUp: ({ id: string; clientId: ApiClientId; followUpAt: string; note: (string) | (null); completed: boolean; assignedToUserIds: Array<ApiUserId>; }) | (null); latestContract: ({ id: string; clientId: ApiClientId; status: string; title: string; amountGrossCents: number; currency: string; sentAt: (string) | (null); signedAt: (string) | (null); createdAt: string; }) | (null); handoff: MeetingsContextGetOutputHandoff; id: string; recentFollowUps: Array<{ id: string; clientId: ApiClientId; followUpAt: string; note: (string) | (null); completed: boolean; assignedToUserIds: Array<ApiUserId>; }>; relatedContracts: Array<{ id: string; clientId: ApiClientId; status: string; title: string; amountGrossCents: number; currency: string; sentAt: (string) | (null); signedAt: (string) | (null); createdAt: string; }>; };
+    error: ApiOperationError<StandardApiErrorCode>;
   };
   "meetings.create": {
-    input: { meetingTypeId: string; calendarId?: string | undefined; clientId?: ApiClientId | undefined; paymentId?: string | undefined; title?: string | undefined; startsAt: string; endsAt?: string | undefined; timezone?: string | undefined; locationType?: ("physical") | ("phone") | ("google_meet") | ("microsoft_teams") | ("fahrplan") | ("custom_link") | ("moreflow_room") | undefined; guestEmail?: string | undefined; recipient?: { contactPointId: string; } | undefined; guestName?: string | undefined; providerEventId?: string | undefined; reservationId?: string | undefined; flowAssistant?: ("off") | ("host_adds") | ("auto_join") | undefined; metadata?: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)> | undefined; } & { confirm?: true | undefined; };
-    output: { id: string; meetingTypeId: (string) | (null); calendarId: (string) | (null); clientId: (ApiClientId) | (null); dealId: (string) | (null); title: string; status: ("scheduled") | ("rescheduled") | ("cancelled") | ("completed") | ("no_show"); startsAt: string; endsAt: string; timezone: string; locationType: ("physical") | ("phone") | ("google_meet") | ("microsoft_teams") | ("fahrplan") | ("custom_link") | ("moreflow_room"); location: (string) | (null); meetingLink: (string) | (null); notes: (string) | (null); guestEmail: (string) | (null); guestName: (string) | (null); cancellationReason: (string) | (null); flowAssistant: (("off") | ("host_adds") | ("auto_join")) | (null); metadata: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>; hostUserId: (string) | (null); createdAt: string; updatedAt: string; groupSessionId: (string) | (null); effects: { clientStatus: ("completed") | ("failed") | ("not_applicable") | ("recipient_gate_blocked"); fahrplan: ("completed") | ("failed") | ("not_applicable") | ("recipient_gate_blocked"); bookingConfirmation: ("completed") | ("failed") | ("not_applicable") | ("recipient_gate_blocked"); internalBookingNotification: ("completed") | ("failed") | ("not_applicable") | ("recipient_gate_blocked"); activity: ("completed") | ("failed") | ("not_applicable") | ("recipient_gate_blocked"); conversion: ("completed") | ("failed") | ("not_applicable") | ("recipient_gate_blocked"); automation: ("completed") | ("failed") | ("not_applicable") | ("recipient_gate_blocked"); }; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("CLIENT_BLOCKED") | ("CALENDAR_CONNECTION_REQUIRED") | ("INVALID_STATE") | ("NOT_FOUND") | ("SESSION_FULL") | ("CONFLICT") | ("PROVIDER_UNAVAILABLE") | ("PROVIDER_ERROR") | ("PROVIDER_AUTH_ERROR") | ("INTERNAL_ERROR") | ("RECIPIENT_NOT_ON_CLIENT") | ("RECIPIENT_WRONG_KIND")>;
+    input: { meetingTypeId: string; calendarId?: string | undefined; clientId?: ApiClientId | undefined; paymentId?: string | undefined; title?: string | undefined; startsAt: string; endsAt?: string | undefined; timezone?: string | undefined; locationType?: ("physical") | ("phone") | ("google_meet") | ("microsoft_teams") | ("custom_link") | ("moreflow_room") | undefined; guestEmail?: string | undefined; recipient?: { contactPointId: string; } | undefined; guestName?: string | undefined; reconciliationIntentId?: string | undefined; reservationId?: string | undefined; flowAssistant?: ("off") | ("host_adds") | ("auto_join") | undefined; metadata?: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)> | undefined; } & { confirm?: true | undefined; };
+    output: { id: string; meetingTypeId: (string) | (null); calendarId: (string) | (null); clientId: (ApiClientId) | (null); dealId: (string) | (null); title: string; status: ("scheduled") | ("rescheduled") | ("cancelled") | ("completed") | ("no_show"); startsAt: string; endsAt: string; timezone: string; locationType: ("physical") | ("phone") | ("google_meet") | ("microsoft_teams") | ("custom_link") | ("moreflow_room"); location: (string) | (null); meetingLink: (string) | (null); notes: (string) | (null); guestEmail: (string) | (null); guestName: (string) | (null); cancellationReason: (string) | (null); flowAssistant: (("off") | ("host_adds") | ("auto_join")) | (null); metadata: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>; hostUserId: (ApiUserId) | (null); createdAt: string; updatedAt: string; groupSessionId: (string) | (null); effects: { clientStatus: ("completed") | ("failed") | ("not_applicable") | ("recipient_gate_blocked"); bookingConfirmation: ("completed") | ("failed") | ("not_applicable") | ("recipient_gate_blocked"); internalBookingNotification: ("completed") | ("failed") | ("not_applicable") | ("recipient_gate_blocked"); activity: ("completed") | ("failed") | ("not_applicable") | ("recipient_gate_blocked"); conversion: ("completed") | ("failed") | ("not_applicable") | ("recipient_gate_blocked"); automation: ("completed") | ("failed") | ("not_applicable") | ("recipient_gate_blocked"); }; };
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "IDEMPOTENCY_KEY_REQUIRED" | "CLIENT_BLOCKED" | "CALENDAR_CONNECTION_REQUIRED" | "INVALID_STATE" | "SESSION_FULL" | "CONFLICT" | "PROVIDER_UNAVAILABLE" | "PROVIDER_ERROR" | "PROVIDER_AUTH_ERROR" | "RECIPIENT_NOT_ON_CLIENT" | "RECIPIENT_WRONG_KIND">;
   };
   "meetings.events.create": {
     input: { title: string; startsAt: string; endsAt: string; timezone?: string | undefined; clientId?: ApiClientId | undefined; dealId?: string | undefined; calendarId?: string | undefined; locationType?: ("physical") | ("phone") | ("custom_link") | ("google_meet") | ("microsoft_teams") | undefined; location?: string | undefined; meetingLink?: string | undefined; notes?: string | undefined; guestEmail?: string | undefined; guestName?: string | undefined; } & { confirm?: true | undefined; };
     output: MeetingsAttendanceUpdateOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("CLIENT_BLOCKED") | ("VALIDATION_ERROR") | ("INVALID_STATE") | ("PROVIDER_ERROR") | ("PROVIDER_AUTH_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "IDEMPOTENCY_KEY_REQUIRED" | "CLIENT_BLOCKED" | "INVALID_STATE" | "PROVIDER_ERROR" | "PROVIDER_AUTH_ERROR">;
   };
   "meetings.events.update": {
     input: { meetingId: string; title?: string | undefined; clientId?: (ApiClientId) | (null) | undefined; dealId?: (string) | (null) | undefined; location?: (string) | (null) | undefined; meetingLink?: (string) | (null) | undefined; notes?: (string) | (null) | undefined; } & { confirm?: true | undefined; };
     output: MeetingsAttendanceUpdateOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("CLIENT_BLOCKED") | ("VALIDATION_ERROR") | ("INVALID_STATE") | ("PROVIDER_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "IDEMPOTENCY_KEY_REQUIRED" | "CLIENT_BLOCKED" | "INVALID_STATE" | "PROVIDER_ERROR">;
   };
   "meetings.get": {
     input: { meetingId: string; };
     output: MeetingsAttendanceUpdateOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND")>;
+    error: ApiOperationError<StandardApiErrorCode>;
   };
   "meetings.groupSessions.attendanceImports.create": {
     input: { sessionId: string; apply?: boolean | undefined; } & { confirm?: true | undefined; };
     output: { id: string; sessionId: string; provider: string; apply: boolean; proposals: Array<{ meetingId: string; name: string; currentAttendance: ("attended") | ("no_show") | ("unmarked"); attendance: ("attended") | ("no_show") | ("unmatched"); matchedBy: ("email") | ("name") | ("none"); participantDisplayName: (string) | (null); outcome: ("proposed") | ("applied") | ("skipped_marked") | ("unmatched") | ("failed"); failureCode: (string) | (null); failureMessage: (string) | (null); }>; unmatchedParticipants: Array<{ email: (string) | (null); displayName: string; attendedSeconds: (number) | (null); }>; summary: { proposed: number; applied: number; skippedMarked: number; unmatched: number; failed: number; }; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("MISSING_SCOPES") | ("NO_MEETING_LINK") | ("NOT_CONNECTED") | ("PROVIDER_ERROR") | ("PROVIDER_UNAVAILABLE") | ("UNSUPPORTED_PROVIDER")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "MISSING_SCOPES" | "NO_MEETING_LINK" | "NOT_CONNECTED" | "PROVIDER_ERROR" | "PROVIDER_UNAVAILABLE" | "UNSUPPORTED_PROVIDER">;
   };
   "meetings.groupSessions.attendeeNotifications.create": {
     input: { sessionId: string; subject: string; body: string; audience?: ("all") | ("attended") | ("no_show") | undefined; } & { confirm?: true | undefined; };
     output: { id: string; sent: number; recipients: Array<{ meetingId: string; status: ("sent") | ("failed") | ("skipped_no_email"); code: (string) | (null); }>; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("PROVIDER_UNAVAILABLE") | ("RECIPIENT_LIMIT_EXCEEDED")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "PROVIDER_UNAVAILABLE" | "RECIPIENT_LIMIT_EXCEEDED">;
   };
   "meetings.groupSessions.attendeeRemovals.create": {
     input: { groupSessionId: string; meetingId: string; } & { confirm?: true | undefined; };
     output: { id: string; groupSessionId: string; meetingId: string; removedAt: string; changed: boolean; };
-    error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("FORBIDDEN") | ("MEETING_TYPE_NOT_FOUND")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "MEETING_TYPE_NOT_FOUND">;
   };
   "meetings.groupSessions.cancellations.create": {
     input: { sessionId: string; cancellationReason?: string | undefined; } & { confirm?: true | undefined; };
     output: { id: string; session: MeetingsGroupSessionsCancellationsCreateOutputSession; alreadyCancelled: boolean; cancelledAttendeeIds: Array<string>; failedAttendees: Array<{ meetingId: string; code: string; message: string; }>; organiserEventCancelled: boolean; paidAttendees: Array<{ meetingId: string; paymentId: string; paymentStatus: (string) | (null); }>; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
   };
   "meetings.groupSessions.clientEngagement.list": {
     input: { clientId: ApiClientId; limit?: number | undefined; cursor?: string | undefined; };
     output: { items: Array<{ meetingId: string; groupSessionId: string; webinar: { meetingTypeId: string; title: string; }; startsAt: string; endsAt: string; status: ("scheduled") | ("rescheduled") | ("cancelled") | ("completed") | ("no_show"); engagement: ({ firstJoinedAt: (string) | (null); lastSeenAt: (string) | (null); watchedSeconds: number; watchedRatio: number; milestonesReached: Array<number>; chatCount: number; offerClickedAt: (string) | (null); offerPurchasedAt: (string) | (null); joinClickCount: number; joinFirstClickedAt: (string) | (null); joinLastClickedAt: (string) | (null); finalizedAt: (string) | (null); }) | (null); }>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
   };
   "meetings.groupSessions.create": {
     input: { meetingTypeId: string; startsAt: string; capacity?: number | undefined; title?: string | undefined; description?: string | undefined; } & { confirm?: true | undefined; };
     output: MeetingsGroupSessionsCancellationsCreateOutputSession;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("CONFLICT") | ("WEBINAR_LIMIT_EXCEEDED")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "CONFLICT" | "WEBINAR_LIMIT_EXCEEDED">;
   };
   "meetings.groupSessions.delete": {
     input: { sessionId: string; } & { confirm?: true | undefined; };
     output: Record<string, never>;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("CONFLICT")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "CONFLICT">;
   };
   "meetings.groupSessions.engagement.get": {
     input: { groupSessionId: string; limit?: number | undefined; cursor?: string | undefined; meetingId: string; };
     output: { id: string; attendee: MeetingsGroupSessionsEngagementGetOutputAttendee; segments: Array<{ id: string; source: ("live") | ("premiere") | ("replay"); origin: ("heartbeat") | ("provider_webhook"); startedAt: string; endedAt: (string) | (null); lastSeenAt: string; mediaFromSeconds: (number) | (null); mediaToSeconds: (number) | (null); }>; pollAnswers: Array<{ pollId: string; question: string; optionLabels: Array<string>; answeredAt: string; }>; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("MEETING_TYPE_NOT_FOUND") | ("INVALID_CURSOR")>;
+    error: ApiOperationError<StandardApiErrorCode | "MEETING_TYPE_NOT_FOUND" | "INVALID_CURSOR">;
   };
   "meetings.groupSessions.engagement.list": {
     input: { groupSessionId: string; limit?: number | undefined; cursor?: string | undefined; };
     output: { items: Array<MeetingsGroupSessionsEngagementGetOutputAttendee>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("MEETING_TYPE_NOT_FOUND") | ("INVALID_CURSOR")>;
+    error: ApiOperationError<StandardApiErrorCode | "MEETING_TYPE_NOT_FOUND" | "INVALID_CURSOR">;
   };
   "meetings.groupSessions.engagement.summary.get": {
     input: { groupSessionId: string; };
     output: { id: string; session: { startsAt: string; endsAt: string; status: ("scheduled") | ("cancelled"); delivery: ("external_link") | ("live_room") | ("premiere"); }; totals: { registered: number; joined: number; averageWatchedRatio: number; }; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("MEETING_TYPE_NOT_FOUND")>;
+    error: ApiOperationError<StandardApiErrorCode | "MEETING_TYPE_NOT_FOUND">;
   };
   "meetings.groupSessions.funnel.get": {
     input: { fromAt: string; toAt: string; meetingTypeId?: string | undefined; sessionId?: string | undefined; conversionWindowDays?: number | undefined; };
     output: { id: string; sessions: Array<{ sessionId: string; meetingTypeId: string; meetingTypeName: string; startsAt: string; status: ("scheduled") | ("cancelled"); capacity: number; delivery: ("external_link") | ("live_room") | ("premiere"); registrations: number; cancellations: number; active: number; attended: number; noShow: number; unmarked: number; becameClient: number; gotDeal: number; paid: number; converted: number; offerClicked: number; offerPurchased: number; attendeeClients: number; conversionRate: (number) | (null); averageWatchedRatio: (number) | (null); joinClicked: (number) | (null); }>; meetingTypes: Array<{ meetingTypeId: string; meetingTypeName: string; delivery: ("external_link") | ("live_room") | ("premiere"); sessions: number; registrations: number; cancellations: number; active: number; attended: number; noShow: number; unmarked: number; becameClient: number; gotDeal: number; paid: number; converted: number; offerClicked: number; offerPurchased: number; attendeeClients: number; conversionRate: (number) | (null); averageWatchedRatio: (number) | (null); joinClicked: (number) | (null); }>; totals: { sessions: number; registrations: number; cancellations: number; active: number; attended: number; noShow: number; unmarked: number; becameClient: number; gotDeal: number; paid: number; converted: number; offerClicked: number; offerPurchased: number; attendeeClients: number; conversionRate: (number) | (null); averageWatchedRatio: (number) | (null); joinClicked: (number) | (null); }; window: { conversionWindowDays: number; }; capabilities: { canManage: boolean; }; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode>;
   };
   "meetings.groupSessions.get": {
     input: { sessionId: string; };
-    output: { id: string; meetingTypeId: string; meetingTypeName: string; startsAt: string; endsAt: string; status: ("scheduled") | ("cancelled"); origin: ("availability") | ("scheduled"); capacity: number; capacityOverride: (number) | (null); booked: number; seatsRemaining: number; attendedCount: number; noShowCount: number; title: (string) | (null); description: (string) | (null); meetingLink: (string) | (null); waitingCount: number; offeredCount: number; canMove: boolean; canCancel: boolean; canDelete: boolean; attendees: Array<{ meetingId: string; name: string; email: (string) | (null); clientId: (ApiClientId) | (null); paymentStatus: (("pending") | ("requires_action") | ("succeeded") | ("failed") | ("refunded") | ("cancelled") | ("voided")) | (null); bookingStatus: ("scheduled") | ("rescheduled") | ("cancelled") | ("completed") | ("no_show"); attendance: ("attended") | ("no_show") | ("unmarked"); }>; capabilities: { canManage: boolean; canMarkAttendance: boolean; }; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    output: { id: string; meetingTypeId: string; meetingTypeName: string; startsAt: string; endsAt: string; status: ("scheduled") | ("cancelled"); origin: ("availability") | ("scheduled"); capacity: number; capacityOverride: (number) | (null); booked: number; seatsRemaining: number; attendedCount: number; noShowCount: number; title: (string) | (null); description: (string) | (null); meetingLink: (string) | (null); waitingCount: number; offeredCount: number; webinarDelivery: ("external_link") | ("live_room") | ("premiere"); canManage: boolean; canStartLiveRoom: boolean; canMove: boolean; canCancel: boolean; canDelete: boolean; attendees: Array<{ meetingId: string; name: string; email: (string) | (null); clientId: (ApiClientId) | (null); paymentStatus: (("pending") | ("requires_action") | ("succeeded") | ("failed") | ("refunded") | ("cancelled") | ("voided")) | (null); bookingStatus: ("scheduled") | ("rescheduled") | ("cancelled") | ("completed") | ("no_show"); attendance: ("attended") | ("no_show") | ("unmarked"); }>; capabilities: { canManage: boolean; canMarkAttendance: boolean; }; };
+    error: ApiOperationError<StandardApiErrorCode>;
   };
   "meetings.groupSessions.list": {
-    input: { fromAt: string; toAt: string; meetingTypeId?: string | undefined; limit?: number | undefined; cursor?: string | undefined; };
-    output: { items: Array<{ id: string; meetingTypeId: string; meetingTypeName: string; startsAt: string; endsAt: string; status: ("scheduled") | ("cancelled"); origin: ("availability") | ("scheduled"); capacity: number; capacityOverride: (number) | (null); booked: number; seatsRemaining: number; attendedCount: number; noShowCount: number; title: (string) | (null); description: (string) | (null); meetingLink: (string) | (null); waitingCount: number; offeredCount: number; canMove: boolean; canCancel: boolean; canDelete: boolean; }>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+    input: { fromAt: string; toAt: string; meetingTypeId?: string | undefined; finishedOnly?: boolean | undefined; limit?: number | undefined; cursor?: string | undefined; include?: Array<"description"> | undefined; };
+    output: { items: Array<{ id: string; meetingTypeId: string; meetingTypeName: string; startsAt: string; endsAt: string; status: ("scheduled") | ("cancelled"); origin: ("availability") | ("scheduled"); capacity: number; capacityOverride: (number) | (null); booked: number; seatsRemaining: number; attendedCount: number; noShowCount: number; title: (string) | (null); description: (string) | (null); meetingLink: (string) | (null); waitingCount: number; offeredCount: number; webinarDelivery: ("external_link") | ("live_room") | ("premiere"); canManage: boolean; canStartLiveRoom: boolean; canMove: boolean; canCancel: boolean; canDelete: boolean; }>; nextCursor: (string) | (null); };
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
   };
   "meetings.groupSessions.moves.create": {
     input: { sessionId: string; startsAt: string; } & { confirm?: true | undefined; };
-    output: { id: string; session: MeetingsGroupSessionsCancellationsCreateOutputSession; movedAttendeeIds: Array<string>; organiserEventMoved: boolean; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("CONFLICT")>;
+    output: { id: string; session: MeetingsGroupSessionsCancellationsCreateOutputSession; movedAttendeeIds: Array<string>; organiserEventMoved: boolean; calendarOutcome: ("synced") | ("not_applicable") | ("failed"); notificationFailures: number; };
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "CONFLICT">;
   };
   "meetings.groupSessions.update": {
     input: { sessionId: string; capacity?: (number) | (null) | undefined; title?: (string) | (null) | undefined; description?: (string) | (null) | undefined; } & { confirm?: true | undefined; };
     output: MeetingsGroupSessionsCancellationsCreateOutputSession;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("CONFLICT") | ("WEBINAR_LIMIT_EXCEEDED")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "CONFLICT" | "WEBINAR_LIMIT_EXCEEDED">;
   };
   "meetings.groupSessions.waitlistEntries.create": {
     input: { sessionId: string; clientId?: ApiClientId | undefined; guestName?: string | undefined; guestEmail?: string | undefined; language: ("de") | ("en"); position?: number | undefined; } & { confirm?: true | undefined; };
     output: MeetingsGroupSessionsWaitlistEntriesCreateOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("CONFLICT")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "CONFLICT">;
   };
   "meetings.groupSessions.waitlistEntries.delete": {
     input: { entryId: string; notifyGuest?: boolean | undefined; } & { confirm?: true | undefined; };
     output: Record<string, never>;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
   };
   "meetings.groupSessions.waitlistEntries.list": {
     input: { sessionId: string; includeClosed?: boolean | undefined; limit?: number | undefined; cursor?: string | undefined; };
     output: { items: Array<MeetingsGroupSessionsWaitlistEntriesCreateOutput>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
   };
   "meetings.groupSessions.waitlistEntries.position.update": {
     input: { entryId: string; beforeEntryId?: string | undefined; afterEntryId?: string | undefined; } & { confirm?: true | undefined; };
     output: { id: string; entries: Array<MeetingsGroupSessionsWaitlistEntriesCreateOutput>; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
   };
   "meetings.groupSessions.waitlistSeatOffers.create": {
     input: { entryId: string; } & { confirm?: true | undefined; };
     output: { id: string; outcome: ("booked") | ("offered"); meetingId: (string) | (null); offerExpiresAt: (string) | (null); entries: Array<MeetingsGroupSessionsWaitlistEntriesCreateOutput>; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("CONFLICT")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "CONFLICT">;
   };
   "meetings.list": {
-    input: { hostUserId?: string | undefined; calendarId?: string | undefined; meetingTypeId?: string | undefined; clientId?: ApiClientId | undefined; startsStartAt?: string | undefined; startsEndAt?: string | undefined; endsStartAt?: string | undefined; status?: ("scheduled") | ("rescheduled") | ("cancelled") | ("completed") | ("no_show") | undefined; excludeStatus?: ("scheduled") | ("rescheduled") | ("cancelled") | ("completed") | ("no_show") | undefined; cursor?: string | undefined; orderBy?: ("startsAt asc") | ("startsAt desc") | undefined; limit?: number | undefined; };
-    output: { items: Array<{ id: string; meetingTypeId: (string) | (null); calendarId: (string) | (null); clientId: (ApiClientId) | (null); dealId: (string) | (null); title: string; status: ("scheduled") | ("rescheduled") | ("cancelled") | ("completed") | ("no_show"); startsAt: string; endsAt: string; timezone: string; locationType: ("physical") | ("phone") | ("google_meet") | ("microsoft_teams") | ("fahrplan") | ("custom_link") | ("moreflow_room"); location: (string) | (null); meetingLink: (string) | (null); notes: (string) | (null); guestEmail: (string) | (null); guestName: (string) | (null); cancellationReason: (string) | (null); flowAssistant: (("off") | ("host_adds") | ("auto_join")) | (null); metadata: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>; hostUserId: (string) | (null); createdAt: string; updatedAt: string; groupSessionId: ((string) | (null)) | (null); canCancel: boolean; canReschedule: boolean; }>; totalCount: number; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("VALIDATION_ERROR") | ("INVALID_CURSOR")>;
+    input: { include?: Array<("metadata") | ("notes") | ("cancellationReason") | ("meetingLink")> | undefined; hostUserId?: ApiUserId | undefined; calendarId?: string | undefined; meetingTypeId?: string | undefined; clientId?: ApiClientId | undefined; startsStartAt?: string | undefined; startsEndAt?: string | undefined; endsStartAt?: string | undefined; status?: ("scheduled") | ("rescheduled") | ("cancelled") | ("completed") | ("no_show") | undefined; excludeStatus?: ("scheduled") | ("rescheduled") | ("cancelled") | ("completed") | ("no_show") | undefined; cursor?: string | undefined; orderBy?: ("startsAt asc") | ("startsAt desc") | undefined; limit?: number | undefined; };
+    output: { items: Array<{ id: string; meetingTypeId: (string) | (null); calendarId: (string) | (null); clientId: (ApiClientId) | (null); dealId: (string) | (null); title: string; status: ("scheduled") | ("rescheduled") | ("cancelled") | ("completed") | ("no_show"); startsAt: string; endsAt: string; timezone: string; locationType: ("physical") | ("phone") | ("google_meet") | ("microsoft_teams") | ("custom_link") | ("moreflow_room"); location: (string) | (null); meetingLink: (string) | (null); notes: (string) | (null); guestEmail: (string) | (null); guestName: (string) | (null); cancellationReason: (string) | (null); flowAssistant: (("off") | ("host_adds") | ("auto_join")) | (null); metadata: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>; hostUserId: (ApiUserId) | (null); createdAt: string; updatedAt: string; groupSessionId: ((string) | (null)) | (null); canCancel: boolean; canReschedule: boolean; }>; totalCount: number; nextCursor: (string) | (null); };
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
   };
   "meetings.memberSettings.get": {
     input: Record<string, never>;
     output: { id: string; flowAutoJoin: boolean; updatedAt: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode>;
   };
   "meetings.memberSettings.update": {
     input: { flowAutoJoin: boolean; };
     output: { id: string; flowAutoJoin: boolean; updatedAt: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
   };
   "meetings.participants.create": {
     input: ({ meetingId: string; kind: "member"; userId: ApiUserId; role?: ("host") | ("participant") | undefined; }) | ({ meetingId: string; kind: "external"; email?: string | undefined; displayName?: string | undefined; clientId?: ApiClientId | undefined; delivery?: ("link") | ("email") | undefined; }) & { confirm?: true | undefined; };
     output: { id: string; meetingId: string; kind: ("member") | ("external") | ("agent"); role: ("host") | ("participant"); origin: ("organizer") | ("booking") | ("invited") | ("joined"); userId: (ApiUserId) | (null); clientId: (ApiClientId) | (null); email: (string) | (null); displayName: (string) | (null); linkIssuedAt: (string) | (null); removedAt: (string) | (null); createdAt: string; created: boolean; joinUrl: (string) | (null); invitationEmail: ("completed") | ("failed") | ("not_applicable") | ("recipient_gate_blocked"); };
-    error: ApiOperationError<("AUTH_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("MEETING_NOT_A_ROOM") | ("FORBIDDEN") | ("INVALID_STATE") | ("VALIDATION_ERROR") | ("PROVIDER_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "IDEMPOTENCY_KEY_REQUIRED" | "MEETING_NOT_A_ROOM" | "INVALID_STATE" | "PROVIDER_ERROR">;
   };
   "meetings.participants.delete": {
     input: { meetingId: string; participantId: string; } & { confirm?: true | undefined; };
     output: MeetingsParticipantsDeleteOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("MEETING_NOT_A_ROOM") | ("FORBIDDEN") | ("LAST_HOST") | ("BOOKING_GUEST_NOT_REMOVABLE") | ("INVALID_STATE") | ("PROVIDER_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "IDEMPOTENCY_KEY_REQUIRED" | "MEETING_NOT_A_ROOM" | "LAST_HOST" | "BOOKING_GUEST_NOT_REMOVABLE" | "INVALID_STATE" | "PROVIDER_ERROR">;
   };
   "meetings.participants.list": {
     input: { meetingId: string; includeRemoved?: boolean | undefined; limit?: number | undefined; cursor?: string | undefined; };
     output: { items: Array<{ id: string; meetingId: string; kind: ("member") | ("external") | ("agent"); role: ("host") | ("participant"); origin: ("organizer") | ("booking") | ("invited") | ("joined"); userId: (ApiUserId) | (null); clientId: (ApiClientId) | (null); email: (string) | (null); displayName: (string) | (null); linkIssuedAt: (string) | (null); removedAt: (string) | (null); createdAt: string; presence: { inRoom: boolean; lastJoinedAt: (string) | (null); }; }>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("MEETING_NOT_A_ROOM") | ("INVALID_CURSOR")>;
+    error: ApiOperationError<StandardApiErrorCode | "MEETING_NOT_A_ROOM" | "INVALID_CURSOR">;
   };
   "meetings.participants.rotateLink": {
     input: { meetingId: string; participantId: string; } & { confirm?: true | undefined; };
     output: { id: string; meetingId: string; kind: ("member") | ("external") | ("agent"); role: ("host") | ("participant"); origin: ("organizer") | ("booking") | ("invited") | ("joined"); userId: (ApiUserId) | (null); clientId: (ApiClientId) | (null); email: (string) | (null); displayName: (string) | (null); linkIssuedAt: (string) | (null); removedAt: (string) | (null); createdAt: string; joinUrl: string; };
-    error: ApiOperationError<("AUTH_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("MEETING_NOT_A_ROOM") | ("FORBIDDEN") | ("VALIDATION_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "MEETING_NOT_A_ROOM">;
   };
   "meetings.participants.update": {
     input: { meetingId: string; participantId: string; role: ("host") | ("participant"); } & { confirm?: true | undefined; };
     output: MeetingsParticipantsDeleteOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("MEETING_NOT_A_ROOM") | ("FORBIDDEN") | ("LAST_HOST") | ("VALIDATION_ERROR") | ("INVALID_STATE")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "IDEMPOTENCY_KEY_REQUIRED" | "MEETING_NOT_A_ROOM" | "LAST_HOST" | "INVALID_STATE">;
   };
   "meetings.public.bookings.cancel": {
     input: { token: string; reason?: string | undefined; } & { confirm?: true | undefined; };
     output: MeetingsPublicBookingsCancelOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORBIDDEN") | ("CONFLICT")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "CONFLICT">;
   };
   "meetings.public.bookings.complete": {
     input: { paymentId?: string | undefined; providerPaymentId?: string | undefined; reservationId?: string | undefined; visit?: { eventId: string; at: string; } | undefined; } & { confirm?: true | undefined; };
     output: { id: string; reservationId: string; reservationExpiresAt: string; guestEmail: string; clientId: (ApiClientId) | (null); assignedHost: ({ firstName: (string) | (null); lastName: (string) | (null); avatarUrl: (string) | (null); }) | (null); startsAt: string; endsAt: string; timezone: string; rescheduleUrl: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("PAID_BOOKING_PAYMENT_PENDING") | ("RESERVATION_UNAVAILABLE") | ("VALIDATION_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "PAID_BOOKING_PAYMENT_PENDING" | "RESERVATION_UNAVAILABLE">;
   };
   "meetings.public.bookings.create": {
-    input: { meetingTypeId: string; calendarId?: string | undefined; reservationId?: string | undefined; startsAt: string; endsAt: string; timezone: string; guest: { firstName: string; lastName: string; email: string; phoneNumber?: string | undefined; }; additionalGuests?: Array<{ email: string; name: string; }> | undefined; meetingName?: string | undefined; locationType?: ("physical") | ("phone") | ("google_meet") | ("microsoft_teams") | ("fahrplan") | ("custom_link") | ("moreflow_room") | undefined; locationAddress?: { street: string; postal: string; city: string; state?: string | undefined; country: string; } | undefined; billingAddress?: { street: string; postal: string; city: string; state?: string | undefined; country: string; } | undefined; customCheckboxes?: Array<{ id: string; checked: boolean; required: boolean; text: { en: string; de: string; }; }> | undefined; privacyConsent?: boolean | undefined; marketingConsent?: boolean | undefined; locale?: ("en") | ("de") | undefined; gclid?: string | undefined; fbclid?: string | undefined; fbp?: string | undefined; fbc?: string | undefined; ttclid?: string | undefined; ttp?: string | undefined; tiktokEventId?: string | undefined; oppref?: string | undefined; attribution?: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)> | undefined; experimentVariants?: Array<{ siteKey?: string | undefined; experiment: string; variant: string; }> | undefined; visit?: { eventId: string; at: string; } | undefined; checkoutVerificationToken?: string | undefined; origin?: string | undefined; } & { confirm?: true | undefined; };
+    input: { meetingTypeId: string; calendarId?: string | undefined; reservationId?: string | undefined; startsAt: string; endsAt: string; timezone: string; guest: { firstName: string; lastName: string; email: string; phoneNumber?: string | undefined; }; additionalGuests?: Array<{ email: string; name: string; }> | undefined; meetingName?: string | undefined; locationType?: ("physical") | ("phone") | ("google_meet") | ("microsoft_teams") | ("custom_link") | ("moreflow_room") | undefined; locationAddress?: { street: string; postal: string; city: string; state?: string | undefined; country: string; } | undefined; billingAddress?: { street: string; postal: string; city: string; state?: string | undefined; country: string; } | undefined; customCheckboxes?: Array<{ id: string; checked: boolean; required: boolean; text: { en: string; de: string; }; }> | undefined; privacyConsent?: boolean | undefined; marketingConsent?: boolean | undefined; smsConsent?: { version: string; pageUrl?: string | undefined; } | undefined; locale?: ("en") | ("de") | undefined; gclid?: string | undefined; fbclid?: string | undefined; fbp?: string | undefined; fbc?: string | undefined; ttclid?: string | undefined; ttp?: string | undefined; tiktokEventId?: string | undefined; oppref?: string | undefined; attribution?: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)> | undefined; experimentVariants?: Array<{ siteKey?: string | undefined; experiment: string; variant: string; }> | undefined; visit?: { eventId: string; at: string; } | undefined; checkoutVerificationToken?: string | undefined; origin?: string | undefined; } & { confirm?: true | undefined; };
     output: { id: string; reservationId: string; reservationExpiresAt: string; guestEmail: string; clientId: (ApiClientId) | (null); assignedHost: ({ firstName: (string) | (null); lastName: (string) | (null); avatarUrl: (string) | (null); }) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("CONFLICT") | ("SLOT_BOOKED") | ("RESERVATION_UNAVAILABLE") | ("RESERVATION_EXPIRED") | ("BOOKING_PHONE_REQUIRED") | ("ORIGIN_NOT_ALLOWED") | ("PAYMENT_REQUIRED")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "CONFLICT" | "SLOT_BOOKED" | "RESERVATION_UNAVAILABLE" | "RESERVATION_EXPIRED" | "BOOKING_PHONE_REQUIRED" | "ORIGIN_NOT_ALLOWED" | "PAYMENT_REQUIRED">;
   };
   "meetings.public.bookings.get": {
     input: { token: string; };
     output: MeetingsPublicBookingsCancelOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND")>;
+    error: ApiOperationError<StandardApiErrorCode>;
   };
   "meetings.public.bookings.reschedule": {
     input: { token: string; startsAt: string; endsAt: string; } & { confirm?: true | undefined; };
     output: MeetingsPublicBookingsCancelOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORBIDDEN") | ("CONFLICT") | ("SESSION_FULL")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "CONFLICT" | "SESSION_FULL">;
   };
   "meetings.public.reservations.cancel": {
     input: { reservationId: string; };
     output: { id: string; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("CONFLICT")>;
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "CONFLICT">;
   };
   "meetings.public.reservations.create": {
-    input: { meetingTypeId: string; calendarId?: string | undefined; startsAt: string; endsAt: string; timezone: string; guest?: { email: string; firstName?: string | undefined; lastName?: string | undefined; phoneNumber?: string | undefined; } | undefined; additionalGuests?: Array<{ email: string; name: string; }> | undefined; notes?: string | undefined; meetingName?: string | undefined; locationType?: ("physical") | ("phone") | ("google_meet") | ("microsoft_teams") | ("fahrplan") | ("custom_link") | ("moreflow_room") | undefined; locationAddress?: { street: string; postal: string; city: string; state?: string | undefined; country: string; } | undefined; billingAddress?: { street: string; postal: string; city: string; state?: string | undefined; country: string; } | undefined; customCheckboxes?: Array<{ id: string; checked: boolean; required: boolean; text: { en: string; de: string; }; }> | undefined; privacyConsent?: boolean | undefined; marketingConsent?: boolean | undefined; locale?: ("en") | ("de") | undefined; gclid?: string | undefined; fbclid?: string | undefined; fbp?: string | undefined; fbc?: string | undefined; ttclid?: string | undefined; ttp?: string | undefined; oppref?: string | undefined; attribution?: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)> | undefined; experimentVariants?: Array<{ siteKey?: string | undefined; experiment: string; variant: string; }> | undefined; visit?: { eventId: string; at: string; } | undefined; origin?: string | undefined; };
+    input: { meetingTypeId: string; calendarId?: string | undefined; startsAt: string; endsAt: string; timezone: string; guest?: { email: string; firstName?: string | undefined; lastName?: string | undefined; phoneNumber?: string | undefined; } | undefined; additionalGuests?: Array<{ email: string; name: string; }> | undefined; notes?: string | undefined; meetingName?: string | undefined; locationType?: ("physical") | ("phone") | ("google_meet") | ("microsoft_teams") | ("custom_link") | ("moreflow_room") | undefined; locationAddress?: { street: string; postal: string; city: string; state?: string | undefined; country: string; } | undefined; billingAddress?: { street: string; postal: string; city: string; state?: string | undefined; country: string; } | undefined; customCheckboxes?: Array<{ id: string; checked: boolean; required: boolean; text: { en: string; de: string; }; }> | undefined; privacyConsent?: boolean | undefined; marketingConsent?: boolean | undefined; smsConsent?: { version: string; pageUrl?: string | undefined; } | undefined; locale?: ("en") | ("de") | undefined; gclid?: string | undefined; fbclid?: string | undefined; fbp?: string | undefined; fbc?: string | undefined; ttclid?: string | undefined; ttp?: string | undefined; oppref?: string | undefined; attribution?: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)> | undefined; experimentVariants?: Array<{ siteKey?: string | undefined; experiment: string; variant: string; }> | undefined; visit?: { eventId: string; at: string; } | undefined; origin?: string | undefined; };
     output: { id: string; meetingTypeId: string; calendarId: (string) | (null); startsAt: string; endsAt: string; timezone: string; status: ("held") | ("closed") | ("payment_succeeded_unlinked"); expiresAt: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("CONFLICT") | ("VALIDATION_ERROR") | ("SESSION_FULL") | ("GROUP_HOLD_LIMIT_REACHED") | ("ORIGIN_NOT_ALLOWED") | ("PROVIDER_UNAVAILABLE") | ("PROVIDER_ERROR") | ("PROVIDER_AUTH_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "CONFLICT" | "SESSION_FULL" | "GROUP_HOLD_LIMIT_REACHED" | "ORIGIN_NOT_ALLOWED" | "PROVIDER_UNAVAILABLE" | "PROVIDER_ERROR" | "PROVIDER_AUTH_ERROR">;
   };
   "meetings.public.reservations.get": {
     input: { reservationId: string; };
     output: { id: string; active: boolean; status: ("held") | ("closed") | ("payment_succeeded_unlinked"); expiresAt: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode>;
   };
   "meetings.public.slots.days.list": {
     input: { meetingTypeId: string; timeZone?: string | undefined; mode?: ("optimized") | ("all") | undefined; intervalMinutes?: number | undefined; startDate: string; endDate: string; limit?: number | undefined; cursor?: string | undefined; };
     output: { items: Array<{ date: string; timezone: string; slotCount: number; degraded: boolean; externalCalendarAvailability: ("available") | ("degraded") | ("not_required"); }>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("INVALID_CURSOR")>;
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
   };
   "meetings.public.slots.list": {
     input: { meetingTypeId: string; date: string; timeZone?: string | undefined; mode?: ("optimized") | ("all") | undefined; intervalMinutes?: number | undefined; limit?: number | undefined; cursor?: string | undefined; };
     output: { items: Array<{ startsAt: string; seatsAvailable: (number) | (null); }>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("INVALID_CURSOR")>;
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
   };
   "meetings.public.slots.summary.get": {
     input: { meetingTypeId: string; date: string; timeZone?: string | undefined; mode?: ("optimized") | ("all") | undefined; intervalMinutes?: number | undefined; };
     output: { id: "summary"; meetingTypeId: string; date: string; timezone: string; slotCount: number; degraded: boolean; externalCalendarAvailability: ("available") | ("degraded") | ("not_required"); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND")>;
+    error: ApiOperationError<StandardApiErrorCode>;
   };
   "meetings.public.types.availability.get": {
     input: { meetingTypeId: string; };
     output: { id: string; accountId: ApiAccountId; availabilityRuleId: (string) | (null); timezone: string; weeklyWindows: Array<{ day: ("monday") | ("tuesday") | ("wednesday") | ("thursday") | ("friday") | ("saturday") | ("sunday"); available: boolean; start: string; end: string; breaks: Array<{ start: string; end: string; }>; }>; availability: Array<{ day: ("monday") | ("tuesday") | ("wednesday") | ("thursday") | ("friday") | ("saturday") | ("sunday"); available: boolean; start: string; end: string; breaks: Array<{ start: string; end: string; }>; }>; dateOverrides: Array<{ calendarDate: string; available: boolean; start: (string) | (null); end: (string) | (null); }>; bufferBeforeMinutes: number; bufferAfterMinutes: number; blockAllDayEvents: boolean; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND")>;
+    error: ApiOperationError<StandardApiErrorCode>;
   };
   "meetings.public.types.calendar.get": {
     input: { meetingTypeId: string; };
     output: { id: string; accountId: ApiAccountId; provider: string; name: string; timezone: string; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND")>;
+    error: ApiOperationError<StandardApiErrorCode>;
   };
   "meetings.public.types.get": {
     input: { meetingTypeId?: string | undefined; accountSlug?: string | undefined; meetingSlug?: string | undefined; visitorKey?: string | undefined; };
-    output: { id: string; accountId: ApiAccountId; name: string; description: (string) | (null); slug: string; durationMinutes: number; maxAttendees: number; color: (string) | (null); timezone: string; paymentRequired: boolean; bufferBeforeMinutes: number; bufferAfterMinutes: number; calendarId: (string) | (null); locationType: (("physical") | ("phone") | ("google_meet") | ("microsoft_teams") | ("fahrplan") | ("custom_link") | ("moreflow_room")) | (null); locationAddress: ({ street: string; postal: string; city: string; state: (string) | (null); country: string; }) | (null); assignedUser: ({ firstName: (string) | (null); lastName: (string) | (null); avatarUrl: (string) | (null); }) | (null); hostAssignmentMode: ("single") | ("round_robin"); hosts: Array<{ firstName: (string) | (null); lastName: (string) | (null); avatarUrl: (string) | (null); }>; customBookingCheckboxes: Array<{ id: string; text: { en: string; de: string; }; required: boolean; }>; bookingPhoneField: (("required") | ("optional") | ("hidden")) | (null); previewDays: (number) | (null); blockAllDayEvents: boolean; products: Array<{ id: string; name: string; description: (string) | (null); priceGrossCents: number; priceNetCents: number; vatPercentage: number; currency: (string) | (null); }>; totalAmountGrossCents: (number) | (null); totalAmountNetCents: (number) | (null); currency: (string) | (null); experiment: ({ key: string; variant: string; }) | (null); analyticsSiteKey: (string) | (null); analyticsTrackerUrl: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND")>;
+    output: { id: string; accountId: ApiAccountId; name: string; description: (string) | (null); slug: string; durationMinutes: number; maxAttendees: number; color: (string) | (null); timezone: string; paymentRequired: boolean; bufferBeforeMinutes: number; bufferAfterMinutes: number; calendarId: (string) | (null); locationType: (("physical") | ("phone") | ("google_meet") | ("microsoft_teams") | ("custom_link") | ("moreflow_room")) | (null); locationAddress: ({ street: string; postal: string; city: string; state: (string) | (null); country: string; }) | (null); assignedUser: ({ firstName: (string) | (null); lastName: (string) | (null); avatarUrl: (string) | (null); }) | (null); hostAssignmentMode: ("single") | ("round_robin"); hosts: Array<{ firstName: (string) | (null); lastName: (string) | (null); avatarUrl: (string) | (null); }>; customBookingCheckboxes: Array<{ id: string; text: { en: string; de: string; }; required: boolean; }>; bookingPhoneField: (("required") | ("optional") | ("hidden")) | (null); previewDays: (number) | (null); blockAllDayEvents: boolean; products: Array<{ id: string; name: string; description: (string) | (null); priceGrossCents: number; priceNetCents: number; vatPercentage: number; currency: (string) | (null); }>; totalAmountGrossCents: (number) | (null); totalAmountNetCents: (number) | (null); currency: (string) | (null); smsConsent: ({ termsUrl: string; privacyUrl: string; texts: { en: { version: string; text: string; terms: string; privacy: string; }; de: { version: string; text: string; terms: string; privacy: string; }; }; }) | (null); experiment: ({ key: string; variant: string; }) | (null); analyticsSiteKey: (string) | (null); analyticsTrackerUrl: (string) | (null); };
+    error: ApiOperationError<StandardApiErrorCode>;
   };
   "meetings.public.types.list": {
-    input: { accountSlug: string; limit?: number | undefined; cursor?: string | undefined; };
+    input: { accountSlug: string; limit?: number | undefined; cursor?: string | undefined; include?: Array<("customBookingCheckboxes") | ("hosts") | ("products") | ("description") | ("locationAddress")> | undefined; };
     output: { items: Array<MeetingsPublicBookingsCancelOutputMeetingType>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
   };
   "meetings.reschedule": {
     input: { meetingId: string; startsAt: string; endsAt: string; } & { confirm?: true | undefined; };
-    output: { id: string; meetingTypeId: (string) | (null); calendarId: (string) | (null); clientId: (ApiClientId) | (null); dealId: (string) | (null); title: string; status: ("scheduled") | ("rescheduled") | ("cancelled") | ("completed") | ("no_show"); startsAt: string; endsAt: string; timezone: string; locationType: ("physical") | ("phone") | ("google_meet") | ("microsoft_teams") | ("fahrplan") | ("custom_link") | ("moreflow_room"); location: (string) | (null); meetingLink: (string) | (null); notes: (string) | (null); guestEmail: (string) | (null); guestName: (string) | (null); cancellationReason: (string) | (null); flowAssistant: (("off") | ("host_adds") | ("auto_join")) | (null); metadata: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>; hostUserId: (string) | (null); createdAt: string; updatedAt: string; groupSessionId: (string) | (null); previousStartsAt: string; previousEndsAt: string; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("NOT_FOUND") | ("INVALID_STATE") | ("CONFLICT") | ("SESSION_FULL") | ("PROVIDER_UNAVAILABLE") | ("PROVIDER_ERROR") | ("PROVIDER_AUTH_ERROR") | ("INTERNAL_ERROR")>;
+    output: { id: string; meetingTypeId: (string) | (null); calendarId: (string) | (null); clientId: (ApiClientId) | (null); dealId: (string) | (null); title: string; status: ("scheduled") | ("rescheduled") | ("cancelled") | ("completed") | ("no_show"); startsAt: string; endsAt: string; timezone: string; locationType: ("physical") | ("phone") | ("google_meet") | ("microsoft_teams") | ("custom_link") | ("moreflow_room"); location: (string) | (null); meetingLink: (string) | (null); notes: (string) | (null); guestEmail: (string) | (null); guestName: (string) | (null); cancellationReason: (string) | (null); flowAssistant: (("off") | ("host_adds") | ("auto_join")) | (null); metadata: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>; hostUserId: (ApiUserId) | (null); createdAt: string; updatedAt: string; groupSessionId: (string) | (null); previousStartsAt: string; previousEndsAt: string; };
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "IDEMPOTENCY_KEY_REQUIRED" | "INVALID_STATE" | "CONFLICT" | "SESSION_FULL" | "PROVIDER_UNAVAILABLE" | "PROVIDER_ERROR" | "PROVIDER_AUTH_ERROR">;
   };
   "meetings.rooms.agent.create": {
     input: { meetingId: string; consentNoticeAcknowledged: true; language?: ("de") | ("en") | ("multi") | undefined; } & { confirm?: true | undefined; };
     output: { id: string; session: MeetingsRoomsAgentCreateOutputSession; created: boolean; };
-    error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("MEETING_NOT_A_ROOM") | ("FORBIDDEN") | ("LIVE_ROOM_AGENT_NOT_CONFIGURED") | ("LIVE_ROOM_AGENT_DISABLED") | ("INVALID_STATE") | ("FLOW_AI_OWNER_RISK_CONSENT_REQUIRED") | ("ROOM_NOT_OPEN") | ("ROOM_CLOSED") | ("LIVE_ROOM_NOT_CONFIGURED") | ("PROVIDER_AUTH_ERROR") | ("PROVIDER_RATE_LIMITED") | ("PROVIDER_UNAVAILABLE") | ("SEAT_CANCELLED")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "IDEMPOTENCY_KEY_REQUIRED" | "MEETING_NOT_A_ROOM" | "LIVE_ROOM_AGENT_NOT_CONFIGURED" | "LIVE_ROOM_AGENT_DISABLED" | "INVALID_STATE" | "FLOW_AI_OWNER_RISK_CONSENT_REQUIRED" | "ROOM_NOT_OPEN" | "ROOM_CLOSED" | "LIVE_ROOM_NOT_CONFIGURED" | "PROVIDER_AUTH_ERROR" | "PROVIDER_RATE_LIMITED" | "PROVIDER_UNAVAILABLE" | "SEAT_CANCELLED">;
   };
   "meetings.rooms.agent.delete": {
     input: { meetingId: string; };
     output: { id: string; session: (MeetingsRoomsAgentCreateOutputSession) | (null); removed: boolean; };
-    error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("MEETING_NOT_A_ROOM") | ("FORBIDDEN")>;
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "MEETING_NOT_A_ROOM">;
   };
   "meetings.rooms.agent.get": {
     input: { meetingId: string; };
     output: { id: string; session: (MeetingsRoomsAgentCreateOutputSession) | (null); canManage: boolean; flowAssistant: { mode: ("off") | ("host_adds") | ("auto_join"); source: ("meeting") | ("meeting_type") | ("member_setting"); }; aiNoticeRequired: boolean; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("MEETING_NOT_A_ROOM")>;
+    error: ApiOperationError<StandardApiErrorCode | "MEETING_NOT_A_ROOM">;
   };
   "meetings.rooms.agent.mode.update": {
     input: { meetingId: string; flowAssistant: (("off") | ("host_adds") | ("auto_join")) | (null); };
     output: { id: string; flowAssistant: (("off") | ("host_adds") | ("auto_join")) | (null); effective: { mode: ("off") | ("host_adds") | ("auto_join"); source: ("meeting") | ("meeting_type") | ("member_setting"); }; };
-    error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("MEETING_NOT_A_ROOM") | ("FORBIDDEN")>;
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "MEETING_NOT_A_ROOM">;
   };
   "meetings.rooms.create": {
     input: { title: string; startsAt?: string | undefined; durationMinutes?: number | undefined; timezone?: string | undefined; clientId?: ApiClientId | undefined; calendarId?: string | undefined; flowAssistant?: ("off") | ("host_adds") | ("auto_join") | undefined; } & { confirm?: true | undefined; };
     output: { id: string; meeting: MeetingsAttendanceUpdateOutput; organizer: MeetingsParticipantsDeleteOutput; hostUrl: string; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("CLIENT_BLOCKED") | ("VALIDATION_ERROR") | ("INVALID_STATE") | ("PROVIDER_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "IDEMPOTENCY_KEY_REQUIRED" | "CLIENT_BLOCKED" | "INVALID_STATE" | "PROVIDER_ERROR">;
   };
   "meetings.rooms.notes.get": {
     input: { meetingId: string; };
     output: { id: string; notes: ({ meetingId: string; status: ("pending") | ("processing") | ("completed") | ("failed") | ("skipped"); source: (("live_transcript") | ("recording")) | (null); summary: (string) | (null); keyPoints: Array<string>; decisions: Array<string>; actionItems: Array<{ text: string; owner: (string) | (null); dueHint: (string) | (null); dueDate: (string) | (null); followUpId: (string) | (null); }>; language: (string) | (null); recordingId: (string) | (null); errorCode: (string) | (null); retryable: boolean; skipReason: ("no_source") | (null); roomEndedAt: string; completedAt: (string) | (null); updatedAt: string; }) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("MEETING_NOT_A_ROOM") | ("FORBIDDEN") | ("LIVE_ROOM_NOT_CONFIGURED")>;
+    error: ApiOperationError<StandardApiErrorCode | "MEETING_NOT_A_ROOM" | "LIVE_ROOM_NOT_CONFIGURED">;
   };
   "meetings.rooms.recording.get": {
     input: { owner: ({ kind: "group_session"; id: string; }) | ({ kind: "meeting"; id: string; }); };
     output: { id: string; active: boolean; recording: ({ id: string; ownerKind: ("group_session") | ("meeting"); groupSessionId: (string) | (null); meetingId: (string) | (null); status: ("starting") | ("recording") | ("stopping") | ("uploaded") | ("copying") | ("stored") | ("failed"); consentNoticeAt: string; startedAt: (string) | (null); stoppedAt: (string) | (null); providerDurationSeconds: (number) | (null); hostedVideoId: (string) | (null); failureReason: (string) | (null); providerCopyRetainedUntilAt: (string) | (null); }) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORBIDDEN") | ("LIVE_ROOM_NOT_CONFIGURED") | ("NOT_FOUND") | ("MEETING_NOT_A_ROOM") | ("RECORDING_UNSUPPORTED") | ("SESSION_CANCELLED")>;
+    error: ApiOperationError<StandardApiErrorCode | "LIVE_ROOM_NOT_CONFIGURED" | "MEETING_NOT_A_ROOM" | "RECORDING_UNSUPPORTED" | "SESSION_CANCELLED">;
   };
   "meetings.rooms.recording.transcript.get": {
     input: { recordingId: string; };
     output: { id: string; recordingId: string; status: ("pending") | ("processing") | ("completed") | ("failed"); language: (string) | (null); text: (string) | (null); segments: Array<{ start: number; end: number; text: string; }>; summary: (string) | (null); actionItems: Array<string>; summaryModel: (string) | (null); durationSeconds: (number) | (null); attempts: number; retryable: boolean; errorCode: (string) | (null); error: (string) | (null); completedAt: (string) | (null); updatedAt: string; };
-    error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("RECORDING_NOT_FOUND") | ("NOT_FOUND") | ("FORBIDDEN") | ("LIVE_ROOM_NOT_CONFIGURED")>;
+    error: ApiOperationError<StandardApiErrorCode | "RECORDING_NOT_FOUND" | "LIVE_ROOM_NOT_CONFIGURED">;
   };
   "meetings.rooms.stop": {
     input: { meetingId: string; } & { confirm?: true | undefined; };
     output: { id: string; endedAt: string; alreadyEnded: boolean; };
-    error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("MEETING_NOT_A_ROOM") | ("FORBIDDEN") | ("INVALID_STATE") | ("LIVE_ROOM_NOT_CONFIGURED") | ("PROVIDER_AUTH_ERROR") | ("PROVIDER_RATE_LIMITED") | ("PROVIDER_UNAVAILABLE")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "IDEMPOTENCY_KEY_REQUIRED" | "MEETING_NOT_A_ROOM" | "INVALID_STATE" | "LIVE_ROOM_NOT_CONFIGURED" | "PROVIDER_AUTH_ERROR" | "PROVIDER_RATE_LIMITED" | "PROVIDER_UNAVAILABLE">;
+  };
+  "meetings.rooms.suggestions.accept": {
+    input: { meetingId: string; suggestionId: string; meetingTypeId?: string | undefined; slotStartsAt?: string | undefined; note?: string | undefined; dueDate?: (string) | (null) | undefined; } & { confirm?: true | undefined; };
+    output: MeetingsRoomsSuggestionsAcceptOutput;
+    error: ApiOperationError<StandardApiErrorCode | "IDEMPOTENCY_KEY_REQUIRED" | "MEETING_NOT_A_ROOM" | "LIVE_ROOM_NOT_CONFIGURED" | "CLIENT_BLOCKED" | "CALENDAR_CONNECTION_REQUIRED" | "INVALID_STATE" | "SESSION_FULL" | "CONFLICT" | "PROVIDER_UNAVAILABLE" | "PROVIDER_ERROR" | "PROVIDER_AUTH_ERROR" | "RECIPIENT_NOT_ON_CLIENT" | "RECIPIENT_WRONG_KIND">;
+  };
+  "meetings.rooms.suggestions.availability.check": {
+    input: { meetingId: string; meetingTypeId: string; slotStartsAt: string; };
+    output: { availabilityStatus: ("free") | ("conflict") | ("meeting_type_required") | ("unknown"); alternateSlotStartsAt: Array<string>; };
+    error: ApiOperationError<StandardApiErrorCode | "MEETING_NOT_A_ROOM" | "LIVE_ROOM_NOT_CONFIGURED" | "CONFLICT" | "PROVIDER_AUTH_ERROR" | "PROVIDER_ERROR" | "PROVIDER_UNAVAILABLE">;
+  };
+  "meetings.rooms.suggestions.dismiss": {
+    input: { meetingId: string; suggestionId: string; } & { confirm?: true | undefined; };
+    output: MeetingsRoomsSuggestionsAcceptOutput;
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "MEETING_NOT_A_ROOM" | "LIVE_ROOM_NOT_CONFIGURED" | "CONFLICT">;
+  };
+  "meetings.rooms.suggestions.list": {
+    input: { meetingId: string; limit?: number | undefined; cursor?: string | undefined; };
+    output: { items: Array<(MeetingsRoomsSuggestionsAcceptOutput) | ({ kind: "meeting_type"; id: string; title: string; durationMinutes: number; timezone: string; })>; nextCursor: (string) | (null); };
+    error: ApiOperationError<StandardApiErrorCode | "MEETING_NOT_A_ROOM" | "LIVE_ROOM_NOT_CONFIGURED" | "INVALID_CURSOR">;
   };
   "meetings.rooms.transcript.list": {
     input: { meetingId: string; limit?: number | undefined; cursor?: string | undefined; };
     output: { items: Array<{ id: string; agentSessionId: string; speaker: { peerId: string; participantId: (string) | (null); customParticipantId: (string) | (null); displayName: (string) | (null); }; text: string; startedAt: (string) | (null); endedAt: string; confidence: (number) | (null); }>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("MEETING_NOT_A_ROOM") | ("FORBIDDEN") | ("LIVE_ROOM_AGENT_NOT_CONFIGURED") | ("INVALID_CURSOR")>;
+    error: ApiOperationError<StandardApiErrorCode | "MEETING_NOT_A_ROOM" | "LIVE_ROOM_AGENT_NOT_CONFIGURED" | "INVALID_CURSOR">;
   };
   "meetings.setupHealth.get": {
-    input: { ownerUserId?: string | undefined; };
+    input: { ownerUserId?: ApiUserId | undefined; };
     output: { id: string; ready: boolean; checks: { calendarConnected: ({ ready: true; }) | ({ ready: false; reason: string; recovery: { operation: string; }; }); selectedCalendar: ({ ready: true; }) | ({ ready: false; reason: string; recovery: { operation: string; }; }); activeMeetingType: ({ ready: true; }) | ({ ready: false; reason: string; recovery: { operation: string; }; }); availabilityRules: ({ ready: true; }) | ({ ready: false; reason: string; recovery: { operation: string; }; }); publicBooking: ({ ready: true; }) | ({ ready: false; reason: string; recovery: { operation: string; }; }); }; counts: { calendars: number; selectedCalendars: number; activeMeetingTypes: number; availabilityRules: number; }; recoveryHints: Array<{ code: string; operation: string; }>; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode>;
   };
   "meetings.status.update": {
     input: { meetingId: string; status: ("completed") | ("no_show"); } & { confirm?: true | undefined; };
     output: MeetingsAttendanceUpdateOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("MEETING_OUTCOME_TRANSITION_REJECTED")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "MEETING_OUTCOME_TRANSITION_REJECTED">;
   };
   "meetings.types.archive": {
     input: { meetingTypeId: string; } & { confirm?: true | undefined; };
     output: MeetingsTypesArchiveOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("MEETING_TYPE_NOT_FOUND") | ("MEETING_TYPE_LAST_TYPE") | ("MEETING_TYPE_LAST_DEFAULT")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "MEETING_TYPE_NOT_FOUND" | "MEETING_TYPE_LAST_TYPE" | "MEETING_TYPE_LAST_DEFAULT">;
   };
   "meetings.types.bookingForm.update": {
     input: { meetingTypeId: string; customBookingCheckboxes?: Array<{ id: string; text: { en: string; de: string; }; required: boolean; }> | undefined; bookingPhoneField?: ("required") | ("optional") | ("hidden") | undefined; } & { confirm?: true | undefined; };
     output: MeetingsTypesArchiveOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("MEETING_TYPE_NOT_FOUND")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "MEETING_TYPE_NOT_FOUND">;
   };
   "meetings.types.bookingPagePreview.get": {
     input: { meetingTypeId: string; };
-    output: { id: string; meetingType: { id: string; name: string; description: (string) | (null); slug: string; durationMinutes: number; maxAttendees: number; color: (string) | (null); timezone: string; paymentRequired: boolean; bufferBeforeMinutes: number; bufferAfterMinutes: number; calendarId: (string) | (null); locationType: (("physical") | ("phone") | ("google_meet") | ("microsoft_teams") | ("fahrplan") | ("custom_link") | ("moreflow_room")) | (null); locationAddress: ({ street: string; postal: string; city: string; state: (string) | (null); country: string; }) | (null); assignedUser: ({ firstName: (string) | (null); lastName: (string) | (null); avatarUrl: (string) | (null); }) | (null); hostAssignmentMode: ("single") | ("round_robin"); hosts: Array<{ firstName: (string) | (null); lastName: (string) | (null); avatarUrl: (string) | (null); }>; customBookingCheckboxes: Array<{ id: string; text: { en: string; de: string; }; required: boolean; }>; bookingPhoneField: (("required") | ("optional") | ("hidden")) | (null); previewDays: (number) | (null); blockAllDayEvents: boolean; products: Array<{ id: string; name: string; description: (string) | (null); priceGrossCents: number; priceNetCents: number; vatPercentage: number; currency: (string) | (null); }>; totalAmountGrossCents: (number) | (null); totalAmountNetCents: (number) | (null); currency: (string) | (null); experiment: ({ key: string; variant: string; }) | (null); analyticsSiteKey: (string) | (null); analyticsTrackerUrl: (string) | (null); }; availability: ({ id: string; availabilityRuleId: (string) | (null); timezone: string; weeklyWindows: Array<{ day: ("monday") | ("tuesday") | ("wednesday") | ("thursday") | ("friday") | ("saturday") | ("sunday"); available: boolean; start: string; end: string; breaks: Array<{ start: string; end: string; }>; }>; availability: Array<{ day: ("monday") | ("tuesday") | ("wednesday") | ("thursday") | ("friday") | ("saturday") | ("sunday"); available: boolean; start: string; end: string; breaks: Array<{ start: string; end: string; }>; }>; dateOverrides: Array<{ calendarDate: string; available: boolean; start: (string) | (null); end: (string) | (null); }>; bufferBeforeMinutes: number; bufferAfterMinutes: number; blockAllDayEvents: boolean; }) | (null); calendar: ({ id: string; provider: string; name: string; timezone: string; }) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("MEETING_TYPE_NOT_FOUND")>;
+    output: { id: string; meetingType: { id: string; name: string; description: (string) | (null); slug: string; durationMinutes: number; maxAttendees: number; color: (string) | (null); timezone: string; paymentRequired: boolean; bufferBeforeMinutes: number; bufferAfterMinutes: number; calendarId: (string) | (null); locationType: (("physical") | ("phone") | ("google_meet") | ("microsoft_teams") | ("custom_link") | ("moreflow_room")) | (null); locationAddress: ({ street: string; postal: string; city: string; state: (string) | (null); country: string; }) | (null); assignedUser: ({ firstName: (string) | (null); lastName: (string) | (null); avatarUrl: (string) | (null); }) | (null); hostAssignmentMode: ("single") | ("round_robin"); hosts: Array<{ firstName: (string) | (null); lastName: (string) | (null); avatarUrl: (string) | (null); }>; customBookingCheckboxes: Array<{ id: string; text: { en: string; de: string; }; required: boolean; }>; bookingPhoneField: (("required") | ("optional") | ("hidden")) | (null); previewDays: (number) | (null); blockAllDayEvents: boolean; products: Array<{ id: string; name: string; description: (string) | (null); priceGrossCents: number; priceNetCents: number; vatPercentage: number; currency: (string) | (null); }>; totalAmountGrossCents: (number) | (null); totalAmountNetCents: (number) | (null); currency: (string) | (null); smsConsent: ({ termsUrl: string; privacyUrl: string; texts: { en: { version: string; text: string; terms: string; privacy: string; }; de: { version: string; text: string; terms: string; privacy: string; }; }; }) | (null); experiment: ({ key: string; variant: string; }) | (null); analyticsSiteKey: (string) | (null); analyticsTrackerUrl: (string) | (null); }; availability: ({ id: string; availabilityRuleId: (string) | (null); timezone: string; weeklyWindows: Array<{ day: ("monday") | ("tuesday") | ("wednesday") | ("thursday") | ("friday") | ("saturday") | ("sunday"); available: boolean; start: string; end: string; breaks: Array<{ start: string; end: string; }>; }>; availability: Array<{ day: ("monday") | ("tuesday") | ("wednesday") | ("thursday") | ("friday") | ("saturday") | ("sunday"); available: boolean; start: string; end: string; breaks: Array<{ start: string; end: string; }>; }>; dateOverrides: Array<{ calendarDate: string; available: boolean; start: (string) | (null); end: (string) | (null); }>; bufferBeforeMinutes: number; bufferAfterMinutes: number; blockAllDayEvents: boolean; }) | (null); calendar: ({ id: string; provider: string; name: string; timezone: string; }) | (null); };
+    error: ApiOperationError<StandardApiErrorCode | "MEETING_TYPE_NOT_FOUND">;
   };
   "meetings.types.calendarSync.update": {
     input: { meetingTypeId: string; calendarId?: (string) | (null) | undefined; idsToCheck?: Array<string> | undefined; idToWrite?: (string) | (null) | undefined; hostCalendars?: Array<{ userId: ApiUserId; calendarId?: (string) | (null) | undefined; idsToCheck?: Array<string> | undefined; idToWrite?: (string) | (null) | undefined; }> | undefined; } & { confirm?: true | undefined; };
     output: MeetingsTypesArchiveOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("MEETING_TYPE_NOT_FOUND") | ("NOT_FOUND") | ("CALENDAR_NOT_FOUND") | ("MEETING_TYPE_LOCATION_INCOMPATIBLE") | ("MEETING_TYPE_SETTINGS_CHANGED")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "MEETING_TYPE_NOT_FOUND" | "CALENDAR_NOT_FOUND" | "MEETING_TYPE_LOCATION_INCOMPATIBLE" | "MEETING_TYPE_SETTINGS_CHANGED">;
   };
   "meetings.types.confirmationEmail.update": {
     input: { meetingTypeId: string; confirmationEmailSubject: (string) | (null); confirmationEmailBody: (string) | (null); } & { confirm?: true | undefined; };
     output: MeetingsTypesArchiveOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("MEETING_TYPE_NOT_FOUND")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "MEETING_TYPE_NOT_FOUND">;
   };
   "meetings.types.create": {
-    input: { title: string; format?: ("one_on_one") | ("group") | undefined; seats?: number | undefined; groupSessionMode?: ("weekly_and_scheduled") | ("scheduled_only") | undefined; webinarDelivery?: ("external_link") | ("live_room") | ("premiere") | undefined; webinarVideoId?: (string) | (null) | undefined; webinarAutoPublishReplay?: boolean | undefined; webinarAutoPublishMode?: ("session_replay") | ("evergreen") | undefined; durationMinutes?: number | undefined; timezone: string; slug?: string | undefined; description?: string | undefined; location?: ("physical") | ("phone") | ("google_meet") | ("microsoft_teams") | ("fahrplan") | ("custom_link") | ("moreflow_room") | undefined; locationUrl?: string | undefined; status?: ("draft") | ("published") | undefined; publicVisible?: boolean | undefined; paymentRequired?: boolean | undefined; type?: ("setting") | ("closing") | ("consulting") | ("team") | undefined; color?: string | undefined; default?: boolean | undefined; } & { confirm?: true | undefined; };
+    input: { title: string; format?: ("one_on_one") | ("group") | undefined; seats?: number | undefined; groupSessionMode?: ("weekly_and_scheduled") | ("scheduled_only") | undefined; webinarDelivery?: ("external_link") | ("live_room") | ("premiere") | undefined; webinarVideoId?: (string) | (null) | undefined; webinarAutoPublishReplay?: boolean | undefined; webinarAutoPublishMode?: ("session_replay") | ("evergreen") | undefined; durationMinutes?: number | undefined; timezone: string; slug?: string | undefined; description?: string | undefined; location?: ("physical") | ("phone") | ("google_meet") | ("microsoft_teams") | ("custom_link") | ("moreflow_room") | undefined; locationUrl?: string | undefined; status?: ("draft") | ("published") | undefined; publicVisible?: boolean | undefined; paymentRequired?: boolean | undefined; type?: ("setting") | ("closing") | ("consulting") | ("team") | undefined; color?: string | undefined; default?: boolean | undefined; } & { confirm?: true | undefined; };
     output: MeetingsTypesArchiveOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("MEETING_TYPE_SLUG_TAKEN") | ("MEETING_TYPE_SLUG_INVALID") | ("MEETING_TYPE_LOCATION_URL_REQUIRED") | ("WEBINAR_LIMIT_EXCEEDED") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("MEETING_TYPE_NOT_READY")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "MEETING_TYPE_SLUG_TAKEN" | "MEETING_TYPE_SLUG_INVALID" | "MEETING_TYPE_LOCATION_URL_REQUIRED" | "WEBINAR_LIMIT_EXCEEDED" | "MEETING_TYPE_NOT_READY">;
   };
   "meetings.types.details.update": {
     input: { meetingTypeId: string; title?: string | undefined; description?: (string) | (null) | undefined; slug?: string | undefined; format?: ("one_on_one") | ("group") | undefined; durationMinutes?: number | undefined; maxAttendees?: number | undefined; } & { confirm?: true | undefined; };
     output: MeetingsTypesArchiveOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("MEETING_TYPE_NOT_FOUND") | ("MEETING_TYPE_SLUG_TAKEN") | ("MEETING_TYPE_SLUG_INVALID") | ("MEETING_TYPE_NOT_GROUP") | ("CAPACITY_BELOW_BOOKINGS") | ("WEBINAR_LIMIT_EXCEEDED")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "MEETING_TYPE_NOT_FOUND" | "MEETING_TYPE_SLUG_TAKEN" | "MEETING_TYPE_SLUG_INVALID" | "MEETING_TYPE_NOT_GROUP" | "CAPACITY_BELOW_BOOKINGS" | "WEBINAR_LIMIT_EXCEEDED">;
   };
   "meetings.types.duplicate": {
     input: { meetingTypeId: string; title?: string | undefined; } & { confirm?: true | undefined; };
     output: MeetingsTypesArchiveOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("MEETING_TYPE_NOT_FOUND")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "MEETING_TYPE_NOT_FOUND">;
   };
   "meetings.types.get": {
-    input: { meetingTypeId: string; };
-    output: MeetingsTypesArchiveOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("MEETING_TYPE_NOT_FOUND")>;
+    input: { meetingTypeId: string; includeArchived?: boolean | undefined; };
+    output: { id: string; title: string; description: (string) | (null); slug: string; durationMinutes: number; maxAttendees: number; groupSessionMode: ("weekly_and_scheduled") | ("scheduled_only"); waitlistEnabled: (boolean) | (null); waitlistMaxEntries: (number) | (null); waitlistCutoffMinutes: (number) | (null); webinarDelivery: (("external_link") | ("live_room") | ("premiere")) | (null); webinarVideoId: (string) | (null); webinarReplayEnabled: (boolean) | (null); webinarReplayAvailableHours: (number) | (null); webinarAttendanceMinimumSeconds: (number) | (null); webinarOffers: Array<{ offerId: (string) | (null); productId: (string) | (null); appearAtSeconds: (number) | (null); }>; webinarAutoPublishReplay: (boolean) | (null); webinarAutoPublishMode: (("session_replay") | ("evergreen")) | (null); color: (string) | (null); default: (boolean) | (null); type: (("setting") | ("closing") | ("consulting") | ("team")) | (null); timezone: string; global: (boolean) | (null); status: ("draft") | ("published") | ("archived"); paymentRequired: boolean; bufferBeforeMinutes: number; bufferAfterMinutes: number; guestManageCutoffMinutes: number; calendarId: (string) | (null); location: (("physical") | ("phone") | ("google_meet") | ("microsoft_teams") | ("custom_link") | ("moreflow_room")) | (null); locationAddress: ({ street: (string) | (null); postal: (string) | (null); city: (string) | (null); state: (string) | (null); country: (string) | (null); }) | (null); locationUrl: (string) | (null); productIds: (Array<string>) | (null); publicVisible: (boolean) | (null); blockAllDayEvents: (boolean) | (null); previewDays: (number) | (null); confirmationEmailSubject: (string) | (null); confirmationEmailBody: (string) | (null); customBookingCheckboxes: Array<{ id: string; text: { en: string; de: string; }; required: boolean; }>; bookingPhoneField: (("required") | ("optional") | ("hidden")) | (null); flowAssistant: (("off") | ("host_adds") | ("auto_join")) | (null); hostAssignmentMode: ("single") | ("round_robin"); hosts: Array<{ userId: ApiUserId; position: number; calendarId: (string) | (null); calendarAvailabilityId: (string) | (null); idsToCheck: Array<string>; idToWrite: (string) | (null); active: boolean; }>; metadata: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>; createdAt: string; updatedAt: string; bookingTimezone: string; canManage: boolean; };
+    error: ApiOperationError<StandardApiErrorCode | "MEETING_TYPE_NOT_FOUND">;
   };
   "meetings.types.hostLocation.update": {
-    input: { meetingTypeId: string; assignedUserId?: (string) | (null) | undefined; location?: (("physical") | ("phone") | ("google_meet") | ("microsoft_teams") | ("fahrplan") | ("custom_link") | ("moreflow_room")) | (null) | undefined; locationAddress?: ({ street?: string | undefined; postal?: string | undefined; city?: string | undefined; state?: string | undefined; country?: string | undefined; }) | (null) | undefined; locationUrl?: (string) | (null) | undefined; flowAssistant?: ("off") | ("host_adds") | ("auto_join") | undefined; hostAssignmentMode?: ("single") | ("round_robin") | undefined; hosts?: Array<{ userId: ApiUserId; position: number; calendarId?: (string) | (null) | undefined; calendarAvailabilityId?: (string) | (null) | undefined; idsToCheck?: (Array<string>) | (null) | undefined; idToWrite?: (string) | (null) | undefined; active?: boolean | undefined; }> | undefined; } & { confirm?: true | undefined; };
+    input: { meetingTypeId: string; assignedUserId?: (ApiUserId) | (null) | undefined; location?: (("physical") | ("phone") | ("google_meet") | ("microsoft_teams") | ("custom_link") | ("moreflow_room")) | (null) | undefined; locationAddress?: ({ street?: string | undefined; postal?: string | undefined; city?: string | undefined; state?: string | undefined; country?: string | undefined; }) | (null) | undefined; locationUrl?: (string) | (null) | undefined; flowAssistant?: ("off") | ("host_adds") | ("auto_join") | undefined; hostAssignmentMode?: ("single") | ("round_robin") | undefined; hosts?: Array<{ userId: ApiUserId; position: number; calendarId?: (string) | (null) | undefined; calendarAvailabilityId?: (string) | (null) | undefined; idsToCheck?: (Array<string>) | (null) | undefined; idToWrite?: (string) | (null) | undefined; active?: boolean | undefined; }> | undefined; } & { confirm?: true | undefined; };
     output: MeetingsTypesArchiveOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("MEETING_TYPE_NOT_FOUND") | ("ASSIGNED_USER_NOT_MEMBER") | ("MEETING_TYPE_LOCATION_URL_REQUIRED") | ("MEETING_TYPE_LOCATION_INCOMPATIBLE") | ("MEETING_TYPE_SETTINGS_CHANGED")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "MEETING_TYPE_NOT_FOUND" | "ASSIGNED_USER_NOT_MEMBER" | "MEETING_TYPE_LOCATION_URL_REQUIRED" | "MEETING_TYPE_LOCATION_INCOMPATIBLE" | "MEETING_TYPE_SETTINGS_CHANGED">;
   };
   "meetings.types.internalSettings.update": {
     input: { meetingTypeId: string; type?: (("setting") | ("closing") | ("consulting") | ("team")) | (null) | undefined; color?: (string) | (null) | undefined; } & { confirm?: true | undefined; };
     output: MeetingsTypesArchiveOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("MEETING_TYPE_NOT_FOUND")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "MEETING_TYPE_NOT_FOUND">;
   };
   "meetings.types.list": {
-    input: { ownerUserId?: string | undefined; cursor?: string | undefined; limit?: number | undefined; };
-    output: { items: Array<MeetingsTypesArchiveOutput>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("VALIDATION_ERROR") | ("INVALID_CURSOR")>;
+    input: { ownerUserId?: ApiUserId | undefined; include?: Array<("description") | ("confirmationEmailSubject") | ("confirmationEmailBody") | ("customBookingCheckboxes") | ("webinarOffers") | ("hosts") | ("locationAddress") | ("productIds") | ("metadata") | ("currencyMismatch")> | undefined; webinarsOnly?: boolean | undefined; cursor?: string | undefined; limit?: number | undefined; };
+    output: { items: Array<{ id: string; title: string; description: (string) | (null); slug: string; durationMinutes: number; maxAttendees: number; groupSessionMode: ("weekly_and_scheduled") | ("scheduled_only"); waitlistEnabled: (boolean) | (null); waitlistMaxEntries: (number) | (null); waitlistCutoffMinutes: (number) | (null); webinarDelivery: (("external_link") | ("live_room") | ("premiere")) | (null); webinarVideoId: (string) | (null); webinarReplayEnabled: (boolean) | (null); webinarReplayAvailableHours: (number) | (null); webinarAttendanceMinimumSeconds: (number) | (null); webinarOffers: Array<{ offerId: (string) | (null); productId: (string) | (null); appearAtSeconds: (number) | (null); }>; webinarAutoPublishReplay: (boolean) | (null); webinarAutoPublishMode: (("session_replay") | ("evergreen")) | (null); color: (string) | (null); default: (boolean) | (null); type: (("setting") | ("closing") | ("consulting") | ("team")) | (null); timezone: string; global: (boolean) | (null); status: ("draft") | ("published") | ("archived"); paymentRequired: boolean; bufferBeforeMinutes: number; bufferAfterMinutes: number; guestManageCutoffMinutes: number; calendarId: (string) | (null); location: (("physical") | ("phone") | ("google_meet") | ("microsoft_teams") | ("custom_link") | ("moreflow_room")) | (null); locationAddress: ({ street: (string) | (null); postal: (string) | (null); city: (string) | (null); state: (string) | (null); country: (string) | (null); }) | (null); locationUrl: (string) | (null); productIds: (Array<string>) | (null); publicVisible: (boolean) | (null); blockAllDayEvents: (boolean) | (null); previewDays: (number) | (null); confirmationEmailSubject: (string) | (null); confirmationEmailBody: (string) | (null); customBookingCheckboxes: Array<{ id: string; text: { en: string; de: string; }; required: boolean; }>; bookingPhoneField: (("required") | ("optional") | ("hidden")) | (null); flowAssistant: (("off") | ("host_adds") | ("auto_join")) | (null); hostAssignmentMode: ("single") | ("round_robin"); hosts: Array<{ userId: ApiUserId; position: number; calendarId: (string) | (null); calendarAvailabilityId: (string) | (null); idsToCheck: Array<string>; idToWrite: (string) | (null); active: boolean; }>; metadata: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null); createdAt: string; updatedAt: string; currencyMismatch?: ({ currency: ("EUR") | ("USD"); productId: string; productName: string; productCurrency: ("EUR") | ("USD"); }) | (null) | undefined; }>; nextCursor: (string) | (null); };
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
   };
   "meetings.types.payment.update": {
     input: { meetingTypeId: string; productIds: Array<string>; } & { confirm?: true | undefined; };
     output: MeetingsTypesArchiveOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("MEETING_TYPE_NOT_FOUND") | ("NOT_FOUND")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "MEETING_TYPE_NOT_FOUND">;
   };
   "meetings.types.publish": {
     input: { meetingTypeId: string; } & { confirm?: true | undefined; };
     output: MeetingsTypesArchiveOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("MEETING_TYPE_NOT_FOUND") | ("MEETING_TYPE_NOT_READY")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "MEETING_TYPE_NOT_FOUND" | "MEETING_TYPE_NOT_READY">;
   };
   "meetings.types.readiness.get": {
     input: { meetingTypeId: string; };
-    output: { id: string; meetingTypeId: string; ready: boolean; requirements: Array<{ key: ("details") | ("format") | ("webinar_video") | ("host_location") | ("schedule") | ("booking_calendar") | ("payment"); done: boolean; hostUserIds: Array<string>; message: string; recovery: ({ operation: string; args: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null); requiredFields: Array<string>; }) | (null); }>; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("MEETING_TYPE_NOT_FOUND")>;
+    output: { id: string; meetingTypeId: string; ready: boolean; requirements: Array<{ key: ("details") | ("format") | ("webinar_video") | ("host_location") | ("schedule") | ("booking_calendar") | ("payment"); done: boolean; hostUserIds: Array<ApiUserId>; message: string; recovery: ({ operation: string; args: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null); requiredFields: Array<string>; }) | (null); }>; };
+    error: ApiOperationError<StandardApiErrorCode | "MEETING_TYPE_NOT_FOUND">;
   };
   "meetings.types.schedule.update": {
     input: { meetingTypeId: string; calendarAvailabilityId?: (string) | (null) | undefined; bufferBeforeMinutes?: number | undefined; bufferAfterMinutes?: number | undefined; guestManageCutoffMinutes?: (0) | (120) | (1440) | (2880) | undefined; previewDays?: (number) | (null) | undefined; blockAllDayEvents?: boolean | undefined; groupSessionMode?: ("weekly_and_scheduled") | ("scheduled_only") | undefined; fixedWeeklyTime?: { weekday: ("monday") | ("tuesday") | ("wednesday") | ("thursday") | ("friday") | ("saturday") | ("sunday"); startTime: string; } | undefined; } & { confirm?: true | undefined; };
     output: MeetingsTypesArchiveOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("MEETING_TYPE_NOT_FOUND") | ("NOT_FOUND") | ("AVAILABILITY_NOT_FOUND") | ("MEETING_TYPE_NOT_GROUP") | ("FIXED_WEEKLY_TIME_DOES_NOT_FIT") | ("FIXED_WEEKLY_TIME_NEEDS_AVAILABILITY")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "MEETING_TYPE_NOT_FOUND" | "AVAILABILITY_NOT_FOUND" | "MEETING_TYPE_NOT_GROUP" | "FIXED_WEEKLY_TIME_DOES_NOT_FIT" | "FIXED_WEEKLY_TIME_NEEDS_AVAILABILITY">;
   };
   "meetings.types.testConfirmationEmails.create": {
     input: { meetingTypeId: string; confirmationEmailSubject?: (string) | (null) | undefined; confirmationEmailBody?: (string) | (null) | undefined; } & { confirm?: true | undefined; };
     output: { id: string; sentTo: string; subject: string; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("MEETING_TYPE_NOT_FOUND") | ("PROVIDER_NOT_CONFIGURED") | ("USER_EMAIL_MISSING") | ("RECIPIENT_SUPPRESSED")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "MEETING_TYPE_NOT_FOUND" | "PROVIDER_NOT_CONFIGURED" | "USER_EMAIL_MISSING" | "RECIPIENT_SUPPRESSED">;
   };
   "meetings.types.unarchive": {
     input: { meetingTypeId: string; } & { confirm?: true | undefined; };
     output: MeetingsTypesArchiveOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("MEETING_TYPE_NOT_FOUND")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "MEETING_TYPE_NOT_FOUND">;
   };
   "meetings.types.unpublish": {
     input: { meetingTypeId: string; } & { confirm?: true | undefined; };
     output: MeetingsTypesArchiveOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("MEETING_TYPE_NOT_FOUND")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "MEETING_TYPE_NOT_FOUND">;
   };
   "meetings.types.visibility.update": {
     input: { meetingTypeId: string; publicVisible: boolean; } & { confirm?: true | undefined; };
     output: MeetingsTypesArchiveOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("MEETING_TYPE_NOT_FOUND")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "MEETING_TYPE_NOT_FOUND">;
   };
   "meetings.types.waitlist.update": {
     input: { meetingTypeId: string; waitlistEnabled?: boolean | undefined; waitlistMaxEntries?: (number) | (null) | undefined; waitlistCutoffMinutes?: number | undefined; existingWaitlist?: ("keep") | ("close") | undefined; } & { confirm?: true | undefined; };
     output: MeetingsTypesArchiveOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("MEETING_TYPE_NOT_FOUND") | ("VALIDATION_ERROR") | ("WAITLIST_HAS_ENTRIES")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "MEETING_TYPE_NOT_FOUND" | "WAITLIST_HAS_ENTRIES">;
   };
   "meetings.types.webinar.update": {
     input: { meetingTypeId: string; webinarDelivery?: ("external_link") | ("live_room") | ("premiere") | undefined; webinarVideoId?: (string) | (null) | undefined; webinarReplayEnabled?: boolean | undefined; webinarReplayAvailableHours?: (number) | (null) | undefined; webinarAttendanceMinimumSeconds?: number | undefined; webinarOffers?: Array<{ offerId?: string | undefined; productId?: string | undefined; appearAtSeconds?: (number) | (null) | undefined; }> | undefined; webinarAutoPublishReplay?: boolean | undefined; webinarAutoPublishMode?: ("session_replay") | ("evergreen") | undefined; } & { confirm?: true | undefined; };
     output: MeetingsTypesArchiveOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("MEETING_TYPE_NOT_FOUND") | ("NOT_FOUND") | ("VALIDATION_ERROR") | ("WEBINAR_VIDEO_REQUIRED")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "MEETING_TYPE_NOT_FOUND" | "WEBINAR_VIDEO_REQUIRED">;
   };
   "meetings.types.webinarLimits.get": {
     input: Record<string, never>;
     output: { id: string; webinarEntitlement: { roomSize: number; maxSessionMinutes: number; maxHosts: number; }; pricingPlanId: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("WEBINAR_LIMIT_EXCEEDED")>;
+    error: ApiOperationError<StandardApiErrorCode | "WEBINAR_LIMIT_EXCEEDED">;
   };
   "meetings.webinarFunnels.analytics.get": {
     input: { funnelId: string; };
     output: { id: string; funnelId: string; totalRegistrations: number; started: number; milestoneCounts: { at25Percent: number; at50Percent: number; at75Percent: number; at100Percent: number; }; averageWatchedPercent: number; ctaClicks: number; attributedPurchases: number; };
-    error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("WEBINAR_FUNNELS_NOT_CONFIGURED") | ("NOT_FOUND") | ("FORBIDDEN")>;
+    error: ApiOperationError<StandardApiErrorCode | "WEBINAR_FUNNELS_NOT_CONFIGURED">;
   };
   "meetings.webinarFunnels.archive": {
     input: { funnelId: string; } & { confirm?: true | undefined; };
     output: MeetingsWebinarFunnelsArchiveOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("WEBINAR_FUNNELS_NOT_CONFIGURED") | ("NOT_FOUND")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "WEBINAR_FUNNELS_NOT_CONFIGURED">;
   };
   "meetings.webinarFunnels.create": {
     input: { mode: ("session_replay") | ("evergreen"); hostedVideoId: string; groupSessionId?: string | undefined; meetingTypeId?: string | undefined; slug: string; title: string; description?: (string) | (null) | undefined; status?: ("draft") | ("published") | undefined; gate?: { requireName: boolean; requirePrivacyConsent: boolean; } | undefined; expiryHours?: (number) | (null) | undefined; expiresAt?: (string) | (null) | undefined; ctas?: Array<MeetingsWebinarFunnelsArchiveOutputCtas> | undefined; handouts?: Array<({ title: string; url: string; }) | ({ title: string; storageObjectId: string; })> | undefined; captionLanguage?: (string) | (null) | undefined; } & { confirm?: true | undefined; };
     output: MeetingsWebinarFunnelsArchiveOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("WEBINAR_FUNNELS_NOT_CONFIGURED") | ("HOSTED_VIDEO_NOT_READY") | ("FUNNEL_SLUG_TAKEN") | ("FORBIDDEN") | ("WEBINAR_REPLAY_EXISTS") | ("GROUP_SESSION_NOT_FINISHED") | ("MEETING_TYPE_NOT_FOUND") | ("NOT_FOUND")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "WEBINAR_FUNNELS_NOT_CONFIGURED" | "HOSTED_VIDEO_NOT_READY" | "FUNNEL_SLUG_TAKEN" | "WEBINAR_REPLAY_EXISTS" | "GROUP_SESSION_NOT_FINISHED" | "MEETING_TYPE_NOT_FOUND">;
   };
   "meetings.webinarFunnels.get": {
     input: { funnelId: string; };
     output: MeetingsWebinarFunnelsArchiveOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("WEBINAR_FUNNELS_NOT_CONFIGURED") | ("NOT_FOUND")>;
+    error: ApiOperationError<StandardApiErrorCode | "WEBINAR_FUNNELS_NOT_CONFIGURED">;
   };
   "meetings.webinarFunnels.list": {
-    input: { meetingTypeId?: string | undefined; groupSessionId?: string | undefined; mode?: ("session_replay") | ("evergreen") | undefined; status?: ("draft") | ("published") | ("expired") | ("archived") | undefined; limit?: number | undefined; cursor?: string | undefined; };
+    input: { meetingTypeId?: string | undefined; groupSessionId?: string | undefined; mode?: ("session_replay") | ("evergreen") | undefined; status?: ("draft") | ("published") | ("expired") | ("archived") | undefined; limit?: number | undefined; cursor?: string | undefined; include?: Array<("description") | ("ctas") | ("handouts") | ("publicUrl") | ("publicPath") | ("captionLanguage") | ("archivedAt")> | undefined; };
     output: { items: Array<MeetingsWebinarFunnelsArchiveOutput>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("WEBINAR_FUNNELS_NOT_CONFIGURED") | ("INVALID_CURSOR")>;
+    error: ApiOperationError<StandardApiErrorCode | "WEBINAR_FUNNELS_NOT_CONFIGURED" | "INVALID_CURSOR">;
   };
   "meetings.webinarFunnels.registrations.list": {
-    input: { funnelId: string; limit?: number | undefined; cursor?: string | undefined; };
+    input: { funnelId: string; limit?: number | undefined; cursor?: string | undefined; include?: Array<"attribution.utmContent"> | undefined; };
     output: { items: Array<{ id: string; funnelId: string; clientId: (ApiClientId) | (null); email: string; name: (string) | (null); privacyConsentAt: (string) | (null); attribution: { utmSource: (string) | (null); utmMedium: (string) | (null); utmCampaign: (string) | (null); utmContent: (string) | (null); utmTerm: (string) | (null); referrer: (string) | (null); }; watchedSeconds: number; maxWatchedPercent: number; reachedMilestones: Array<number>; lastWatchedAt: (string) | (null); ctaInteractions: { clicks: number; purchases: number; }; createdAt: string; }>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("WEBINAR_FUNNELS_NOT_CONFIGURED") | ("NOT_FOUND") | ("FORBIDDEN") | ("INVALID_CURSOR")>;
+    error: ApiOperationError<StandardApiErrorCode | "WEBINAR_FUNNELS_NOT_CONFIGURED" | "INVALID_CURSOR">;
   };
   "meetings.webinarFunnels.unarchive": {
     input: { funnelId: string; } & { confirm?: true | undefined; };
     output: MeetingsWebinarFunnelsArchiveOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("WEBINAR_FUNNELS_NOT_CONFIGURED") | ("NOT_FOUND")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "WEBINAR_FUNNELS_NOT_CONFIGURED">;
   };
   "meetings.webinarFunnels.update": {
     input: { funnelId: string; title?: string | undefined; description?: (string) | (null) | undefined; slug?: string | undefined; mode?: ("session_replay") | ("evergreen") | undefined; groupSessionId?: string | undefined; status?: ("draft") | ("published") | ("archived") | undefined; hostedVideoId?: string | undefined; expiryHours?: (number) | (null) | undefined; expiresAt?: (string) | (null) | undefined; gate?: { requireName: boolean; requirePrivacyConsent: boolean; } | undefined; ctas?: Array<MeetingsWebinarFunnelsArchiveOutputCtas> | undefined; handouts?: Array<({ title: string; url: string; }) | ({ title: string; storageObjectId: string; })> | undefined; captionLanguage?: (string) | (null) | undefined; } & { confirm?: true | undefined; };
     output: MeetingsWebinarFunnelsArchiveOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("WEBINAR_FUNNELS_NOT_CONFIGURED") | ("HOSTED_VIDEO_NOT_READY") | ("FUNNEL_SLUG_TAKEN") | ("FORBIDDEN") | ("WEBINAR_REPLAY_EXISTS") | ("GROUP_SESSION_NOT_FINISHED") | ("NOT_FOUND") | ("INVALID_STATE_TRANSITION")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "WEBINAR_FUNNELS_NOT_CONFIGURED" | "HOSTED_VIDEO_NOT_READY" | "FUNNEL_SLUG_TAKEN" | "WEBINAR_REPLAY_EXISTS" | "GROUP_SESSION_NOT_FINISHED" | "INVALID_STATE_TRANSITION">;
   };
   "meetings.workbench.get": {
     input: { calendarId?: string | undefined; meetingTypeId?: string | undefined; nowAt: string; timezone?: string | undefined; pastWindowStartAt?: string | undefined; upcomingWindowEndAt?: string | undefined; includeQueues?: Array<("needs_outcome") | ("today") | ("upcoming") | ("no_shows") | ("recently_completed") | ("all")> | undefined; limit?: number | undefined; };
     output: { id: string; queues: { needsOutcome: { id: ("needs_outcome") | ("today") | ("upcoming") | ("no_shows") | ("recently_completed") | ("all"); totalCount: number; items: Array<MeetingsWorkbenchGetOutputItems>; }; today: { id: ("needs_outcome") | ("today") | ("upcoming") | ("no_shows") | ("recently_completed") | ("all"); totalCount: number; items: Array<MeetingsWorkbenchGetOutputItems>; }; upcoming: { id: ("needs_outcome") | ("today") | ("upcoming") | ("no_shows") | ("recently_completed") | ("all"); totalCount: number; items: Array<MeetingsWorkbenchGetOutputItems>; }; noShows: { id: ("needs_outcome") | ("today") | ("upcoming") | ("no_shows") | ("recently_completed") | ("all"); totalCount: number; items: Array<MeetingsWorkbenchGetOutputItems>; }; recentlyCompleted: { id: ("needs_outcome") | ("today") | ("upcoming") | ("no_shows") | ("recently_completed") | ("all"); totalCount: number; items: Array<MeetingsWorkbenchGetOutputItems>; }; all: { id: ("needs_outcome") | ("today") | ("upcoming") | ("no_shows") | ("recently_completed") | ("all"); totalCount: number; items: Array<MeetingsWorkbenchGetOutputItems>; }; }; generatedAt: string; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode>;
   };
 };
 
@@ -624,6 +644,10 @@ export const meetingsOperationIds = [
   "meetings.rooms.recording.get",
   "meetings.rooms.recording.transcript.get",
   "meetings.rooms.stop",
+  "meetings.rooms.suggestions.accept",
+  "meetings.rooms.suggestions.availability.check",
+  "meetings.rooms.suggestions.dismiss",
+  "meetings.rooms.suggestions.list",
   "meetings.rooms.transcript.list",
   "meetings.setupHealth.get",
   "meetings.status.update",
@@ -671,9 +695,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsAttendanceUpdate",
     contractUri: "moreflow://operations/meetings.attendance.update/contract",
     outputSchemaUri: "moreflow://operations/meetings.attendance.update/output-schema",
-    get errors() {
-      return declaredErrors("meetings.attendance.update", [22,25,16,1,2,3,4,5,6,7,8,9,10,11,1056,1057]);
-    }
   },
   "meetings.availability.days.list": {
     kind: "query",
@@ -684,9 +705,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsAvailabilityDaysList",
     contractUri: "moreflow://operations/meetings.availability.days.list/contract",
     outputSchemaUri: "moreflow://operations/meetings.availability.days.list/output-schema",
-    get errors() {
-      return declaredErrors("meetings.availability.days.list", [22,25,16,2,3,4,7,8,9,10,11,1058,1059,1060,1061,1062,1063]);
-    }
   },
   "meetings.availability.get": {
     kind: "query",
@@ -697,9 +715,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsAvailabilityGet",
     contractUri: "moreflow://operations/meetings.availability.get/contract",
     outputSchemaUri: "moreflow://operations/meetings.availability.get/output-schema",
-    get errors() {
-      return declaredErrors("meetings.availability.get", [22,25,16,2,3,4,7,8,9,10,11,1058,1059,1060,1061,1064]);
-    }
   },
   "meetings.availability.nextSlot.get": {
     kind: "query",
@@ -710,9 +725,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsAvailabilityNextSlotGet",
     contractUri: "moreflow://operations/meetings.availability.nextSlot.get/contract",
     outputSchemaUri: "moreflow://operations/meetings.availability.nextSlot.get/output-schema",
-    get errors() {
-      return declaredErrors("meetings.availability.nextSlot.get", [22,25,16,2,3,4,7,8,9,10,11,1058,1059,1060,1061,1062]);
-    }
   },
   "meetings.availabilityRules.delete": {
     kind: "mutation",
@@ -723,9 +735,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsAvailabilityRulesDelete",
     contractUri: "moreflow://operations/meetings.availabilityRules.delete/contract",
     outputSchemaUri: "moreflow://operations/meetings.availabilityRules.delete/output-schema",
-    get errors() {
-      return declaredErrors("meetings.availabilityRules.delete", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,1065]);
-    }
   },
   "meetings.availabilityRules.list": {
     kind: "query",
@@ -736,9 +745,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsAvailabilityRulesList",
     contractUri: "moreflow://operations/meetings.availabilityRules.list/contract",
     outputSchemaUri: "moreflow://operations/meetings.availabilityRules.list/output-schema",
-    get errors() {
-      return declaredErrors("meetings.availabilityRules.list", [22,25,0,2,3,4,7,8,9,10,11,1066,17]);
-    }
   },
   "meetings.availabilityRules.update": {
     kind: "mutation",
@@ -749,9 +755,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsAvailabilityRulesUpdate",
     contractUri: "moreflow://operations/meetings.availabilityRules.update/contract",
     outputSchemaUri: "moreflow://operations/meetings.availabilityRules.update/output-schema",
-    get errors() {
-      return declaredErrors("meetings.availabilityRules.update", [22,25,0,1,2,3,4,5,6,7,8,9,10,11,1067,1068]);
-    }
   },
   "meetings.bookingDomains.get": {
     kind: "query",
@@ -762,9 +765,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsBookingDomainsGet",
     contractUri: "moreflow://operations/meetings.bookingDomains.get/contract",
     outputSchemaUri: "moreflow://operations/meetings.bookingDomains.get/output-schema",
-    get errors() {
-      return declaredErrors("meetings.bookingDomains.get", [22,25,16,0,2,3,4,7,8,9,10,11]);
-    }
   },
   "meetings.bookingDomains.update": {
     kind: "mutation",
@@ -775,9 +775,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsBookingDomainsUpdate",
     contractUri: "moreflow://operations/meetings.bookingDomains.update/contract",
     outputSchemaUri: "moreflow://operations/meetings.bookingDomains.update/output-schema",
-    get errors() {
-      return declaredErrors("meetings.bookingDomains.update", [22,25,16,0,2,3,4,5,6,7,8,9,10,11,1069,1070]);
-    }
   },
   "meetings.calendars.events.list": {
     kind: "query",
@@ -788,9 +785,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsCalendarsEventsList",
     contractUri: "moreflow://operations/meetings.calendars.events.list/contract",
     outputSchemaUri: "moreflow://operations/meetings.calendars.events.list/output-schema",
-    get errors() {
-      return declaredErrors("meetings.calendars.events.list", [22,25,0,2,3,4,7,8,9,10,11,1071,1072]);
-    }
   },
   "meetings.calendars.health.get": {
     kind: "query",
@@ -801,9 +795,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsCalendarsHealthGet",
     contractUri: "moreflow://operations/meetings.calendars.health.get/contract",
     outputSchemaUri: "moreflow://operations/meetings.calendars.health.get/output-schema",
-    get errors() {
-      return declaredErrors("meetings.calendars.health.get", [22,25,16,0,2,3,4,7,8,9,10,11,1073,1074,1075,1076]);
-    }
   },
   "meetings.calendars.list": {
     kind: "query",
@@ -814,9 +805,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsCalendarsList",
     contractUri: "moreflow://operations/meetings.calendars.list/contract",
     outputSchemaUri: "moreflow://operations/meetings.calendars.list/output-schema",
-    get errors() {
-      return declaredErrors("meetings.calendars.list", [22,25,0,2,3,4,7,8,9,10,11,1077,17]);
-    }
   },
   "meetings.calendars.update": {
     kind: "mutation",
@@ -827,9 +815,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsCalendarsUpdate",
     contractUri: "moreflow://operations/meetings.calendars.update/contract",
     outputSchemaUri: "moreflow://operations/meetings.calendars.update/output-schema",
-    get errors() {
-      return declaredErrors("meetings.calendars.update", [22,25,16,0,2,3,4,5,6,7,8,9,10,11]);
-    }
   },
   "meetings.cancel": {
     kind: "mutation",
@@ -840,9 +825,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsCancel",
     contractUri: "moreflow://operations/meetings.cancel/contract",
     outputSchemaUri: "moreflow://operations/meetings.cancel/output-schema",
-    get errors() {
-      return declaredErrors("meetings.cancel", [22,25,16,1,2,3,4,6,7,8,9,10,11,1056,1078,1079]);
-    }
   },
   "meetings.capabilities.get": {
     kind: "query",
@@ -853,9 +835,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsCapabilitiesGet",
     contractUri: "moreflow://operations/meetings.capabilities.get/contract",
     outputSchemaUri: "moreflow://operations/meetings.capabilities.get/output-schema",
-    get errors() {
-      return declaredErrors("meetings.capabilities.get", [22,25,16,2,3,4,7,8,9,10,11,1080,1081]);
-    }
   },
   "meetings.context.get": {
     kind: "query",
@@ -866,22 +845,16 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsContextGet",
     contractUri: "moreflow://operations/meetings.context.get/contract",
     outputSchemaUri: "moreflow://operations/meetings.context.get/output-schema",
-    get errors() {
-      return declaredErrors("meetings.context.get", [22,25,16,2,3,4,7,8,9,10,11,1056]);
-    }
   },
   "meetings.create": {
     kind: "mutation",
     stability: "stable",
-    contractVersion: 1,
+    contractVersion: 2,
     idempotencyRequired: true,
     cursor: false,
     method: "meetingsCreate",
     contractUri: "moreflow://operations/meetings.create/contract",
     outputSchemaUri: "moreflow://operations/meetings.create/output-schema",
-    get errors() {
-      return declaredErrors("meetings.create", [22,25,16,1,2,3,4,6,7,8,9,10,1082,1083,1084,1085,1086,1087,1088,1089,1060,1090,1091,1092]);
-    }
   },
   "meetings.events.create": {
     kind: "mutation",
@@ -892,9 +865,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsEventsCreate",
     contractUri: "moreflow://operations/meetings.events.create/contract",
     outputSchemaUri: "moreflow://operations/meetings.events.create/output-schema",
-    get errors() {
-      return declaredErrors("meetings.events.create", [22,25,1,2,3,4,6,7,8,9,10,11,1093,1094,1095,1096,1097,1060]);
-    }
   },
   "meetings.events.update": {
     kind: "mutation",
@@ -905,9 +875,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsEventsUpdate",
     contractUri: "moreflow://operations/meetings.events.update/contract",
     outputSchemaUri: "moreflow://operations/meetings.events.update/output-schema",
-    get errors() {
-      return declaredErrors("meetings.events.update", [22,25,1,2,3,4,6,7,8,9,10,11,1098,1094,1099,1100,1101]);
-    }
   },
   "meetings.get": {
     kind: "query",
@@ -918,9 +885,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsGet",
     contractUri: "moreflow://operations/meetings.get/contract",
     outputSchemaUri: "moreflow://operations/meetings.get/output-schema",
-    get errors() {
-      return declaredErrors("meetings.get", [22,25,16,2,3,4,7,8,9,10,11,1056]);
-    }
   },
   "meetings.groupSessions.attendanceImports.create": {
     kind: "mutation",
@@ -931,9 +895,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsGroupSessionsAttendanceImportsCreate",
     contractUri: "moreflow://operations/meetings.groupSessions.attendanceImports.create/contract",
     outputSchemaUri: "moreflow://operations/meetings.groupSessions.attendanceImports.create/output-schema",
-    get errors() {
-      return declaredErrors("meetings.groupSessions.attendanceImports.create", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,1102,1103,1104,1105,1106,1107]);
-    }
   },
   "meetings.groupSessions.attendeeNotifications.create": {
     kind: "mutation",
@@ -944,9 +905,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsGroupSessionsAttendeeNotificationsCreate",
     contractUri: "moreflow://operations/meetings.groupSessions.attendeeNotifications.create/contract",
     outputSchemaUri: "moreflow://operations/meetings.groupSessions.attendeeNotifications.create/output-schema",
-    get errors() {
-      return declaredErrors("meetings.groupSessions.attendeeNotifications.create", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,1108,1109]);
-    }
   },
   "meetings.groupSessions.attendeeRemovals.create": {
     kind: "mutation",
@@ -957,9 +915,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsGroupSessionsAttendeeRemovalsCreate",
     contractUri: "moreflow://operations/meetings.groupSessions.attendeeRemovals.create/contract",
     outputSchemaUri: "moreflow://operations/meetings.groupSessions.attendeeRemovals.create/output-schema",
-    get errors() {
-      return declaredErrors("meetings.groupSessions.attendeeRemovals.create", [22,16,1,2,3,4,5,6,7,8,9,10,11,1110,1111,1112]);
-    }
   },
   "meetings.groupSessions.cancellations.create": {
     kind: "mutation",
@@ -970,9 +925,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsGroupSessionsCancellationsCreate",
     contractUri: "moreflow://operations/meetings.groupSessions.cancellations.create/contract",
     outputSchemaUri: "moreflow://operations/meetings.groupSessions.cancellations.create/output-schema",
-    get errors() {
-      return declaredErrors("meetings.groupSessions.cancellations.create", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11]);
-    }
   },
   "meetings.groupSessions.clientEngagement.list": {
     kind: "query",
@@ -983,9 +935,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsGroupSessionsClientEngagementList",
     contractUri: "moreflow://operations/meetings.groupSessions.clientEngagement.list/contract",
     outputSchemaUri: "moreflow://operations/meetings.groupSessions.clientEngagement.list/output-schema",
-    get errors() {
-      return declaredErrors("meetings.groupSessions.clientEngagement.list", [22,25,16,0,2,3,4,7,8,9,10,11,1113]);
-    }
   },
   "meetings.groupSessions.create": {
     kind: "mutation",
@@ -996,9 +945,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsGroupSessionsCreate",
     contractUri: "moreflow://operations/meetings.groupSessions.create/contract",
     outputSchemaUri: "moreflow://operations/meetings.groupSessions.create/output-schema",
-    get errors() {
-      return declaredErrors("meetings.groupSessions.create", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,1114,1115]);
-    }
   },
   "meetings.groupSessions.delete": {
     kind: "mutation",
@@ -1009,9 +955,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsGroupSessionsDelete",
     contractUri: "moreflow://operations/meetings.groupSessions.delete/contract",
     outputSchemaUri: "moreflow://operations/meetings.groupSessions.delete/output-schema",
-    get errors() {
-      return declaredErrors("meetings.groupSessions.delete", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,1116]);
-    }
   },
   "meetings.groupSessions.engagement.get": {
     kind: "query",
@@ -1022,9 +965,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsGroupSessionsEngagementGet",
     contractUri: "moreflow://operations/meetings.groupSessions.engagement.get/contract",
     outputSchemaUri: "moreflow://operations/meetings.groupSessions.engagement.get/output-schema",
-    get errors() {
-      return declaredErrors("meetings.groupSessions.engagement.get", [22,25,16,0,2,3,4,7,8,9,10,11,1112,1117]);
-    }
   },
   "meetings.groupSessions.engagement.list": {
     kind: "query",
@@ -1035,9 +975,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsGroupSessionsEngagementList",
     contractUri: "moreflow://operations/meetings.groupSessions.engagement.list/contract",
     outputSchemaUri: "moreflow://operations/meetings.groupSessions.engagement.list/output-schema",
-    get errors() {
-      return declaredErrors("meetings.groupSessions.engagement.list", [22,25,16,0,2,3,4,7,8,9,10,11,1112,1118]);
-    }
   },
   "meetings.groupSessions.engagement.summary.get": {
     kind: "query",
@@ -1048,9 +985,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsGroupSessionsEngagementSummaryGet",
     contractUri: "moreflow://operations/meetings.groupSessions.engagement.summary.get/contract",
     outputSchemaUri: "moreflow://operations/meetings.groupSessions.engagement.summary.get/output-schema",
-    get errors() {
-      return declaredErrors("meetings.groupSessions.engagement.summary.get", [22,25,16,0,2,3,4,7,8,9,10,11,1112]);
-    }
   },
   "meetings.groupSessions.funnel.get": {
     kind: "query",
@@ -1061,9 +995,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsGroupSessionsFunnelGet",
     contractUri: "moreflow://operations/meetings.groupSessions.funnel.get/contract",
     outputSchemaUri: "moreflow://operations/meetings.groupSessions.funnel.get/output-schema",
-    get errors() {
-      return declaredErrors("meetings.groupSessions.funnel.get", [22,25,16,0,2,3,4,7,8,9,10,11]);
-    }
   },
   "meetings.groupSessions.get": {
     kind: "query",
@@ -1074,9 +1005,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsGroupSessionsGet",
     contractUri: "moreflow://operations/meetings.groupSessions.get/contract",
     outputSchemaUri: "moreflow://operations/meetings.groupSessions.get/output-schema",
-    get errors() {
-      return declaredErrors("meetings.groupSessions.get", [22,25,16,0,2,3,4,7,8,9,10,11]);
-    }
   },
   "meetings.groupSessions.list": {
     kind: "query",
@@ -1087,9 +1015,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsGroupSessionsList",
     contractUri: "moreflow://operations/meetings.groupSessions.list/contract",
     outputSchemaUri: "moreflow://operations/meetings.groupSessions.list/output-schema",
-    get errors() {
-      return declaredErrors("meetings.groupSessions.list", [22,25,16,0,2,3,4,7,8,9,10,11,1119]);
-    }
   },
   "meetings.groupSessions.moves.create": {
     kind: "mutation",
@@ -1100,9 +1025,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsGroupSessionsMovesCreate",
     contractUri: "moreflow://operations/meetings.groupSessions.moves.create/contract",
     outputSchemaUri: "moreflow://operations/meetings.groupSessions.moves.create/output-schema",
-    get errors() {
-      return declaredErrors("meetings.groupSessions.moves.create", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,1120]);
-    }
   },
   "meetings.groupSessions.update": {
     kind: "mutation",
@@ -1113,9 +1035,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsGroupSessionsUpdate",
     contractUri: "moreflow://operations/meetings.groupSessions.update/contract",
     outputSchemaUri: "moreflow://operations/meetings.groupSessions.update/output-schema",
-    get errors() {
-      return declaredErrors("meetings.groupSessions.update", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,1121,1122]);
-    }
   },
   "meetings.groupSessions.waitlistEntries.create": {
     kind: "mutation",
@@ -1126,9 +1045,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsGroupSessionsWaitlistEntriesCreate",
     contractUri: "moreflow://operations/meetings.groupSessions.waitlistEntries.create/contract",
     outputSchemaUri: "moreflow://operations/meetings.groupSessions.waitlistEntries.create/output-schema",
-    get errors() {
-      return declaredErrors("meetings.groupSessions.waitlistEntries.create", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,1123]);
-    }
   },
   "meetings.groupSessions.waitlistEntries.delete": {
     kind: "mutation",
@@ -1139,9 +1055,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsGroupSessionsWaitlistEntriesDelete",
     contractUri: "moreflow://operations/meetings.groupSessions.waitlistEntries.delete/contract",
     outputSchemaUri: "moreflow://operations/meetings.groupSessions.waitlistEntries.delete/output-schema",
-    get errors() {
-      return declaredErrors("meetings.groupSessions.waitlistEntries.delete", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11]);
-    }
   },
   "meetings.groupSessions.waitlistEntries.list": {
     kind: "query",
@@ -1152,9 +1065,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsGroupSessionsWaitlistEntriesList",
     contractUri: "moreflow://operations/meetings.groupSessions.waitlistEntries.list/contract",
     outputSchemaUri: "moreflow://operations/meetings.groupSessions.waitlistEntries.list/output-schema",
-    get errors() {
-      return declaredErrors("meetings.groupSessions.waitlistEntries.list", [22,25,16,0,2,3,4,7,8,9,10,11,1124]);
-    }
   },
   "meetings.groupSessions.waitlistEntries.position.update": {
     kind: "mutation",
@@ -1165,9 +1075,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsGroupSessionsWaitlistEntriesPositionUpdate",
     contractUri: "moreflow://operations/meetings.groupSessions.waitlistEntries.position.update/contract",
     outputSchemaUri: "moreflow://operations/meetings.groupSessions.waitlistEntries.position.update/output-schema",
-    get errors() {
-      return declaredErrors("meetings.groupSessions.waitlistEntries.position.update", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11]);
-    }
   },
   "meetings.groupSessions.waitlistSeatOffers.create": {
     kind: "mutation",
@@ -1178,9 +1085,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsGroupSessionsWaitlistSeatOffersCreate",
     contractUri: "moreflow://operations/meetings.groupSessions.waitlistSeatOffers.create/contract",
     outputSchemaUri: "moreflow://operations/meetings.groupSessions.waitlistSeatOffers.create/output-schema",
-    get errors() {
-      return declaredErrors("meetings.groupSessions.waitlistSeatOffers.create", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,1125]);
-    }
   },
   "meetings.list": {
     kind: "query",
@@ -1191,9 +1095,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsList",
     contractUri: "moreflow://operations/meetings.list/contract",
     outputSchemaUri: "moreflow://operations/meetings.list/output-schema",
-    get errors() {
-      return declaredErrors("meetings.list", [22,25,0,2,3,4,7,8,9,10,11,1126,17]);
-    }
   },
   "meetings.memberSettings.get": {
     kind: "query",
@@ -1204,9 +1105,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsMemberSettingsGet",
     contractUri: "moreflow://operations/meetings.memberSettings.get/contract",
     outputSchemaUri: "moreflow://operations/meetings.memberSettings.get/output-schema",
-    get errors() {
-      return declaredErrors("meetings.memberSettings.get", [22,25,16,0,2,3,4,7,8,9,10,11]);
-    }
   },
   "meetings.memberSettings.update": {
     kind: "mutation",
@@ -1217,9 +1115,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsMemberSettingsUpdate",
     contractUri: "moreflow://operations/meetings.memberSettings.update/contract",
     outputSchemaUri: "moreflow://operations/meetings.memberSettings.update/output-schema",
-    get errors() {
-      return declaredErrors("meetings.memberSettings.update", [22,25,16,0,2,3,4,5,6,7,8,9,10,11]);
-    }
   },
   "meetings.participants.create": {
     kind: "mutation",
@@ -1230,9 +1125,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsParticipantsCreate",
     contractUri: "moreflow://operations/meetings.participants.create/contract",
     outputSchemaUri: "moreflow://operations/meetings.participants.create/output-schema",
-    get errors() {
-      return declaredErrors("meetings.participants.create", [22,1,2,3,4,6,7,8,9,10,11,1127,1081,1128,1129,1130,1131]);
-    }
   },
   "meetings.participants.delete": {
     kind: "mutation",
@@ -1243,9 +1135,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsParticipantsDelete",
     contractUri: "moreflow://operations/meetings.participants.delete/contract",
     outputSchemaUri: "moreflow://operations/meetings.participants.delete/output-schema",
-    get errors() {
-      return declaredErrors("meetings.participants.delete", [22,16,1,2,3,4,6,7,8,9,10,11,1127,1081,1128,1132,1133,1134,1131]);
-    }
   },
   "meetings.participants.list": {
     kind: "query",
@@ -1256,9 +1145,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsParticipantsList",
     contractUri: "moreflow://operations/meetings.participants.list/contract",
     outputSchemaUri: "moreflow://operations/meetings.participants.list/output-schema",
-    get errors() {
-      return declaredErrors("meetings.participants.list", [22,25,16,2,3,4,7,8,9,10,11,1127,1081,1135]);
-    }
   },
   "meetings.participants.rotateLink": {
     kind: "mutation",
@@ -1269,9 +1155,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsParticipantsRotateLink",
     contractUri: "moreflow://operations/meetings.participants.rotateLink/contract",
     outputSchemaUri: "moreflow://operations/meetings.participants.rotateLink/output-schema",
-    get errors() {
-      return declaredErrors("meetings.participants.rotateLink", [22,1,2,3,4,5,6,7,8,9,10,11,1127,1081,1128,1136]);
-    }
   },
   "meetings.participants.update": {
     kind: "mutation",
@@ -1282,9 +1165,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsParticipantsUpdate",
     contractUri: "moreflow://operations/meetings.participants.update/contract",
     outputSchemaUri: "moreflow://operations/meetings.participants.update/output-schema",
-    get errors() {
-      return declaredErrors("meetings.participants.update", [22,1,2,3,4,6,7,8,9,10,11,1127,1081,1128,1137,1138,1134]);
-    }
   },
   "meetings.public.bookings.cancel": {
     kind: "mutation",
@@ -1295,35 +1175,26 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsPublicBookingsCancel",
     contractUri: "moreflow://operations/meetings.public.bookings.cancel/contract",
     outputSchemaUri: "moreflow://operations/meetings.public.bookings.cancel/output-schema",
-    get errors() {
-      return declaredErrors("meetings.public.bookings.cancel", [22,16,0,1,2,3,4,5,6,7,8,9,10,11,1139,1140]);
-    }
   },
   "meetings.public.bookings.complete": {
-    kind: "mutation",
-    stability: "beta",
-    contractVersion: 2,
-    idempotencyRequired: true,
-    cursor: false,
-    method: "meetingsPublicBookingsComplete",
-    contractUri: "moreflow://operations/meetings.public.bookings.complete/contract",
-    outputSchemaUri: "moreflow://operations/meetings.public.bookings.complete/output-schema",
-    get errors() {
-      return declaredErrors("meetings.public.bookings.complete", [22,25,0,1,2,3,4,5,6,7,8,9,10,11,1141,1142,1143]);
-    }
-  },
-  "meetings.public.bookings.create": {
     kind: "mutation",
     stability: "beta",
     contractVersion: 3,
     idempotencyRequired: true,
     cursor: false,
+    method: "meetingsPublicBookingsComplete",
+    contractUri: "moreflow://operations/meetings.public.bookings.complete/contract",
+    outputSchemaUri: "moreflow://operations/meetings.public.bookings.complete/output-schema",
+  },
+  "meetings.public.bookings.create": {
+    kind: "mutation",
+    stability: "beta",
+    contractVersion: 5,
+    idempotencyRequired: true,
+    cursor: false,
     method: "meetingsPublicBookingsCreate",
     contractUri: "moreflow://operations/meetings.public.bookings.create/contract",
     outputSchemaUri: "moreflow://operations/meetings.public.bookings.create/output-schema",
-    get errors() {
-      return declaredErrors("meetings.public.bookings.create", [22,25,16,1,2,3,4,5,6,7,8,9,10,11,1144,1145,1146,1147,1148,1149,1150,1151]);
-    }
   },
   "meetings.public.bookings.get": {
     kind: "query",
@@ -1334,9 +1205,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsPublicBookingsGet",
     contractUri: "moreflow://operations/meetings.public.bookings.get/contract",
     outputSchemaUri: "moreflow://operations/meetings.public.bookings.get/output-schema",
-    get errors() {
-      return declaredErrors("meetings.public.bookings.get", [22,25,16,2,3,4,7,8,9,10,11,1152]);
-    }
   },
   "meetings.public.bookings.reschedule": {
     kind: "mutation",
@@ -1347,9 +1215,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsPublicBookingsReschedule",
     contractUri: "moreflow://operations/meetings.public.bookings.reschedule/contract",
     outputSchemaUri: "moreflow://operations/meetings.public.bookings.reschedule/output-schema",
-    get errors() {
-      return declaredErrors("meetings.public.bookings.reschedule", [22,16,0,1,2,3,4,5,6,7,8,9,10,11,1139,1153,1154]);
-    }
   },
   "meetings.public.reservations.cancel": {
     kind: "mutation",
@@ -1360,22 +1225,16 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsPublicReservationsCancel",
     contractUri: "moreflow://operations/meetings.public.reservations.cancel/contract",
     outputSchemaUri: "moreflow://operations/meetings.public.reservations.cancel/output-schema",
-    get errors() {
-      return declaredErrors("meetings.public.reservations.cancel", [22,25,16,0,2,3,4,5,6,7,8,9,10,11,1155]);
-    }
   },
   "meetings.public.reservations.create": {
     kind: "mutation",
     stability: "beta",
-    contractVersion: 3,
+    contractVersion: 5,
     idempotencyRequired: true,
     cursor: false,
     method: "meetingsPublicReservationsCreate",
     contractUri: "moreflow://operations/meetings.public.reservations.create/contract",
     outputSchemaUri: "moreflow://operations/meetings.public.reservations.create/output-schema",
-    get errors() {
-      return declaredErrors("meetings.public.reservations.create", [22,25,2,3,4,5,6,7,8,9,10,11,1144,1156,1157,1158,1159,1150,1160,1161,1162]);
-    }
   },
   "meetings.public.reservations.get": {
     kind: "query",
@@ -1386,9 +1245,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsPublicReservationsGet",
     contractUri: "moreflow://operations/meetings.public.reservations.get/contract",
     outputSchemaUri: "moreflow://operations/meetings.public.reservations.get/output-schema",
-    get errors() {
-      return declaredErrors("meetings.public.reservations.get", [22,25,16,0,2,3,4,7,8,9,10,11]);
-    }
   },
   "meetings.public.slots.days.list": {
     kind: "query",
@@ -1399,9 +1255,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsPublicSlotsDaysList",
     contractUri: "moreflow://operations/meetings.public.slots.days.list/contract",
     outputSchemaUri: "moreflow://operations/meetings.public.slots.days.list/output-schema",
-    get errors() {
-      return declaredErrors("meetings.public.slots.days.list", [22,25,16,2,3,4,7,8,9,10,11,1144,1063]);
-    }
   },
   "meetings.public.slots.list": {
     kind: "query",
@@ -1412,9 +1265,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsPublicSlotsList",
     contractUri: "moreflow://operations/meetings.public.slots.list/contract",
     outputSchemaUri: "moreflow://operations/meetings.public.slots.list/output-schema",
-    get errors() {
-      return declaredErrors("meetings.public.slots.list", [22,25,16,2,3,4,7,8,9,10,11,1144,1163]);
-    }
   },
   "meetings.public.slots.summary.get": {
     kind: "query",
@@ -1425,9 +1275,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsPublicSlotsSummaryGet",
     contractUri: "moreflow://operations/meetings.public.slots.summary.get/contract",
     outputSchemaUri: "moreflow://operations/meetings.public.slots.summary.get/output-schema",
-    get errors() {
-      return declaredErrors("meetings.public.slots.summary.get", [22,25,16,2,3,4,7,8,9,10,11,1144]);
-    }
   },
   "meetings.public.types.availability.get": {
     kind: "query",
@@ -1438,9 +1285,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsPublicTypesAvailabilityGet",
     contractUri: "moreflow://operations/meetings.public.types.availability.get/contract",
     outputSchemaUri: "moreflow://operations/meetings.public.types.availability.get/output-schema",
-    get errors() {
-      return declaredErrors("meetings.public.types.availability.get", [22,25,16,2,3,4,7,8,9,10,11,1144]);
-    }
   },
   "meetings.public.types.calendar.get": {
     kind: "query",
@@ -1451,9 +1295,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsPublicTypesCalendarGet",
     contractUri: "moreflow://operations/meetings.public.types.calendar.get/contract",
     outputSchemaUri: "moreflow://operations/meetings.public.types.calendar.get/output-schema",
-    get errors() {
-      return declaredErrors("meetings.public.types.calendar.get", [22,25,16,2,3,4,7,8,9,10,11,1164]);
-    }
   },
   "meetings.public.types.get": {
     kind: "query",
@@ -1464,9 +1305,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsPublicTypesGet",
     contractUri: "moreflow://operations/meetings.public.types.get/contract",
     outputSchemaUri: "moreflow://operations/meetings.public.types.get/output-schema",
-    get errors() {
-      return declaredErrors("meetings.public.types.get", [22,25,16,2,3,4,7,8,9,10,11,1144]);
-    }
   },
   "meetings.public.types.list": {
     kind: "query",
@@ -1477,9 +1315,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsPublicTypesList",
     contractUri: "moreflow://operations/meetings.public.types.list/contract",
     outputSchemaUri: "moreflow://operations/meetings.public.types.list/output-schema",
-    get errors() {
-      return declaredErrors("meetings.public.types.list", [22,25,16,0,2,3,4,7,8,9,10,11,1165]);
-    }
   },
   "meetings.reschedule": {
     kind: "mutation",
@@ -1490,9 +1325,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsReschedule",
     contractUri: "moreflow://operations/meetings.reschedule/contract",
     outputSchemaUri: "moreflow://operations/meetings.reschedule/output-schema",
-    get errors() {
-      return declaredErrors("meetings.reschedule", [22,25,16,1,2,3,4,6,7,8,9,10,1166,1167,1168,1169,1088,1170,1060,1090]);
-    }
   },
   "meetings.rooms.agent.create": {
     kind: "mutation",
@@ -1503,9 +1335,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsRoomsAgentCreate",
     contractUri: "moreflow://operations/meetings.rooms.agent.create/contract",
     outputSchemaUri: "moreflow://operations/meetings.rooms.agent.create/output-schema",
-    get errors() {
-      return declaredErrors("meetings.rooms.agent.create", [22,16,1,2,3,4,6,7,8,9,10,11,1056,1081,1128,1171,1172,1173,1174,1175,1176,1177,1178,1179,1180,1181]);
-    }
   },
   "meetings.rooms.agent.delete": {
     kind: "mutation",
@@ -1516,9 +1345,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsRoomsAgentDelete",
     contractUri: "moreflow://operations/meetings.rooms.agent.delete/contract",
     outputSchemaUri: "moreflow://operations/meetings.rooms.agent.delete/output-schema",
-    get errors() {
-      return declaredErrors("meetings.rooms.agent.delete", [22,16,2,3,4,5,6,7,8,9,10,11,1056,1081,1128]);
-    }
   },
   "meetings.rooms.agent.get": {
     kind: "query",
@@ -1529,9 +1355,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsRoomsAgentGet",
     contractUri: "moreflow://operations/meetings.rooms.agent.get/contract",
     outputSchemaUri: "moreflow://operations/meetings.rooms.agent.get/output-schema",
-    get errors() {
-      return declaredErrors("meetings.rooms.agent.get", [22,25,16,2,3,4,7,8,9,10,11,1056,1081]);
-    }
   },
   "meetings.rooms.agent.mode.update": {
     kind: "mutation",
@@ -1542,9 +1365,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsRoomsAgentModeUpdate",
     contractUri: "moreflow://operations/meetings.rooms.agent.mode.update/contract",
     outputSchemaUri: "moreflow://operations/meetings.rooms.agent.mode.update/output-schema",
-    get errors() {
-      return declaredErrors("meetings.rooms.agent.mode.update", [22,16,2,3,4,5,6,7,8,9,10,11,1056,1081,1128]);
-    }
   },
   "meetings.rooms.create": {
     kind: "mutation",
@@ -1555,9 +1375,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsRoomsCreate",
     contractUri: "moreflow://operations/meetings.rooms.create/contract",
     outputSchemaUri: "moreflow://operations/meetings.rooms.create/output-schema",
-    get errors() {
-      return declaredErrors("meetings.rooms.create", [22,25,1,2,3,4,6,7,8,9,10,11,1182,1094,1183,1184,1185]);
-    }
   },
   "meetings.rooms.notes.get": {
     kind: "query",
@@ -1568,22 +1385,16 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsRoomsNotesGet",
     contractUri: "moreflow://operations/meetings.rooms.notes.get/contract",
     outputSchemaUri: "moreflow://operations/meetings.rooms.notes.get/output-schema",
-    get errors() {
-      return declaredErrors("meetings.rooms.notes.get", [22,16,2,3,4,7,8,9,10,11,1056,1081,1186,1187]);
-    }
   },
   "meetings.rooms.recording.get": {
     kind: "query",
     stability: "beta",
-    contractVersion: 2,
+    contractVersion: 3,
     idempotencyRequired: false,
     cursor: false,
     method: "meetingsRoomsRecordingGet",
     contractUri: "moreflow://operations/meetings.rooms.recording.get/contract",
     outputSchemaUri: "moreflow://operations/meetings.rooms.recording.get/output-schema",
-    get errors() {
-      return declaredErrors("meetings.rooms.recording.get", [22,16,2,3,4,7,8,9,10,11,1188,1189,1190,1191,1192,1193]);
-    }
   },
   "meetings.rooms.recording.transcript.get": {
     kind: "query",
@@ -1594,9 +1405,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsRoomsRecordingTranscriptGet",
     contractUri: "moreflow://operations/meetings.rooms.recording.transcript.get/contract",
     outputSchemaUri: "moreflow://operations/meetings.rooms.recording.transcript.get/output-schema",
-    get errors() {
-      return declaredErrors("meetings.rooms.recording.transcript.get", [22,16,2,3,4,7,8,9,10,11,1194,1195,1188,1196]);
-    }
   },
   "meetings.rooms.stop": {
     kind: "mutation",
@@ -1607,9 +1415,46 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsRoomsStop",
     contractUri: "moreflow://operations/meetings.rooms.stop/contract",
     outputSchemaUri: "moreflow://operations/meetings.rooms.stop/output-schema",
-    get errors() {
-      return declaredErrors("meetings.rooms.stop", [22,16,1,2,3,4,6,7,8,9,10,11,1056,1081,1128,1197,1198,1178,1199,1200]);
-    }
+  },
+  "meetings.rooms.suggestions.accept": {
+    kind: "mutation",
+    stability: "beta",
+    contractVersion: 1,
+    idempotencyRequired: true,
+    cursor: false,
+    method: "meetingsRoomsSuggestionsAccept",
+    contractUri: "moreflow://operations/meetings.rooms.suggestions.accept/contract",
+    outputSchemaUri: "moreflow://operations/meetings.rooms.suggestions.accept/output-schema",
+  },
+  "meetings.rooms.suggestions.availability.check": {
+    kind: "query",
+    stability: "beta",
+    contractVersion: 1,
+    idempotencyRequired: false,
+    cursor: false,
+    method: "meetingsRoomsSuggestionsAvailabilityCheck",
+    contractUri: "moreflow://operations/meetings.rooms.suggestions.availability.check/contract",
+    outputSchemaUri: "moreflow://operations/meetings.rooms.suggestions.availability.check/output-schema",
+  },
+  "meetings.rooms.suggestions.dismiss": {
+    kind: "mutation",
+    stability: "beta",
+    contractVersion: 1,
+    idempotencyRequired: true,
+    cursor: false,
+    method: "meetingsRoomsSuggestionsDismiss",
+    contractUri: "moreflow://operations/meetings.rooms.suggestions.dismiss/contract",
+    outputSchemaUri: "moreflow://operations/meetings.rooms.suggestions.dismiss/output-schema",
+  },
+  "meetings.rooms.suggestions.list": {
+    kind: "query",
+    stability: "beta",
+    contractVersion: 1,
+    idempotencyRequired: false,
+    cursor: true,
+    method: "meetingsRoomsSuggestionsList",
+    contractUri: "moreflow://operations/meetings.rooms.suggestions.list/contract",
+    outputSchemaUri: "moreflow://operations/meetings.rooms.suggestions.list/output-schema",
   },
   "meetings.rooms.transcript.list": {
     kind: "query",
@@ -1620,9 +1465,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsRoomsTranscriptList",
     contractUri: "moreflow://operations/meetings.rooms.transcript.list/contract",
     outputSchemaUri: "moreflow://operations/meetings.rooms.transcript.list/output-schema",
-    get errors() {
-      return declaredErrors("meetings.rooms.transcript.list", [22,16,2,3,4,7,8,9,10,11,1056,1081,1186,1201,1135]);
-    }
   },
   "meetings.setupHealth.get": {
     kind: "query",
@@ -1633,9 +1475,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsSetupHealthGet",
     contractUri: "moreflow://operations/meetings.setupHealth.get/contract",
     outputSchemaUri: "moreflow://operations/meetings.setupHealth.get/output-schema",
-    get errors() {
-      return declaredErrors("meetings.setupHealth.get", [22,25,16,0,2,3,4,7,8,9,10,11]);
-    }
   },
   "meetings.status.update": {
     kind: "mutation",
@@ -1646,9 +1485,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsStatusUpdate",
     contractUri: "moreflow://operations/meetings.status.update/contract",
     outputSchemaUri: "moreflow://operations/meetings.status.update/output-schema",
-    get errors() {
-      return declaredErrors("meetings.status.update", [22,25,16,1,2,3,4,5,6,7,8,9,10,11,1056,1057]);
-    }
   },
   "meetings.types.archive": {
     kind: "mutation",
@@ -1659,9 +1495,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsTypesArchive",
     contractUri: "moreflow://operations/meetings.types.archive/contract",
     outputSchemaUri: "moreflow://operations/meetings.types.archive/output-schema",
-    get errors() {
-      return declaredErrors("meetings.types.archive", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,1202,1203,1204]);
-    }
   },
   "meetings.types.bookingForm.update": {
     kind: "mutation",
@@ -1672,9 +1505,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsTypesBookingFormUpdate",
     contractUri: "moreflow://operations/meetings.types.bookingForm.update/contract",
     outputSchemaUri: "moreflow://operations/meetings.types.bookingForm.update/output-schema",
-    get errors() {
-      return declaredErrors("meetings.types.bookingForm.update", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,1205]);
-    }
   },
   "meetings.types.bookingPagePreview.get": {
     kind: "query",
@@ -1685,9 +1515,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsTypesBookingPagePreviewGet",
     contractUri: "moreflow://operations/meetings.types.bookingPagePreview.get/contract",
     outputSchemaUri: "moreflow://operations/meetings.types.bookingPagePreview.get/output-schema",
-    get errors() {
-      return declaredErrors("meetings.types.bookingPagePreview.get", [22,25,16,0,2,3,4,7,8,9,10,11,1205]);
-    }
   },
   "meetings.types.calendarSync.update": {
     kind: "mutation",
@@ -1698,9 +1525,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsTypesCalendarSyncUpdate",
     contractUri: "moreflow://operations/meetings.types.calendarSync.update/contract",
     outputSchemaUri: "moreflow://operations/meetings.types.calendarSync.update/output-schema",
-    get errors() {
-      return declaredErrors("meetings.types.calendarSync.update", [22,25,16,1,2,3,4,5,6,7,8,9,10,11,1205,1206,1207,1208,1209]);
-    }
   },
   "meetings.types.confirmationEmail.update": {
     kind: "mutation",
@@ -1711,9 +1535,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsTypesConfirmationEmailUpdate",
     contractUri: "moreflow://operations/meetings.types.confirmationEmail.update/contract",
     outputSchemaUri: "moreflow://operations/meetings.types.confirmationEmail.update/output-schema",
-    get errors() {
-      return declaredErrors("meetings.types.confirmationEmail.update", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,1205]);
-    }
   },
   "meetings.types.create": {
     kind: "mutation",
@@ -1724,9 +1545,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsTypesCreate",
     contractUri: "moreflow://operations/meetings.types.create/contract",
     outputSchemaUri: "moreflow://operations/meetings.types.create/output-schema",
-    get errors() {
-      return declaredErrors("meetings.types.create", [22,25,1,2,3,4,5,6,7,8,9,10,11,1210,1211,1212,1213,1214,1206,1215]);
-    }
   },
   "meetings.types.details.update": {
     kind: "mutation",
@@ -1737,9 +1555,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsTypesDetailsUpdate",
     contractUri: "moreflow://operations/meetings.types.details.update/contract",
     outputSchemaUri: "moreflow://operations/meetings.types.details.update/output-schema",
-    get errors() {
-      return declaredErrors("meetings.types.details.update", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,1205,1216,1217,1218,1219,1220]);
-    }
   },
   "meetings.types.duplicate": {
     kind: "mutation",
@@ -1750,9 +1565,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsTypesDuplicate",
     contractUri: "moreflow://operations/meetings.types.duplicate/contract",
     outputSchemaUri: "moreflow://operations/meetings.types.duplicate/output-schema",
-    get errors() {
-      return declaredErrors("meetings.types.duplicate", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,1202]);
-    }
   },
   "meetings.types.get": {
     kind: "query",
@@ -1763,22 +1575,16 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsTypesGet",
     contractUri: "moreflow://operations/meetings.types.get/contract",
     outputSchemaUri: "moreflow://operations/meetings.types.get/output-schema",
-    get errors() {
-      return declaredErrors("meetings.types.get", [22,25,16,0,2,3,4,7,8,9,10,11,1205]);
-    }
   },
   "meetings.types.hostLocation.update": {
     kind: "mutation",
     stability: "beta",
-    contractVersion: 1,
+    contractVersion: 3,
     idempotencyRequired: true,
     cursor: false,
     method: "meetingsTypesHostLocationUpdate",
     contractUri: "moreflow://operations/meetings.types.hostLocation.update/contract",
     outputSchemaUri: "moreflow://operations/meetings.types.hostLocation.update/output-schema",
-    get errors() {
-      return declaredErrors("meetings.types.hostLocation.update", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,1205,1221,1222,1223,1209]);
-    }
   },
   "meetings.types.internalSettings.update": {
     kind: "mutation",
@@ -1789,9 +1595,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsTypesInternalSettingsUpdate",
     contractUri: "moreflow://operations/meetings.types.internalSettings.update/contract",
     outputSchemaUri: "moreflow://operations/meetings.types.internalSettings.update/output-schema",
-    get errors() {
-      return declaredErrors("meetings.types.internalSettings.update", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,1205]);
-    }
   },
   "meetings.types.list": {
     kind: "query",
@@ -1802,9 +1605,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsTypesList",
     contractUri: "moreflow://operations/meetings.types.list/contract",
     outputSchemaUri: "moreflow://operations/meetings.types.list/output-schema",
-    get errors() {
-      return declaredErrors("meetings.types.list", [22,25,0,2,3,4,7,8,9,10,11,1224,17]);
-    }
   },
   "meetings.types.payment.update": {
     kind: "mutation",
@@ -1815,9 +1615,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsTypesPaymentUpdate",
     contractUri: "moreflow://operations/meetings.types.payment.update/contract",
     outputSchemaUri: "moreflow://operations/meetings.types.payment.update/output-schema",
-    get errors() {
-      return declaredErrors("meetings.types.payment.update", [22,25,16,1,2,3,4,5,6,7,8,9,10,11,1205,1206]);
-    }
   },
   "meetings.types.publish": {
     kind: "mutation",
@@ -1828,9 +1625,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsTypesPublish",
     contractUri: "moreflow://operations/meetings.types.publish/contract",
     outputSchemaUri: "moreflow://operations/meetings.types.publish/output-schema",
-    get errors() {
-      return declaredErrors("meetings.types.publish", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,1205,1225]);
-    }
   },
   "meetings.types.readiness.get": {
     kind: "query",
@@ -1841,9 +1635,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsTypesReadinessGet",
     contractUri: "moreflow://operations/meetings.types.readiness.get/contract",
     outputSchemaUri: "moreflow://operations/meetings.types.readiness.get/output-schema",
-    get errors() {
-      return declaredErrors("meetings.types.readiness.get", [22,25,16,0,2,3,4,7,8,9,10,11,1205]);
-    }
   },
   "meetings.types.schedule.update": {
     kind: "mutation",
@@ -1854,9 +1645,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsTypesScheduleUpdate",
     contractUri: "moreflow://operations/meetings.types.schedule.update/contract",
     outputSchemaUri: "moreflow://operations/meetings.types.schedule.update/output-schema",
-    get errors() {
-      return declaredErrors("meetings.types.schedule.update", [22,25,16,1,2,3,4,5,6,7,8,9,10,11,1205,1206,1226,1227,1228,1229]);
-    }
   },
   "meetings.types.testConfirmationEmails.create": {
     kind: "mutation",
@@ -1867,9 +1655,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsTypesTestConfirmationEmailsCreate",
     contractUri: "moreflow://operations/meetings.types.testConfirmationEmails.create/contract",
     outputSchemaUri: "moreflow://operations/meetings.types.testConfirmationEmails.create/output-schema",
-    get errors() {
-      return declaredErrors("meetings.types.testConfirmationEmails.create", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,1205,1230,1231,1232]);
-    }
   },
   "meetings.types.unarchive": {
     kind: "mutation",
@@ -1880,9 +1665,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsTypesUnarchive",
     contractUri: "moreflow://operations/meetings.types.unarchive/contract",
     outputSchemaUri: "moreflow://operations/meetings.types.unarchive/output-schema",
-    get errors() {
-      return declaredErrors("meetings.types.unarchive", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,1202]);
-    }
   },
   "meetings.types.unpublish": {
     kind: "mutation",
@@ -1893,9 +1675,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsTypesUnpublish",
     contractUri: "moreflow://operations/meetings.types.unpublish/contract",
     outputSchemaUri: "moreflow://operations/meetings.types.unpublish/output-schema",
-    get errors() {
-      return declaredErrors("meetings.types.unpublish", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,1205]);
-    }
   },
   "meetings.types.visibility.update": {
     kind: "mutation",
@@ -1906,9 +1685,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsTypesVisibilityUpdate",
     contractUri: "moreflow://operations/meetings.types.visibility.update/contract",
     outputSchemaUri: "moreflow://operations/meetings.types.visibility.update/output-schema",
-    get errors() {
-      return declaredErrors("meetings.types.visibility.update", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,1205]);
-    }
   },
   "meetings.types.waitlist.update": {
     kind: "mutation",
@@ -1919,9 +1695,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsTypesWaitlistUpdate",
     contractUri: "moreflow://operations/meetings.types.waitlist.update/contract",
     outputSchemaUri: "moreflow://operations/meetings.types.waitlist.update/output-schema",
-    get errors() {
-      return declaredErrors("meetings.types.waitlist.update", [22,25,0,1,2,3,4,5,6,7,8,9,10,11,1205,1233,1234]);
-    }
   },
   "meetings.types.webinar.update": {
     kind: "mutation",
@@ -1932,9 +1705,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsTypesWebinarUpdate",
     contractUri: "moreflow://operations/meetings.types.webinar.update/contract",
     outputSchemaUri: "moreflow://operations/meetings.types.webinar.update/output-schema",
-    get errors() {
-      return declaredErrors("meetings.types.webinar.update", [22,25,1,2,3,4,5,6,7,8,9,10,11,1205,1206,1235,1236]);
-    }
   },
   "meetings.types.webinarLimits.get": {
     kind: "query",
@@ -1945,9 +1715,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsTypesWebinarLimitsGet",
     contractUri: "moreflow://operations/meetings.types.webinarLimits.get/contract",
     outputSchemaUri: "moreflow://operations/meetings.types.webinarLimits.get/output-schema",
-    get errors() {
-      return declaredErrors("meetings.types.webinarLimits.get", [22,25,16,0,2,3,4,7,8,9,10,11,1237]);
-    }
   },
   "meetings.webinarFunnels.analytics.get": {
     kind: "query",
@@ -1958,9 +1725,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsWebinarFunnelsAnalyticsGet",
     contractUri: "moreflow://operations/meetings.webinarFunnels.analytics.get/contract",
     outputSchemaUri: "moreflow://operations/meetings.webinarFunnels.analytics.get/output-schema",
-    get errors() {
-      return declaredErrors("meetings.webinarFunnels.analytics.get", [22,16,2,3,4,7,8,9,10,11,1238,1239,1240]);
-    }
   },
   "meetings.webinarFunnels.archive": {
     kind: "mutation",
@@ -1971,9 +1735,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsWebinarFunnelsArchive",
     contractUri: "moreflow://operations/meetings.webinarFunnels.archive/contract",
     outputSchemaUri: "moreflow://operations/meetings.webinarFunnels.archive/output-schema",
-    get errors() {
-      return declaredErrors("meetings.webinarFunnels.archive", [22,25,16,1,2,3,4,5,6,7,8,9,10,11,1238,1239]);
-    }
   },
   "meetings.webinarFunnels.create": {
     kind: "mutation",
@@ -1984,9 +1745,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsWebinarFunnelsCreate",
     contractUri: "moreflow://operations/meetings.webinarFunnels.create/contract",
     outputSchemaUri: "moreflow://operations/meetings.webinarFunnels.create/output-schema",
-    get errors() {
-      return declaredErrors("meetings.webinarFunnels.create", [22,16,1,2,3,4,5,6,7,8,9,10,11,1238,1241,1242,1240,1243,1244,1245,1246]);
-    }
   },
   "meetings.webinarFunnels.get": {
     kind: "query",
@@ -1997,9 +1755,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsWebinarFunnelsGet",
     contractUri: "moreflow://operations/meetings.webinarFunnels.get/contract",
     outputSchemaUri: "moreflow://operations/meetings.webinarFunnels.get/output-schema",
-    get errors() {
-      return declaredErrors("meetings.webinarFunnels.get", [22,25,16,2,3,4,7,8,9,10,11,1238,1239]);
-    }
   },
   "meetings.webinarFunnels.list": {
     kind: "query",
@@ -2010,9 +1765,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsWebinarFunnelsList",
     contractUri: "moreflow://operations/meetings.webinarFunnels.list/contract",
     outputSchemaUri: "moreflow://operations/meetings.webinarFunnels.list/output-schema",
-    get errors() {
-      return declaredErrors("meetings.webinarFunnels.list", [22,25,16,0,2,3,4,7,8,9,10,11,1247,1248]);
-    }
   },
   "meetings.webinarFunnels.registrations.list": {
     kind: "query",
@@ -2023,9 +1775,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsWebinarFunnelsRegistrationsList",
     contractUri: "moreflow://operations/meetings.webinarFunnels.registrations.list/contract",
     outputSchemaUri: "moreflow://operations/meetings.webinarFunnels.registrations.list/output-schema",
-    get errors() {
-      return declaredErrors("meetings.webinarFunnels.registrations.list", [22,16,2,3,4,7,8,9,10,11,1238,1239,1240,1249]);
-    }
   },
   "meetings.webinarFunnels.unarchive": {
     kind: "mutation",
@@ -2036,9 +1785,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsWebinarFunnelsUnarchive",
     contractUri: "moreflow://operations/meetings.webinarFunnels.unarchive/contract",
     outputSchemaUri: "moreflow://operations/meetings.webinarFunnels.unarchive/output-schema",
-    get errors() {
-      return declaredErrors("meetings.webinarFunnels.unarchive", [22,25,16,1,2,3,4,5,6,7,8,9,10,11,1238,1239]);
-    }
   },
   "meetings.webinarFunnels.update": {
     kind: "mutation",
@@ -2049,9 +1795,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsWebinarFunnelsUpdate",
     contractUri: "moreflow://operations/meetings.webinarFunnels.update/contract",
     outputSchemaUri: "moreflow://operations/meetings.webinarFunnels.update/output-schema",
-    get errors() {
-      return declaredErrors("meetings.webinarFunnels.update", [22,16,1,2,3,4,5,6,7,8,9,10,11,1238,1241,1242,1240,1243,1244,1250,1251]);
-    }
   },
   "meetings.workbench.get": {
     kind: "query",
@@ -2062,9 +1805,6 @@ export const meetingsOperationMetadata: Readonly<Record<MeetingsOperationId, Pub
     method: "meetingsWorkbenchGet",
     contractUri: "moreflow://operations/meetings.workbench.get/contract",
     outputSchemaUri: "moreflow://operations/meetings.workbench.get/output-schema",
-    get errors() {
-      return declaredErrors("meetings.workbench.get", [22,25,16,0,2,3,4,7,8,9,10,11]);
-    }
   },
 };
 
@@ -2090,9 +1830,6 @@ export interface MeetingsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `MEETING_OUTCOME_TRANSITION_REJECTED`: The meeting is too far in the future or its current
    *   status does not accept this outcome. Recovery: `meetings.get`.
    *
@@ -2126,7 +1863,7 @@ export interface MeetingsModuleClient {
    * timezone, at most 42 days) with one read of meetings and connected calendar events. Each date
    * follows the same rules as the single-date availability read; dates before today return no slots.
    * degraded true means the connected calendar could not be read and no date reports slots.
-   * Read-only; book a slot with the meeting create operation.
+   * Read-only; book a slot with the meeting create operation. Use include for calendarIssue.
    *
    * Operation `meetings.availability.days.list` (query, beta, contract v2).
    * Cursor-paginated: `iterate("meetings.availability.days.list", input)` walks every page.
@@ -2258,9 +1995,6 @@ export interface MeetingsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: The availability rule is the owner default, the only template, or used by a
    *   published meeting type. Recovery: `meetings.availabilityRules.update`.
    *
@@ -2288,10 +2022,11 @@ export interface MeetingsModuleClient {
   /**
    * List meetings availability rules.
    *
-   * Returns one page of availability rules of the account with their timezone, weeklyWindows, and
-   * dateOverrides, optionally narrowed to one meetingTypeId or ownerUserId. Whether the caller may
-   * manage availability rules: meetings.capabilities.get. Use limit (1–100, default 25) and
-   * nextCursor to read subsequent pages. Read-only.
+   * Returns one page of availability rules of the account with their timezone and optional
+   * weeklyWindows and dateOverrides, optionally narrowed to one meetingTypeId or ownerUserId.
+   * Whether the caller may manage availability rules: meetings.capabilities.get. Use limit (1–100,
+   * default 25) and nextCursor to read subsequent pages. Read-only. Use include for dateOverrides or
+   * weeklyWindows.
    *
    * Operation `meetings.availabilityRules.list` (query, beta, contract v2).
    * Cursor-paginated: `iterate("meetings.availabilityRules.list", input)` walks every page.
@@ -2336,9 +2071,6 @@ export interface MeetingsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: Turning off the only default availability template or reusing an existing
    *   availability rule id. Recovery: `meetings.availabilityRules.list`.
    *
@@ -2451,8 +2183,6 @@ export interface MeetingsModuleClient {
    * set, and its retries reuse that key.
    *
    * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `BOOKING_DOMAIN_INVALID`: One or more submitted booking domains are not bare fully qualified
    *   hostnames. Recovery: `meetings.bookingDomains.update`.
    * - `BOOKING_DOMAIN_LIMIT_REACHED`: More than the maximum allowed number of distinct booking domains
@@ -2587,10 +2317,6 @@ export interface MeetingsModuleClient {
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
    * set, and its retries reuse that key.
    *
-   * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
-   *
    * @example Update a booking calendar
    * ```ts
    * await moreflow.meetings.calendarsUpdate({
@@ -2627,9 +2353,6 @@ export interface MeetingsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: The meeting changed before cancellation could be saved. Recovery: `meetings.list`.
    *
    * @example Cancel because the client postponed the project
@@ -2706,7 +2429,7 @@ export interface MeetingsModuleClient {
    * clients.lifecycle.blocks.delete) and a taken slot with CONFLICT reason slot_unavailable
    * (recovery meetings.availability.get).
    *
-   * Operation `meetings.create` (mutation, stable, contract v1).
+   * Operation `meetings.create` (mutation, stable, contract v2).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
    * set, and its retries reuse that key.
    * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -2716,9 +2439,6 @@ export interface MeetingsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CLIENT_BLOCKED`: The requested CRM client is blocked. Recovery: `clients.list`.
    * - `CALENDAR_CONNECTION_REQUIRED`: The account has no calendar to book the meeting into. Recovery:
    *   `meetings.calendars.health.get`.
@@ -2780,9 +2500,6 @@ export interface MeetingsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CLIENT_BLOCKED`: The client is blocked. Recovery: `clients.lifecycle.blocks.delete`.
    * - `PROVIDER_ERROR`: The calendar provider refused the event; nothing was stored. Recovery:
    *   `meetings.calendars.list`.
@@ -2827,9 +2544,6 @@ export interface MeetingsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CLIENT_BLOCKED`: The client is blocked. Recovery: `clients.lifecycle.blocks.delete`.
    * - `PROVIDER_ERROR`: The calendar provider refused the event update; the change is stored and the
    *   next change retries. Recovery: `meetings.calendars.list`.
@@ -2906,9 +2620,6 @@ export interface MeetingsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `MISSING_SCOPES`: The calendar connection lacks provider attendance-read scopes. Recovery:
    *   `operations.discovery.get`.
    * - `NO_MEETING_LINK`: The group session has no provider meeting link. Recovery:
@@ -2968,9 +2679,6 @@ export interface MeetingsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `PROVIDER_UNAVAILABLE`: Email delivery is not configured. Recovery: `operations.discovery.get`.
    * - `RECIPIENT_LIMIT_EXCEEDED`: The selected audience exceeds 500 recipients. Recovery:
    *   `operations.discovery.get`.
@@ -3014,9 +2722,6 @@ export interface MeetingsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `MEETING_TYPE_NOT_FOUND`: The webinar meeting type of the session does not exist or is not
    *   visible. Recovery: `operations.discovery.get`.
    *
@@ -3061,9 +2766,6 @@ export interface MeetingsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    *
    * @example Cancel a webinar because the speaker is ill
    * ```ts
@@ -3140,9 +2842,6 @@ export interface MeetingsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: A scheduled session already starts at or overlaps startsAt. Recovery:
    *   `operations.discovery.get`.
    * - `WEBINAR_LIMIT_EXCEEDED`: The requested capacity or session duration exceeds the account webinar
@@ -3186,9 +2885,6 @@ export interface MeetingsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: The session still holds active registrations; cancel it first. Recovery:
    *   `operations.discovery.get`.
    *
@@ -3389,16 +3085,17 @@ export interface MeetingsModuleClient {
   /**
    * List meetings group sessions.
    *
-   * Returns the group sessions that start in [fromAt, toAt) (at most 92 days), optionally narrowed
-   * to one group meeting type. Each session reports capacity, booked seats (cancelled attendees
-   * excluded), seatsRemaining, attendedCount, noShowCount, its status, and meetingLink when the
-   * organiser event exists. canMove, canCancel and canDelete tell which whole-session actions the
-   * caller may take now (the same gates the mutations apply; a started or ended session cannot be
-   * moved or cancelled). Cancelled sessions are listed only while they still hold attendees.
-   * capabilities.canManage tells whether the caller may change scheduling settings.
-   * capabilities.canMarkAttendance tells whether the caller may mark attendance (any active member,
-   * matching meetings.attendance.update). Read-only; mark attendance per attendee with
-   * meetings.attendance.set.
+   * Returns a paginated list of group sessions that start in [fromAt, toAt) (at most 92 days),
+   * ordered by startsAt then id, optionally narrowed to one group meeting type. With finishedOnly,
+   * returns non-cancelled sessions ending by toAt in reverse order. Paginated with limit (1 to 100,
+   * default 100) and opaque cursor from nextCursor. Each session reports capacity, booked seats
+   * (cancelled attendees excluded), seatsRemaining, attendedCount, noShowCount, waitlist counts, its
+   * status, webinarDelivery, and meetingLink when the organiser event exists. canManage,
+   * canStartLiveRoom, canMove, canCancel and canDelete tell which host actions the caller may take
+   * now using the same active own/global meeting type gate as live join and mutations. Cancelled
+   * sessions are listed only while they still hold attendees. Read-only; mark attendance per
+   * attendee with meetings.attendance.update. Use include for description. Read one with
+   * meetings.groupSessions.get.
    *
    * Operation `meetings.groupSessions.list` (query, beta, contract v2).
    * Cursor-paginated: `iterate("meetings.groupSessions.list", input)` walks every page.
@@ -3434,14 +3131,14 @@ export interface MeetingsModuleClient {
    * CONFLICT target_full when the attendees do not fit; CONFLICT pending_checkouts (retryable) while
    * a guest checkout still holds a seat at the current start (waitlist offers do not count);
    * VALIDATION_ERROR start_in_past; INVALID_STATE for a cancelled session. The organiser event moves
-   * to the new start (or is recreated there when the calendar cannot update events). Each moved
-   * attendee gets one reschedule e-mail with an updated .ics. Notifications after the move are
-   * logged on failure and never undo it. The waitlist follows the session to its new start. The
-   * result lists movedAttendeeIds and organiserEventMoved. Attendees already at the new start are
-   * not moved again. Calling the operation again at the current start of the session re-sends the
-   * reschedule e-mail to the attendees the earlier move left there and lists them in
-   * movedAttendeeIds; the e-mail key is stable per attendee and update, so each attendee gets it
-   * once. Requires scheduling management rights.
+   * to the new start (or is recreated there when the calendar cannot update events). The operation
+   * attempts a reschedule e-mail with an updated .ics for each moved attendee. Notifications after
+   * the move are logged on failure and never undo it. The waitlist follows the session to its new
+   * start. The result lists movedAttendeeIds, calendarOutcome (synced, not_applicable, or failed),
+   * and notificationFailures. Attendees already at the new start are not moved again. Calling the
+   * operation again at the current start of the session re-sends the reschedule e-mail to the
+   * attendees the earlier move left there and lists them in movedAttendeeIds; the e-mail key is
+   * stable per attendee and update, to avoid duplicate sends. Requires scheduling management rights.
    *
    * Operation `meetings.groupSessions.moves.create` (mutation, beta, contract v2).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
@@ -3453,9 +3150,6 @@ export interface MeetingsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: The target time is occupied, lacks capacity, or active checkouts hold seats.
    *   Recovery: `operations.discovery.get`.
    *
@@ -3496,9 +3190,6 @@ export interface MeetingsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: The requested capacity is below the number of already booked seats. Recovery:
    *   `operations.discovery.get`.
    * - `WEBINAR_LIMIT_EXCEEDED`: The requested capacity exceeds the account webinar room-size limit.
@@ -3543,9 +3234,6 @@ export interface MeetingsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: The guest e-mail already holds an active place on this waitlist. Recovery:
    *   `operations.discovery.get`.
    *
@@ -3597,9 +3285,6 @@ export interface MeetingsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    *
    * @example Remove a waiting guest and tell them
    * ```ts
@@ -3679,9 +3364,6 @@ export interface MeetingsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    *
    * @example Move a guest to the front of the queue
    * ```ts
@@ -3722,9 +3404,6 @@ export interface MeetingsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: The session has no free seat to offer. Recovery: `operations.discovery.get`.
    *
    * @example Offer a seat to a waiting guest of a paid webinar
@@ -3749,7 +3428,7 @@ export interface MeetingsModuleClient {
    * by startsStartAt (inclusive) and startsEndAt (exclusive) on the start time (add endsStartAt for
    * meetings overlapping a calendar window), one status (or excludeStatus), clientId, hostUserId
    * (calendar owner), calendarId, or meetingTypeId; order with orderBy startsAt asc or startsAt desc
-   * and page with cursor.
+   * and page with cursor. Use include for notes or meetingLink. Read one with meetings.get.
    *
    * Operation `meetings.list` (query, stable, contract v1).
    * Cursor-paginated: `iterate("meetings.list", input)` walks every page.
@@ -3813,10 +3492,6 @@ export interface MeetingsModuleClient {
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
    * set, and its retries reuse that key.
    *
-   * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
-   *
    * @example Let Flow join my meetings
    * ```ts
    * await moreflow.meetings.memberSettingsUpdate({
@@ -3865,9 +3540,6 @@ export interface MeetingsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `MEETING_NOT_A_ROOM`: The meeting does not take place in a moreflow room. Recovery:
    *   `meetings.list`.
    * - `PROVIDER_ERROR`: The participant change is saved, but the connected calendar refused the event
@@ -3913,9 +3585,6 @@ export interface MeetingsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `MEETING_NOT_A_ROOM`: The meeting does not take place in a moreflow room. Recovery:
    *   `meetings.list`.
    * - `LAST_HOST`: The participant is the only host of the meeting. Recovery:
@@ -3992,9 +3661,6 @@ export interface MeetingsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `MEETING_NOT_A_ROOM`: The meeting does not take place in a moreflow room. Recovery:
    *   `meetings.list`.
    *
@@ -4032,9 +3698,6 @@ export interface MeetingsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `MEETING_NOT_A_ROOM`: The meeting does not take place in a moreflow room. Recovery:
    *   `meetings.list`.
    * - `LAST_HOST`: The change would leave the meeting without a host. Recovery:
@@ -4072,9 +3735,6 @@ export interface MeetingsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: The booking is already cancelled or can no longer be cancelled, or the meeting type
    *   guest change cutoff has passed (reason guest_manage_cutoff_passed: contact the host). Recovery:
    *   `meetings.public.bookings.get`.
@@ -4097,12 +3757,14 @@ export interface MeetingsModuleClient {
   /**
    * Complete meetings public booking.
    *
-   * Anonymous. After booking checkout payment succeeded, books the held slot from the recorded
-   * payment and reservation; the guest details come from the hold, never from this call. Requires an
-   * Idempotency-Key; repeated calls return the same booking. PAID_BOOKING_PAYMENT_PENDING means the
-   * provider has not confirmed the payment yet: retry.
+   * With a Bearer token, omit accountId from the body. The credentials supply the account and
+   * sending accountId causes VALIDATION_ERROR. Anonymous browser SDK calls without a Bearer token
+   * must include accountId in the body. After booking checkout payment succeeded, books the held
+   * slot from the recorded payment and reservation; the guest details come from the hold, never from
+   * this call. Requires an Idempotency-Key; repeated calls return the same booking.
+   * PAID_BOOKING_PAYMENT_PENDING means the provider has not confirmed the payment yet: retry.
    *
-   * Operation `meetings.public.bookings.complete` (mutation, beta, contract v2).
+   * Operation `meetings.public.bookings.complete` (mutation, beta, contract v3).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
    * set, and its retries reuse that key.
    * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -4112,9 +3774,6 @@ export interface MeetingsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `PAID_BOOKING_PAYMENT_PENDING`: The payment is not recorded as succeeded yet. Retry after the
    *   provider confirmed it. Recovery: `meetings.public.bookings.complete`.
    * - `RESERVATION_UNAVAILABLE`: The paid hold is gone; the payment is refunded or reconciled by the
@@ -4138,13 +3797,15 @@ export interface MeetingsModuleClient {
   /**
    * Create meetings public booking.
    *
-   * Anonymous. Books a slot of a free public meeting type, ideally after holding it with
-   * meetings.public.reservations.create (pass its reservationId). Requires an Idempotency-Key: a
-   * retry with the same key returns the same booking. Sends the confirmation email. Paid meeting
-   * types require completing payment checkout first before booking with
+   * With a Bearer token, omit accountId from the body. The credentials supply the account and
+   * sending accountId causes VALIDATION_ERROR. Anonymous browser SDK calls without a Bearer token
+   * must include accountId in the body. Books a slot of a free public meeting type, ideally after
+   * holding it with meetings.public.reservations.create (pass its reservationId). Requires an
+   * Idempotency-Key: a retry with the same key returns the same booking. Sends the confirmation
+   * email. Paid meeting types require completing payment checkout first before booking with
    * meetings.public.bookings.complete.
    *
-   * Operation `meetings.public.bookings.create` (mutation, beta, contract v3).
+   * Operation `meetings.public.bookings.create` (mutation, beta, contract v5).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
    * set, and its retries reuse that key.
    * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -4154,9 +3815,6 @@ export interface MeetingsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: The slot is no longer available. Pick another slot. Recovery:
    *   `meetings.public.slots.list`.
    * - `SLOT_BOOKED`: Another booking took the slot. Pick another slot. Recovery:
@@ -4203,8 +3861,8 @@ export interface MeetingsModuleClient {
    * Anonymous. The token from the confirmation email is the capability. canReschedule and canCancel
    * say whether meetings.public.bookings.reschedule and .cancel are allowed in the booking’s state;
    * inside the meeting type’s guestManageCutoffMinutes before the start both are false and
-   * blockedByCutoff is true, and the guest contacts the host. NOT_FOUND for an unknown or expired
-   * token.
+   * blockedByCutoff is true, and the guest contacts hostName at contactEmail. bookingPath books
+   * another meeting after a past or cancelled one. NOT_FOUND for an unknown or expired token.
    *
    * Operation `meetings.public.bookings.get` (query, beta, contract v1).
    *
@@ -4238,9 +3896,6 @@ export interface MeetingsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: The new time is no longer free, the booking can no longer be rescheduled, or the
    *   meeting type guest change cutoff has passed (reason guest_manage_cutoff_passed: contact the
    *   host). Recovery: `meetings.public.bookings.get`.
@@ -4275,8 +3930,6 @@ export interface MeetingsModuleClient {
    * set, and its retries reuse that key.
    *
    * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: The reservation was booked or paid and can no longer be released. Recovery:
    *   `meetings.public.reservations.get`.
    *
@@ -4297,20 +3950,20 @@ export interface MeetingsModuleClient {
   /**
    * Create meetings public reservation.
    *
-   * Anonymous. Holds the slot until expiresAt so the visitor can finish the booking or pay. Requires
-   * an Idempotency-Key per hold: a retry with the same key returns the same hold. The returned id is
-   * the visitor’s bearer capability for meetings.public.reservations.get and .cancel. Refused:
-   * NOT_FOUND (not publicly bookable), CONFLICT (slot taken, not an offered slot of the meeting
-   * type, or guest refused), VALIDATION_ERROR (end before start), SESSION_FULL,
+   * With a Bearer token, omit accountId from the body. The credentials supply the account and
+   * sending accountId causes VALIDATION_ERROR. Anonymous browser SDK calls without a Bearer token
+   * must include accountId in the body. Holds the slot until expiresAt so the visitor can finish the
+   * booking or pay. Requires an Idempotency-Key per hold: a retry with the same key returns the same
+   * hold. The returned id is the visitor’s bearer capability for meetings.public.reservations.get
+   * and .cancel. Refused: NOT_FOUND (not publicly bookable), CONFLICT (slot taken, not an offered
+   * slot of the meeting type, or guest refused), VALIDATION_ERROR (end before start), SESSION_FULL,
    * GROUP_HOLD_LIMIT_REACHED, ORIGIN_NOT_ALLOWED.
    *
-   * Operation `meetings.public.reservations.create` (mutation, beta, contract v3).
+   * Operation `meetings.public.reservations.create` (mutation, beta, contract v5).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
    * set, and its retries reuse that key.
    *
    * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: The slot is taken, outside the availability, or not the meeting type duration. Pick
    *   another slot. Recovery: `meetings.public.slots.list`.
    * - `SESSION_FULL`: Every seat of the group session is taken. Recovery:
@@ -4320,9 +3973,9 @@ export interface MeetingsModuleClient {
    * - `ORIGIN_NOT_ALLOWED`: A group or webinar registration came from a website outside the account
    *   booking domains. Recovery: `operations.discovery.get`.
    * - `PROVIDER_UNAVAILABLE`: The host calendar could not be reached to verify the slot (retry in a
-   *   moment or pick another slot), or the meeting type is paid and the account has no connected
-   *   payment provider (the guest contacts the host). Nothing is held. Recovery:
-   *   `meetings.public.slots.list`.
+   *   moment or pick another slot), or the meeting type cannot take payments: no connected payment
+   *   provider, or products in different currencies (the guest contacts the host). Nothing is held.
+   *   Recovery: `meetings.public.slots.list`.
    * - `PROVIDER_ERROR`: The host calendar provider refused the availability check; nothing is held.
    *   Retry in a moment or pick another slot. Recovery: `meetings.public.slots.list`.
    * - `PROVIDER_AUTH_ERROR`: The host calendar connection has expired, so the slot cannot be verified;
@@ -4537,7 +4190,8 @@ export interface MeetingsModuleClient {
    * List meetings public types.
    *
    * Anonymous. Lists the active, publicly visible meeting types of the account with this public
-   * slug, with their checkout products. An unknown slug lists none.
+   * slug, with optional checkout products. An unknown slug lists none. Use include for products or
+   * hosts. Read one with meetings.public.types.get.
    *
    * Operation `meetings.public.types.list` (query, beta, contract v1).
    * Cursor-paginated: `iterate("meetings.public.types.list", input)` walks every page.
@@ -4565,8 +4219,11 @@ export interface MeetingsModuleClient {
    * Reschedule meeting.
    *
    * Updates startsAt and endsAt (ISO 8601) of an existing meeting, re-syncs the provider calendar
-   * event, and re-sends the updated invitation to the guest. Because guests are contacted, it always
-   * requires confirmation; rescheduling back to the previous slot is the compensation, but
+   * event, and re-sends the updated invitation to the guest. A one-to-one meeting gets exactly the
+   * length sent, so to keep its current length set endsAt to the new startsAt plus the time between
+   * its current startsAt and endsAt; the duration of its meeting type may have changed since the
+   * booking. A webinar seat takes the end of the session it joins. Because guests are contacted, it
+   * always requires confirmation; rescheduling back to the previous slot is the compensation, but
    * notifications already sent cannot be recalled.
    *
    * Operation `meetings.reschedule` (mutation, stable, contract v1).
@@ -4579,9 +4236,6 @@ export interface MeetingsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: The meeting changed concurrently or the requested slot is occupied. Recovery:
    *   `meetings.availability.get`.
    * - `SESSION_FULL`: The requested group session has no free seats. Recovery:
@@ -4635,9 +4289,6 @@ export interface MeetingsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `MEETING_NOT_A_ROOM`: The meeting does not take place in a moreflow room. Recovery:
    *   `meetings.list`.
    * - `LIVE_ROOM_AGENT_NOT_CONFIGURED`: The live room provider, the live_room_agent worker or the Flow
@@ -4645,7 +4296,6 @@ export interface MeetingsModuleClient {
    * - `LIVE_ROOM_AGENT_DISABLED`: The meeting's Flow setting is off. Recovery:
    *   `meetings.rooms.agent.mode.update`.
    * - `FLOW_AI_OWNER_RISK_CONSENT_REQUIRED`: The account owner has not accepted the Flow AI consent.
-   *   Recovery: `operations.discovery.get`.
    * - `ROOM_NOT_OPEN`: The room window has not opened yet. Recovery: `operations.discovery.get`.
    * - `ROOM_CLOSED`: The room window closed or the room ended. Recovery: `operations.discovery.get`.
    * - `LIVE_ROOM_NOT_CONFIGURED`: Live rooms are not configured in this environment, so the room
@@ -4688,8 +4338,6 @@ export interface MeetingsModuleClient {
    * set, and its retries reuse that key.
    *
    * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `MEETING_NOT_A_ROOM`: The meeting does not take place in a moreflow room. Recovery:
    *   `meetings.list`.
    *
@@ -4750,8 +4398,6 @@ export interface MeetingsModuleClient {
    * set, and its retries reuse that key.
    *
    * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `MEETING_NOT_A_ROOM`: The meeting does not take place in a moreflow room. Recovery:
    *   `meetings.list`.
    *
@@ -4796,9 +4442,6 @@ export interface MeetingsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CLIENT_BLOCKED`: The client is blocked. Recovery: `clients.lifecycle.blocks.delete`.
    * - `PROVIDER_ERROR`: The provider calendar refused the event; nothing was stored. Recovery:
    *   `meetings.calendars.list`.
@@ -4859,7 +4502,7 @@ export interface MeetingsModuleClient {
    * Host only. Returns active and the current recording, or null when none runs. Participants learn
    * the state from the join answer (recording.active, recording.startedAt), not from this operation.
    *
-   * Operation `meetings.rooms.recording.get` (query, beta, contract v2).
+   * Operation `meetings.rooms.recording.get` (query, beta, contract v3).
    *
    * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
    * - `LIVE_ROOM_NOT_CONFIGURED`: Recording storage is not configured in this environment. Recovery:
@@ -4938,9 +4581,6 @@ export interface MeetingsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `MEETING_NOT_A_ROOM`: The meeting does not take place in a moreflow room. Recovery:
    *   `meetings.list`.
    * - `LIVE_ROOM_NOT_CONFIGURED`: Live rooms are not configured in this environment. Recovery:
@@ -4972,6 +4612,159 @@ export interface MeetingsModuleClient {
     input: MeetingsContractMap["meetings.rooms.stop"]['input'],
     options?: RequestOptions
   ): Promise<MeetingsContractMap["meetings.rooms.stop"]['output']>;
+
+  /**
+   * Accept meetings rooms suggestion.
+   *
+   * Book a follow-up meeting or assign a client promise to the signed-in host.
+   *
+   * Operation `meetings.rooms.suggestions.accept` (mutation, beta, contract v1).
+   * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+   * set, and its retries reuse that key.
+   * Set `confirm: true` only after explicit user confirmation when a prior call returned
+   * `CONFIRMATION_REQUIRED`.
+   *
+   * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+   * - `MEETING_NOT_A_ROOM`: The meeting is not a one-to-one room. Recovery:
+   *   `operations.discovery.get`.
+   * - `LIVE_ROOM_NOT_CONFIGURED`: Room suggestions are unavailable. Recovery:
+   *   `operations.discovery.get`.
+   * - `CLIENT_BLOCKED`: The requested CRM client is blocked. Recovery: `clients.list`.
+   * - `CALENDAR_CONNECTION_REQUIRED`: The account has no calendar to book the meeting into. Recovery:
+   *   `meetings.calendars.health.get`.
+   * - `SESSION_FULL`: No seat remains at the requested group session start. Recovery:
+   *   `meetings.availability.get`.
+   * - `CONFLICT`: A concurrent booking claimed the requested slot. Recovery:
+   *   `meetings.availability.get`.
+   * - `PROVIDER_UNAVAILABLE`: Connected calendar availability cannot be verified. Recovery:
+   *   `meetings.availability.get`.
+   * - `PROVIDER_ERROR`: The calendar provider refused event creation. Recovery:
+   *   `meetings.calendars.list`.
+   * - `PROVIDER_AUTH_ERROR`: The connected calendar credential is missing, expired or cannot be
+   *   refreshed. Recovery: `meetings.calendars.list`.
+   * - `RECIPIENT_NOT_ON_CLIENT`: The selected confirmation address is not a saved contact point of
+   *   this client. Recovery: `clients.contactPoints.create`.
+   * - `RECIPIENT_WRONG_KIND`: The selected contact point does not support the chosen confirmation
+   *   channel. Recovery: `clients.contactPoints.create`.
+   *
+   * @example Book the selected meeting type
+   * ```ts
+   * await moreflow.meetings.roomsSuggestionsAccept({
+   *   meetingId: "d2e4f6a8-0b1c-4d3e-8f5a-6b7c8d9e0f1a",
+   *   suggestionId: "16334b9b-a4c3-4baa-bcf5-e56128bf0b53",
+   *   meetingTypeId: "aa21059a-c617-4dd2-ad09-21d2844cbc30",
+   *   slotStartsAt: "2027-01-06T09:00:00.000Z"
+   * });
+   * ```
+   *
+   * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+   */
+  roomsSuggestionsAccept(
+    input: MeetingsContractMap["meetings.rooms.suggestions.accept"]['input'],
+    options?: RequestOptions
+  ): Promise<MeetingsContractMap["meetings.rooms.suggestions.accept"]['output']>;
+
+  /**
+   * Check meetings rooms suggestions availability.
+   *
+   * Recheck a proposed appointment and find up to two nearest free starts.
+   *
+   * Operation `meetings.rooms.suggestions.availability.check` (query, beta, contract v1).
+   *
+   * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+   * - `MEETING_NOT_A_ROOM`: The meeting is not a one-to-one room. Recovery:
+   *   `operations.discovery.get`.
+   * - `LIVE_ROOM_NOT_CONFIGURED`: Room suggestions are unavailable. Recovery:
+   *   `operations.discovery.get`.
+   * - `CONFLICT`: More than one connected credential matches the calendar (reason
+   *   calendar_credentials_ambiguous); reconnect the intended calendar account. Recovery:
+   *   `meetings.calendars.list`.
+   * - `PROVIDER_AUTH_ERROR`: The connected calendar credential is missing, expired or cannot be
+   *   refreshed. Recovery: `meetings.calendars.list`.
+   * - `PROVIDER_ERROR`: The calendar provider refused the busy-time request. Recovery:
+   *   `meetings.calendars.list`.
+   * - `PROVIDER_UNAVAILABLE`: The calendar provider did not answer; busy times cannot be verified.
+   *   Retry later. Recovery: `meetings.availability.get`.
+   *
+   * @example Check the proposed start
+   * ```ts
+   * await moreflow.meetings.roomsSuggestionsAvailabilityCheck({
+   *   meetingId: "d2e4f6a8-0b1c-4d3e-8f5a-6b7c8d9e0f1a",
+   *   meetingTypeId: "aa21059a-c617-4dd2-ad09-21d2844cbc30",
+   *   slotStartsAt: "2027-01-06T09:00:00.000Z"
+   * });
+   * ```
+   *
+   * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+   */
+  roomsSuggestionsAvailabilityCheck(
+    input: MeetingsContractMap["meetings.rooms.suggestions.availability.check"]['input'],
+    options?: RequestOptions
+  ): Promise<MeetingsContractMap["meetings.rooms.suggestions.availability.check"]['output']>;
+
+  /**
+   * Dismiss meetings rooms suggestion.
+   *
+   * Dismiss a pending suggestion for this room.
+   *
+   * Operation `meetings.rooms.suggestions.dismiss` (mutation, beta, contract v1).
+   * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+   * set, and its retries reuse that key.
+   * Set `confirm: true` only after explicit user confirmation when a prior call returned
+   * `CONFIRMATION_REQUIRED`.
+   *
+   * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+   * - `MEETING_NOT_A_ROOM`: The meeting is not a one-to-one room. Recovery:
+   *   `operations.discovery.get`.
+   * - `LIVE_ROOM_NOT_CONFIGURED`: Room suggestions are unavailable. Recovery:
+   *   `operations.discovery.get`.
+   * - `CONFLICT`: The card was already resolved or the selected slot is unavailable. Recovery:
+   *   `operations.discovery.get`.
+   *
+   * @example Dismiss the proposal
+   * ```ts
+   * await moreflow.meetings.roomsSuggestionsDismiss({
+   *   meetingId: "d2e4f6a8-0b1c-4d3e-8f5a-6b7c8d9e0f1a",
+   *   suggestionId: "16334b9b-a4c3-4baa-bcf5-e56128bf0b53"
+   * });
+   * ```
+   *
+   * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+   */
+  roomsSuggestionsDismiss(
+    input: MeetingsContractMap["meetings.rooms.suggestions.dismiss"]['input'],
+    options?: RequestOptions
+  ): Promise<MeetingsContractMap["meetings.rooms.suggestions.dismiss"]['output']>;
+
+  /**
+   * List meetings rooms suggestions.
+   *
+   * List room suggestions followed by selectable one-to-one types (kind meeting_type).
+   *
+   * Operation `meetings.rooms.suggestions.list` (query, beta, contract v1).
+   * Cursor-paginated: `iterate("meetings.rooms.suggestions.list", input)` walks every page.
+   *
+   * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+   * - `MEETING_NOT_A_ROOM`: The meeting is not a one-to-one room. Recovery:
+   *   `operations.discovery.get`.
+   * - `LIVE_ROOM_NOT_CONFIGURED`: Room suggestions are unavailable. Recovery:
+   *   `operations.discovery.get`.
+   * - `INVALID_CURSOR`: The cursor is malformed, expired, or was issued for a different query.
+   *   Recovery: `meetings.rooms.suggestions.list`.
+   *
+   * @example Review room suggestions
+   * ```ts
+   * await moreflow.meetings.roomsSuggestionsList({
+   *   meetingId: "d2e4f6a8-0b1c-4d3e-8f5a-6b7c8d9e0f1a"
+   * });
+   * ```
+   *
+   * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+   */
+  roomsSuggestionsList(
+    input: MeetingsContractMap["meetings.rooms.suggestions.list"]['input'],
+    options?: RequestOptions
+  ): Promise<MeetingsContractMap["meetings.rooms.suggestions.list"]['output']>;
 
   /**
    * List meetings rooms transcript.
@@ -5056,9 +4849,6 @@ export interface MeetingsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `MEETING_OUTCOME_TRANSITION_REJECTED`: The meeting is too far in the future or its current
    *   status does not accept this outcome. Recovery: `meetings.get`.
    *
@@ -5097,9 +4887,6 @@ export interface MeetingsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `MEETING_TYPE_NOT_FOUND`: The meeting type does not exist or is not visible to the caller.
    *   Recovery: `meetings.types.list`.
    * - `MEETING_TYPE_LAST_TYPE`: The meeting type is the caller's only remaining visible meeting type.
@@ -5147,9 +4934,6 @@ export interface MeetingsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `MEETING_TYPE_NOT_FOUND`: The meeting type does not exist in this account, is archived, or is
    *   not visible to the caller. Recovery: `meetings.types.list`.
    *
@@ -5219,14 +5003,13 @@ export interface MeetingsModuleClient {
    * calendar ids checked for conflicts, and idToWrite is the provider calendar id that receives new
    * bookings. Changing calendarId without idsToCheck or idToWrite resets them, because provider ids
    * belong to one connection. The effective calendar must support the stored location: Google Meet
-   * needs Google, Teams needs Outlook, and Fahrplan needs its connected integration. Incompatible
-   * changes are refused without clearing any stored settings (MEETING_TYPE_LOCATION_INCOMPATIBLE;
-   * update host location settings in the moreflow web app). hostCalendars sets the calendar sync of
-   * round-robin pool hosts by userId (VALIDATION_ERROR host_not_in_pool for a user outside the pool;
-   * NOT_FOUND unless the calendar is the host's own; INVALID_STATE when a published pool would stop
-   * being bookable); for round robin every active host's calendar must support the location.
-   * Requires scheduling management rights. Returns the stored meeting type; a repeated idempotency
-   * key returns the first result.
+   * needs Google and Teams needs Outlook. Incompatible changes are refused without clearing any
+   * stored settings (MEETING_TYPE_LOCATION_INCOMPATIBLE; update host location settings in the
+   * moreflow web app). hostCalendars sets the calendar sync of round-robin pool hosts by userId
+   * (VALIDATION_ERROR host_not_in_pool for a user outside the pool; NOT_FOUND unless the calendar is
+   * the host's own; INVALID_STATE when a published pool would stop being bookable); for round robin
+   * every active host's calendar must support the location. Requires scheduling management rights.
+   * Returns the stored meeting type; a repeated idempotency key returns the first result.
    *
    * Operation `meetings.types.calendarSync.update` (mutation, stable, contract v1).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
@@ -5238,9 +5021,6 @@ export interface MeetingsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `MEETING_TYPE_NOT_FOUND`: The meeting type does not exist in this account, is archived, or is
    *   not visible to the caller. Recovery: `meetings.types.list`.
    * - `CALENDAR_NOT_FOUND`: calendarId is not a calendar connected in this account. Recovery:
@@ -5287,9 +5067,6 @@ export interface MeetingsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `MEETING_TYPE_NOT_FOUND`: The meeting type does not exist in this account, is archived, or is
    *   not visible to the caller. Recovery: `meetings.types.list`.
    *
@@ -5348,9 +5125,6 @@ export interface MeetingsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `MEETING_TYPE_SLUG_TAKEN`: Another meeting type of the account already uses the requested slug;
    *   details carry a free suggestion. Recovery: `meetings.types.create`.
    * - `MEETING_TYPE_SLUG_INVALID`: The requested slug is not 3 to 50 lowercase letters, digits, and
@@ -5422,9 +5196,6 @@ export interface MeetingsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `MEETING_TYPE_NOT_FOUND`: The meeting type does not exist in this account, is archived, or is
    *   not visible to the caller. Recovery: `meetings.types.list`.
    * - `MEETING_TYPE_SLUG_TAKEN`: Another meeting type of the account already uses the requested slug;
@@ -5476,9 +5247,6 @@ export interface MeetingsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `MEETING_TYPE_NOT_FOUND`: The meeting type does not exist or is not visible to the caller.
    *   Recovery: `meetings.types.list`.
    *
@@ -5508,8 +5276,8 @@ export interface MeetingsModuleClient {
    * Get meetings type.
    *
    * Returns one meeting type of the account (title, slug, duration, timezone, location, status,
-   * visibility, schedule, and webinar settings). Fails with MEETING_TYPE_NOT_FOUND when missing,
-   * archived, or not visible to the caller. Read-only.
+   * visibility, schedule, webinar settings, and canManage). Fails with MEETING_TYPE_NOT_FOUND when
+   * missing, archived (unless includeArchived is true), or not visible to the caller. Read-only.
    *
    * Operation `meetings.types.get` (query, beta, contract v2).
    *
@@ -5537,16 +5305,15 @@ export interface MeetingsModuleClient {
    * Updates only the host and location of one meeting type; omitted fields keep their stored values
    * and null removes them. assignedUserId must be an active member of the account
    * (ASSIGNED_USER_NOT_MEMBER points to users.memberships.list). location is physical, phone,
-   * google_meet, microsoft_teams, fahrplan, custom_link, or moreflow_room; locationAddress holds the
-   * physical address and locationUrl the video call link of custom_link (any provider such as Zoom;
-   * every booking joins it). moreflow_room needs no provider or link: every booking joins a moreflow
-   * video room whose guest link is sent with the confirmation. custom_link without a stored or sent
+   * google_meet, microsoft_teams, custom_link, or moreflow_room; locationAddress holds the physical
+   * address and locationUrl the video call link of custom_link (any provider such as Zoom; every
+   * booking joins it). moreflow_room needs no provider or link: every booking joins a moreflow video
+   * room whose guest link is sent with the confirmation. custom_link without a stored or sent
    * locationUrl fails with MEETING_TYPE_LOCATION_URL_REQUIRED. Google Meet requires the selected
-   * calendar to be Google, Teams requires Outlook, and Fahrplan requires a connected integration.
-   * The effective stored and requested settings are checked before writing
-   * (MEETING_TYPE_LOCATION_INCOMPATIBLE points to calendar sync or a different location).
-   * flowAssistant sets whether Flow, the AI assistant, takes part in the moreflow rooms of this
-   * type's meetings: off (the default), host_adds (a host adds Flow with
+   * calendar to be Google and Teams requires Outlook. The effective stored and requested settings
+   * are checked before writing (MEETING_TYPE_LOCATION_INCOMPATIBLE points to calendar sync or a
+   * different location). flowAssistant sets whether Flow, the AI assistant, takes part in the
+   * moreflow rooms of this type's meetings: off (the default), host_adds (a host adds Flow with
    * meetings.rooms.agent.create) or auto_join (Flow joins on the first member entry); a meeting can
    * override it with meetings.rooms.agent.mode.update. hostAssignmentMode round_robin assigns each
    * booking to the next available active member of hosts (each an active account member, at most
@@ -5557,7 +5324,7 @@ export interface MeetingsModuleClient {
    * keep at least one active host with a calendar and an availability (INVALID_STATE with the
    * missing requirements). Requires scheduling management rights. Returns the stored meeting type.
    *
-   * Operation `meetings.types.hostLocation.update` (mutation, beta, contract v1).
+   * Operation `meetings.types.hostLocation.update` (mutation, beta, contract v3).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
    * set, and its retries reuse that key.
    * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -5567,9 +5334,6 @@ export interface MeetingsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `MEETING_TYPE_NOT_FOUND`: The meeting type does not exist in this account, is archived, or is
    *   not visible to the caller. Recovery: `meetings.types.list`.
    * - `ASSIGNED_USER_NOT_MEMBER`: assignedUserId, or a userId in hosts, is not an active member of
@@ -5620,9 +5384,6 @@ export interface MeetingsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `MEETING_TYPE_NOT_FOUND`: The meeting type does not exist in this account, is archived, or is
    *   not visible to the caller. Recovery: `meetings.types.list`.
    *
@@ -5646,9 +5407,13 @@ export interface MeetingsModuleClient {
    * List meetings types.
    *
    * Returns one page of meeting types of the account (title, slug, duration, timezone, location,
-   * status, visibility), optionally restricted to a single ownerUserId. Whether the caller may
-   * create, change, or archive meeting types: meetings.capabilities.get. Use limit (1–100, default
-   * 25) and nextCursor to read subsequent pages. Read-only.
+   * status, visibility), optionally restricted to a single ownerUserId or to non-archived webinar
+   * types (webinarsOnly: true, newest first). Heavy fields are opt-in through include (description,
+   * confirmationEmailSubject, confirmationEmailBody, customBookingCheckboxes, webinarOffers, hosts,
+   * locationAddress, productIds, metadata, currencyMismatch); without them those fields return null
+   * or [], and currencyMismatch is absent. Read one complete meeting type with meetings.types.get.
+   * Whether the caller may create, change, or archive meeting types: meetings.capabilities.get. Use
+   * limit (1–100, default 25) and nextCursor to read subsequent pages. Read-only.
    *
    * Operation `meetings.types.list` (query, stable, contract v1).
    * Cursor-paginated: `iterate("meetings.types.list", input)` walks every page.
@@ -5686,9 +5451,6 @@ export interface MeetingsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `MEETING_TYPE_NOT_FOUND`: The meeting type does not exist in this account, is archived, or is
    *   not visible to the caller. Recovery: `meetings.types.list`.
    *
@@ -5737,9 +5499,6 @@ export interface MeetingsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `MEETING_TYPE_NOT_FOUND`: The meeting type does not exist in this account, is archived, or is
    *   not visible to the caller. Recovery: `meetings.types.list`.
    * - `MEETING_TYPE_NOT_READY`: A publish requirement is missing; details.missing lists each one with
@@ -5811,9 +5570,6 @@ export interface MeetingsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `MEETING_TYPE_NOT_FOUND`: The meeting type does not exist in this account, is archived, or is
    *   not visible to the caller. Recovery: `meetings.types.list`.
    * - `AVAILABILITY_NOT_FOUND`: calendarAvailabilityId is not an availability of the account.
@@ -5875,9 +5631,6 @@ export interface MeetingsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `MEETING_TYPE_NOT_FOUND`: The meeting type does not exist in this account, is archived, or is
    *   not visible to the caller. Recovery: `meetings.types.list`.
    * - `PROVIDER_NOT_CONFIGURED`: Email delivery is not configured in this environment. Recovery:
@@ -5927,9 +5680,6 @@ export interface MeetingsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `MEETING_TYPE_NOT_FOUND`: The meeting type does not exist or is not visible to the caller.
    *   Recovery: `meetings.types.list`.
    *
@@ -5972,9 +5722,6 @@ export interface MeetingsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `MEETING_TYPE_NOT_FOUND`: The meeting type does not exist in this account, is archived, or is
    *   not visible to the caller. Recovery: `meetings.types.list`.
    *
@@ -6009,9 +5756,6 @@ export interface MeetingsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `MEETING_TYPE_NOT_FOUND`: The meeting type does not exist in this account, is archived, or is
    *   not visible to the caller. Recovery: `meetings.types.list`.
    *
@@ -6054,9 +5798,6 @@ export interface MeetingsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `MEETING_TYPE_NOT_FOUND`: The meeting type does not exist in this account, is archived, or is
    *   not visible to the caller. Recovery: `meetings.types.list`.
    * - `WAITLIST_HAS_ENTRIES`: Guests are waiting at an upcoming session; pass existingWaitlist keep or
@@ -6119,9 +5860,6 @@ export interface MeetingsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `MEETING_TYPE_NOT_FOUND`: The meeting type does not exist in this account, is archived, or is
    *   not visible to the caller. Recovery: `meetings.types.list`.
    * - `WEBINAR_VIDEO_REQUIRED`: A published premiere requires webinarVideoId. Recovery:
@@ -6220,7 +5958,7 @@ export interface MeetingsModuleClient {
    * Archive meetings webinar funnel.
    *
    * Requires scheduling management rights. Closes the public page for new registrations and playback
-   * while keeping registrations and analytics readable; reopen with
+   * while keeping registrations and analytics readable; restore to a private draft with
    * meetings.webinarFunnels.unarchive. Archiving an archived funnel changes nothing and returns it.
    *
    * Operation `meetings.webinarFunnels.archive` (mutation, beta, contract v2).
@@ -6233,9 +5971,6 @@ export interface MeetingsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `WEBINAR_FUNNELS_NOT_CONFIGURED`: This deployment has no webinar funnel store. Recovery:
    *   `meetings.webinarFunnels.list`.
    *
@@ -6279,9 +6014,6 @@ export interface MeetingsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `WEBINAR_FUNNELS_NOT_CONFIGURED`: This deployment has no webinar funnel store. Recovery:
    *   `meetings.webinarFunnels.list`.
    * - `HOSTED_VIDEO_NOT_READY`: The video is deleted, still processing, errored, or not hosted as
@@ -6373,8 +6105,9 @@ export interface MeetingsModuleClient {
    *
    * Read-only; any active member. Filters: meetingTypeId, groupSessionId (its replay funnel), mode,
    * status (stored status; readiness.effectiveStatus shows expiry). Oldest first; limit 1 to 100
-   * (default 25), pass nextCursor as cursor. Each item has its public URL, readiness,
-   * registrationCount and canManage.
+   * (default 25), pass nextCursor as cursor. Each item has an optional public URL, readiness,
+   * registrationCount and canManage. Use include for publicUrl or ctas. Read one with
+   * meetings.webinarFunnels.get.
    *
    * Operation `meetings.webinarFunnels.list` (query, beta, contract v2).
    * Cursor-paginated: `iterate("meetings.webinarFunnels.list", input)` walks every page.
@@ -6404,7 +6137,8 @@ export interface MeetingsModuleClient {
    *
    * Read-only; requires scheduling management rights. Oldest first; limit 1 to 100 (default 50),
    * pass nextCursor as cursor. clientId links the CRM client (clients.get). ctaInteractions counts
-   * the first CTA clicks of the lead and the purchases attributed through a replay CTA checkout.
+   * the first CTA clicks of the lead and the purchases attributed through a replay CTA checkout. Use
+   * include for attribution.utmContent.
    *
    * Operation `meetings.webinarFunnels.registrations.list` (query, beta, contract v1).
    * Cursor-paginated: `iterate("meetings.webinarFunnels.registrations.list", input)` walks every
@@ -6446,9 +6180,6 @@ export interface MeetingsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `WEBINAR_FUNNELS_NOT_CONFIGURED`: This deployment has no webinar funnel store. Recovery:
    *   `meetings.webinarFunnels.list`.
    *
@@ -6476,8 +6207,10 @@ export interface MeetingsModuleClient {
    * that is ready and hosted as r2_hls (HOSTED_VIDEO_NOT_READY); every CTA target must be an offer,
    * product or meeting type of the account (NOT_FOUND). Changing expiryHours recomputes expiresAt
    * from the session end unless expiresAt is given. status follows draft -> published|archived,
-   * published -> draft|archived, expired -> published|archived (INVALID_STATE_TRANSITION otherwise);
-   * publishing needs a ready video. An archived funnel cannot be changed. Returns the stored funnel.
+   * published -> draft|archived, expired -> published|archived (INVALID_STATE_TRANSITION otherwise).
+   * Publishing requires a ready video, valid CTA targets and, for session replays, a finished
+   * session and an unexpired replay window. An archived funnel cannot be changed until restored to
+   * draft with meetings.webinarFunnels.unarchive. Returns the stored funnel.
    *
    * Operation `meetings.webinarFunnels.update` (mutation, beta, contract v2).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
@@ -6489,9 +6222,6 @@ export interface MeetingsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `WEBINAR_FUNNELS_NOT_CONFIGURED`: This deployment has no webinar funnel store. Recovery:
    *   `meetings.webinarFunnels.list`.
    * - `HOSTED_VIDEO_NOT_READY`: The video is deleted, still processing, errored, or not hosted as
@@ -6546,7 +6276,8 @@ export interface MeetingsModuleClient {
    * Groups the account's meetings into action queues relative to now: needsOutcome (past meetings
    * without a recorded result), today, upcoming, noShows, recentlyCompleted, or all. Each queue is
    * capped by limit and carries the meeting with its client. Narrow with calendarId or
-   * meetingTypeId, pass timezone for day boundaries, and pick queues with includeQueues.
+   * meetingTypeId, pass timezone to take today in another zone than the account's, and pick queues
+   * with includeQueues.
    *
    * Operation `meetings.workbench.get` (query, beta, contract v3).
    *
@@ -6593,9 +6324,6 @@ export interface MeetingsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `MEETING_OUTCOME_TRANSITION_REJECTED`: The meeting is too far in the future or its current
    *   status does not accept this outcome. Recovery: `meetings.get`.
    *
@@ -6629,7 +6357,7 @@ export interface MeetingsFlatMethods {
    * timezone, at most 42 days) with one read of meetings and connected calendar events. Each date
    * follows the same rules as the single-date availability read; dates before today return no slots.
    * degraded true means the connected calendar could not be read and no date reports slots.
-   * Read-only; book a slot with the meeting create operation.
+   * Read-only; book a slot with the meeting create operation. Use include for calendarIssue.
    *
    * Operation `meetings.availability.days.list` (query, beta, contract v2).
    * Cursor-paginated: `iterate("meetings.availability.days.list", input)` walks every page.
@@ -6761,9 +6489,6 @@ export interface MeetingsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: The availability rule is the owner default, the only template, or used by a
    *   published meeting type. Recovery: `meetings.availabilityRules.update`.
    *
@@ -6791,10 +6516,11 @@ export interface MeetingsFlatMethods {
   /**
    * List meetings availability rules.
    *
-   * Returns one page of availability rules of the account with their timezone, weeklyWindows, and
-   * dateOverrides, optionally narrowed to one meetingTypeId or ownerUserId. Whether the caller may
-   * manage availability rules: meetings.capabilities.get. Use limit (1–100, default 25) and
-   * nextCursor to read subsequent pages. Read-only.
+   * Returns one page of availability rules of the account with their timezone and optional
+   * weeklyWindows and dateOverrides, optionally narrowed to one meetingTypeId or ownerUserId.
+   * Whether the caller may manage availability rules: meetings.capabilities.get. Use limit (1–100,
+   * default 25) and nextCursor to read subsequent pages. Read-only. Use include for dateOverrides or
+   * weeklyWindows.
    *
    * Operation `meetings.availabilityRules.list` (query, beta, contract v2).
    * Cursor-paginated: `iterate("meetings.availabilityRules.list", input)` walks every page.
@@ -6839,9 +6565,6 @@ export interface MeetingsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: Turning off the only default availability template or reusing an existing
    *   availability rule id. Recovery: `meetings.availabilityRules.list`.
    *
@@ -6954,8 +6677,6 @@ export interface MeetingsFlatMethods {
    * set, and its retries reuse that key.
    *
    * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `BOOKING_DOMAIN_INVALID`: One or more submitted booking domains are not bare fully qualified
    *   hostnames. Recovery: `meetings.bookingDomains.update`.
    * - `BOOKING_DOMAIN_LIMIT_REACHED`: More than the maximum allowed number of distinct booking domains
@@ -7090,10 +6811,6 @@ export interface MeetingsFlatMethods {
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
    * set, and its retries reuse that key.
    *
-   * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
-   *
    * @example Update a booking calendar
    * ```ts
    * await moreflow.meetingsCalendarsUpdate({
@@ -7130,9 +6847,6 @@ export interface MeetingsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: The meeting changed before cancellation could be saved. Recovery: `meetings.list`.
    *
    * @example Cancel because the client postponed the project
@@ -7209,7 +6923,7 @@ export interface MeetingsFlatMethods {
    * clients.lifecycle.blocks.delete) and a taken slot with CONFLICT reason slot_unavailable
    * (recovery meetings.availability.get).
    *
-   * Operation `meetings.create` (mutation, stable, contract v1).
+   * Operation `meetings.create` (mutation, stable, contract v2).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
    * set, and its retries reuse that key.
    * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -7219,9 +6933,6 @@ export interface MeetingsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CLIENT_BLOCKED`: The requested CRM client is blocked. Recovery: `clients.list`.
    * - `CALENDAR_CONNECTION_REQUIRED`: The account has no calendar to book the meeting into. Recovery:
    *   `meetings.calendars.health.get`.
@@ -7283,9 +6994,6 @@ export interface MeetingsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CLIENT_BLOCKED`: The client is blocked. Recovery: `clients.lifecycle.blocks.delete`.
    * - `PROVIDER_ERROR`: The calendar provider refused the event; nothing was stored. Recovery:
    *   `meetings.calendars.list`.
@@ -7330,9 +7038,6 @@ export interface MeetingsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CLIENT_BLOCKED`: The client is blocked. Recovery: `clients.lifecycle.blocks.delete`.
    * - `PROVIDER_ERROR`: The calendar provider refused the event update; the change is stored and the
    *   next change retries. Recovery: `meetings.calendars.list`.
@@ -7409,9 +7114,6 @@ export interface MeetingsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `MISSING_SCOPES`: The calendar connection lacks provider attendance-read scopes. Recovery:
    *   `operations.discovery.get`.
    * - `NO_MEETING_LINK`: The group session has no provider meeting link. Recovery:
@@ -7471,9 +7173,6 @@ export interface MeetingsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `PROVIDER_UNAVAILABLE`: Email delivery is not configured. Recovery: `operations.discovery.get`.
    * - `RECIPIENT_LIMIT_EXCEEDED`: The selected audience exceeds 500 recipients. Recovery:
    *   `operations.discovery.get`.
@@ -7517,9 +7216,6 @@ export interface MeetingsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `MEETING_TYPE_NOT_FOUND`: The webinar meeting type of the session does not exist or is not
    *   visible. Recovery: `operations.discovery.get`.
    *
@@ -7564,9 +7260,6 @@ export interface MeetingsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    *
    * @example Cancel a webinar because the speaker is ill
    * ```ts
@@ -7643,9 +7336,6 @@ export interface MeetingsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: A scheduled session already starts at or overlaps startsAt. Recovery:
    *   `operations.discovery.get`.
    * - `WEBINAR_LIMIT_EXCEEDED`: The requested capacity or session duration exceeds the account webinar
@@ -7689,9 +7379,6 @@ export interface MeetingsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: The session still holds active registrations; cancel it first. Recovery:
    *   `operations.discovery.get`.
    *
@@ -7892,16 +7579,17 @@ export interface MeetingsFlatMethods {
   /**
    * List meetings group sessions.
    *
-   * Returns the group sessions that start in [fromAt, toAt) (at most 92 days), optionally narrowed
-   * to one group meeting type. Each session reports capacity, booked seats (cancelled attendees
-   * excluded), seatsRemaining, attendedCount, noShowCount, its status, and meetingLink when the
-   * organiser event exists. canMove, canCancel and canDelete tell which whole-session actions the
-   * caller may take now (the same gates the mutations apply; a started or ended session cannot be
-   * moved or cancelled). Cancelled sessions are listed only while they still hold attendees.
-   * capabilities.canManage tells whether the caller may change scheduling settings.
-   * capabilities.canMarkAttendance tells whether the caller may mark attendance (any active member,
-   * matching meetings.attendance.update). Read-only; mark attendance per attendee with
-   * meetings.attendance.set.
+   * Returns a paginated list of group sessions that start in [fromAt, toAt) (at most 92 days),
+   * ordered by startsAt then id, optionally narrowed to one group meeting type. With finishedOnly,
+   * returns non-cancelled sessions ending by toAt in reverse order. Paginated with limit (1 to 100,
+   * default 100) and opaque cursor from nextCursor. Each session reports capacity, booked seats
+   * (cancelled attendees excluded), seatsRemaining, attendedCount, noShowCount, waitlist counts, its
+   * status, webinarDelivery, and meetingLink when the organiser event exists. canManage,
+   * canStartLiveRoom, canMove, canCancel and canDelete tell which host actions the caller may take
+   * now using the same active own/global meeting type gate as live join and mutations. Cancelled
+   * sessions are listed only while they still hold attendees. Read-only; mark attendance per
+   * attendee with meetings.attendance.update. Use include for description. Read one with
+   * meetings.groupSessions.get.
    *
    * Operation `meetings.groupSessions.list` (query, beta, contract v2).
    * Cursor-paginated: `iterate("meetings.groupSessions.list", input)` walks every page.
@@ -7937,14 +7625,14 @@ export interface MeetingsFlatMethods {
    * CONFLICT target_full when the attendees do not fit; CONFLICT pending_checkouts (retryable) while
    * a guest checkout still holds a seat at the current start (waitlist offers do not count);
    * VALIDATION_ERROR start_in_past; INVALID_STATE for a cancelled session. The organiser event moves
-   * to the new start (or is recreated there when the calendar cannot update events). Each moved
-   * attendee gets one reschedule e-mail with an updated .ics. Notifications after the move are
-   * logged on failure and never undo it. The waitlist follows the session to its new start. The
-   * result lists movedAttendeeIds and organiserEventMoved. Attendees already at the new start are
-   * not moved again. Calling the operation again at the current start of the session re-sends the
-   * reschedule e-mail to the attendees the earlier move left there and lists them in
-   * movedAttendeeIds; the e-mail key is stable per attendee and update, so each attendee gets it
-   * once. Requires scheduling management rights.
+   * to the new start (or is recreated there when the calendar cannot update events). The operation
+   * attempts a reschedule e-mail with an updated .ics for each moved attendee. Notifications after
+   * the move are logged on failure and never undo it. The waitlist follows the session to its new
+   * start. The result lists movedAttendeeIds, calendarOutcome (synced, not_applicable, or failed),
+   * and notificationFailures. Attendees already at the new start are not moved again. Calling the
+   * operation again at the current start of the session re-sends the reschedule e-mail to the
+   * attendees the earlier move left there and lists them in movedAttendeeIds; the e-mail key is
+   * stable per attendee and update, to avoid duplicate sends. Requires scheduling management rights.
    *
    * Operation `meetings.groupSessions.moves.create` (mutation, beta, contract v2).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
@@ -7956,9 +7644,6 @@ export interface MeetingsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: The target time is occupied, lacks capacity, or active checkouts hold seats.
    *   Recovery: `operations.discovery.get`.
    *
@@ -7999,9 +7684,6 @@ export interface MeetingsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: The requested capacity is below the number of already booked seats. Recovery:
    *   `operations.discovery.get`.
    * - `WEBINAR_LIMIT_EXCEEDED`: The requested capacity exceeds the account webinar room-size limit.
@@ -8046,9 +7728,6 @@ export interface MeetingsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: The guest e-mail already holds an active place on this waitlist. Recovery:
    *   `operations.discovery.get`.
    *
@@ -8100,9 +7779,6 @@ export interface MeetingsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    *
    * @example Remove a waiting guest and tell them
    * ```ts
@@ -8182,9 +7858,6 @@ export interface MeetingsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    *
    * @example Move a guest to the front of the queue
    * ```ts
@@ -8225,9 +7898,6 @@ export interface MeetingsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: The session has no free seat to offer. Recovery: `operations.discovery.get`.
    *
    * @example Offer a seat to a waiting guest of a paid webinar
@@ -8252,7 +7922,7 @@ export interface MeetingsFlatMethods {
    * by startsStartAt (inclusive) and startsEndAt (exclusive) on the start time (add endsStartAt for
    * meetings overlapping a calendar window), one status (or excludeStatus), clientId, hostUserId
    * (calendar owner), calendarId, or meetingTypeId; order with orderBy startsAt asc or startsAt desc
-   * and page with cursor.
+   * and page with cursor. Use include for notes or meetingLink. Read one with meetings.get.
    *
    * Operation `meetings.list` (query, stable, contract v1).
    * Cursor-paginated: `iterate("meetings.list", input)` walks every page.
@@ -8316,10 +7986,6 @@ export interface MeetingsFlatMethods {
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
    * set, and its retries reuse that key.
    *
-   * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
-   *
    * @example Let Flow join my meetings
    * ```ts
    * await moreflow.meetingsMemberSettingsUpdate({
@@ -8368,9 +8034,6 @@ export interface MeetingsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `MEETING_NOT_A_ROOM`: The meeting does not take place in a moreflow room. Recovery:
    *   `meetings.list`.
    * - `PROVIDER_ERROR`: The participant change is saved, but the connected calendar refused the event
@@ -8416,9 +8079,6 @@ export interface MeetingsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `MEETING_NOT_A_ROOM`: The meeting does not take place in a moreflow room. Recovery:
    *   `meetings.list`.
    * - `LAST_HOST`: The participant is the only host of the meeting. Recovery:
@@ -8495,9 +8155,6 @@ export interface MeetingsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `MEETING_NOT_A_ROOM`: The meeting does not take place in a moreflow room. Recovery:
    *   `meetings.list`.
    *
@@ -8535,9 +8192,6 @@ export interface MeetingsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `MEETING_NOT_A_ROOM`: The meeting does not take place in a moreflow room. Recovery:
    *   `meetings.list`.
    * - `LAST_HOST`: The change would leave the meeting without a host. Recovery:
@@ -8575,9 +8229,6 @@ export interface MeetingsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: The booking is already cancelled or can no longer be cancelled, or the meeting type
    *   guest change cutoff has passed (reason guest_manage_cutoff_passed: contact the host). Recovery:
    *   `meetings.public.bookings.get`.
@@ -8600,12 +8251,14 @@ export interface MeetingsFlatMethods {
   /**
    * Complete meetings public booking.
    *
-   * Anonymous. After booking checkout payment succeeded, books the held slot from the recorded
-   * payment and reservation; the guest details come from the hold, never from this call. Requires an
-   * Idempotency-Key; repeated calls return the same booking. PAID_BOOKING_PAYMENT_PENDING means the
-   * provider has not confirmed the payment yet: retry.
+   * With a Bearer token, omit accountId from the body. The credentials supply the account and
+   * sending accountId causes VALIDATION_ERROR. Anonymous browser SDK calls without a Bearer token
+   * must include accountId in the body. After booking checkout payment succeeded, books the held
+   * slot from the recorded payment and reservation; the guest details come from the hold, never from
+   * this call. Requires an Idempotency-Key; repeated calls return the same booking.
+   * PAID_BOOKING_PAYMENT_PENDING means the provider has not confirmed the payment yet: retry.
    *
-   * Operation `meetings.public.bookings.complete` (mutation, beta, contract v2).
+   * Operation `meetings.public.bookings.complete` (mutation, beta, contract v3).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
    * set, and its retries reuse that key.
    * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -8615,9 +8268,6 @@ export interface MeetingsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `PAID_BOOKING_PAYMENT_PENDING`: The payment is not recorded as succeeded yet. Retry after the
    *   provider confirmed it. Recovery: `meetings.public.bookings.complete`.
    * - `RESERVATION_UNAVAILABLE`: The paid hold is gone; the payment is refunded or reconciled by the
@@ -8641,13 +8291,15 @@ export interface MeetingsFlatMethods {
   /**
    * Create meetings public booking.
    *
-   * Anonymous. Books a slot of a free public meeting type, ideally after holding it with
-   * meetings.public.reservations.create (pass its reservationId). Requires an Idempotency-Key: a
-   * retry with the same key returns the same booking. Sends the confirmation email. Paid meeting
-   * types require completing payment checkout first before booking with
+   * With a Bearer token, omit accountId from the body. The credentials supply the account and
+   * sending accountId causes VALIDATION_ERROR. Anonymous browser SDK calls without a Bearer token
+   * must include accountId in the body. Books a slot of a free public meeting type, ideally after
+   * holding it with meetings.public.reservations.create (pass its reservationId). Requires an
+   * Idempotency-Key: a retry with the same key returns the same booking. Sends the confirmation
+   * email. Paid meeting types require completing payment checkout first before booking with
    * meetings.public.bookings.complete.
    *
-   * Operation `meetings.public.bookings.create` (mutation, beta, contract v3).
+   * Operation `meetings.public.bookings.create` (mutation, beta, contract v5).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
    * set, and its retries reuse that key.
    * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -8657,9 +8309,6 @@ export interface MeetingsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: The slot is no longer available. Pick another slot. Recovery:
    *   `meetings.public.slots.list`.
    * - `SLOT_BOOKED`: Another booking took the slot. Pick another slot. Recovery:
@@ -8706,8 +8355,8 @@ export interface MeetingsFlatMethods {
    * Anonymous. The token from the confirmation email is the capability. canReschedule and canCancel
    * say whether meetings.public.bookings.reschedule and .cancel are allowed in the booking’s state;
    * inside the meeting type’s guestManageCutoffMinutes before the start both are false and
-   * blockedByCutoff is true, and the guest contacts the host. NOT_FOUND for an unknown or expired
-   * token.
+   * blockedByCutoff is true, and the guest contacts hostName at contactEmail. bookingPath books
+   * another meeting after a past or cancelled one. NOT_FOUND for an unknown or expired token.
    *
    * Operation `meetings.public.bookings.get` (query, beta, contract v1).
    *
@@ -8741,9 +8390,6 @@ export interface MeetingsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: The new time is no longer free, the booking can no longer be rescheduled, or the
    *   meeting type guest change cutoff has passed (reason guest_manage_cutoff_passed: contact the
    *   host). Recovery: `meetings.public.bookings.get`.
@@ -8778,8 +8424,6 @@ export interface MeetingsFlatMethods {
    * set, and its retries reuse that key.
    *
    * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: The reservation was booked or paid and can no longer be released. Recovery:
    *   `meetings.public.reservations.get`.
    *
@@ -8800,20 +8444,20 @@ export interface MeetingsFlatMethods {
   /**
    * Create meetings public reservation.
    *
-   * Anonymous. Holds the slot until expiresAt so the visitor can finish the booking or pay. Requires
-   * an Idempotency-Key per hold: a retry with the same key returns the same hold. The returned id is
-   * the visitor’s bearer capability for meetings.public.reservations.get and .cancel. Refused:
-   * NOT_FOUND (not publicly bookable), CONFLICT (slot taken, not an offered slot of the meeting
-   * type, or guest refused), VALIDATION_ERROR (end before start), SESSION_FULL,
+   * With a Bearer token, omit accountId from the body. The credentials supply the account and
+   * sending accountId causes VALIDATION_ERROR. Anonymous browser SDK calls without a Bearer token
+   * must include accountId in the body. Holds the slot until expiresAt so the visitor can finish the
+   * booking or pay. Requires an Idempotency-Key per hold: a retry with the same key returns the same
+   * hold. The returned id is the visitor’s bearer capability for meetings.public.reservations.get
+   * and .cancel. Refused: NOT_FOUND (not publicly bookable), CONFLICT (slot taken, not an offered
+   * slot of the meeting type, or guest refused), VALIDATION_ERROR (end before start), SESSION_FULL,
    * GROUP_HOLD_LIMIT_REACHED, ORIGIN_NOT_ALLOWED.
    *
-   * Operation `meetings.public.reservations.create` (mutation, beta, contract v3).
+   * Operation `meetings.public.reservations.create` (mutation, beta, contract v5).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
    * set, and its retries reuse that key.
    *
    * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: The slot is taken, outside the availability, or not the meeting type duration. Pick
    *   another slot. Recovery: `meetings.public.slots.list`.
    * - `SESSION_FULL`: Every seat of the group session is taken. Recovery:
@@ -8823,9 +8467,9 @@ export interface MeetingsFlatMethods {
    * - `ORIGIN_NOT_ALLOWED`: A group or webinar registration came from a website outside the account
    *   booking domains. Recovery: `operations.discovery.get`.
    * - `PROVIDER_UNAVAILABLE`: The host calendar could not be reached to verify the slot (retry in a
-   *   moment or pick another slot), or the meeting type is paid and the account has no connected
-   *   payment provider (the guest contacts the host). Nothing is held. Recovery:
-   *   `meetings.public.slots.list`.
+   *   moment or pick another slot), or the meeting type cannot take payments: no connected payment
+   *   provider, or products in different currencies (the guest contacts the host). Nothing is held.
+   *   Recovery: `meetings.public.slots.list`.
    * - `PROVIDER_ERROR`: The host calendar provider refused the availability check; nothing is held.
    *   Retry in a moment or pick another slot. Recovery: `meetings.public.slots.list`.
    * - `PROVIDER_AUTH_ERROR`: The host calendar connection has expired, so the slot cannot be verified;
@@ -9040,7 +8684,8 @@ export interface MeetingsFlatMethods {
    * List meetings public types.
    *
    * Anonymous. Lists the active, publicly visible meeting types of the account with this public
-   * slug, with their checkout products. An unknown slug lists none.
+   * slug, with optional checkout products. An unknown slug lists none. Use include for products or
+   * hosts. Read one with meetings.public.types.get.
    *
    * Operation `meetings.public.types.list` (query, beta, contract v1).
    * Cursor-paginated: `iterate("meetings.public.types.list", input)` walks every page.
@@ -9068,8 +8713,11 @@ export interface MeetingsFlatMethods {
    * Reschedule meeting.
    *
    * Updates startsAt and endsAt (ISO 8601) of an existing meeting, re-syncs the provider calendar
-   * event, and re-sends the updated invitation to the guest. Because guests are contacted, it always
-   * requires confirmation; rescheduling back to the previous slot is the compensation, but
+   * event, and re-sends the updated invitation to the guest. A one-to-one meeting gets exactly the
+   * length sent, so to keep its current length set endsAt to the new startsAt plus the time between
+   * its current startsAt and endsAt; the duration of its meeting type may have changed since the
+   * booking. A webinar seat takes the end of the session it joins. Because guests are contacted, it
+   * always requires confirmation; rescheduling back to the previous slot is the compensation, but
    * notifications already sent cannot be recalled.
    *
    * Operation `meetings.reschedule` (mutation, stable, contract v1).
@@ -9082,9 +8730,6 @@ export interface MeetingsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: The meeting changed concurrently or the requested slot is occupied. Recovery:
    *   `meetings.availability.get`.
    * - `SESSION_FULL`: The requested group session has no free seats. Recovery:
@@ -9138,9 +8783,6 @@ export interface MeetingsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `MEETING_NOT_A_ROOM`: The meeting does not take place in a moreflow room. Recovery:
    *   `meetings.list`.
    * - `LIVE_ROOM_AGENT_NOT_CONFIGURED`: The live room provider, the live_room_agent worker or the Flow
@@ -9148,7 +8790,6 @@ export interface MeetingsFlatMethods {
    * - `LIVE_ROOM_AGENT_DISABLED`: The meeting's Flow setting is off. Recovery:
    *   `meetings.rooms.agent.mode.update`.
    * - `FLOW_AI_OWNER_RISK_CONSENT_REQUIRED`: The account owner has not accepted the Flow AI consent.
-   *   Recovery: `operations.discovery.get`.
    * - `ROOM_NOT_OPEN`: The room window has not opened yet. Recovery: `operations.discovery.get`.
    * - `ROOM_CLOSED`: The room window closed or the room ended. Recovery: `operations.discovery.get`.
    * - `LIVE_ROOM_NOT_CONFIGURED`: Live rooms are not configured in this environment, so the room
@@ -9191,8 +8832,6 @@ export interface MeetingsFlatMethods {
    * set, and its retries reuse that key.
    *
    * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `MEETING_NOT_A_ROOM`: The meeting does not take place in a moreflow room. Recovery:
    *   `meetings.list`.
    *
@@ -9253,8 +8892,6 @@ export interface MeetingsFlatMethods {
    * set, and its retries reuse that key.
    *
    * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `MEETING_NOT_A_ROOM`: The meeting does not take place in a moreflow room. Recovery:
    *   `meetings.list`.
    *
@@ -9299,9 +8936,6 @@ export interface MeetingsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CLIENT_BLOCKED`: The client is blocked. Recovery: `clients.lifecycle.blocks.delete`.
    * - `PROVIDER_ERROR`: The provider calendar refused the event; nothing was stored. Recovery:
    *   `meetings.calendars.list`.
@@ -9362,7 +8996,7 @@ export interface MeetingsFlatMethods {
    * Host only. Returns active and the current recording, or null when none runs. Participants learn
    * the state from the join answer (recording.active, recording.startedAt), not from this operation.
    *
-   * Operation `meetings.rooms.recording.get` (query, beta, contract v2).
+   * Operation `meetings.rooms.recording.get` (query, beta, contract v3).
    *
    * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
    * - `LIVE_ROOM_NOT_CONFIGURED`: Recording storage is not configured in this environment. Recovery:
@@ -9441,9 +9075,6 @@ export interface MeetingsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `MEETING_NOT_A_ROOM`: The meeting does not take place in a moreflow room. Recovery:
    *   `meetings.list`.
    * - `LIVE_ROOM_NOT_CONFIGURED`: Live rooms are not configured in this environment. Recovery:
@@ -9475,6 +9106,159 @@ export interface MeetingsFlatMethods {
     input: MeetingsContractMap["meetings.rooms.stop"]['input'],
     options?: RequestOptions
   ): Promise<MeetingsContractMap["meetings.rooms.stop"]['output']>;
+
+  /**
+   * Accept meetings rooms suggestion.
+   *
+   * Book a follow-up meeting or assign a client promise to the signed-in host.
+   *
+   * Operation `meetings.rooms.suggestions.accept` (mutation, beta, contract v1).
+   * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+   * set, and its retries reuse that key.
+   * Set `confirm: true` only after explicit user confirmation when a prior call returned
+   * `CONFIRMATION_REQUIRED`.
+   *
+   * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+   * - `MEETING_NOT_A_ROOM`: The meeting is not a one-to-one room. Recovery:
+   *   `operations.discovery.get`.
+   * - `LIVE_ROOM_NOT_CONFIGURED`: Room suggestions are unavailable. Recovery:
+   *   `operations.discovery.get`.
+   * - `CLIENT_BLOCKED`: The requested CRM client is blocked. Recovery: `clients.list`.
+   * - `CALENDAR_CONNECTION_REQUIRED`: The account has no calendar to book the meeting into. Recovery:
+   *   `meetings.calendars.health.get`.
+   * - `SESSION_FULL`: No seat remains at the requested group session start. Recovery:
+   *   `meetings.availability.get`.
+   * - `CONFLICT`: A concurrent booking claimed the requested slot. Recovery:
+   *   `meetings.availability.get`.
+   * - `PROVIDER_UNAVAILABLE`: Connected calendar availability cannot be verified. Recovery:
+   *   `meetings.availability.get`.
+   * - `PROVIDER_ERROR`: The calendar provider refused event creation. Recovery:
+   *   `meetings.calendars.list`.
+   * - `PROVIDER_AUTH_ERROR`: The connected calendar credential is missing, expired or cannot be
+   *   refreshed. Recovery: `meetings.calendars.list`.
+   * - `RECIPIENT_NOT_ON_CLIENT`: The selected confirmation address is not a saved contact point of
+   *   this client. Recovery: `clients.contactPoints.create`.
+   * - `RECIPIENT_WRONG_KIND`: The selected contact point does not support the chosen confirmation
+   *   channel. Recovery: `clients.contactPoints.create`.
+   *
+   * @example Book the selected meeting type
+   * ```ts
+   * await moreflow.meetingsRoomsSuggestionsAccept({
+   *   meetingId: "d2e4f6a8-0b1c-4d3e-8f5a-6b7c8d9e0f1a",
+   *   suggestionId: "16334b9b-a4c3-4baa-bcf5-e56128bf0b53",
+   *   meetingTypeId: "aa21059a-c617-4dd2-ad09-21d2844cbc30",
+   *   slotStartsAt: "2027-01-06T09:00:00.000Z"
+   * });
+   * ```
+   *
+   * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+   */
+  meetingsRoomsSuggestionsAccept(
+    input: MeetingsContractMap["meetings.rooms.suggestions.accept"]['input'],
+    options?: RequestOptions
+  ): Promise<MeetingsContractMap["meetings.rooms.suggestions.accept"]['output']>;
+
+  /**
+   * Check meetings rooms suggestions availability.
+   *
+   * Recheck a proposed appointment and find up to two nearest free starts.
+   *
+   * Operation `meetings.rooms.suggestions.availability.check` (query, beta, contract v1).
+   *
+   * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+   * - `MEETING_NOT_A_ROOM`: The meeting is not a one-to-one room. Recovery:
+   *   `operations.discovery.get`.
+   * - `LIVE_ROOM_NOT_CONFIGURED`: Room suggestions are unavailable. Recovery:
+   *   `operations.discovery.get`.
+   * - `CONFLICT`: More than one connected credential matches the calendar (reason
+   *   calendar_credentials_ambiguous); reconnect the intended calendar account. Recovery:
+   *   `meetings.calendars.list`.
+   * - `PROVIDER_AUTH_ERROR`: The connected calendar credential is missing, expired or cannot be
+   *   refreshed. Recovery: `meetings.calendars.list`.
+   * - `PROVIDER_ERROR`: The calendar provider refused the busy-time request. Recovery:
+   *   `meetings.calendars.list`.
+   * - `PROVIDER_UNAVAILABLE`: The calendar provider did not answer; busy times cannot be verified.
+   *   Retry later. Recovery: `meetings.availability.get`.
+   *
+   * @example Check the proposed start
+   * ```ts
+   * await moreflow.meetingsRoomsSuggestionsAvailabilityCheck({
+   *   meetingId: "d2e4f6a8-0b1c-4d3e-8f5a-6b7c8d9e0f1a",
+   *   meetingTypeId: "aa21059a-c617-4dd2-ad09-21d2844cbc30",
+   *   slotStartsAt: "2027-01-06T09:00:00.000Z"
+   * });
+   * ```
+   *
+   * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+   */
+  meetingsRoomsSuggestionsAvailabilityCheck(
+    input: MeetingsContractMap["meetings.rooms.suggestions.availability.check"]['input'],
+    options?: RequestOptions
+  ): Promise<MeetingsContractMap["meetings.rooms.suggestions.availability.check"]['output']>;
+
+  /**
+   * Dismiss meetings rooms suggestion.
+   *
+   * Dismiss a pending suggestion for this room.
+   *
+   * Operation `meetings.rooms.suggestions.dismiss` (mutation, beta, contract v1).
+   * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+   * set, and its retries reuse that key.
+   * Set `confirm: true` only after explicit user confirmation when a prior call returned
+   * `CONFIRMATION_REQUIRED`.
+   *
+   * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+   * - `MEETING_NOT_A_ROOM`: The meeting is not a one-to-one room. Recovery:
+   *   `operations.discovery.get`.
+   * - `LIVE_ROOM_NOT_CONFIGURED`: Room suggestions are unavailable. Recovery:
+   *   `operations.discovery.get`.
+   * - `CONFLICT`: The card was already resolved or the selected slot is unavailable. Recovery:
+   *   `operations.discovery.get`.
+   *
+   * @example Dismiss the proposal
+   * ```ts
+   * await moreflow.meetingsRoomsSuggestionsDismiss({
+   *   meetingId: "d2e4f6a8-0b1c-4d3e-8f5a-6b7c8d9e0f1a",
+   *   suggestionId: "16334b9b-a4c3-4baa-bcf5-e56128bf0b53"
+   * });
+   * ```
+   *
+   * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+   */
+  meetingsRoomsSuggestionsDismiss(
+    input: MeetingsContractMap["meetings.rooms.suggestions.dismiss"]['input'],
+    options?: RequestOptions
+  ): Promise<MeetingsContractMap["meetings.rooms.suggestions.dismiss"]['output']>;
+
+  /**
+   * List meetings rooms suggestions.
+   *
+   * List room suggestions followed by selectable one-to-one types (kind meeting_type).
+   *
+   * Operation `meetings.rooms.suggestions.list` (query, beta, contract v1).
+   * Cursor-paginated: `iterate("meetings.rooms.suggestions.list", input)` walks every page.
+   *
+   * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+   * - `MEETING_NOT_A_ROOM`: The meeting is not a one-to-one room. Recovery:
+   *   `operations.discovery.get`.
+   * - `LIVE_ROOM_NOT_CONFIGURED`: Room suggestions are unavailable. Recovery:
+   *   `operations.discovery.get`.
+   * - `INVALID_CURSOR`: The cursor is malformed, expired, or was issued for a different query.
+   *   Recovery: `meetings.rooms.suggestions.list`.
+   *
+   * @example Review room suggestions
+   * ```ts
+   * await moreflow.meetingsRoomsSuggestionsList({
+   *   meetingId: "d2e4f6a8-0b1c-4d3e-8f5a-6b7c8d9e0f1a"
+   * });
+   * ```
+   *
+   * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+   */
+  meetingsRoomsSuggestionsList(
+    input: MeetingsContractMap["meetings.rooms.suggestions.list"]['input'],
+    options?: RequestOptions
+  ): Promise<MeetingsContractMap["meetings.rooms.suggestions.list"]['output']>;
 
   /**
    * List meetings rooms transcript.
@@ -9559,9 +9343,6 @@ export interface MeetingsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `MEETING_OUTCOME_TRANSITION_REJECTED`: The meeting is too far in the future or its current
    *   status does not accept this outcome. Recovery: `meetings.get`.
    *
@@ -9600,9 +9381,6 @@ export interface MeetingsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `MEETING_TYPE_NOT_FOUND`: The meeting type does not exist or is not visible to the caller.
    *   Recovery: `meetings.types.list`.
    * - `MEETING_TYPE_LAST_TYPE`: The meeting type is the caller's only remaining visible meeting type.
@@ -9650,9 +9428,6 @@ export interface MeetingsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `MEETING_TYPE_NOT_FOUND`: The meeting type does not exist in this account, is archived, or is
    *   not visible to the caller. Recovery: `meetings.types.list`.
    *
@@ -9722,14 +9497,13 @@ export interface MeetingsFlatMethods {
    * calendar ids checked for conflicts, and idToWrite is the provider calendar id that receives new
    * bookings. Changing calendarId without idsToCheck or idToWrite resets them, because provider ids
    * belong to one connection. The effective calendar must support the stored location: Google Meet
-   * needs Google, Teams needs Outlook, and Fahrplan needs its connected integration. Incompatible
-   * changes are refused without clearing any stored settings (MEETING_TYPE_LOCATION_INCOMPATIBLE;
-   * update host location settings in the moreflow web app). hostCalendars sets the calendar sync of
-   * round-robin pool hosts by userId (VALIDATION_ERROR host_not_in_pool for a user outside the pool;
-   * NOT_FOUND unless the calendar is the host's own; INVALID_STATE when a published pool would stop
-   * being bookable); for round robin every active host's calendar must support the location.
-   * Requires scheduling management rights. Returns the stored meeting type; a repeated idempotency
-   * key returns the first result.
+   * needs Google and Teams needs Outlook. Incompatible changes are refused without clearing any
+   * stored settings (MEETING_TYPE_LOCATION_INCOMPATIBLE; update host location settings in the
+   * moreflow web app). hostCalendars sets the calendar sync of round-robin pool hosts by userId
+   * (VALIDATION_ERROR host_not_in_pool for a user outside the pool; NOT_FOUND unless the calendar is
+   * the host's own; INVALID_STATE when a published pool would stop being bookable); for round robin
+   * every active host's calendar must support the location. Requires scheduling management rights.
+   * Returns the stored meeting type; a repeated idempotency key returns the first result.
    *
    * Operation `meetings.types.calendarSync.update` (mutation, stable, contract v1).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
@@ -9741,9 +9515,6 @@ export interface MeetingsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `MEETING_TYPE_NOT_FOUND`: The meeting type does not exist in this account, is archived, or is
    *   not visible to the caller. Recovery: `meetings.types.list`.
    * - `CALENDAR_NOT_FOUND`: calendarId is not a calendar connected in this account. Recovery:
@@ -9790,9 +9561,6 @@ export interface MeetingsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `MEETING_TYPE_NOT_FOUND`: The meeting type does not exist in this account, is archived, or is
    *   not visible to the caller. Recovery: `meetings.types.list`.
    *
@@ -9851,9 +9619,6 @@ export interface MeetingsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `MEETING_TYPE_SLUG_TAKEN`: Another meeting type of the account already uses the requested slug;
    *   details carry a free suggestion. Recovery: `meetings.types.create`.
    * - `MEETING_TYPE_SLUG_INVALID`: The requested slug is not 3 to 50 lowercase letters, digits, and
@@ -9925,9 +9690,6 @@ export interface MeetingsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `MEETING_TYPE_NOT_FOUND`: The meeting type does not exist in this account, is archived, or is
    *   not visible to the caller. Recovery: `meetings.types.list`.
    * - `MEETING_TYPE_SLUG_TAKEN`: Another meeting type of the account already uses the requested slug;
@@ -9979,9 +9741,6 @@ export interface MeetingsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `MEETING_TYPE_NOT_FOUND`: The meeting type does not exist or is not visible to the caller.
    *   Recovery: `meetings.types.list`.
    *
@@ -10011,8 +9770,8 @@ export interface MeetingsFlatMethods {
    * Get meetings type.
    *
    * Returns one meeting type of the account (title, slug, duration, timezone, location, status,
-   * visibility, schedule, and webinar settings). Fails with MEETING_TYPE_NOT_FOUND when missing,
-   * archived, or not visible to the caller. Read-only.
+   * visibility, schedule, webinar settings, and canManage). Fails with MEETING_TYPE_NOT_FOUND when
+   * missing, archived (unless includeArchived is true), or not visible to the caller. Read-only.
    *
    * Operation `meetings.types.get` (query, beta, contract v2).
    *
@@ -10040,16 +9799,15 @@ export interface MeetingsFlatMethods {
    * Updates only the host and location of one meeting type; omitted fields keep their stored values
    * and null removes them. assignedUserId must be an active member of the account
    * (ASSIGNED_USER_NOT_MEMBER points to users.memberships.list). location is physical, phone,
-   * google_meet, microsoft_teams, fahrplan, custom_link, or moreflow_room; locationAddress holds the
-   * physical address and locationUrl the video call link of custom_link (any provider such as Zoom;
-   * every booking joins it). moreflow_room needs no provider or link: every booking joins a moreflow
-   * video room whose guest link is sent with the confirmation. custom_link without a stored or sent
+   * google_meet, microsoft_teams, custom_link, or moreflow_room; locationAddress holds the physical
+   * address and locationUrl the video call link of custom_link (any provider such as Zoom; every
+   * booking joins it). moreflow_room needs no provider or link: every booking joins a moreflow video
+   * room whose guest link is sent with the confirmation. custom_link without a stored or sent
    * locationUrl fails with MEETING_TYPE_LOCATION_URL_REQUIRED. Google Meet requires the selected
-   * calendar to be Google, Teams requires Outlook, and Fahrplan requires a connected integration.
-   * The effective stored and requested settings are checked before writing
-   * (MEETING_TYPE_LOCATION_INCOMPATIBLE points to calendar sync or a different location).
-   * flowAssistant sets whether Flow, the AI assistant, takes part in the moreflow rooms of this
-   * type's meetings: off (the default), host_adds (a host adds Flow with
+   * calendar to be Google and Teams requires Outlook. The effective stored and requested settings
+   * are checked before writing (MEETING_TYPE_LOCATION_INCOMPATIBLE points to calendar sync or a
+   * different location). flowAssistant sets whether Flow, the AI assistant, takes part in the
+   * moreflow rooms of this type's meetings: off (the default), host_adds (a host adds Flow with
    * meetings.rooms.agent.create) or auto_join (Flow joins on the first member entry); a meeting can
    * override it with meetings.rooms.agent.mode.update. hostAssignmentMode round_robin assigns each
    * booking to the next available active member of hosts (each an active account member, at most
@@ -10060,7 +9818,7 @@ export interface MeetingsFlatMethods {
    * keep at least one active host with a calendar and an availability (INVALID_STATE with the
    * missing requirements). Requires scheduling management rights. Returns the stored meeting type.
    *
-   * Operation `meetings.types.hostLocation.update` (mutation, beta, contract v1).
+   * Operation `meetings.types.hostLocation.update` (mutation, beta, contract v3).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
    * set, and its retries reuse that key.
    * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -10070,9 +9828,6 @@ export interface MeetingsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `MEETING_TYPE_NOT_FOUND`: The meeting type does not exist in this account, is archived, or is
    *   not visible to the caller. Recovery: `meetings.types.list`.
    * - `ASSIGNED_USER_NOT_MEMBER`: assignedUserId, or a userId in hosts, is not an active member of
@@ -10123,9 +9878,6 @@ export interface MeetingsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `MEETING_TYPE_NOT_FOUND`: The meeting type does not exist in this account, is archived, or is
    *   not visible to the caller. Recovery: `meetings.types.list`.
    *
@@ -10149,9 +9901,13 @@ export interface MeetingsFlatMethods {
    * List meetings types.
    *
    * Returns one page of meeting types of the account (title, slug, duration, timezone, location,
-   * status, visibility), optionally restricted to a single ownerUserId. Whether the caller may
-   * create, change, or archive meeting types: meetings.capabilities.get. Use limit (1–100, default
-   * 25) and nextCursor to read subsequent pages. Read-only.
+   * status, visibility), optionally restricted to a single ownerUserId or to non-archived webinar
+   * types (webinarsOnly: true, newest first). Heavy fields are opt-in through include (description,
+   * confirmationEmailSubject, confirmationEmailBody, customBookingCheckboxes, webinarOffers, hosts,
+   * locationAddress, productIds, metadata, currencyMismatch); without them those fields return null
+   * or [], and currencyMismatch is absent. Read one complete meeting type with meetings.types.get.
+   * Whether the caller may create, change, or archive meeting types: meetings.capabilities.get. Use
+   * limit (1–100, default 25) and nextCursor to read subsequent pages. Read-only.
    *
    * Operation `meetings.types.list` (query, stable, contract v1).
    * Cursor-paginated: `iterate("meetings.types.list", input)` walks every page.
@@ -10189,9 +9945,6 @@ export interface MeetingsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `MEETING_TYPE_NOT_FOUND`: The meeting type does not exist in this account, is archived, or is
    *   not visible to the caller. Recovery: `meetings.types.list`.
    *
@@ -10240,9 +9993,6 @@ export interface MeetingsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `MEETING_TYPE_NOT_FOUND`: The meeting type does not exist in this account, is archived, or is
    *   not visible to the caller. Recovery: `meetings.types.list`.
    * - `MEETING_TYPE_NOT_READY`: A publish requirement is missing; details.missing lists each one with
@@ -10314,9 +10064,6 @@ export interface MeetingsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `MEETING_TYPE_NOT_FOUND`: The meeting type does not exist in this account, is archived, or is
    *   not visible to the caller. Recovery: `meetings.types.list`.
    * - `AVAILABILITY_NOT_FOUND`: calendarAvailabilityId is not an availability of the account.
@@ -10378,9 +10125,6 @@ export interface MeetingsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `MEETING_TYPE_NOT_FOUND`: The meeting type does not exist in this account, is archived, or is
    *   not visible to the caller. Recovery: `meetings.types.list`.
    * - `PROVIDER_NOT_CONFIGURED`: Email delivery is not configured in this environment. Recovery:
@@ -10430,9 +10174,6 @@ export interface MeetingsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `MEETING_TYPE_NOT_FOUND`: The meeting type does not exist or is not visible to the caller.
    *   Recovery: `meetings.types.list`.
    *
@@ -10475,9 +10216,6 @@ export interface MeetingsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `MEETING_TYPE_NOT_FOUND`: The meeting type does not exist in this account, is archived, or is
    *   not visible to the caller. Recovery: `meetings.types.list`.
    *
@@ -10512,9 +10250,6 @@ export interface MeetingsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `MEETING_TYPE_NOT_FOUND`: The meeting type does not exist in this account, is archived, or is
    *   not visible to the caller. Recovery: `meetings.types.list`.
    *
@@ -10557,9 +10292,6 @@ export interface MeetingsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `MEETING_TYPE_NOT_FOUND`: The meeting type does not exist in this account, is archived, or is
    *   not visible to the caller. Recovery: `meetings.types.list`.
    * - `WAITLIST_HAS_ENTRIES`: Guests are waiting at an upcoming session; pass existingWaitlist keep or
@@ -10622,9 +10354,6 @@ export interface MeetingsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `MEETING_TYPE_NOT_FOUND`: The meeting type does not exist in this account, is archived, or is
    *   not visible to the caller. Recovery: `meetings.types.list`.
    * - `WEBINAR_VIDEO_REQUIRED`: A published premiere requires webinarVideoId. Recovery:
@@ -10723,7 +10452,7 @@ export interface MeetingsFlatMethods {
    * Archive meetings webinar funnel.
    *
    * Requires scheduling management rights. Closes the public page for new registrations and playback
-   * while keeping registrations and analytics readable; reopen with
+   * while keeping registrations and analytics readable; restore to a private draft with
    * meetings.webinarFunnels.unarchive. Archiving an archived funnel changes nothing and returns it.
    *
    * Operation `meetings.webinarFunnels.archive` (mutation, beta, contract v2).
@@ -10736,9 +10465,6 @@ export interface MeetingsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `WEBINAR_FUNNELS_NOT_CONFIGURED`: This deployment has no webinar funnel store. Recovery:
    *   `meetings.webinarFunnels.list`.
    *
@@ -10782,9 +10508,6 @@ export interface MeetingsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `WEBINAR_FUNNELS_NOT_CONFIGURED`: This deployment has no webinar funnel store. Recovery:
    *   `meetings.webinarFunnels.list`.
    * - `HOSTED_VIDEO_NOT_READY`: The video is deleted, still processing, errored, or not hosted as
@@ -10876,8 +10599,9 @@ export interface MeetingsFlatMethods {
    *
    * Read-only; any active member. Filters: meetingTypeId, groupSessionId (its replay funnel), mode,
    * status (stored status; readiness.effectiveStatus shows expiry). Oldest first; limit 1 to 100
-   * (default 25), pass nextCursor as cursor. Each item has its public URL, readiness,
-   * registrationCount and canManage.
+   * (default 25), pass nextCursor as cursor. Each item has an optional public URL, readiness,
+   * registrationCount and canManage. Use include for publicUrl or ctas. Read one with
+   * meetings.webinarFunnels.get.
    *
    * Operation `meetings.webinarFunnels.list` (query, beta, contract v2).
    * Cursor-paginated: `iterate("meetings.webinarFunnels.list", input)` walks every page.
@@ -10907,7 +10631,8 @@ export interface MeetingsFlatMethods {
    *
    * Read-only; requires scheduling management rights. Oldest first; limit 1 to 100 (default 50),
    * pass nextCursor as cursor. clientId links the CRM client (clients.get). ctaInteractions counts
-   * the first CTA clicks of the lead and the purchases attributed through a replay CTA checkout.
+   * the first CTA clicks of the lead and the purchases attributed through a replay CTA checkout. Use
+   * include for attribution.utmContent.
    *
    * Operation `meetings.webinarFunnels.registrations.list` (query, beta, contract v1).
    * Cursor-paginated: `iterate("meetings.webinarFunnels.registrations.list", input)` walks every
@@ -10949,9 +10674,6 @@ export interface MeetingsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `WEBINAR_FUNNELS_NOT_CONFIGURED`: This deployment has no webinar funnel store. Recovery:
    *   `meetings.webinarFunnels.list`.
    *
@@ -10979,8 +10701,10 @@ export interface MeetingsFlatMethods {
    * that is ready and hosted as r2_hls (HOSTED_VIDEO_NOT_READY); every CTA target must be an offer,
    * product or meeting type of the account (NOT_FOUND). Changing expiryHours recomputes expiresAt
    * from the session end unless expiresAt is given. status follows draft -> published|archived,
-   * published -> draft|archived, expired -> published|archived (INVALID_STATE_TRANSITION otherwise);
-   * publishing needs a ready video. An archived funnel cannot be changed. Returns the stored funnel.
+   * published -> draft|archived, expired -> published|archived (INVALID_STATE_TRANSITION otherwise).
+   * Publishing requires a ready video, valid CTA targets and, for session replays, a finished
+   * session and an unexpired replay window. An archived funnel cannot be changed until restored to
+   * draft with meetings.webinarFunnels.unarchive. Returns the stored funnel.
    *
    * Operation `meetings.webinarFunnels.update` (mutation, beta, contract v2).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
@@ -10992,9 +10716,6 @@ export interface MeetingsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `WEBINAR_FUNNELS_NOT_CONFIGURED`: This deployment has no webinar funnel store. Recovery:
    *   `meetings.webinarFunnels.list`.
    * - `HOSTED_VIDEO_NOT_READY`: The video is deleted, still processing, errored, or not hosted as
@@ -11049,7 +10770,8 @@ export interface MeetingsFlatMethods {
    * Groups the account's meetings into action queues relative to now: needsOutcome (past meetings
    * without a recorded result), today, upcoming, noShows, recentlyCompleted, or all. Each queue is
    * capped by limit and carries the meeting with its client. Narrow with calendarId or
-   * meetingTypeId, pass timezone for day boundaries, and pick queues with includeQueues.
+   * meetingTypeId, pass timezone to take today in another zone than the account's, and pick queues
+   * with includeQueues.
    *
    * Operation `meetings.workbench.get` (query, beta, contract v3).
    *
@@ -11148,6 +10870,10 @@ export const meetingsMethodEntries: ReadonlyArray<readonly [method: string, oper
   ["meetingsRoomsRecordingGet", "meetings.rooms.recording.get"],
   ["meetingsRoomsRecordingTranscriptGet", "meetings.rooms.recording.transcript.get"],
   ["meetingsRoomsStop", "meetings.rooms.stop"],
+  ["meetingsRoomsSuggestionsAccept", "meetings.rooms.suggestions.accept"],
+  ["meetingsRoomsSuggestionsAvailabilityCheck", "meetings.rooms.suggestions.availability.check"],
+  ["meetingsRoomsSuggestionsDismiss", "meetings.rooms.suggestions.dismiss"],
+  ["meetingsRoomsSuggestionsList", "meetings.rooms.suggestions.list"],
   ["meetingsRoomsTranscriptList", "meetings.rooms.transcript.list"],
   ["meetingsSetupHealthGet", "meetings.setupHealth.get"],
   ["meetingsStatusUpdate", "meetings.status.update"],
@@ -11405,6 +11131,18 @@ export function createMeetingsModuleClient(invoker: OperationInvoker): MeetingsM
     },
     roomsStop(input, options) {
       return invoker.invokeOperation("meetings.rooms.stop", input, options) as Promise<MeetingsContractMap["meetings.rooms.stop"]['output']>;
+    },
+    roomsSuggestionsAccept(input, options) {
+      return invoker.invokeOperation("meetings.rooms.suggestions.accept", input, options) as Promise<MeetingsContractMap["meetings.rooms.suggestions.accept"]['output']>;
+    },
+    roomsSuggestionsAvailabilityCheck(input, options) {
+      return invoker.invokeOperation("meetings.rooms.suggestions.availability.check", input, options) as Promise<MeetingsContractMap["meetings.rooms.suggestions.availability.check"]['output']>;
+    },
+    roomsSuggestionsDismiss(input, options) {
+      return invoker.invokeOperation("meetings.rooms.suggestions.dismiss", input, options) as Promise<MeetingsContractMap["meetings.rooms.suggestions.dismiss"]['output']>;
+    },
+    roomsSuggestionsList(input, options) {
+      return invoker.invokeOperation("meetings.rooms.suggestions.list", input, options) as Promise<MeetingsContractMap["meetings.rooms.suggestions.list"]['output']>;
     },
     roomsTranscriptList(input, options) {
       return invoker.invokeOperation("meetings.rooms.transcript.list", input, options) as Promise<MeetingsContractMap["meetings.rooms.transcript.list"]['output']>;

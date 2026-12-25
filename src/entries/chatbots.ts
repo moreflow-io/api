@@ -5,7 +5,7 @@ import { createModuleClient, type MoreflowApiClientOptions } from '../client-cor
 import {
   type ChatbotsModuleClient,
   chatbotsOperationMetadata,
-  createChatbotsModuleClient
+  createChatbotsModuleClient,
 } from '../modules/chatbots.generated.js';
 
 export * from '../modules/chatbots.generated.js';
@@ -20,9 +20,8 @@ export {
   isOperationError,
   MoreflowApiErrorBase,
   type MoreflowApiClientOptions,
-  type PublicApiDeclaredError,
   type PublicApiOperationMetadata,
-  type RequestOptions
+  type RequestOptions,
 } from '../client-core.js';
 
 /**

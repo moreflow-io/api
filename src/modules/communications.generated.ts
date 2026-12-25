@@ -1,145 +1,155 @@
 // Generated from the public operation registry and committed contract snapshots by
 // scripts/generate-public-api-client.ts. Do not hand-edit this file.
 
-import type { ApiJsonValue, ApiClientId, OperationInvoker, PublicApiOperationMetadata, RequestOptions } from '../client-core.js';
-import { declaredErrors } from '../error-templates.generated.js';
-import type { ApiOperationError, CommunicationsConversationsCreateOutput, CommunicationsMessagesScheduledCancelOutput, CommunicationsMessagesScheduledCreateInputTemplate, CommunicationsReplyClassificationsCreateOutputDecision } from '../shared-types.generated.js';
+import type { ApiUserId, ApiJsonValue, ApiClientId, OperationInvoker, PublicApiOperationMetadata, RequestOptions } from '../client-core.js';
+
+import type { ApiOperationError, StandardApiErrorCode, CommunicationsConversationsCreateOutput, CommunicationsMessagesScheduledCancelOutput, CommunicationsMessagesScheduledCreateInputTemplate, CommunicationsReplyClassificationsCreateOutputDecision } from '../shared-types.generated.js';
 
 export type CommunicationsContractMap = {
   "communications.conversations.create": {
-    input: { channel: ("email") | ("sms") | ("whatsapp") | ("phone") | ("in_app"); clientId?: ApiClientId | undefined; providerAccountId?: string | undefined; externalThreadId?: string | undefined; chatId?: string | undefined; subject?: string | undefined; metadata?: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)> | undefined; } & { confirm?: true | undefined; };
+    input: { channel: ("email") | ("sms") | ("whatsapp") | ("phone") | ("in_app"); clientId?: string | undefined; providerAccountId?: string | undefined; externalThreadId?: string | undefined; chatId?: string | undefined; subject?: string | undefined; metadata?: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)> | undefined; } & { confirm?: true | undefined; };
     output: CommunicationsConversationsCreateOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
   };
   "communications.conversations.delete": {
     input: { conversationId: string; } & { confirm?: true | undefined; };
     output: CommunicationsConversationsCreateOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("INVALID_STATE") | ("CONVERSATION_SUPPORT_CASE_THREAD")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "IDEMPOTENCY_KEY_REQUIRED" | "INVALID_STATE" | "CONVERSATION_SUPPORT_CASE_THREAD">;
   };
   "communications.conversations.list": {
-    input: { channel?: ("email") | ("sms") | ("whatsapp") | ("phone") | ("in_app") | ("chatbot") | undefined; channels?: Array<("email") | ("sms") | ("whatsapp") | ("phone") | ("in_app") | ("chatbot")> | undefined; scope?: ("chats") | ("inbox") | undefined; conversationId?: string | undefined; clientId?: ApiClientId | undefined; state?: ("unread") | ("open") | ("done") | undefined; assignee?: (("me") | ("unassigned")) | (string) | undefined; snoozed?: ("exclude") | ("include") | ("only") | undefined; trashed?: ("exclude") | ("include") | ("only") | undefined; query?: string | undefined; cursor?: string | undefined; limit?: number | undefined; };
-    output: { items: Array<CommunicationsConversationsCreateOutput>; nextCursor: (string) | (null); totalCount: number; };
-    error: ApiOperationError<("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("AUTH_ERROR") | ("INVALID_CURSOR")>;
+    input: { view?: "priority" | undefined; channel?: ("email") | ("sms") | ("whatsapp") | ("phone") | ("in_app") | ("chatbot") | undefined; channels?: Array<("email") | ("sms") | ("whatsapp") | ("phone") | ("in_app") | ("chatbot")> | undefined; scope?: ("chats") | ("inbox") | undefined; conversationId?: string | undefined; clientId?: string | undefined; clientLink?: ("linked") | ("unlinked") | undefined; state?: ("unread") | ("open") | ("done") | undefined; assignee?: (("me") | ("unassigned")) | (string) | undefined; snoozed?: ("exclude") | ("include") | ("only") | undefined; trashed?: ("exclude") | ("include") | ("only") | undefined; query?: string | undefined; cursor?: string | undefined; limit?: number | undefined; include?: Array<("lastMessagePreview") | ("lastCustomerMessageAt") | ("priorityWaitingSince") | ("trashedAt") | ("permanentDeletionAt")> | undefined; };
+    output: { items: Array<{ id: string; clientId: (ApiClientId) | (null); clientName: (string) | (null); channel: ("email") | ("sms") | ("whatsapp") | ("phone") | ("in_app"); subject: (string) | (null); windowExpiresAt: (string) | (null); lastCustomerMessageAt: (string) | (null); phoneNumber: (string) | (null); profileName: (string) | (null); unreadCount: (number) | (null); assignedUserId: (ApiUserId) | (null); snoozedUntilAt: (string) | (null); trashedAt: (string) | (null); lastMessagePreview: (string) | (null); lastMessageDirection: (("inbound") | ("outbound")) | (null); lastMessageStatus: (("queued") | ("sent") | ("delivered") | ("failed") | ("read") | ("received")) | (null); lastMessageAt: (string) | (null); createdAt: string; updatedAt: string; windowOpen: (boolean) | (null); done: (boolean) | (null); permanentDeletionAt: (string) | (null); priorityLevel: (number) | (null); priorityReason: (("meeting_today") | ("urgent_lead") | ("new_lead") | ("buying_interest") | ("client_complaint") | ("lead_question") | ("client_question") | ("admin_request") | ("unknown_sender")) | (null); priorityReviewTag: ("immediate_human_review") | (null); priorityWaitingSince: (string) | (null); }>; nextCursor: (string) | (null); totalCount: number; };
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
   };
   "communications.conversations.restore": {
     input: { conversationId: string; } & { confirm?: true | undefined; };
     output: CommunicationsConversationsCreateOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
   };
   "communications.conversations.unreadCount.get": {
     input: { scope?: ("chats") | ("inbox") | undefined; channels?: Array<("email") | ("sms") | ("whatsapp") | ("phone") | ("in_app") | ("chatbot")> | undefined; };
     output: { id: "unread_count"; unreadCount: number; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode>;
   };
   "communications.conversations.update": {
-    input: { conversationId: string; clientId?: ApiClientId | undefined; read?: boolean | undefined; done?: boolean | undefined; status?: string | undefined; metadata?: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)> | undefined; assignedUserId?: (string) | (null) | undefined; snoozedUntilAt?: (string) | (null) | undefined; } & { confirm?: true | undefined; };
+    input: { conversationId: string; clientId?: string | undefined; read?: boolean | undefined; done?: boolean | undefined; status?: string | undefined; metadata?: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)> | undefined; assignedUserId?: (ApiUserId) | (null) | undefined; snoozedUntilAt?: (string) | (null) | undefined; } & { confirm?: true | undefined; };
     output: CommunicationsConversationsCreateOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("DEPENDENCY_UNAVAILABLE") | ("CONVERSATION_ASSIGNEE_NOT_MEMBER") | ("CONVERSATION_SNOOZE_IN_PAST")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "DEPENDENCY_UNAVAILABLE" | "CONVERSATION_ASSIGNEE_NOT_MEMBER" | "CONVERSATION_SNOOZE_IN_PAST">;
   };
   "communications.emailAccounts.list": {
-    input: { limit?: number | undefined; cursor?: string | undefined; senderUserId?: string | undefined; };
-    output: { items: Array<{ id: string; imapHost: (string) | (null); imapPort: (number) | (null); imapEncryption: (("ssl") | ("tls") | ("none")) | (null); smtpHost: (string) | (null); smtpPort: (number) | (null); smtpEncryption: (("ssl") | ("tls") | ("none")) | (null); username: (string) | (null); googleUserEmail: (string) | (null); type: ("imap") | ("google") | ("microsoft"); fromName: string; fromEmail: string; connectionStatus: ("connected") | ("error") | ("disconnected"); microsoftUserEmail: (string) | (null); microsoftMailboxId: (string) | (null); inboxSync: boolean; lastSyncAt: (string) | (null); syncErrorCode: (string) | (null); reconnectRequired: boolean; syncBacklog: (boolean) | (null); syncRetryAt: (string) | (null); canManage: (boolean) | (null); visibility: ("private") | ("general"); canChangeVisibility: (boolean) | (null); canSend: (boolean) | (null); needsReconnectToSend: (boolean) | (null); defaultSender: (boolean) | (null); dailySendLimit: (number) | (null); minSendSpacingSeconds: (number) | (null); sentToday: (number) | (null); remainingToday: (number) | (null); canChangeSendLimits: (boolean) | (null); createdAt: string; updatedAt: (string) | (null); }>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+    input: { limit?: number | undefined; include?: Array<("imapHost") | ("smtpHost") | ("imapEncryption") | ("smtpEncryption") | ("username") | ("googleUserEmail") | ("microsoftUserEmail") | ("microsoftMailboxId") | ("syncErrorCode") | ("syncRetryAt") | ("lastSyncAt") | ("updatedAt") | ("importMode")> | undefined; cursor?: string | undefined; senderUserId?: string | undefined; };
+    output: { items: Array<{ id: string; imapHost: (string) | (null); imapPort: (number) | (null); imapEncryption: (("ssl") | ("tls") | ("none")) | (null); smtpHost: (string) | (null); smtpPort: (number) | (null); smtpEncryption: (("ssl") | ("tls") | ("none")) | (null); username: (string) | (null); googleUserEmail: (string) | (null); type: ("imap") | ("google") | ("microsoft"); fromName: string; fromEmail: string; connectionStatus: ("connected") | ("error") | ("disconnected"); microsoftUserEmail: (string) | (null); microsoftMailboxId: (string) | (null); inboxSync: boolean; lastSyncAt: (string) | (null); syncErrorCode: (string) | (null); reconnectRequired: boolean; syncBacklog: (boolean) | (null); syncRetryAt: (string) | (null); canManage: (boolean) | (null); visibility: ("private") | ("general"); canChangeVisibility: (boolean) | (null); canSend: (boolean) | (null); needsReconnectToSend: (boolean) | (null); defaultSender: (boolean) | (null); dailySendLimit: (number) | (null); minSendSpacingSeconds: (number) | (null); sentToday: (number) | (null); remainingToday: (number) | (null); canChangeSendLimits: (boolean) | (null); importMode: (("known_clients_only") | ("triage_unlinked")) | (null); createdAt: string; updatedAt: (string) | (null); }>; nextCursor: (string) | (null); };
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
   };
   "communications.emailAccounts.sendLimits.update": {
     input: { id: string; dailySendLimit?: (number) | (null) | undefined; minSendSpacingSeconds?: (number) | (null) | undefined; };
     output: { id: string; dailySendLimit: (number) | (null); minSendSpacingSeconds: (number) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
   };
   "communications.emailAccounts.visibility.update": {
     input: { id: string; visibility: ("private") | ("general"); };
     output: { id: string; visibility: ("private") | ("general"); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
   };
   "communications.emailDraft.generate": {
-    input: { clientId: ApiClientId; prompt: string; currentBodyText?: string | undefined; existingSubject?: string | undefined; } & { confirm?: true | undefined; };
+    input: { clientId: string; prompt: string; currentBodyText?: string | undefined; existingSubject?: string | undefined; } & { confirm?: true | undefined; };
     output: { bodyText: string; suggestedSubject: (string) | (null); id: string; newSubject: boolean; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("INVALID_STATE") | ("PROVIDER_ERROR") | ("RATE_LIMIT") | ("AI_QUOTA_EXCEEDED")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "IDEMPOTENCY_KEY_REQUIRED" | "INVALID_STATE" | "PROVIDER_ERROR" | "AI_QUOTA_EXCEEDED">;
+  };
+  "communications.messages.attachments.get": {
+    input: { messageId: string; attachmentId: string; };
+    output: { id: string; messageId: string; fileName: string; contentType: string; size: number; contentBase64: string; };
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE">;
   };
   "communications.messages.get": {
     input: { messageId: string; };
-    output: { id: string; conversationId: (string) | (null); clientId: (ApiClientId) | (null); channel: ("email") | ("sms") | ("whatsapp") | ("phone") | ("in_app"); direction: ("inbound") | ("outbound"); status: ("queued") | ("sent") | ("delivered") | ("failed") | ("read") | ("received"); toAddress: (string) | (null); fromAddress: (string) | (null); subject: (string) | (null); bodyPreview: (string) | (null); bodyText: (string) | (null); sentAt: (string) | (null); deliveredAt: (string) | (null); failedAt: (string) | (null); createdAt: string; updatedAt: string; sentBy: ({ id: string; displayName: string; }) | (null); bounce: ({ kind: ("permanent") | ("transient") | ("undetermined") | ("rejected") | ("rendering_failure"); subType: (string) | (null); smtpStatus: (string) | (null); diagnosticCode: (string) | (null); suppressed: boolean; retryable: boolean; }) | (null); inboundReply: ({ source: "ses_inbound_reply"; authentication: ("passed") | ("failed") | ("unverified"); senderMatchesClient: boolean; }) | (null); replyTriage: ({ needsHumanResponse: boolean; urgency: ("low") | ("normal") | ("high"); }) | (null); emailTracking: (("tracked") | ("untracked")) | (null); forwardedFromMessageId: (string) | (null); bodyHtml: (string) | (null); bodyComplete: boolean; attachments: Array<{ id: string; fileName: string; contentType: (string) | (null); size: (number) | (null); forwardable: boolean; }>; recipients: ({ to: Array<string>; cc: Array<string>; }) | (null); replyAll: ({ to: Array<string>; cc: Array<string>; }) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND")>;
+    output: { id: string; conversationId: (string) | (null); clientId: (ApiClientId) | (null); channel: ("email") | ("sms") | ("whatsapp") | ("phone") | ("in_app"); direction: ("inbound") | ("outbound"); status: ("queued") | ("sent") | ("delivered") | ("failed") | ("read") | ("received"); toAddress: (string) | (null); fromAddress: (string) | (null); subject: (string) | (null); bodyPreview: (string) | (null); bodyText: (string) | (null); sentAt: (string) | (null); deliveredAt: (string) | (null); failedAt: (string) | (null); createdAt: string; updatedAt: string; sentBy: ({ id: string; displayName: string; }) | (null); bounce: ({ kind: ("permanent") | ("transient") | ("undetermined") | ("rejected") | ("rendering_failure"); subType: (string) | (null); smtpStatus: (string) | (null); diagnosticCode: (string) | (null); suppressed: boolean; retryable: boolean; }) | (null); inboundReply: ({ source: "ses_inbound_reply"; authentication: ("passed") | ("failed") | ("unverified"); senderMatchesClient: boolean; }) | (null); replyTriage: ({ topic: (("sales") | ("appointment") | ("service_problem") | ("admin") | ("noise")) | (null); needsHumanResponse: boolean; urgency: ("low") | ("normal") | ("high"); }) | (null); emailTracking: (("tracked") | ("untracked")) | (null); forwardedFromMessageId: (string) | (null); bodyHtml: (string) | (null); bodyComplete: boolean; attachments: Array<{ id: string; fileName: string; contentType: (string) | (null); size: (number) | (null); forwardable: boolean; reviewTag: ("immediate_human_review") | (null); }>; recipients: ({ to: Array<string>; cc: Array<string>; }) | (null); replyAll: ({ to: Array<string>; cc: Array<string>; }) | (null); };
+    error: ApiOperationError<StandardApiErrorCode>;
   };
   "communications.messages.list": {
-    input: { conversationId?: string | undefined; clientId?: ApiClientId | undefined; channel?: ("email") | ("sms") | ("whatsapp") | ("phone") | ("in_app") | undefined; direction?: ("inbound") | ("outbound") | undefined; participant?: (("me") | ("automation")) | (string) | undefined; cursor?: string | undefined; limit?: number | undefined; };
-    output: { items: Array<{ id: string; conversationId: (string) | (null); clientId: (ApiClientId) | (null); channel: ("email") | ("sms") | ("whatsapp") | ("phone") | ("in_app"); direction: ("inbound") | ("outbound"); status: ("queued") | ("sent") | ("delivered") | ("failed") | ("read") | ("received"); toAddress: (string) | (null); fromAddress: (string) | (null); subject: (string) | (null); bodyPreview: (string) | (null); bodyText: (string) | (null); sentAt: (string) | (null); deliveredAt: (string) | (null); failedAt: (string) | (null); createdAt: string; updatedAt: string; sentBy: ({ id: string; displayName: string; }) | (null); bounce: ({ kind: ("permanent") | ("transient") | ("undetermined") | ("rejected") | ("rendering_failure"); subType: (string) | (null); smtpStatus: (string) | (null); diagnosticCode: (string) | (null); suppressed: boolean; retryable: boolean; }) | (null); inboundReply: ({ source: "ses_inbound_reply"; authentication: ("passed") | ("failed") | ("unverified"); senderMatchesClient: boolean; }) | (null); replyTriage: ({ needsHumanResponse: boolean; urgency: ("low") | ("normal") | ("high"); }) | (null); emailTracking: (("tracked") | ("untracked")) | (null); forwardedFromMessageId: (string) | (null); }>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR") | ("AUTH_ERROR")>;
+    input: { include?: Array<("bodyPreview") | ("bodyText") | ("bounce") | ("inboundReply")> | undefined; conversationId?: string | undefined; clientId?: string | undefined; channel?: ("email") | ("sms") | ("whatsapp") | ("phone") | ("in_app") | undefined; direction?: ("inbound") | ("outbound") | undefined; participant?: (("me") | ("automation")) | (string) | undefined; cursor?: string | undefined; limit?: number | undefined; };
+    output: { items: Array<{ id: string; conversationId: (string) | (null); clientId: (ApiClientId) | (null); channel: ("email") | ("sms") | ("whatsapp") | ("phone") | ("in_app"); direction: ("inbound") | ("outbound"); status: ("queued") | ("sent") | ("delivered") | ("failed") | ("read") | ("received"); toAddress: (string) | (null); fromAddress: (string) | (null); subject: (string) | (null); bodyPreview: (string) | (null); bodyText: (string) | (null); sentAt: (string) | (null); deliveredAt: (string) | (null); failedAt: (string) | (null); createdAt: string; updatedAt: string; sentBy: ({ id: string; displayName: string; }) | (null); bounce: ({ kind: ("permanent") | ("transient") | ("undetermined") | ("rejected") | ("rendering_failure"); subType: (string) | (null); smtpStatus: (string) | (null); diagnosticCode: (string) | (null); suppressed: boolean; retryable: boolean; }) | (null); inboundReply: ({ source: "ses_inbound_reply"; authentication: ("passed") | ("failed") | ("unverified"); senderMatchesClient: boolean; }) | (null); replyTriage: ({ topic: (("sales") | ("appointment") | ("service_problem") | ("admin") | ("noise")) | (null); needsHumanResponse: boolean; urgency: ("low") | ("normal") | ("high"); }) | (null); emailTracking: (("tracked") | ("untracked")) | (null); forwardedFromMessageId: (string) | (null); }>; nextCursor: (string) | (null); };
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
   };
   "communications.messages.scheduled.cancel": {
     input: { scheduledMessageId: string; } & { confirm?: true | undefined; };
     output: CommunicationsMessagesScheduledCancelOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("FORBIDDEN") | ("INVALID_STATE") | ("VALIDATION_ERROR") | ("DEPENDENCY_UNAVAILABLE")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "IDEMPOTENCY_KEY_REQUIRED" | "INVALID_STATE" | "DEPENDENCY_UNAVAILABLE">;
   };
   "communications.messages.scheduled.create": {
-    input: { replyToMessageId?: string | undefined; conversationId?: string | undefined; clientId?: ApiClientId | undefined; providerAccountId?: string | undefined; senderPhoneNumberId?: string | undefined; senderDomainId?: string | undefined; channel: ("email") | ("sms") | ("whatsapp") | ("phone") | ("in_app"); toAddress?: (string) | (Array<string>) | undefined; cc?: (string) | (Array<string>) | undefined; bcc?: (string) | (Array<string>) | undefined; fromAddress?: string | undefined; subject?: string | undefined; bodyHtml?: string | undefined; bodyText?: string | undefined; bodyPreview?: string | undefined; emailComponents?: Array<{ id?: string | undefined; type: string; props?: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)> | undefined; }> | undefined; emailTemplateId?: string | undefined; /** @deprecated attachments was removed: upload each file with storage.uploads.start and storage.uploads.complete, then pass the storage object ids as attachmentStorageObjectIds. */ attachments?: never | undefined; attachmentStorageObjectIds?: Array<string> | undefined; /** @deprecated flowAttachment was removed: pass produced Flow artifacts as flowArtifactAttachments, or uploaded files as attachmentStorageObjectIds. */ flowAttachment?: never | undefined; flowArtifactAttachments?: Array<({ source: "flow_artifact"; artifactId: string; runId: string; fileName?: string | undefined; }) | ({ source: "storage_object"; storageObjectId: string; fileName?: string | undefined; })> | undefined; forwardedFromMessageId?: string | undefined; forwardedAttachmentIds?: Array<string> | undefined; disableTracking?: boolean | undefined; media?: { type: ("image") | ("video") | ("audio") | ("document"); storageObjectId: string; caption?: string | undefined; } | undefined; replyToProviderMessageId?: string | undefined; previewUrl?: boolean | undefined; template?: CommunicationsMessagesScheduledCreateInputTemplate | undefined; scheduledAt: string; } & { confirm?: true | undefined; };
+    input: { replyToMessageId?: string | undefined; conversationId?: string | undefined; clientId?: string | undefined; providerAccountId?: string | undefined; senderPhoneNumberId?: string | undefined; senderDomainId?: string | undefined; channel: ("email") | ("sms") | ("whatsapp") | ("phone") | ("in_app"); toAddress?: (string) | (Array<string>) | undefined; cc?: (string) | (Array<string>) | undefined; bcc?: (string) | (Array<string>) | undefined; fromAddress?: string | undefined; subject?: string | undefined; bodyHtml?: string | undefined; bodyText?: string | undefined; bodyPreview?: string | undefined; emailComponents?: Array<{ id?: string | undefined; type: string; props?: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)> | undefined; }> | undefined; emailTemplateId?: string | undefined; /** @deprecated attachments was removed: upload each file with storage.uploads.start and storage.uploads.complete, then pass the storage object ids as attachmentStorageObjectIds. */ attachments?: never | undefined; attachmentStorageObjectIds?: Array<string> | undefined; /** @deprecated flowAttachment was removed: pass produced Flow artifacts as flowArtifactAttachments, or uploaded files as attachmentStorageObjectIds. */ flowAttachment?: never | undefined; flowArtifactAttachments?: Array<({ source: "flow_artifact"; artifactId: string; runId: string; fileName?: string | undefined; }) | ({ source: "storage_object"; storageObjectId: string; fileName?: string | undefined; })> | undefined; forwardedFromMessageId?: string | undefined; forwardedAttachmentIds?: Array<string> | undefined; disableTracking?: boolean | undefined; media?: { type: ("image") | ("video") | ("audio") | ("document"); storageObjectId: string; caption?: string | undefined; } | undefined; replyToProviderMessageId?: string | undefined; previewUrl?: boolean | undefined; template?: CommunicationsMessagesScheduledCreateInputTemplate | undefined; scheduledAt: string; } & { confirm?: true | undefined; };
     output: CommunicationsMessagesScheduledCancelOutput;
-    error: ApiOperationError<("FORBIDDEN") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("CLIENT_BLOCKED") | ("VALIDATION_ERROR") | ("INVALID_STATE") | ("AUTH_ERROR") | ("DEPENDENCY_UNAVAILABLE")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "IDEMPOTENCY_KEY_REQUIRED" | "CLIENT_BLOCKED" | "INVALID_STATE" | "DEPENDENCY_UNAVAILABLE">;
   };
   "communications.messages.scheduled.get": {
     input: { scheduledMessageId: string; };
     output: CommunicationsMessagesScheduledCancelOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("INVALID_CURSOR") | ("DEPENDENCY_UNAVAILABLE")>;
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR" | "DEPENDENCY_UNAVAILABLE">;
   };
   "communications.messages.scheduled.list": {
-    input: { clientId?: ApiClientId | undefined; conversationId?: string | undefined; status?: Array<("scheduled") | ("sending") | ("sent") | ("failed") | ("cancelled")> | undefined; limit?: number | undefined; cursor?: string | undefined; };
+    input: { include?: Array<("bodyPreview") | ("bodyText") | ("failure")> | undefined; clientId?: string | undefined; conversationId?: string | undefined; status?: Array<("scheduled") | ("sending") | ("sent") | ("failed") | ("cancelled")> | undefined; limit?: number | undefined; cursor?: string | undefined; };
     output: { items: Array<CommunicationsMessagesScheduledCancelOutput>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("INVALID_CURSOR") | ("DEPENDENCY_UNAVAILABLE")>;
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR" | "DEPENDENCY_UNAVAILABLE">;
   };
   "communications.messages.scheduled.update": {
     input: { scheduledMessageId: string; scheduledAt?: string | undefined; subject?: string | undefined; bodyText?: string | undefined; bodyHtml?: string | undefined; } & { confirm?: true | undefined; };
     output: CommunicationsMessagesScheduledCancelOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("FORBIDDEN") | ("INVALID_STATE") | ("VALIDATION_ERROR") | ("DEPENDENCY_UNAVAILABLE")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "IDEMPOTENCY_KEY_REQUIRED" | "INVALID_STATE" | "DEPENDENCY_UNAVAILABLE">;
   };
   "communications.messages.send": {
-    input: { replyToMessageId?: string | undefined; conversationId?: string | undefined; clientId?: ApiClientId | undefined; providerAccountId?: string | undefined; senderPhoneNumberId?: string | undefined; senderDomainId?: string | undefined; channel: ("email") | ("sms") | ("whatsapp") | ("phone") | ("in_app"); toAddress?: (string) | (Array<string>) | undefined; cc?: (string) | (Array<string>) | undefined; bcc?: (string) | (Array<string>) | undefined; fromAddress?: string | undefined; subject?: string | undefined; bodyHtml?: string | undefined; bodyText?: string | undefined; bodyPreview?: string | undefined; emailComponents?: Array<{ id?: string | undefined; type: string; props?: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)> | undefined; }> | undefined; emailTemplateId?: string | undefined; /** @deprecated attachments was removed: upload each file with storage.uploads.start and storage.uploads.complete, then pass the storage object ids as attachmentStorageObjectIds. */ attachments?: never | undefined; attachmentStorageObjectIds?: Array<string> | undefined; /** @deprecated flowAttachment was removed: pass produced Flow artifacts as flowArtifactAttachments, or uploaded files as attachmentStorageObjectIds. */ flowAttachment?: never | undefined; flowArtifactAttachments?: Array<({ source: "flow_artifact"; artifactId: string; runId: string; fileName?: string | undefined; }) | ({ source: "storage_object"; storageObjectId: string; fileName?: string | undefined; })> | undefined; forwardedFromMessageId?: string | undefined; forwardedAttachmentIds?: Array<string> | undefined; disableTracking?: boolean | undefined; media?: { type: ("image") | ("video") | ("audio") | ("document"); storageObjectId: string; caption?: string | undefined; } | undefined; replyToProviderMessageId?: string | undefined; previewUrl?: boolean | undefined; template?: CommunicationsMessagesScheduledCreateInputTemplate | undefined; } & { confirm?: true | undefined; };
+    input: { replyToMessageId?: string | undefined; conversationId?: string | undefined; clientId?: string | undefined; providerAccountId?: string | undefined; senderPhoneNumberId?: string | undefined; senderDomainId?: string | undefined; channel: ("email") | ("sms") | ("whatsapp") | ("phone") | ("in_app"); toAddress?: (string) | (Array<string>) | undefined; cc?: (string) | (Array<string>) | undefined; bcc?: (string) | (Array<string>) | undefined; fromAddress?: string | undefined; subject?: string | undefined; bodyHtml?: string | undefined; bodyText?: string | undefined; bodyPreview?: string | undefined; emailComponents?: Array<{ id?: string | undefined; type: string; props?: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)> | undefined; }> | undefined; emailTemplateId?: string | undefined; /** @deprecated attachments was removed: upload each file with storage.uploads.start and storage.uploads.complete, then pass the storage object ids as attachmentStorageObjectIds. */ attachments?: never | undefined; attachmentStorageObjectIds?: Array<string> | undefined; /** @deprecated flowAttachment was removed: pass produced Flow artifacts as flowArtifactAttachments, or uploaded files as attachmentStorageObjectIds. */ flowAttachment?: never | undefined; flowArtifactAttachments?: Array<({ source: "flow_artifact"; artifactId: string; runId: string; fileName?: string | undefined; }) | ({ source: "storage_object"; storageObjectId: string; fileName?: string | undefined; })> | undefined; forwardedFromMessageId?: string | undefined; forwardedAttachmentIds?: Array<string> | undefined; disableTracking?: boolean | undefined; media?: { type: ("image") | ("video") | ("audio") | ("document"); storageObjectId: string; caption?: string | undefined; } | undefined; replyToProviderMessageId?: string | undefined; previewUrl?: boolean | undefined; template?: CommunicationsMessagesScheduledCreateInputTemplate | undefined; } & { confirm?: true | undefined; };
     output: { id: string; conversationId: (string) | (null); clientId: (ApiClientId) | (null); channel: ("email") | ("sms") | ("whatsapp") | ("phone") | ("in_app"); direction: ("inbound") | ("outbound"); status: ("queued") | ("sent") | ("delivered") | ("failed") | ("read") | ("received"); toAddress: (string) | (null); fromAddress: (string) | (null); subject: (string) | (null); bodyPreview: (string) | (null); bodyText: (string) | (null); sentAt: (string) | (null); deliveredAt: (string) | (null); failedAt: (string) | (null); createdAt: string; updatedAt: string; conversation: (CommunicationsConversationsCreateOutput) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_IN_PROGRESS") | ("IDEMPOTENCY_KEY_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("INVALID_STATE") | ("DEPENDENCY_UNAVAILABLE") | ("CLIENT_BLOCKED") | ("FORBIDDEN") | ("FLOW_ATTACHMENT_RESOLVER_UNAVAILABLE") | ("FLOW_ATTACHMENT_INVALID") | ("PROVIDER_ERROR") | ("MAILBOX_REAUTHENTICATION_REQUIRED") | ("IDEMPOTENCY_CONFLICT") | ("CONFLICT") | ("UPGRADE_REQUIRED") | ("OUTBOUND_GOVERNOR_BLOCKED")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "IDEMPOTENCY_KEY_REQUIRED" | "INVALID_STATE" | "DEPENDENCY_UNAVAILABLE" | "CLIENT_BLOCKED" | "FLOW_ATTACHMENT_RESOLVER_UNAVAILABLE" | "FLOW_ATTACHMENT_INVALID" | "PROVIDER_ERROR" | "MAILBOX_REAUTHENTICATION_REQUIRED" | "CONFLICT" | "OUTBOUND_GOVERNOR_BLOCKED">;
   };
   "communications.messaging.capabilities.get": {
-    input: { clientId?: ApiClientId | undefined; phoneNumber?: string | undefined; conversationId?: string | undefined; channels?: Array<("sms") | ("whatsapp")> | undefined; };
-    output: { id: "capabilities"; recipient: { clientId: (ApiClientId) | (null); phoneNumber: (string) | (null); blocked: (boolean) | (null); }; channels: Array<{ channel: ("sms") | ("whatsapp"); canSend: boolean; reasons: Array<{ code: ("client_not_found") | ("client_blocked") | ("client_phone_missing") | ("client_phone_invalid") | ("recipient_opted_out") | ("conversation_not_found") | ("crm_unavailable") | ("recipient_blocked_by_environment") | ("no_active_sender") | ("provider_not_connected") | ("provider_not_configured") | ("allowance_exhausted") | ("no_thread") | ("channel_not_supported"); message: string; recovery: ({ operation: string; args: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null); requiredFields: Array<string>; }) | (null); }>; senders: Array<{ id: string; provider: ("smtp") | ("google_email") | ("microsoft_email") | ("resend") | ("amazon_ses") | ("twilio") | ("meta_whatsapp"); phoneNumber: (string) | (null); label: string; default: boolean; providerAccountId: (string) | (null); }>; defaultSenderId: (string) | (null); requiresTemplate: (boolean) | (null); conversationId: (string) | (null); window: ({ open: boolean; expiresAt: (string) | (null); }) | (null); }>; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    input: { clientId?: string | undefined; phoneNumber?: string | undefined; conversationId?: string | undefined; channels?: Array<("sms") | ("whatsapp")> | undefined; };
+    output: { id: "capabilities"; recipient: { clientId: (string) | (null); phoneNumber: (string) | (null); blocked: (boolean) | (null); }; channels: Array<{ channel: ("sms") | ("whatsapp"); canSend: boolean; reasons: Array<{ code: ("client_not_found") | ("client_blocked") | ("client_phone_missing") | ("client_phone_invalid") | ("recipient_opted_out") | ("conversation_not_found") | ("crm_unavailable") | ("recipient_blocked_by_environment") | ("no_active_sender") | ("provider_not_connected") | ("provider_not_configured") | ("allowance_exhausted") | ("no_thread") | ("channel_not_supported"); message: string; recovery: ({ operation: string; args: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null); requiredFields: Array<string>; }) | (null); detail: (("us_sms_registration_required") | ("us_sms_sender_not_registered")) | (null); }>; senders: Array<{ id: string; provider: ("smtp") | ("google_email") | ("microsoft_email") | ("resend") | ("amazon_ses") | ("twilio") | ("meta_whatsapp"); phoneNumber: (string) | (null); label: string; default: boolean; providerAccountId: (string) | (null); }>; defaultSenderId: (string) | (null); requiresTemplate: (boolean) | (null); conversationId: (string) | (null); window: ({ open: boolean; expiresAt: (string) | (null); }) | (null); }>; };
+    error: ApiOperationError<StandardApiErrorCode>;
   };
   "communications.outboundGovernor.get": {
     input: Record<string, never>;
     output: { id: "outbound_governor"; policy: { paused: boolean; channels: { email: { perHour: number; perDay: number; recipientPerDay: number; recipientPerWeek: number; quietHoursStart: string; quietHoursEnd: string; }; sms: { perHour: number; perDay: number; recipientPerDay: number; recipientPerWeek: number; quietHoursStart: string; quietHoursEnd: string; }; whatsapp: { perHour: number; perDay: number; recipientPerDay: number; recipientPerWeek: number; quietHoursStart: string; quietHoursEnd: string; }; }; createdAt: string; updatedAt: string; }; capabilities: { canManage: boolean; }; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_STATE")>;
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE">;
   };
   "communications.portalLinks.send": {
-    input: { clientId: ApiClientId; recipient?: { contactPointId: string; } | undefined; } & { confirm?: true | undefined; };
+    input: { clientId: string; recipient?: { contactPointId: string; } | undefined; } & { confirm?: true | undefined; };
     output: { id: string; conversationId: (string) | (null); clientId: (ApiClientId) | (null); channel: ("email") | ("sms") | ("whatsapp") | ("phone") | ("in_app"); direction: ("inbound") | ("outbound"); status: ("queued") | ("sent") | ("delivered") | ("failed") | ("read") | ("received"); toAddress: (string) | (null); fromAddress: (string) | (null); subject: (string) | (null); bodyPreview: (string) | (null); bodyText: (string) | (null); sentAt: (string) | (null); deliveredAt: (string) | (null); failedAt: (string) | (null); createdAt: string; updatedAt: string; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("CLIENT_BLOCKED") | ("RECIPIENT_NOT_ON_CLIENT") | ("RECIPIENT_WRONG_KIND") | ("CLIENT_NO_EMAIL") | ("ACCOUNT_SLUG_MISSING") | ("CONFIGURATION_ERROR") | ("PROVIDER_ERROR") | ("IDEMPOTENCY_CONFLICT") | ("CONFLICT") | ("UPGRADE_REQUIRED") | ("OUTBOUND_GOVERNOR_BLOCKED")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "CLIENT_BLOCKED" | "RECIPIENT_NOT_ON_CLIENT" | "RECIPIENT_WRONG_KIND" | "CLIENT_NO_EMAIL" | "ACCOUNT_SLUG_MISSING" | "CONFIGURATION_ERROR" | "PROVIDER_ERROR" | "CONFLICT" | "OUTBOUND_GOVERNOR_BLOCKED">;
   };
   "communications.replyClassifications.create": {
     input: { messageId: string; } & { confirm?: true | undefined; };
-    output: { intent: ("interested") | ("question") | ("objection") | ("unsubscribe") | ("out_of_office") | ("booking_intent") | ("wrong_person") | ("other"); confidence: number; source: ("ai") | ("deterministic_opt_out"); classifiedAt: string; suggestedNext: { operation: string; args: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null); }; needsHumanResponse: (boolean) | (null); urgency: (("low") | ("normal") | ("high")) | (null); decision: (CommunicationsReplyClassificationsCreateOutputDecision) | (null); suppression: { status: ("not_applicable") | ("recorded"); email: (string) | (null); channel: (("sms") | ("whatsapp")) | (null); phoneE164: (string) | (null); }; id: string; messageId: string; conversationId: (string) | (null); clientId: (ApiClientId) | (null); channel: ("email") | ("sms") | ("whatsapp") | ("phone") | ("in_app"); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("DEPENDENCY_UNAVAILABLE")>;
+    output: { intent: ("interested") | ("question") | ("objection") | ("unsubscribe") | ("out_of_office") | ("booking_intent") | ("wrong_person") | ("other"); confidence: number; source: ("ai") | ("deterministic_opt_out"); classifiedAt: string; suggestedNext: { operation: string; args: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null); }; topic: (("sales") | ("appointment") | ("service_problem") | ("admin") | ("noise")) | (null); needsHumanResponse: (boolean) | (null); urgency: (("low") | ("normal") | ("high")) | (null); decision: (CommunicationsReplyClassificationsCreateOutputDecision) | (null); suppression: { status: ("not_applicable") | ("recorded"); email: (string) | (null); channel: (("sms") | ("whatsapp")) | (null); phoneE164: (string) | (null); }; id: string; messageId: string; conversationId: (string) | (null); clientId: (string) | (null); channel: ("email") | ("sms") | ("whatsapp") | ("phone") | ("in_app"); };
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "DEPENDENCY_UNAVAILABLE">;
   };
   "communications.templates.list": {
     input: { channel?: ("email") | ("sms") | ("whatsapp") | ("phone") | ("in_app") | undefined; providerAccountId?: string | undefined; status?: ("draft") | ("active") | ("archived") | undefined; providerManaged?: boolean | undefined; limit?: number | undefined; cursor?: string | undefined; };
     output: { items: Array<{ id: string; providerAccountId: (string) | (null); channel: ("email") | ("sms") | ("whatsapp") | ("phone") | ("in_app"); name: string; externalTemplateId: (string) | (null); locale: (string) | (null); body: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>; status: string; createdAt: string; updatedAt: string; }>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
   };
   "communications.templates.rendered.get": {
-    input: { clientId: ApiClientId; templateId?: string | undefined; text?: string | undefined; subject?: string | undefined; };
+    input: { clientId: string; templateId?: string | undefined; text?: string | undefined; subject?: string | undefined; };
     output: { id: string; text: string; subject: (string) | (null); missingPlaceholders: Array<("firstName") | ("lastName") | ("fullName") | ("company") | ("email") | ("accountName") | ("senderName") | ("bookingLink")>; unknownPlaceholders: Array<string>; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("INVALID_STATE")>;
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE">;
+  };
+  "communications.threads.list": {
+    input: { view?: "priority" | undefined; channel?: ("email") | ("sms") | ("whatsapp") | ("phone") | ("in_app") | ("chatbot") | undefined; channels?: Array<("email") | ("sms") | ("whatsapp") | ("phone") | ("in_app") | ("chatbot")> | undefined; scope?: ("chats") | ("inbox") | undefined; conversationId?: string | undefined; clientId?: string | undefined; clientLink?: ("linked") | ("unlinked") | undefined; state?: ("unread") | ("open") | ("done") | undefined; assignee?: (("me") | ("unassigned")) | (string) | undefined; snoozed?: ("exclude") | ("include") | ("only") | undefined; trashed?: ("exclude") | ("include") | ("only") | undefined; query?: string | undefined; cursor?: string | undefined; limit?: number | undefined; include?: Array<("lastMessagePreview") | ("lastCustomerMessageAt") | ("priorityWaitingStartedAt") | ("trashedAt") | ("permanentDeletionAt")> | undefined; };
+    output: { items: Array<{ id: string; clientId: (ApiClientId) | (null); clientName: (string) | (null); channel: ("email") | ("sms") | ("whatsapp") | ("phone") | ("in_app"); subject: (string) | (null); windowExpiresAt: (string) | (null); lastCustomerMessageAt: (string) | (null); phoneNumber: (string) | (null); profileName: (string) | (null); unreadCount: (number) | (null); assignedUserId: (ApiUserId) | (null); snoozedUntilAt: (string) | (null); trashedAt: (string) | (null); lastMessagePreview: (string) | (null); lastMessageDirection: (("inbound") | ("outbound")) | (null); lastMessageStatus: (("queued") | ("sent") | ("delivered") | ("failed") | ("read") | ("received")) | (null); lastMessageAt: (string) | (null); createdAt: string; updatedAt: string; windowOpen: (boolean) | (null); done: (boolean) | (null); permanentDeletionAt: (string) | (null); priorityLevel: (number) | (null); priorityReason: (("meeting_today") | ("urgent_lead") | ("new_lead") | ("buying_interest") | ("client_complaint") | ("lead_question") | ("client_question") | ("admin_request") | ("unknown_sender")) | (null); priorityReviewTag: ("immediate_human_review") | (null); priorityWaitingStartedAt: (string) | (null); }>; nextCursor: (string) | (null); totalCount: number; };
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
   };
   "communications.whatsapp.clientThread.get": {
-    input: { clientId: ApiClientId; phoneNumberId?: string | undefined; cursor?: string | undefined; limit?: number | undefined; };
-    output: { id: string; clientId: ApiClientId; messages: Array<{ id: string; providerMessageId: (string) | (null); contextMessageId: (string) | (null); direction: ("inbound") | ("outbound"); messageType: ("text") | ("image") | ("video") | ("audio") | ("document") | ("template") | ("sticker") | ("location") | ("reaction") | ("interactive") | ("button"); textBody: (string) | (null); caption: (string) | (null); status: ("pending") | ("sent") | ("delivered") | ("read") | ("failed"); sentAt: string; sentBy: ({ id: string; displayName: string; }) | (null); templateName: (string) | (null); mediaMimeType: (string) | (null); mediaFileName: (string) | (null); reactions: Array<{ emoji: string; sender: string; reactedAt: string; direction: (("inbound") | ("outbound")) | (null); }>; interactive: (({ type: "button"; header: ({ type: "text"; text: string; }) | (null); body: string; footer: (string) | (null); buttons: Array<{ id: string; title: string; }>; }) | ({ type: "list"; header: ({ type: "text"; text: string; }) | (null); body: string; footer: (string) | (null); buttonText: string; sections: Array<{ title: (string) | (null); rows: Array<{ id: string; title: string; description: (string) | (null); }>; }>; }) | ({ type: "cta_url"; header: ({ type: "text"; text: string; }) | (null); body: string; footer: (string) | (null); displayText: string; url: string; })) | (null); interactiveReply: (({ type: "button_reply"; id: (string) | (null); title: (string) | (null); }) | ({ type: "list_reply"; id: (string) | (null); title: (string) | (null); description: (string) | (null); }) | ({ type: "nfm_reply"; name: (string) | (null); body: (string) | (null); responseJson: (string) | (null); }) | ({ type: "button"; title: (string) | (null); payload: (string) | (null); })) | (null); }>; nextCursor: (string) | (null); conversation: (CommunicationsConversationsCreateOutput) | (null); capabilities: { canSaveMediaToFiles: boolean; }; calling: ({ waId: (string) | (null); canCall: boolean; canRequestPermission: boolean; blockReasonCode: (("WHATSAPP_NOT_CONNECTED") | ("CALLING_NOT_ENABLED") | ("ELIGIBILITY_MISSING") | ("MESSAGING_LIMIT_TOO_LOW") | ("NOT_A_WHATSAPP_NUMBER") | ("COUNTRY_NOT_SUPPORTED") | ("WHATSAPP_CALL_PERMISSION_REQUIRED") | ("PERMISSION_REQUEST_LIMIT_REACHED") | ("PERMISSION_TEMPLATE_MISSING") | ("DAILY_CALL_LIMIT_REACHED") | ("WHATSAPP_CALL_ACTIVE") | ("WHATSAPP_CALL_ALREADY_ANSWERED") | ("WHATSAPP_CALL_NOT_ACTIVE") | ("WHATSAPP_RECORDING_NOT_ALLOWED") | ("WHATSAPP_RECORDING_PURPOSE_REQUIRED") | ("WHATSAPP_RECORDING_PURPOSE_TOO_LONG") | ("WHATSAPP_RECORDING_ANNOUNCEMENT_LANGUAGE_REQUIRED")) | (null); nextAllowedAt: (string) | (null); warnings: Array<("unanswered_calls_reconsider") | ("next_unanswered_call_revokes_permission")>; permission: { status: ("no_permission") | ("temporary") | ("permanent"); expiresAt: (string) | (null); grantedBy: (("client_call") | ("permission_request")) | (null); }; callsRemaining24h: (number) | (null); recovery: ({ operation: string; args: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null); }) | (null); }) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR") | ("INVALID_STATE")>;
+    input: { clientId: string; phoneNumberId?: string | undefined; cursor?: string | undefined; limit?: number | undefined; };
+    output: { id: string; clientId: string; messages: Array<{ id: string; providerMessageId: (string) | (null); contextMessageId: (string) | (null); direction: ("inbound") | ("outbound"); messageType: ("text") | ("image") | ("video") | ("audio") | ("document") | ("template") | ("sticker") | ("location") | ("reaction") | ("interactive") | ("button"); textBody: (string) | (null); caption: (string) | (null); status: ("pending") | ("sent") | ("delivered") | ("read") | ("failed"); sentAt: string; sentBy: ({ id: string; displayName: string; }) | (null); templateName: (string) | (null); mediaMimeType: (string) | (null); mediaFileName: (string) | (null); reactions: Array<{ emoji: string; sender: string; reactedAt: string; direction: (("inbound") | ("outbound")) | (null); }>; interactive: (({ type: "button"; header: ({ type: "text"; text: string; }) | (null); body: string; footer: (string) | (null); buttons: Array<{ id: string; title: string; }>; }) | ({ type: "list"; header: ({ type: "text"; text: string; }) | (null); body: string; footer: (string) | (null); buttonText: string; sections: Array<{ title: (string) | (null); rows: Array<{ id: string; title: string; description: (string) | (null); }>; }>; }) | ({ type: "cta_url"; header: ({ type: "text"; text: string; }) | (null); body: string; footer: (string) | (null); displayText: string; url: string; })) | (null); interactiveReply: (({ type: "button_reply"; id: (string) | (null); title: (string) | (null); }) | ({ type: "list_reply"; id: (string) | (null); title: (string) | (null); description: (string) | (null); }) | ({ type: "nfm_reply"; name: (string) | (null); body: (string) | (null); responseJson: (string) | (null); }) | ({ type: "button"; title: (string) | (null); payload: (string) | (null); })) | (null); }>; nextCursor: (string) | (null); conversation: (CommunicationsConversationsCreateOutput) | (null); capabilities: { canSaveMediaToFiles: boolean; }; calling: ({ waId: (string) | (null); canCall: boolean; canRequestPermission: boolean; blockReasonCode: (("WHATSAPP_NOT_CONNECTED") | ("CALLING_NOT_ENABLED") | ("ELIGIBILITY_MISSING") | ("MESSAGING_LIMIT_TOO_LOW") | ("NOT_A_WHATSAPP_NUMBER") | ("COUNTRY_NOT_SUPPORTED") | ("WHATSAPP_CALL_PERMISSION_REQUIRED") | ("PERMISSION_REQUEST_LIMIT_REACHED") | ("PERMISSION_TEMPLATE_MISSING") | ("DAILY_CALL_LIMIT_REACHED") | ("WHATSAPP_CALL_ACTIVE") | ("WHATSAPP_CALL_ALREADY_ANSWERED") | ("WHATSAPP_CALL_NOT_ACTIVE") | ("WHATSAPP_RECORDING_NOT_ALLOWED") | ("WHATSAPP_RECORDING_PURPOSE_REQUIRED") | ("WHATSAPP_RECORDING_PURPOSE_TOO_LONG") | ("WHATSAPP_RECORDING_ANNOUNCEMENT_LANGUAGE_REQUIRED")) | (null); nextAllowedAt: (string) | (null); warnings: Array<("unanswered_calls_reconsider") | ("next_unanswered_call_revokes_permission")>; permission: { status: ("no_permission") | ("temporary") | ("permanent"); expiresAt: (string) | (null); grantedBy: (("client_call") | ("permission_request")) | (null); }; callsRemaining24h: (number) | (null); recovery: ({ operation: string; args: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null); }) | (null); }) | (null); };
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR" | "INVALID_STATE">;
   };
   "communications.whatsapp.connection.get": {
     input: Record<string, never>;
     output: { id: "connection"; status: ("ready") | ("missing_provider_account") | ("missing_integration") | ("missing_waba") | ("missing_credential") | ("ambiguous_credential"); capabilities: { canSyncTemplates: boolean; canCreateTemplates: boolean; canManagePhoneNumbers: boolean; }; configuration: { metaAppId: (string) | (null); embeddedSignupConfigId: (string) | (null); graphApiVersion: string; }; providerAccountIds: Array<string>; phoneNumbers: Array<{ id: string; displayPhoneNumber: string; displayName: (string) | (null); verifiedName: (string) | (null); qualityRating: (string) | (null); registrationStatus: (("registered") | ("pending")) | (null); registrationError: ({ code: (number) | (null); subcode: (number) | (null); message: (string) | (null); }) | (null); default: boolean; }>; recovery: ({ operation: string; }) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode>;
   };
   "communications.whatsapp.templates.list": {
-    input: { providerAccountId?: string | undefined; limit?: number | undefined; cursor?: string | undefined; };
-    output: { items: Array<{ id: string; name: string; language: string; category: string; bodyText: string; variableCount: number; header: ({ format: ("text") | ("image") | ("video") | ("document"); text: (string) | (null); variableCount: number; }) | (null); buttons: Array<{ index: number; type: string; text: string; url: (string) | (null); parameterized: boolean; }>; providerAccountId: (string) | (null); }>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+    input: { include?: Array<("header") | ("buttons") | ("bodyText")> | undefined; providerAccountId?: string | undefined; limit?: number | undefined; cursor?: string | undefined; };
+    output: { items: Array<{ id: string; name: string; language: string; category: string; bodyText: (string) | (null); bodyTextPreview: string; variableCount: number; header: ({ format: ("text") | ("image") | ("video") | ("document"); text: (string) | (null); variableCount: number; }) | (null); buttons: Array<{ index: number; type: string; text: string; url: (string) | (null); parameterized: boolean; }>; providerAccountId: (string) | (null); }>; nextCursor: (string) | (null); };
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
   };
 };
 
@@ -156,6 +166,7 @@ export const communicationsOperationIds = [
   "communications.emailAccounts.sendLimits.update",
   "communications.emailAccounts.visibility.update",
   "communications.emailDraft.generate",
+  "communications.messages.attachments.get",
   "communications.messages.get",
   "communications.messages.list",
   "communications.messages.scheduled.cancel",
@@ -170,6 +181,7 @@ export const communicationsOperationIds = [
   "communications.replyClassifications.create",
   "communications.templates.list",
   "communications.templates.rendered.get",
+  "communications.threads.list",
   "communications.whatsapp.clientThread.get",
   "communications.whatsapp.connection.get",
   "communications.whatsapp.templates.list",
@@ -185,9 +197,6 @@ export const communicationsOperationMetadata: Readonly<Record<CommunicationsOper
     method: "communicationsConversationsCreate",
     contractUri: "moreflow://operations/communications.conversations.create/contract",
     outputSchemaUri: "moreflow://operations/communications.conversations.create/output-schema",
-    get errors() {
-      return declaredErrors("communications.conversations.create", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11]);
-    }
   },
   "communications.conversations.delete": {
     kind: "mutation",
@@ -198,9 +207,6 @@ export const communicationsOperationMetadata: Readonly<Record<CommunicationsOper
     method: "communicationsConversationsDelete",
     contractUri: "moreflow://operations/communications.conversations.delete/contract",
     outputSchemaUri: "moreflow://operations/communications.conversations.delete/output-schema",
-    get errors() {
-      return declaredErrors("communications.conversations.delete", [22,25,16,1,2,3,4,6,7,8,9,10,11,363,364,365]);
-    }
   },
   "communications.conversations.list": {
     kind: "query",
@@ -211,9 +217,6 @@ export const communicationsOperationMetadata: Readonly<Record<CommunicationsOper
     method: "communicationsConversationsList",
     contractUri: "moreflow://operations/communications.conversations.list/contract",
     outputSchemaUri: "moreflow://operations/communications.conversations.list/output-schema",
-    get errors() {
-      return declaredErrors("communications.conversations.list", [25,16,0,2,3,4,7,8,9,10,11,366,367]);
-    }
   },
   "communications.conversations.restore": {
     kind: "mutation",
@@ -224,9 +227,6 @@ export const communicationsOperationMetadata: Readonly<Record<CommunicationsOper
     method: "communicationsConversationsRestore",
     contractUri: "moreflow://operations/communications.conversations.restore/contract",
     outputSchemaUri: "moreflow://operations/communications.conversations.restore/output-schema",
-    get errors() {
-      return declaredErrors("communications.conversations.restore", [22,25,16,1,2,3,4,5,6,7,8,9,10,11,363]);
-    }
   },
   "communications.conversations.unreadCount.get": {
     kind: "query",
@@ -237,9 +237,6 @@ export const communicationsOperationMetadata: Readonly<Record<CommunicationsOper
     method: "communicationsConversationsUnreadCountGet",
     contractUri: "moreflow://operations/communications.conversations.unreadCount.get/contract",
     outputSchemaUri: "moreflow://operations/communications.conversations.unreadCount.get/output-schema",
-    get errors() {
-      return declaredErrors("communications.conversations.unreadCount.get", [22,25,16,0,2,3,4,7,8,9,10,11]);
-    }
   },
   "communications.conversations.update": {
     kind: "mutation",
@@ -250,9 +247,6 @@ export const communicationsOperationMetadata: Readonly<Record<CommunicationsOper
     method: "communicationsConversationsUpdate",
     contractUri: "moreflow://operations/communications.conversations.update/contract",
     outputSchemaUri: "moreflow://operations/communications.conversations.update/output-schema",
-    get errors() {
-      return declaredErrors("communications.conversations.update", [22,25,16,1,2,3,4,5,6,7,8,9,10,11,368,369,370,371]);
-    }
   },
   "communications.emailAccounts.list": {
     kind: "query",
@@ -263,9 +257,6 @@ export const communicationsOperationMetadata: Readonly<Record<CommunicationsOper
     method: "communicationsEmailAccountsList",
     contractUri: "moreflow://operations/communications.emailAccounts.list/contract",
     outputSchemaUri: "moreflow://operations/communications.emailAccounts.list/output-schema",
-    get errors() {
-      return declaredErrors("communications.emailAccounts.list", [22,25,16,0,2,3,4,7,8,9,10,11,17]);
-    }
   },
   "communications.emailAccounts.sendLimits.update": {
     kind: "mutation",
@@ -276,9 +267,6 @@ export const communicationsOperationMetadata: Readonly<Record<CommunicationsOper
     method: "communicationsEmailAccountsSendLimitsUpdate",
     contractUri: "moreflow://operations/communications.emailAccounts.sendLimits.update/contract",
     outputSchemaUri: "moreflow://operations/communications.emailAccounts.sendLimits.update/output-schema",
-    get errors() {
-      return declaredErrors("communications.emailAccounts.sendLimits.update", [22,25,16,0,2,3,4,5,6,7,8,9,10,11]);
-    }
   },
   "communications.emailAccounts.visibility.update": {
     kind: "mutation",
@@ -289,9 +277,6 @@ export const communicationsOperationMetadata: Readonly<Record<CommunicationsOper
     method: "communicationsEmailAccountsVisibilityUpdate",
     contractUri: "moreflow://operations/communications.emailAccounts.visibility.update/contract",
     outputSchemaUri: "moreflow://operations/communications.emailAccounts.visibility.update/output-schema",
-    get errors() {
-      return declaredErrors("communications.emailAccounts.visibility.update", [22,25,16,0,2,3,4,5,6,7,8,9,10,11]);
-    }
   },
   "communications.emailDraft.generate": {
     kind: "mutation",
@@ -302,9 +287,16 @@ export const communicationsOperationMetadata: Readonly<Record<CommunicationsOper
     method: "communicationsEmailDraftGenerate",
     contractUri: "moreflow://operations/communications.emailDraft.generate/contract",
     outputSchemaUri: "moreflow://operations/communications.emailDraft.generate/output-schema",
-    get errors() {
-      return declaredErrors("communications.emailDraft.generate", [22,25,16,1,3,4,6,7,8,9,10,11,372,373,374,375,376]);
-    }
+  },
+  "communications.messages.attachments.get": {
+    kind: "query",
+    stability: "beta",
+    contractVersion: 1,
+    idempotencyRequired: false,
+    cursor: false,
+    method: "communicationsMessagesAttachmentsGet",
+    contractUri: "moreflow://operations/communications.messages.attachments.get/contract",
+    outputSchemaUri: "moreflow://operations/communications.messages.attachments.get/output-schema",
   },
   "communications.messages.get": {
     kind: "query",
@@ -315,9 +307,6 @@ export const communicationsOperationMetadata: Readonly<Record<CommunicationsOper
     method: "communicationsMessagesGet",
     contractUri: "moreflow://operations/communications.messages.get/contract",
     outputSchemaUri: "moreflow://operations/communications.messages.get/output-schema",
-    get errors() {
-      return declaredErrors("communications.messages.get", [22,25,16,2,3,4,7,8,9,10,11,377]);
-    }
   },
   "communications.messages.list": {
     kind: "query",
@@ -328,9 +317,6 @@ export const communicationsOperationMetadata: Readonly<Record<CommunicationsOper
     method: "communicationsMessagesList",
     contractUri: "moreflow://operations/communications.messages.list/contract",
     outputSchemaUri: "moreflow://operations/communications.messages.list/output-schema",
-    get errors() {
-      return declaredErrors("communications.messages.list", [25,16,0,2,3,4,7,8,9,10,11,378,379]);
-    }
   },
   "communications.messages.scheduled.cancel": {
     kind: "mutation",
@@ -341,9 +327,6 @@ export const communicationsOperationMetadata: Readonly<Record<CommunicationsOper
     method: "communicationsMessagesScheduledCancel",
     contractUri: "moreflow://operations/communications.messages.scheduled.cancel/contract",
     outputSchemaUri: "moreflow://operations/communications.messages.scheduled.cancel/output-schema",
-    get errors() {
-      return declaredErrors("communications.messages.scheduled.cancel", [22,1,2,3,4,6,7,8,9,10,11,380,381,382,383,384]);
-    }
   },
   "communications.messages.scheduled.create": {
     kind: "mutation",
@@ -354,9 +337,6 @@ export const communicationsOperationMetadata: Readonly<Record<CommunicationsOper
     method: "communicationsMessagesScheduledCreate",
     contractUri: "moreflow://operations/communications.messages.scheduled.create/contract",
     outputSchemaUri: "moreflow://operations/communications.messages.scheduled.create/output-schema",
-    get errors() {
-      return declaredErrors("communications.messages.scheduled.create", [25,1,2,3,4,6,7,8,9,10,11,385,386,387,388,389,390]);
-    }
   },
   "communications.messages.scheduled.get": {
     kind: "query",
@@ -367,9 +347,6 @@ export const communicationsOperationMetadata: Readonly<Record<CommunicationsOper
     method: "communicationsMessagesScheduledGet",
     contractUri: "moreflow://operations/communications.messages.scheduled.get/contract",
     outputSchemaUri: "moreflow://operations/communications.messages.scheduled.get/output-schema",
-    get errors() {
-      return declaredErrors("communications.messages.scheduled.get", [22,25,16,2,3,4,7,8,9,10,11,380,391,384]);
-    }
   },
   "communications.messages.scheduled.list": {
     kind: "query",
@@ -380,9 +357,6 @@ export const communicationsOperationMetadata: Readonly<Record<CommunicationsOper
     method: "communicationsMessagesScheduledList",
     contractUri: "moreflow://operations/communications.messages.scheduled.list/contract",
     outputSchemaUri: "moreflow://operations/communications.messages.scheduled.list/output-schema",
-    get errors() {
-      return declaredErrors("communications.messages.scheduled.list", [22,25,16,2,3,4,7,8,9,10,11,392,393,384]);
-    }
   },
   "communications.messages.scheduled.update": {
     kind: "mutation",
@@ -393,9 +367,6 @@ export const communicationsOperationMetadata: Readonly<Record<CommunicationsOper
     method: "communicationsMessagesScheduledUpdate",
     contractUri: "moreflow://operations/communications.messages.scheduled.update/contract",
     outputSchemaUri: "moreflow://operations/communications.messages.scheduled.update/output-schema",
-    get errors() {
-      return declaredErrors("communications.messages.scheduled.update", [22,1,2,3,4,6,7,8,9,10,11,380,381,382,394,384]);
-    }
   },
   "communications.messages.send": {
     kind: "mutation",
@@ -406,9 +377,6 @@ export const communicationsOperationMetadata: Readonly<Record<CommunicationsOper
     method: "communicationsMessagesSend",
     contractUri: "moreflow://operations/communications.messages.send/contract",
     outputSchemaUri: "moreflow://operations/communications.messages.send/output-schema",
-    get errors() {
-      return declaredErrors("communications.messages.send", [22,16,1,2,4,6,8,9,10,11,385,395,396,386,397,398,399,400,401,402,403,404,405]);
-    }
   },
   "communications.messaging.capabilities.get": {
     kind: "query",
@@ -419,9 +387,6 @@ export const communicationsOperationMetadata: Readonly<Record<CommunicationsOper
     method: "communicationsMessagingCapabilitiesGet",
     contractUri: "moreflow://operations/communications.messaging.capabilities.get/contract",
     outputSchemaUri: "moreflow://operations/communications.messaging.capabilities.get/output-schema",
-    get errors() {
-      return declaredErrors("communications.messaging.capabilities.get", [22,25,16,0,2,3,4,7,8,9,10,11]);
-    }
   },
   "communications.outboundGovernor.get": {
     kind: "query",
@@ -432,9 +397,6 @@ export const communicationsOperationMetadata: Readonly<Record<CommunicationsOper
     method: "communicationsOutboundGovernorGet",
     contractUri: "moreflow://operations/communications.outboundGovernor.get/contract",
     outputSchemaUri: "moreflow://operations/communications.outboundGovernor.get/output-schema",
-    get errors() {
-      return declaredErrors("communications.outboundGovernor.get", [22,25,16,0,2,3,4,7,8,9,10,11,406]);
-    }
   },
   "communications.portalLinks.send": {
     kind: "mutation",
@@ -445,9 +407,6 @@ export const communicationsOperationMetadata: Readonly<Record<CommunicationsOper
     method: "communicationsPortalLinksSend",
     contractUri: "moreflow://operations/communications.portalLinks.send/contract",
     outputSchemaUri: "moreflow://operations/communications.portalLinks.send/output-schema",
-    get errors() {
-      return declaredErrors("communications.portalLinks.send", [22,25,16,1,2,4,5,6,8,9,10,11,330,407,408,409,410,411,412,400,402,403,404,405]);
-    }
   },
   "communications.replyClassifications.create": {
     kind: "mutation",
@@ -458,9 +417,6 @@ export const communicationsOperationMetadata: Readonly<Record<CommunicationsOper
     method: "communicationsReplyClassificationsCreate",
     contractUri: "moreflow://operations/communications.replyClassifications.create/contract",
     outputSchemaUri: "moreflow://operations/communications.replyClassifications.create/output-schema",
-    get errors() {
-      return declaredErrors("communications.replyClassifications.create", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,413]);
-    }
   },
   "communications.templates.list": {
     kind: "query",
@@ -471,9 +427,6 @@ export const communicationsOperationMetadata: Readonly<Record<CommunicationsOper
     method: "communicationsTemplatesList",
     contractUri: "moreflow://operations/communications.templates.list/contract",
     outputSchemaUri: "moreflow://operations/communications.templates.list/output-schema",
-    get errors() {
-      return declaredErrors("communications.templates.list", [22,25,16,0,2,3,4,7,8,9,10,11,17]);
-    }
   },
   "communications.templates.rendered.get": {
     kind: "query",
@@ -484,9 +437,16 @@ export const communicationsOperationMetadata: Readonly<Record<CommunicationsOper
     method: "communicationsTemplatesRenderedGet",
     contractUri: "moreflow://operations/communications.templates.rendered.get/contract",
     outputSchemaUri: "moreflow://operations/communications.templates.rendered.get/output-schema",
-    get errors() {
-      return declaredErrors("communications.templates.rendered.get", [22,25,16,2,3,4,7,8,9,10,11,414,415]);
-    }
+  },
+  "communications.threads.list": {
+    kind: "query",
+    stability: "stable",
+    contractVersion: 1,
+    idempotencyRequired: false,
+    cursor: true,
+    method: "communicationsThreadsList",
+    contractUri: "moreflow://operations/communications.threads.list/contract",
+    outputSchemaUri: "moreflow://operations/communications.threads.list/output-schema",
   },
   "communications.whatsapp.clientThread.get": {
     kind: "query",
@@ -497,9 +457,6 @@ export const communicationsOperationMetadata: Readonly<Record<CommunicationsOper
     method: "communicationsWhatsappClientThreadGet",
     contractUri: "moreflow://operations/communications.whatsapp.clientThread.get/contract",
     outputSchemaUri: "moreflow://operations/communications.whatsapp.clientThread.get/output-schema",
-    get errors() {
-      return declaredErrors("communications.whatsapp.clientThread.get", [22,25,16,0,2,3,4,7,8,9,10,11,416,417]);
-    }
   },
   "communications.whatsapp.connection.get": {
     kind: "query",
@@ -510,22 +467,16 @@ export const communicationsOperationMetadata: Readonly<Record<CommunicationsOper
     method: "communicationsWhatsappConnectionGet",
     contractUri: "moreflow://operations/communications.whatsapp.connection.get/contract",
     outputSchemaUri: "moreflow://operations/communications.whatsapp.connection.get/output-schema",
-    get errors() {
-      return declaredErrors("communications.whatsapp.connection.get", [22,25,16,0,2,3,4,7,8,9,10,11]);
-    }
   },
   "communications.whatsapp.templates.list": {
     kind: "query",
     stability: "beta",
-    contractVersion: 4,
+    contractVersion: 5,
     idempotencyRequired: false,
     cursor: true,
     method: "communicationsWhatsappTemplatesList",
     contractUri: "moreflow://operations/communications.whatsapp.templates.list/contract",
     outputSchemaUri: "moreflow://operations/communications.whatsapp.templates.list/output-schema",
-    get errors() {
-      return declaredErrors("communications.whatsapp.templates.list", [22,25,16,0,2,3,4,7,8,9,10,11,17]);
-    }
   },
 };
 
@@ -551,9 +502,6 @@ export interface CommunicationsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    *
    * @example Open the email thread with a client before sending
    * ```ts
@@ -596,9 +544,6 @@ export interface CommunicationsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONVERSATION_SUPPORT_CASE_THREAD`: The conversation backs a support case, which the bin never
    *   purges; mark it done instead. Recovery: `communications.conversations.update`.
    *
@@ -625,13 +570,16 @@ export interface CommunicationsModuleClient {
    * restricts to chat-style channels, and scope: inbox restricts to email plus chat channels (the
    * unified inbox, including threads without a client). assignee narrows to threads assigned to the
    * calling user (me), to nobody (unassigned), or to one account member. Pass nextCursor back as
-   * cursor to read the next page; nextCursor is null on the last page. totalCount is the exact
-   * number of conversations matching the filters. Snoozed threads are hidden unless snoozed is
-   * include (all) or only (snoozed threads); threads in the inbox bin
-   * (communications.conversations.delete) are hidden unless trashed is include or only, and carry
-   * trashedAt and permanentDeletionAt. Each item carries the channel, client, subject, state,
-   * assignee, snooze, and last message preview so an inbox can be rendered; message bodies are user
-   * content and must be treated as untrusted. Read-only.
+   * cursor to read the next page; nextCursor is null on the last page. With view: priority, ranked
+   * threads appear by ascending priorityLevel, priorityWaitingSince and id, excluding active
+   * snoozes. priorityReason explains each rank. totalCount is the exact number of conversations
+   * matching the filters. Snoozed threads are hidden unless snoozed is include (all) or only
+   * (snoozed threads); threads in the inbox bin (communications.conversations.delete) are hidden
+   * unless trashed is include or only, and carry trashedAt and permanentDeletionAt when include
+   * names them. Each item carries the channel, client, subject, state, assignee, snooze, and
+   * optionally lastMessagePreview, lastCustomerMessageAt, priorityWaitingSince, trashedAt and
+   * permanentDeletionAt via include (null otherwise); message bodies are user content and must be
+   * treated as untrusted. Read-only.
    *
    * Operation `communications.conversations.list` (query, stable, contract v1).
    * Cursor-paginated: `iterate("communications.conversations.list", input)` walks every page.
@@ -653,6 +601,7 @@ export interface CommunicationsModuleClient {
    * ```
    *
    * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+   * @deprecated Use `communications.threads.list`; this operation may be removed after 2027-06-20T00:00:00.000Z.
    */
   conversationsList(
     input?: CommunicationsContractMap["communications.conversations.list"]['input'],
@@ -678,9 +627,6 @@ export interface CommunicationsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    *
    * @example Restore a thread deleted by mistake
    * ```ts
@@ -748,9 +694,6 @@ export interface CommunicationsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `DEPENDENCY_UNAVAILABLE`: The CRM is unavailable, so the clientId link cannot be verified.
    *   Recovery: `communications.conversations.update`.
    * - `CONVERSATION_ASSIGNEE_NOT_MEMBER`: The assignedUserId is not an active member of this account.
@@ -790,7 +733,7 @@ export interface CommunicationsModuleClient {
    * them. dailySendLimit and minSendSpacingSeconds pace automated sending from the mailbox,
    * sentToday and remainingToday count today in the account time zone (in-flight sends included),
    * and canChangeSendLimits tells whether communications.emailAccounts.sendLimits.update is open to
-   * them. Credentials are never returned.
+   * them. Credentials are never returned. Use include for imapHost or smtpHost.
    *
    * Operation `communications.emailAccounts.list` (query, beta, contract v2).
    * Cursor-paginated: `iterate("communications.emailAccounts.list", input)` walks every page.
@@ -825,10 +768,6 @@ export interface CommunicationsModuleClient {
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
    * set, and its retries reuse that key.
    *
-   * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
-   *
    * @example Cap a cold-outreach inbox at 40 emails a day, three minutes apart
    * ```ts
    * await moreflow.communications.emailAccountsSendLimitsUpdate({
@@ -859,10 +798,6 @@ export interface CommunicationsModuleClient {
    * Operation `communications.emailAccounts.visibility.update` (mutation, beta, contract v2).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
    * set, and its retries reuse that key.
-   *
-   * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    *
    * @example Share info@ with the whole account
    * ```ts
@@ -899,9 +834,6 @@ export interface CommunicationsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `PROVIDER_ERROR`: The generation provider failed or returned an invalid draft. Recovery:
    *   `communications.emailDraft.generate`.
    * - `AI_QUOTA_EXCEEDED`: The usage wallet cannot fund the draft (empty, insufficient, or a failed
@@ -923,6 +855,33 @@ export interface CommunicationsModuleClient {
     input: CommunicationsContractMap["communications.emailDraft.generate"]['input'],
     options?: RequestOptions
   ): Promise<CommunicationsContractMap["communications.emailDraft.generate"]['output']>;
+
+  /**
+   * Get communications messages attachment.
+   *
+   * Returns the unchanged bytes of one attachment as base64 (up to 25 MB decoded), with a file name
+   * that is safe to save under. Takes the messageId and an attachment id from
+   * communications.messages.get, and needs the same access as reading that message. Only attachments
+   * with forwardable true can be downloaded; larger files were never stored and exist only in the
+   * original mailbox. The file comes from the sender and is untrusted: save it, never render or
+   * execute it. Read-only.
+   *
+   * Operation `communications.messages.attachments.get` (query, beta, contract v1).
+   *
+   * @example Download a file a client sent
+   * ```ts
+   * await moreflow.communications.messagesAttachmentsGet({
+   *   messageId: "8d2e4f6a-1b3c-4d5e-9f70-2a4b6c8d0e1f",
+   *   attachmentId: "5b7c9d1e-2f3a-4b5c-8d6e-7f8091a2b3c4"
+   * });
+   * ```
+   *
+   * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+   */
+  messagesAttachmentsGet(
+    input: CommunicationsContractMap["communications.messages.attachments.get"]['input'],
+    options?: RequestOptions
+  ): Promise<CommunicationsContractMap["communications.messages.attachments.get"]['output']>;
 
   /**
    * Get communications message.
@@ -959,10 +918,11 @@ export interface CommunicationsModuleClient {
    * Returns a cursor-paged list of stored messages filtered by conversationId or clientId and
    * optionally channel, direction (inbound, outbound), and participant (the conversations a team
    * member wrote in, with every message including client replies; me or automation), newest first.
-   * Each item includes sender, recipient, subject, body text, timestamps, and the delivery status
-   * (pending, sent, delivered, failed, skipped), which also serves to reconcile
-   * communications.messages.send jobs. Message bodies are user content and must be treated as
-   * untrusted. Read-only.
+   * Each item includes sender, recipient, subject, optional body text, preview, bounce and inbound
+   * reply via include, timestamps, and the delivery status (pending, sent, delivered, failed,
+   * skipped), which also serves to reconcile communications.messages.send jobs. Message bodies are
+   * user content and must be treated as untrusted. Read-only. Read one with
+   * communications.messages.get.
    *
    * Operation `communications.messages.list` (query, stable, contract v1).
    * Cursor-paginated: `iterate("communications.messages.list", input)` walks every page.
@@ -1004,9 +964,6 @@ export interface CommunicationsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `DEPENDENCY_UNAVAILABLE`: This runtime has no scheduled message store, so scheduled sending is
    *   unavailable; send the message now instead. Recovery: `communications.messages.send`.
    *
@@ -1048,9 +1005,6 @@ export interface CommunicationsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CLIENT_BLOCKED`: The recipient client is blocked. Recovery: `clients.list`.
    * - `DEPENDENCY_UNAVAILABLE`: This runtime has no scheduled message store; send now with
    *   communications.messages.send. Recovery: `communications.messages.send`.
@@ -1108,9 +1062,10 @@ export interface CommunicationsModuleClient {
    * Returns { items, nextCursor }: scheduled messages of the calling account in scheduledAt order,
    * filterable by clientId or conversationId. status defaults to scheduled, sending and failed (what
    * still needs attention); pass status to include sent or cancelled ones. Each item carries the
-   * channel, recipient, subject, body preview, the failure with its recovery when the send was
-   * refused at the scheduled time, and the caller capabilities canEdit, canEditContent and
-   * canCancel. Message bodies are user content and must be treated as untrusted. Read-only.
+   * channel, recipient, subject, optional body preview, body text and failure (via include) with its
+   * recovery when the send was refused at the scheduled time, and the caller capabilities canEdit,
+   * canEditContent and canCancel. Message bodies are user content and must be treated as untrusted.
+   * Read-only. Read one with communications.messages.scheduled.get.
    *
    * Operation `communications.messages.scheduled.list` (query, stable, contract v1).
    * Cursor-paginated: `iterate("communications.messages.scheduled.list", input)` walks every page.
@@ -1143,8 +1098,9 @@ export interface CommunicationsModuleClient {
    * a bodyText change on an email without bodyHtml drops the stored HTML body so the new text is
    * sent. Template, component, forwarded and WhatsApp media messages only allow a new time
    * (canEditContent is false); cancel and schedule a new one instead. Only the member who scheduled
-   * it or an account owner or admin may change it (canEdit). Fails with INVALID_STATE once the
-   * dispatch job has claimed it.
+   * it may edit its content (canEditContent), because it is sent as that member; an account owner or
+   * admin may still reschedule (canEdit) or cancel it. Fails with INVALID_STATE once the dispatch
+   * job has claimed it.
    *
    * Operation `communications.messages.scheduled.update` (mutation, stable, contract v1).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
@@ -1156,9 +1112,6 @@ export interface CommunicationsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `DEPENDENCY_UNAVAILABLE`: This runtime has no scheduled message store, so scheduled sending is
    *   unavailable; send the message now instead. Recovery: `communications.messages.send`.
    *
@@ -1180,19 +1133,14 @@ export interface CommunicationsModuleClient {
   /**
    * Send communications message.
    *
-   * Queues a single message on the given channel: toAddress (or the client's stored contact when
-   * clientId is set), subject and bodyText/bodyHtml for email, and files as
-   * attachmentStorageObjectIds (uploaded storage objects of the account, read server-side) or Flow
-   * artifacts. To forward an email, set forwardedFromMessageId and optionally forwardedAttachmentIds
-   * to re-send that message's stored files without re-uploading them. The message is stored, linked
-   * to a conversation, and handed to the provider, then its status moves from pending to sent,
-   * delivered, failed, or skipped (poll with communications.messages.list). Select providerAccountId
-   * for a connected Gmail or Microsoft mailbox the caller may use (a private mailbox of someone else
-   * gives MAILBOX_PRIVATE) or senderDomainId for a verified sending domain. Microsoft replies use
-   * replyToMessageId from an imported message in the same mailbox; for email, conversationId keeps
-   * the message in that existing thread. Graph acceptance or uncertainty remains queued until Sent
-   * Items confirms submission; an uncertain attempt must not be resent. Always asks for confirmation
-   * because a delivered message cannot be taken back.
+   * Queue one message to toAddress or clientId after confirmation. Delivery is irreversible. Email
+   * takes subject, bodyText/bodyHtml, conversationId for threading and account
+   * attachmentStorageObjectIds or Flow artifacts. Forward stored files via forwardedFromMessageId
+   * and optional forwardedAttachmentIds. Use senderDomainId for a verified domain or
+   * providerAccountId for accessible Gmail or Microsoft mailboxes (otherwise MAILBOX_PRIVATE).
+   * Microsoft replyToMessageId must come from that mailbox. Graph stays queued until Sent Items
+   * confirms submission. Never resend uncertain attempts. Poll communications.messages.list for
+   * pending, sent, delivered, failed or skipped.
    *
    * Operation `communications.messages.send` (mutation, stable, contract v1).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
@@ -1204,9 +1152,6 @@ export interface CommunicationsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `DEPENDENCY_UNAVAILABLE`: Recipient or attachment verification dependencies are unavailable.
    *   Recovery: `communications.messages.send`.
    * - `CLIENT_BLOCKED`: The recipient client is blocked. Recovery: `clients.list`.
@@ -1313,9 +1258,6 @@ export interface CommunicationsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CLIENT_BLOCKED`: The client is blocked or archived. Recovery: `clients.list`.
    * - `RECIPIENT_NOT_ON_CLIENT`: The chosen address is not a saved e-mail contact point of this
    *   client. Recovery: `clients.contactPoints.create`.
@@ -1352,7 +1294,7 @@ export interface CommunicationsModuleClient {
    * question, out of office, unsubscribe), persists the label on the message, records account e-mail
    * or channel suppression for explicit opt-outs, and dispatches the inbound_reply_classified
    * automation trigger. Returns the classification with confidence, whether a person must answer the
-   * reply (needsHumanResponse), its urgency (low, normal, high), and a recommended follow-up
+   * reply (needsHumanResponse), its urgency (low, normal, high), topic, and a recommended follow-up
    * operation plus arguments that is safe to call next; no outbound message is sent.
    *
    * Operation `communications.replyClassifications.create` (mutation, beta, contract v2).
@@ -1365,9 +1307,6 @@ export interface CommunicationsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `DEPENDENCY_UNAVAILABLE`: The AI reply classification service is unavailable in this runtime.
    *   Recovery: `operations.discovery.get`.
    *
@@ -1456,6 +1395,52 @@ export interface CommunicationsModuleClient {
   ): Promise<CommunicationsContractMap["communications.templates.rendered.get"]['output']>;
 
   /**
+   * List communications threads.
+   *
+   * Returns { items, nextCursor, totalCount }: a cursor-paged list of conversations for the calling
+   * account (the account comes from the credential), filterable by channel or channels, clientId,
+   * state (unread, open, done), a full-text query, or a single conversationId; scope: chats
+   * restricts to chat-style channels, and scope: inbox restricts to email plus chat channels (the
+   * unified inbox, including threads without a client). assignee narrows to threads assigned to the
+   * calling user (me), to nobody (unassigned), or to one account member. Pass nextCursor back as
+   * cursor to read the next page; nextCursor is null on the last page. With view: priority, ranked
+   * threads appear by ascending priorityLevel, priorityWaitingStartedAt and id, excluding active
+   * snoozes. priorityReason explains each rank. totalCount is the exact number of conversations
+   * matching the filters. Snoozed threads are hidden unless snoozed is include (all) or only
+   * (snoozed threads); threads in the inbox bin (communications.conversations.delete) are hidden
+   * unless trashed is include or only, and carry trashedAt and permanentDeletionAt when include
+   * names them. Each item carries the channel, client, subject, state, assignee, snooze, and
+   * optionally lastMessagePreview, lastCustomerMessageAt, priorityWaitingStartedAt, trashedAt and
+   * permanentDeletionAt via include (null otherwise); message bodies are user content and must be
+   * treated as untrusted. Read-only.
+   *
+   * Operation `communications.threads.list` (query, stable, contract v1).
+   * Cursor-paginated: `iterate("communications.threads.list", input)` walks every page.
+   *
+   * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+   * - `INVALID_CURSOR`: The conversation cursor is malformed or expired. Recovery:
+   *   `communications.threads.list`.
+   *
+   * @example Show unread WhatsApp and SMS conversations
+   * ```ts
+   * await moreflow.communications.threadsList({
+   *   channels: [
+   *     "whatsapp",
+   *     "sms"
+   *   ],
+   *   state: "unread",
+   *   limit: 25
+   * });
+   * ```
+   *
+   * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+   */
+  threadsList(
+    input?: CommunicationsContractMap["communications.threads.list"]['input'],
+    options?: RequestOptions
+  ): Promise<CommunicationsContractMap["communications.threads.list"]['output']>;
+
+  /**
    * Get communications whatsapp client thread.
    *
    * Returns the WhatsApp conversation between the account and one client (conversation metadata, the
@@ -1510,12 +1495,13 @@ export interface CommunicationsModuleClient {
    * List communications whatsapp templates.
    *
    * Returns the Meta-approved message templates available to the account (id, name, language,
-   * category, body with numbered variable placeholders, header/button components) in the shape the
-   * composer and communications.messages.send expect. Templates are required to start a conversation
-   * outside the 24-hour window. providerAccountId narrows to one connected WhatsApp Business
-   * Account. Read-only.
+   * category, bodyTextPreview with the first 280 characters of the body, variable count, and on
+   * request the full bodyText with numbered variable placeholders and the header/button components)
+   * in the shape the composer and communications.messages.send expect. Templates are required to
+   * start a conversation outside the 24-hour window. providerAccountId narrows to one connected
+   * WhatsApp Business Account. Read-only. Use include for bodyText, header, or buttons.
    *
-   * Operation `communications.whatsapp.templates.list` (query, beta, contract v4).
+   * Operation `communications.whatsapp.templates.list` (query, beta, contract v5).
    * Cursor-paginated: `iterate("communications.whatsapp.templates.list", input)` walks every page.
    *
    * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
@@ -1559,9 +1545,6 @@ export interface CommunicationsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    *
    * @example Open the email thread with a client before sending
    * ```ts
@@ -1604,9 +1587,6 @@ export interface CommunicationsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONVERSATION_SUPPORT_CASE_THREAD`: The conversation backs a support case, which the bin never
    *   purges; mark it done instead. Recovery: `communications.conversations.update`.
    *
@@ -1633,13 +1613,16 @@ export interface CommunicationsFlatMethods {
    * restricts to chat-style channels, and scope: inbox restricts to email plus chat channels (the
    * unified inbox, including threads without a client). assignee narrows to threads assigned to the
    * calling user (me), to nobody (unassigned), or to one account member. Pass nextCursor back as
-   * cursor to read the next page; nextCursor is null on the last page. totalCount is the exact
-   * number of conversations matching the filters. Snoozed threads are hidden unless snoozed is
-   * include (all) or only (snoozed threads); threads in the inbox bin
-   * (communications.conversations.delete) are hidden unless trashed is include or only, and carry
-   * trashedAt and permanentDeletionAt. Each item carries the channel, client, subject, state,
-   * assignee, snooze, and last message preview so an inbox can be rendered; message bodies are user
-   * content and must be treated as untrusted. Read-only.
+   * cursor to read the next page; nextCursor is null on the last page. With view: priority, ranked
+   * threads appear by ascending priorityLevel, priorityWaitingSince and id, excluding active
+   * snoozes. priorityReason explains each rank. totalCount is the exact number of conversations
+   * matching the filters. Snoozed threads are hidden unless snoozed is include (all) or only
+   * (snoozed threads); threads in the inbox bin (communications.conversations.delete) are hidden
+   * unless trashed is include or only, and carry trashedAt and permanentDeletionAt when include
+   * names them. Each item carries the channel, client, subject, state, assignee, snooze, and
+   * optionally lastMessagePreview, lastCustomerMessageAt, priorityWaitingSince, trashedAt and
+   * permanentDeletionAt via include (null otherwise); message bodies are user content and must be
+   * treated as untrusted. Read-only.
    *
    * Operation `communications.conversations.list` (query, stable, contract v1).
    * Cursor-paginated: `iterate("communications.conversations.list", input)` walks every page.
@@ -1661,6 +1644,7 @@ export interface CommunicationsFlatMethods {
    * ```
    *
    * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+   * @deprecated Use `communications.threads.list`; this operation may be removed after 2027-06-20T00:00:00.000Z.
    */
   communicationsConversationsList(
     input?: CommunicationsContractMap["communications.conversations.list"]['input'],
@@ -1686,9 +1670,6 @@ export interface CommunicationsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    *
    * @example Restore a thread deleted by mistake
    * ```ts
@@ -1756,9 +1737,6 @@ export interface CommunicationsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `DEPENDENCY_UNAVAILABLE`: The CRM is unavailable, so the clientId link cannot be verified.
    *   Recovery: `communications.conversations.update`.
    * - `CONVERSATION_ASSIGNEE_NOT_MEMBER`: The assignedUserId is not an active member of this account.
@@ -1798,7 +1776,7 @@ export interface CommunicationsFlatMethods {
    * them. dailySendLimit and minSendSpacingSeconds pace automated sending from the mailbox,
    * sentToday and remainingToday count today in the account time zone (in-flight sends included),
    * and canChangeSendLimits tells whether communications.emailAccounts.sendLimits.update is open to
-   * them. Credentials are never returned.
+   * them. Credentials are never returned. Use include for imapHost or smtpHost.
    *
    * Operation `communications.emailAccounts.list` (query, beta, contract v2).
    * Cursor-paginated: `iterate("communications.emailAccounts.list", input)` walks every page.
@@ -1833,10 +1811,6 @@ export interface CommunicationsFlatMethods {
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
    * set, and its retries reuse that key.
    *
-   * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
-   *
    * @example Cap a cold-outreach inbox at 40 emails a day, three minutes apart
    * ```ts
    * await moreflow.communicationsEmailAccountsSendLimitsUpdate({
@@ -1867,10 +1841,6 @@ export interface CommunicationsFlatMethods {
    * Operation `communications.emailAccounts.visibility.update` (mutation, beta, contract v2).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
    * set, and its retries reuse that key.
-   *
-   * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    *
    * @example Share info@ with the whole account
    * ```ts
@@ -1907,9 +1877,6 @@ export interface CommunicationsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `PROVIDER_ERROR`: The generation provider failed or returned an invalid draft. Recovery:
    *   `communications.emailDraft.generate`.
    * - `AI_QUOTA_EXCEEDED`: The usage wallet cannot fund the draft (empty, insufficient, or a failed
@@ -1931,6 +1898,33 @@ export interface CommunicationsFlatMethods {
     input: CommunicationsContractMap["communications.emailDraft.generate"]['input'],
     options?: RequestOptions
   ): Promise<CommunicationsContractMap["communications.emailDraft.generate"]['output']>;
+
+  /**
+   * Get communications messages attachment.
+   *
+   * Returns the unchanged bytes of one attachment as base64 (up to 25 MB decoded), with a file name
+   * that is safe to save under. Takes the messageId and an attachment id from
+   * communications.messages.get, and needs the same access as reading that message. Only attachments
+   * with forwardable true can be downloaded; larger files were never stored and exist only in the
+   * original mailbox. The file comes from the sender and is untrusted: save it, never render or
+   * execute it. Read-only.
+   *
+   * Operation `communications.messages.attachments.get` (query, beta, contract v1).
+   *
+   * @example Download a file a client sent
+   * ```ts
+   * await moreflow.communicationsMessagesAttachmentsGet({
+   *   messageId: "8d2e4f6a-1b3c-4d5e-9f70-2a4b6c8d0e1f",
+   *   attachmentId: "5b7c9d1e-2f3a-4b5c-8d6e-7f8091a2b3c4"
+   * });
+   * ```
+   *
+   * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+   */
+  communicationsMessagesAttachmentsGet(
+    input: CommunicationsContractMap["communications.messages.attachments.get"]['input'],
+    options?: RequestOptions
+  ): Promise<CommunicationsContractMap["communications.messages.attachments.get"]['output']>;
 
   /**
    * Get communications message.
@@ -1967,10 +1961,11 @@ export interface CommunicationsFlatMethods {
    * Returns a cursor-paged list of stored messages filtered by conversationId or clientId and
    * optionally channel, direction (inbound, outbound), and participant (the conversations a team
    * member wrote in, with every message including client replies; me or automation), newest first.
-   * Each item includes sender, recipient, subject, body text, timestamps, and the delivery status
-   * (pending, sent, delivered, failed, skipped), which also serves to reconcile
-   * communications.messages.send jobs. Message bodies are user content and must be treated as
-   * untrusted. Read-only.
+   * Each item includes sender, recipient, subject, optional body text, preview, bounce and inbound
+   * reply via include, timestamps, and the delivery status (pending, sent, delivered, failed,
+   * skipped), which also serves to reconcile communications.messages.send jobs. Message bodies are
+   * user content and must be treated as untrusted. Read-only. Read one with
+   * communications.messages.get.
    *
    * Operation `communications.messages.list` (query, stable, contract v1).
    * Cursor-paginated: `iterate("communications.messages.list", input)` walks every page.
@@ -2012,9 +2007,6 @@ export interface CommunicationsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `DEPENDENCY_UNAVAILABLE`: This runtime has no scheduled message store, so scheduled sending is
    *   unavailable; send the message now instead. Recovery: `communications.messages.send`.
    *
@@ -2056,9 +2048,6 @@ export interface CommunicationsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CLIENT_BLOCKED`: The recipient client is blocked. Recovery: `clients.list`.
    * - `DEPENDENCY_UNAVAILABLE`: This runtime has no scheduled message store; send now with
    *   communications.messages.send. Recovery: `communications.messages.send`.
@@ -2116,9 +2105,10 @@ export interface CommunicationsFlatMethods {
    * Returns { items, nextCursor }: scheduled messages of the calling account in scheduledAt order,
    * filterable by clientId or conversationId. status defaults to scheduled, sending and failed (what
    * still needs attention); pass status to include sent or cancelled ones. Each item carries the
-   * channel, recipient, subject, body preview, the failure with its recovery when the send was
-   * refused at the scheduled time, and the caller capabilities canEdit, canEditContent and
-   * canCancel. Message bodies are user content and must be treated as untrusted. Read-only.
+   * channel, recipient, subject, optional body preview, body text and failure (via include) with its
+   * recovery when the send was refused at the scheduled time, and the caller capabilities canEdit,
+   * canEditContent and canCancel. Message bodies are user content and must be treated as untrusted.
+   * Read-only. Read one with communications.messages.scheduled.get.
    *
    * Operation `communications.messages.scheduled.list` (query, stable, contract v1).
    * Cursor-paginated: `iterate("communications.messages.scheduled.list", input)` walks every page.
@@ -2151,8 +2141,9 @@ export interface CommunicationsFlatMethods {
    * a bodyText change on an email without bodyHtml drops the stored HTML body so the new text is
    * sent. Template, component, forwarded and WhatsApp media messages only allow a new time
    * (canEditContent is false); cancel and schedule a new one instead. Only the member who scheduled
-   * it or an account owner or admin may change it (canEdit). Fails with INVALID_STATE once the
-   * dispatch job has claimed it.
+   * it may edit its content (canEditContent), because it is sent as that member; an account owner or
+   * admin may still reschedule (canEdit) or cancel it. Fails with INVALID_STATE once the dispatch
+   * job has claimed it.
    *
    * Operation `communications.messages.scheduled.update` (mutation, stable, contract v1).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
@@ -2164,9 +2155,6 @@ export interface CommunicationsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `DEPENDENCY_UNAVAILABLE`: This runtime has no scheduled message store, so scheduled sending is
    *   unavailable; send the message now instead. Recovery: `communications.messages.send`.
    *
@@ -2188,19 +2176,14 @@ export interface CommunicationsFlatMethods {
   /**
    * Send communications message.
    *
-   * Queues a single message on the given channel: toAddress (or the client's stored contact when
-   * clientId is set), subject and bodyText/bodyHtml for email, and files as
-   * attachmentStorageObjectIds (uploaded storage objects of the account, read server-side) or Flow
-   * artifacts. To forward an email, set forwardedFromMessageId and optionally forwardedAttachmentIds
-   * to re-send that message's stored files without re-uploading them. The message is stored, linked
-   * to a conversation, and handed to the provider, then its status moves from pending to sent,
-   * delivered, failed, or skipped (poll with communications.messages.list). Select providerAccountId
-   * for a connected Gmail or Microsoft mailbox the caller may use (a private mailbox of someone else
-   * gives MAILBOX_PRIVATE) or senderDomainId for a verified sending domain. Microsoft replies use
-   * replyToMessageId from an imported message in the same mailbox; for email, conversationId keeps
-   * the message in that existing thread. Graph acceptance or uncertainty remains queued until Sent
-   * Items confirms submission; an uncertain attempt must not be resent. Always asks for confirmation
-   * because a delivered message cannot be taken back.
+   * Queue one message to toAddress or clientId after confirmation. Delivery is irreversible. Email
+   * takes subject, bodyText/bodyHtml, conversationId for threading and account
+   * attachmentStorageObjectIds or Flow artifacts. Forward stored files via forwardedFromMessageId
+   * and optional forwardedAttachmentIds. Use senderDomainId for a verified domain or
+   * providerAccountId for accessible Gmail or Microsoft mailboxes (otherwise MAILBOX_PRIVATE).
+   * Microsoft replyToMessageId must come from that mailbox. Graph stays queued until Sent Items
+   * confirms submission. Never resend uncertain attempts. Poll communications.messages.list for
+   * pending, sent, delivered, failed or skipped.
    *
    * Operation `communications.messages.send` (mutation, stable, contract v1).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
@@ -2212,9 +2195,6 @@ export interface CommunicationsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `DEPENDENCY_UNAVAILABLE`: Recipient or attachment verification dependencies are unavailable.
    *   Recovery: `communications.messages.send`.
    * - `CLIENT_BLOCKED`: The recipient client is blocked. Recovery: `clients.list`.
@@ -2321,9 +2301,6 @@ export interface CommunicationsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CLIENT_BLOCKED`: The client is blocked or archived. Recovery: `clients.list`.
    * - `RECIPIENT_NOT_ON_CLIENT`: The chosen address is not a saved e-mail contact point of this
    *   client. Recovery: `clients.contactPoints.create`.
@@ -2360,7 +2337,7 @@ export interface CommunicationsFlatMethods {
    * question, out of office, unsubscribe), persists the label on the message, records account e-mail
    * or channel suppression for explicit opt-outs, and dispatches the inbound_reply_classified
    * automation trigger. Returns the classification with confidence, whether a person must answer the
-   * reply (needsHumanResponse), its urgency (low, normal, high), and a recommended follow-up
+   * reply (needsHumanResponse), its urgency (low, normal, high), topic, and a recommended follow-up
    * operation plus arguments that is safe to call next; no outbound message is sent.
    *
    * Operation `communications.replyClassifications.create` (mutation, beta, contract v2).
@@ -2373,9 +2350,6 @@ export interface CommunicationsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `DEPENDENCY_UNAVAILABLE`: The AI reply classification service is unavailable in this runtime.
    *   Recovery: `operations.discovery.get`.
    *
@@ -2464,6 +2438,52 @@ export interface CommunicationsFlatMethods {
   ): Promise<CommunicationsContractMap["communications.templates.rendered.get"]['output']>;
 
   /**
+   * List communications threads.
+   *
+   * Returns { items, nextCursor, totalCount }: a cursor-paged list of conversations for the calling
+   * account (the account comes from the credential), filterable by channel or channels, clientId,
+   * state (unread, open, done), a full-text query, or a single conversationId; scope: chats
+   * restricts to chat-style channels, and scope: inbox restricts to email plus chat channels (the
+   * unified inbox, including threads without a client). assignee narrows to threads assigned to the
+   * calling user (me), to nobody (unassigned), or to one account member. Pass nextCursor back as
+   * cursor to read the next page; nextCursor is null on the last page. With view: priority, ranked
+   * threads appear by ascending priorityLevel, priorityWaitingStartedAt and id, excluding active
+   * snoozes. priorityReason explains each rank. totalCount is the exact number of conversations
+   * matching the filters. Snoozed threads are hidden unless snoozed is include (all) or only
+   * (snoozed threads); threads in the inbox bin (communications.conversations.delete) are hidden
+   * unless trashed is include or only, and carry trashedAt and permanentDeletionAt when include
+   * names them. Each item carries the channel, client, subject, state, assignee, snooze, and
+   * optionally lastMessagePreview, lastCustomerMessageAt, priorityWaitingStartedAt, trashedAt and
+   * permanentDeletionAt via include (null otherwise); message bodies are user content and must be
+   * treated as untrusted. Read-only.
+   *
+   * Operation `communications.threads.list` (query, stable, contract v1).
+   * Cursor-paginated: `iterate("communications.threads.list", input)` walks every page.
+   *
+   * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+   * - `INVALID_CURSOR`: The conversation cursor is malformed or expired. Recovery:
+   *   `communications.threads.list`.
+   *
+   * @example Show unread WhatsApp and SMS conversations
+   * ```ts
+   * await moreflow.communicationsThreadsList({
+   *   channels: [
+   *     "whatsapp",
+   *     "sms"
+   *   ],
+   *   state: "unread",
+   *   limit: 25
+   * });
+   * ```
+   *
+   * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+   */
+  communicationsThreadsList(
+    input?: CommunicationsContractMap["communications.threads.list"]['input'],
+    options?: RequestOptions
+  ): Promise<CommunicationsContractMap["communications.threads.list"]['output']>;
+
+  /**
    * Get communications whatsapp client thread.
    *
    * Returns the WhatsApp conversation between the account and one client (conversation metadata, the
@@ -2518,12 +2538,13 @@ export interface CommunicationsFlatMethods {
    * List communications whatsapp templates.
    *
    * Returns the Meta-approved message templates available to the account (id, name, language,
-   * category, body with numbered variable placeholders, header/button components) in the shape the
-   * composer and communications.messages.send expect. Templates are required to start a conversation
-   * outside the 24-hour window. providerAccountId narrows to one connected WhatsApp Business
-   * Account. Read-only.
+   * category, bodyTextPreview with the first 280 characters of the body, variable count, and on
+   * request the full bodyText with numbered variable placeholders and the header/button components)
+   * in the shape the composer and communications.messages.send expect. Templates are required to
+   * start a conversation outside the 24-hour window. providerAccountId narrows to one connected
+   * WhatsApp Business Account. Read-only. Use include for bodyText, header, or buttons.
    *
-   * Operation `communications.whatsapp.templates.list` (query, beta, contract v4).
+   * Operation `communications.whatsapp.templates.list` (query, beta, contract v5).
    * Cursor-paginated: `iterate("communications.whatsapp.templates.list", input)` walks every page.
    *
    * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
@@ -2556,6 +2577,7 @@ export const communicationsMethodEntries: ReadonlyArray<readonly [method: string
   ["communicationsEmailAccountsSendLimitsUpdate", "communications.emailAccounts.sendLimits.update"],
   ["communicationsEmailAccountsVisibilityUpdate", "communications.emailAccounts.visibility.update"],
   ["communicationsEmailDraftGenerate", "communications.emailDraft.generate"],
+  ["communicationsMessagesAttachmentsGet", "communications.messages.attachments.get"],
   ["communicationsMessagesGet", "communications.messages.get"],
   ["communicationsMessagesList", "communications.messages.list"],
   ["communicationsMessagesScheduledCancel", "communications.messages.scheduled.cancel"],
@@ -2570,6 +2592,7 @@ export const communicationsMethodEntries: ReadonlyArray<readonly [method: string
   ["communicationsReplyClassificationsCreate", "communications.replyClassifications.create"],
   ["communicationsTemplatesList", "communications.templates.list"],
   ["communicationsTemplatesRenderedGet", "communications.templates.rendered.get"],
+  ["communicationsThreadsList", "communications.threads.list"],
   ["communicationsWhatsappClientThreadGet", "communications.whatsapp.clientThread.get"],
   ["communicationsWhatsappConnectionGet", "communications.whatsapp.connection.get"],
   ["communicationsWhatsappTemplatesList", "communications.whatsapp.templates.list"],
@@ -2606,6 +2629,9 @@ export function createCommunicationsModuleClient(invoker: OperationInvoker): Com
     },
     emailDraftGenerate(input, options) {
       return invoker.invokeOperation("communications.emailDraft.generate", input, options) as Promise<CommunicationsContractMap["communications.emailDraft.generate"]['output']>;
+    },
+    messagesAttachmentsGet(input, options) {
+      return invoker.invokeOperation("communications.messages.attachments.get", input, options) as Promise<CommunicationsContractMap["communications.messages.attachments.get"]['output']>;
     },
     messagesGet(input, options) {
       return invoker.invokeOperation("communications.messages.get", input, options) as Promise<CommunicationsContractMap["communications.messages.get"]['output']>;
@@ -2648,6 +2674,9 @@ export function createCommunicationsModuleClient(invoker: OperationInvoker): Com
     },
     templatesRenderedGet(input, options) {
       return invoker.invokeOperation("communications.templates.rendered.get", input, options) as Promise<CommunicationsContractMap["communications.templates.rendered.get"]['output']>;
+    },
+    threadsList(input = {}, options) {
+      return invoker.invokeOperation("communications.threads.list", input, options) as Promise<CommunicationsContractMap["communications.threads.list"]['output']>;
     },
     whatsappClientThreadGet(input, options) {
       return invoker.invokeOperation("communications.whatsapp.clientThread.get", input, options) as Promise<CommunicationsContractMap["communications.whatsapp.clientThread.get"]['output']>;

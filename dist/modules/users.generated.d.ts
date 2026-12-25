@@ -1,10 +1,10 @@
 import type { ApiUserId, OperationInvoker, PublicApiOperationMetadata, RequestOptions } from '../client-core.js';
-import type { ApiOperationError, UsersCurrentGetOutput, UsersInvitesCreateOutputUser } from '../shared-types.generated.js';
+import type { ApiOperationError, StandardApiErrorCode, UsersCurrentGetOutput, UsersInvitesCreateOutputUser } from '../shared-types.generated.js';
 export type UsersContractMap = {
     "users.current.get": {
         input: Record<string, never>;
         output: UsersCurrentGetOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "users.invites.create": {
         input: {
@@ -42,7 +42,7 @@ export type UsersContractMap = {
                 };
             });
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("CONFLICT") | ("PROVIDER_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "CONFLICT" | "PROVIDER_ERROR">;
     };
     "users.invites.list": {
         input: {
@@ -53,7 +53,7 @@ export type UsersContractMap = {
             items: Array<UsersInvitesCreateOutputUser>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
     };
     "users.invites.revoke": {
         input: {
@@ -66,7 +66,7 @@ export type UsersContractMap = {
             member: UsersInvitesCreateOutputUser;
             outcome: "applied";
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("CONFLICT")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "CONFLICT">;
     };
     "users.invites.send": {
         input: {
@@ -94,7 +94,7 @@ export type UsersContractMap = {
                 };
             });
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("CONFLICT") | ("PROVIDER_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "CONFLICT" | "PROVIDER_ERROR">;
     };
     "users.memberships.batchGet": {
         input: {
@@ -104,7 +104,7 @@ export type UsersContractMap = {
             items: Array<UsersInvitesCreateOutputUser>;
             missingUserIds: Array<string>;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "users.memberships.capabilities.get": {
         input: Record<string, never>;
@@ -128,7 +128,7 @@ export type UsersContractMap = {
                 toRolePermissions: Array<("full_control") | ("change_roles") | ("all_features") | ("manage_team") | ("change_most_settings") | ("manage_clients") | ("view_transactions") | ("limited_settings") | ("manage_invoices") | ("view_contracts")>;
             }>;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "users.memberships.delete": {
         input: {
@@ -153,7 +153,7 @@ export type UsersContractMap = {
                 };
             }) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("CONFLICT") | ("HANDOVER_SUCCESSOR_INVALID") | ("MEMBER_HAS_OWNED_RECORDS")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "CONFLICT" | "HANDOVER_SUCCESSOR_INVALID" | "MEMBER_HAS_OWNED_RECORDS">;
     };
     "users.memberships.disable": {
         input: {
@@ -179,7 +179,7 @@ export type UsersContractMap = {
                 };
             }) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("CONFLICT") | ("HANDOVER_SUCCESSOR_INVALID") | ("MEMBER_HAS_OWNED_RECORDS") | ("PROVIDER_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "CONFLICT" | "HANDOVER_SUCCESSOR_INVALID" | "MEMBER_HAS_OWNED_RECORDS" | "PROVIDER_ERROR">;
     };
     "users.memberships.enable": {
         input: {
@@ -192,14 +192,14 @@ export type UsersContractMap = {
             authUpdatedCount: number;
             revokedSessionCount: number;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("CONFLICT") | ("PROVIDER_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "CONFLICT" | "PROVIDER_ERROR">;
     };
     "users.memberships.get": {
         input: {
-            userId: ApiUserId;
+            userId: string;
         };
         output: UsersCurrentGetOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "users.memberships.list": {
         input: {
@@ -208,7 +208,7 @@ export type UsersContractMap = {
         };
         output: {
             items: Array<{
-                id: string;
+                id: ApiUserId;
                 email: string;
                 firstName: string;
                 lastName: string;
@@ -242,7 +242,7 @@ export type UsersContractMap = {
             }>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
     };
     "users.memberships.ownedRecords.get": {
         input: {
@@ -257,7 +257,7 @@ export type UsersContractMap = {
                 openFollowUps: number;
             };
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "users.memberships.role.update": {
         input: {
@@ -270,7 +270,7 @@ export type UsersContractMap = {
             id: string;
             user: UsersInvitesCreateOutputUser;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("CONFLICT")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "CONFLICT">;
     };
 };
 export type UsersOperationId = keyof UsersContractMap;
@@ -311,9 +311,6 @@ export interface UsersModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: A user with this email already exists or is a partner collaborator. Recovery:
      *   `operations.discovery.get`.
      * - `PROVIDER_ERROR`: The email delivery provider failed to enqueue the invitation email. Recovery:
@@ -369,9 +366,6 @@ export interface UsersModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: The invitation is no longer pending, changed concurrently, or belongs to a partner
      *   collaborator. Recovery: `operations.discovery.get`.
      *
@@ -401,9 +395,6 @@ export interface UsersModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: The target invitation is not pending or belongs to a partner collaborator. Recovery:
      *   `operations.discovery.get`.
      * - `PROVIDER_ERROR`: The email delivery provider failed to enqueue the invitation email. Recovery:
@@ -476,9 +467,6 @@ export interface UsersModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: The target user is a partner collaborator managed through collaborations. Recovery:
      *   `operations.discovery.get`.
      * - `HANDOVER_SUCCESSOR_INVALID`: The chosen handover successor is not an active member of this
@@ -512,9 +500,6 @@ export interface UsersModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: The target user is a partner collaborator managed through collaborations. Recovery:
      *   `operations.discovery.get`.
      * - `HANDOVER_SUCCESSOR_INVALID`: The chosen handover successor is not an active member of this
@@ -550,9 +535,6 @@ export interface UsersModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: The target user is a partner collaborator managed through collaborations. Recovery:
      *   `operations.discovery.get`.
      * - `PROVIDER_ERROR`: The auth provider failed to lift the member auth ban. Recovery:
@@ -645,9 +627,6 @@ export interface UsersModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: The target user is a partner collaborator managed through collaborations. Recovery:
      *   `operations.discovery.get`.
      *
@@ -698,9 +677,6 @@ export interface UsersFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: A user with this email already exists or is a partner collaborator. Recovery:
      *   `operations.discovery.get`.
      * - `PROVIDER_ERROR`: The email delivery provider failed to enqueue the invitation email. Recovery:
@@ -756,9 +732,6 @@ export interface UsersFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: The invitation is no longer pending, changed concurrently, or belongs to a partner
      *   collaborator. Recovery: `operations.discovery.get`.
      *
@@ -788,9 +761,6 @@ export interface UsersFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: The target invitation is not pending or belongs to a partner collaborator. Recovery:
      *   `operations.discovery.get`.
      * - `PROVIDER_ERROR`: The email delivery provider failed to enqueue the invitation email. Recovery:
@@ -863,9 +833,6 @@ export interface UsersFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: The target user is a partner collaborator managed through collaborations. Recovery:
      *   `operations.discovery.get`.
      * - `HANDOVER_SUCCESSOR_INVALID`: The chosen handover successor is not an active member of this
@@ -899,9 +866,6 @@ export interface UsersFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: The target user is a partner collaborator managed through collaborations. Recovery:
      *   `operations.discovery.get`.
      * - `HANDOVER_SUCCESSOR_INVALID`: The chosen handover successor is not an active member of this
@@ -937,9 +901,6 @@ export interface UsersFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: The target user is a partner collaborator managed through collaborations. Recovery:
      *   `operations.discovery.get`.
      * - `PROVIDER_ERROR`: The auth provider failed to lift the member auth ban. Recovery:
@@ -1032,9 +993,6 @@ export interface UsersFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: The target user is a partner collaborator managed through collaborations. Recovery:
      *   `operations.discovery.get`.
      *

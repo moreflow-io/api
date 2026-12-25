@@ -1,5 +1,5 @@
-import type { ApiJsonValue, ApiClientId, OperationInvoker, PublicApiOperationMetadata, RequestOptions } from '../client-core.js';
-import type { ApiOperationError, RepositoriesChangesCancelOutput, RepositoriesChangesProposeInputSeoEdit, SitesAnalyticsDisableOutput, SitesCreateOutputDeployment, SitesDeploymentsPublishOutputSite, SitesDomainsCreateOutput, SitesMigrationsBuildsCreateOutput, SitesMigrationsCancelOutput, SitesMigrationsCrawlsCreateOutput, SitesMigrationsPlansGenerateOutputPlan, SitesSeoActionsCreateOutput, SitesSeoActionsCreateOutputAiEvaluation, SitesSeoActionsCreateOutputImprovement, SitesSeoActionsCreateOutputLinks, SitesSeoActionsCreateOutputSpec, SitesSeoAiImprovementsCreateOutput, SitesSeoAiPromptsCreateOutput, SitesSeoAiPromptsRunOutput, SitesSeoAiPromptsRunOutputSnapshots, SitesSeoArticlesApproveOutput, SitesSeoArticlesApproveOutputBrief, SitesSeoArticlesCreateInputBrief, SitesSeoAuditFindingsAssignOutputEvidence, SitesSeoAuditFindingsAssignOutputFinding, SitesSeoAuditsCreateOutput, SitesSeoAuditsCreateOutputScope, SitesSeoBacklinksOverviewGetOutput, SitesSeoIndexCoverageScheduleRechecksOutputScheduled, SitesSeoLocalGridRunsCreateOutputPoints, SitesSeoOpportunitiesAssignOutputDemand, SitesSeoOpportunitiesAssignOutputOpportunity, SitesSeoOutcomesCreateOutputReport, SitesSeoOverviewGetOutputWork, SitesSeoPageSpeedChecksCreateOutput, SitesSeoPageSpeedChecksCreateOutputResults, SitesSeoPerformanceComparisonsCreateOutputAggregate, SitesSeoPerformanceObservationsImportOutputRecords, SitesSeoPlansGetOutput, SitesSeoPlansGetOutputAccepted, SitesSeoPlansGetOutputProposals, SitesSeoPlansGetOutputRejected, SitesSeoPublicationsCreateOutput, SitesSeoPublicationsCreateOutputVerification, SitesSeoRankTrackingOverviewGetOutputKeywords, SitesSeoRankTrackingRunOutput, SitesSeoRankTrackingRunOutputSnapshots, SitesSeoResearchFunnelGetOutputIdeas, SitesSeoSiteContextCreateOutput, SitesSeoSiteContextGetOutput, SitesSeoSiteContextGetOutputMissing, SitesSeoTargetsCreateOutput, SitesSeoWebsiteAnalysisCreateOutput, SitesSeoWorkActivityListOutputItems, SitesSeoWorkEvidenceListOutputItems } from '../shared-types.generated.js';
+import type { ApiJsonValue, OperationInvoker, PublicApiOperationMetadata, RequestOptions } from '../client-core.js';
+import type { ApiOperationError, StandardApiErrorCode, SitesAnalyticsDisableOutput, SitesCreateOutputDeployment, SitesDeploymentsPublishOutputSite, SitesDomainsCreateOutput, SitesMigrationsBuildsCreateOutput, SitesMigrationsCancelOutput, SitesMigrationsCrawlsCreateOutput, SitesMigrationsPlansGenerateOutputPlan, SitesSeoActionsCreateOutput, SitesSeoActionsCreateOutputAiEvaluation, SitesSeoActionsCreateOutputImprovement, SitesSeoActionsCreateOutputLinks, SitesSeoActionsCreateOutputSpec, SitesSeoAiImprovementsCreateOutput, SitesSeoAiImprovementsCreateOutputSnapshots, SitesSeoAiPromptsCreateOutput, SitesSeoAiPromptsRunOutput, SitesSeoAiPromptsRunOutputSnapshots, SitesSeoArticlesApproveOutput, SitesSeoArticlesCreateInputBrief, SitesSeoAuditFindingsAssignOutputEvidence, SitesSeoAuditFindingsAssignOutputFinding, SitesSeoAuditsCreateOutput, SitesSeoAuditsCreateOutputScope, SitesSeoBacklinksInboundLinksListOutputItems, SitesSeoBacklinksOpportunitiesDismissOutput, SitesSeoBacklinksOutreachApproveAndSendOutput, SitesSeoBacklinksOutreachCampaignsListOutputItems, SitesSeoBacklinksOutreachDraftsCreateOutput, SitesSeoBacklinksOutreachPrepareOutput, SitesSeoBacklinksOverviewGetOutput, SitesSeoCheckRunsCreateOutput, SitesSeoIndexCoverageScheduleRechecksOutputScheduled, SitesSeoLocalGridRunsCreateOutputPoints, SitesSeoOpportunitiesAssignOutputDemand, SitesSeoOpportunitiesAssignOutputOpportunity, SitesSeoOutcomesCreateOutputReport, SitesSeoPageSpeedChecksCreateOutput, SitesSeoPageSpeedChecksCreateOutputResults, SitesSeoPerformanceComparisonsCreateOutputAggregate, SitesSeoPlansGetOutput, SitesSeoPlansGetOutputAccepted, SitesSeoPlansGetOutputProposals, SitesSeoPlansGetOutputRejected, SitesSeoPublicationsCreateOutput, SitesSeoPublicationsCreateOutputVerification, SitesSeoRankTrackingOverviewGetOutputKeywords, SitesSeoRankTrackingRunOutputSnapshots, SitesSeoResearchFunnelGetOutputIdeas, SitesSeoSiteContextCreateOutput, SitesSeoSiteContextGetOutput, SitesSeoSiteContextGetOutputMissing, SitesSeoTargetsCreateOutput, SitesSeoWebsiteAnalysisCreateOutput, SitesSeoWorkActivityListOutputItems, SitesSeoWorkEvidenceListOutputItems } from '../shared-types.generated.js';
 export type SitesContractMap = {
     "sites.analytics.disable": {
         input: {
@@ -8,7 +8,7 @@ export type SitesContractMap = {
             confirm?: true | undefined;
         };
         output: SitesAnalyticsDisableOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SITE_NOT_FOUND") | ("SITE_HOSTING_NOT_CONFIGURED") | ("SITE_HOSTING_PROVIDER_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SITE_NOT_FOUND" | "SITE_HOSTING_NOT_CONFIGURED" | "SITE_HOSTING_PROVIDER_ERROR">;
     };
     "sites.analytics.enable": {
         input: {
@@ -17,7 +17,7 @@ export type SitesContractMap = {
             confirm?: true | undefined;
         };
         output: SitesAnalyticsDisableOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SITE_NOT_FOUND") | ("SITE_ANALYTICS_NOT_CONFIGURED") | ("SITE_ANALYTICS_HOSTNAME_UNAVAILABLE") | ("CONFLICT") | ("SITE_HOSTING_NOT_CONFIGURED") | ("SITE_HOSTING_PROVIDER_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SITE_NOT_FOUND" | "SITE_ANALYTICS_NOT_CONFIGURED" | "SITE_ANALYTICS_HOSTNAME_UNAVAILABLE" | "CONFLICT" | "SITE_HOSTING_NOT_CONFIGURED" | "SITE_HOSTING_PROVIDER_ERROR">;
     };
     "sites.audits.create": {
         input: {
@@ -86,7 +86,7 @@ export type SitesContractMap = {
             evaluatedSiteRules: Array<string>;
             truncationReason: (("deadline") | ("rate_limited") | ("bot_challenge") | ("page_limit") | ("sitemap_limit") | ("link_check_limit")) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("WEBSITE_AUDIT_INPUT_INVALID") | ("WEBSITE_AUDIT_SITEMAP_UNREACHABLE")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "WEBSITE_AUDIT_INPUT_INVALID" | "WEBSITE_AUDIT_SITEMAP_UNREACHABLE">;
     };
     "sites.buildVariables.delete": {
         input: {
@@ -96,7 +96,7 @@ export type SitesContractMap = {
             confirm?: true | undefined;
         };
         output: Record<string, never>;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SITE_NOT_FOUND") | ("SITE_BUILD_VARIABLE_NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SITE_NOT_FOUND" | "SITE_BUILD_VARIABLE_NOT_FOUND">;
     };
     "sites.buildVariables.list": {
         input: {
@@ -115,7 +115,7 @@ export type SitesContractMap = {
             }>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SITE_NOT_FOUND") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "SITE_NOT_FOUND" | "INVALID_CURSOR">;
     };
     "sites.buildVariables.update": {
         input: {
@@ -134,7 +134,7 @@ export type SitesContractMap = {
             createdAt: string;
             updatedAt: string;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SITE_NOT_FOUND") | ("SITE_BUILD_VARIABLE_NAME_NOT_PUBLIC") | ("SITE_BUILD_VARIABLE_LIMIT_REACHED")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SITE_NOT_FOUND" | "SITE_BUILD_VARIABLE_NAME_NOT_PUBLIC" | "SITE_BUILD_VARIABLE_LIMIT_REACHED">;
     };
     "sites.capabilities.get": {
         input: Record<string, never>;
@@ -158,7 +158,7 @@ export type SitesContractMap = {
                 unavailableReason: ("preview_access_not_configured") | (null);
             };
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "sites.changes.propose": {
         input: {
@@ -171,14 +171,121 @@ export type SitesContractMap = {
         output: {
             siteId: string;
             connectionId: string;
-            change: RepositoriesChangesCancelOutput;
+            change: {
+                id: string;
+                connectionId: string;
+                lane: ("seo_website") | ("support_remediation") | ("support_verification") | ("support_chat");
+                mode: ("agent") | ("file_writes");
+                goal: string;
+                requestedPaths: Array<string>;
+                fileWrites: Array<{
+                    path: string;
+                    content: string;
+                    createOnly: boolean;
+                    seoEdit: ({
+                        kind: ("headline") | ("title") | ("content") | ("internal_link") | ("meta_description") | ("faq") | ("json_ld");
+                        before: string;
+                        after: string;
+                        expectedBaseSha: string;
+                        expectedSource: string;
+                        baselineId: string;
+                        articleRevisionId: string;
+                        permissionRevision: (string) | (null);
+                        articleId: (string) | (null);
+                        approvedRevision: (number) | (null);
+                    }) | (null);
+                    delete: (true) | (null);
+                }>;
+                executionRoute: ({
+                    executionMode: ("direct_edit") | ("agent") | ("manual");
+                    billingMode: "paid_api";
+                    provider: (("google") | ("anthropic") | ("openai") | ("openrouter")) | (null);
+                    model: (string) | (null);
+                    effort: (("low") | ("medium") | ("high") | ("xhigh")) | (null);
+                    limits: {
+                        contextTokens: number;
+                        outputTokens: number;
+                        toolCalls: number;
+                        attempts: number;
+                    };
+                    reason: string;
+                    recovery: (("resolve_target") | ("connect_website") | ("configure_paid_provider") | ("review_scope") | ("configure_model") | ("configure_pricing")) | (null);
+                    fallback: {
+                        providerFailover: Array<{
+                            provider: ("google") | ("anthropic") | ("openai") | ("openrouter");
+                            model: string;
+                            effort: (("low") | ("medium") | ("high") | ("xhigh")) | (null);
+                        }>;
+                        qualityEscalation: ({
+                            provider: ("google") | ("anthropic") | ("openai") | ("openrouter");
+                            model: string;
+                            effort: (("low") | ("medium") | ("high") | ("xhigh")) | (null);
+                        }) | (null);
+                        maxQualityEscalations: (0) | (1);
+                    };
+                }) | (null);
+                evidence: ({
+                    source: ("search_console") | ("site_audit") | ("support_report") | ("ai_visibility") | ("manual");
+                    summary: string;
+                    items: Array<{
+                        ref: string;
+                        detail: string;
+                    }>;
+                }) | (null);
+                requestPullRequest: boolean;
+                requestedByUserId: (string) | (null);
+                requestedByActor: ("user") | ("flow") | ("service");
+                state: ("requested") | ("planning") | ("editing") | ("validating") | ("ready_to_publish") | ("committed") | ("pushed") | ("preview_ready") | ("pull_request_opened") | ("merged") | ("human_required") | ("cancelled");
+                workflowId: (string) | (null);
+                runnerClaimExpiresAt: (string) | (null);
+                threadId: (string) | (null);
+                approvedPaths: Array<string>;
+                baselineBranch: (string) | (null);
+                baselineHead: (string) | (null);
+                baselineSnapshotSha256: (string) | (null);
+                branchName: (string) | (null);
+                gatePlan: Array<string>;
+                baselineGateEvidence: Array<{
+                    commandId: string;
+                    exitCode: number;
+                    diagnosticSignatures: Array<string>;
+                    stdoutSha256: string;
+                    stderrSha256: string;
+                    durationMs: number;
+                }>;
+                reviewedDiffSha256: (string) | (null);
+                commitSha: (string) | (null);
+                pushedSha: (string) | (null);
+                preview: ({
+                    provider: ("vercel") | ("moreflow");
+                    deploymentId: string;
+                    url: string;
+                    status: ("building") | ("ready") | ("error");
+                    checkedAt: string;
+                }) | (null);
+                pullRequest: ({
+                    number: number;
+                    url: string;
+                    checkStatus: ("pending") | ("passing") | ("failing") | ("unknown");
+                    checkedAt: string;
+                }) | (null);
+                mergeSha: (string) | (null);
+                attemptCount: number;
+                failureCode: (("forbidden_path") | ("scope_expansion") | ("skills_touched") | ("migration_or_schema_change") | ("sensitive_topic_detected") | ("changed_test_missing") | ("path_not_allowlisted") | ("connection_unverified") | ("read_only_connection") | ("baseline_drift") | ("agent_unavailable") | ("agent_output_invalid") | ("gate_failed") | ("focused_test_failed") | ("reviewed_diff_changed") | ("commit_failed") | ("push_rejected") | ("production_branch_target") | ("credential_unavailable") | ("dependencies_unavailable") | ("preview_unavailable") | ("pull_request_failed") | ("attempts_exhausted") | ("lease_expired")) | (null);
+                failureReason: (string) | (null);
+                mergeRefusalReason: (string) | (null);
+                humanRequiredReason: (("merge") | ("failure")) | (null);
+                summary: (string) | (null);
+                createdAt: string;
+                updatedAt: string;
+            };
             next: {
                 follow: "repositories.changes.get";
                 preview: "sites.deployments.list";
                 publish: "sites.deployments.merge";
             };
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SITE_NOT_FOUND") | ("SITE_CHANGE_PREVIEW_UNAVAILABLE") | ("SITE_CHANGE_TARGETS_REQUIRED") | ("SITE_CHANGE_REPOSITORY_UNREADABLE") | ("SITE_CHANGE_NOT_CONFIGURED") | ("REPOSITORY_CONNECTION_NOT_FOUND") | ("REPOSITORY_LANE_PURPOSE_MISMATCH") | ("REPOSITORY_CONNECTION_UNVERIFIED") | ("REPOSITORY_READ_ONLY") | ("REPOSITORY_SUPPORT_POLICY_INVALID") | ("REPOSITORY_CHANGE_ACTIVE") | ("REPOSITORY_CHANGE_NOT_FOUND") | ("REPOSITORY_CHANGE_QUOTA_EXCEEDED") | ("TEMPORAL_START_FAILED") | ("SEO_PUBLICATION_AUTHORITY_REQUIRED") | ("SEO_FULL_AUTONOMY_MARKER_FORBIDDEN") | ("SEO_FULL_AUTONOMY_AUTHORITY_REQUIRED") | ("SEO_ARTIFACT_BINDING_INVALID") | ("WEBSITE_TASK_ROUTE_UNAVAILABLE") | ("REPOSITORY_PATH_FORBIDDEN_PATH") | ("REPOSITORY_PATH_SCOPE_EXPANSION") | ("REPOSITORY_PATH_SKILLS_TOUCHED") | ("REPOSITORY_PATH_MIGRATION_OR_SCHEMA_CHANGE") | ("REPOSITORY_PATH_SENSITIVE_TOPIC_DETECTED") | ("REPOSITORY_PATH_CHANGED_TEST_MISSING") | ("REPOSITORY_PATH_PATH_NOT_ALLOWLISTED")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SITE_NOT_FOUND" | "SITE_CHANGE_PREVIEW_UNAVAILABLE" | "SITE_CHANGE_TARGETS_REQUIRED" | "SITE_CHANGE_REPOSITORY_UNREADABLE" | "SITE_CHANGE_NOT_CONFIGURED" | "REPOSITORY_CONNECTION_NOT_FOUND" | "REPOSITORY_LANE_PURPOSE_MISMATCH" | "REPOSITORY_CONNECTION_UNVERIFIED" | "REPOSITORY_READ_ONLY" | "REPOSITORY_SUPPORT_POLICY_INVALID" | "REPOSITORY_CHANGE_ACTIVE" | "REPOSITORY_CHANGE_NOT_FOUND" | "REPOSITORY_CHANGE_QUOTA_EXCEEDED" | "TEMPORAL_START_FAILED" | "SEO_PUBLICATION_AUTHORITY_REQUIRED" | "SEO_FULL_AUTONOMY_MARKER_FORBIDDEN" | "SEO_FULL_AUTONOMY_AUTHORITY_REQUIRED" | "SEO_ARTIFACT_BINDING_INVALID" | "WEBSITE_TASK_ROUTE_UNAVAILABLE" | "REPOSITORY_PATH_FORBIDDEN_PATH" | "REPOSITORY_PATH_SCOPE_EXPANSION" | "REPOSITORY_PATH_SKILLS_TOUCHED" | "REPOSITORY_PATH_MIGRATION_OR_SCHEMA_CHANGE" | "REPOSITORY_PATH_SENSITIVE_TOPIC_DETECTED" | "REPOSITORY_PATH_CHANGED_TEST_MISSING" | "REPOSITORY_PATH_PATH_NOT_ALLOWLISTED">;
     };
     "sites.create": {
         input: {
@@ -207,6 +314,7 @@ export type SitesContractMap = {
             installCommand: (string) | (null);
             buildCommand: (string) | (null);
             previewProtection: ("off") | ("sign_in") | ("password");
+            imageOptimizationEnabled: boolean;
             productionUrl: (string) | (null);
             canonicalUrl: (string) | (null);
             repositoryFullName: (string) | (null);
@@ -248,7 +356,7 @@ export type SitesContractMap = {
             }) | (null);
             migrationId: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("REPOSITORY_CONNECTION_NOT_FOUND") | ("SITE_REPOSITORY_PURPOSE_MISMATCH") | ("SITE_ALREADY_EXISTS") | ("SITE_LIMIT_REACHED") | ("UPGRADE_REQUIRED")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "REPOSITORY_CONNECTION_NOT_FOUND" | "SITE_REPOSITORY_PURPOSE_MISMATCH" | "SITE_ALREADY_EXISTS" | "SITE_LIMIT_REACHED">;
     };
     "sites.delete": {
         input: {
@@ -257,7 +365,7 @@ export type SitesContractMap = {
             confirm?: true | undefined;
         };
         output: Record<string, never>;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SITE_NOT_FOUND") | ("SITE_DEPLOYMENT_IN_PROGRESS") | ("SITE_HOSTING_NOT_CONFIGURED") | ("SITE_HOSTING_PROVIDER_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SITE_NOT_FOUND" | "SITE_DEPLOYMENT_IN_PROGRESS" | "SITE_HOSTING_NOT_CONFIGURED" | "SITE_HOSTING_PROVIDER_ERROR">;
     };
     "sites.deployments.cancel": {
         input: {
@@ -267,7 +375,7 @@ export type SitesContractMap = {
             confirm?: true | undefined;
         };
         output: SitesCreateOutputDeployment;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SITE_NOT_FOUND") | ("SITE_DEPLOYMENT_NOT_FOUND") | ("SITE_DEPLOYMENT_NOT_CANCELLABLE") | ("SITE_BUILD_PIPELINE_UNAVAILABLE")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SITE_NOT_FOUND" | "SITE_DEPLOYMENT_NOT_FOUND" | "SITE_DEPLOYMENT_NOT_CANCELLABLE" | "SITE_BUILD_PIPELINE_UNAVAILABLE">;
     };
     "sites.deployments.create": {
         input: {
@@ -321,11 +429,20 @@ export type SitesContractMap = {
                 deploymentId: string;
                 commitSha: string;
             }) | (null);
+            imageOptimizationSummary: ({
+                imagesChecked: number;
+                imagesOptimized: number;
+                bytesBefore: number;
+                bytesAfter: number;
+                avifGenerated: number;
+                webpGenerated: number;
+                warnings: Array<string>;
+            }) | (null);
             createdAt: string;
             updatedAt: string;
             pipelineStarted: boolean;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SITE_NOT_FOUND") | ("FORBIDDEN")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SITE_NOT_FOUND">;
     };
     "sites.deployments.get": {
         input: {
@@ -333,10 +450,11 @@ export type SitesContractMap = {
             deploymentId: string;
         };
         output: SitesCreateOutputDeployment;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SITE_NOT_FOUND") | ("SITE_DEPLOYMENT_NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode | "SITE_NOT_FOUND" | "SITE_DEPLOYMENT_NOT_FOUND">;
     };
     "sites.deployments.list": {
         input: {
+            include?: Array<("commitMessage") | ("commitAuthor") | ("imageOptimizationSummary") | ("supersededBy") | ("waitingFor") | ("error") | ("previewUrl") | ("stablePreviewUrl") | ("cancelledAt") | ("scriptDeletedAt")> | undefined;
             siteId?: string | undefined;
             kind?: ("preview") | ("production") | undefined;
             limit?: number | undefined;
@@ -346,7 +464,7 @@ export type SitesContractMap = {
             items: Array<SitesCreateOutputDeployment>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SITE_NOT_FOUND") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "SITE_NOT_FOUND" | "INVALID_CURSOR">;
     };
     "sites.deployments.logs.list": {
         input: {
@@ -371,7 +489,7 @@ export type SitesContractMap = {
             })>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SITE_NOT_FOUND") | ("SITE_DEPLOYMENT_NOT_FOUND") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "SITE_NOT_FOUND" | "SITE_DEPLOYMENT_NOT_FOUND" | "INVALID_CURSOR">;
     };
     "sites.deployments.publish": {
         input: {
@@ -384,7 +502,7 @@ export type SitesContractMap = {
             site: SitesDeploymentsPublishOutputSite;
             deployment: SitesCreateOutputDeployment;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SITE_NOT_FOUND") | ("SITE_DEPLOYMENT_NOT_FOUND") | ("SITE_DEPLOYMENT_NOT_READY") | ("FORBIDDEN") | ("SITE_HOSTING_NOT_CONFIGURED") | ("SITE_HOSTING_PROVIDER_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SITE_NOT_FOUND" | "SITE_DEPLOYMENT_NOT_FOUND" | "SITE_DEPLOYMENT_NOT_READY" | "SITE_HOSTING_NOT_CONFIGURED" | "SITE_HOSTING_PROVIDER_ERROR">;
     };
     "sites.deployments.rollback": {
         input: {
@@ -397,7 +515,7 @@ export type SitesContractMap = {
             site: SitesDeploymentsPublishOutputSite;
             deployment: SitesCreateOutputDeployment;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SITE_NOT_FOUND") | ("SITE_DEPLOYMENT_NOT_FOUND") | ("SITE_DEPLOYMENT_NOT_READY") | ("FORBIDDEN") | ("SITE_HOSTING_NOT_CONFIGURED") | ("SITE_HOSTING_PROVIDER_ERROR") | ("SITE_ROLLBACK_TARGET_MISSING")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SITE_NOT_FOUND" | "SITE_DEPLOYMENT_NOT_FOUND" | "SITE_DEPLOYMENT_NOT_READY" | "SITE_HOSTING_NOT_CONFIGURED" | "SITE_HOSTING_PROVIDER_ERROR" | "SITE_ROLLBACK_TARGET_MISSING">;
     };
     "sites.domains.create": {
         input: {
@@ -409,7 +527,7 @@ export type SitesContractMap = {
             confirm?: true | undefined;
         };
         output: SitesDomainsCreateOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SITE_NOT_FOUND") | ("SITE_DOMAIN_INVALID") | ("SITE_DOMAIN_MODE_INVALID") | ("SITE_DOMAIN_TAKEN") | ("SITE_DOMAIN_LIMIT_REACHED") | ("SITE_DOMAIN_ZONE_NOT_FOUND") | ("SITE_DOMAIN_ZONE_NOT_ACTIVE") | ("CONFIRMATION_REQUIRED") | ("FORBIDDEN") | ("SITE_HOSTING_NOT_CONFIGURED") | ("SITE_HOSTING_PROVIDER_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SITE_NOT_FOUND" | "SITE_DOMAIN_INVALID" | "SITE_DOMAIN_MODE_INVALID" | "SITE_DOMAIN_TAKEN" | "SITE_DOMAIN_LIMIT_REACHED" | "SITE_DOMAIN_ZONE_NOT_FOUND" | "SITE_DOMAIN_ZONE_NOT_ACTIVE" | "CONFIRMATION_REQUIRED" | "SITE_HOSTING_NOT_CONFIGURED" | "SITE_HOSTING_PROVIDER_ERROR">;
     };
     "sites.domains.delete": {
         input: {
@@ -419,19 +537,20 @@ export type SitesContractMap = {
             confirm?: true | undefined;
         };
         output: Record<string, never>;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SITE_NOT_FOUND") | ("SITE_DOMAIN_NOT_FOUND") | ("SITE_HOSTING_NOT_CONFIGURED") | ("SITE_HOSTING_PROVIDER_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SITE_NOT_FOUND" | "SITE_DOMAIN_NOT_FOUND" | "SITE_HOSTING_NOT_CONFIGURED" | "SITE_HOSTING_PROVIDER_ERROR">;
     };
     "sites.domains.list": {
         input: {
             siteId?: string | undefined;
             limit?: number | undefined;
             cursor?: string | undefined;
+            include?: Array<("dnsRecords") | ("replacedDnsRecords")> | undefined;
         };
         output: {
             items: Array<SitesDomainsCreateOutput>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SITE_NOT_FOUND") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "SITE_NOT_FOUND" | "INVALID_CURSOR">;
     };
     "sites.domains.update": {
         input: {
@@ -442,7 +561,7 @@ export type SitesContractMap = {
             confirm?: true | undefined;
         };
         output: SitesDomainsCreateOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SITE_NOT_FOUND") | ("SITE_DOMAIN_NOT_FOUND") | ("SITE_DOMAIN_PRIMARY_INVALID") | ("SITE_DOMAIN_NOT_VERIFIED") | ("SITE_HOSTING_NOT_CONFIGURED") | ("SITE_HOSTING_PROVIDER_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SITE_NOT_FOUND" | "SITE_DOMAIN_NOT_FOUND" | "SITE_DOMAIN_PRIMARY_INVALID" | "SITE_DOMAIN_NOT_VERIFIED" | "SITE_HOSTING_NOT_CONFIGURED" | "SITE_HOSTING_PROVIDER_ERROR">;
     };
     "sites.domains.verify": {
         input: {
@@ -452,17 +571,18 @@ export type SitesContractMap = {
             confirm?: true | undefined;
         };
         output: SitesDomainsCreateOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SITE_NOT_FOUND") | ("SITE_DOMAIN_NOT_FOUND") | ("SITE_HOSTING_NOT_CONFIGURED") | ("SITE_HOSTING_PROVIDER_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SITE_NOT_FOUND" | "SITE_DOMAIN_NOT_FOUND" | "SITE_HOSTING_NOT_CONFIGURED" | "SITE_HOSTING_PROVIDER_ERROR">;
     };
     "sites.get": {
         input: {
             siteId: string;
         };
         output: SitesAnalyticsDisableOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SITE_NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode | "SITE_NOT_FOUND">;
     };
     "sites.list": {
         input: {
+            include?: Array<("latestDeployment") | ("rootDirectory") | ("installCommand") | ("buildCommand") | ("productionUrl") | ("canonicalUrl")> | undefined;
             limit?: number | undefined;
             cursor?: string | undefined;
         };
@@ -470,11 +590,12 @@ export type SitesContractMap = {
             items: Array<SitesDeploymentsPublishOutputSite>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
     };
     "sites.logs.list": {
         input: {
             siteId: string;
+            include?: Array<"logs"> | undefined;
             startAt?: string | undefined;
             endAt?: string | undefined;
             environment?: ("production") | ("preview") | undefined;
@@ -522,7 +643,7 @@ export type SitesContractMap = {
             }>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SITE_NOT_FOUND") | ("SITE_HOSTING_NOT_CONFIGURED") | ("SITE_HOSTING_PROVIDER_ERROR") | ("SITE_REQUEST_LOGS_NOT_CONFIGURED") | ("SITE_REQUEST_LOGS_PROVIDER_ERROR") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "SITE_NOT_FOUND" | "SITE_HOSTING_NOT_CONFIGURED" | "SITE_HOSTING_PROVIDER_ERROR" | "SITE_REQUEST_LOGS_NOT_CONFIGURED" | "SITE_REQUEST_LOGS_PROVIDER_ERROR" | "INVALID_CURSOR">;
     };
     "sites.migrations.builds.create": {
         input: {
@@ -535,7 +656,7 @@ export type SitesContractMap = {
             confirm?: true | undefined;
         };
         output: SitesMigrationsBuildsCreateOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORBIDDEN") | ("SITE_MIGRATION_NOT_FOUND") | ("SITE_MIGRATION_OWNERSHIP_UNVERIFIED") | ("SITE_MIGRATION_CREDITS_INSUFFICIENT") | ("SITE_MIGRATION_STAGING_NOT_CONFIGURED") | ("SITE_MIGRATION_BUILD_PLAN_MISSING") | ("SITE_MIGRATION_BUILD_PLAN_STALE") | ("SITE_MIGRATION_CUSTOMER_REPOSITORY_REQUIRED") | ("SITE_MIGRATION_BUILD_NOT_CONFIGURED") | ("SITE_MIGRATION_BUILD_START_FAILED")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SITE_MIGRATION_NOT_FOUND" | "SITE_MIGRATION_OWNERSHIP_UNVERIFIED" | "SITE_MIGRATION_CREDITS_INSUFFICIENT" | "SITE_MIGRATION_STAGING_NOT_CONFIGURED" | "SITE_MIGRATION_BUILD_PLAN_MISSING" | "SITE_MIGRATION_BUILD_PLAN_STALE" | "SITE_MIGRATION_CUSTOMER_REPOSITORY_REQUIRED" | "SITE_MIGRATION_BUILD_NOT_CONFIGURED" | "SITE_MIGRATION_BUILD_START_FAILED">;
     };
     "sites.migrations.builds.get": {
         input: {
@@ -543,14 +664,14 @@ export type SitesContractMap = {
             buildId: string;
         };
         output: SitesMigrationsBuildsCreateOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORBIDDEN") | ("SITE_MIGRATION_BUILD_NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode | "SITE_MIGRATION_BUILD_NOT_FOUND">;
     };
     "sites.migrations.cancel": {
         input: {
             migrationId: string;
         };
         output: SitesMigrationsCancelOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORBIDDEN") | ("SITE_MIGRATION_NOT_FOUND") | ("SITE_MIGRATION_WORKFLOW_NOT_CONFIGURED")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SITE_MIGRATION_NOT_FOUND" | "SITE_MIGRATION_WORKFLOW_NOT_CONFIGURED">;
     };
     "sites.migrations.crawls.create": {
         input: {
@@ -559,7 +680,7 @@ export type SitesContractMap = {
             target?: ("source") | ("reference") | undefined;
         };
         output: SitesMigrationsCrawlsCreateOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORBIDDEN") | ("SITE_MIGRATION_NOT_FOUND") | ("SITE_MIGRATION_OWNERSHIP_UNVERIFIED") | ("SITE_MIGRATION_REFERENCE_CRAWL_NOT_AVAILABLE") | ("SITE_MIGRATION_URL_NOT_PUBLIC") | ("SITE_MIGRATION_CRAWL_NOT_CONFIGURED") | ("SITE_MIGRATION_CRAWL_START_FAILED")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SITE_MIGRATION_NOT_FOUND" | "SITE_MIGRATION_OWNERSHIP_UNVERIFIED" | "SITE_MIGRATION_REFERENCE_CRAWL_NOT_AVAILABLE" | "SITE_MIGRATION_URL_NOT_PUBLIC" | "SITE_MIGRATION_CRAWL_NOT_CONFIGURED" | "SITE_MIGRATION_CRAWL_START_FAILED">;
     };
     "sites.migrations.crawls.get": {
         input: {
@@ -567,7 +688,7 @@ export type SitesContractMap = {
             crawlId: string;
         };
         output: SitesMigrationsCrawlsCreateOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORBIDDEN") | ("SITE_MIGRATION_CRAWL_NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode | "SITE_MIGRATION_CRAWL_NOT_FOUND">;
     };
     "sites.migrations.create": {
         input: {
@@ -581,7 +702,7 @@ export type SitesContractMap = {
             confirm?: true | undefined;
         };
         output: SitesMigrationsCancelOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORBIDDEN") | ("SITE_MIGRATION_URL_INVALID") | ("SITE_MIGRATION_URL_NOT_PUBLIC") | ("SITE_MIGRATION_REFERENCE_REQUIRED") | ("SITE_MIGRATION_REFERENCE_NOT_ALLOWED") | ("SITE_MIGRATION_PREVIEW_LIMIT") | ("SITE_MIGRATION_OWNERSHIP_UNVERIFIED") | ("SITE_MIGRATION_CUSTOMER_REPOSITORY_REQUIRED") | ("SITE_MIGRATION_WORKFLOW_ACTOR_REQUIRED") | ("SITE_MIGRATION_WORKFLOW_NOT_CONFIGURED") | ("SITE_MIGRATION_WORKFLOW_START_FAILED")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SITE_MIGRATION_URL_INVALID" | "SITE_MIGRATION_URL_NOT_PUBLIC" | "SITE_MIGRATION_REFERENCE_REQUIRED" | "SITE_MIGRATION_REFERENCE_NOT_ALLOWED" | "SITE_MIGRATION_PREVIEW_LIMIT" | "SITE_MIGRATION_OWNERSHIP_UNVERIFIED" | "SITE_MIGRATION_CUSTOMER_REPOSITORY_REQUIRED" | "SITE_MIGRATION_WORKFLOW_ACTOR_REQUIRED" | "SITE_MIGRATION_WORKFLOW_NOT_CONFIGURED" | "SITE_MIGRATION_WORKFLOW_START_FAILED">;
     };
     "sites.migrations.delete": {
         input: {
@@ -590,7 +711,7 @@ export type SitesContractMap = {
             confirm?: true | undefined;
         };
         output: Record<string, never>;
-        error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORBIDDEN") | ("SITE_MIGRATION_NOT_FOUND") | ("SITE_MIGRATION_RESOURCES_UNAVAILABLE")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SITE_MIGRATION_NOT_FOUND" | "SITE_MIGRATION_RESOURCES_UNAVAILABLE">;
     };
     "sites.migrations.estimate": {
         input: {
@@ -611,20 +732,20 @@ export type SitesContractMap = {
             model: string;
             lowMicroCents: number;
             highMicroCents: number;
-            currency: string;
+            currency: ("EUR") | ("USD");
             balance: {
                 remainingMicroCents: (number) | (null);
-                currency: string;
+                currency: ("EUR") | ("USD");
             };
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("SITE_MIGRATION_URL_INVALID") | ("SITE_MIGRATION_NOT_FOUND") | ("SITE_MIGRATION_CREDITS_INSUFFICIENT")>;
+        error: ApiOperationError<StandardApiErrorCode | "SITE_MIGRATION_URL_INVALID" | "SITE_MIGRATION_NOT_FOUND" | "SITE_MIGRATION_CREDITS_INSUFFICIENT">;
     };
     "sites.migrations.get": {
         input: {
             migrationId: string;
         };
         output: SitesMigrationsCancelOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORBIDDEN") | ("SITE_MIGRATION_NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode | "SITE_MIGRATION_NOT_FOUND">;
     };
     "sites.migrations.handOver.run": {
         input: {
@@ -640,10 +761,11 @@ export type SitesContractMap = {
             migration: SitesMigrationsCancelOutput;
             siteId: string;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORBIDDEN") | ("SITE_MIGRATION_NOT_FOUND") | ("SITE_MIGRATION_OWNERSHIP_UNVERIFIED") | ("SITE_MIGRATION_CUSTOMER_REPOSITORY_REQUIRED") | ("SITE_ALREADY_EXISTS") | ("GITHUB_INSTALLATION_UNKNOWN") | ("GITHUB_REPOSITORY_NAME_TAKEN") | ("GITHUB_REPOSITORY_STARTER_COMMIT_FAILED") | ("GITHUB_APP_PERMISSION_MISSING") | ("GITHUB_APP_NOT_CONFIGURED") | ("GITHUB_APP_UNREACHABLE") | ("REPOSITORY_CONNECTION_LIMIT_REACHED") | ("SITE_LIMIT_REACHED") | ("SUBSCRIPTION_INACTIVE") | ("SITE_MIGRATION_STAGING_DELETE_FAILED") | ("TEMPORAL_START_FAILED") | ("SITE_MIGRATION_HAND_OVER_UNAVAILABLE")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SITE_MIGRATION_NOT_FOUND" | "SITE_MIGRATION_OWNERSHIP_UNVERIFIED" | "SITE_MIGRATION_CUSTOMER_REPOSITORY_REQUIRED" | "SITE_ALREADY_EXISTS" | "GITHUB_INSTALLATION_UNKNOWN" | "GITHUB_REPOSITORY_NAME_TAKEN" | "GITHUB_REPOSITORY_STARTER_COMMIT_FAILED" | "GITHUB_APP_PERMISSION_MISSING" | "GITHUB_APP_NOT_CONFIGURED" | "GITHUB_APP_UNREACHABLE" | "REPOSITORY_CONNECTION_LIMIT_REACHED" | "SITE_LIMIT_REACHED" | "SITE_MIGRATION_STAGING_DELETE_FAILED" | "TEMPORAL_START_FAILED" | "SITE_MIGRATION_HAND_OVER_UNAVAILABLE">;
     };
     "sites.migrations.list": {
         input: {
+            include?: Array<("ownership.challenges") | ("handOver.lastError") | ("stageError") | ("parityReport") | ("latestBuilds.preview") | ("latestBuilds.full") | ("handOver.repository") | ("publishHost") | ("referenceUrl") | ("ownership.verifiedAt") | ("stagingConnectionId") | ("siteId") | ("siteDeletedAt") | ("dnsWaitStartedAt")> | undefined;
             limit?: number | undefined;
             cursor?: string | undefined;
         };
@@ -651,7 +773,7 @@ export type SitesContractMap = {
             items: Array<SitesMigrationsCancelOutput>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORBIDDEN") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
     };
     "sites.migrations.ownership.verify": {
         input: {
@@ -672,7 +794,7 @@ export type SitesContractMap = {
                 }>;
             }>;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORBIDDEN") | ("SITE_MIGRATION_NOT_FOUND") | ("SITE_MIGRATION_OWNERSHIP_NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SITE_MIGRATION_NOT_FOUND" | "SITE_MIGRATION_OWNERSHIP_NOT_FOUND">;
     };
     "sites.migrations.plans.generate": {
         input: {
@@ -688,12 +810,12 @@ export type SitesContractMap = {
             scope: ("key_pages") | ("full");
             revision: number;
             chargedMicroCents: number;
-            currency: string;
+            currency: ("EUR") | ("USD");
             plan: SitesMigrationsPlansGenerateOutputPlan;
             createdAt: string;
             updatedAt: string;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORBIDDEN") | ("SITE_MIGRATION_NOT_FOUND") | ("SITE_MIGRATION_CRAWL_NOT_FOUND") | ("SITE_MIGRATION_PLAN_CRAWL_MISSING") | ("SITE_MIGRATION_PLAN_REFERENCE_CRAWL_MISSING") | ("SITE_MIGRATION_CREDITS_INSUFFICIENT") | ("VALIDATION_ERROR") | ("SITE_MIGRATION_PLAN_NOT_CONFIGURED") | ("SITE_MIGRATION_PLAN_MODEL_FAILED") | ("SITE_MIGRATION_PLAN_INVALID_OUTPUT")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SITE_MIGRATION_NOT_FOUND" | "SITE_MIGRATION_CRAWL_NOT_FOUND" | "SITE_MIGRATION_PLAN_CRAWL_MISSING" | "SITE_MIGRATION_PLAN_REFERENCE_CRAWL_MISSING" | "SITE_MIGRATION_CREDITS_INSUFFICIENT" | "SITE_MIGRATION_PLAN_NOT_CONFIGURED" | "SITE_MIGRATION_PLAN_MODEL_FAILED" | "SITE_MIGRATION_PLAN_INVALID_OUTPUT">;
     };
     "sites.migrations.plans.get": {
         input: {
@@ -706,12 +828,12 @@ export type SitesContractMap = {
             scope: ("key_pages") | ("full");
             revision: number;
             chargedMicroCents: number;
-            currency: string;
+            currency: ("EUR") | ("USD");
             plan: SitesMigrationsPlansGenerateOutputPlan;
             createdAt: string;
             updatedAt: string;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORBIDDEN") | ("SITE_MIGRATION_PLAN_NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode | "SITE_MIGRATION_PLAN_NOT_FOUND">;
     };
     "sites.migrations.plans.update": {
         input: {
@@ -739,12 +861,12 @@ export type SitesContractMap = {
             scope: ("key_pages") | ("full");
             revision: number;
             chargedMicroCents: number;
-            currency: string;
+            currency: ("EUR") | ("USD");
             plan: SitesMigrationsPlansGenerateOutputPlan;
             createdAt: string;
             updatedAt: string;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORBIDDEN") | ("SITE_MIGRATION_NOT_FOUND") | ("SITE_MIGRATION_PLAN_NOT_FOUND") | ("SITE_MIGRATION_PLAN_RULES_VIOLATED") | ("SITE_MIGRATION_PLAN_REVISION_CONFLICT")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SITE_MIGRATION_NOT_FOUND" | "SITE_MIGRATION_PLAN_NOT_FOUND" | "SITE_MIGRATION_PLAN_RULES_VIOLATED" | "SITE_MIGRATION_PLAN_REVISION_CONFLICT">;
     };
     "sites.migrations.publish": {
         input: {
@@ -771,7 +893,7 @@ export type SitesContractMap = {
                 started: boolean;
             };
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORBIDDEN") | ("SITE_MIGRATION_NOT_FOUND") | ("SITE_MIGRATION_OWNERSHIP_UNVERIFIED") | ("SITE_MIGRATION_CUSTOMER_REPOSITORY_REQUIRED") | ("SITE_MIGRATION_PUBLISH_BUILD_REQUIRED") | ("SITE_MIGRATION_PUBLISH_BUILD_IN_PROGRESS") | ("SITE_MIGRATION_PUBLISH_BUILD_STALE") | ("SITE_MIGRATION_PARITY_FAILED") | ("SITE_MIGRATION_VISUAL_PARITY_FAILED") | ("SITE_MIGRATION_PARITY_UNAVAILABLE") | ("SITE_DEPLOYMENT_NOT_READY") | ("SITE_DOMAIN_ZONE_NOT_FOUND") | ("SITE_DOMAIN_ZONE_NOT_ACTIVE") | ("SITE_DOMAIN_MODE_INVALID") | ("SITE_DOMAIN_TAKEN") | ("SITE_DOMAIN_LIMIT_REACHED") | ("CONFIRMATION_REQUIRED") | ("SITE_HOSTING_NOT_CONFIGURED") | ("SITE_HOSTING_PROVIDER_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SITE_MIGRATION_NOT_FOUND" | "SITE_MIGRATION_OWNERSHIP_UNVERIFIED" | "SITE_MIGRATION_CUSTOMER_REPOSITORY_REQUIRED" | "SITE_MIGRATION_PUBLISH_BUILD_REQUIRED" | "SITE_MIGRATION_PUBLISH_BUILD_IN_PROGRESS" | "SITE_MIGRATION_PUBLISH_BUILD_STALE" | "SITE_MIGRATION_PARITY_FAILED" | "SITE_MIGRATION_VISUAL_PARITY_FAILED" | "SITE_MIGRATION_PARITY_UNAVAILABLE" | "SITE_DEPLOYMENT_NOT_READY" | "SITE_DOMAIN_ZONE_NOT_FOUND" | "SITE_DOMAIN_ZONE_NOT_ACTIVE" | "SITE_DOMAIN_MODE_INVALID" | "SITE_DOMAIN_TAKEN" | "SITE_DOMAIN_LIMIT_REACHED" | "CONFIRMATION_REQUIRED" | "SITE_HOSTING_NOT_CONFIGURED" | "SITE_HOSTING_PROVIDER_ERROR">;
     };
     "sites.migrations.staging.delete": {
         input: {
@@ -780,7 +902,7 @@ export type SitesContractMap = {
             confirm?: true | undefined;
         };
         output: Record<string, never>;
-        error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORBIDDEN") | ("SITE_MIGRATION_NOT_FOUND") | ("SITE_MIGRATION_CUSTOMER_REPOSITORY_REQUIRED") | ("SITE_MIGRATION_STAGING_DELETE_FAILED")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SITE_MIGRATION_NOT_FOUND" | "SITE_MIGRATION_CUSTOMER_REPOSITORY_REQUIRED" | "SITE_MIGRATION_STAGING_DELETE_FAILED">;
     };
     "sites.migrations.start": {
         input: {
@@ -793,7 +915,7 @@ export type SitesContractMap = {
             confirm?: true | undefined;
         };
         output: SitesMigrationsCancelOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORBIDDEN") | ("SITE_MIGRATION_NOT_FOUND") | ("SITE_MIGRATION_OWNERSHIP_UNVERIFIED") | ("SITE_MIGRATION_CUSTOMER_REPOSITORY_REQUIRED") | ("SITE_MIGRATION_WORKFLOW_NOT_CONFIGURED") | ("SITE_MIGRATION_WORKFLOW_ACTOR_REQUIRED") | ("SITE_MIGRATION_WORKFLOW_START_FAILED")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SITE_MIGRATION_NOT_FOUND" | "SITE_MIGRATION_OWNERSHIP_UNVERIFIED" | "SITE_MIGRATION_CUSTOMER_REPOSITORY_REQUIRED" | "SITE_MIGRATION_WORKFLOW_NOT_CONFIGURED" | "SITE_MIGRATION_WORKFLOW_ACTOR_REQUIRED" | "SITE_MIGRATION_WORKFLOW_START_FAILED">;
     };
     "sites.parity.run": {
         input: {
@@ -863,7 +985,7 @@ export type SitesContractMap = {
                 candidate: (string) | (null);
             }) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SITE_NOT_FOUND") | ("FORBIDDEN") | ("SITE_PARITY_CANDIDATE_NOT_PREVIEW") | ("SITE_PARITY_SAME_ORIGIN") | ("SITE_PARITY_SITEMAP_UNAVAILABLE") | ("SITE_PARITY_NO_URLS") | ("SITE_PARITY_NOT_CONFIGURED") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SITE_NOT_FOUND" | "SITE_PARITY_CANDIDATE_NOT_PREVIEW" | "SITE_PARITY_SAME_ORIGIN" | "SITE_PARITY_SITEMAP_UNAVAILABLE" | "SITE_PARITY_NO_URLS" | "SITE_PARITY_NOT_CONFIGURED" | "INVALID_CURSOR">;
     };
     "sites.parity.visual.run": {
         input: {
@@ -935,7 +1057,7 @@ export type SitesContractMap = {
                 error: (string) | (null);
             }>;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SITE_NOT_FOUND") | ("FORBIDDEN") | ("SITE_PARITY_CANDIDATE_NOT_PREVIEW") | ("SITE_PARITY_SAME_ORIGIN") | ("SITE_PARITY_SITEMAP_UNAVAILABLE") | ("SITE_PARITY_NO_URLS") | ("SITE_PARITY_NOT_CONFIGURED") | ("SITE_PARITY_VISUAL_NOT_CONFIGURED") | ("SITE_PARITY_VISUAL_BROWSER_UNAVAILABLE") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SITE_NOT_FOUND" | "SITE_PARITY_CANDIDATE_NOT_PREVIEW" | "SITE_PARITY_SAME_ORIGIN" | "SITE_PARITY_SITEMAP_UNAVAILABLE" | "SITE_PARITY_NO_URLS" | "SITE_PARITY_NOT_CONFIGURED" | "SITE_PARITY_VISUAL_NOT_CONFIGURED" | "SITE_PARITY_VISUAL_BROWSER_UNAVAILABLE" | "INVALID_CURSOR">;
     };
     "sites.previews.protection.update": {
         input: {
@@ -946,7 +1068,7 @@ export type SitesContractMap = {
             confirm?: true | undefined;
         };
         output: SitesAnalyticsDisableOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SITE_NOT_FOUND") | ("SITE_PREVIEW_PASSWORD_REQUIRED") | ("FORBIDDEN") | ("SITE_HOSTING_NOT_CONFIGURED") | ("SITE_HOSTING_PROVIDER_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SITE_NOT_FOUND" | "SITE_PREVIEW_PASSWORD_REQUIRED" | "SITE_HOSTING_NOT_CONFIGURED" | "SITE_HOSTING_PROVIDER_ERROR">;
     };
     "sites.searchConsole.connection.status.get": {
         input: Record<string, never>;
@@ -975,7 +1097,7 @@ export type SitesContractMap = {
                 recoveryOperationId: (string) | (null);
             }) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "sites.searchConsole.diagnosis.get": {
         input: {
@@ -1055,7 +1177,7 @@ export type SitesContractMap = {
                 evidence: Record<string, (string) | (number) | (boolean) | (null)>;
             }>;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEARCH_CONSOLE_CONNECTION_REQUIRED") | ("SEARCH_CONSOLE_REAUTHENTICATION_REQUIRED") | ("SEARCH_CONSOLE_SITE_SELECTION_REQUIRED") | ("SEARCH_CONSOLE_QUOTA_EXCEEDED") | ("SEARCH_CONSOLE_SITE_NOT_VERIFIED") | ("SEARCH_CONSOLE_PROVIDER_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode | "SEARCH_CONSOLE_CONNECTION_REQUIRED" | "SEARCH_CONSOLE_REAUTHENTICATION_REQUIRED" | "SEARCH_CONSOLE_SITE_SELECTION_REQUIRED" | "SEARCH_CONSOLE_QUOTA_EXCEEDED" | "SEARCH_CONSOLE_SITE_NOT_VERIFIED" | "SEARCH_CONSOLE_PROVIDER_ERROR">;
     };
     "sites.searchConsole.indexingRequests.create": {
         input: {
@@ -1077,7 +1199,7 @@ export type SitesContractMap = {
                 remaining: number;
             };
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEARCH_CONSOLE_INDEXING_API_DISABLED")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SEARCH_CONSOLE_INDEXING_API_DISABLED">;
     };
     "sites.searchConsole.list": {
         input: {
@@ -1093,7 +1215,7 @@ export type SitesContractMap = {
             }>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEARCH_CONSOLE_CONNECTION_REQUIRED") | ("SEARCH_CONSOLE_REAUTHENTICATION_REQUIRED") | ("SEARCH_CONSOLE_QUOTA_EXCEEDED") | ("SEARCH_CONSOLE_SITE_NOT_VERIFIED") | ("SEARCH_CONSOLE_PROVIDER_ERROR") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "SEARCH_CONSOLE_CONNECTION_REQUIRED" | "SEARCH_CONSOLE_REAUTHENTICATION_REQUIRED" | "SEARCH_CONSOLE_QUOTA_EXCEEDED" | "SEARCH_CONSOLE_SITE_NOT_VERIFIED" | "SEARCH_CONSOLE_PROVIDER_ERROR" | "INVALID_CURSOR">;
     };
     "sites.searchConsole.performance.get": {
         input: {
@@ -1136,7 +1258,7 @@ export type SitesContractMap = {
                 keys: Array<string>;
             }>;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEARCH_CONSOLE_CONNECTION_REQUIRED") | ("SEARCH_CONSOLE_REAUTHENTICATION_REQUIRED") | ("SEARCH_CONSOLE_SITE_SELECTION_REQUIRED") | ("SEARCH_CONSOLE_QUOTA_EXCEEDED") | ("SEARCH_CONSOLE_SITE_NOT_VERIFIED") | ("SEARCH_CONSOLE_PROVIDER_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode | "SEARCH_CONSOLE_CONNECTION_REQUIRED" | "SEARCH_CONSOLE_REAUTHENTICATION_REQUIRED" | "SEARCH_CONSOLE_SITE_SELECTION_REQUIRED" | "SEARCH_CONSOLE_QUOTA_EXCEEDED" | "SEARCH_CONSOLE_SITE_NOT_VERIFIED" | "SEARCH_CONSOLE_PROVIDER_ERROR">;
     };
     "sites.searchConsole.sitemaps.create": {
         input: {
@@ -1149,7 +1271,7 @@ export type SitesContractMap = {
             siteUrl: string;
             feedpath: string;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEARCH_CONSOLE_CONNECTION_REQUIRED") | ("SEARCH_CONSOLE_REAUTHENTICATION_REQUIRED") | ("SEARCH_CONSOLE_INSUFFICIENT_SCOPE") | ("SEARCH_CONSOLE_SITE_SELECTION_REQUIRED") | ("SEARCH_CONSOLE_SITE_NOT_VERIFIED") | ("SEARCH_CONSOLE_SITE_NOT_ACCESSIBLE") | ("SEARCH_CONSOLE_QUOTA_EXCEEDED") | ("SEARCH_CONSOLE_PROVIDER_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SEARCH_CONSOLE_CONNECTION_REQUIRED" | "SEARCH_CONSOLE_REAUTHENTICATION_REQUIRED" | "SEARCH_CONSOLE_INSUFFICIENT_SCOPE" | "SEARCH_CONSOLE_SITE_SELECTION_REQUIRED" | "SEARCH_CONSOLE_SITE_NOT_VERIFIED" | "SEARCH_CONSOLE_SITE_NOT_ACCESSIBLE" | "SEARCH_CONSOLE_QUOTA_EXCEEDED" | "SEARCH_CONSOLE_PROVIDER_ERROR">;
     };
     "sites.searchConsole.sitemaps.list": {
         input: {
@@ -1174,7 +1296,7 @@ export type SitesContractMap = {
             }>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEARCH_CONSOLE_CONNECTION_REQUIRED") | ("SEARCH_CONSOLE_REAUTHENTICATION_REQUIRED") | ("SEARCH_CONSOLE_SITE_SELECTION_REQUIRED") | ("SEARCH_CONSOLE_QUOTA_EXCEEDED") | ("SEARCH_CONSOLE_SITE_NOT_VERIFIED") | ("SEARCH_CONSOLE_PROVIDER_ERROR") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "SEARCH_CONSOLE_CONNECTION_REQUIRED" | "SEARCH_CONSOLE_REAUTHENTICATION_REQUIRED" | "SEARCH_CONSOLE_SITE_SELECTION_REQUIRED" | "SEARCH_CONSOLE_QUOTA_EXCEEDED" | "SEARCH_CONSOLE_SITE_NOT_VERIFIED" | "SEARCH_CONSOLE_PROVIDER_ERROR" | "INVALID_CURSOR">;
     };
     "sites.searchConsole.urlInspection.get": {
         input: {
@@ -1206,7 +1328,7 @@ export type SitesContractMap = {
             richResultsVerdict: (string) | (null);
             inspectionResultLink: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEARCH_CONSOLE_CONNECTION_REQUIRED") | ("SEARCH_CONSOLE_REAUTHENTICATION_REQUIRED") | ("SEARCH_CONSOLE_SITE_SELECTION_REQUIRED") | ("SEARCH_CONSOLE_QUOTA_EXCEEDED") | ("SEARCH_CONSOLE_SITE_NOT_VERIFIED") | ("SEARCH_CONSOLE_PROVIDER_ERROR") | ("SEARCH_CONSOLE_SITE_NOT_ACCESSIBLE")>;
+        error: ApiOperationError<StandardApiErrorCode | "SEARCH_CONSOLE_CONNECTION_REQUIRED" | "SEARCH_CONSOLE_REAUTHENTICATION_REQUIRED" | "SEARCH_CONSOLE_SITE_SELECTION_REQUIRED" | "SEARCH_CONSOLE_QUOTA_EXCEEDED" | "SEARCH_CONSOLE_SITE_NOT_VERIFIED" | "SEARCH_CONSOLE_PROVIDER_ERROR" | "SEARCH_CONSOLE_SITE_NOT_ACCESSIBLE">;
     };
     "sites.seo.actions.create": {
         input: {
@@ -1242,7 +1364,7 @@ export type SitesContractMap = {
             confirm?: true | undefined;
         };
         output: SitesSeoActionsCreateOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_ACTION_IDEMPOTENCY_CONFLICT") | ("SEO_ACTION_OPERATION_INVALID") | ("SEO_ACTION_BUDGET_EXCEEDED")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SEO_ACTION_IDEMPOTENCY_CONFLICT" | "SEO_ACTION_OPERATION_INVALID" | "SEO_ACTION_BUDGET_EXCEEDED">;
     };
     "sites.seo.actions.execute": {
         input: {
@@ -1345,7 +1467,7 @@ export type SitesContractMap = {
             executionId: string;
             result: ((string) | (number) | (boolean) | (null) | (Array<(string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>)) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_ACTION_NOT_FOUND") | ("SEO_ACTION_REVIEW_REQUIRED") | ("SEO_ACTION_EXECUTOR_MISSING") | ("SEO_ACTION_EXECUTOR_INVALID") | ("SEO_ACTION_EXECUTOR_PARAMS_INVALID") | ("SEO_ACTION_OPERATION_INVALID") | ("SEO_EXECUTOR_UNAVAILABLE") | ("SEO_ACTION_TAKEN_OVER") | ("SEO_AUTOMATION_PAUSED") | ("SEO_FULL_AUTONOMY_APPROVAL_REVOKED") | ("SEO_ACTION_START_CONFLICT") | ("SEO_FULL_AUTONOMY_REVERT_PENDING") | ("SEO_IMPROVEMENT_BASELINE_REQUIRED") | ("SEO_PLAN_REPOSITORY_REQUIRED") | ("SEO_ARTIFACT_BINDING_INVALID") | ("SEO_ACTION_EXECUTION_LINK_FAILED") | ("SEO_ACTION_AUTHORITY_REVOKED") | ("SEO_EXECUTOR_FAILED") | ("SEO_ACTION_TARGET_REQUIRED") | ("SEO_BASELINE_REQUIRED") | ("SEO_SEARCH_CONSOLE_PROPERTY_REQUIRED") | ("SEO_ACTION_ALREADY_TERMINAL") | ("SEO_ACTION_TRANSITION_INVALID")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SEO_ACTION_NOT_FOUND" | "SEO_ACTION_REVIEW_REQUIRED" | "SEO_ACTION_EXECUTOR_MISSING" | "SEO_ACTION_EXECUTOR_INVALID" | "SEO_ACTION_EXECUTOR_PARAMS_INVALID" | "SEO_ACTION_OPERATION_INVALID" | "SEO_EXECUTOR_UNAVAILABLE" | "SEO_ACTION_TAKEN_OVER" | "SEO_AUTOMATION_PAUSED" | "SEO_FULL_AUTONOMY_APPROVAL_REVOKED" | "SEO_ACTION_START_CONFLICT" | "SEO_FULL_AUTONOMY_REVERT_PENDING" | "SEO_IMPROVEMENT_BASELINE_REQUIRED" | "SEO_PLAN_REPOSITORY_REQUIRED" | "SEO_ARTIFACT_BINDING_INVALID" | "SEO_ACTION_EXECUTION_LINK_FAILED" | "SEO_ACTION_AUTHORITY_REVOKED" | "SEO_EXECUTOR_FAILED" | "SEO_ACTION_TARGET_REQUIRED" | "SEO_BASELINE_REQUIRED" | "SEO_SEARCH_CONSOLE_PROPERTY_REQUIRED" | "SEO_ACTION_ALREADY_TERMINAL" | "SEO_ACTION_TRANSITION_INVALID">;
     };
     "sites.seo.actions.get": {
         input: {
@@ -1540,7 +1662,7 @@ export type SitesContractMap = {
                 recordedAt: string;
             }>;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR") | ("SEO_ACTION_INVALID_CURSOR") | ("SEO_ACTION_READ_FAILED") | ("SEO_ACTION_EVENT_INVALID") | ("SEO_ACTION_EXECUTION_CONFLICT") | ("SEO_ACTION_NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR" | "SEO_ACTION_INVALID_CURSOR" | "SEO_ACTION_READ_FAILED" | "SEO_ACTION_EVENT_INVALID" | "SEO_ACTION_EXECUTION_CONFLICT" | "SEO_ACTION_NOT_FOUND">;
     };
     "sites.seo.actions.list": {
         input: {
@@ -1549,12 +1671,102 @@ export type SitesContractMap = {
             seoSiteId?: string | undefined;
             cursor?: string | undefined;
             limit?: number | undefined;
+            include?: Array<("aiEvaluation") | ("handoff") | ("improvement") | ("lastError") | ("links") | ("offsiteHandoff") | ("preview") | ("spec") | ("description") | ("capabilities") | ("allowedOperationIds") | ("verification") | ("targetDate") | ("fenceToken") | ("budgetReservationId") | ("createdByUserId") | ("lastProgressAt") | ("createdAt") | ("seoSiteId") | ("workId") | ("updatedAt") | ("control") | ("currency") | ("publicationStatus") | ("measurementStatus")> | undefined;
         };
         output: {
-            items: Array<SitesSeoActionsCreateOutput>;
+            items: Array<{
+                id: string;
+                workId: (string) | (null);
+                seoSiteId: (string) | (null);
+                createdByUserId: (string) | (null);
+                title: string;
+                description: (string) | (null);
+                kind: ("research") | ("monitor") | ("prepare_draft") | ("prepare_change") | ("publication") | ("measurement");
+                priority: number;
+                targetDate: (string) | (null);
+                planningStatus: ("draft") | ("planned") | ("blocked") | ("canceled") | ("completed");
+                executionStatus: ("idle") | ("queued") | ("running") | ("succeeded") | ("failed") | ("canceled");
+                reviewStatus: ("not_required") | ("pending") | ("approved") | ("rejected");
+                publicationStatus: (("not_applicable") | ("pending") | ("merged") | ("live") | ("failed")) | (null);
+                measurementStatus: (("not_started") | ("measuring") | ("measured") | ("failed")) | (null);
+                control: (("manual") | ("delegated")) | (null);
+                improvement: (SitesSeoActionsCreateOutputImprovement) | (null);
+                aiEvaluation: (SitesSeoActionsCreateOutputAiEvaluation) | (null);
+                handoff: ({
+                    kind: "ai_answer_block";
+                    promptId: string;
+                    pageUrl: string;
+                    question: string;
+                    answer: string;
+                    faqMarkdown: string;
+                    faqHtml: string;
+                    jsonLdScript: string;
+                    generatedAt: string;
+                    verifiedAt: (string) | (null);
+                }) | (null);
+                offsiteHandoff: ({
+                    kind: "ai_offsite_action";
+                    promptId: string;
+                    sourceUrl: string;
+                    sourceDomain: string;
+                    sourceTitle: (string) | (null);
+                    bucket: ("claim") | ("earn") | ("contest");
+                    sitePageUrl: string;
+                    guidance: string;
+                    preparedAt: string;
+                    completedAt: (string) | (null);
+                    completionNote: (string) | (null);
+                }) | (null);
+                spec: (SitesSeoActionsCreateOutputSpec) | (null);
+                allowedOperationIds: Array<string>;
+                requiresReview: boolean;
+                estimatedCostCents: (number) | (null);
+                maxCostCents: (number) | (null);
+                reservedCostCents: number;
+                budgetReservationId: (string) | (null);
+                actualCostCents: (number) | (null);
+                lastError: ({
+                    code: string;
+                    message: string;
+                    recovery: ({
+                        operation: string;
+                        args: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
+                        requiredFields: Array<string>;
+                    }) | (null);
+                    attempts: (number) | (null);
+                    retryAt: (string) | (null);
+                }) | (null);
+                links: SitesSeoActionsCreateOutputLinks;
+                authorityRevision: number;
+                fenceToken: (string) | (null);
+                revision: number;
+                createdAt: (string) | (null);
+                updatedAt: (string) | (null);
+                lastProgressAt: (string) | (null);
+                currency: ("EUR") | (null);
+                preview: ({
+                    files: Array<{
+                        path: string;
+                        contentPreview: (string) | (null);
+                        truncated: boolean;
+                    }>;
+                    urls: Array<string>;
+                }) | (null);
+                verification: ({
+                    strategy: ("none") | ("live_fetch") | ("recheck_ai");
+                    status: ("not_applicable") | ("pending") | ("verified") | ("failed");
+                }) | (null);
+                capabilities: ({
+                    canRequestReview: boolean;
+                    canApprove: boolean;
+                    canReject: boolean;
+                    canExecute: boolean;
+                    canCancel: boolean;
+                }) | (null);
+            }>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR") | ("SEO_ACTION_INVALID_CURSOR") | ("SEO_ACTION_READ_FAILED") | ("SEO_ACTION_EVENT_INVALID") | ("SEO_ACTION_EXECUTION_CONFLICT")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR" | "SEO_ACTION_INVALID_CURSOR" | "SEO_ACTION_READ_FAILED" | "SEO_ACTION_EVENT_INVALID" | "SEO_ACTION_EXECUTION_CONFLICT">;
     };
     "sites.seo.actions.reconcile": {
         input: {
@@ -1564,7 +1776,7 @@ export type SitesContractMap = {
             confirm?: true | undefined;
         };
         output: SitesSeoActionsCreateOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_RECONCILE_UNAVAILABLE") | ("SEO_ACTION_NOT_FOUND") | ("SEO_REPOSITORY_CHANGE_MISMATCH") | ("SEO_REPOSITORY_CHANGE_NOT_FOUND") | ("SEO_ACTION_IDEMPOTENCY_CONFLICT") | ("SEO_ACTION_REVISION_CONFLICT")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SEO_RECONCILE_UNAVAILABLE" | "SEO_ACTION_NOT_FOUND" | "SEO_REPOSITORY_CHANGE_MISMATCH" | "SEO_REPOSITORY_CHANGE_NOT_FOUND" | "SEO_ACTION_IDEMPOTENCY_CONFLICT" | "SEO_ACTION_REVISION_CONFLICT">;
     };
     "sites.seo.actions.update": {
         input: {
@@ -1587,7 +1799,7 @@ export type SitesContractMap = {
             confirm?: true | undefined;
         };
         output: SitesSeoActionsCreateOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_ACTION_IDEMPOTENCY_CONFLICT") | ("SEO_ACTION_OPERATION_INVALID") | ("SEO_ACTION_BUDGET_EXCEEDED") | ("SEO_ACTION_NOT_FOUND") | ("SEO_ACTION_ALREADY_TERMINAL") | ("SEO_ACTION_CONTROL_DENIED") | ("SEO_ACTION_REVISION_CONFLICT")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SEO_ACTION_IDEMPOTENCY_CONFLICT" | "SEO_ACTION_OPERATION_INVALID" | "SEO_ACTION_BUDGET_EXCEEDED" | "SEO_ACTION_NOT_FOUND" | "SEO_ACTION_ALREADY_TERMINAL" | "SEO_ACTION_CONTROL_DENIED" | "SEO_ACTION_REVISION_CONFLICT">;
     };
     "sites.seo.ai.answers.generate": {
         input: {
@@ -1609,7 +1821,7 @@ export type SitesContractMap = {
             generatedAt: string;
             verifiedAt: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_AI_PROMPT_NOT_FOUND") | ("SEO_SITE_CONTEXT_REQUIRED") | ("SEO_AI_ANSWER_UNSUPPORTED") | ("SEO_AI_ANSWER_UNAVAILABLE")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SEO_AI_PROMPT_NOT_FOUND" | "SEO_SITE_CONTEXT_REQUIRED" | "SEO_AI_ANSWER_UNSUPPORTED" | "SEO_AI_ANSWER_UNAVAILABLE">;
     };
     "sites.seo.ai.answers.propose": {
         input: {
@@ -1619,7 +1831,7 @@ export type SitesContractMap = {
             confirm?: true | undefined;
         };
         output: SitesSeoActionsCreateOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_AI_PROMPT_NOT_FOUND") | ("SEO_SITE_CONTEXT_REQUIRED") | ("SEO_AI_BASELINE_REQUIRED") | ("SEO_AI_ANSWER_ALREADY_CITED") | ("SEO_AI_ANSWER_NO_PAGE") | ("SEO_ACTION_CREATE_FAILED")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SEO_AI_PROMPT_NOT_FOUND" | "SEO_SITE_CONTEXT_REQUIRED" | "SEO_AI_BASELINE_REQUIRED" | "SEO_AI_ANSWER_ALREADY_CITED" | "SEO_AI_ANSWER_NO_PAGE" | "SEO_ACTION_CREATE_FAILED">;
     };
     "sites.seo.ai.answers.verify": {
         input: {
@@ -1629,7 +1841,7 @@ export type SitesContractMap = {
             confirm?: true | undefined;
         };
         output: SitesSeoActionsCreateOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_ACTION_NOT_FOUND") | ("SEO_AI_ANSWER_HANDOFF_MISSING") | ("SEO_LIVE_FETCH_FAILED") | ("SEO_AI_ANSWER_NOT_LIVE") | ("SEO_ACTION_REVISION_CONFLICT")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SEO_ACTION_NOT_FOUND" | "SEO_AI_ANSWER_HANDOFF_MISSING" | "SEO_LIVE_FETCH_FAILED" | "SEO_AI_ANSWER_NOT_LIVE" | "SEO_ACTION_REVISION_CONFLICT">;
     };
     "sites.seo.ai.improvements.create": {
         input: {
@@ -1639,7 +1851,7 @@ export type SitesContractMap = {
             confirm?: true | undefined;
         };
         output: SitesSeoAiImprovementsCreateOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
     };
     "sites.seo.ai.improvements.get": {
         input: {
@@ -1647,7 +1859,7 @@ export type SitesContractMap = {
             seoSiteId?: string | undefined;
         };
         output: SitesSeoAiImprovementsCreateOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "sites.seo.ai.keywords.volume.get": {
         input: {
@@ -1665,7 +1877,7 @@ export type SitesContractMap = {
             currency: "USD";
             dataAsOfAt: string;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_MARKET_MISSING") | ("SEO_MARKET_LANGUAGE_UNSUPPORTED") | ("SEO_PROVIDER_RATE_LIMITED") | ("SEO_PROVIDER_AUTH_FAILED") | ("SEO_PROVIDER_ERROR") | ("SEO_BILLING_SETTLEMENT_FAILED") | ("AI_QUOTA_EXCEEDED")>;
+        error: ApiOperationError<StandardApiErrorCode | "SEO_MARKET_MISSING" | "SEO_MARKET_LANGUAGE_UNSUPPORTED" | "SEO_PROVIDER_RATE_LIMITED" | "SEO_PROVIDER_AUTH_FAILED" | "SEO_PROVIDER_ERROR" | "SEO_BILLING_SETTLEMENT_FAILED" | "AI_QUOTA_EXCEEDED">;
     };
     "sites.seo.ai.mentions.get": {
         input: {
@@ -1692,7 +1904,7 @@ export type SitesContractMap = {
             costCents: (number) | (null);
             costMicroCents: (number) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_MARKET_MISSING") | ("SEO_MARKET_LANGUAGE_UNSUPPORTED") | ("SEO_PROVIDER_RATE_LIMITED") | ("SEO_PROVIDER_AUTH_FAILED") | ("SEO_PROVIDER_ERROR") | ("SEO_BILLING_SETTLEMENT_FAILED") | ("AI_QUOTA_EXCEEDED")>;
+        error: ApiOperationError<StandardApiErrorCode | "SEO_MARKET_MISSING" | "SEO_MARKET_LANGUAGE_UNSUPPORTED" | "SEO_PROVIDER_RATE_LIMITED" | "SEO_PROVIDER_AUTH_FAILED" | "SEO_PROVIDER_ERROR" | "SEO_BILLING_SETTLEMENT_FAILED" | "AI_QUOTA_EXCEEDED">;
     };
     "sites.seo.ai.offsite.complete": {
         input: {
@@ -1703,7 +1915,7 @@ export type SitesContractMap = {
             confirm?: true | undefined;
         };
         output: SitesSeoActionsCreateOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_ACTION_NOT_FOUND") | ("SEO_AI_OFFSITE_HANDOFF_MISSING") | ("SEO_ACTION_ALREADY_TERMINAL") | ("SEO_ACTION_REVISION_CONFLICT")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SEO_ACTION_NOT_FOUND" | "SEO_AI_OFFSITE_HANDOFF_MISSING" | "SEO_ACTION_ALREADY_TERMINAL" | "SEO_ACTION_REVISION_CONFLICT">;
     };
     "sites.seo.ai.offsite.propose": {
         input: {
@@ -1714,13 +1926,13 @@ export type SitesContractMap = {
             confirm?: true | undefined;
         };
         output: SitesSeoActionsCreateOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_AI_PROMPT_NOT_FOUND") | ("SEO_SITE_CONTEXT_REQUIRED") | ("SEO_AI_BASELINE_REQUIRED") | ("SEO_AI_ANSWER_ALREADY_CITED") | ("SEO_AI_OFFSITE_SOURCE_REQUIRED") | ("SEO_ACTION_CREATE_FAILED")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SEO_AI_PROMPT_NOT_FOUND" | "SEO_SITE_CONTEXT_REQUIRED" | "SEO_AI_BASELINE_REQUIRED" | "SEO_AI_ANSWER_ALREADY_CITED" | "SEO_AI_OFFSITE_SOURCE_REQUIRED" | "SEO_ACTION_CREATE_FAILED">;
     };
     "sites.seo.ai.prompts.create": {
         input: {
             seoSiteId?: string | undefined;
             prompt: string;
-            models?: Array<("chat_gpt:gpt-5.6-luna") | ("claude:claude-sonnet-5-5") | ("gemini:gemini-4-hydrogen") | ("perplexity:sonar-pro") | ("google_ai_mode:ai-mode")> | undefined;
+            models?: Array<("chat_gpt") | ("claude") | ("gemini") | ("perplexity") | ("google_ai_mode")> | undefined;
             webSearch?: boolean | undefined;
             intent?: ("shortlist") | ("comparison") | ("pricing") | ("use_case") | ("objection") | undefined;
             linkedKeyword?: string | undefined;
@@ -1729,7 +1941,7 @@ export type SitesContractMap = {
             confirm?: true | undefined;
         };
         output: SitesSeoAiPromptsCreateOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_AI_UNAVAILABLE")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SEO_AI_UNAVAILABLE">;
     };
     "sites.seo.ai.prompts.delete": {
         input: {
@@ -1739,7 +1951,7 @@ export type SitesContractMap = {
             confirm?: true | undefined;
         };
         output: SitesSeoAiPromptsCreateOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_AI_UNAVAILABLE")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SEO_AI_UNAVAILABLE">;
     };
     "sites.seo.ai.prompts.estimate": {
         input: {
@@ -1754,19 +1966,31 @@ export type SitesContractMap = {
             perModelCents: Record<string, number>;
             method: string;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_AI_UNAVAILABLE")>;
+        error: ApiOperationError<StandardApiErrorCode | "SEO_AI_UNAVAILABLE">;
     };
     "sites.seo.ai.prompts.list": {
         input: {
+            include?: Array<("models") | ("removedAt") | ("intent") | ("linkedKeyword") | ("targetPageUrl") | ("prompt")> | undefined;
             seoSiteId?: string | undefined;
             limit?: number | undefined;
             cursor?: string | undefined;
         };
         output: {
-            items: Array<SitesSeoAiPromptsCreateOutput>;
+            items: Array<{
+                id: string;
+                prompt: (string) | (null);
+                models: Array<("chat_gpt") | ("claude") | ("gemini") | ("perplexity") | ("google_ai_mode")>;
+                webSearch: boolean;
+                createdAt: string;
+                removedAt: (string) | (null);
+                intent: (("shortlist") | ("comparison") | ("pricing") | ("use_case") | ("objection")) | (null);
+                linkedKeyword: (string) | (null);
+                targetPageUrl: (string) | (null);
+                promptPreview: string;
+            }>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_AI_UNAVAILABLE") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "SEO_AI_UNAVAILABLE" | "INVALID_CURSOR">;
     };
     "sites.seo.ai.prompts.run": {
         input: {
@@ -1777,13 +2001,13 @@ export type SitesContractMap = {
             webSearchCountryIsoCode?: string | undefined;
             pairs?: Array<{
                 promptId: string;
-                model: ("chat_gpt:gpt-5.6-luna") | ("claude:claude-sonnet-5-5") | ("gemini:gemini-4-hydrogen") | ("perplexity:sonar-pro") | ("google_ai_mode:ai-mode");
+                model: ("chat_gpt") | ("claude") | ("gemini") | ("perplexity") | ("google_ai_mode");
             }> | undefined;
         } & {
             confirm?: true | undefined;
         };
         output: SitesSeoAiPromptsRunOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_MARKET_MISSING") | ("SEO_MARKET_LANGUAGE_UNSUPPORTED") | ("SEO_PROVIDER_RATE_LIMITED") | ("SEO_PROVIDER_AUTH_FAILED") | ("SEO_PROVIDER_ERROR") | ("SEO_BILLING_SETTLEMENT_FAILED") | ("AI_QUOTA_EXCEEDED") | ("SEO_AI_UNAVAILABLE") | ("SEO_AI_RUN_OVER_CEILING") | ("SEO_AI_CHECK_CANCELLED") | ("SEO_AI_EMPTY_ANSWER") | ("SEO_AI_CHECK_NOT_RUN")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SEO_MARKET_MISSING" | "SEO_MARKET_LANGUAGE_UNSUPPORTED" | "SEO_PROVIDER_RATE_LIMITED" | "SEO_PROVIDER_AUTH_FAILED" | "SEO_PROVIDER_ERROR" | "SEO_BILLING_SETTLEMENT_FAILED" | "AI_QUOTA_EXCEEDED" | "SEO_AI_UNAVAILABLE" | "SEO_AI_RUN_OVER_CEILING" | "SEO_AI_CHECK_CANCELLED" | "SEO_AI_EMPTY_ANSWER" | "SEO_AI_CHECK_NOT_RUN">;
     };
     "sites.seo.ai.prompts.runs.get": {
         input: {
@@ -1791,7 +2015,7 @@ export type SitesContractMap = {
             runId: string;
         };
         output: SitesSeoAiPromptsRunOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_RESEARCH_NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode | "SEO_RESEARCH_NOT_FOUND">;
     };
     "sites.seo.ai.prompts.schedule.get": {
         input: {
@@ -1812,7 +2036,7 @@ export type SitesContractMap = {
                 code: (string) | (null);
             }) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "sites.seo.ai.prompts.schedule.update": {
         input: {
@@ -1846,17 +2070,18 @@ export type SitesContractMap = {
                 method: string;
             };
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_AI_UNAVAILABLE") | ("SEO_AI_OVER_CEILING")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SEO_AI_UNAVAILABLE" | "SEO_AI_OVER_CEILING">;
     };
     "sites.seo.ai.prompts.snapshots.list": {
         input: {
             seoSiteId?: string | undefined;
             promptId?: string | undefined;
+            assistant?: ("chat_gpt") | ("claude") | ("gemini") | ("perplexity") | ("google_ai_mode") | undefined;
             model?: string | undefined;
             mentioned?: boolean | undefined;
             cited?: boolean | undefined;
             stance?: ("recommended") | ("listed_neutrally") | ("negative") | ("unknown") | undefined;
-            include?: Array<("excerpt") | ("cited_sources") | ("stance_audit")> | undefined;
+            include?: Array<("excerpt") | ("cited_sources") | ("stance_audit") | ("citedSources") | ("stanceAudit")> | undefined;
             limit?: number | undefined;
             cursor?: string | undefined;
         };
@@ -1864,10 +2089,11 @@ export type SitesContractMap = {
             items: Array<SitesSeoAiPromptsRunOutputSnapshots>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_AI_UNAVAILABLE") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "SEO_AI_UNAVAILABLE" | "INVALID_CURSOR">;
     };
     "sites.seo.ai.prompts.suggestions.list": {
         input: {
+            include?: Array<"linkedKeyword"> | undefined;
             seoSiteId?: string | undefined;
             limit?: number | undefined;
             cursor?: string | undefined;
@@ -1882,7 +2108,7 @@ export type SitesContractMap = {
             }>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_AI_UNAVAILABLE") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "SEO_AI_UNAVAILABLE" | "INVALID_CURSOR">;
     };
     "sites.seo.ai.visibilityMatrix.get": {
         input: {
@@ -2013,7 +2239,7 @@ export type SitesContractMap = {
                 samplePrompts: Array<string>;
             }>;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_AI_UNAVAILABLE")>;
+        error: ApiOperationError<StandardApiErrorCode | "SEO_AI_UNAVAILABLE">;
     };
     "sites.seo.articles.approve": {
         input: {
@@ -2024,7 +2250,7 @@ export type SitesContractMap = {
             confirm?: true | undefined;
         };
         output: SitesSeoArticlesApproveOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_ARTICLE_REVISION_NOT_FOUND") | ("SEO_ARTICLE_STALE_REVISION")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SEO_ARTICLE_REVISION_NOT_FOUND" | "SEO_ARTICLE_STALE_REVISION">;
     };
     "sites.seo.articles.create": {
         input: {
@@ -2045,7 +2271,7 @@ export type SitesContractMap = {
             confirm?: true | undefined;
         };
         output: SitesSeoArticlesApproveOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_ARTICLE_CREATE_FAILED") | ("SEO_ARTICLE_IDEMPOTENCY_CONFLICT") | ("SEO_ARTICLE_KEYWORD_GROUNDING") | ("SEO_ARTICLE_NOT_FOUND") | ("SEO_ARTICLE_STALE_REVISION")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SEO_ARTICLE_CREATE_FAILED" | "SEO_ARTICLE_IDEMPOTENCY_CONFLICT" | "SEO_ARTICLE_KEYWORD_GROUNDING" | "SEO_ARTICLE_NOT_FOUND" | "SEO_ARTICLE_STALE_REVISION">;
     };
     "sites.seo.articles.generate": {
         input: {
@@ -2060,7 +2286,7 @@ export type SitesContractMap = {
             confirm?: true | undefined;
         };
         output: SitesSeoArticlesApproveOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_ARTICLE_CREATE_FAILED") | ("SEO_ARTICLE_GENERATION_FAILED") | ("SEO_ARTICLE_GENERATION_INVALID") | ("SEO_ARTICLE_GENERATION_UNAVAILABLE") | ("SEO_ARTICLE_IDEMPOTENCY_CONFLICT") | ("SEO_ARTICLE_KEYWORD_GROUNDING") | ("SEO_ARTICLE_NOT_FOUND") | ("SEO_ARTICLE_STALE_REVISION")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SEO_ARTICLE_CREATE_FAILED" | "SEO_ARTICLE_GENERATION_FAILED" | "SEO_ARTICLE_GENERATION_INVALID" | "SEO_ARTICLE_GENERATION_UNAVAILABLE" | "SEO_ARTICLE_IDEMPOTENCY_CONFLICT" | "SEO_ARTICLE_KEYWORD_GROUNDING" | "SEO_ARTICLE_NOT_FOUND" | "SEO_ARTICLE_STALE_REVISION">;
     };
     "sites.seo.articles.generateRevision": {
         input: {
@@ -2073,7 +2299,7 @@ export type SitesContractMap = {
             confirm?: true | undefined;
         };
         output: SitesSeoArticlesApproveOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_ARTICLE_IDEMPOTENCY_CONFLICT") | ("SEO_ARTICLE_KEYWORD_GROUNDING") | ("SEO_ARTICLE_NOT_FOUND") | ("SEO_ARTICLE_REFINEMENT_FAILED") | ("SEO_ARTICLE_REFINEMENT_INVALID") | ("SEO_ARTICLE_REFINEMENT_UNAVAILABLE") | ("SEO_ARTICLE_REVISION_NOT_FOUND") | ("SEO_ARTICLE_STALE_REVISION")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SEO_ARTICLE_IDEMPOTENCY_CONFLICT" | "SEO_ARTICLE_KEYWORD_GROUNDING" | "SEO_ARTICLE_NOT_FOUND" | "SEO_ARTICLE_REFINEMENT_FAILED" | "SEO_ARTICLE_REFINEMENT_INVALID" | "SEO_ARTICLE_REFINEMENT_UNAVAILABLE" | "SEO_ARTICLE_REVISION_NOT_FOUND" | "SEO_ARTICLE_STALE_REVISION">;
     };
     "sites.seo.articles.get": {
         input: {
@@ -2081,11 +2307,12 @@ export type SitesContractMap = {
             articleId: string;
         };
         output: SitesSeoArticlesApproveOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_ARTICLE_NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode | "SEO_ARTICLE_NOT_FOUND">;
     };
     "sites.seo.articles.list": {
         input: {
             seoSiteId?: string | undefined;
+            include?: Array<("workId") | ("opportunityId") | ("brief.businessContext") | ("brief.sourceEvidence") | ("brief.unsupportedFacts")> | undefined;
             targetId?: string | undefined;
             status?: ("draft") | ("needs_review") | ("approved") | ("archived") | undefined;
             limit?: number | undefined;
@@ -2097,7 +2324,26 @@ export type SitesContractMap = {
                 targetId: string;
                 workId: (string) | (null);
                 opportunityId: (string) | (null);
-                brief: SitesSeoArticlesApproveOutputBrief;
+                brief: {
+                    aiVisibility: (({
+                        promptId: string;
+                        prompt: string;
+                        siteDomain: string;
+                        webSearch: boolean;
+                        savedAt: string;
+                        snapshots: Array<SitesSeoAiImprovementsCreateOutputSnapshots>;
+                    }) | (null)) | (null);
+                    primaryKeyword: string;
+                    secondaryKeywords: Array<string>;
+                    searchIntent: ("informational") | ("navigational") | ("commercial") | ("transactional") | ("unknown");
+                    locale: string;
+                    businessContext: (string) | (null);
+                    sourceEvidence: Array<{
+                        sourceId: string;
+                        summary: string;
+                    }>;
+                    unsupportedFacts: Array<string>;
+                };
                 currentRevision: number;
                 approvedRevision: (number) | (null);
                 status: ("draft") | ("needs_review") | ("approved") | ("archived");
@@ -2106,7 +2352,7 @@ export type SitesContractMap = {
             }>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
     };
     "sites.seo.articles.update": {
         input: {
@@ -2125,7 +2371,7 @@ export type SitesContractMap = {
             confirm?: true | undefined;
         };
         output: SitesSeoArticlesApproveOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_ARTICLE_IDEMPOTENCY_CONFLICT") | ("SEO_ARTICLE_KEYWORD_GROUNDING") | ("SEO_ARTICLE_NOT_FOUND") | ("SEO_ARTICLE_STALE_REVISION")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SEO_ARTICLE_IDEMPOTENCY_CONFLICT" | "SEO_ARTICLE_KEYWORD_GROUNDING" | "SEO_ARTICLE_NOT_FOUND" | "SEO_ARTICLE_STALE_REVISION">;
     };
     "sites.seo.auditFindings.assign": {
         input: {
@@ -2142,7 +2388,7 @@ export type SitesContractMap = {
             actionId: (string) | (null);
             replay: boolean;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_AUDIT_FINDING_ALREADY_LINKED") | ("SEO_AUDIT_FINDING_CONFLICT") | ("SEO_AUDIT_FINDING_NOT_FOUND") | ("SEO_AUDIT_IDEMPOTENCY_CONFLICT") | ("SEO_WORK_ACTION_UNAVAILABLE")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SEO_AUDIT_FINDING_ALREADY_LINKED" | "SEO_AUDIT_FINDING_CONFLICT" | "SEO_AUDIT_FINDING_NOT_FOUND" | "SEO_AUDIT_IDEMPOTENCY_CONFLICT" | "SEO_WORK_ACTION_UNAVAILABLE">;
     };
     "sites.seo.auditFindings.deferrals.create": {
         input: {
@@ -2153,7 +2399,7 @@ export type SitesContractMap = {
             confirm?: true | undefined;
         };
         output: SitesSeoAuditFindingsAssignOutputFinding;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_AUDIT_FINDING_CONFLICT") | ("SEO_AUDIT_FINDING_NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SEO_AUDIT_FINDING_CONFLICT" | "SEO_AUDIT_FINDING_NOT_FOUND">;
     };
     "sites.seo.auditFindings.dismissals.create": {
         input: {
@@ -2164,14 +2410,14 @@ export type SitesContractMap = {
             confirm?: true | undefined;
         };
         output: SitesSeoAuditFindingsAssignOutputFinding;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_AUDIT_FINDING_CONFLICT") | ("SEO_AUDIT_FINDING_NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SEO_AUDIT_FINDING_CONFLICT" | "SEO_AUDIT_FINDING_NOT_FOUND">;
     };
     "sites.seo.auditFindings.get": {
         input: {
             findingId: string;
         };
         output: SitesSeoAuditFindingsAssignOutputFinding;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_AUDIT_FINDING_CONFLICT") | ("SEO_AUDIT_FINDING_NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode | "SEO_AUDIT_FINDING_CONFLICT" | "SEO_AUDIT_FINDING_NOT_FOUND">;
     };
     "sites.seo.auditFindings.list": {
         input: {
@@ -2181,7 +2427,7 @@ export type SitesContractMap = {
             rule?: string | undefined;
             severity?: ("error") | ("warning") | ("info") | undefined;
             pageUrl?: string | undefined;
-            include?: Array<"observations"> | undefined;
+            include?: Array<("observations") | ("evidence") | ("decisionNote")> | undefined;
             limit?: number | undefined;
             cursor?: string | undefined;
         };
@@ -2189,7 +2435,7 @@ export type SitesContractMap = {
             items: Array<SitesSeoAuditFindingsAssignOutputFinding>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
     };
     "sites.seo.auditFindings.summary.get": {
         input: {
@@ -2224,7 +2470,7 @@ export type SitesContractMap = {
                 count: number;
             }>;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "sites.seo.audits.create": {
         input: {
@@ -2237,7 +2483,7 @@ export type SitesContractMap = {
             confirm?: true | undefined;
         };
         output: SitesSeoAuditsCreateOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("SEO_AUDIT_IDEMPOTENCY_CONFLICT") | ("SEO_AUDIT_NOT_FOUND") | ("SEO_AUDIT_RESULT_INVALID") | ("SEO_AUDIT_RUN_FAILED") | ("SEO_AUDIT_SCOPE_MISMATCH") | ("SEO_AUDIT_UNAVAILABLE")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SEO_AUDIT_IDEMPOTENCY_CONFLICT" | "SEO_AUDIT_NOT_FOUND" | "SEO_AUDIT_RESULT_INVALID" | "SEO_AUDIT_RUN_FAILED" | "SEO_AUDIT_SCOPE_MISMATCH" | "SEO_AUDIT_UNAVAILABLE">;
     };
     "sites.seo.audits.get": {
         input: {
@@ -2266,10 +2512,11 @@ export type SitesContractMap = {
             revision: number;
             findings: Array<SitesSeoAuditFindingsAssignOutputFinding>;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_AUDIT_NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode | "SEO_AUDIT_NOT_FOUND">;
     };
     "sites.seo.audits.list": {
         input: {
+            include?: Array<"provenance"> | undefined;
             siteDomain?: string | undefined;
             siteId?: string | undefined;
             limit?: number | undefined;
@@ -2300,7 +2547,7 @@ export type SitesContractMap = {
             }>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
     };
     "sites.seo.audits.run": {
         input: {
@@ -2309,7 +2556,694 @@ export type SitesContractMap = {
             confirm?: true | undefined;
         };
         output: SitesSeoAuditsCreateOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_AUDIT_IDEMPOTENCY_CONFLICT") | ("SEO_AUDIT_NOT_FOUND") | ("SEO_AUDIT_RESULT_INVALID") | ("SEO_AUDIT_RUN_FAILED") | ("SEO_AUDIT_SCOPE_MISMATCH") | ("SEO_AUDIT_UNAVAILABLE")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SEO_AUDIT_IDEMPOTENCY_CONFLICT" | "SEO_AUDIT_NOT_FOUND" | "SEO_AUDIT_RESULT_INVALID" | "SEO_AUDIT_RUN_FAILED" | "SEO_AUDIT_SCOPE_MISMATCH" | "SEO_AUDIT_UNAVAILABLE">;
+    };
+    "sites.seo.backlinks.actionPlan.get": {
+        input: {
+            seoSiteId?: string | undefined;
+        };
+        output: {
+            id: string;
+            statusSummary: {
+                code: ("no_scan_yet") | ("early_authority_building") | ("healthy_growing") | ("stable") | ("broken_links_need_fix") | ("toxic_review_needed");
+                domainRank: (number) | (null);
+                referringDomains: (number) | (null);
+                newLinks: number;
+                lostLinks: number;
+            };
+            toxicAssessment: {
+                verdict: ("unneeded") | ("monitor") | ("recommended");
+                flaggedCount: number;
+            };
+            discoveryReadiness: {
+                claimProfiles: "ready";
+                aiCitations: "ready";
+                crmPartners: "ready";
+                competitorGap: ("ready") | ("needs_competitors");
+                unlinkedMentions: ("ready") | ("needs_market") | ("needs_brand");
+            };
+            cards: Array<({
+                id: "fix_broken_links";
+                kind: "fix_broken_links";
+                priority: number;
+                destination: "broken_links";
+                count: number;
+            }) | ({
+                id: "review_toxic_links";
+                kind: "review_toxic_links";
+                priority: number;
+                destination: "toxic_links";
+                count: number;
+            }) | ({
+                id: "outreach_campaign_ready";
+                kind: "outreach_campaign_ready";
+                priority: number;
+                destination: "outreach_campaigns";
+                count: number;
+                readiness: ("ready") | ("needs_connection") | ("needs_mailboxes") | ("needs_attention");
+                sources: Array<{
+                    sourceKind: ("competitor_gap") | ("unlinked_mention") | ("ai_citation") | ("broken_outbound");
+                    count: number;
+                }>;
+            }) | ({
+                id: "claim_profiles";
+                kind: "claim_profiles";
+                priority: number;
+                destination: "profile_claims";
+                count: number;
+                platforms: Array<{
+                    name: string;
+                    opportunityId: string;
+                }>;
+            }) | ({
+                id: "create_linkable_asset";
+                kind: "create_linkable_asset";
+                priority: number;
+                destination: "linkable_asset_playbook";
+                archetype: ("checklist_guide") | ("calculator_estimator") | ("partner_showcase");
+                pageUrl: string;
+            }) | ({
+                id: "unlock_discovery";
+                kind: "unlock_discovery";
+                priority: number;
+                destination: "site_settings";
+                competitorsNeeded: number;
+                marketMissing: boolean;
+            })>;
+            tabCounts: {
+                fixes: number;
+                opportunities: number;
+                outreachReady: number;
+                campaignsActive: number;
+                liveLinks: number;
+            };
+        };
+        error: ApiOperationError<StandardApiErrorCode>;
+    };
+    "sites.seo.backlinks.broken.proposeRedirect": {
+        input: {
+            seoSiteId?: string | undefined;
+            linkId: string;
+            destinationUrl?: string | undefined;
+        } & {
+            confirm?: true | undefined;
+        };
+        output: {
+            actionId: string;
+        };
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
+    };
+    "sites.seo.backlinks.disavow.export": {
+        input: {
+            seoSiteId?: string | undefined;
+        };
+        output: {
+            filename: string;
+            content: string;
+            domainRuleCount: number;
+            urlRuleCount: number;
+            includedLinkCount: number;
+            verdict: ("not_needed") | ("monitor") | ("recommended");
+            guidance: string;
+        };
+        error: ApiOperationError<StandardApiErrorCode>;
+    };
+    "sites.seo.backlinks.health.get": {
+        input: {
+            seoSiteId?: string | undefined;
+        };
+        output: {
+            id: string;
+            latest: ({
+                observedAt: string;
+                complete: boolean;
+                backlinksCount: number;
+                referringDomainsCount: number;
+                domainRank: (number) | (null);
+                newLinksCount: number;
+                lostLinksCount: number;
+                brokenCount: number;
+                toxicCount: number;
+            }) | (null);
+            trends: Array<{
+                observedAt: string;
+                complete: boolean;
+                backlinksCount: number;
+                referringDomainsCount: number;
+                domainRank: (number) | (null);
+                newLinksCount: number;
+                lostLinksCount: number;
+                brokenCount: number;
+                toxicCount: number;
+            }>;
+            observedLinks: number;
+            tiers: {
+                high_trust: number;
+                standard: number; /** @deprecated Use lowTrust instead. Scheduled for removal on 2027-01-21. */
+                low_trust: number;
+                toxic: number;
+                highTrust: number;
+                lowTrust: number;
+            };
+            follow: {
+                dofollow: number;
+                nofollow: number;
+                dofollowRatio: (number) | (null);
+                balance: string;
+            };
+            anchors: {
+                source: ("observed_links") | ("provider_anchors");
+                brand: number;
+                url: number;
+                generic: number;
+                other: number;
+                missing: number;
+                brandRatio: (number) | (null);
+                genericRatio: (number) | (null);
+                urlRatio: (number) | (null);
+                possibleExactMatch: Array<string>;
+                spamCount: number;
+            };
+            gaps: Array<{
+                domain: string;
+                referringDomainGap: number;
+                rankGap: (number) | (null);
+            }>;
+            configuredCompetitorsCount: number;
+            toxic: {
+                toxicCount: number;
+                clusterCount: number;
+                verdict: ("not_needed") | ("monitor") | ("recommended");
+                guidance: string;
+            };
+            broken: {
+                count: number;
+                matched: number;
+                highestImpact: (number) | (null);
+            };
+            recommendations: Array<string>;
+            structuredRecommendations: Array<({
+                code: "restore_broken_links";
+                params: {
+                    brokenCount: number;
+                    matchedCount: number;
+                };
+            }) | ({
+                code: "review_flagged_links";
+                params: {
+                    toxicCount: number;
+                    clusterCount: number;
+                    verdict: ("not_needed") | ("monitor") | ("recommended");
+                };
+            }) | ({
+                code: "diversify_anchors_and_attributes";
+                params: {
+                    repeatedPhraseCount: number;
+                    dofollowCount: number;
+                    observedLinksCount: number;
+                    balance: ("insufficient_data") | ("skewed") | ("mixed");
+                };
+            }) | ({
+                code: "establish_baseline";
+                params: Record<string, never>;
+            }) | ({
+                code: "build_editorial_authority";
+                params: {
+                    highTrustDomainsCount: number;
+                    competitorsAheadCount: number;
+                };
+            })>;
+        };
+        error: ApiOperationError<StandardApiErrorCode>;
+    };
+    "sites.seo.backlinks.inboundLinks.list": {
+        input: {
+            seoSiteId?: string | undefined;
+            limit?: number | undefined;
+            condition?: ("all") | ("broken") | ("toxic") | ("new") | ("lost") | undefined;
+            cursor?: string | undefined;
+        };
+        output: {
+            items: Array<SitesSeoBacklinksInboundLinksListOutputItems>;
+            nextCursor: (string) | (null);
+            totalCount: number;
+        };
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
+    };
+    "sites.seo.backlinks.link.markReviewed": {
+        input: {
+            seoSiteId?: string | undefined;
+            linkId: string;
+            reviewState: ("none") | ("ignored_false_positive") | ("disavow_included");
+        } & {
+            confirm?: true | undefined;
+        };
+        output: {
+            id: string;
+            status: ("live") | ("lost") | ("broken_target") | ("recovered") | ("disavowed");
+            reviewState: ("none") | ("ignored_false_positive") | ("disavow_included");
+        };
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
+    };
+    "sites.seo.backlinks.linkOpportunities.list": {
+        input: {
+            seoSiteId?: string | undefined;
+            sourceKind?: ("claim_profile") | ("ai_citation") | ("competitor_gap") | ("unlinked_mention") | ("crm_partner") | ("broken_outbound") | undefined;
+            status?: ("suggested") | ("accepted") | ("claim_ready") | ("outreach_drafted") | ("outreach_approved") | ("outreach_sent") | ("replied") | ("live_verified") | ("dismissed") | ("snoozed") | undefined;
+            minAuthority?: number | undefined;
+            limit?: number | undefined;
+            cursor?: string | undefined;
+        };
+        output: {
+            items: Array<{
+                id: string;
+                status: ("suggested") | ("accepted") | ("claim_ready") | ("outreach_drafted") | ("outreach_approved") | ("outreach_sent") | ("replied") | ("live_verified") | ("dismissed") | ("snoozed");
+                sourceKind: ("claim_profile") | ("ai_citation") | ("competitor_gap") | ("unlinked_mention") | ("crm_partner") | ("broken_outbound");
+                targetDomain: string;
+                targetUrl: (string) | (null);
+                bucket: string;
+                authorityScore: (number) | (null);
+                relevanceScore: (number) | (null);
+                priorityScore: (number) | (null);
+                spamScore: (number) | (null);
+                evidenceJson: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>;
+                claimedUrl: (string) | (null);
+                claimedAt: (string) | (null);
+                resumeAt: (string) | (null);
+            }>;
+            nextCursor: (string) | (null);
+        };
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
+    };
+    "sites.seo.backlinks.links.list": {
+        input: {
+            seoSiteId?: string | undefined;
+            filter?: ("all") | ("broken") | ("toxic") | ("new") | ("lost") | undefined;
+            limit?: number | undefined;
+            offset?: number | undefined;
+        };
+        output: {
+            items: Array<SitesSeoBacklinksInboundLinksListOutputItems>;
+            totalCount: number;
+            limit: number;
+            offset: number;
+        };
+        error: ApiOperationError<StandardApiErrorCode>;
+    };
+    "sites.seo.backlinks.opportunities.dismiss": {
+        input: {
+            seoSiteId?: string | undefined;
+            opportunityId: string;
+        } & {
+            confirm?: true | undefined;
+        };
+        output: SitesSeoBacklinksOpportunitiesDismissOutput;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
+    };
+    "sites.seo.backlinks.opportunities.list": {
+        input: {
+            seoSiteId?: string | undefined;
+            sourceKind?: ("claim_profile") | ("ai_citation") | ("competitor_gap") | ("unlinked_mention") | ("crm_partner") | ("broken_outbound") | undefined;
+            status?: ("suggested") | ("accepted") | ("claim_ready") | ("outreach_drafted") | ("outreach_approved") | ("outreach_sent") | ("replied") | ("live_verified") | ("dismissed") | ("snoozed") | undefined;
+            minAuthority?: number | undefined;
+            limit?: number | undefined;
+            offset?: number | undefined;
+        };
+        output: {
+            items: Array<{
+                id: string;
+                status: ("suggested") | ("accepted") | ("claim_ready") | ("outreach_drafted") | ("outreach_approved") | ("outreach_sent") | ("replied") | ("live_verified") | ("dismissed") | ("snoozed");
+                snoozedUntil: (string) | (null);
+                sourceKind: ("claim_profile") | ("ai_citation") | ("competitor_gap") | ("unlinked_mention") | ("crm_partner") | ("broken_outbound");
+                targetDomain: string;
+                targetUrl: (string) | (null);
+                bucket: string;
+                authorityScore: (number) | (null);
+                relevanceScore: (number) | (null);
+                priorityScore: (number) | (null);
+                spamScore: (number) | (null);
+                evidenceJson: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>;
+                claimedUrl: (string) | (null);
+                claimedAt: (string) | (null);
+            }>;
+            nextOffset: (number) | (null);
+        };
+        error: ApiOperationError<StandardApiErrorCode>;
+    };
+    "sites.seo.backlinks.opportunities.markClaimed": {
+        input: {
+            seoSiteId?: string | undefined;
+            opportunityId: string;
+            claimedUrl?: string | undefined;
+        } & {
+            confirm?: true | undefined;
+        };
+        output: SitesSeoBacklinksOpportunitiesDismissOutput;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
+    };
+    "sites.seo.backlinks.opportunities.pause": {
+        input: {
+            seoSiteId?: string | undefined;
+            opportunityId: string;
+            resumeAt: string;
+        } & {
+            confirm?: true | undefined;
+        };
+        output: {
+            id: string;
+            status: ("suggested") | ("accepted") | ("claim_ready") | ("outreach_drafted") | ("outreach_approved") | ("outreach_sent") | ("replied") | ("live_verified") | ("dismissed") | ("snoozed");
+            resumeAt: (string) | (null);
+        };
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
+    };
+    "sites.seo.backlinks.opportunities.refresh": {
+        input: {
+            seoSiteId?: string | undefined;
+        } & {
+            confirm?: true | undefined;
+        };
+        output: {
+            readiness: ({
+                claimProfiles: "ready";
+                aiCitations: "ready";
+                crmPartners: "ready";
+                competitorGap: ("ready") | ("needs_competitors") | ("needs_market") | ("needs_brand") | ("budget_exhausted") | ("consent_refused") | ("unavailable") | ("already_claimed");
+                unlinkedMentions: ("ready") | ("needs_competitors") | ("needs_market") | ("needs_brand") | ("budget_exhausted") | ("consent_refused") | ("unavailable") | ("already_claimed");
+            }) | (null);
+            upserted: number;
+            partial: boolean;
+            sources: {
+                claimProfiles: "completed";
+                aiCitations: "completed";
+                crmPartners: "completed";
+                competitorGap: ("completed") | ("skipped") | ("unavailable");
+                unlinkedMentions: ("completed") | ("skipped") | ("unavailable");
+            };
+        };
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SEO_PROVIDER_RATE_LIMITED" | "SEO_PROVIDER_AUTH_FAILED" | "SEO_PROVIDER_ERROR" | "SEO_BILLING_SETTLEMENT_FAILED" | "AI_QUOTA_EXCEEDED" | "SEO_RESEARCH_UNAVAILABLE">;
+    };
+    "sites.seo.backlinks.opportunities.snooze": {
+        input: {
+            seoSiteId?: string | undefined;
+            opportunityId: string;
+            snoozeUntil: string;
+        } & {
+            confirm?: true | undefined;
+        };
+        output: {
+            id: string;
+            status: ("suggested") | ("accepted") | ("claim_ready") | ("outreach_drafted") | ("outreach_approved") | ("outreach_sent") | ("replied") | ("live_verified") | ("dismissed") | ("snoozed");
+            snoozedUntil: (string) | (null);
+        };
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
+    };
+    "sites.seo.backlinks.outreach.approveAndSend": {
+        input: {
+            seoSiteId?: string | undefined;
+            opportunityId: string;
+            approved: true;
+        } & {
+            confirm?: true | undefined;
+        };
+        output: SitesSeoBacklinksOutreachApproveAndSendOutput;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
+    };
+    "sites.seo.backlinks.outreach.campaigns.approveAndLaunch": {
+        input: {
+            seoSiteId?: string | undefined;
+            connectionId: string;
+            campaignId?: string | undefined;
+            campaignName?: string | undefined;
+            mailboxIds?: Array<string> | undefined;
+            opportunityIds: Array<string>;
+            followUpCount: (0) | (1) | (2);
+            approved: true;
+        } & {
+            confirm?: true | undefined;
+        };
+        output: {
+            id: string;
+            status: ("active") | ("needs_attention") | ("paused");
+            enrolled: number;
+        };
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
+    };
+    "sites.seo.backlinks.outreach.campaigns.cancel": {
+        input: {
+            seoSiteId?: string | undefined;
+            connectionId: string;
+            campaignId: string;
+        } & {
+            confirm?: true | undefined;
+        };
+        output: {
+            id: string;
+            released: number;
+            sent: number;
+            unconfirmed: number;
+        };
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
+    };
+    "sites.seo.backlinks.outreach.campaigns.list": {
+        input: {
+            seoSiteId?: string | undefined;
+            limit?: number | undefined;
+            cursor?: string | undefined;
+            include?: Array<"targets"> | undefined;
+        };
+        output: {
+            items: Array<SitesSeoBacklinksOutreachCampaignsListOutputItems>;
+            nextCursor: (string) | (null);
+        };
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
+    };
+    "sites.seo.backlinks.outreach.campaigns.pause": {
+        input: {
+            seoSiteId?: string | undefined;
+            connectionId: string;
+            campaignId: string;
+        } & {
+            confirm?: true | undefined;
+        };
+        output: {
+            id: string;
+            status: ("active") | ("needs_attention") | ("paused");
+            enrolled: number;
+        };
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
+    };
+    "sites.seo.backlinks.outreach.campaigns.resume": {
+        input: {
+            seoSiteId?: string | undefined;
+            connectionId: string;
+            campaignId: string;
+        } & {
+            confirm?: true | undefined;
+        };
+        output: {
+            id: string;
+            status: ("active") | ("completed") | ("needs_attention") | ("paused");
+            enrolled: number;
+        };
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
+    };
+    "sites.seo.backlinks.outreach.campaignSummaries.list": {
+        input: {
+            seoSiteId?: string | undefined;
+            limit?: number | undefined;
+            cursor?: string | undefined;
+            include?: Array<"targets"> | undefined;
+        };
+        output: {
+            items: Array<SitesSeoBacklinksOutreachCampaignsListOutputItems>;
+            nextCursor: (string) | (null);
+        };
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
+    };
+    "sites.seo.backlinks.outreach.cancel": {
+        input: {
+            seoSiteId?: string | undefined;
+            opportunityId: string;
+        } & {
+            confirm?: true | undefined;
+        };
+        output: SitesSeoBacklinksOutreachApproveAndSendOutput;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
+    };
+    "sites.seo.backlinks.outreach.drafts.create": {
+        input: {
+            seoSiteId?: string | undefined;
+            opportunityId: string;
+        } & {
+            confirm?: true | undefined;
+        };
+        output: SitesSeoBacklinksOutreachDraftsCreateOutput;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
+    };
+    "sites.seo.backlinks.outreach.drafts.update": {
+        input: {
+            seoSiteId?: string | undefined;
+            opportunityId: string;
+            subject?: string | undefined;
+            body?: string | undefined;
+            recipientEmail?: (string) | (null) | undefined;
+            recipientName?: (string) | (null) | undefined;
+            sitePageUrl?: string | undefined;
+            followUpCount?: (0) | (1) | (2) | undefined;
+        } & {
+            confirm?: true | undefined;
+        };
+        output: SitesSeoBacklinksOutreachDraftsCreateOutput;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
+    };
+    "sites.seo.backlinks.outreach.items.list": {
+        input: {
+            seoSiteId?: string | undefined;
+            limit?: number | undefined;
+            cursor?: string | undefined;
+            include?: Array<("body") | ("targetPage") | ("presendGuard") | ("recipientEmail") | ("recipientName") | ("senderMailbox")> | undefined;
+        };
+        output: {
+            items: Array<{
+                subject: string;
+                body: (string) | (null);
+                recipientEmail: (string) | (null);
+                recipientName: (string) | (null);
+                sitePageUrl: string;
+                followUpCount: (0) | (1) | (2);
+                contactStatus: ("manual_required") | ("unverified") | ("verified");
+                verificationMethod: "dns";
+                targetPage: ({
+                    url: string;
+                    title: string;
+                    excerpt: string;
+                }) | (null);
+                presendGuard: ({
+                    allowed: boolean;
+                    reasons: Array<string>;
+                }) | (null);
+                opportunityId: string;
+                targetDomain: string;
+                status: string;
+                cadenceStatus: string;
+                cadenceId: (string) | (null);
+                enrollmentId: (string) | (null);
+                crmClientId: (string) | (null);
+                approvedBy: (string) | (null);
+                approvedAt: (string) | (null);
+                senderMailbox: (string) | (null);
+                scheduledSteps: number;
+                currentStep: (number) | (null);
+                nextDueAt: (string) | (null);
+                lastContactedAt: (string) | (null);
+                cooldownEndsAt: (string) | (null);
+                id: string;
+            }>;
+            nextCursor: (string) | (null);
+        };
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
+    };
+    "sites.seo.backlinks.outreach.list": {
+        input: {
+            seoSiteId?: string | undefined;
+            limit?: number | undefined;
+            offset?: number | undefined;
+            include?: Array<("body") | ("targetPage") | ("presendGuard") | ("recipientEmail") | ("recipientName") | ("senderMailbox")> | undefined;
+        };
+        output: {
+            items: Array<{
+                subject: string;
+                body: string;
+                recipientEmail: (string) | (null);
+                recipientName: (string) | (null);
+                sitePageUrl: string;
+                followUpCount: (0) | (1) | (2);
+                contactStatus: ("manual_required") | ("unverified") | ("verified");
+                verificationMethod: "dns";
+                targetPage: {
+                    url: string;
+                    title: string;
+                    excerpt: string;
+                };
+                presendGuard: {
+                    allowed: boolean;
+                    reasons: Array<string>;
+                };
+                opportunityId: string;
+                targetDomain: string;
+                status: string;
+                cadenceStatus: string;
+                cadenceId: (string) | (null);
+                enrollmentId: (string) | (null);
+                crmClientId: (string) | (null);
+                approvedBy: (string) | (null);
+                approvedAt: (string) | (null);
+                senderMailbox: (string) | (null);
+                scheduledSteps: number;
+                currentStep: (number) | (null);
+                nextDueAt: (string) | (null);
+                lastContactedAt: (string) | (null);
+                cooldownUntil: (string) | (null);
+            }>;
+            nextOffset: (number) | (null);
+        };
+        error: ApiOperationError<StandardApiErrorCode>;
+    };
+    "sites.seo.backlinks.outreach.pause": {
+        input: {
+            seoSiteId?: string | undefined;
+            opportunityId: string;
+        } & {
+            confirm?: true | undefined;
+        };
+        output: SitesSeoBacklinksOutreachApproveAndSendOutput;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
+    };
+    "sites.seo.backlinks.outreach.prepare": {
+        input: {
+            seoSiteId?: string | undefined;
+            opportunityId: string;
+        } & {
+            confirm?: true | undefined;
+        };
+        output: SitesSeoBacklinksOutreachPrepareOutput;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
+    };
+    "sites.seo.backlinks.outreach.readiness.get": {
+        input: {
+            seoSiteId?: string | undefined;
+        };
+        output: {
+            id: string;
+            status: ("ready") | ("needs_connection") | ("needs_attention") | ("needs_mailboxes");
+            workspaces: Array<{
+                id: string;
+                name: string;
+                provider: ("instantly") | ("smartlead");
+                status: ("needs_attention") | ("needs_mailboxes") | ("ready");
+                mailboxes: Array<{
+                    id: string;
+                    email: string;
+                }>;
+            }>;
+        };
+        error: ApiOperationError<StandardApiErrorCode>;
+    };
+    "sites.seo.backlinks.outreach.updateDraft": {
+        input: {
+            seoSiteId?: string | undefined;
+            opportunityId: string;
+            subject?: string | undefined;
+            body?: string | undefined;
+            recipientEmail?: (string) | (null) | undefined;
+            recipientName?: (string) | (null) | undefined;
+            sitePageUrl?: string | undefined;
+            followUpCount?: (0) | (1) | (2) | undefined;
+        } & {
+            confirm?: true | undefined;
+        };
+        output: SitesSeoBacklinksOutreachPrepareOutput;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
     };
     "sites.seo.backlinks.overview.get": {
         input: {
@@ -2319,7 +3253,20 @@ export type SitesContractMap = {
             scope?: ("domain") | ("subdomains") | ("exact_url") | undefined;
         };
         output: SitesSeoBacklinksOverviewGetOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_MARKET_MISSING") | ("SEO_MARKET_LANGUAGE_UNSUPPORTED") | ("SEO_PROVIDER_RATE_LIMITED") | ("SEO_PROVIDER_AUTH_FAILED") | ("SEO_PROVIDER_ERROR") | ("SEO_BILLING_SETTLEMENT_FAILED") | ("AI_QUOTA_EXCEEDED")>;
+        error: ApiOperationError<StandardApiErrorCode | "SEO_MARKET_MISSING" | "SEO_MARKET_LANGUAGE_UNSUPPORTED" | "SEO_PROVIDER_RATE_LIMITED" | "SEO_PROVIDER_AUTH_FAILED" | "SEO_PROVIDER_ERROR" | "SEO_BILLING_SETTLEMENT_FAILED" | "AI_QUOTA_EXCEEDED">;
+    };
+    "sites.seo.backlinks.placement.verify": {
+        input: {
+            seoSiteId?: string | undefined;
+            opportunityId: string;
+            sourceUrl?: string | undefined;
+        } & {
+            confirm?: true | undefined;
+        };
+        output: {
+            verified: boolean;
+        };
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
     };
     "sites.seo.backlinks.referringDomains.list": {
         input: {
@@ -2341,7 +3288,69 @@ export type SitesContractMap = {
             nextCursor: (string) | (null);
             totalCount: number;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_MARKET_MISSING") | ("SEO_MARKET_LANGUAGE_UNSUPPORTED") | ("SEO_PROVIDER_RATE_LIMITED") | ("SEO_PROVIDER_AUTH_FAILED") | ("SEO_PROVIDER_ERROR") | ("SEO_BILLING_SETTLEMENT_FAILED") | ("AI_QUOTA_EXCEEDED") | ("SEO_RESEARCH_NOT_FOUND") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "SEO_MARKET_MISSING" | "SEO_MARKET_LANGUAGE_UNSUPPORTED" | "SEO_PROVIDER_RATE_LIMITED" | "SEO_PROVIDER_AUTH_FAILED" | "SEO_PROVIDER_ERROR" | "SEO_BILLING_SETTLEMENT_FAILED" | "AI_QUOTA_EXCEEDED" | "SEO_RESEARCH_NOT_FOUND" | "INVALID_CURSOR">;
+    };
+    "sites.seo.backlinks.refresh": {
+        input: {
+            seoSiteId?: string | undefined;
+        } & {
+            confirm?: true | undefined;
+        };
+        output: {
+            observedAt: string;
+            backlinksCount: number;
+            newLinksCount: number;
+            lostLinksCount: number;
+            newlyBrokenCount: number;
+            newlyToxicCount: number;
+            complete: boolean;
+        };
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SEO_PROVIDER_RATE_LIMITED" | "SEO_PROVIDER_AUTH_FAILED" | "SEO_PROVIDER_ERROR" | "SEO_BILLING_SETTLEMENT_FAILED" | "AI_QUOTA_EXCEEDED" | "SEO_RESEARCH_UNAVAILABLE">;
+    };
+    "sites.seo.checkRuns.create": {
+        input: {
+            sources?: Array<("google") | ("ai")> | undefined;
+            domain?: string | undefined;
+            seoSiteId?: string | undefined;
+        } & {
+            confirm?: true | undefined;
+        };
+        output: SitesSeoCheckRunsCreateOutput;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "SEO_CHECK_RUNS_UNAVAILABLE" | "IDEMPOTENCY_KEY_REQUIRED" | "SEO_CHECK_START_FAILED">;
+    };
+    "sites.seo.checkRuns.get": {
+        input: {
+            runId?: string | undefined;
+            seoSiteId?: string | undefined;
+        };
+        output: SitesSeoCheckRunsCreateOutput;
+        error: ApiOperationError<StandardApiErrorCode>;
+    };
+    "sites.seo.checkRuns.list": {
+        input: {
+            seoSiteId?: string | undefined;
+            limit?: number | undefined;
+            cursor?: string | undefined;
+            include?: Array<("google") | ("ai") | ("error")> | undefined;
+        };
+        output: {
+            items: Array<SitesSeoCheckRunsCreateOutput>;
+            nextCursor: (string) | (null);
+        };
+        error: ApiOperationError<StandardApiErrorCode | "SEO_CHECK_RUNS_UNAVAILABLE" | "INVALID_CURSOR">;
+    };
+    "sites.seo.checkRunSummaries.list": {
+        input: {
+            seoSiteId?: string | undefined;
+            limit?: number | undefined;
+            cursor?: string | undefined;
+            include?: Array<("google") | ("ai") | ("error")> | undefined;
+        };
+        output: {
+            items: Array<SitesSeoCheckRunsCreateOutput>;
+            nextCursor: (string) | (null);
+        };
+        error: ApiOperationError<StandardApiErrorCode | "SEO_CHECK_RUNS_UNAVAILABLE" | "INVALID_CURSOR">;
     };
     "sites.seo.connection.status.get": {
         input: Record<string, never>;
@@ -2356,7 +3365,7 @@ export type SitesContractMap = {
                 canManage: boolean;
             };
         };
-        error: ApiOperationError<("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("AUTH_ERROR") | ("FORBIDDEN")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "sites.seo.content.get": {
         input: {
@@ -2375,7 +3384,7 @@ export type SitesContractMap = {
             fileContent: string;
             contentHash: string;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_CONTENT_ARTIFACT_NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode | "SEO_CONTENT_ARTIFACT_NOT_FOUND">;
     };
     "sites.seo.costHints.get": {
         input: {
@@ -2408,7 +3417,7 @@ export type SitesContractMap = {
                 totalCents: number;
             };
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORBIDDEN")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "sites.seo.crmOutcomes.import": {
         input: {
@@ -2430,7 +3439,7 @@ export type SitesContractMap = {
                 occurredAt: string;
                 siteUrl: (string) | (null);
                 landingPageUrl: (string) | (null);
-                clientId: (ApiClientId) | (null);
+                clientId: (string) | (null);
                 sourceEventId: (string) | (null);
                 emailHash: (string) | (null);
                 valueCents: (number) | (null);
@@ -2446,7 +3455,49 @@ export type SitesContractMap = {
                 recordedAt: string;
             }>;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("IDEMPOTENCY_KEY_REQUIRED") | ("SEO_CRM_INSTRUMENTATION_UNAVAILABLE") | ("SEO_CRM_OUTCOMES_INGESTION_FAILED")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SEO_CRM_INSTRUMENTATION_UNAVAILABLE" | "SEO_CRM_OUTCOMES_INGESTION_FAILED">;
+    };
+    "sites.seo.diagnostics.get": {
+        input: {
+            seoSiteId?: string | undefined;
+        };
+        output: {
+            id: string;
+            ready: boolean;
+            resolvedDomain: (string) | (null);
+            domainSource: ("site_context") | ("company_website") | ("none");
+            siteContext: ({
+                id: string;
+                name: (string) | (null);
+                domain: (string) | (null);
+                websiteUrl: (string) | (null);
+                siteId: (string) | (null);
+                searchConsoleProperty: (string) | (null);
+            }) | (null);
+            provider: {
+                configured: boolean;
+                marketReady: boolean;
+                market: ({
+                    locationCode: number;
+                    languageCode: string;
+                }) | (null);
+            };
+            rankTracking: {
+                trackedKeywords: number;
+                cadence: (string) | (null);
+                depth: (number) | (null);
+                lastRunAt: (string) | (null);
+                nextCheckAt: (string) | (null);
+                lastSkipReason: (string) | (null);
+            };
+            issues: Array<{
+                code: string;
+                severity: ("error") | ("warning");
+                message: string;
+                recoveryOperation: (string) | (null);
+            }>;
+        };
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "sites.seo.domain.overview.get": {
         input: {
@@ -2491,7 +3542,7 @@ export type SitesContractMap = {
             }>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_MARKET_MISSING") | ("SEO_MARKET_LANGUAGE_UNSUPPORTED") | ("SEO_PROVIDER_RATE_LIMITED") | ("SEO_PROVIDER_AUTH_FAILED") | ("SEO_PROVIDER_ERROR") | ("SEO_BILLING_SETTLEMENT_FAILED") | ("AI_QUOTA_EXCEEDED") | ("SEO_RESEARCH_NOT_FOUND") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "SEO_MARKET_MISSING" | "SEO_MARKET_LANGUAGE_UNSUPPORTED" | "SEO_PROVIDER_RATE_LIMITED" | "SEO_PROVIDER_AUTH_FAILED" | "SEO_PROVIDER_ERROR" | "SEO_BILLING_SETTLEMENT_FAILED" | "AI_QUOTA_EXCEEDED" | "SEO_RESEARCH_NOT_FOUND" | "INVALID_CURSOR">;
     };
     "sites.seo.domain.rankedKeywords.list": {
         input: {
@@ -2516,12 +3567,12 @@ export type SitesContractMap = {
             nextCursor: (string) | (null);
             totalCount: number;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_MARKET_MISSING") | ("SEO_MARKET_LANGUAGE_UNSUPPORTED") | ("SEO_PROVIDER_RATE_LIMITED") | ("SEO_PROVIDER_AUTH_FAILED") | ("SEO_PROVIDER_ERROR") | ("SEO_BILLING_SETTLEMENT_FAILED") | ("AI_QUOTA_EXCEEDED") | ("SEO_RESEARCH_NOT_FOUND") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "SEO_MARKET_MISSING" | "SEO_MARKET_LANGUAGE_UNSUPPORTED" | "SEO_PROVIDER_RATE_LIMITED" | "SEO_PROVIDER_AUTH_FAILED" | "SEO_PROVIDER_ERROR" | "SEO_BILLING_SETTLEMENT_FAILED" | "AI_QUOTA_EXCEEDED" | "SEO_RESEARCH_NOT_FOUND" | "INVALID_CURSOR">;
     };
     "sites.seo.indexCoverage.get": {
         input: {
             seoSiteId?: string | undefined;
-            siteUrl: string;
+            siteUrl?: string | undefined;
         };
         output: {
             id: string;
@@ -2530,7 +3581,7 @@ export type SitesContractMap = {
             indexNowKeyState: string;
             indexNowKey: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "sites.seo.indexCoverage.scheduleRechecks": {
         input: {
@@ -2546,7 +3597,7 @@ export type SitesContractMap = {
             id: string;
             scheduled: Array<SitesSeoIndexCoverageScheduleRechecksOutputScheduled>;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
     };
     "sites.seo.indexCoverage.submit": {
         input: {
@@ -2570,7 +3621,7 @@ export type SitesContractMap = {
                 reason: string;
             }>;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEARCH_CONSOLE_CONNECTION_REQUIRED") | ("SEARCH_CONSOLE_SITE_NOT_ACCESSIBLE") | ("SEARCH_CONSOLE_SITE_SELECTION_REQUIRED") | ("SEARCH_CONSOLE_REAUTHENTICATION_REQUIRED") | ("SEARCH_CONSOLE_PROVIDER_ERROR") | ("SEARCH_CONSOLE_QUOTA_EXCEEDED") | ("SEARCH_CONSOLE_SITE_NOT_VERIFIED") | ("SEO_INDEXING_API_NOT_ENABLED")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SEARCH_CONSOLE_CONNECTION_REQUIRED" | "SEARCH_CONSOLE_SITE_NOT_ACCESSIBLE" | "SEARCH_CONSOLE_SITE_SELECTION_REQUIRED" | "SEARCH_CONSOLE_REAUTHENTICATION_REQUIRED" | "SEARCH_CONSOLE_PROVIDER_ERROR" | "SEARCH_CONSOLE_QUOTA_EXCEEDED" | "SEARCH_CONSOLE_SITE_NOT_VERIFIED" | "SEO_INDEXING_API_NOT_ENABLED">;
     };
     "sites.seo.indexCoverage.update": {
         input: {
@@ -2585,7 +3636,7 @@ export type SitesContractMap = {
             dailyInspectionBudget: number;
             revision: number;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_SETTINGS_REVISION_CONFLICT")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SEO_SETTINGS_REVISION_CONFLICT">;
     };
     "sites.seo.indexNow.create": {
         input: {
@@ -2601,7 +3652,7 @@ export type SitesContractMap = {
             fileContent: string;
             state: string;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
     };
     "sites.seo.indexNow.verify": {
         input: {
@@ -2615,7 +3666,7 @@ export type SitesContractMap = {
             verified: boolean;
             state: string;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_INDEXNOW_KEY_NOT_PREPARED")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SEO_INDEXNOW_KEY_NOT_PREPARED">;
     };
     "sites.seo.insights.generate": {
         input: {
@@ -2644,7 +3695,7 @@ export type SitesContractMap = {
                 trackedPrompts: number;
             };
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_AI_INSIGHTS_UNAVAILABLE") | ("SEO_AI_INSIGHTS_FAILED") | ("AI_QUOTA_EXCEEDED")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SEO_AI_INSIGHTS_UNAVAILABLE" | "SEO_AI_INSIGHTS_FAILED" | "AI_QUOTA_EXCEEDED">;
     };
     "sites.seo.inspections.run": {
         input: {
@@ -2658,10 +3709,14 @@ export type SitesContractMap = {
         output: {
             id: string;
             inspected: Array<SitesSeoIndexCoverageScheduleRechecksOutputScheduled>;
+            skipped: Array<{
+                url: string;
+                reason: string;
+            }>;
             reserved: number;
             remaining: number;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEARCH_CONSOLE_CONNECTION_REQUIRED") | ("SEARCH_CONSOLE_SITE_NOT_ACCESSIBLE") | ("SEARCH_CONSOLE_SITE_SELECTION_REQUIRED") | ("SEARCH_CONSOLE_REAUTHENTICATION_REQUIRED") | ("SEARCH_CONSOLE_PROVIDER_ERROR") | ("SEARCH_CONSOLE_QUOTA_EXCEEDED") | ("SEARCH_CONSOLE_SITE_NOT_VERIFIED") | ("SEO_INDEX_INSPECTION_BUDGET_EXHAUSTED")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SEARCH_CONSOLE_CONNECTION_REQUIRED" | "SEARCH_CONSOLE_SITE_NOT_ACCESSIBLE" | "SEARCH_CONSOLE_SITE_SELECTION_REQUIRED" | "SEARCH_CONSOLE_REAUTHENTICATION_REQUIRED" | "SEARCH_CONSOLE_PROVIDER_ERROR" | "SEARCH_CONSOLE_QUOTA_EXCEEDED" | "SEARCH_CONSOLE_SITE_NOT_VERIFIED" | "SEO_INDEX_INSPECTION_BUDGET_EXHAUSTED">;
     };
     "sites.seo.inventory.reconcile": {
         input: {
@@ -2678,7 +3733,7 @@ export type SitesContractMap = {
             merged: number;
             sitemaps: number;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEARCH_CONSOLE_CONNECTION_REQUIRED") | ("SEARCH_CONSOLE_SITE_NOT_ACCESSIBLE") | ("SEARCH_CONSOLE_SITE_SELECTION_REQUIRED") | ("SEARCH_CONSOLE_REAUTHENTICATION_REQUIRED") | ("SEARCH_CONSOLE_PROVIDER_ERROR") | ("SEARCH_CONSOLE_QUOTA_EXCEEDED") | ("SEARCH_CONSOLE_SITE_NOT_VERIFIED") | ("SEO_SITE_URL_REQUIRED")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SEARCH_CONSOLE_CONNECTION_REQUIRED" | "SEARCH_CONSOLE_SITE_NOT_ACCESSIBLE" | "SEARCH_CONSOLE_SITE_SELECTION_REQUIRED" | "SEARCH_CONSOLE_REAUTHENTICATION_REQUIRED" | "SEARCH_CONSOLE_PROVIDER_ERROR" | "SEARCH_CONSOLE_QUOTA_EXCEEDED" | "SEARCH_CONSOLE_SITE_NOT_VERIFIED" | "SEO_SITE_URL_REQUIRED">;
     };
     "sites.seo.keywords.metrics.get": {
         input: {
@@ -2689,7 +3744,7 @@ export type SitesContractMap = {
             keywords: Array<string>;
         };
         output: SitesSeoBacklinksOverviewGetOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_MARKET_MISSING") | ("SEO_MARKET_LANGUAGE_UNSUPPORTED") | ("SEO_PROVIDER_RATE_LIMITED") | ("SEO_PROVIDER_AUTH_FAILED") | ("SEO_PROVIDER_ERROR") | ("SEO_BILLING_SETTLEMENT_FAILED") | ("AI_QUOTA_EXCEEDED")>;
+        error: ApiOperationError<StandardApiErrorCode | "SEO_MARKET_MISSING" | "SEO_MARKET_LANGUAGE_UNSUPPORTED" | "SEO_PROVIDER_RATE_LIMITED" | "SEO_PROVIDER_AUTH_FAILED" | "SEO_PROVIDER_ERROR" | "SEO_BILLING_SETTLEMENT_FAILED" | "AI_QUOTA_EXCEEDED">;
     };
     "sites.seo.keywords.search": {
         input: {
@@ -2712,7 +3767,7 @@ export type SitesContractMap = {
             nextCursor: (string) | (null);
             totalCount: number;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_MARKET_MISSING") | ("SEO_MARKET_LANGUAGE_UNSUPPORTED") | ("SEO_PROVIDER_RATE_LIMITED") | ("SEO_PROVIDER_AUTH_FAILED") | ("SEO_PROVIDER_ERROR") | ("SEO_BILLING_SETTLEMENT_FAILED") | ("AI_QUOTA_EXCEEDED") | ("SEO_RESEARCH_NOT_FOUND") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "SEO_MARKET_MISSING" | "SEO_MARKET_LANGUAGE_UNSUPPORTED" | "SEO_PROVIDER_RATE_LIMITED" | "SEO_PROVIDER_AUTH_FAILED" | "SEO_PROVIDER_ERROR" | "SEO_BILLING_SETTLEMENT_FAILED" | "AI_QUOTA_EXCEEDED" | "SEO_RESEARCH_NOT_FOUND" | "INVALID_CURSOR">;
     };
     "sites.seo.livePages.verify": {
         input: {
@@ -2734,7 +3789,7 @@ export type SitesContractMap = {
                 contentHash: (boolean) | (null);
             };
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_LIVE_FETCH_FAILED")>;
+        error: ApiOperationError<StandardApiErrorCode | "SEO_LIVE_FETCH_FAILED">;
     };
     "sites.seo.local.gridRuns.create": {
         input: {
@@ -2788,7 +3843,7 @@ export type SitesContractMap = {
             points: Array<SitesSeoLocalGridRunsCreateOutputPoints>;
             reused: boolean;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_LOCAL_KEYWORD_NOT_FOUND") | ("SEO_LOCAL_LOCATION_NOT_FOUND") | ("SEO_BILLING_SETTLEMENT_FAILED") | ("LOCAL_GRID_ESTIMATE_TOKEN_EXPIRED") | ("LOCAL_GRID_ESTIMATE_TOKEN_INVALID") | ("SEO_LOCAL_COST_NOT_CONFIRMED") | ("SEO_LOCAL_LOCATION_COORDINATE_INVALID") | ("SEO_LOCAL_PROVIDER_UNAVAILABLE") | ("AI_QUOTA_EXCEEDED") | ("SEO_LOCAL_PROVIDER_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SEO_LOCAL_KEYWORD_NOT_FOUND" | "SEO_LOCAL_LOCATION_NOT_FOUND" | "SEO_BILLING_SETTLEMENT_FAILED" | "LOCAL_GRID_ESTIMATE_TOKEN_EXPIRED" | "LOCAL_GRID_ESTIMATE_TOKEN_INVALID" | "SEO_LOCAL_COST_NOT_CONFIRMED" | "SEO_LOCAL_LOCATION_COORDINATE_INVALID" | "SEO_LOCAL_PROVIDER_UNAVAILABLE" | "AI_QUOTA_EXCEEDED" | "SEO_LOCAL_PROVIDER_ERROR">;
     };
     "sites.seo.local.gridRuns.estimate": {
         input: {
@@ -2815,7 +3870,7 @@ export type SitesContractMap = {
             estimateToken: string;
             estimateExpiresAt: string;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("LOCAL_GRID_ESTIMATE_UNAVAILABLE") | ("SEO_LOCAL_KEYWORD_NOT_FOUND") | ("SEO_LOCAL_LOCATION_NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode | "LOCAL_GRID_ESTIMATE_UNAVAILABLE" | "SEO_LOCAL_KEYWORD_NOT_FOUND" | "SEO_LOCAL_LOCATION_NOT_FOUND">;
     };
     "sites.seo.local.gridRuns.get": {
         input: {
@@ -2870,11 +3925,12 @@ export type SitesContractMap = {
                 topThreeShare: (number) | (null);
             };
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_LOCAL_RUN_NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode | "SEO_LOCAL_RUN_NOT_FOUND">;
     };
     "sites.seo.local.gridRuns.list": {
         input: {
             seoSiteId?: string | undefined;
+            include?: Array<("result") | ("error")> | undefined;
             locationId?: string | undefined;
             keywordId?: string | undefined;
             limit?: number | undefined;
@@ -2921,7 +3977,7 @@ export type SitesContractMap = {
             }>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
     };
     "sites.seo.local.gridRuns.reconcile": {
         input: {
@@ -2969,7 +4025,7 @@ export type SitesContractMap = {
             chargeMicroCents: number;
             points: Array<SitesSeoLocalGridRunsCreateOutputPoints>;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_LOCAL_RUN_NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SEO_LOCAL_RUN_NOT_FOUND">;
     };
     "sites.seo.local.keywords.create": {
         input: {
@@ -2988,7 +4044,7 @@ export type SitesContractMap = {
             createdAt: string;
             removedAt: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_LOCAL_LOCATION_NOT_FOUND") | ("SEO_LOCAL_KEYWORD_LIMIT")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SEO_LOCAL_LOCATION_NOT_FOUND" | "SEO_LOCAL_KEYWORD_LIMIT">;
     };
     "sites.seo.local.keywords.delete": {
         input: {
@@ -3005,7 +4061,7 @@ export type SitesContractMap = {
             createdAt: string;
             removedAt: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_LOCAL_KEYWORD_NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SEO_LOCAL_KEYWORD_NOT_FOUND">;
     };
     "sites.seo.local.locations.create": {
         input: {
@@ -3033,7 +4089,7 @@ export type SitesContractMap = {
             createdAt: string;
             removedAt: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_LOCAL_LOCATION_NOT_FOUND") | ("SEO_LOCAL_LOCATION_COORDINATE_INVALID") | ("SEO_LOCAL_LOCATION_LIMIT")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SEO_LOCAL_LOCATION_NOT_FOUND" | "SEO_LOCAL_LOCATION_COORDINATE_INVALID" | "SEO_LOCAL_LOCATION_LIMIT">;
     };
     "sites.seo.local.locations.delete": {
         input: {
@@ -3055,11 +4111,12 @@ export type SitesContractMap = {
             createdAt: string;
             removedAt: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_LOCAL_LOCATION_NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SEO_LOCAL_LOCATION_NOT_FOUND">;
     };
     "sites.seo.local.locations.list": {
         input: {
             seoSiteId?: string | undefined;
+            include?: Array<"keywords"> | undefined;
             limit?: number | undefined;
             cursor?: string | undefined;
         };
@@ -3087,7 +4144,7 @@ export type SitesContractMap = {
             }>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
     };
     "sites.seo.local.locations.update": {
         input: {
@@ -3116,7 +4173,7 @@ export type SitesContractMap = {
             createdAt: string;
             removedAt: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_LOCAL_LOCATION_NOT_FOUND") | ("SEO_LOCAL_LOCATION_COORDINATE_INVALID")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SEO_LOCAL_LOCATION_NOT_FOUND" | "SEO_LOCAL_LOCATION_COORDINATE_INVALID">;
     };
     "sites.seo.market.update": {
         input: {
@@ -3130,7 +4187,7 @@ export type SitesContractMap = {
             languageCode: string;
             id: string;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_MARKET_LANGUAGE_UNSUPPORTED")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SEO_MARKET_LANGUAGE_UNSUPPORTED">;
     };
     "sites.seo.opportunities.assign": {
         input: {
@@ -3147,7 +4204,7 @@ export type SitesContractMap = {
             actionId: (string) | (null);
             replay: boolean;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_OPPORTUNITY_ALREADY_LINKED") | ("SEO_OPPORTUNITY_CONFLICT") | ("SEO_OPPORTUNITY_IDEMPOTENCY_CONFLICT") | ("SEO_OPPORTUNITY_NOT_FOUND") | ("SEO_WORK_ACTION_UNAVAILABLE")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SEO_OPPORTUNITY_ALREADY_LINKED" | "SEO_OPPORTUNITY_CONFLICT" | "SEO_OPPORTUNITY_IDEMPOTENCY_CONFLICT" | "SEO_OPPORTUNITY_NOT_FOUND" | "SEO_WORK_ACTION_UNAVAILABLE">;
     };
     "sites.seo.opportunities.create": {
         input: {
@@ -3234,7 +4291,7 @@ export type SitesContractMap = {
             duplicate: boolean;
             replay: boolean;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_OPPORTUNITY_IDEMPOTENCY_CONFLICT")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SEO_OPPORTUNITY_IDEMPOTENCY_CONFLICT">;
     };
     "sites.seo.opportunities.delete": {
         input: {
@@ -3245,7 +4302,7 @@ export type SitesContractMap = {
             confirm?: true | undefined;
         };
         output: Record<string, never>;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_OPPORTUNITY_ALREADY_LINKED") | ("SEO_OPPORTUNITY_CONFLICT") | ("SEO_OPPORTUNITY_IDEMPOTENCY_CONFLICT") | ("SEO_OPPORTUNITY_NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SEO_OPPORTUNITY_ALREADY_LINKED" | "SEO_OPPORTUNITY_CONFLICT" | "SEO_OPPORTUNITY_IDEMPOTENCY_CONFLICT" | "SEO_OPPORTUNITY_NOT_FOUND">;
     };
     "sites.seo.opportunities.generate": {
         input: {
@@ -3263,7 +4320,7 @@ export type SitesContractMap = {
             opportunities: Array<SitesSeoOpportunitiesAssignOutputOpportunity>;
             duplicates: number;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_OPPORTUNITY_IDEMPOTENCY_CONFLICT") | ("SEO_RESEARCH_NOT_FOUND") | ("SEO_RESEARCH_UNAVAILABLE")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SEO_OPPORTUNITY_IDEMPOTENCY_CONFLICT" | "SEO_RESEARCH_NOT_FOUND" | "SEO_RESEARCH_UNAVAILABLE">;
     };
     "sites.seo.opportunities.generatePages": {
         input: {
@@ -3297,7 +4354,7 @@ export type SitesContractMap = {
                 collectedAt: string;
             };
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_OPPORTUNITY_IDEMPOTENCY_CONFLICT") | ("SEO_PAGE_SCORING_NO_OBSERVATIONS") | ("SEO_PAGE_SCORING_UNAVAILABLE") | ("SEO_SITE_CONTEXT_INCOMPLETE") | ("SEO_SITE_CONTEXT_NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SEO_OPPORTUNITY_IDEMPOTENCY_CONFLICT" | "SEO_PAGE_SCORING_NO_OBSERVATIONS" | "SEO_PAGE_SCORING_UNAVAILABLE" | "SEO_SITE_CONTEXT_INCOMPLETE" | "SEO_SITE_CONTEXT_NOT_FOUND">;
     };
     "sites.seo.opportunities.get": {
         input: {
@@ -3305,7 +4362,7 @@ export type SitesContractMap = {
             seoSiteId?: string | undefined;
         };
         output: SitesSeoOpportunitiesAssignOutputOpportunity;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_OPPORTUNITY_NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode | "SEO_OPPORTUNITY_NOT_FOUND">;
     };
     "sites.seo.opportunities.keyword.assign": {
         input: {
@@ -3317,7 +4374,7 @@ export type SitesContractMap = {
             confirm?: true | undefined;
         };
         output: SitesSeoOpportunitiesAssignOutputOpportunity;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_OPPORTUNITY_CONFLICT") | ("SEO_OPPORTUNITY_NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SEO_OPPORTUNITY_CONFLICT" | "SEO_OPPORTUNITY_NOT_FOUND">;
     };
     "sites.seo.opportunities.list": {
         input: {
@@ -3326,12 +4383,13 @@ export type SitesContractMap = {
             limit?: number | undefined;
             cursor?: string | undefined;
             seoSiteId?: string | undefined;
+            include?: Array<("decisionRecord") | ("sourceResultIds") | ("uncertainty") | ("evidence") | ("pageScore")> | undefined;
         };
         output: {
             items: Array<SitesSeoOpportunitiesAssignOutputOpportunity>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
     };
     "sites.seo.opportunities.update": {
         input: {
@@ -3349,7 +4407,7 @@ export type SitesContractMap = {
             confirm?: true | undefined;
         };
         output: SitesSeoOpportunitiesAssignOutputOpportunity;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_OPPORTUNITY_CONFLICT") | ("SEO_OPPORTUNITY_NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SEO_OPPORTUNITY_CONFLICT" | "SEO_OPPORTUNITY_NOT_FOUND">;
     };
     "sites.seo.opportunityPlans.update": {
         input: {
@@ -3368,7 +4426,7 @@ export type SitesContractMap = {
             orderedOpportunityIds: Array<string>;
             updatedAt: string;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_OPPORTUNITY_PLAN_CONFLICT") | ("SEO_OPPORTUNITY_PLAN_NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SEO_OPPORTUNITY_PLAN_CONFLICT" | "SEO_OPPORTUNITY_PLAN_NOT_FOUND">;
     };
     "sites.seo.outcomeEvents.import": {
         input: {
@@ -3398,7 +4456,7 @@ export type SitesContractMap = {
                     campaign: (string) | (null);
                     gclid: (string) | (null);
                 };
-                clientId: (ApiClientId) | (null);
+                clientId: (string) | (null);
                 emailHash: (string) | (null);
                 valueCents: (number) | (null);
                 currency: (string) | (null);
@@ -3441,7 +4499,7 @@ export type SitesContractMap = {
             }) | (null);
             source: ("owned_analytics") | ("google_analytics");
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("IDEMPOTENCY_KEY_REQUIRED") | ("SEO_OUTCOMES_INGESTION_FAILED") | ("SEO_KEY_EVENT_INSTRUMENTATION_UNAVAILABLE")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SEO_OUTCOMES_INGESTION_FAILED" | "SEO_KEY_EVENT_INSTRUMENTATION_UNAVAILABLE">;
     };
     "sites.seo.outcomes.create": {
         input: {
@@ -3461,7 +4519,7 @@ export type SitesContractMap = {
             recordedAt: string;
             replayed: boolean;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("IDEMPOTENCY_KEY_REQUIRED") | ("SEO_OUTCOME_REPORT_FAILED")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SEO_OUTCOME_REPORT_FAILED">;
     };
     "sites.seo.outcomes.list": {
         input: {
@@ -3471,6 +4529,7 @@ export type SitesContractMap = {
             limit?: number | undefined;
             cursor?: string | undefined;
             seoSiteId?: string | undefined;
+            include?: Array<"report"> | undefined;
         };
         output: {
             items: Array<{
@@ -3480,7 +4539,7 @@ export type SitesContractMap = {
             }>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
     };
     "sites.seo.overview.get": {
         input: {
@@ -3495,7 +4554,39 @@ export type SitesContractMap = {
             }) | (null);
             trackedKeywordCount: number;
             trackedPromptCount: number;
-            work: Array<SitesSeoOverviewGetOutputWork>;
+            work: Array<{
+                id: string;
+                createdByUserId: string;
+                title: string;
+                goal: string;
+                scope: {
+                    targetDomain: (string) | (null);
+                    market: ({
+                        locationCode: number;
+                        languageCode: string;
+                    }) | (null);
+                    keywordIds: Array<string>;
+                    promptIds: Array<string>;
+                };
+                constraints: {
+                    maxMonthlyCostCents: number;
+                    allowedOperationIds: Array<string>;
+                    currency: "EUR";
+                };
+                control: ("delegated") | ("manual");
+                status: ("active") | ("paused") | ("blocked") | ("completed") | ("redirected");
+                revision: number;
+                nextAction: {
+                    kind: ("research") | ("measure") | ("review") | ("unsupported");
+                    label: string;
+                    operationIds: Array<string>;
+                };
+                scheduledGoalId: (string) | (null);
+                createdAt: string;
+                updatedAt: string;
+                lastProgressAt: (string) | (null);
+                seoSiteId: string;
+            }>;
             supportedActions: Array<{
                 kind: string;
             }>;
@@ -3503,7 +4594,7 @@ export type SitesContractMap = {
                 kind: string;
             }>;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "sites.seo.pages.get": {
         input: {
@@ -3513,23 +4604,24 @@ export type SitesContractMap = {
             url?: string | undefined;
         };
         output: SitesSeoIndexCoverageScheduleRechecksOutputScheduled;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_PAGE_NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode | "SEO_PAGE_NOT_FOUND">;
     };
     "sites.seo.pages.list": {
         input: {
             seoSiteId?: string | undefined;
-            siteUrl: string;
+            siteUrl?: string | undefined;
             lifecycle?: (string) | (Array<("new") | ("inspected_indexed") | ("inspected_not_indexed") | ("fix_in_progress") | ("submitted") | ("awaiting_recheck") | ("indexed") | ("stalled") | ("excluded")>) | undefined;
             coverage?: ("indexed") | ("not_indexed") | ("awaiting_recheck") | ("excluded") | undefined;
             excluded?: boolean | undefined;
             limit?: number | undefined;
             cursor?: string | undefined;
+            include?: Array<("sources") | ("lastInspectedAt") | ("googleLastCrawledAt") | ("richResultsVerdict") | ("coverageState") | ("indexingState") | ("robotsTxtState") | ("pageFetchState") | ("googleCanonical") | ("userCanonical") | ("sitemapsReported") | ("recheckAfterAt") | ("linkedActionId") | ("crawlCanonical") | ("diagnosis") | ("submissions")> | undefined;
         };
         output: {
             items: Array<SitesSeoIndexCoverageScheduleRechecksOutputScheduled>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
     };
     "sites.seo.pages.reconcileDiagnosis": {
         input: {
@@ -3540,12 +4632,12 @@ export type SitesContractMap = {
             confirm?: true | undefined;
         };
         output: SitesSeoIndexCoverageScheduleRechecksOutputScheduled;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_PAGE_NOT_FOUND") | ("SEO_PAGE_REVISION_CONFLICT")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SEO_PAGE_NOT_FOUND" | "SEO_PAGE_REVISION_CONFLICT">;
     };
     "sites.seo.pages.summary.get": {
         input: {
             seoSiteId?: string | undefined;
-            siteUrl: string;
+            siteUrl?: string | undefined;
         };
         output: {
             id: "summary";
@@ -3554,8 +4646,13 @@ export type SitesContractMap = {
             notIndexed: number;
             awaitingRecheck: number;
             excluded: number;
+            lastSyncedAt: (string) | (null);
+            oldestInspectionAt: (string) | (null);
+            newestInspectionAt: (string) | (null);
+            uninspectedCount: number;
+            staleCount: number;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "sites.seo.pages.update": {
         input: {
@@ -3568,7 +4665,7 @@ export type SitesContractMap = {
             confirm?: true | undefined;
         };
         output: SitesSeoIndexCoverageScheduleRechecksOutputScheduled;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_PAGE_NOT_FOUND") | ("SEO_PAGE_REVISION_CONFLICT") | ("SEO_PAGE_INVALID_TRANSITION")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SEO_PAGE_NOT_FOUND" | "SEO_PAGE_REVISION_CONFLICT" | "SEO_PAGE_INVALID_TRANSITION">;
     };
     "sites.seo.pageSpeed.checks.create": {
         input: {
@@ -3580,7 +4677,7 @@ export type SitesContractMap = {
             confirm?: true | undefined;
         };
         output: SitesSeoPageSpeedChecksCreateOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_PAGE_SPEED_URL_OUTSIDE_SITE") | ("SEO_PAGE_SPEED_RUN_NOT_FOUND") | ("SEO_BILLING_SETTLEMENT_FAILED") | ("SEO_PAGE_SPEED_PROVIDER_UNAVAILABLE") | ("SEO_PAGE_SPEED_RUN_FAILED") | ("AI_QUOTA_EXCEEDED")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SEO_PAGE_SPEED_URL_OUTSIDE_SITE" | "SEO_PAGE_SPEED_RUN_NOT_FOUND" | "SEO_BILLING_SETTLEMENT_FAILED" | "SEO_PAGE_SPEED_PROVIDER_UNAVAILABLE" | "SEO_PAGE_SPEED_RUN_FAILED" | "AI_QUOTA_EXCEEDED">;
     };
     "sites.seo.pageSpeed.checks.estimate": {
         input: {
@@ -3603,29 +4700,31 @@ export type SitesContractMap = {
             ceilingCents: number;
             pages: Array<string>;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_PAGE_SPEED_URL_OUTSIDE_SITE")>;
+        error: ApiOperationError<StandardApiErrorCode | "SEO_PAGE_SPEED_URL_OUTSIDE_SITE">;
     };
     "sites.seo.pageSpeed.checks.list": {
         input: {
             siteId?: string | undefined;
             limit?: number | undefined;
             cursor?: string | undefined;
+            include?: Array<("result") | ("fieldVitals") | ("results")> | undefined;
         };
         output: {
             items: Array<SitesSeoPageSpeedChecksCreateOutput>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
     };
     "sites.seo.pageSpeed.checks.update": {
         input: {
             runId: string;
         };
         output: SitesSeoPageSpeedChecksCreateOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_PAGE_SPEED_RUN_NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SEO_PAGE_SPEED_RUN_NOT_FOUND">;
     };
     "sites.seo.pageSpeed.results.list": {
         input: {
+            include?: Array<"diagnostics"> | undefined;
             siteDomain?: string | undefined;
             url?: string | undefined;
             device?: ("desktop") | ("mobile") | undefined;
@@ -3637,7 +4736,7 @@ export type SitesContractMap = {
             items: Array<SitesSeoPageSpeedChecksCreateOutputResults>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
     };
     "sites.seo.performance.comparisons.create": {
         input: {
@@ -3718,7 +4817,7 @@ export type SitesContractMap = {
             recordedAt: string;
             replayed: boolean;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("IDEMPOTENCY_KEY_REQUIRED") | ("SEO_PERFORMANCE_COMPARISON_FAILED")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SEO_PERFORMANCE_COMPARISON_FAILED">;
     };
     "sites.seo.performance.observations.import": {
         input: {
@@ -3734,12 +4833,50 @@ export type SitesContractMap = {
         };
         output: {
             replayed: boolean;
-            records: Array<SitesSeoPerformanceObservationsImportOutputRecords>;
+            records: Array<{
+                id: string;
+                siteUrl: string;
+                searchType: ("web") | ("image") | ("video") | ("news") | ("discover") | ("google_news");
+                dimensions: Array<("date") | ("query") | ("page") | ("country") | ("device") | ("search_appearance")>;
+                scope: Record<string, (string) | (null)>;
+                scopeKey: string;
+                fromDate: string;
+                toDate: string;
+                metrics: {
+                    clicks: (number) | (null);
+                    impressions: (number) | (null);
+                    ctr: (number) | (null);
+                    position: (number) | (null);
+                };
+                coverage: {
+                    status: ("complete") | ("partial") | ("unknown");
+                    observedRows: number;
+                    expectedRows: (number) | (null);
+                    denominator: ("provider_rows") | ("requested_scope") | ("unknown");
+                    disclosure: string;
+                };
+                freshness: {
+                    state: ("fresh") | ("stale") | ("unknown");
+                    collectedAt: string;
+                    maxAgeHours: (number) | (null);
+                };
+                provenance: {
+                    provider: "google_search_console";
+                    sourceOperationId: string;
+                    sourceResultId: string;
+                    propertyUrl: string;
+                    collectedAt: string;
+                    requestFingerprint: (string) | (null);
+                    providerRequestId: (string) | (null);
+                };
+                recordedAt: string;
+            }>;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("IDEMPOTENCY_KEY_REQUIRED") | ("SEO_PERFORMANCE_INGESTION_FAILED")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SEO_PERFORMANCE_INGESTION_FAILED">;
     };
     "sites.seo.performance.observations.list": {
         input: {
+            include?: Array<("dimensions") | ("scope") | ("provenance")> | undefined;
             siteUrl: string;
             fromDate?: string | undefined;
             toDate?: string | undefined;
@@ -3749,23 +4886,60 @@ export type SitesContractMap = {
             seoSiteId?: string | undefined;
         };
         output: {
-            items: Array<SitesSeoPerformanceObservationsImportOutputRecords>;
+            items: Array<{
+                id: string;
+                siteUrl: string;
+                searchType: ("web") | ("image") | ("video") | ("news") | ("discover") | ("google_news");
+                dimensions: Array<("date") | ("query") | ("page") | ("country") | ("device") | ("search_appearance")>;
+                scope: (Record<string, (string) | (null)>) | (null);
+                scopeKey: string;
+                fromDate: string;
+                toDate: string;
+                metrics: {
+                    clicks: (number) | (null);
+                    impressions: (number) | (null);
+                    ctr: (number) | (null);
+                    position: (number) | (null);
+                };
+                coverage: {
+                    status: ("complete") | ("partial") | ("unknown");
+                    observedRows: number;
+                    expectedRows: (number) | (null);
+                    denominator: ("provider_rows") | ("requested_scope") | ("unknown");
+                    disclosure: string;
+                };
+                freshness: {
+                    state: ("fresh") | ("stale") | ("unknown");
+                    collectedAt: string;
+                    maxAgeHours: (number) | (null);
+                };
+                provenance: ({
+                    provider: "google_search_console";
+                    sourceOperationId: string;
+                    sourceResultId: string;
+                    propertyUrl: string;
+                    collectedAt: string;
+                    requestFingerprint: (string) | (null);
+                    providerRequestId: (string) | (null);
+                }) | (null);
+                recordedAt: string;
+            }>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
     };
     "sites.seo.plans.get": {
         input: {
             planId: string;
         };
         output: SitesSeoPlansGetOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_PLAN_NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode | "SEO_PLAN_NOT_FOUND">;
     };
     "sites.seo.plans.list": {
         input: {
             seoSiteId?: string | undefined;
             status?: ("draft") | ("running") | ("completed") | ("failed") | ("canceled") | undefined;
-            include?: Array<("proposals") | ("accepted") | ("rejected")> | undefined;
+            include?: Array<("proposals") | ("accepted") | ("rejected") | ("evidenceSummary")> | undefined;
             limit?: number | undefined;
             cursor?: string | undefined;
         };
@@ -3773,7 +4947,7 @@ export type SitesContractMap = {
             items: Array<SitesSeoPlansGetOutput>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
     };
     "sites.seo.plans.propose": {
         input: {
@@ -3811,7 +4985,7 @@ export type SitesContractMap = {
                 truncated: boolean;
             };
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_PLAN_SPONSOR_REQUIRED") | ("SEO_PLANNER_UNAVAILABLE") | ("AI_QUOTA_EXCEEDED") | ("SEO_PLANNER_FAILED") | ("SEO_PLANNER_INVALID_OUTPUT") | ("SEO_PLAN_IDEMPOTENCY_CONFLICT")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SEO_PLAN_SPONSOR_REQUIRED" | "SEO_PLANNER_UNAVAILABLE" | "AI_QUOTA_EXCEEDED" | "SEO_PLANNER_FAILED" | "SEO_PLANNER_INVALID_OUTPUT" | "SEO_PLAN_IDEMPOTENCY_CONFLICT">;
     };
     "sites.seo.plans.run": {
         input: {
@@ -3849,7 +5023,7 @@ export type SitesContractMap = {
                 reason: string;
             }>;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_PLAN_NOT_FOUND") | ("SEO_PLAN_CONFLICT")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SEO_PLAN_NOT_FOUND" | "SEO_PLAN_CONFLICT">;
     };
     "sites.seo.publications.create": {
         input: {
@@ -3862,7 +5036,7 @@ export type SitesContractMap = {
             confirm?: true | undefined;
         };
         output: SitesSeoPublicationsCreateOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
     };
     "sites.seo.publications.get": {
         input: {
@@ -3870,11 +5044,12 @@ export type SitesContractMap = {
             publicationId: string;
         };
         output: SitesSeoPublicationsCreateOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_PUBLICATION_NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode | "SEO_PUBLICATION_NOT_FOUND">;
     };
     "sites.seo.publications.list": {
         input: {
             seoSiteId?: string | undefined;
+            include?: Array<("verification") | ("stateTimestamps") | ("liveCheck") | ("failureReason")> | undefined;
             statuses?: Array<("prepared") | ("approved") | ("merged") | ("deploy_not_seen") | ("live") | ("measuring") | ("rolled_back") | ("failed") | ("external")> | undefined;
             limit?: number | undefined;
             cursor?: string | undefined;
@@ -3918,7 +5093,7 @@ export type SitesContractMap = {
             }>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
     };
     "sites.seo.publications.reconcile": {
         input: {
@@ -3971,7 +5146,7 @@ export type SitesContractMap = {
                 reason: string;
             }) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_PUBLICATION_NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SEO_PUBLICATION_NOT_FOUND">;
     };
     "sites.seo.publications.verify": {
         input: {
@@ -3981,7 +5156,7 @@ export type SitesContractMap = {
             confirm?: true | undefined;
         };
         output: SitesSeoPublicationsCreateOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_DEPLOYMENT_EVIDENCE_UNAVAILABLE") | ("SEO_PUBLICATION_DEPLOY_NOT_SEEN") | ("SEO_PUBLICATION_NOT_FOUND") | ("SEO_PUBLICATION_NOT_LIVE") | ("SEO_PUBLICATION_REVISION_MISMATCH")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SEO_DEPLOYMENT_EVIDENCE_UNAVAILABLE" | "SEO_PUBLICATION_DEPLOY_NOT_SEEN" | "SEO_PUBLICATION_NOT_FOUND" | "SEO_PUBLICATION_NOT_LIVE" | "SEO_PUBLICATION_REVISION_MISMATCH">;
     };
     "sites.seo.rankTracking.estimate": {
         input: {
@@ -3999,7 +5174,7 @@ export type SitesContractMap = {
             method: string;
             message: string;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("VALIDATION_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "sites.seo.rankTracking.keywords.create": {
         input: {
@@ -4022,7 +5197,7 @@ export type SitesContractMap = {
             createdAt: string;
             removedAt: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_MARKET_MISSING") | ("SEO_MARKET_LANGUAGE_UNSUPPORTED") | ("SEO_RANK_TRACKING_UNAVAILABLE") | ("SEO_AI_UNAVAILABLE") | ("SEO_RANK_TRACKING_KEYWORD_LIMIT")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SEO_MARKET_MISSING" | "SEO_MARKET_LANGUAGE_UNSUPPORTED" | "SEO_RANK_TRACKING_UNAVAILABLE" | "SEO_AI_UNAVAILABLE" | "SEO_RANK_TRACKING_KEYWORD_LIMIT">;
     };
     "sites.seo.rankTracking.keywords.delete": {
         input: {
@@ -4041,7 +5216,7 @@ export type SitesContractMap = {
             createdAt: string;
             removedAt: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_RANK_TRACKING_UNAVAILABLE") | ("SEO_RANK_KEYWORD_NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SEO_RANK_TRACKING_UNAVAILABLE" | "SEO_RANK_KEYWORD_NOT_FOUND">;
     };
     "sites.seo.rankTracking.keywords.get": {
         input: {
@@ -4124,7 +5299,7 @@ export type SitesContractMap = {
             totalCostMicroCents: number;
             currency: "USD";
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_RANK_TRACKING_UNAVAILABLE") | ("SEO_RANK_KEYWORD_NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode | "SEO_RANK_TRACKING_UNAVAILABLE" | "SEO_RANK_KEYWORD_NOT_FOUND">;
     };
     "sites.seo.rankTracking.keywords.import": {
         input: {
@@ -4155,7 +5330,7 @@ export type SitesContractMap = {
             }>;
             trackedKeywords: number;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_MARKET_MISSING") | ("SEO_MARKET_LANGUAGE_UNSUPPORTED") | ("SEO_RANK_TRACKING_UNAVAILABLE") | ("SEO_AI_UNAVAILABLE")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SEO_MARKET_MISSING" | "SEO_MARKET_LANGUAGE_UNSUPPORTED" | "SEO_RANK_TRACKING_UNAVAILABLE" | "SEO_AI_UNAVAILABLE">;
     };
     "sites.seo.rankTracking.keywords.list": {
         input: {
@@ -4176,7 +5351,7 @@ export type SitesContractMap = {
             }>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
     };
     "sites.seo.rankTracking.overview.get": {
         input: {
@@ -4219,7 +5394,7 @@ export type SitesContractMap = {
                 value: (number) | (null);
             }>;
         };
-        error: ApiOperationError<("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("AUTH_ERROR") | ("FORBIDDEN")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "sites.seo.rankTracking.run": {
         input: {
@@ -4229,16 +5404,55 @@ export type SitesContractMap = {
         } & {
             confirm?: true | undefined;
         };
-        output: SitesSeoRankTrackingRunOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_PROVIDER_RATE_LIMITED") | ("SEO_PROVIDER_AUTH_FAILED") | ("SEO_PROVIDER_ERROR") | ("SEO_BILLING_SETTLEMENT_FAILED") | ("AI_QUOTA_EXCEEDED") | ("SEO_RANK_TRACKING_UNAVAILABLE") | ("SEO_RANK_TRACKING_NO_KEYWORDS") | ("SEO_RANK_TRACKING_OVER_CEILING") | ("SEO_RANK_TRACKING_RUN_ACTIVE") | ("SEO_RANK_TRACKING_RUN_LEASE_LOST")>;
+        output: {
+            id: string;
+            status: ("succeeded") | ("failed") | ("cancelled");
+            completedAt: string;
+            snapshots: Array<SitesSeoRankTrackingRunOutputSnapshots>;
+            costCents: number;
+            costMicroCents: number;
+            currency: "USD";
+            method: (string) | (null);
+            processed: number;
+            pending: number;
+            failures: Array<{
+                code: string;
+                message: string;
+                promptId: (string) | (null);
+                model: (string) | (null);
+            }>;
+            skipped: boolean;
+            skipReason: (string) | (null);
+            deferred: number;
+        };
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SEO_PROVIDER_RATE_LIMITED" | "SEO_PROVIDER_AUTH_FAILED" | "SEO_PROVIDER_ERROR" | "SEO_BILLING_SETTLEMENT_FAILED" | "AI_QUOTA_EXCEEDED" | "SEO_RANK_TRACKING_UNAVAILABLE" | "SEO_RANK_TRACKING_NO_KEYWORDS" | "SEO_RANK_TRACKING_OVER_CEILING" | "SEO_RANK_TRACKING_RUN_ACTIVE" | "SEO_RANK_TRACKING_RUN_LEASE_LOST">;
     };
     "sites.seo.rankTracking.runs.get": {
         input: {
             seoSiteId?: string | undefined;
             runId: string;
         };
-        output: SitesSeoRankTrackingRunOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_RESEARCH_NOT_FOUND")>;
+        output: {
+            id: string;
+            status: ("succeeded") | ("failed") | ("cancelled");
+            completedAt: string;
+            snapshots: Array<SitesSeoRankTrackingRunOutputSnapshots>;
+            costCents: number;
+            costMicroCents: number;
+            currency: "USD";
+            method: (string) | (null);
+            processed: number;
+            pending: number;
+            failures: Array<{
+                code: string;
+                message: string;
+                promptId: (string) | (null);
+                model: (string) | (null);
+            }>;
+            skipped: boolean;
+            skipReason: (string) | (null);
+        };
+        error: ApiOperationError<StandardApiErrorCode | "SEO_RESEARCH_NOT_FOUND">;
     };
     "sites.seo.rankTracking.schedule.get": {
         input: {
@@ -4254,7 +5468,7 @@ export type SitesContractMap = {
             lastRunAt: (string) | (null);
             lastSkipReason: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("VALIDATION_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "sites.seo.rankTracking.schedule.update": {
         input: {
@@ -4284,7 +5498,7 @@ export type SitesContractMap = {
                 message: string;
             };
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_RANK_TRACKING_UNAVAILABLE") | ("SEO_RANK_TRACKING_OVER_CEILING")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SEO_RANK_TRACKING_UNAVAILABLE" | "SEO_RANK_TRACKING_OVER_CEILING">;
     };
     "sites.seo.rankTracking.snapshots.list": {
         input: {
@@ -4299,7 +5513,7 @@ export type SitesContractMap = {
             items: Array<SitesSeoRankTrackingRunOutputSnapshots>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_RANK_TRACKING_UNAVAILABLE") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "SEO_RANK_TRACKING_UNAVAILABLE" | "INVALID_CURSOR">;
     };
     "sites.seo.rankTracking.trend.get": {
         input: {
@@ -4349,7 +5563,7 @@ export type SitesContractMap = {
                 top10: (number) | (null);
             };
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_RANK_TRACKING_UNAVAILABLE")>;
+        error: ApiOperationError<StandardApiErrorCode | "SEO_RANK_TRACKING_UNAVAILABLE">;
     };
     "sites.seo.research.funnel.get": {
         input: {
@@ -4387,14 +5601,14 @@ export type SitesContractMap = {
             costCents: number;
             costMicroCents: number;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_RESEARCH_NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode | "SEO_RESEARCH_NOT_FOUND">;
     };
     "sites.seo.research.history.get": {
         input: {
             resultId: string;
         };
         output: SitesSeoBacklinksOverviewGetOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_RESEARCH_NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode | "SEO_RESEARCH_NOT_FOUND">;
     };
     "sites.seo.research.history.list": {
         input: {
@@ -4416,7 +5630,7 @@ export type SitesContractMap = {
             }>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
     };
     "sites.seo.research.opportunities.get": {
         input: {
@@ -4454,7 +5668,7 @@ export type SitesContractMap = {
             fetchedAt: string;
             dataAsOfAt: string;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_MARKET_MISSING") | ("SEO_MARKET_LANGUAGE_UNSUPPORTED") | ("SEO_PROVIDER_RATE_LIMITED") | ("SEO_PROVIDER_AUTH_FAILED") | ("SEO_PROVIDER_ERROR") | ("SEO_BILLING_SETTLEMENT_FAILED") | ("AI_QUOTA_EXCEEDED")>;
+        error: ApiOperationError<StandardApiErrorCode | "SEO_MARKET_MISSING" | "SEO_MARKET_LANGUAGE_UNSUPPORTED" | "SEO_PROVIDER_RATE_LIMITED" | "SEO_PROVIDER_AUTH_FAILED" | "SEO_PROVIDER_ERROR" | "SEO_BILLING_SETTLEMENT_FAILED" | "AI_QUOTA_EXCEEDED">;
     };
     "sites.seo.serp.competitors.list": {
         input: {
@@ -4475,7 +5689,7 @@ export type SitesContractMap = {
             nextCursor: (string) | (null);
             totalCount: number;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_MARKET_MISSING") | ("SEO_MARKET_LANGUAGE_UNSUPPORTED") | ("SEO_PROVIDER_RATE_LIMITED") | ("SEO_PROVIDER_AUTH_FAILED") | ("SEO_PROVIDER_ERROR") | ("SEO_BILLING_SETTLEMENT_FAILED") | ("AI_QUOTA_EXCEEDED") | ("SEO_RESEARCH_NOT_FOUND") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "SEO_MARKET_MISSING" | "SEO_MARKET_LANGUAGE_UNSUPPORTED" | "SEO_PROVIDER_RATE_LIMITED" | "SEO_PROVIDER_AUTH_FAILED" | "SEO_PROVIDER_ERROR" | "SEO_BILLING_SETTLEMENT_FAILED" | "AI_QUOTA_EXCEEDED" | "SEO_RESEARCH_NOT_FOUND" | "INVALID_CURSOR">;
     };
     "sites.seo.serp.get": {
         input: {
@@ -4526,7 +5740,7 @@ export type SitesContractMap = {
             serpFeatures: Array<string>;
             depth: number;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_MARKET_MISSING") | ("SEO_MARKET_LANGUAGE_UNSUPPORTED") | ("SEO_PROVIDER_RATE_LIMITED") | ("SEO_PROVIDER_AUTH_FAILED") | ("SEO_PROVIDER_ERROR") | ("SEO_BILLING_SETTLEMENT_FAILED") | ("AI_QUOTA_EXCEEDED")>;
+        error: ApiOperationError<StandardApiErrorCode | "SEO_MARKET_MISSING" | "SEO_MARKET_LANGUAGE_UNSUPPORTED" | "SEO_PROVIDER_RATE_LIMITED" | "SEO_PROVIDER_AUTH_FAILED" | "SEO_PROVIDER_ERROR" | "SEO_BILLING_SETTLEMENT_FAILED" | "AI_QUOTA_EXCEEDED">;
     };
     "sites.seo.shareOfVoice.get": {
         input: {
@@ -4574,7 +5788,7 @@ export type SitesContractMap = {
             fromCache: boolean;
             researchResultId: string;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_MARKET_MISSING") | ("SEO_MARKET_LANGUAGE_UNSUPPORTED") | ("SEO_PROVIDER_RATE_LIMITED") | ("SEO_PROVIDER_AUTH_FAILED") | ("SEO_PROVIDER_ERROR") | ("SEO_BILLING_SETTLEMENT_FAILED") | ("AI_QUOTA_EXCEEDED") | ("SEO_RANK_TRACKING_UNAVAILABLE") | ("SEO_RANK_TRACKING_NO_KEYWORDS")>;
+        error: ApiOperationError<StandardApiErrorCode | "SEO_MARKET_MISSING" | "SEO_MARKET_LANGUAGE_UNSUPPORTED" | "SEO_PROVIDER_RATE_LIMITED" | "SEO_PROVIDER_AUTH_FAILED" | "SEO_PROVIDER_ERROR" | "SEO_BILLING_SETTLEMENT_FAILED" | "AI_QUOTA_EXCEEDED" | "SEO_RANK_TRACKING_UNAVAILABLE" | "SEO_RANK_TRACKING_NO_KEYWORDS">;
     };
     "sites.seo.siteContext.create": {
         input: {
@@ -4607,7 +5821,7 @@ export type SitesContractMap = {
             confirm?: true | undefined;
         };
         output: SitesSeoSiteContextCreateOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_SITE_CONTEXT_EXISTS")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SEO_SITE_CONTEXT_EXISTS">;
     };
     "sites.seo.siteContext.get": {
         input: {
@@ -4615,10 +5829,11 @@ export type SitesContractMap = {
             siteId?: string | undefined;
         };
         output: SitesSeoSiteContextGetOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_SITE_CONTEXT_NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode | "SEO_SITE_CONTEXT_NOT_FOUND">;
     };
     "sites.seo.siteContext.list": {
         input: {
+            include?: Array<("companyId") | ("websiteUrl") | ("domain") | ("targetDomain") | ("goals") | ("competitors") | ("brandAliases") | ("market") | ("searchConsoleProperty") | ("analyticsProperty") | ("repositoryConnectionId") | ("siteId") | ("fullAutonomyConsent") | ("publicRoot") | ("automationPausedAt") | ("createdByUserId") | ("readiness.missing")> | undefined;
             limit?: number | undefined;
             cursor?: string | undefined;
         };
@@ -4626,7 +5841,7 @@ export type SitesContractMap = {
             items: Array<SitesSeoSiteContextGetOutput>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
     };
     "sites.seo.siteContext.readiness.get": {
         input: {
@@ -4644,7 +5859,7 @@ export type SitesContractMap = {
             missing: Array<SitesSeoSiteContextGetOutputMissing>;
             id: string;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_SITE_CONTEXT_NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode | "SEO_SITE_CONTEXT_NOT_FOUND">;
     };
     "sites.seo.siteContext.update": {
         input: {
@@ -4683,7 +5898,7 @@ export type SitesContractMap = {
             confirm?: true | undefined;
         };
         output: SitesSeoSiteContextCreateOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_SITE_CONTEXT_NOT_FOUND") | ("SEO_SITE_CONTEXT_CONFLICT") | ("OBJECTIVE_OWNS_SETTING")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SEO_SITE_CONTEXT_NOT_FOUND" | "SEO_SITE_CONTEXT_CONFLICT" | "OBJECTIVE_OWNS_SETTING">;
     };
     "sites.seo.targets.create": {
         input: {
@@ -4707,7 +5922,7 @@ export type SitesContractMap = {
             confirm?: true | undefined;
         };
         output: SitesSeoTargetsCreateOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_REPOSITORY_CONNECTION_NOT_FOUND") | ("SEO_REPOSITORY_CONNECTION_UNAVAILABLE") | ("SEO_REPOSITORY_CONNECTION_UNSUPPORTED") | ("SEO_REPOSITORY_CONNECTION_UNVERIFIED") | ("SEO_TARGET_AMBIGUOUS") | ("SEO_TARGET_DYNAMIC_ROUTE") | ("SEO_TARGET_FORBIDDEN_PATH") | ("SEO_TARGET_INVALID_URL") | ("SEO_TARGET_NOT_FOUND") | ("SEO_TARGET_READ_ONLY") | ("SEO_TARGET_REVALIDATION_UNAVAILABLE") | ("SEO_TARGET_SOURCE_NOT_ALLOWED") | ("SEO_TARGET_UNSUPPORTED")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SEO_REPOSITORY_CONNECTION_NOT_FOUND" | "SEO_REPOSITORY_CONNECTION_UNAVAILABLE" | "SEO_REPOSITORY_CONNECTION_UNSUPPORTED" | "SEO_REPOSITORY_CONNECTION_UNVERIFIED" | "SEO_TARGET_AMBIGUOUS" | "SEO_TARGET_DYNAMIC_ROUTE" | "SEO_TARGET_FORBIDDEN_PATH" | "SEO_TARGET_INVALID_URL" | "SEO_TARGET_NOT_FOUND" | "SEO_TARGET_READ_ONLY" | "SEO_TARGET_REVALIDATION_UNAVAILABLE" | "SEO_TARGET_SOURCE_NOT_ALLOWED" | "SEO_TARGET_UNSUPPORTED">;
     };
     "sites.seo.targets.get": {
         input: {
@@ -4715,7 +5930,7 @@ export type SitesContractMap = {
             targetId: string;
         };
         output: SitesSeoTargetsCreateOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_TARGET_NOT_FOUND") | ("SEO_TARGET_REVALIDATION_UNAVAILABLE") | ("SEO_TARGET_REFRESH_CONFLICT")>;
+        error: ApiOperationError<StandardApiErrorCode | "SEO_TARGET_NOT_FOUND" | "SEO_TARGET_REVALIDATION_UNAVAILABLE" | "SEO_TARGET_REFRESH_CONFLICT">;
     };
     "sites.seo.targets.reconcile": {
         input: {
@@ -4736,11 +5951,12 @@ export type SitesContractMap = {
             unresolved: Array<{
                 publicUrl: string;
                 reason: ("no_source") | ("ambiguous_source") | ("source_not_allowed") | ("source_unreadable") | ("unsafe_source");
+                detail: ("dynamic_route") | (null);
             }>;
             remaining: number;
             treeTruncated: boolean;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_SITE_CONTEXT_NOT_FOUND") | ("SEO_SITE_REPOSITORY_NOT_LINKED") | ("SEO_REPOSITORY_CONNECTION_NOT_FOUND") | ("SEO_REPOSITORY_CONNECTION_UNAVAILABLE") | ("SEO_REPOSITORY_CONNECTION_UNSUPPORTED") | ("SEO_REPOSITORY_CONNECTION_UNVERIFIED") | ("SEO_TARGET_READ_ONLY") | ("SEO_TARGET_SOURCE_TREE_UNAVAILABLE") | ("SEO_TARGET_SOURCE_NOT_ALLOWED")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SEO_SITE_CONTEXT_NOT_FOUND" | "SEO_SITE_REPOSITORY_NOT_LINKED" | "SEO_REPOSITORY_CONNECTION_NOT_FOUND" | "SEO_REPOSITORY_CONNECTION_UNAVAILABLE" | "SEO_REPOSITORY_CONNECTION_UNSUPPORTED" | "SEO_REPOSITORY_CONNECTION_UNVERIFIED" | "SEO_TARGET_READ_ONLY" | "SEO_TARGET_SOURCE_TREE_UNAVAILABLE" | "SEO_TARGET_SOURCE_NOT_ALLOWED">;
     };
     "sites.seo.websiteAnalysis.create": {
         input: {
@@ -4752,21 +5968,32 @@ export type SitesContractMap = {
             confirm?: true | undefined;
         };
         output: SitesSeoWebsiteAnalysisCreateOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_WEBSITE_ANALYSIS_UNAVAILABLE") | ("SEO_WEBSITE_MISSING") | ("SEO_WEBSITE_UNREACHABLE") | ("SEO_WEBSITE_ANALYSIS_FAILED") | ("AI_QUOTA_EXCEEDED")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SEO_WEBSITE_ANALYSIS_UNAVAILABLE" | "SEO_WEBSITE_MISSING" | "SEO_WEBSITE_UNREACHABLE" | "SEO_WEBSITE_ANALYSIS_FAILED" | "AI_QUOTA_EXCEEDED">;
     };
     "sites.seo.websiteAnalysis.get": {
         input: {
             seoSiteId?: string | undefined;
         };
         output: SitesSeoWebsiteAnalysisCreateOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_WEBSITE_ANALYSIS_NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode | "SEO_WEBSITE_ANALYSIS_NOT_FOUND">;
     };
     "sites.seo.websiteChanges.create": {
         input: {
             seoSiteId?: string | undefined;
             targetId?: string | undefined;
             publicUrl?: string | undefined;
-            structuredEdit?: RepositoriesChangesProposeInputSeoEdit | undefined;
+            structuredEdit?: {
+                kind: ("headline") | ("title") | ("content") | ("internal_link") | ("meta_description") | ("faq") | ("json_ld");
+                before: string;
+                after: string;
+                expectedBaseSha: string;
+                expectedSource: string;
+                baselineId: string;
+                articleRevisionId: string;
+                permissionRevision?: string | undefined;
+                articleId?: string | undefined;
+                approvedRevision?: number | undefined;
+            } | undefined;
             connectionId?: string | undefined;
             action?: ("create_article") | ("update_content") | ("update_metadata") | ("technical_fix") | undefined;
             articleId?: string | undefined;
@@ -4814,7 +6041,7 @@ export type SitesContractMap = {
             updatedAt: string;
             id: string;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_ARTICLE_REVISION_NOT_APPROVED") | ("SEO_ARTICLE_REVISION_REQUIRED") | ("SEO_BASELINE_REQUIRED") | ("SEO_EDIT_AMBIGUOUS") | ("SEO_EDIT_EVIDENCE_REQUIRED") | ("SEO_EDIT_FORBIDDEN_PATH") | ("SEO_EDIT_LINK_TARGET_REQUIRED") | ("SEO_EDIT_NO_CHANGE") | ("SEO_EDIT_SCOPE_EXPANSION") | ("SEO_EDIT_SEMANTIC_TARGET") | ("SEO_EDIT_STALE_REVISION") | ("SEO_EDIT_TEXT_NOT_APPROVED") | ("SEO_EDIT_UNSUPPORTED_FORMAT") | ("SEO_REPOSITORY_CONNECTION_NOT_FOUND") | ("SEO_REPOSITORY_CONNECTION_UNAVAILABLE") | ("SEO_REPOSITORY_CONNECTION_UNSUPPORTED") | ("SEO_REPOSITORY_CONNECTION_UNVERIFIED") | ("SEO_TARGET_ACTION_UNSUPPORTED") | ("SEO_TARGET_AMBIGUOUS") | ("SEO_TARGET_CONNECTION_MISMATCH") | ("SEO_TARGET_DYNAMIC_ROUTE") | ("SEO_TARGET_NOT_FOUND") | ("SEO_TARGET_READ_ONLY") | ("SEO_TARGET_REFRESH_CONFLICT") | ("SEO_TARGET_REVALIDATION_UNAVAILABLE") | ("SEO_TARGET_SCOPE_EXPANSION") | ("SEO_TARGET_SHARED_TEMPLATE") | ("SEO_TARGET_SOURCE_NOT_ALLOWED") | ("SEO_TARGET_STALE_MAPPING") | ("SEO_TARGET_UNSUPPORTED") | ("SEO_WEBSITE_CHANGE_INVALID") | ("SEO_WEBSITE_CHANGE_UNAVAILABLE") | ("SEO_WEBSITE_EDITING_REQUIRES_GITHUB") | ("SEO_WEBSITE_EXECUTION_ROUTE_REQUIRED")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SEO_ARTICLE_REVISION_NOT_APPROVED" | "SEO_ARTICLE_REVISION_REQUIRED" | "SEO_BASELINE_REQUIRED" | "SEO_EDIT_AMBIGUOUS" | "SEO_EDIT_EVIDENCE_REQUIRED" | "SEO_EDIT_FORBIDDEN_PATH" | "SEO_EDIT_LINK_TARGET_REQUIRED" | "SEO_EDIT_NO_CHANGE" | "SEO_EDIT_SCOPE_EXPANSION" | "SEO_EDIT_SEMANTIC_TARGET" | "SEO_EDIT_STALE_REVISION" | "SEO_EDIT_TEXT_NOT_APPROVED" | "SEO_EDIT_UNSUPPORTED_FORMAT" | "SEO_REPOSITORY_CONNECTION_NOT_FOUND" | "SEO_REPOSITORY_CONNECTION_UNAVAILABLE" | "SEO_REPOSITORY_CONNECTION_UNSUPPORTED" | "SEO_REPOSITORY_CONNECTION_UNVERIFIED" | "SEO_TARGET_ACTION_UNSUPPORTED" | "SEO_TARGET_AMBIGUOUS" | "SEO_TARGET_CONNECTION_MISMATCH" | "SEO_TARGET_DYNAMIC_ROUTE" | "SEO_TARGET_NOT_FOUND" | "SEO_TARGET_READ_ONLY" | "SEO_TARGET_REFRESH_CONFLICT" | "SEO_TARGET_REVALIDATION_UNAVAILABLE" | "SEO_TARGET_SCOPE_EXPANSION" | "SEO_TARGET_SHARED_TEMPLATE" | "SEO_TARGET_SOURCE_NOT_ALLOWED" | "SEO_TARGET_STALE_MAPPING" | "SEO_TARGET_UNSUPPORTED" | "SEO_WEBSITE_CHANGE_INVALID" | "SEO_WEBSITE_CHANGE_UNAVAILABLE" | "SEO_WEBSITE_EDITING_REQUIRES_GITHUB" | "SEO_WEBSITE_EXECUTION_ROUTE_REQUIRED">;
     };
     "sites.seo.work.activity.list": {
         input: {
@@ -4827,7 +6054,7 @@ export type SitesContractMap = {
             items: Array<SitesSeoWorkActivityListOutputItems>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_WORK_UNAVAILABLE") | ("SEO_WORK_NOT_FOUND") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "SEO_WORK_UNAVAILABLE" | "SEO_WORK_NOT_FOUND" | "INVALID_CURSOR">;
     };
     "sites.seo.work.create": {
         input: {
@@ -4903,7 +6130,7 @@ export type SitesContractMap = {
                 status: ("active") | ("paused") | ("archived");
             }) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_WORK_UNAVAILABLE") | ("SEO_WORK_SCHEDULE_REQUIRES_FLOW") | ("SEO_FLOW_SCHEDULE_UNAVAILABLE") | ("SEO_FLOW_SCHEDULE_FAILED")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SEO_WORK_UNAVAILABLE" | "SEO_WORK_SCHEDULE_REQUIRES_FLOW" | "SEO_FLOW_SCHEDULE_UNAVAILABLE" | "SEO_FLOW_SCHEDULE_FAILED">;
     };
     "sites.seo.work.evidence.create": {
         input: {
@@ -4944,7 +6171,7 @@ export type SitesContractMap = {
             recordedAt: string;
             event: SitesSeoWorkActivityListOutputItems;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_WORK_UNAVAILABLE") | ("SEO_WORK_NOT_FOUND") | ("SEO_WORK_MANUAL_CONTROL") | ("SEO_WORK_CONFLICT") | ("SEO_EVIDENCE_OPERATION_INVALID") | ("SEO_EVIDENCE_INVALID")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SEO_WORK_UNAVAILABLE" | "SEO_WORK_NOT_FOUND" | "SEO_WORK_MANUAL_CONTROL" | "SEO_WORK_CONFLICT" | "SEO_EVIDENCE_OPERATION_INVALID" | "SEO_EVIDENCE_INVALID">;
     };
     "sites.seo.work.evidence.list": {
         input: {
@@ -4952,12 +6179,13 @@ export type SitesContractMap = {
             seoSiteId?: string | undefined;
             limit?: number | undefined;
             cursor?: string | undefined;
+            include?: Array<"observations"> | undefined;
         };
         output: {
             items: Array<SitesSeoWorkEvidenceListOutputItems>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_WORK_UNAVAILABLE") | ("SEO_WORK_NOT_FOUND") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "SEO_WORK_UNAVAILABLE" | "SEO_WORK_NOT_FOUND" | "INVALID_CURSOR">;
     };
     "sites.seo.work.get": {
         input: {
@@ -5016,20 +6244,53 @@ export type SitesContractMap = {
             events: Array<SitesSeoWorkActivityListOutputItems>;
             evidence: Array<SitesSeoWorkEvidenceListOutputItems>;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_WORK_UNAVAILABLE") | ("SEO_WORK_NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode | "SEO_WORK_UNAVAILABLE" | "SEO_WORK_NOT_FOUND">;
     };
     "sites.seo.work.list": {
         input: {
+            include?: Array<("scheduledGoalId") | ("lastProgressAt") | ("scope") | ("constraints")> | undefined;
             seoSiteId?: string | undefined;
             status?: ("active") | ("paused") | ("blocked") | ("completed") | ("redirected") | undefined;
             limit?: number | undefined;
             cursor?: string | undefined;
         };
         output: {
-            items: Array<SitesSeoOverviewGetOutputWork>;
+            items: Array<{
+                id: string;
+                createdByUserId: string;
+                title: string;
+                goal: string;
+                scope: ({
+                    targetDomain: (string) | (null);
+                    market: ({
+                        locationCode: number;
+                        languageCode: string;
+                    }) | (null);
+                    keywordIds: Array<string>;
+                    promptIds: Array<string>;
+                }) | (null);
+                constraints: ({
+                    maxMonthlyCostCents: number;
+                    allowedOperationIds: Array<string>;
+                    currency: "EUR";
+                }) | (null);
+                control: ("delegated") | ("manual");
+                status: ("active") | ("paused") | ("blocked") | ("completed") | ("redirected");
+                revision: number;
+                nextAction: {
+                    kind: ("research") | ("measure") | ("review") | ("unsupported");
+                    label: string;
+                    operationIds: Array<string>;
+                };
+                scheduledGoalId: (string) | (null);
+                createdAt: string;
+                updatedAt: string;
+                lastProgressAt: (string) | (null);
+                seoSiteId: string;
+            }>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_WORK_UNAVAILABLE") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "SEO_WORK_UNAVAILABLE" | "INVALID_CURSOR">;
     };
     "sites.seo.work.update": {
         input: {
@@ -5097,7 +6358,7 @@ export type SitesContractMap = {
             seoSiteId: string;
             event: SitesSeoWorkActivityListOutputItems;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SEO_WORK_UNAVAILABLE") | ("SEO_WORK_NOT_FOUND") | ("SEO_WORK_MANUAL_CONTROL") | ("SEO_WORK_CONFLICT") | ("SEO_FLOW_SCHEDULE_NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SEO_WORK_UNAVAILABLE" | "SEO_WORK_NOT_FOUND" | "SEO_WORK_MANUAL_CONTROL" | "SEO_WORK_CONFLICT" | "SEO_FLOW_SCHEDULE_NOT_FOUND">;
     };
     "sites.slots.list": {
         input: {
@@ -5114,7 +6375,7 @@ export type SitesContractMap = {
             }>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SITE_NOT_FOUND") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "SITE_NOT_FOUND" | "INVALID_CURSOR">;
     };
     "sites.update": {
         input: {
@@ -5125,11 +6386,12 @@ export type SitesContractMap = {
             rootDirectory?: (string) | (null) | undefined;
             installCommand?: (string) | (null) | undefined;
             buildCommand?: (string) | (null) | undefined;
+            imageOptimizationEnabled?: boolean | undefined;
         } & {
             confirm?: true | undefined;
         };
         output: SitesAnalyticsDisableOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SITE_NOT_FOUND") | ("SITE_ANALYTICS_SITE_NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SITE_NOT_FOUND" | "SITE_ANALYTICS_SITE_NOT_FOUND">;
     };
     "sites.variables.delete": {
         input: {
@@ -5139,7 +6401,7 @@ export type SitesContractMap = {
             confirm?: true | undefined;
         };
         output: Record<string, never>;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SITE_NOT_FOUND") | ("SITE_ENV_VAR_NOT_FOUND") | ("SITE_HOSTING_NOT_CONFIGURED") | ("SITE_HOSTING_PROVIDER_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SITE_NOT_FOUND" | "SITE_ENV_VAR_NOT_FOUND" | "SITE_HOSTING_NOT_CONFIGURED" | "SITE_HOSTING_PROVIDER_ERROR">;
     };
     "sites.variables.grants.create": {
         input: {
@@ -5166,7 +6428,7 @@ export type SitesContractMap = {
                 }) | (null);
             };
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SITE_NOT_FOUND") | ("SITE_SECRETS_NOT_CONFIGURED") | ("SITE_ENV_VAR_LIMIT_REACHED") | ("SITE_HOSTING_NOT_CONFIGURED") | ("SITE_HOSTING_PROVIDER_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SITE_NOT_FOUND" | "SITE_SECRETS_NOT_CONFIGURED" | "SITE_ENV_VAR_LIMIT_REACHED" | "SITE_HOSTING_NOT_CONFIGURED" | "SITE_HOSTING_PROVIDER_ERROR">;
     };
     "sites.variables.list": {
         input: {
@@ -5180,11 +6442,11 @@ export type SitesContractMap = {
             }>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("SITE_NOT_FOUND") | ("SITE_HOSTING_NOT_CONFIGURED") | ("SITE_HOSTING_PROVIDER_ERROR") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "SITE_NOT_FOUND" | "SITE_HOSTING_NOT_CONFIGURED" | "SITE_HOSTING_PROVIDER_ERROR" | "INVALID_CURSOR">;
     };
 };
 export type SitesOperationId = keyof SitesContractMap;
-export declare const sitesOperationIds: readonly ["sites.analytics.disable", "sites.analytics.enable", "sites.audits.create", "sites.buildVariables.delete", "sites.buildVariables.list", "sites.buildVariables.update", "sites.capabilities.get", "sites.changes.propose", "sites.create", "sites.delete", "sites.deployments.cancel", "sites.deployments.create", "sites.deployments.get", "sites.deployments.list", "sites.deployments.logs.list", "sites.deployments.publish", "sites.deployments.rollback", "sites.domains.create", "sites.domains.delete", "sites.domains.list", "sites.domains.update", "sites.domains.verify", "sites.get", "sites.list", "sites.logs.list", "sites.migrations.builds.create", "sites.migrations.builds.get", "sites.migrations.cancel", "sites.migrations.crawls.create", "sites.migrations.crawls.get", "sites.migrations.create", "sites.migrations.delete", "sites.migrations.estimate", "sites.migrations.get", "sites.migrations.handOver.run", "sites.migrations.list", "sites.migrations.ownership.verify", "sites.migrations.plans.generate", "sites.migrations.plans.get", "sites.migrations.plans.update", "sites.migrations.publish", "sites.migrations.staging.delete", "sites.migrations.start", "sites.parity.run", "sites.parity.visual.run", "sites.previews.protection.update", "sites.searchConsole.connection.status.get", "sites.searchConsole.diagnosis.get", "sites.searchConsole.indexingRequests.create", "sites.searchConsole.list", "sites.searchConsole.performance.get", "sites.searchConsole.sitemaps.create", "sites.searchConsole.sitemaps.list", "sites.searchConsole.urlInspection.get", "sites.seo.actions.create", "sites.seo.actions.execute", "sites.seo.actions.get", "sites.seo.actions.list", "sites.seo.actions.reconcile", "sites.seo.actions.update", "sites.seo.ai.answers.generate", "sites.seo.ai.answers.propose", "sites.seo.ai.answers.verify", "sites.seo.ai.improvements.create", "sites.seo.ai.improvements.get", "sites.seo.ai.keywords.volume.get", "sites.seo.ai.mentions.get", "sites.seo.ai.offsite.complete", "sites.seo.ai.offsite.propose", "sites.seo.ai.prompts.create", "sites.seo.ai.prompts.delete", "sites.seo.ai.prompts.estimate", "sites.seo.ai.prompts.list", "sites.seo.ai.prompts.run", "sites.seo.ai.prompts.runs.get", "sites.seo.ai.prompts.schedule.get", "sites.seo.ai.prompts.schedule.update", "sites.seo.ai.prompts.snapshots.list", "sites.seo.ai.prompts.suggestions.list", "sites.seo.ai.visibilityMatrix.get", "sites.seo.articles.approve", "sites.seo.articles.create", "sites.seo.articles.generate", "sites.seo.articles.generateRevision", "sites.seo.articles.get", "sites.seo.articles.list", "sites.seo.articles.update", "sites.seo.auditFindings.assign", "sites.seo.auditFindings.deferrals.create", "sites.seo.auditFindings.dismissals.create", "sites.seo.auditFindings.get", "sites.seo.auditFindings.list", "sites.seo.auditFindings.summary.get", "sites.seo.audits.create", "sites.seo.audits.get", "sites.seo.audits.list", "sites.seo.audits.run", "sites.seo.backlinks.overview.get", "sites.seo.backlinks.referringDomains.list", "sites.seo.connection.status.get", "sites.seo.content.get", "sites.seo.costHints.get", "sites.seo.crmOutcomes.import", "sites.seo.domain.overview.get", "sites.seo.domain.rankedKeywords.list", "sites.seo.indexCoverage.get", "sites.seo.indexCoverage.scheduleRechecks", "sites.seo.indexCoverage.submit", "sites.seo.indexCoverage.update", "sites.seo.indexNow.create", "sites.seo.indexNow.verify", "sites.seo.insights.generate", "sites.seo.inspections.run", "sites.seo.inventory.reconcile", "sites.seo.keywords.metrics.get", "sites.seo.keywords.search", "sites.seo.livePages.verify", "sites.seo.local.gridRuns.create", "sites.seo.local.gridRuns.estimate", "sites.seo.local.gridRuns.get", "sites.seo.local.gridRuns.list", "sites.seo.local.gridRuns.reconcile", "sites.seo.local.keywords.create", "sites.seo.local.keywords.delete", "sites.seo.local.locations.create", "sites.seo.local.locations.delete", "sites.seo.local.locations.list", "sites.seo.local.locations.update", "sites.seo.market.update", "sites.seo.opportunities.assign", "sites.seo.opportunities.create", "sites.seo.opportunities.delete", "sites.seo.opportunities.generate", "sites.seo.opportunities.generatePages", "sites.seo.opportunities.get", "sites.seo.opportunities.keyword.assign", "sites.seo.opportunities.list", "sites.seo.opportunities.update", "sites.seo.opportunityPlans.update", "sites.seo.outcomeEvents.import", "sites.seo.outcomes.create", "sites.seo.outcomes.list", "sites.seo.overview.get", "sites.seo.pages.get", "sites.seo.pages.list", "sites.seo.pages.reconcileDiagnosis", "sites.seo.pages.summary.get", "sites.seo.pages.update", "sites.seo.pageSpeed.checks.create", "sites.seo.pageSpeed.checks.estimate", "sites.seo.pageSpeed.checks.list", "sites.seo.pageSpeed.checks.update", "sites.seo.pageSpeed.results.list", "sites.seo.performance.comparisons.create", "sites.seo.performance.observations.import", "sites.seo.performance.observations.list", "sites.seo.plans.get", "sites.seo.plans.list", "sites.seo.plans.propose", "sites.seo.plans.run", "sites.seo.publications.create", "sites.seo.publications.get", "sites.seo.publications.list", "sites.seo.publications.reconcile", "sites.seo.publications.verify", "sites.seo.rankTracking.estimate", "sites.seo.rankTracking.keywords.create", "sites.seo.rankTracking.keywords.delete", "sites.seo.rankTracking.keywords.get", "sites.seo.rankTracking.keywords.import", "sites.seo.rankTracking.keywords.list", "sites.seo.rankTracking.overview.get", "sites.seo.rankTracking.run", "sites.seo.rankTracking.runs.get", "sites.seo.rankTracking.schedule.get", "sites.seo.rankTracking.schedule.update", "sites.seo.rankTracking.snapshots.list", "sites.seo.rankTracking.trend.get", "sites.seo.research.funnel.get", "sites.seo.research.history.get", "sites.seo.research.history.list", "sites.seo.research.opportunities.get", "sites.seo.serp.competitors.list", "sites.seo.serp.get", "sites.seo.shareOfVoice.get", "sites.seo.siteContext.create", "sites.seo.siteContext.get", "sites.seo.siteContext.list", "sites.seo.siteContext.readiness.get", "sites.seo.siteContext.update", "sites.seo.targets.create", "sites.seo.targets.get", "sites.seo.targets.reconcile", "sites.seo.websiteAnalysis.create", "sites.seo.websiteAnalysis.get", "sites.seo.websiteChanges.create", "sites.seo.work.activity.list", "sites.seo.work.create", "sites.seo.work.evidence.create", "sites.seo.work.evidence.list", "sites.seo.work.get", "sites.seo.work.list", "sites.seo.work.update", "sites.slots.list", "sites.update", "sites.variables.delete", "sites.variables.grants.create", "sites.variables.list"];
+export declare const sitesOperationIds: readonly ["sites.analytics.disable", "sites.analytics.enable", "sites.audits.create", "sites.buildVariables.delete", "sites.buildVariables.list", "sites.buildVariables.update", "sites.capabilities.get", "sites.changes.propose", "sites.create", "sites.delete", "sites.deployments.cancel", "sites.deployments.create", "sites.deployments.get", "sites.deployments.list", "sites.deployments.logs.list", "sites.deployments.publish", "sites.deployments.rollback", "sites.domains.create", "sites.domains.delete", "sites.domains.list", "sites.domains.update", "sites.domains.verify", "sites.get", "sites.list", "sites.logs.list", "sites.migrations.builds.create", "sites.migrations.builds.get", "sites.migrations.cancel", "sites.migrations.crawls.create", "sites.migrations.crawls.get", "sites.migrations.create", "sites.migrations.delete", "sites.migrations.estimate", "sites.migrations.get", "sites.migrations.handOver.run", "sites.migrations.list", "sites.migrations.ownership.verify", "sites.migrations.plans.generate", "sites.migrations.plans.get", "sites.migrations.plans.update", "sites.migrations.publish", "sites.migrations.staging.delete", "sites.migrations.start", "sites.parity.run", "sites.parity.visual.run", "sites.previews.protection.update", "sites.searchConsole.connection.status.get", "sites.searchConsole.diagnosis.get", "sites.searchConsole.indexingRequests.create", "sites.searchConsole.list", "sites.searchConsole.performance.get", "sites.searchConsole.sitemaps.create", "sites.searchConsole.sitemaps.list", "sites.searchConsole.urlInspection.get", "sites.seo.actions.create", "sites.seo.actions.execute", "sites.seo.actions.get", "sites.seo.actions.list", "sites.seo.actions.reconcile", "sites.seo.actions.update", "sites.seo.ai.answers.generate", "sites.seo.ai.answers.propose", "sites.seo.ai.answers.verify", "sites.seo.ai.improvements.create", "sites.seo.ai.improvements.get", "sites.seo.ai.keywords.volume.get", "sites.seo.ai.mentions.get", "sites.seo.ai.offsite.complete", "sites.seo.ai.offsite.propose", "sites.seo.ai.prompts.create", "sites.seo.ai.prompts.delete", "sites.seo.ai.prompts.estimate", "sites.seo.ai.prompts.list", "sites.seo.ai.prompts.run", "sites.seo.ai.prompts.runs.get", "sites.seo.ai.prompts.schedule.get", "sites.seo.ai.prompts.schedule.update", "sites.seo.ai.prompts.snapshots.list", "sites.seo.ai.prompts.suggestions.list", "sites.seo.ai.visibilityMatrix.get", "sites.seo.articles.approve", "sites.seo.articles.create", "sites.seo.articles.generate", "sites.seo.articles.generateRevision", "sites.seo.articles.get", "sites.seo.articles.list", "sites.seo.articles.update", "sites.seo.auditFindings.assign", "sites.seo.auditFindings.deferrals.create", "sites.seo.auditFindings.dismissals.create", "sites.seo.auditFindings.get", "sites.seo.auditFindings.list", "sites.seo.auditFindings.summary.get", "sites.seo.audits.create", "sites.seo.audits.get", "sites.seo.audits.list", "sites.seo.audits.run", "sites.seo.backlinks.actionPlan.get", "sites.seo.backlinks.broken.proposeRedirect", "sites.seo.backlinks.disavow.export", "sites.seo.backlinks.health.get", "sites.seo.backlinks.inboundLinks.list", "sites.seo.backlinks.link.markReviewed", "sites.seo.backlinks.linkOpportunities.list", "sites.seo.backlinks.links.list", "sites.seo.backlinks.opportunities.dismiss", "sites.seo.backlinks.opportunities.list", "sites.seo.backlinks.opportunities.markClaimed", "sites.seo.backlinks.opportunities.pause", "sites.seo.backlinks.opportunities.refresh", "sites.seo.backlinks.opportunities.snooze", "sites.seo.backlinks.outreach.approveAndSend", "sites.seo.backlinks.outreach.campaigns.approveAndLaunch", "sites.seo.backlinks.outreach.campaigns.cancel", "sites.seo.backlinks.outreach.campaigns.list", "sites.seo.backlinks.outreach.campaigns.pause", "sites.seo.backlinks.outreach.campaigns.resume", "sites.seo.backlinks.outreach.campaignSummaries.list", "sites.seo.backlinks.outreach.cancel", "sites.seo.backlinks.outreach.drafts.create", "sites.seo.backlinks.outreach.drafts.update", "sites.seo.backlinks.outreach.items.list", "sites.seo.backlinks.outreach.list", "sites.seo.backlinks.outreach.pause", "sites.seo.backlinks.outreach.prepare", "sites.seo.backlinks.outreach.readiness.get", "sites.seo.backlinks.outreach.updateDraft", "sites.seo.backlinks.overview.get", "sites.seo.backlinks.placement.verify", "sites.seo.backlinks.referringDomains.list", "sites.seo.backlinks.refresh", "sites.seo.checkRuns.create", "sites.seo.checkRuns.get", "sites.seo.checkRuns.list", "sites.seo.checkRunSummaries.list", "sites.seo.connection.status.get", "sites.seo.content.get", "sites.seo.costHints.get", "sites.seo.crmOutcomes.import", "sites.seo.diagnostics.get", "sites.seo.domain.overview.get", "sites.seo.domain.rankedKeywords.list", "sites.seo.indexCoverage.get", "sites.seo.indexCoverage.scheduleRechecks", "sites.seo.indexCoverage.submit", "sites.seo.indexCoverage.update", "sites.seo.indexNow.create", "sites.seo.indexNow.verify", "sites.seo.insights.generate", "sites.seo.inspections.run", "sites.seo.inventory.reconcile", "sites.seo.keywords.metrics.get", "sites.seo.keywords.search", "sites.seo.livePages.verify", "sites.seo.local.gridRuns.create", "sites.seo.local.gridRuns.estimate", "sites.seo.local.gridRuns.get", "sites.seo.local.gridRuns.list", "sites.seo.local.gridRuns.reconcile", "sites.seo.local.keywords.create", "sites.seo.local.keywords.delete", "sites.seo.local.locations.create", "sites.seo.local.locations.delete", "sites.seo.local.locations.list", "sites.seo.local.locations.update", "sites.seo.market.update", "sites.seo.opportunities.assign", "sites.seo.opportunities.create", "sites.seo.opportunities.delete", "sites.seo.opportunities.generate", "sites.seo.opportunities.generatePages", "sites.seo.opportunities.get", "sites.seo.opportunities.keyword.assign", "sites.seo.opportunities.list", "sites.seo.opportunities.update", "sites.seo.opportunityPlans.update", "sites.seo.outcomeEvents.import", "sites.seo.outcomes.create", "sites.seo.outcomes.list", "sites.seo.overview.get", "sites.seo.pages.get", "sites.seo.pages.list", "sites.seo.pages.reconcileDiagnosis", "sites.seo.pages.summary.get", "sites.seo.pages.update", "sites.seo.pageSpeed.checks.create", "sites.seo.pageSpeed.checks.estimate", "sites.seo.pageSpeed.checks.list", "sites.seo.pageSpeed.checks.update", "sites.seo.pageSpeed.results.list", "sites.seo.performance.comparisons.create", "sites.seo.performance.observations.import", "sites.seo.performance.observations.list", "sites.seo.plans.get", "sites.seo.plans.list", "sites.seo.plans.propose", "sites.seo.plans.run", "sites.seo.publications.create", "sites.seo.publications.get", "sites.seo.publications.list", "sites.seo.publications.reconcile", "sites.seo.publications.verify", "sites.seo.rankTracking.estimate", "sites.seo.rankTracking.keywords.create", "sites.seo.rankTracking.keywords.delete", "sites.seo.rankTracking.keywords.get", "sites.seo.rankTracking.keywords.import", "sites.seo.rankTracking.keywords.list", "sites.seo.rankTracking.overview.get", "sites.seo.rankTracking.run", "sites.seo.rankTracking.runs.get", "sites.seo.rankTracking.schedule.get", "sites.seo.rankTracking.schedule.update", "sites.seo.rankTracking.snapshots.list", "sites.seo.rankTracking.trend.get", "sites.seo.research.funnel.get", "sites.seo.research.history.get", "sites.seo.research.history.list", "sites.seo.research.opportunities.get", "sites.seo.serp.competitors.list", "sites.seo.serp.get", "sites.seo.shareOfVoice.get", "sites.seo.siteContext.create", "sites.seo.siteContext.get", "sites.seo.siteContext.list", "sites.seo.siteContext.readiness.get", "sites.seo.siteContext.update", "sites.seo.targets.create", "sites.seo.targets.get", "sites.seo.targets.reconcile", "sites.seo.websiteAnalysis.create", "sites.seo.websiteAnalysis.get", "sites.seo.websiteChanges.create", "sites.seo.work.activity.list", "sites.seo.work.create", "sites.seo.work.evidence.create", "sites.seo.work.evidence.list", "sites.seo.work.get", "sites.seo.work.list", "sites.seo.work.update", "sites.slots.list", "sites.update", "sites.variables.delete", "sites.variables.grants.create", "sites.variables.list"];
 export declare const sitesOperationMetadata: Readonly<Record<SitesOperationId, PublicApiOperationMetadata>>;
 /** `client.sites` and `createSitesClient()`: methods named without the `sites` prefix. */
 export interface SitesModuleClient {
@@ -5206,9 +6468,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_NOT_FOUND`: The site does not exist in this account. Recovery: `sites.list`.
      * - `SITE_HOSTING_NOT_CONFIGURED`: The Cloudflare site hosting variables are missing on this API.
      *   Recovery: `sites.list`.
@@ -5245,9 +6504,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_NOT_FOUND`: The site does not exist in this account. Recovery: `sites.list`.
      * - `SITE_ANALYTICS_NOT_CONFIGURED`: Website analytics is not wired on this API; an operator must
      *   configure it. Recovery: `sites.get`.
@@ -5289,9 +6545,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `WEBSITE_AUDIT_INPUT_INVALID`: Neither sitemapUrl nor at least one URL in urls was provided.
      *   Recovery: `sites.audits.create`.
      * - `WEBSITE_AUDIT_SITEMAP_UNREACHABLE`: The provided sitemapUrl could not be fetched or was
@@ -5351,9 +6604,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_NOT_FOUND`: The site does not exist in this account. Recovery: `sites.list`.
      * - `SITE_BUILD_VARIABLE_NOT_FOUND`: The site has no public build variable with this name. Recovery:
      *   `sites.buildVariables.list`.
@@ -5411,9 +6661,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_NOT_FOUND`: The site does not exist in this account. Recovery: `sites.list`.
      * - `SITE_BUILD_VARIABLE_NAME_NOT_PUBLIC`: The name does not start with VITE_ or PUBLIC_; it may be
      *   a secret. Recovery: `sites.variables.grants.create`.
@@ -5484,9 +6731,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_NOT_FOUND`: The site does not exist in this account. Recovery: `sites.list`.
      * - `SITE_CHANGE_PREVIEW_UNAVAILABLE`: The repository policy would not end the change as a pull
      *   request preview: pull requests are never opened, or changes push to the production branch.
@@ -5580,9 +6824,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `REPOSITORY_CONNECTION_NOT_FOUND`: The repository connection does not exist or is disconnected.
      *   Recovery: `repositories.list`.
      * - `SITE_REPOSITORY_PURPOSE_MISMATCH`: The repository connection does not have purpose website.
@@ -5590,7 +6831,7 @@ export interface SitesModuleClient {
      * - `SITE_ALREADY_EXISTS`: The connection already has a site (recovery reads it), or the slug is
      *   taken. Recovery: `sites.get`.
      * - `SITE_LIMIT_REACHED`: The account hosts as many sites as its plan includes plus its extra sites
-     *   (context.limit, context.current): buy an extra site (EUR 10 net/month) or choose a larger plan.
+     *   (context.limit, context.current): buy an extra site (EUR 15 net/month) or choose a larger plan.
      *   Recovery: `billing.entitlements.get`.
      *
      * @example Import site
@@ -5634,9 +6875,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_NOT_FOUND`: The site does not exist in this account. Recovery: `sites.list`.
      * - `SITE_DEPLOYMENT_IN_PROGRESS`: A deployment is queued, building or uploading. Wait until it is
      *   ready or failed, then delete the site. Recovery: `sites.deployments.list`.
@@ -5674,9 +6912,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_NOT_FOUND`: The site does not exist in this account. Recovery: `sites.list`.
      * - `SITE_DEPLOYMENT_NOT_FOUND`: The deployment does not belong to this site. Recovery:
      *   `sites.deployments.list`.
@@ -5721,9 +6956,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_NOT_FOUND`: The site does not exist in this account. Recovery: `sites.list`.
      *
      * @example Preview deployment
@@ -5876,9 +7108,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_NOT_FOUND`: The site does not exist in this account. Recovery: `sites.list`.
      * - `SITE_DEPLOYMENT_NOT_FOUND`: The deployment does not belong to this site. Recovery:
      *   `sites.deployments.list`.
@@ -5920,9 +7149,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_NOT_FOUND`: The site does not exist in this account. Recovery: `sites.list`.
      * - `SITE_DEPLOYMENT_NOT_FOUND`: The deployment does not belong to this site. Recovery:
      *   `sites.deployments.list`.
@@ -5965,8 +7191,6 @@ export interface SitesModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_NOT_FOUND`: The site does not exist in this account. Recovery: `sites.list`.
      * - `SITE_DOMAIN_INVALID`: The hostname is not a valid domain name. Recovery:
      *   `sites.domains.create`.
@@ -5986,7 +7210,7 @@ export interface SitesModuleClient {
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
      *   Reason SITE_DOMAIN_DNS_RECORDS_EXIST: A, AAAA or CNAME records on the hostname or its root/www
      *   counterpart point elsewhere (details.records); repeat with replaceDnsRecords: true after the
-     *   person confirmed. Recovery: `sites.domains.create`.
+     *   person confirmed.
      * - `SITE_HOSTING_NOT_CONFIGURED`: The Cloudflare site hosting variables are missing on this API.
      *   Recovery: `sites.list`.
      * - `SITE_HOSTING_PROVIDER_ERROR`: Cloudflare rejected or did not answer the request; retry the
@@ -6028,9 +7252,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_NOT_FOUND`: The site does not exist in this account. Recovery: `sites.list`.
      * - `SITE_DOMAIN_NOT_FOUND`: The domain does not belong to this site. Recovery:
      *   `sites.domains.list`.
@@ -6097,9 +7318,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_NOT_FOUND`: The site does not exist in this account. Recovery: `sites.list`.
      * - `SITE_DOMAIN_NOT_FOUND`: The domain does not belong to this site. Recovery:
      *   `sites.domains.list`.
@@ -6140,9 +7358,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_NOT_FOUND`: The site does not exist in this account. Recovery: `sites.list`.
      * - `SITE_DOMAIN_NOT_FOUND`: The domain does not belong to this site. Recovery:
      *   `sites.domains.list`.
@@ -6282,9 +7497,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_MIGRATION_NOT_FOUND`: No website migration with this id exists in the account (it was
      *   deleted, or expired unverified). Recovery: `sites.migrations.list`.
      * - `SITE_MIGRATION_OWNERSHIP_UNVERIFIED`: Ownership of the source website is not verified yet;
@@ -6369,8 +7581,6 @@ export interface SitesModuleClient {
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_MIGRATION_NOT_FOUND`: No website migration with this id exists in the account (it was
      *   deleted, or expired unverified). Recovery: `sites.migrations.list`.
      * - `SITE_MIGRATION_WORKFLOW_NOT_CONFIGURED`: This runtime has no migration worker (Temporal) wired;
@@ -6403,8 +7613,6 @@ export interface SitesModuleClient {
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_MIGRATION_NOT_FOUND`: No website migration with this id exists in the account (it was
      *   deleted, or expired unverified). Recovery: `sites.migrations.list`.
      * - `SITE_MIGRATION_OWNERSHIP_UNVERIFIED`: Ownership of the source website is not verified yet;
@@ -6483,9 +7691,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_MIGRATION_URL_INVALID`: sourceUrl or referenceUrl (context.field) is not a website address
      *   (a domain such as example.com, or an http(s):// URL) without credentials; bare domains and
      *   http:// are read as https://. Recovery: `sites.migrations.create`.
@@ -6542,9 +7747,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_MIGRATION_NOT_FOUND`: No website migration with this id exists in the account (it was
      *   deleted, or expired unverified). Recovery: `sites.migrations.list`.
      * - `SITE_MIGRATION_RESOURCES_UNAVAILABLE`: The staging repository, preview or crawl artefacts could
@@ -6658,9 +7860,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_MIGRATION_NOT_FOUND`: No website migration with this id exists in the account (it was
      *   deleted, or expired unverified). Recovery: `sites.migrations.list`.
      * - `SITE_MIGRATION_OWNERSHIP_UNVERIFIED`: Ownership of the source website is not verified yet;
@@ -6712,8 +7911,9 @@ export interface SitesModuleClient {
     /**
      * List sites migrations.
      *
-     * Returns the migrations, newest first. The unverified preview cap and how much of it is used:
-     * sites.capabilities.get.
+     * Returns the migrations, newest first. Include ownership.challenges for verification instructions
+     * and latestBuilds.preview or latestBuilds.full for build details. The unverified preview cap and
+     * how much of it is used: sites.capabilities.get. Read one with sites.migrations.get.
      *
      * Operation `sites.migrations.list` (query, beta, contract v1).
      * Cursor-paginated: `iterate("sites.migrations.list", input)` walks every page.
@@ -6744,8 +7944,6 @@ export interface SitesModuleClient {
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_MIGRATION_NOT_FOUND`: No website migration with this id exists in the account (it was
      *   deleted, or expired unverified). Recovery: `sites.migrations.list`.
      * - `SITE_MIGRATION_OWNERSHIP_NOT_FOUND`: No checked proof matched (context.checks). The message
@@ -6782,8 +7980,6 @@ export interface SitesModuleClient {
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_MIGRATION_NOT_FOUND`: No website migration with this id exists in the account (it was
      *   deleted, or expired unverified). Recovery: `sites.migrations.list`.
      * - `SITE_MIGRATION_CRAWL_NOT_FOUND`: No crawl with this id exists for the migration (it was deleted
@@ -6854,8 +8050,6 @@ export interface SitesModuleClient {
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_MIGRATION_NOT_FOUND`: No website migration with this id exists in the account (it was
      *   deleted, or expired unverified). Recovery: `sites.migrations.list`.
      * - `SITE_MIGRATION_PLAN_NOT_FOUND`: No plan exists for the migration and scope yet. Recovery:
@@ -6924,8 +8118,6 @@ export interface SitesModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_MIGRATION_NOT_FOUND`: No website migration with this id exists in the account (it was
      *   deleted, or expired unverified). Recovery: `sites.migrations.list`.
      * - `SITE_MIGRATION_OWNERSHIP_UNVERIFIED`: Ownership of the source website is not verified yet;
@@ -6972,7 +8164,7 @@ export interface SitesModuleClient {
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
      *   Reason SITE_DOMAIN_DNS_RECORDS_EXIST: address records on the source host point elsewhere; repeat
-     *   with replaceDnsRecords: true after the person confirmed. Recovery: `sites.migrations.publish`.
+     *   with replaceDnsRecords: true after the person confirmed.
      * - `SITE_HOSTING_NOT_CONFIGURED`: The Cloudflare site hosting variables are missing on this API.
      *   Recovery: `sites.list`.
      * - `SITE_HOSTING_PROVIDER_ERROR`: Cloudflare rejected or did not answer the request; retry the
@@ -7008,9 +8200,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_MIGRATION_NOT_FOUND`: No website migration with this id exists in the account (it was
      *   deleted, or expired unverified). Recovery: `sites.migrations.list`.
      * - `SITE_MIGRATION_CUSTOMER_REPOSITORY_REQUIRED`: Staging is kept until the customer site exists:
@@ -7055,9 +8244,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_MIGRATION_NOT_FOUND`: No website migration with this id exists in the account (it was
      *   deleted, or expired unverified). Recovery: `sites.migrations.list`.
      * - `SITE_MIGRATION_OWNERSHIP_UNVERIFIED`: Ownership of the source website is not verified yet;
@@ -7110,8 +8296,6 @@ export interface SitesModuleClient {
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_NOT_FOUND`: The site does not exist in this account. Recovery: `sites.list`.
      * - `SITE_PARITY_CANDIDATE_NOT_PREVIEW`: The candidate origin is not the preview URL of a deployment
      *   of the given site. Recovery: `sites.deployments.list`.
@@ -7154,8 +8338,6 @@ export interface SitesModuleClient {
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_NOT_FOUND`: The site does not exist in this account. Recovery: `sites.list`.
      * - `SITE_PARITY_CANDIDATE_NOT_PREVIEW`: The candidate origin is not the preview URL of a deployment
      *   of the given site. Recovery: `sites.deployments.list`.
@@ -7218,9 +8400,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_NOT_FOUND`: The site does not exist in this account. Recovery: `sites.list`.
      * - `SITE_PREVIEW_PASSWORD_REQUIRED`: Mode password was chosen without a password and the site has
      *   none yet. Recovery: `sites.previews.protection.update`.
@@ -7310,8 +8489,6 @@ export interface SitesModuleClient {
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEARCH_CONSOLE_INDEXING_API_DISABLED`: Google Indexing API submissions are disabled; submit or
      *   inspect sitemaps instead. Recovery: `sites.searchConsole.sitemaps.list`.
      *
@@ -7370,7 +8547,7 @@ export interface SitesModuleClient {
      * cannot be combined with a query filter). searchType selects web, image, video, news, discover,
      * or google_news. Returns up to limit rows unpaginated plus a reusable artifact reference.
      *
-     * Operation `sites.searchConsole.performance.get` (query, beta, contract v3).
+     * Operation `sites.searchConsole.performance.get` (query, beta, contract v4).
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
      * - `SEARCH_CONSOLE_CONNECTION_REQUIRED`: Google Search Console is not connected for this account.
@@ -7425,9 +8602,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEARCH_CONSOLE_CONNECTION_REQUIRED`: Google Search Console is not connected for this account.
      *   Recovery: `sites.searchConsole.connection.status.get`.
      * - `SEARCH_CONSOLE_REAUTHENTICATION_REQUIRED`: The Google Search Console OAuth connection expired
@@ -7545,9 +8719,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_ACTION_IDEMPOTENCY_CONFLICT`: The idempotency key was used with different action input.
      *   Recovery: `operations.discovery.get`.
      * - `SEO_ACTION_OPERATION_INVALID`: The operation allowlist contains an unknown or disallowed
@@ -7589,9 +8760,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_ACTION_NOT_FOUND`: The action id does not exist in the current tenant. Recovery:
      *   `operations.discovery.get`.
      * - `SEO_ACTION_REVIEW_REQUIRED`: The current action revision requires approval before execution.
@@ -7685,10 +8853,16 @@ export interface SitesModuleClient {
     /**
      * List sites SEO actions.
      *
-     * Manage a fenced SEO action from planning through trusted evidence. Price rule: cached reads cost
-     * zero; provider calls stay within the declared boundary and record billed cost.
+     * List SEO actions with title, kind, priority, planning, execution and review status, revision and
+     * cost amounts in EUR cents. Name the fields a row needs in include: description, capabilities,
+     * verification, allowedOperationIds, targetDate, fenceToken, budgetReservationId, createdByUserId,
+     * lastProgressAt, createdAt, seoSiteId, workId, updatedAt, control, currency, publicationStatus
+     * and measurementStatus (null or [] when not included), and aiEvaluation, handoff, improvement,
+     * lastError, links, offsiteHandoff, preview and spec (omitted when not included). Read one action
+     * in full with sites.seo.actions.get. Price rule: cached reads cost zero; provider calls stay
+     * within the declared boundary and record billed cost.
      *
-     * Operation `sites.seo.actions.list` (query, beta, contract v2).
+     * Operation `sites.seo.actions.list` (query, beta, contract v3).
      * Cursor-paginated: `iterate("sites.seo.actions.list", input)` walks every page.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
@@ -7727,9 +8901,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_RECONCILE_UNAVAILABLE`: Repository reconciliation is not configured. Recovery:
      *   `operations.discovery.get`.
      * - `SEO_ACTION_NOT_FOUND`: The action does not exist in the tenant. Recovery:
@@ -7770,9 +8941,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_ACTION_IDEMPOTENCY_CONFLICT`: The idempotency key was used with different action input.
      *   Recovery: `operations.discovery.get`.
      * - `SEO_ACTION_OPERATION_INVALID`: The operation allowlist contains an unknown or disallowed
@@ -7816,9 +8984,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_AI_PROMPT_NOT_FOUND`: The tracked question does not exist or is no longer tracked.
      *   Recovery: `sites.seo.ai.prompts.list`.
      * - `SEO_SITE_CONTEXT_REQUIRED`: No website profile is saved for the account. Recovery:
@@ -7857,9 +9022,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_AI_PROMPT_NOT_FOUND`: The tracked question does not exist or is no longer tracked.
      *   Recovery: `sites.seo.ai.prompts.list`.
      * - `SEO_SITE_CONTEXT_REQUIRED`: No website profile with a domain is saved for the account.
@@ -7901,9 +9063,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_ACTION_NOT_FOUND`: The action does not exist in the current tenant. Recovery:
      *   `operations.discovery.get`.
      * - `SEO_AI_ANSWER_HANDOFF_MISSING`: The action has no generated answer waiting to be added to the
@@ -7941,9 +9100,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Improve a tracked question
      * ```ts
@@ -8065,9 +9221,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_ACTION_NOT_FOUND`: The action does not exist in the current tenant. Recovery:
      *   `operations.discovery.get`.
      * - `SEO_AI_OFFSITE_HANDOFF_MISSING`: The action is not an off-site to-do, or it is not prepared
@@ -8106,9 +9259,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_AI_PROMPT_NOT_FOUND`: The tracked question does not exist or is no longer tracked.
      *   Recovery: `sites.seo.ai.prompts.list`.
      * - `SEO_SITE_CONTEXT_REQUIRED`: No website profile with a domain is saved for the account.
@@ -8138,7 +9288,7 @@ export interface SitesModuleClient {
      * Track a prompt for AI visibility. Price rule: cached reads cost zero; provider calls stay within
      * the declared boundary and record billed cost.
      *
-     * Operation `sites.seo.ai.prompts.create` (mutation, beta, contract v7).
+     * Operation `sites.seo.ai.prompts.create` (mutation, beta, contract v8).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -8148,9 +9298,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_AI_UNAVAILABLE`: AI prompt storage is not configured. Recovery: `operations.discovery.get`.
      *
      * @example Typical request
@@ -8158,7 +9305,7 @@ export interface SitesModuleClient {
      * await moreflow.sites.seoAiPromptsCreate({
      *   prompt: "best seo tools",
      *   models: [
-     *     "chat_gpt:gpt-5.6-luna"
+     *     "chat_gpt"
      *   ],
      *   webSearch: true
      * });
@@ -8173,7 +9320,7 @@ export interface SitesModuleClient {
      * Remove a prompt while preserving its history. Price rule: cached reads cost zero; provider calls
      * stay within the declared boundary and record billed cost.
      *
-     * Operation `sites.seo.ai.prompts.delete` (mutation, beta, contract v6).
+     * Operation `sites.seo.ai.prompts.delete` (mutation, beta, contract v7).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -8183,9 +9330,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_AI_UNAVAILABLE`: AI prompt storage is not configured. Recovery: `operations.discovery.get`.
      *
      * @example Typical request
@@ -8222,10 +9366,11 @@ export interface SitesModuleClient {
     /**
      * List sites SEO AI prompts.
      *
-     * List tracked AI visibility prompts. Price rule: cached reads cost zero; provider calls stay
-     * within the declared boundary and record billed cost.
+     * List tracked AI visibility prompts with a promptPreview (first 280 characters); include prompt
+     * for the full text. Price rule: cached reads cost zero; provider calls stay within the declared
+     * boundary and record billed cost.
      *
-     * Operation `sites.seo.ai.prompts.list` (query, beta, contract v5).
+     * Operation `sites.seo.ai.prompts.list` (query, beta, contract v7).
      * Cursor-paginated: `iterate("sites.seo.ai.prompts.list", input)` walks every page.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
@@ -8235,7 +9380,14 @@ export interface SitesModuleClient {
      *
      * @example Typical request
      * ```ts
-     * await moreflow.sites.seoAiPromptsList({});
+     * await moreflow.sites.seoAiPromptsList({
+     *   include: [
+     *     "prompt",
+     *     "models",
+     *     "intent",
+     *     "linkedKeyword"
+     *   ]
+     * });
      * ```
      *
      * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
@@ -8247,7 +9399,7 @@ export interface SitesModuleClient {
      * Run tracked AI prompts under a caller ceiling. Price rule: cached reads cost zero; provider
      * calls stay within the declared boundary and record billed cost.
      *
-     * Operation `sites.seo.ai.prompts.run` (mutation, beta, contract v6).
+     * Operation `sites.seo.ai.prompts.run` (mutation, beta, contract v8).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -8257,9 +9409,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_MARKET_MISSING`: No saved market and no complete market override exists. Recovery:
      *   `sites.seo.market.update`.
      * - `SEO_MARKET_LANGUAGE_UNSUPPORTED`: The requested location and language pair is unsupported.
@@ -8349,9 +9498,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_AI_UNAVAILABLE`: AI prompt storage is not configured. Recovery: `operations.discovery.get`.
      * - `SEO_AI_OVER_CEILING`: The AI schedule estimate exceeds its monthly ceiling. Recovery:
      *   `sites.seo.ai.prompts.estimate`.
@@ -8372,7 +9518,7 @@ export interface SitesModuleClient {
      * List AI prompt visibility snapshots. Price rule: cached reads cost zero; provider calls stay
      * within the declared boundary and record billed cost.
      *
-     * Operation `sites.seo.ai.prompts.snapshots.list` (query, beta, contract v4).
+     * Operation `sites.seo.ai.prompts.snapshots.list` (query, beta, contract v5).
      * Cursor-paginated: `iterate("sites.seo.ai.prompts.snapshots.list", input)` walks every page.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
@@ -8394,12 +9540,12 @@ export interface SitesModuleClient {
      * Suggest buyer-decision AI questions to track (shortlist, comparison, pricing, use case,
      * objection) from the site services, audience, competitors, tracked keywords and recurring CRM
      * customer questions. At most 12 in total (paged with limit and cursor), balanced across the
-     * intents, each in the market language (item.language); questions already tracked are left out,
-     * and no question names the business brand or domain. Track one with sites.seo.ai.prompts.create,
-     * passing its intent and linkedKeyword. No provider call. Price rule: cached reads cost zero;
-     * provider calls stay within the declared boundary and record billed cost.
+     * intents, each in the market language (item.language) and at most 240 characters; questions
+     * already tracked are left out, and no question names the business brand or domain. Track one with
+     * sites.seo.ai.prompts.create, passing its intent and linkedKeyword. No provider call. Price rule:
+     * cached reads cost zero; provider calls stay within the declared boundary and record billed cost.
      *
-     * Operation `sites.seo.ai.prompts.suggestions.list` (query, beta, contract v4).
+     * Operation `sites.seo.ai.prompts.suggestions.list` (query, beta, contract v5).
      * Cursor-paginated: `iterate("sites.seo.ai.prompts.suggestions.list", input)` walks every page.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
@@ -8450,9 +9596,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_ARTICLE_REVISION_NOT_FOUND`: The requested article revision was not found. Recovery:
      *   `sites.seo.articles.get`.
      * - `SEO_ARTICLE_STALE_REVISION`: The current article revision does not match the expected revision.
@@ -8476,7 +9619,7 @@ export interface SitesModuleClient {
      * submitted content. Price rule: cached reads cost zero; provider calls stay within the declared
      * boundary and record billed cost.
      *
-     * Operation `sites.seo.articles.create` (mutation, beta, contract v3).
+     * Operation `sites.seo.articles.create` (mutation, beta, contract v4).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -8486,9 +9629,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_ARTICLE_CREATE_FAILED`: The SEO article could not be created. Recovery:
      *   `operations.discovery.get`.
      * - `SEO_ARTICLE_IDEMPOTENCY_CONFLICT`: The article or revision idempotency key was already used for
@@ -8538,7 +9678,7 @@ export interface SitesModuleClient {
      * immutable revision. Retries replay the stored revision before invoking AI again. Price rule:
      * cached reads cost zero; provider calls stay within the declared boundary and record billed cost.
      *
-     * Operation `sites.seo.articles.generate` (mutation, beta, contract v3).
+     * Operation `sites.seo.articles.generate` (mutation, beta, contract v4).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -8548,9 +9688,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_ARTICLE_CREATE_FAILED`: The SEO article could not be created. Recovery:
      *   `operations.discovery.get`.
      * - `SEO_ARTICLE_GENERATION_FAILED`: The SEO article could not be generated. Recovery:
@@ -8605,9 +9742,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_ARTICLE_IDEMPOTENCY_CONFLICT`: The article or revision idempotency key was already used for
      *   different data. Recovery: `operations.discovery.get`.
      * - `SEO_ARTICLE_KEYWORD_GROUNDING`: The submitted or generated content is not grounded in the
@@ -8661,10 +9795,12 @@ export interface SitesModuleClient {
     /**
      * List sites SEO articles.
      *
-     * List tenant-scoped SEO articles and their review status. Price rule: cached reads cost zero;
-     * provider calls stay within the declared boundary and record billed cost.
+     * List tenant-scoped SEO articles with their brief keywords, intent and review status. Include
+     * brief.businessContext, brief.sourceEvidence or brief.unsupportedFacts for those brief details,
+     * and workId or opportunityId for the links. Price rule: cached reads cost zero; provider calls
+     * stay within the declared boundary and record billed cost.
      *
-     * Operation `sites.seo.articles.list` (query, beta, contract v2).
+     * Operation `sites.seo.articles.list` (query, beta, contract v3).
      * Cursor-paginated: `iterate("sites.seo.articles.list", input)` walks every page.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
@@ -8685,7 +9821,7 @@ export interface SitesModuleClient {
      * Append a human edit only against the exact current revision. Price rule: cached reads cost zero;
      * provider calls stay within the declared boundary and record billed cost.
      *
-     * Operation `sites.seo.articles.update` (mutation, beta, contract v3).
+     * Operation `sites.seo.articles.update` (mutation, beta, contract v4).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -8695,9 +9831,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_ARTICLE_IDEMPOTENCY_CONFLICT`: The article or revision idempotency key was already used for
      *   different data. Recovery: `operations.discovery.get`.
      * - `SEO_ARTICLE_KEYWORD_GROUNDING`: The submitted or generated content is not grounded in the
@@ -8744,9 +9877,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_AUDIT_FINDING_ALREADY_LINKED`: Audit finding already linked. Recovery:
      *   `operations.discovery.get`.
      * - `SEO_AUDIT_FINDING_CONFLICT`: Audit finding conflict. Recovery: `sites.seo.auditFindings.get`.
@@ -8784,9 +9914,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_AUDIT_FINDING_CONFLICT`: The audit finding revision is stale. Recovery:
      *   `sites.seo.auditFindings.get`.
      * - `SEO_AUDIT_FINDING_NOT_FOUND`: The audit finding was not found. Recovery:
@@ -8819,9 +9946,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_AUDIT_FINDING_CONFLICT`: The audit finding revision is stale. Recovery:
      *   `sites.seo.auditFindings.get`.
      * - `SEO_AUDIT_FINDING_NOT_FOUND`: The audit finding was not found. Recovery:
@@ -8864,8 +9988,9 @@ export interface SitesModuleClient {
     /**
      * List sites SEO audit findings.
      *
-     * Run and manage bounded, evidence-backed SEO audit findings. Price rule: cached reads cost zero;
-     * provider calls stay within the declared boundary and record billed cost.
+     * List SEO audit findings. Use include for observations, evidence or decisionNote. Read one with
+     * sites.seo.auditFindings.get. Price rule: cached reads cost zero; provider calls stay within the
+     * declared boundary and record billed cost.
      *
      * Operation `sites.seo.auditFindings.list` (query, beta, contract v2).
      * Cursor-paginated: `iterate("sites.seo.auditFindings.list", input)` walks every page.
@@ -8918,9 +10043,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_AUDIT_IDEMPOTENCY_CONFLICT`: The idempotency key belongs to a recheck, or to another
      *   website. Recovery: `operations.discovery.get`.
      * - `SEO_AUDIT_NOT_FOUND`: The source audit report was not found. Recovery: `sites.seo.audits.list`.
@@ -9003,9 +10125,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_AUDIT_IDEMPOTENCY_CONFLICT`: The idempotency key belongs to a recheck. Recovery:
      *   `operations.discovery.get`.
      * - `SEO_AUDIT_NOT_FOUND`: The source audit report was not found. Recovery: `sites.seo.audits.list`.
@@ -9026,6 +10145,798 @@ export interface SitesModuleClient {
      * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
      */
     seoAuditsRun(input: SitesContractMap["sites.seo.audits.run"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.audits.run"]['output']>;
+    /**
+     * Get sites SEO backlinks action plan.
+     *
+     * Read ranked backlink decisions, discovery prerequisites, risk assessment and tab counts. Checks
+     * sender availability only for prepared cold pitches. Does not send messages or refresh research.
+     *
+     * Operation `sites.seo.backlinks.actionPlan.get` (query, beta, contract v1).
+     *
+     * @example Backlink action plan before the first scan
+     * ```ts
+     * await moreflow.sites.seoBacklinksActionPlanGet({
+     *   seoSiteId: "12345678-1234-4234-8234-123456789abd"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoBacklinksActionPlanGet(input?: SitesContractMap["sites.seo.backlinks.actionPlan.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.backlinks.actionPlan.get"]['output']>;
+    /**
+     * Propose sites SEO backlinks broken redirect.
+     *
+     * Propose a reviewed 301 redirect for a broken inbound link. Price rule: cached reads cost zero;
+     * provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.backlinks.broken.proposeRedirect` (mutation, beta, contract v1).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *
+     * @example Request review of a broken backlink redirect
+     * ```ts
+     * await moreflow.sites.seoBacklinksBrokenProposeRedirect({
+     *   seoSiteId: "12345678-1234-4234-8234-123456789abd",
+     *   linkId: "12345678-1234-4234-8234-123456789abe"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoBacklinksBrokenProposeRedirect(input: SitesContractMap["sites.seo.backlinks.broken.proposeRedirect"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.backlinks.broken.proposeRedirect"]['output']>;
+    /**
+     * Export sites SEO backlinks disavow.
+     *
+     * Download selected disavow rules without submitting them to Google. Price rule: cached reads cost
+     * zero; provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.backlinks.disavow.export` (query, beta, contract v1).
+     *
+     * @example Preview an empty disavow file
+     * ```ts
+     * await moreflow.sites.seoBacklinksDisavowExport({
+     *   seoSiteId: "12345678-1234-4234-8234-123456789abd"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoBacklinksDisavowExport(input?: SitesContractMap["sites.seo.backlinks.disavow.export"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.backlinks.disavow.export"]['output']>;
+    /**
+     * Get sites SEO backlinks health.
+     *
+     * Diagnose observed backlink health and trust gaps. Price rule: cached reads cost zero; provider
+     * calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.backlinks.health.get` (query, beta, contract v1).
+     *
+     * @example Check an unrefreshed website
+     * ```ts
+     * await moreflow.sites.seoBacklinksHealthGet({
+     *   seoSiteId: "12345678-1234-4234-8234-123456789abd"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoBacklinksHealthGet(input?: SitesContractMap["sites.seo.backlinks.health.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.backlinks.health.get"]['output']>;
+    /**
+     * List sites SEO backlinks inbound links.
+     *
+     * List observed inbound links with risk and redirect evidence. Price rule: cached reads cost zero;
+     * provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.backlinks.inboundLinks.list` (query, beta, contract v1).
+     * Cursor-paginated: `iterate("sites.seo.backlinks.inboundLinks.list", input)` walks every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `INVALID_CURSOR`: The cursor is malformed, expired, or was issued for a different query.
+     *   Recovery: `sites.seo.backlinks.inboundLinks.list`.
+     *
+     * @example List broken backlinks
+     * ```ts
+     * await moreflow.sites.seoBacklinksInboundLinksList({
+     *   seoSiteId: "12345678-1234-4234-8234-123456789abd",
+     *   limit: 50,
+     *   condition: "broken"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoBacklinksInboundLinksList(input?: SitesContractMap["sites.seo.backlinks.inboundLinks.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.backlinks.inboundLinks.list"]['output']>;
+    /**
+     * Mark sites SEO backlinks link reviewed.
+     *
+     * Set or reset the review decision for one inbound link. Price rule: cached reads cost zero;
+     * provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.backlinks.link.markReviewed` (mutation, beta, contract v1).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *
+     * @example Ignore an incorrect spam flag
+     * ```ts
+     * await moreflow.sites.seoBacklinksLinkMarkReviewed({
+     *   seoSiteId: "12345678-1234-4234-8234-123456789abd",
+     *   linkId: "12345678-1234-4234-8234-123456789abe",
+     *   reviewState: "ignored_false_positive"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoBacklinksLinkMarkReviewed(input: SitesContractMap["sites.seo.backlinks.link.markReviewed"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.backlinks.link.markReviewed"]['output']>;
+    /**
+     * List sites SEO backlinks link opportunities.
+     *
+     * List ranked backlink opportunities for one site. Price rule: cached reads cost zero; provider
+     * calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.backlinks.linkOpportunities.list` (query, beta, contract v1).
+     * Cursor-paginated: `iterate("sites.seo.backlinks.linkOpportunities.list", input)` walks every
+     * page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `INVALID_CURSOR`: The cursor is malformed, expired, or was issued for a different query.
+     *   Recovery: `sites.seo.backlinks.linkOpportunities.list`.
+     *
+     * @example List ranked opportunities
+     * ```ts
+     * await moreflow.sites.seoBacklinksLinkOpportunitiesList({
+     *   seoSiteId: "12345678-1234-4234-8234-123456789abd"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoBacklinksLinkOpportunitiesList(input?: SitesContractMap["sites.seo.backlinks.linkOpportunities.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.backlinks.linkOpportunities.list"]['output']>;
+    /**
+     * List sites SEO backlinks links.
+     *
+     * List observed inbound links with risk and redirect evidence. Price rule: cached reads cost zero;
+     * provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.backlinks.links.list` (query, beta, contract v1).
+     *
+     * @example List broken backlinks
+     * ```ts
+     * await moreflow.sites.seoBacklinksLinksList({
+     *   seoSiteId: "12345678-1234-4234-8234-123456789abd",
+     *   filter: "broken",
+     *   limit: 50,
+     *   offset: 0
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     * @deprecated Use `sites.seo.backlinks.inboundLinks.list`; this operation may be removed after 2027-01-20T00:00:00.000Z.
+     */
+    seoBacklinksLinksList(input?: SitesContractMap["sites.seo.backlinks.links.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.backlinks.links.list"]['output']>;
+    /**
+     * Dismiss sites SEO backlinks opportunity.
+     *
+     * Dismiss a backlink opportunity. Price rule: cached reads cost zero; provider calls stay within
+     * the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.backlinks.opportunities.dismiss` (mutation, beta, contract v1).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *
+     * @example Dismiss a publisher
+     * ```ts
+     * await moreflow.sites.seoBacklinksOpportunitiesDismiss({
+     *   seoSiteId: "12345678-1234-4234-8234-123456789abd",
+     *   opportunityId: "12345678-1234-4234-8234-123456789abe"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoBacklinksOpportunitiesDismiss(input: SitesContractMap["sites.seo.backlinks.opportunities.dismiss"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.backlinks.opportunities.dismiss"]['output']>;
+    /**
+     * List sites SEO backlinks opportunities.
+     *
+     * List ranked backlink opportunities for one site. Price rule: cached reads cost zero; provider
+     * calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.backlinks.opportunities.list` (query, beta, contract v1).
+     *
+     * @example List ranked opportunities
+     * ```ts
+     * await moreflow.sites.seoBacklinksOpportunitiesList({
+     *   seoSiteId: "12345678-1234-4234-8234-123456789abd"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     * @deprecated Use `sites.seo.backlinks.linkOpportunities.list`; this operation may be removed after 2027-01-20T00:00:00.000Z.
+     */
+    seoBacklinksOpportunitiesList(input?: SitesContractMap["sites.seo.backlinks.opportunities.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.backlinks.opportunities.list"]['output']>;
+    /**
+     * Mark sites SEO backlinks opportunity claimed.
+     *
+     * Record an owner claim pending live link verification. Price rule: cached reads cost zero;
+     * provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.backlinks.opportunities.markClaimed` (mutation, beta, contract v1).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *
+     * @example Record a claim awaiting verification
+     * ```ts
+     * await moreflow.sites.seoBacklinksOpportunitiesMarkClaimed({
+     *   seoSiteId: "12345678-1234-4234-8234-123456789abd",
+     *   opportunityId: "12345678-1234-4234-8234-123456789abe"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoBacklinksOpportunitiesMarkClaimed(input: SitesContractMap["sites.seo.backlinks.opportunities.markClaimed"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.backlinks.opportunities.markClaimed"]['output']>;
+    /**
+     * Pause sites SEO backlinks opportunity.
+     *
+     * Snooze a backlink opportunity until a future date. Price rule: cached reads cost zero; provider
+     * calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.backlinks.opportunities.pause` (mutation, beta, contract v1).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *
+     * @example Defer review of a publisher
+     * ```ts
+     * await moreflow.sites.seoBacklinksOpportunitiesPause({
+     *   seoSiteId: "12345678-1234-4234-8234-123456789abd",
+     *   opportunityId: "12345678-1234-4234-8234-123456789abe",
+     *   resumeAt: "2099-01-01T00:00:00.000Z"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoBacklinksOpportunitiesPause(input: SitesContractMap["sites.seo.backlinks.opportunities.pause"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.backlinks.opportunities.pause"]['output']>;
+    /**
+     * Refresh sites SEO backlinks opportunity.
+     *
+     * Discover backlink opportunities from claims, citations, competitors, mentions and customers.
+     * Price rule: cached reads cost zero; provider calls stay within the declared boundary and record
+     * billed cost.
+     *
+     * Operation `sites.seo.backlinks.opportunities.refresh` (mutation, beta, contract v1).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     * - `SEO_PROVIDER_RATE_LIMITED`: DataForSEO refuses a request because its rate limit is reached.
+     *   Recovery: `operations.discovery.get`.
+     * - `SEO_PROVIDER_AUTH_FAILED`: DataForSEO credentials are rejected; an operator must repair
+     *   provider access. Recovery: `operations.discovery.get`.
+     * - `SEO_PROVIDER_ERROR`: DataForSEO returns a failed request or cannot be reached. Recovery:
+     *   `operations.discovery.get`.
+     * - `SEO_BILLING_SETTLEMENT_FAILED`: A provider charge cannot be recorded; reconcile billing before
+     *   retrying paid work. Recovery: `operations.discovery.get`.
+     * - `AI_QUOTA_EXCEEDED`: The account AI allowance cannot reserve the provider cost ceiling.
+     *   Recovery: `billing.entitlements.get`.
+     * - `SEO_RESEARCH_UNAVAILABLE`: The site lacks a domain or opportunity discovery is unavailable.
+     *   Recovery: `operations.discovery.get`.
+     *
+     * @example Discover new publishers
+     * ```ts
+     * await moreflow.sites.seoBacklinksOpportunitiesRefresh({
+     *   seoSiteId: "12345678-1234-4234-8234-123456789abd"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoBacklinksOpportunitiesRefresh(input?: SitesContractMap["sites.seo.backlinks.opportunities.refresh"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.backlinks.opportunities.refresh"]['output']>;
+    /**
+     * Snooze sites SEO backlinks opportunity.
+     *
+     * Snooze a backlink opportunity until a future date. Price rule: cached reads cost zero; provider
+     * calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.backlinks.opportunities.snooze` (mutation, beta, contract v1).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *
+     * @example Defer review of a publisher
+     * ```ts
+     * await moreflow.sites.seoBacklinksOpportunitiesSnooze({
+     *   seoSiteId: "12345678-1234-4234-8234-123456789abd",
+     *   opportunityId: "12345678-1234-4234-8234-123456789abe",
+     *   snoozeUntil: "2099-01-01T00:00:00.000Z"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     * @deprecated Use `sites.seo.backlinks.opportunities.pause`; this operation may be removed after 2027-01-20T00:00:00.000Z.
+     */
+    seoBacklinksOpportunitiesSnooze(input: SitesContractMap["sites.seo.backlinks.opportunities.snooze"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.backlinks.opportunities.snooze"]['output']>;
+    /**
+     * Approve sites SEO backlinks outreach and send.
+     *
+     * Approve the prepared pitch and schedule its email cadence. Price rule: cached reads cost zero;
+     * provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.backlinks.outreach.approveAndSend` (mutation, beta, contract v1).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *
+     * @example Approve an editorial pitch
+     * ```ts
+     * await moreflow.sites.seoBacklinksOutreachApproveAndSend({
+     *   seoSiteId: "12345678-1234-4234-8234-123456789abd",
+     *   opportunityId: "12345678-1234-4234-8234-123456789abe",
+     *   approved: true
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoBacklinksOutreachApproveAndSend(input: SitesContractMap["sites.seo.backlinks.outreach.approveAndSend"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.backlinks.outreach.approveAndSend"]['output']>;
+    /**
+     * Approve sites SEO backlinks outreach campaign and launch.
+     *
+     * An owner or admin approves every checked pitch. Reject the entire batch if any target fails
+     * checks. Enroll into an inert draft and launch only on full enrollment. Resume or cancel a
+     * needs_attention campaign instead of launching it again.
+     *
+     * Operation `sites.seo.backlinks.outreach.campaigns.approveAndLaunch` (mutation, beta, contract
+     * v1).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *
+     * @example Backlink outreach campaigns.approveAndLaunch
+     * ```ts
+     * await moreflow.sites.seoBacklinksOutreachCampaignsApproveAndLaunch({
+     *   seoSiteId: "12345678-1234-4234-8234-123456789abd",
+     *   connectionId: "12345678-1234-4234-8234-123456789abe",
+     *   opportunityIds: [
+     *     "12345678-1234-4234-8234-123456789abf"
+     *   ],
+     *   approved: true,
+     *   followUpCount: 1
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoBacklinksOutreachCampaignsApproveAndLaunch(input: SitesContractMap["sites.seo.backlinks.outreach.campaigns.approveAndLaunch"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.backlinks.outreach.campaigns.approveAndLaunch"]['output']>;
+    /**
+     * Cancel sites SEO backlinks outreach campaign.
+     *
+     * Pause the campaign at the provider and read its recipients. Pitches the provider confirms were
+     * never sent leave the campaign, become drafts again and lose their cooldown. Sent or unconfirmed
+     * pitches keep it.
+     *
+     * Operation `sites.seo.backlinks.outreach.campaigns.cancel` (mutation, beta, contract v1).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *
+     * @example Backlink outreach campaigns.cancel
+     * ```ts
+     * await moreflow.sites.seoBacklinksOutreachCampaignsCancel({
+     *   seoSiteId: "12345678-1234-4234-8234-123456789abd",
+     *   connectionId: "12345678-1234-4234-8234-123456789abe",
+     *   campaignId: "123"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoBacklinksOutreachCampaignsCancel(input: SitesContractMap["sites.seo.backlinks.outreach.campaigns.cancel"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.backlinks.outreach.campaigns.cancel"]['output']>;
+    /**
+     * List sites SEO backlinks outreach campaigns.
+     *
+     * Page through cold drafts grouped by source and launched provider campaigns, with pitch previews
+     * and conversion counts.
+     *
+     * Operation `sites.seo.backlinks.outreach.campaigns.list` (query, beta, contract v1).
+     * Cursor-paginated: `iterate("sites.seo.backlinks.outreach.campaigns.list", input)` walks every
+     * page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `INVALID_CURSOR`: The cursor is malformed, expired, or was issued for a different query.
+     *   Recovery: `sites.seo.backlinks.outreach.campaigns.list`.
+     *
+     * @example Backlink outreach campaigns.list
+     * ```ts
+     * await moreflow.sites.seoBacklinksOutreachCampaignsList({
+     *   seoSiteId: "12345678-1234-4234-8234-123456789abd",
+     *   limit: 20
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     * @deprecated Use `sites.seo.backlinks.outreach.campaignSummaries.list`; this operation may be removed after 2027-01-21T00:00:00.000Z.
+     */
+    seoBacklinksOutreachCampaignsList(input?: SitesContractMap["sites.seo.backlinks.outreach.campaigns.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.backlinks.outreach.campaigns.list"]['output']>;
+    /**
+     * Pause sites SEO backlinks outreach campaign.
+     *
+     * Pause sending at the provider and record the paused state for every linked opportunity on the
+     * site.
+     *
+     * Operation `sites.seo.backlinks.outreach.campaigns.pause` (mutation, beta, contract v1).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *
+     * @example Backlink outreach campaigns.pause
+     * ```ts
+     * await moreflow.sites.seoBacklinksOutreachCampaignsPause({
+     *   seoSiteId: "12345678-1234-4234-8234-123456789abd",
+     *   connectionId: "12345678-1234-4234-8234-123456789abe",
+     *   campaignId: "123"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoBacklinksOutreachCampaignsPause(input: SitesContractMap["sites.seo.backlinks.outreach.campaigns.pause"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.backlinks.outreach.campaigns.pause"]['output']>;
+    /**
+     * Resume sites SEO backlinks outreach campaign.
+     *
+     * Read the campaign and its recipients at the provider, enroll the approved recipients it is
+     * missing and start it. Works on recoverable campaigns only, including ones paused before the
+     * launch was confirmed. Sends nothing when the provider state cannot be confirmed.
+     *
+     * Operation `sites.seo.backlinks.outreach.campaigns.resume` (mutation, beta, contract v1).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *
+     * @example Backlink outreach campaigns.resume
+     * ```ts
+     * await moreflow.sites.seoBacklinksOutreachCampaignsResume({
+     *   seoSiteId: "12345678-1234-4234-8234-123456789abd",
+     *   connectionId: "12345678-1234-4234-8234-123456789abe",
+     *   campaignId: "123"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoBacklinksOutreachCampaignsResume(input: SitesContractMap["sites.seo.backlinks.outreach.campaigns.resume"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.backlinks.outreach.campaigns.resume"]['output']>;
+    /**
+     * List sites SEO backlinks outreach campaign summaries.
+     *
+     * Page through cold drafts grouped by source and launched provider campaigns, with conversion
+     * counts. Include targets for pitch previews.
+     *
+     * Operation `sites.seo.backlinks.outreach.campaignSummaries.list` (query, beta, contract v1).
+     * Cursor-paginated: `iterate("sites.seo.backlinks.outreach.campaignSummaries.list", input)` walks
+     * every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `INVALID_CURSOR`: The cursor is malformed, expired, or was issued for a different query.
+     *   Recovery: `sites.seo.backlinks.outreach.campaignSummaries.list`.
+     *
+     * @example Backlink outreach campaigns.list
+     * ```ts
+     * await moreflow.sites.seoBacklinksOutreachCampaignSummariesList({
+     *   seoSiteId: "12345678-1234-4234-8234-123456789abd",
+     *   limit: 20
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoBacklinksOutreachCampaignSummariesList(input?: SitesContractMap["sites.seo.backlinks.outreach.campaignSummaries.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.backlinks.outreach.campaignSummaries.list"]['output']>;
+    /**
+     * Cancel sites SEO backlinks outreach.
+     *
+     * Stop this backlink outreach enrollment permanently. Price rule: cached reads cost zero; provider
+     * calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.backlinks.outreach.cancel` (mutation, beta, contract v1).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *
+     * @example Cancel remaining sends
+     * ```ts
+     * await moreflow.sites.seoBacklinksOutreachCancel({
+     *   seoSiteId: "12345678-1234-4234-8234-123456789abd",
+     *   opportunityId: "12345678-1234-4234-8234-123456789abe"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoBacklinksOutreachCancel(input: SitesContractMap["sites.seo.backlinks.outreach.cancel"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.backlinks.outreach.cancel"]['output']>;
+    /**
+     * Create sites SEO backlinks outreach draft.
+     *
+     * Prepare a grounded editorial outreach draft without sending. Price rule: cached reads cost zero;
+     * provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.backlinks.outreach.drafts.create` (mutation, beta, contract v1).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *
+     * @example Draft an editorial suggestion
+     * ```ts
+     * await moreflow.sites.seoBacklinksOutreachDraftsCreate({
+     *   seoSiteId: "12345678-1234-4234-8234-123456789abd",
+     *   opportunityId: "12345678-1234-4234-8234-123456789abe"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoBacklinksOutreachDraftsCreate(input: SitesContractMap["sites.seo.backlinks.outreach.drafts.create"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.backlinks.outreach.drafts.create"]['output']>;
+    /**
+     * Update sites SEO backlinks outreach draft.
+     *
+     * Edit a backlink outreach draft and recheck recipient and content. Price rule: cached reads cost
+     * zero; provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.backlinks.outreach.drafts.update` (mutation, beta, contract v1).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *
+     * @example Disable follow-ups
+     * ```ts
+     * await moreflow.sites.seoBacklinksOutreachDraftsUpdate({
+     *   seoSiteId: "12345678-1234-4234-8234-123456789abd",
+     *   opportunityId: "12345678-1234-4234-8234-123456789abe",
+     *   followUpCount: 0
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoBacklinksOutreachDraftsUpdate(input: SitesContractMap["sites.seo.backlinks.outreach.drafts.update"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.backlinks.outreach.drafts.update"]['output']>;
+    /**
+     * List sites SEO backlinks outreach items.
+     *
+     * List editorial drafts and their delivery and follow-up status. Price rule: cached reads cost
+     * zero; provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.backlinks.outreach.items.list` (query, beta, contract v2).
+     * Cursor-paginated: `iterate("sites.seo.backlinks.outreach.items.list", input)` walks every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `INVALID_CURSOR`: The cursor is malformed, expired, or was issued for a different query.
+     *   Recovery: `sites.seo.backlinks.outreach.items.list`.
+     *
+     * @example List editorial outreach
+     * ```ts
+     * await moreflow.sites.seoBacklinksOutreachItemsList({
+     *   seoSiteId: "12345678-1234-4234-8234-123456789abd"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoBacklinksOutreachItemsList(input?: SitesContractMap["sites.seo.backlinks.outreach.items.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.backlinks.outreach.items.list"]['output']>;
+    /**
+     * List sites SEO backlinks outreach.
+     *
+     * List editorial drafts and their delivery and follow-up status. Price rule: cached reads cost
+     * zero; provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.backlinks.outreach.list` (query, beta, contract v1).
+     *
+     * @example List editorial outreach
+     * ```ts
+     * await moreflow.sites.seoBacklinksOutreachList({
+     *   seoSiteId: "12345678-1234-4234-8234-123456789abd"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     * @deprecated Use `sites.seo.backlinks.outreach.items.list`; this operation may be removed after 2027-01-20T00:00:00.000Z.
+     */
+    seoBacklinksOutreachList(input?: SitesContractMap["sites.seo.backlinks.outreach.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.backlinks.outreach.list"]['output']>;
+    /**
+     * Pause sites SEO backlinks outreach.
+     *
+     * Pause this backlink outreach enrollment. Price rule: cached reads cost zero; provider calls stay
+     * within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.backlinks.outreach.pause` (mutation, beta, contract v1).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *
+     * @example Pause remaining sends
+     * ```ts
+     * await moreflow.sites.seoBacklinksOutreachPause({
+     *   seoSiteId: "12345678-1234-4234-8234-123456789abd",
+     *   opportunityId: "12345678-1234-4234-8234-123456789abe"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoBacklinksOutreachPause(input: SitesContractMap["sites.seo.backlinks.outreach.pause"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.backlinks.outreach.pause"]['output']>;
+    /**
+     * Prepare sites SEO backlinks outreach.
+     *
+     * Prepare a grounded editorial outreach draft without sending. Price rule: cached reads cost zero;
+     * provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.backlinks.outreach.prepare` (mutation, beta, contract v1).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *
+     * @example Draft an editorial suggestion
+     * ```ts
+     * await moreflow.sites.seoBacklinksOutreachPrepare({
+     *   seoSiteId: "12345678-1234-4234-8234-123456789abd",
+     *   opportunityId: "12345678-1234-4234-8234-123456789abe"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     * @deprecated Use `sites.seo.backlinks.outreach.drafts.create`; this operation may be removed after 2027-01-20T00:00:00.000Z.
+     */
+    seoBacklinksOutreachPrepare(input: SitesContractMap["sites.seo.backlinks.outreach.prepare"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.backlinks.outreach.prepare"]['output']>;
+    /**
+     * Get sites SEO backlinks outreach readiness.
+     *
+     * Inspect connected Instantly and Smartlead workspaces and list healthy, connected senders with
+     * active warmup.
+     *
+     * Operation `sites.seo.backlinks.outreach.readiness.get` (query, beta, contract v1).
+     *
+     * @example Backlink outreach readiness.get
+     * ```ts
+     * await moreflow.sites.seoBacklinksOutreachReadinessGet({
+     *   seoSiteId: "12345678-1234-4234-8234-123456789abd"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoBacklinksOutreachReadinessGet(input?: SitesContractMap["sites.seo.backlinks.outreach.readiness.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.backlinks.outreach.readiness.get"]['output']>;
+    /**
+     * Update sites SEO backlinks outreach draft.
+     *
+     * Edit a backlink outreach draft and recheck recipient and content. Price rule: cached reads cost
+     * zero; provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.backlinks.outreach.updateDraft` (mutation, beta, contract v1).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *
+     * @example Disable follow-ups
+     * ```ts
+     * await moreflow.sites.seoBacklinksOutreachUpdateDraft({
+     *   seoSiteId: "12345678-1234-4234-8234-123456789abd",
+     *   opportunityId: "12345678-1234-4234-8234-123456789abe",
+     *   followUpCount: 0
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     * @deprecated Use `sites.seo.backlinks.outreach.drafts.update`; this operation may be removed after 2027-01-20T00:00:00.000Z.
+     */
+    seoBacklinksOutreachUpdateDraft(input: SitesContractMap["sites.seo.backlinks.outreach.updateDraft"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.backlinks.outreach.updateDraft"]['output']>;
     /**
      * Get sites SEO backlinks overview.
      *
@@ -9062,6 +10973,34 @@ export interface SitesModuleClient {
      * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
      */
     seoBacklinksOverviewGet(input: SitesContractMap["sites.seo.backlinks.overview.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.backlinks.overview.get"]['output']>;
+    /**
+     * Verify sites SEO backlinks placement.
+     *
+     * Verify a live backlink placement and stop remaining outreach follow-ups. Price rule: cached
+     * reads cost zero; provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.backlinks.placement.verify` (mutation, beta, contract v1).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *
+     * @example Verify a backlink placement
+     * ```ts
+     * await moreflow.sites.seoBacklinksPlacementVerify({
+     *   seoSiteId: "12345678-1234-4234-8234-123456789abd",
+     *   opportunityId: "12345678-1234-4234-8234-123456789abe"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoBacklinksPlacementVerify(input: SitesContractMap["sites.seo.backlinks.placement.verify"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.backlinks.placement.verify"]['output']>;
     /**
      * List sites SEO backlinks referring domains.
      *
@@ -9107,6 +11046,146 @@ export interface SitesModuleClient {
      * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
      */
     seoBacklinksReferringDomainsList(input: SitesContractMap["sites.seo.backlinks.referringDomains.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.backlinks.referringDomains.list"]['output']>;
+    /**
+     * Refresh sites SEO backlink.
+     *
+     * Refresh the managed site backlink inventory and return its latest changes. Price rule: cached
+     * reads cost zero; provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.backlinks.refresh` (mutation, beta, contract v1).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     * - `SEO_PROVIDER_RATE_LIMITED`: DataForSEO refuses a request because its rate limit is reached.
+     *   Recovery: `operations.discovery.get`.
+     * - `SEO_PROVIDER_AUTH_FAILED`: DataForSEO credentials are rejected; an operator must repair
+     *   provider access. Recovery: `operations.discovery.get`.
+     * - `SEO_PROVIDER_ERROR`: DataForSEO returns a failed request or cannot be reached. Recovery:
+     *   `operations.discovery.get`.
+     * - `SEO_BILLING_SETTLEMENT_FAILED`: A provider charge cannot be recorded; reconcile billing before
+     *   retrying paid work. Recovery: `operations.discovery.get`.
+     * - `AI_QUOTA_EXCEEDED`: The account AI allowance cannot reserve the provider cost ceiling.
+     *   Recovery: `billing.entitlements.get`.
+     * - `SEO_RESEARCH_UNAVAILABLE`: The site lacks a domain or backlink refresh is unavailable.
+     *   Recovery: `operations.discovery.get`.
+     *
+     * @example Refresh inbound links for a managed website
+     * ```ts
+     * await moreflow.sites.seoBacklinksRefresh({
+     *   seoSiteId: "12345678-1234-4234-8234-123456789abd"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoBacklinksRefresh(input?: SitesContractMap["sites.seo.backlinks.refresh"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.backlinks.refresh"]['output']>;
+    /**
+     * Create sites SEO check run.
+     *
+     * Start a background visibility check with Google rankings, AI answers, or both. Price rule:
+     * cached reads cost zero; provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.checkRuns.create` (mutation, beta, contract v1).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     * - `SEO_CHECK_RUNS_UNAVAILABLE`: Background SEO checks are unavailable on this server. Recovery:
+     *   `operations.discovery.get`.
+     * - `SEO_CHECK_START_FAILED`: The workflow could not start. Recovery: `sites.seo.checkRuns.create`.
+     *
+     * @example Start a background visibility check
+     * ```ts
+     * await moreflow.sites.seoCheckRunsCreate({
+     *   sources: [
+     *     "google",
+     *     "ai"
+     *   ],
+     *   domain: "example.com"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoCheckRunsCreate(input?: SitesContractMap["sites.seo.checkRuns.create"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.checkRuns.create"]['output']>;
+    /**
+     * Get sites SEO check run.
+     *
+     * Read the progress and outcome of a background visibility check. Price rule: cached reads cost
+     * zero; provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.checkRuns.get` (query, beta, contract v1).
+     *
+     * @example Read latest background visibility check
+     * ```ts
+     * await moreflow.sites.seoCheckRunsGet({});
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoCheckRunsGet(input?: SitesContractMap["sites.seo.checkRuns.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.checkRuns.get"]['output']>;
+    /**
+     * List sites SEO check runs.
+     *
+     * Page through the 100 most recently updated checks and their Google and AI outcomes without
+     * starting provider work.
+     *
+     * Operation `sites.seo.checkRuns.list` (query, beta, contract v1).
+     * Cursor-paginated: `iterate("sites.seo.checkRuns.list", input)` walks every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `SEO_CHECK_RUNS_UNAVAILABLE`: Background SEO checks are unavailable on this server. Recovery:
+     *   `operations.discovery.get`.
+     * - `INVALID_CURSOR`: The cursor expired or belongs to another site. Recovery:
+     *   `operations.discovery.get`.
+     *
+     * @example List recent background visibility checks
+     * ```ts
+     * await moreflow.sites.seoCheckRunsList({
+     *   limit: 10
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     * @deprecated Use `sites.seo.checkRunSummaries.list`; this operation may be removed after 2027-01-21T00:00:00.000Z.
+     */
+    seoCheckRunsList(input?: SitesContractMap["sites.seo.checkRuns.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.checkRuns.list"]['output']>;
+    /**
+     * List sites SEO check run summaries.
+     *
+     * Page through the 100 most recently updated checks without starting provider work. Include
+     * google, ai or error for results.
+     *
+     * Operation `sites.seo.checkRunSummaries.list` (query, beta, contract v1).
+     * Cursor-paginated: `iterate("sites.seo.checkRunSummaries.list", input)` walks every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `SEO_CHECK_RUNS_UNAVAILABLE`: Background SEO checks are unavailable on this server. Recovery:
+     *   `operations.discovery.get`.
+     * - `INVALID_CURSOR`: The cursor expired or belongs to another site. Recovery:
+     *   `operations.discovery.get`.
+     *
+     * @example List recent background visibility checks
+     * ```ts
+     * await moreflow.sites.seoCheckRunSummariesList({
+     *   limit: 10
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoCheckRunSummariesList(input?: SitesContractMap["sites.seo.checkRunSummaries.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.checkRunSummaries.list"]['output']>;
     /**
      * Get sites SEO connection status.
      *
@@ -9178,10 +11257,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input). The
-     *   request has no Idempotency-Key header; resend it with one.
      * - `SEO_CRM_INSTRUMENTATION_UNAVAILABLE`: No CRM outcome adapter is configured; lead and revenue
      *   measurement remains unavailable. Recovery: `operations.discovery.get`.
      * - `SEO_CRM_OUTCOMES_INGESTION_FAILED`: CRM outcomes were not stored because the CRM read failed.
@@ -9199,6 +11274,22 @@ export interface SitesModuleClient {
      * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
      */
     seoCrmOutcomesImport(input: SitesContractMap["sites.seo.crmOutcomes.import"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.crmOutcomes.import"]['output']>;
+    /**
+     * Get sites SEO diagnostics.
+     *
+     * Check SEO site links, domain, provider, market and rank tracking readiness without a paid
+     * request.
+     *
+     * Operation `sites.seo.diagnostics.get` (query, beta, contract v1).
+     *
+     * @example Read SEO readiness diagnostics
+     * ```ts
+     * await moreflow.sites.seoDiagnosticsGet({});
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    seoDiagnosticsGet(input?: SitesContractMap["sites.seo.diagnostics.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.diagnostics.get"]['output']>;
     /**
      * Get sites SEO domain overview.
      *
@@ -9304,14 +11395,14 @@ export interface SitesModuleClient {
      *
      * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
      */
-    seoIndexCoverageGet(input: SitesContractMap["sites.seo.indexCoverage.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.indexCoverage.get"]['output']>;
+    seoIndexCoverageGet(input?: SitesContractMap["sites.seo.indexCoverage.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.indexCoverage.get"]['output']>;
     /**
      * Schedule sites SEO index coverage rechecks.
      *
      * Schedule Search Console rechecks after a fix or submission. Price rule: cached reads cost zero;
      * provider calls stay within the declared boundary and record billed cost.
      *
-     * Operation `sites.seo.indexCoverage.scheduleRechecks` (mutation, beta, contract v4).
+     * Operation `sites.seo.indexCoverage.scheduleRechecks` (mutation, beta, contract v5).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -9321,9 +11412,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Typical request
      * ```ts
@@ -9355,9 +11443,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEARCH_CONSOLE_CONNECTION_REQUIRED`: No usable selected Search Console connection exists.
      *   Recovery: `sites.searchConsole.connection.status.get`.
      * - `SEARCH_CONSOLE_SITE_NOT_ACCESSIBLE`: The requested property or URL differs from the selected
@@ -9407,9 +11492,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_SETTINGS_REVISION_CONFLICT`: Inspection settings changed concurrently. Recovery:
      *   `sites.seo.indexCoverage.get`.
      *
@@ -9440,9 +11522,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Typical request
      * ```ts
@@ -9470,9 +11549,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_INDEXNOW_KEY_NOT_PREPARED`: No prepared key or live-page fetch adapter exists. Recovery:
      *   `sites.seo.indexNow.create`.
      *
@@ -9502,9 +11578,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_AI_INSIGHTS_UNAVAILABLE`: The metered AI insight adapter is not configured. Recovery:
      *   `operations.discovery.get`.
      * - `SEO_AI_INSIGHTS_FAILED`: Generation fails or returns an invalid structured result. Recovery:
@@ -9528,7 +11601,7 @@ export interface SitesModuleClient {
      * Inspect due URLs against Google Search Console within the daily budget. Price rule: cached reads
      * cost zero; provider calls stay within the declared boundary and record billed cost.
      *
-     * Operation `sites.seo.inspections.run` (mutation, beta, contract v4).
+     * Operation `sites.seo.inspections.run` (mutation, beta, contract v5).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -9538,9 +11611,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEARCH_CONSOLE_CONNECTION_REQUIRED`: No usable selected Search Console connection exists.
      *   Recovery: `sites.searchConsole.connection.status.get`.
      * - `SEARCH_CONSOLE_SITE_NOT_ACCESSIBLE`: The requested property or URL differs from the selected
@@ -9585,9 +11655,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEARCH_CONSOLE_CONNECTION_REQUIRED`: No usable selected Search Console connection exists.
      *   Recovery: `sites.searchConsole.connection.status.get`.
      * - `SEARCH_CONSOLE_SITE_NOT_ACCESSIBLE`: The requested property or URL differs from the selected
@@ -9737,9 +11804,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_LOCAL_KEYWORD_NOT_FOUND`: The requested keyword does not exist or has been removed.
      *   Recovery: `sites.seo.local.locations.list`.
      * - `SEO_LOCAL_LOCATION_NOT_FOUND`: The keyword location does not exist or has been removed.
@@ -9869,9 +11933,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_LOCAL_RUN_NOT_FOUND`: The run does not exist in the credential tenant. Recovery:
      *   `sites.seo.local.gridRuns.list`.
      *
@@ -9902,9 +11963,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_LOCAL_LOCATION_NOT_FOUND`: The location does not exist or has been removed. Recovery:
      *   `sites.seo.local.locations.list`.
      * - `SEO_LOCAL_KEYWORD_LIMIT`: The location already tracks fifty keywords. Recovery:
@@ -9939,9 +11997,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_LOCAL_KEYWORD_NOT_FOUND`: The keyword does not exist in the credential tenant. Recovery:
      *   `sites.seo.local.locations.list`.
      *
@@ -9972,9 +12027,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_LOCAL_LOCATION_NOT_FOUND`: The location does not exist or has been removed. Recovery:
      *   `sites.seo.local.locations.list`.
      * - `SEO_LOCAL_LOCATION_COORDINATE_INVALID`: The coordinates cannot form a supported grid. Recovery:
@@ -10012,9 +12064,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_LOCAL_LOCATION_NOT_FOUND`: The location does not exist or has been removed. Recovery:
      *   `sites.seo.local.locations.list`.
      *
@@ -10067,9 +12116,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_LOCAL_LOCATION_NOT_FOUND`: The location does not exist or has been removed. Recovery:
      *   `sites.seo.local.locations.list`.
      * - `SEO_LOCAL_LOCATION_COORDINATE_INVALID`: The coordinates cannot form a supported grid. Recovery:
@@ -10102,9 +12148,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_MARKET_LANGUAGE_UNSUPPORTED`: The selected location does not support the requested market
      *   language. Recovery: `sites.seo.market.update`.
      *
@@ -10135,9 +12178,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_OPPORTUNITY_ALREADY_LINKED`: The opportunity already has linked work. Recovery:
      *   `operations.discovery.get`.
      * - `SEO_OPPORTUNITY_CONFLICT`: The opportunity changed; refresh and retry. Recovery:
@@ -10176,9 +12216,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_OPPORTUNITY_IDEMPOTENCY_CONFLICT`: The idempotency key was reused for different opportunity
      *   input. Recovery: `operations.discovery.get`.
      *
@@ -10210,9 +12247,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_OPPORTUNITY_ALREADY_LINKED`: The opportunity already has linked work. Recovery:
      *   `operations.discovery.get`.
      * - `SEO_OPPORTUNITY_CONFLICT`: The opportunity changed; refresh and retry. Recovery:
@@ -10249,9 +12283,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_OPPORTUNITY_IDEMPOTENCY_CONFLICT`: The idempotency key was reused for different opportunity
      *   input. Recovery: `operations.discovery.get`.
      * - `SEO_RESEARCH_NOT_FOUND`: One or more saved research results were not found. Recovery:
@@ -10288,9 +12319,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_OPPORTUNITY_IDEMPOTENCY_CONFLICT`: The idempotency key was reused for different opportunity
      *   input. Recovery: `operations.discovery.get`.
      * - `SEO_PAGE_SCORING_NO_OBSERVATIONS`: No Search Console property is linked to this SEO site, so
@@ -10351,9 +12379,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_OPPORTUNITY_CONFLICT`: The opportunity changed; refresh and retry. Recovery:
      *   `sites.seo.opportunities.get`.
      * - `SEO_OPPORTUNITY_NOT_FOUND`: The SEO opportunity was not found. Recovery:
@@ -10408,9 +12433,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_OPPORTUNITY_CONFLICT`: The opportunity changed; refresh and retry. Recovery:
      *   `sites.seo.opportunities.get`.
      * - `SEO_OPPORTUNITY_NOT_FOUND`: The SEO opportunity was not found. Recovery:
@@ -10444,9 +12466,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_OPPORTUNITY_PLAN_CONFLICT`: Opportunity plan conflict. Recovery:
      *   `sites.seo.opportunities.list`.
      * - `SEO_OPPORTUNITY_PLAN_NOT_FOUND`: Opportunity plan not found. Recovery:
@@ -10487,10 +12506,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input). The
-     *   request has no Idempotency-Key header; resend it with one.
      * - `SEO_OUTCOMES_INGESTION_FAILED`: Key events were not stored because the analytics read failed.
      *   Recovery: `operations.discovery.get`.
      * - `SEO_KEY_EVENT_INSTRUMENTATION_UNAVAILABLE`: Analytics key events cannot be read: connect Google
@@ -10530,10 +12545,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input). The
-     *   request has no Idempotency-Key header; resend it with one.
      * - `SEO_OUTCOME_REPORT_FAILED`: The SEO outcome report could not be persisted. Recovery:
      *   `operations.discovery.get`.
      *
@@ -10594,7 +12605,7 @@ export interface SitesModuleClient {
      * Read one index coverage page. Price rule: cached reads cost zero; provider calls stay within the
      * declared boundary and record billed cost.
      *
-     * Operation `sites.seo.pages.get` (query, beta, contract v3).
+     * Operation `sites.seo.pages.get` (query, beta, contract v4).
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
      * - `SEO_PAGE_NOT_FOUND`: The page does not exist in the credential tenant. Recovery:
@@ -10617,7 +12628,7 @@ export interface SitesModuleClient {
      * List index coverage pages with lifecycle, coverage group, and exclusion filters. Price rule:
      * cached reads cost zero; provider calls stay within the declared boundary and record billed cost.
      *
-     * Operation `sites.seo.pages.list` (query, beta, contract v3).
+     * Operation `sites.seo.pages.list` (query, beta, contract v4).
      * Cursor-paginated: `iterate("sites.seo.pages.list", input)` walks every page.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
@@ -10634,14 +12645,14 @@ export interface SitesModuleClient {
      *
      * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
      */
-    seoPagesList(input: SitesContractMap["sites.seo.pages.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.pages.list"]['output']>;
+    seoPagesList(input?: SitesContractMap["sites.seo.pages.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.pages.list"]['output']>;
     /**
      * Reconcile sites SEO page diagnosis.
      *
      * Recompute the diagnosis for one URL from stored crawl and inspection signals. Price rule: cached
      * reads cost zero; provider calls stay within the declared boundary and record billed cost.
      *
-     * Operation `sites.seo.pages.reconcileDiagnosis` (mutation, beta, contract v4).
+     * Operation `sites.seo.pages.reconcileDiagnosis` (mutation, beta, contract v5).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -10651,9 +12662,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_PAGE_NOT_FOUND`: The page does not exist in the credential tenant. Recovery:
      *   `sites.seo.pages.list`.
      * - `SEO_PAGE_REVISION_CONFLICT`: The page changed during the write. Recovery:
@@ -10688,14 +12696,14 @@ export interface SitesModuleClient {
      *
      * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
      */
-    seoPagesSummaryGet(input: SitesContractMap["sites.seo.pages.summary.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.pages.summary.get"]['output']>;
+    seoPagesSummaryGet(input?: SitesContractMap["sites.seo.pages.summary.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.pages.summary.get"]['output']>;
     /**
      * Update sites SEO page.
      *
      * Exclude or include a URL from index coverage automation. Price rule: cached reads cost zero;
      * provider calls stay within the declared boundary and record billed cost.
      *
-     * Operation `sites.seo.pages.update` (mutation, beta, contract v4).
+     * Operation `sites.seo.pages.update` (mutation, beta, contract v5).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -10705,9 +12713,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_PAGE_NOT_FOUND`: The page does not exist in the credential tenant. Recovery:
      *   `sites.seo.pages.list`.
      * - `SEO_PAGE_REVISION_CONFLICT`: The page changed during the write. Recovery:
@@ -10743,9 +12748,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_PAGE_SPEED_URL_OUTSIDE_SITE`: A supplied URL is not an HTTP page on the requested site.
      *   Recovery: `sites.seo.pageSpeed.checks.estimate`.
      * - `SEO_PAGE_SPEED_RUN_NOT_FOUND`: The run does not exist in the credential tenant. Recovery:
@@ -10834,8 +12836,6 @@ export interface SitesModuleClient {
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_PAGE_SPEED_RUN_NOT_FOUND`: The run does not exist in the credential tenant. Recovery:
      *   `operations.discovery.get`.
      *
@@ -10878,7 +12878,7 @@ export interface SitesModuleClient {
      * differences are descriptive and not causal proof. Price rule: cached reads cost zero; provider
      * calls stay within the declared boundary and record billed cost.
      *
-     * Operation `sites.seo.performance.comparisons.create` (mutation, beta, contract v3).
+     * Operation `sites.seo.performance.comparisons.create` (mutation, beta, contract v4).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -10888,10 +12888,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input). The
-     *   request has no Idempotency-Key header; resend it with one.
      * - `SEO_PERFORMANCE_COMPARISON_FAILED`: The comparison could not be persisted. Recovery:
      *   `operations.discovery.get`.
      *
@@ -10939,10 +12935,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input). The
-     *   request has no Idempotency-Key header; resend it with one.
      * - `SEO_PERFORMANCE_INGESTION_FAILED`: Search Console observations were not stored because the
      *   provider read failed. Recovery: `operations.discovery.get`.
      *
@@ -10965,10 +12957,12 @@ export interface SitesModuleClient {
     /**
      * List sites SEO performance observations.
      *
-     * Read tenant-scoped normalized Search Console observations. Price rule: cached reads cost zero;
-     * provider calls stay within the declared boundary and record billed cost.
+     * Read tenant-scoped normalized Search Console observations with metrics, coverage and freshness
+     * per scopeKey. Include scope for the dimension values, provenance for the source, and dimensions
+     * for the grouped dimensions. Price rule: cached reads cost zero; provider calls stay within the
+     * declared boundary and record billed cost.
      *
-     * Operation `sites.seo.performance.observations.list` (query, beta, contract v3).
+     * Operation `sites.seo.performance.observations.list` (query, beta, contract v4).
      * Cursor-paginated: `iterate("sites.seo.performance.observations.list", input)` walks every page.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
@@ -10978,7 +12972,11 @@ export interface SitesModuleClient {
      * @example Typical request
      * ```ts
      * await moreflow.sites.seoPerformanceObservationsList({
-     *   siteUrl: "sc-domain:acme.test"
+     *   siteUrl: "sc-domain:acme.test",
+     *   include: [
+     *     "dimensions",
+     *     "scope"
+     *   ]
      * });
      * ```
      *
@@ -11045,9 +13043,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_PLAN_SPONSOR_REQUIRED`: No active owner or administrator can sponsor the proposed work.
      *   Recovery: `operations.discovery.get`.
      * - `SEO_PLANNER_UNAVAILABLE`: Planner evidence is not configured; retry when it is available.
@@ -11087,9 +13082,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_PLAN_NOT_FOUND`: No matching saved plan exists. Recovery: `sites.seo.plans.propose`.
      * - `SEO_PLAN_CONFLICT`: The plan changed during queue admission. Recovery: `sites.seo.plans.get`.
      *
@@ -11119,9 +13111,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Typical request
      * ```ts
@@ -11193,9 +13182,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_PUBLICATION_NOT_FOUND`: The publication receipt was not found. Recovery:
      *   `sites.seo.publications.list`.
      *
@@ -11229,9 +13215,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_DEPLOYMENT_EVIDENCE_UNAVAILABLE`: Configure a supported production deployment evidence
      *   adapter. Recovery: `operations.discovery.get`.
      * - `SEO_PUBLICATION_DEPLOY_NOT_SEEN`: The change is on the default branch, but the public page does
@@ -11291,9 +13274,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_MARKET_MISSING`: No saved market and no complete market override exists. Recovery:
      *   `sites.seo.market.update`.
      * - `SEO_MARKET_LANGUAGE_UNSUPPORTED`: The requested location and language pair is unsupported.
@@ -11330,9 +13310,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_RANK_TRACKING_UNAVAILABLE`: Rank tracking storage is not configured. Recovery:
      *   `operations.discovery.get`.
      * - `SEO_RANK_KEYWORD_NOT_FOUND`: The tracked keyword does not belong to this account or has been
@@ -11389,9 +13366,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_MARKET_MISSING`: No saved market and no complete market override exists. Recovery:
      *   `sites.seo.market.update`.
      * - `SEO_MARKET_LANGUAGE_UNSUPPORTED`: The requested location and language pair is unsupported.
@@ -11470,9 +13444,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_PROVIDER_RATE_LIMITED`: DataForSEO refuses a request because its rate limit is reached.
      *   Recovery: `operations.discovery.get`.
      * - `SEO_PROVIDER_AUTH_FAILED`: DataForSEO credentials are rejected; an operator must repair
@@ -11557,9 +13528,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_RANK_TRACKING_UNAVAILABLE`: Rank tracking storage is not configured. Recovery:
      *   `operations.discovery.get`.
      * - `SEO_RANK_TRACKING_OVER_CEILING`: The fresh rank check estimate exceeds the requested cost
@@ -11857,9 +13825,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_SITE_CONTEXT_EXISTS`: This account already has a saved SEO context. Recovery:
      *   `sites.seo.siteContext.get`.
      *
@@ -11907,7 +13872,7 @@ export interface SitesModuleClient {
      * website each one is linked to; follow nextCursor for the rest. Price rule: cached reads cost
      * zero; provider calls stay within the declared boundary and record billed cost.
      *
-     * Operation `sites.seo.siteContext.list` (query, beta, contract v2).
+     * Operation `sites.seo.siteContext.list` (query, beta, contract v3).
      * Cursor-paginated: `iterate("sites.seo.siteContext.list", input)` walks every page.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
@@ -11959,9 +13924,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_SITE_CONTEXT_NOT_FOUND`: The credential tenant has no matching saved context. Recovery:
      *   `sites.seo.siteContext.get`.
      * - `SEO_SITE_CONTEXT_CONFLICT`: The expected revision is stale. Recovery:
@@ -12001,9 +13963,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_REPOSITORY_CONNECTION_NOT_FOUND`: Repository connection not found. Recovery:
      *   `repositories.get`.
      * - `SEO_REPOSITORY_CONNECTION_UNAVAILABLE`: The repository connection could not be verified; no SEO
@@ -12098,9 +14057,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_SITE_CONTEXT_NOT_FOUND`: The SEO site does not exist in this account. Recovery:
      *   `sites.seo.siteContext.get`.
      * - `SEO_SITE_REPOSITORY_NOT_LINKED`: The site has no linked website repository, so no page can be
@@ -12145,9 +14101,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_WEBSITE_ANALYSIS_UNAVAILABLE`: Website fetch or metered generation is not configured.
      *   Recovery: `operations.discovery.get`.
      * - `SEO_WEBSITE_MISSING`: Neither the input nor saved site or company has a website. Recovery:
@@ -12206,9 +14159,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_ARTICLE_REVISION_NOT_APPROVED`: The linked article revision is not the current approved
      *   revision. Recovery: `sites.seo.articles.approve`.
      * - `SEO_ARTICLE_REVISION_REQUIRED`: An article ID and its approved revision are required together.
@@ -12342,9 +14292,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_WORK_UNAVAILABLE`: Durable work storage is not configured; retry after service recovery.
      *   Recovery: `operations.discovery.get`.
      * - `SEO_WORK_SCHEDULE_REQUIRES_FLOW`: Recurring review requires delegated work. Recovery:
@@ -12391,9 +14338,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_WORK_UNAVAILABLE`: Durable work storage is not configured; retry after service recovery.
      *   Recovery: `operations.discovery.get`.
      * - `SEO_WORK_NOT_FOUND`: The work does not exist in the credential tenant. Recovery:
@@ -12488,11 +14432,13 @@ export interface SitesModuleClient {
     /**
      * List sites SEO work.
      *
-     * List persisted SEO work loops and their current autonomy status so Flow and manual UI share the
-     * same state. Price rule: cached reads cost zero; provider calls stay within the declared boundary
-     * and record billed cost.
+     * List persisted SEO work loops and their current autonomy status and next action so Flow and
+     * manual UI share the same state. Include scope or constraints for the tracked keywords, prompts
+     * and market or the spending cap and allowed operations; sites.seo.work.get returns them too.
+     * Price rule: cached reads cost zero; provider calls stay within the declared boundary and record
+     * billed cost.
      *
-     * Operation `sites.seo.work.list` (query, beta, contract v3).
+     * Operation `sites.seo.work.list` (query, beta, contract v4).
      * Cursor-paginated: `iterate("sites.seo.work.list", input)` walks every page.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
@@ -12528,9 +14474,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_WORK_UNAVAILABLE`: Durable work storage is not configured; retry after service recovery.
      *   Recovery: `operations.discovery.get`.
      * - `SEO_WORK_NOT_FOUND`: The work does not exist in the credential tenant. Recovery:
@@ -12599,9 +14542,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_NOT_FOUND`: The site does not exist in this account. Recovery: `sites.list`.
      * - `SITE_ANALYTICS_SITE_NOT_FOUND`: The analytics site does not exist in this account. Recovery:
      *   `analytics.properties.list`.
@@ -12634,9 +14574,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_NOT_FOUND`: The site does not exist in this account. Recovery: `sites.list`.
      * - `SITE_ENV_VAR_NOT_FOUND`: The production secrets have no secret with this name. Recovery:
      *   `sites.variables.list`.
@@ -12678,9 +14615,6 @@ export interface SitesModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_NOT_FOUND`: The site does not exist in this account. Recovery: `sites.list`.
      * - `SITE_SECRETS_NOT_CONFIGURED`: The secret grant key and the secrets broker URL are not
      *   configured on this API. Recovery: `sites.get`.
@@ -12763,9 +14697,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_NOT_FOUND`: The site does not exist in this account. Recovery: `sites.list`.
      * - `SITE_HOSTING_NOT_CONFIGURED`: The Cloudflare site hosting variables are missing on this API.
      *   Recovery: `sites.list`.
@@ -12802,9 +14733,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_NOT_FOUND`: The site does not exist in this account. Recovery: `sites.list`.
      * - `SITE_ANALYTICS_NOT_CONFIGURED`: Website analytics is not wired on this API; an operator must
      *   configure it. Recovery: `sites.get`.
@@ -12846,9 +14774,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `WEBSITE_AUDIT_INPUT_INVALID`: Neither sitemapUrl nor at least one URL in urls was provided.
      *   Recovery: `sites.audits.create`.
      * - `WEBSITE_AUDIT_SITEMAP_UNREACHABLE`: The provided sitemapUrl could not be fetched or was
@@ -12908,9 +14833,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_NOT_FOUND`: The site does not exist in this account. Recovery: `sites.list`.
      * - `SITE_BUILD_VARIABLE_NOT_FOUND`: The site has no public build variable with this name. Recovery:
      *   `sites.buildVariables.list`.
@@ -12968,9 +14890,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_NOT_FOUND`: The site does not exist in this account. Recovery: `sites.list`.
      * - `SITE_BUILD_VARIABLE_NAME_NOT_PUBLIC`: The name does not start with VITE_ or PUBLIC_; it may be
      *   a secret. Recovery: `sites.variables.grants.create`.
@@ -13041,9 +14960,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_NOT_FOUND`: The site does not exist in this account. Recovery: `sites.list`.
      * - `SITE_CHANGE_PREVIEW_UNAVAILABLE`: The repository policy would not end the change as a pull
      *   request preview: pull requests are never opened, or changes push to the production branch.
@@ -13137,9 +15053,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `REPOSITORY_CONNECTION_NOT_FOUND`: The repository connection does not exist or is disconnected.
      *   Recovery: `repositories.list`.
      * - `SITE_REPOSITORY_PURPOSE_MISMATCH`: The repository connection does not have purpose website.
@@ -13147,7 +15060,7 @@ export interface SitesFlatMethods {
      * - `SITE_ALREADY_EXISTS`: The connection already has a site (recovery reads it), or the slug is
      *   taken. Recovery: `sites.get`.
      * - `SITE_LIMIT_REACHED`: The account hosts as many sites as its plan includes plus its extra sites
-     *   (context.limit, context.current): buy an extra site (EUR 10 net/month) or choose a larger plan.
+     *   (context.limit, context.current): buy an extra site (EUR 15 net/month) or choose a larger plan.
      *   Recovery: `billing.entitlements.get`.
      *
      * @example Import site
@@ -13191,9 +15104,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_NOT_FOUND`: The site does not exist in this account. Recovery: `sites.list`.
      * - `SITE_DEPLOYMENT_IN_PROGRESS`: A deployment is queued, building or uploading. Wait until it is
      *   ready or failed, then delete the site. Recovery: `sites.deployments.list`.
@@ -13231,9 +15141,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_NOT_FOUND`: The site does not exist in this account. Recovery: `sites.list`.
      * - `SITE_DEPLOYMENT_NOT_FOUND`: The deployment does not belong to this site. Recovery:
      *   `sites.deployments.list`.
@@ -13278,9 +15185,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_NOT_FOUND`: The site does not exist in this account. Recovery: `sites.list`.
      *
      * @example Preview deployment
@@ -13433,9 +15337,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_NOT_FOUND`: The site does not exist in this account. Recovery: `sites.list`.
      * - `SITE_DEPLOYMENT_NOT_FOUND`: The deployment does not belong to this site. Recovery:
      *   `sites.deployments.list`.
@@ -13477,9 +15378,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_NOT_FOUND`: The site does not exist in this account. Recovery: `sites.list`.
      * - `SITE_DEPLOYMENT_NOT_FOUND`: The deployment does not belong to this site. Recovery:
      *   `sites.deployments.list`.
@@ -13522,8 +15420,6 @@ export interface SitesFlatMethods {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_NOT_FOUND`: The site does not exist in this account. Recovery: `sites.list`.
      * - `SITE_DOMAIN_INVALID`: The hostname is not a valid domain name. Recovery:
      *   `sites.domains.create`.
@@ -13543,7 +15439,7 @@ export interface SitesFlatMethods {
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
      *   Reason SITE_DOMAIN_DNS_RECORDS_EXIST: A, AAAA or CNAME records on the hostname or its root/www
      *   counterpart point elsewhere (details.records); repeat with replaceDnsRecords: true after the
-     *   person confirmed. Recovery: `sites.domains.create`.
+     *   person confirmed.
      * - `SITE_HOSTING_NOT_CONFIGURED`: The Cloudflare site hosting variables are missing on this API.
      *   Recovery: `sites.list`.
      * - `SITE_HOSTING_PROVIDER_ERROR`: Cloudflare rejected or did not answer the request; retry the
@@ -13585,9 +15481,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_NOT_FOUND`: The site does not exist in this account. Recovery: `sites.list`.
      * - `SITE_DOMAIN_NOT_FOUND`: The domain does not belong to this site. Recovery:
      *   `sites.domains.list`.
@@ -13654,9 +15547,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_NOT_FOUND`: The site does not exist in this account. Recovery: `sites.list`.
      * - `SITE_DOMAIN_NOT_FOUND`: The domain does not belong to this site. Recovery:
      *   `sites.domains.list`.
@@ -13697,9 +15587,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_NOT_FOUND`: The site does not exist in this account. Recovery: `sites.list`.
      * - `SITE_DOMAIN_NOT_FOUND`: The domain does not belong to this site. Recovery:
      *   `sites.domains.list`.
@@ -13839,9 +15726,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_MIGRATION_NOT_FOUND`: No website migration with this id exists in the account (it was
      *   deleted, or expired unverified). Recovery: `sites.migrations.list`.
      * - `SITE_MIGRATION_OWNERSHIP_UNVERIFIED`: Ownership of the source website is not verified yet;
@@ -13926,8 +15810,6 @@ export interface SitesFlatMethods {
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_MIGRATION_NOT_FOUND`: No website migration with this id exists in the account (it was
      *   deleted, or expired unverified). Recovery: `sites.migrations.list`.
      * - `SITE_MIGRATION_WORKFLOW_NOT_CONFIGURED`: This runtime has no migration worker (Temporal) wired;
@@ -13960,8 +15842,6 @@ export interface SitesFlatMethods {
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_MIGRATION_NOT_FOUND`: No website migration with this id exists in the account (it was
      *   deleted, or expired unverified). Recovery: `sites.migrations.list`.
      * - `SITE_MIGRATION_OWNERSHIP_UNVERIFIED`: Ownership of the source website is not verified yet;
@@ -14040,9 +15920,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_MIGRATION_URL_INVALID`: sourceUrl or referenceUrl (context.field) is not a website address
      *   (a domain such as example.com, or an http(s):// URL) without credentials; bare domains and
      *   http:// are read as https://. Recovery: `sites.migrations.create`.
@@ -14099,9 +15976,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_MIGRATION_NOT_FOUND`: No website migration with this id exists in the account (it was
      *   deleted, or expired unverified). Recovery: `sites.migrations.list`.
      * - `SITE_MIGRATION_RESOURCES_UNAVAILABLE`: The staging repository, preview or crawl artefacts could
@@ -14215,9 +16089,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_MIGRATION_NOT_FOUND`: No website migration with this id exists in the account (it was
      *   deleted, or expired unverified). Recovery: `sites.migrations.list`.
      * - `SITE_MIGRATION_OWNERSHIP_UNVERIFIED`: Ownership of the source website is not verified yet;
@@ -14269,8 +16140,9 @@ export interface SitesFlatMethods {
     /**
      * List sites migrations.
      *
-     * Returns the migrations, newest first. The unverified preview cap and how much of it is used:
-     * sites.capabilities.get.
+     * Returns the migrations, newest first. Include ownership.challenges for verification instructions
+     * and latestBuilds.preview or latestBuilds.full for build details. The unverified preview cap and
+     * how much of it is used: sites.capabilities.get. Read one with sites.migrations.get.
      *
      * Operation `sites.migrations.list` (query, beta, contract v1).
      * Cursor-paginated: `iterate("sites.migrations.list", input)` walks every page.
@@ -14301,8 +16173,6 @@ export interface SitesFlatMethods {
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_MIGRATION_NOT_FOUND`: No website migration with this id exists in the account (it was
      *   deleted, or expired unverified). Recovery: `sites.migrations.list`.
      * - `SITE_MIGRATION_OWNERSHIP_NOT_FOUND`: No checked proof matched (context.checks). The message
@@ -14339,8 +16209,6 @@ export interface SitesFlatMethods {
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_MIGRATION_NOT_FOUND`: No website migration with this id exists in the account (it was
      *   deleted, or expired unverified). Recovery: `sites.migrations.list`.
      * - `SITE_MIGRATION_CRAWL_NOT_FOUND`: No crawl with this id exists for the migration (it was deleted
@@ -14411,8 +16279,6 @@ export interface SitesFlatMethods {
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_MIGRATION_NOT_FOUND`: No website migration with this id exists in the account (it was
      *   deleted, or expired unverified). Recovery: `sites.migrations.list`.
      * - `SITE_MIGRATION_PLAN_NOT_FOUND`: No plan exists for the migration and scope yet. Recovery:
@@ -14481,8 +16347,6 @@ export interface SitesFlatMethods {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_MIGRATION_NOT_FOUND`: No website migration with this id exists in the account (it was
      *   deleted, or expired unverified). Recovery: `sites.migrations.list`.
      * - `SITE_MIGRATION_OWNERSHIP_UNVERIFIED`: Ownership of the source website is not verified yet;
@@ -14529,7 +16393,7 @@ export interface SitesFlatMethods {
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
      *   Reason SITE_DOMAIN_DNS_RECORDS_EXIST: address records on the source host point elsewhere; repeat
-     *   with replaceDnsRecords: true after the person confirmed. Recovery: `sites.migrations.publish`.
+     *   with replaceDnsRecords: true after the person confirmed.
      * - `SITE_HOSTING_NOT_CONFIGURED`: The Cloudflare site hosting variables are missing on this API.
      *   Recovery: `sites.list`.
      * - `SITE_HOSTING_PROVIDER_ERROR`: Cloudflare rejected or did not answer the request; retry the
@@ -14565,9 +16429,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_MIGRATION_NOT_FOUND`: No website migration with this id exists in the account (it was
      *   deleted, or expired unverified). Recovery: `sites.migrations.list`.
      * - `SITE_MIGRATION_CUSTOMER_REPOSITORY_REQUIRED`: Staging is kept until the customer site exists:
@@ -14612,9 +16473,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_MIGRATION_NOT_FOUND`: No website migration with this id exists in the account (it was
      *   deleted, or expired unverified). Recovery: `sites.migrations.list`.
      * - `SITE_MIGRATION_OWNERSHIP_UNVERIFIED`: Ownership of the source website is not verified yet;
@@ -14667,8 +16525,6 @@ export interface SitesFlatMethods {
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_NOT_FOUND`: The site does not exist in this account. Recovery: `sites.list`.
      * - `SITE_PARITY_CANDIDATE_NOT_PREVIEW`: The candidate origin is not the preview URL of a deployment
      *   of the given site. Recovery: `sites.deployments.list`.
@@ -14711,8 +16567,6 @@ export interface SitesFlatMethods {
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_NOT_FOUND`: The site does not exist in this account. Recovery: `sites.list`.
      * - `SITE_PARITY_CANDIDATE_NOT_PREVIEW`: The candidate origin is not the preview URL of a deployment
      *   of the given site. Recovery: `sites.deployments.list`.
@@ -14775,9 +16629,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_NOT_FOUND`: The site does not exist in this account. Recovery: `sites.list`.
      * - `SITE_PREVIEW_PASSWORD_REQUIRED`: Mode password was chosen without a password and the site has
      *   none yet. Recovery: `sites.previews.protection.update`.
@@ -14867,8 +16718,6 @@ export interface SitesFlatMethods {
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEARCH_CONSOLE_INDEXING_API_DISABLED`: Google Indexing API submissions are disabled; submit or
      *   inspect sitemaps instead. Recovery: `sites.searchConsole.sitemaps.list`.
      *
@@ -14927,7 +16776,7 @@ export interface SitesFlatMethods {
      * cannot be combined with a query filter). searchType selects web, image, video, news, discover,
      * or google_news. Returns up to limit rows unpaginated plus a reusable artifact reference.
      *
-     * Operation `sites.searchConsole.performance.get` (query, beta, contract v3).
+     * Operation `sites.searchConsole.performance.get` (query, beta, contract v4).
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
      * - `SEARCH_CONSOLE_CONNECTION_REQUIRED`: Google Search Console is not connected for this account.
@@ -14982,9 +16831,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEARCH_CONSOLE_CONNECTION_REQUIRED`: Google Search Console is not connected for this account.
      *   Recovery: `sites.searchConsole.connection.status.get`.
      * - `SEARCH_CONSOLE_REAUTHENTICATION_REQUIRED`: The Google Search Console OAuth connection expired
@@ -15102,9 +16948,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_ACTION_IDEMPOTENCY_CONFLICT`: The idempotency key was used with different action input.
      *   Recovery: `operations.discovery.get`.
      * - `SEO_ACTION_OPERATION_INVALID`: The operation allowlist contains an unknown or disallowed
@@ -15146,9 +16989,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_ACTION_NOT_FOUND`: The action id does not exist in the current tenant. Recovery:
      *   `operations.discovery.get`.
      * - `SEO_ACTION_REVIEW_REQUIRED`: The current action revision requires approval before execution.
@@ -15242,10 +17082,16 @@ export interface SitesFlatMethods {
     /**
      * List sites SEO actions.
      *
-     * Manage a fenced SEO action from planning through trusted evidence. Price rule: cached reads cost
-     * zero; provider calls stay within the declared boundary and record billed cost.
+     * List SEO actions with title, kind, priority, planning, execution and review status, revision and
+     * cost amounts in EUR cents. Name the fields a row needs in include: description, capabilities,
+     * verification, allowedOperationIds, targetDate, fenceToken, budgetReservationId, createdByUserId,
+     * lastProgressAt, createdAt, seoSiteId, workId, updatedAt, control, currency, publicationStatus
+     * and measurementStatus (null or [] when not included), and aiEvaluation, handoff, improvement,
+     * lastError, links, offsiteHandoff, preview and spec (omitted when not included). Read one action
+     * in full with sites.seo.actions.get. Price rule: cached reads cost zero; provider calls stay
+     * within the declared boundary and record billed cost.
      *
-     * Operation `sites.seo.actions.list` (query, beta, contract v2).
+     * Operation `sites.seo.actions.list` (query, beta, contract v3).
      * Cursor-paginated: `iterate("sites.seo.actions.list", input)` walks every page.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
@@ -15284,9 +17130,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_RECONCILE_UNAVAILABLE`: Repository reconciliation is not configured. Recovery:
      *   `operations.discovery.get`.
      * - `SEO_ACTION_NOT_FOUND`: The action does not exist in the tenant. Recovery:
@@ -15327,9 +17170,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_ACTION_IDEMPOTENCY_CONFLICT`: The idempotency key was used with different action input.
      *   Recovery: `operations.discovery.get`.
      * - `SEO_ACTION_OPERATION_INVALID`: The operation allowlist contains an unknown or disallowed
@@ -15373,9 +17213,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_AI_PROMPT_NOT_FOUND`: The tracked question does not exist or is no longer tracked.
      *   Recovery: `sites.seo.ai.prompts.list`.
      * - `SEO_SITE_CONTEXT_REQUIRED`: No website profile is saved for the account. Recovery:
@@ -15414,9 +17251,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_AI_PROMPT_NOT_FOUND`: The tracked question does not exist or is no longer tracked.
      *   Recovery: `sites.seo.ai.prompts.list`.
      * - `SEO_SITE_CONTEXT_REQUIRED`: No website profile with a domain is saved for the account.
@@ -15458,9 +17292,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_ACTION_NOT_FOUND`: The action does not exist in the current tenant. Recovery:
      *   `operations.discovery.get`.
      * - `SEO_AI_ANSWER_HANDOFF_MISSING`: The action has no generated answer waiting to be added to the
@@ -15498,9 +17329,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Improve a tracked question
      * ```ts
@@ -15622,9 +17450,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_ACTION_NOT_FOUND`: The action does not exist in the current tenant. Recovery:
      *   `operations.discovery.get`.
      * - `SEO_AI_OFFSITE_HANDOFF_MISSING`: The action is not an off-site to-do, or it is not prepared
@@ -15663,9 +17488,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_AI_PROMPT_NOT_FOUND`: The tracked question does not exist or is no longer tracked.
      *   Recovery: `sites.seo.ai.prompts.list`.
      * - `SEO_SITE_CONTEXT_REQUIRED`: No website profile with a domain is saved for the account.
@@ -15695,7 +17517,7 @@ export interface SitesFlatMethods {
      * Track a prompt for AI visibility. Price rule: cached reads cost zero; provider calls stay within
      * the declared boundary and record billed cost.
      *
-     * Operation `sites.seo.ai.prompts.create` (mutation, beta, contract v7).
+     * Operation `sites.seo.ai.prompts.create` (mutation, beta, contract v8).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -15705,9 +17527,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_AI_UNAVAILABLE`: AI prompt storage is not configured. Recovery: `operations.discovery.get`.
      *
      * @example Typical request
@@ -15715,7 +17534,7 @@ export interface SitesFlatMethods {
      * await moreflow.sitesSeoAiPromptsCreate({
      *   prompt: "best seo tools",
      *   models: [
-     *     "chat_gpt:gpt-5.6-luna"
+     *     "chat_gpt"
      *   ],
      *   webSearch: true
      * });
@@ -15730,7 +17549,7 @@ export interface SitesFlatMethods {
      * Remove a prompt while preserving its history. Price rule: cached reads cost zero; provider calls
      * stay within the declared boundary and record billed cost.
      *
-     * Operation `sites.seo.ai.prompts.delete` (mutation, beta, contract v6).
+     * Operation `sites.seo.ai.prompts.delete` (mutation, beta, contract v7).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -15740,9 +17559,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_AI_UNAVAILABLE`: AI prompt storage is not configured. Recovery: `operations.discovery.get`.
      *
      * @example Typical request
@@ -15779,10 +17595,11 @@ export interface SitesFlatMethods {
     /**
      * List sites SEO AI prompts.
      *
-     * List tracked AI visibility prompts. Price rule: cached reads cost zero; provider calls stay
-     * within the declared boundary and record billed cost.
+     * List tracked AI visibility prompts with a promptPreview (first 280 characters); include prompt
+     * for the full text. Price rule: cached reads cost zero; provider calls stay within the declared
+     * boundary and record billed cost.
      *
-     * Operation `sites.seo.ai.prompts.list` (query, beta, contract v5).
+     * Operation `sites.seo.ai.prompts.list` (query, beta, contract v7).
      * Cursor-paginated: `iterate("sites.seo.ai.prompts.list", input)` walks every page.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
@@ -15792,7 +17609,14 @@ export interface SitesFlatMethods {
      *
      * @example Typical request
      * ```ts
-     * await moreflow.sitesSeoAiPromptsList({});
+     * await moreflow.sitesSeoAiPromptsList({
+     *   include: [
+     *     "prompt",
+     *     "models",
+     *     "intent",
+     *     "linkedKeyword"
+     *   ]
+     * });
      * ```
      *
      * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
@@ -15804,7 +17628,7 @@ export interface SitesFlatMethods {
      * Run tracked AI prompts under a caller ceiling. Price rule: cached reads cost zero; provider
      * calls stay within the declared boundary and record billed cost.
      *
-     * Operation `sites.seo.ai.prompts.run` (mutation, beta, contract v6).
+     * Operation `sites.seo.ai.prompts.run` (mutation, beta, contract v8).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -15814,9 +17638,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_MARKET_MISSING`: No saved market and no complete market override exists. Recovery:
      *   `sites.seo.market.update`.
      * - `SEO_MARKET_LANGUAGE_UNSUPPORTED`: The requested location and language pair is unsupported.
@@ -15906,9 +17727,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_AI_UNAVAILABLE`: AI prompt storage is not configured. Recovery: `operations.discovery.get`.
      * - `SEO_AI_OVER_CEILING`: The AI schedule estimate exceeds its monthly ceiling. Recovery:
      *   `sites.seo.ai.prompts.estimate`.
@@ -15929,7 +17747,7 @@ export interface SitesFlatMethods {
      * List AI prompt visibility snapshots. Price rule: cached reads cost zero; provider calls stay
      * within the declared boundary and record billed cost.
      *
-     * Operation `sites.seo.ai.prompts.snapshots.list` (query, beta, contract v4).
+     * Operation `sites.seo.ai.prompts.snapshots.list` (query, beta, contract v5).
      * Cursor-paginated: `iterate("sites.seo.ai.prompts.snapshots.list", input)` walks every page.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
@@ -15951,12 +17769,12 @@ export interface SitesFlatMethods {
      * Suggest buyer-decision AI questions to track (shortlist, comparison, pricing, use case,
      * objection) from the site services, audience, competitors, tracked keywords and recurring CRM
      * customer questions. At most 12 in total (paged with limit and cursor), balanced across the
-     * intents, each in the market language (item.language); questions already tracked are left out,
-     * and no question names the business brand or domain. Track one with sites.seo.ai.prompts.create,
-     * passing its intent and linkedKeyword. No provider call. Price rule: cached reads cost zero;
-     * provider calls stay within the declared boundary and record billed cost.
+     * intents, each in the market language (item.language) and at most 240 characters; questions
+     * already tracked are left out, and no question names the business brand or domain. Track one with
+     * sites.seo.ai.prompts.create, passing its intent and linkedKeyword. No provider call. Price rule:
+     * cached reads cost zero; provider calls stay within the declared boundary and record billed cost.
      *
-     * Operation `sites.seo.ai.prompts.suggestions.list` (query, beta, contract v4).
+     * Operation `sites.seo.ai.prompts.suggestions.list` (query, beta, contract v5).
      * Cursor-paginated: `iterate("sites.seo.ai.prompts.suggestions.list", input)` walks every page.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
@@ -16007,9 +17825,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_ARTICLE_REVISION_NOT_FOUND`: The requested article revision was not found. Recovery:
      *   `sites.seo.articles.get`.
      * - `SEO_ARTICLE_STALE_REVISION`: The current article revision does not match the expected revision.
@@ -16033,7 +17848,7 @@ export interface SitesFlatMethods {
      * submitted content. Price rule: cached reads cost zero; provider calls stay within the declared
      * boundary and record billed cost.
      *
-     * Operation `sites.seo.articles.create` (mutation, beta, contract v3).
+     * Operation `sites.seo.articles.create` (mutation, beta, contract v4).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -16043,9 +17858,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_ARTICLE_CREATE_FAILED`: The SEO article could not be created. Recovery:
      *   `operations.discovery.get`.
      * - `SEO_ARTICLE_IDEMPOTENCY_CONFLICT`: The article or revision idempotency key was already used for
@@ -16095,7 +17907,7 @@ export interface SitesFlatMethods {
      * immutable revision. Retries replay the stored revision before invoking AI again. Price rule:
      * cached reads cost zero; provider calls stay within the declared boundary and record billed cost.
      *
-     * Operation `sites.seo.articles.generate` (mutation, beta, contract v3).
+     * Operation `sites.seo.articles.generate` (mutation, beta, contract v4).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -16105,9 +17917,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_ARTICLE_CREATE_FAILED`: The SEO article could not be created. Recovery:
      *   `operations.discovery.get`.
      * - `SEO_ARTICLE_GENERATION_FAILED`: The SEO article could not be generated. Recovery:
@@ -16162,9 +17971,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_ARTICLE_IDEMPOTENCY_CONFLICT`: The article or revision idempotency key was already used for
      *   different data. Recovery: `operations.discovery.get`.
      * - `SEO_ARTICLE_KEYWORD_GROUNDING`: The submitted or generated content is not grounded in the
@@ -16218,10 +18024,12 @@ export interface SitesFlatMethods {
     /**
      * List sites SEO articles.
      *
-     * List tenant-scoped SEO articles and their review status. Price rule: cached reads cost zero;
-     * provider calls stay within the declared boundary and record billed cost.
+     * List tenant-scoped SEO articles with their brief keywords, intent and review status. Include
+     * brief.businessContext, brief.sourceEvidence or brief.unsupportedFacts for those brief details,
+     * and workId or opportunityId for the links. Price rule: cached reads cost zero; provider calls
+     * stay within the declared boundary and record billed cost.
      *
-     * Operation `sites.seo.articles.list` (query, beta, contract v2).
+     * Operation `sites.seo.articles.list` (query, beta, contract v3).
      * Cursor-paginated: `iterate("sites.seo.articles.list", input)` walks every page.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
@@ -16242,7 +18050,7 @@ export interface SitesFlatMethods {
      * Append a human edit only against the exact current revision. Price rule: cached reads cost zero;
      * provider calls stay within the declared boundary and record billed cost.
      *
-     * Operation `sites.seo.articles.update` (mutation, beta, contract v3).
+     * Operation `sites.seo.articles.update` (mutation, beta, contract v4).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -16252,9 +18060,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_ARTICLE_IDEMPOTENCY_CONFLICT`: The article or revision idempotency key was already used for
      *   different data. Recovery: `operations.discovery.get`.
      * - `SEO_ARTICLE_KEYWORD_GROUNDING`: The submitted or generated content is not grounded in the
@@ -16301,9 +18106,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_AUDIT_FINDING_ALREADY_LINKED`: Audit finding already linked. Recovery:
      *   `operations.discovery.get`.
      * - `SEO_AUDIT_FINDING_CONFLICT`: Audit finding conflict. Recovery: `sites.seo.auditFindings.get`.
@@ -16341,9 +18143,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_AUDIT_FINDING_CONFLICT`: The audit finding revision is stale. Recovery:
      *   `sites.seo.auditFindings.get`.
      * - `SEO_AUDIT_FINDING_NOT_FOUND`: The audit finding was not found. Recovery:
@@ -16376,9 +18175,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_AUDIT_FINDING_CONFLICT`: The audit finding revision is stale. Recovery:
      *   `sites.seo.auditFindings.get`.
      * - `SEO_AUDIT_FINDING_NOT_FOUND`: The audit finding was not found. Recovery:
@@ -16421,8 +18217,9 @@ export interface SitesFlatMethods {
     /**
      * List sites SEO audit findings.
      *
-     * Run and manage bounded, evidence-backed SEO audit findings. Price rule: cached reads cost zero;
-     * provider calls stay within the declared boundary and record billed cost.
+     * List SEO audit findings. Use include for observations, evidence or decisionNote. Read one with
+     * sites.seo.auditFindings.get. Price rule: cached reads cost zero; provider calls stay within the
+     * declared boundary and record billed cost.
      *
      * Operation `sites.seo.auditFindings.list` (query, beta, contract v2).
      * Cursor-paginated: `iterate("sites.seo.auditFindings.list", input)` walks every page.
@@ -16475,9 +18272,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_AUDIT_IDEMPOTENCY_CONFLICT`: The idempotency key belongs to a recheck, or to another
      *   website. Recovery: `operations.discovery.get`.
      * - `SEO_AUDIT_NOT_FOUND`: The source audit report was not found. Recovery: `sites.seo.audits.list`.
@@ -16560,9 +18354,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_AUDIT_IDEMPOTENCY_CONFLICT`: The idempotency key belongs to a recheck. Recovery:
      *   `operations.discovery.get`.
      * - `SEO_AUDIT_NOT_FOUND`: The source audit report was not found. Recovery: `sites.seo.audits.list`.
@@ -16583,6 +18374,798 @@ export interface SitesFlatMethods {
      * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
      */
     sitesSeoAuditsRun(input: SitesContractMap["sites.seo.audits.run"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.audits.run"]['output']>;
+    /**
+     * Get sites SEO backlinks action plan.
+     *
+     * Read ranked backlink decisions, discovery prerequisites, risk assessment and tab counts. Checks
+     * sender availability only for prepared cold pitches. Does not send messages or refresh research.
+     *
+     * Operation `sites.seo.backlinks.actionPlan.get` (query, beta, contract v1).
+     *
+     * @example Backlink action plan before the first scan
+     * ```ts
+     * await moreflow.sitesSeoBacklinksActionPlanGet({
+     *   seoSiteId: "12345678-1234-4234-8234-123456789abd"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    sitesSeoBacklinksActionPlanGet(input?: SitesContractMap["sites.seo.backlinks.actionPlan.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.backlinks.actionPlan.get"]['output']>;
+    /**
+     * Propose sites SEO backlinks broken redirect.
+     *
+     * Propose a reviewed 301 redirect for a broken inbound link. Price rule: cached reads cost zero;
+     * provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.backlinks.broken.proposeRedirect` (mutation, beta, contract v1).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *
+     * @example Request review of a broken backlink redirect
+     * ```ts
+     * await moreflow.sitesSeoBacklinksBrokenProposeRedirect({
+     *   seoSiteId: "12345678-1234-4234-8234-123456789abd",
+     *   linkId: "12345678-1234-4234-8234-123456789abe"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    sitesSeoBacklinksBrokenProposeRedirect(input: SitesContractMap["sites.seo.backlinks.broken.proposeRedirect"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.backlinks.broken.proposeRedirect"]['output']>;
+    /**
+     * Export sites SEO backlinks disavow.
+     *
+     * Download selected disavow rules without submitting them to Google. Price rule: cached reads cost
+     * zero; provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.backlinks.disavow.export` (query, beta, contract v1).
+     *
+     * @example Preview an empty disavow file
+     * ```ts
+     * await moreflow.sitesSeoBacklinksDisavowExport({
+     *   seoSiteId: "12345678-1234-4234-8234-123456789abd"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    sitesSeoBacklinksDisavowExport(input?: SitesContractMap["sites.seo.backlinks.disavow.export"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.backlinks.disavow.export"]['output']>;
+    /**
+     * Get sites SEO backlinks health.
+     *
+     * Diagnose observed backlink health and trust gaps. Price rule: cached reads cost zero; provider
+     * calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.backlinks.health.get` (query, beta, contract v1).
+     *
+     * @example Check an unrefreshed website
+     * ```ts
+     * await moreflow.sitesSeoBacklinksHealthGet({
+     *   seoSiteId: "12345678-1234-4234-8234-123456789abd"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    sitesSeoBacklinksHealthGet(input?: SitesContractMap["sites.seo.backlinks.health.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.backlinks.health.get"]['output']>;
+    /**
+     * List sites SEO backlinks inbound links.
+     *
+     * List observed inbound links with risk and redirect evidence. Price rule: cached reads cost zero;
+     * provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.backlinks.inboundLinks.list` (query, beta, contract v1).
+     * Cursor-paginated: `iterate("sites.seo.backlinks.inboundLinks.list", input)` walks every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `INVALID_CURSOR`: The cursor is malformed, expired, or was issued for a different query.
+     *   Recovery: `sites.seo.backlinks.inboundLinks.list`.
+     *
+     * @example List broken backlinks
+     * ```ts
+     * await moreflow.sitesSeoBacklinksInboundLinksList({
+     *   seoSiteId: "12345678-1234-4234-8234-123456789abd",
+     *   limit: 50,
+     *   condition: "broken"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    sitesSeoBacklinksInboundLinksList(input?: SitesContractMap["sites.seo.backlinks.inboundLinks.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.backlinks.inboundLinks.list"]['output']>;
+    /**
+     * Mark sites SEO backlinks link reviewed.
+     *
+     * Set or reset the review decision for one inbound link. Price rule: cached reads cost zero;
+     * provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.backlinks.link.markReviewed` (mutation, beta, contract v1).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *
+     * @example Ignore an incorrect spam flag
+     * ```ts
+     * await moreflow.sitesSeoBacklinksLinkMarkReviewed({
+     *   seoSiteId: "12345678-1234-4234-8234-123456789abd",
+     *   linkId: "12345678-1234-4234-8234-123456789abe",
+     *   reviewState: "ignored_false_positive"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    sitesSeoBacklinksLinkMarkReviewed(input: SitesContractMap["sites.seo.backlinks.link.markReviewed"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.backlinks.link.markReviewed"]['output']>;
+    /**
+     * List sites SEO backlinks link opportunities.
+     *
+     * List ranked backlink opportunities for one site. Price rule: cached reads cost zero; provider
+     * calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.backlinks.linkOpportunities.list` (query, beta, contract v1).
+     * Cursor-paginated: `iterate("sites.seo.backlinks.linkOpportunities.list", input)` walks every
+     * page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `INVALID_CURSOR`: The cursor is malformed, expired, or was issued for a different query.
+     *   Recovery: `sites.seo.backlinks.linkOpportunities.list`.
+     *
+     * @example List ranked opportunities
+     * ```ts
+     * await moreflow.sitesSeoBacklinksLinkOpportunitiesList({
+     *   seoSiteId: "12345678-1234-4234-8234-123456789abd"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    sitesSeoBacklinksLinkOpportunitiesList(input?: SitesContractMap["sites.seo.backlinks.linkOpportunities.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.backlinks.linkOpportunities.list"]['output']>;
+    /**
+     * List sites SEO backlinks links.
+     *
+     * List observed inbound links with risk and redirect evidence. Price rule: cached reads cost zero;
+     * provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.backlinks.links.list` (query, beta, contract v1).
+     *
+     * @example List broken backlinks
+     * ```ts
+     * await moreflow.sitesSeoBacklinksLinksList({
+     *   seoSiteId: "12345678-1234-4234-8234-123456789abd",
+     *   filter: "broken",
+     *   limit: 50,
+     *   offset: 0
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     * @deprecated Use `sites.seo.backlinks.inboundLinks.list`; this operation may be removed after 2027-01-20T00:00:00.000Z.
+     */
+    sitesSeoBacklinksLinksList(input?: SitesContractMap["sites.seo.backlinks.links.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.backlinks.links.list"]['output']>;
+    /**
+     * Dismiss sites SEO backlinks opportunity.
+     *
+     * Dismiss a backlink opportunity. Price rule: cached reads cost zero; provider calls stay within
+     * the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.backlinks.opportunities.dismiss` (mutation, beta, contract v1).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *
+     * @example Dismiss a publisher
+     * ```ts
+     * await moreflow.sitesSeoBacklinksOpportunitiesDismiss({
+     *   seoSiteId: "12345678-1234-4234-8234-123456789abd",
+     *   opportunityId: "12345678-1234-4234-8234-123456789abe"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    sitesSeoBacklinksOpportunitiesDismiss(input: SitesContractMap["sites.seo.backlinks.opportunities.dismiss"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.backlinks.opportunities.dismiss"]['output']>;
+    /**
+     * List sites SEO backlinks opportunities.
+     *
+     * List ranked backlink opportunities for one site. Price rule: cached reads cost zero; provider
+     * calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.backlinks.opportunities.list` (query, beta, contract v1).
+     *
+     * @example List ranked opportunities
+     * ```ts
+     * await moreflow.sitesSeoBacklinksOpportunitiesList({
+     *   seoSiteId: "12345678-1234-4234-8234-123456789abd"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     * @deprecated Use `sites.seo.backlinks.linkOpportunities.list`; this operation may be removed after 2027-01-20T00:00:00.000Z.
+     */
+    sitesSeoBacklinksOpportunitiesList(input?: SitesContractMap["sites.seo.backlinks.opportunities.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.backlinks.opportunities.list"]['output']>;
+    /**
+     * Mark sites SEO backlinks opportunity claimed.
+     *
+     * Record an owner claim pending live link verification. Price rule: cached reads cost zero;
+     * provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.backlinks.opportunities.markClaimed` (mutation, beta, contract v1).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *
+     * @example Record a claim awaiting verification
+     * ```ts
+     * await moreflow.sitesSeoBacklinksOpportunitiesMarkClaimed({
+     *   seoSiteId: "12345678-1234-4234-8234-123456789abd",
+     *   opportunityId: "12345678-1234-4234-8234-123456789abe"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    sitesSeoBacklinksOpportunitiesMarkClaimed(input: SitesContractMap["sites.seo.backlinks.opportunities.markClaimed"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.backlinks.opportunities.markClaimed"]['output']>;
+    /**
+     * Pause sites SEO backlinks opportunity.
+     *
+     * Snooze a backlink opportunity until a future date. Price rule: cached reads cost zero; provider
+     * calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.backlinks.opportunities.pause` (mutation, beta, contract v1).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *
+     * @example Defer review of a publisher
+     * ```ts
+     * await moreflow.sitesSeoBacklinksOpportunitiesPause({
+     *   seoSiteId: "12345678-1234-4234-8234-123456789abd",
+     *   opportunityId: "12345678-1234-4234-8234-123456789abe",
+     *   resumeAt: "2099-01-01T00:00:00.000Z"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    sitesSeoBacklinksOpportunitiesPause(input: SitesContractMap["sites.seo.backlinks.opportunities.pause"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.backlinks.opportunities.pause"]['output']>;
+    /**
+     * Refresh sites SEO backlinks opportunity.
+     *
+     * Discover backlink opportunities from claims, citations, competitors, mentions and customers.
+     * Price rule: cached reads cost zero; provider calls stay within the declared boundary and record
+     * billed cost.
+     *
+     * Operation `sites.seo.backlinks.opportunities.refresh` (mutation, beta, contract v1).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     * - `SEO_PROVIDER_RATE_LIMITED`: DataForSEO refuses a request because its rate limit is reached.
+     *   Recovery: `operations.discovery.get`.
+     * - `SEO_PROVIDER_AUTH_FAILED`: DataForSEO credentials are rejected; an operator must repair
+     *   provider access. Recovery: `operations.discovery.get`.
+     * - `SEO_PROVIDER_ERROR`: DataForSEO returns a failed request or cannot be reached. Recovery:
+     *   `operations.discovery.get`.
+     * - `SEO_BILLING_SETTLEMENT_FAILED`: A provider charge cannot be recorded; reconcile billing before
+     *   retrying paid work. Recovery: `operations.discovery.get`.
+     * - `AI_QUOTA_EXCEEDED`: The account AI allowance cannot reserve the provider cost ceiling.
+     *   Recovery: `billing.entitlements.get`.
+     * - `SEO_RESEARCH_UNAVAILABLE`: The site lacks a domain or opportunity discovery is unavailable.
+     *   Recovery: `operations.discovery.get`.
+     *
+     * @example Discover new publishers
+     * ```ts
+     * await moreflow.sitesSeoBacklinksOpportunitiesRefresh({
+     *   seoSiteId: "12345678-1234-4234-8234-123456789abd"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    sitesSeoBacklinksOpportunitiesRefresh(input?: SitesContractMap["sites.seo.backlinks.opportunities.refresh"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.backlinks.opportunities.refresh"]['output']>;
+    /**
+     * Snooze sites SEO backlinks opportunity.
+     *
+     * Snooze a backlink opportunity until a future date. Price rule: cached reads cost zero; provider
+     * calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.backlinks.opportunities.snooze` (mutation, beta, contract v1).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *
+     * @example Defer review of a publisher
+     * ```ts
+     * await moreflow.sitesSeoBacklinksOpportunitiesSnooze({
+     *   seoSiteId: "12345678-1234-4234-8234-123456789abd",
+     *   opportunityId: "12345678-1234-4234-8234-123456789abe",
+     *   snoozeUntil: "2099-01-01T00:00:00.000Z"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     * @deprecated Use `sites.seo.backlinks.opportunities.pause`; this operation may be removed after 2027-01-20T00:00:00.000Z.
+     */
+    sitesSeoBacklinksOpportunitiesSnooze(input: SitesContractMap["sites.seo.backlinks.opportunities.snooze"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.backlinks.opportunities.snooze"]['output']>;
+    /**
+     * Approve sites SEO backlinks outreach and send.
+     *
+     * Approve the prepared pitch and schedule its email cadence. Price rule: cached reads cost zero;
+     * provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.backlinks.outreach.approveAndSend` (mutation, beta, contract v1).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *
+     * @example Approve an editorial pitch
+     * ```ts
+     * await moreflow.sitesSeoBacklinksOutreachApproveAndSend({
+     *   seoSiteId: "12345678-1234-4234-8234-123456789abd",
+     *   opportunityId: "12345678-1234-4234-8234-123456789abe",
+     *   approved: true
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    sitesSeoBacklinksOutreachApproveAndSend(input: SitesContractMap["sites.seo.backlinks.outreach.approveAndSend"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.backlinks.outreach.approveAndSend"]['output']>;
+    /**
+     * Approve sites SEO backlinks outreach campaign and launch.
+     *
+     * An owner or admin approves every checked pitch. Reject the entire batch if any target fails
+     * checks. Enroll into an inert draft and launch only on full enrollment. Resume or cancel a
+     * needs_attention campaign instead of launching it again.
+     *
+     * Operation `sites.seo.backlinks.outreach.campaigns.approveAndLaunch` (mutation, beta, contract
+     * v1).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *
+     * @example Backlink outreach campaigns.approveAndLaunch
+     * ```ts
+     * await moreflow.sitesSeoBacklinksOutreachCampaignsApproveAndLaunch({
+     *   seoSiteId: "12345678-1234-4234-8234-123456789abd",
+     *   connectionId: "12345678-1234-4234-8234-123456789abe",
+     *   opportunityIds: [
+     *     "12345678-1234-4234-8234-123456789abf"
+     *   ],
+     *   approved: true,
+     *   followUpCount: 1
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    sitesSeoBacklinksOutreachCampaignsApproveAndLaunch(input: SitesContractMap["sites.seo.backlinks.outreach.campaigns.approveAndLaunch"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.backlinks.outreach.campaigns.approveAndLaunch"]['output']>;
+    /**
+     * Cancel sites SEO backlinks outreach campaign.
+     *
+     * Pause the campaign at the provider and read its recipients. Pitches the provider confirms were
+     * never sent leave the campaign, become drafts again and lose their cooldown. Sent or unconfirmed
+     * pitches keep it.
+     *
+     * Operation `sites.seo.backlinks.outreach.campaigns.cancel` (mutation, beta, contract v1).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *
+     * @example Backlink outreach campaigns.cancel
+     * ```ts
+     * await moreflow.sitesSeoBacklinksOutreachCampaignsCancel({
+     *   seoSiteId: "12345678-1234-4234-8234-123456789abd",
+     *   connectionId: "12345678-1234-4234-8234-123456789abe",
+     *   campaignId: "123"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    sitesSeoBacklinksOutreachCampaignsCancel(input: SitesContractMap["sites.seo.backlinks.outreach.campaigns.cancel"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.backlinks.outreach.campaigns.cancel"]['output']>;
+    /**
+     * List sites SEO backlinks outreach campaigns.
+     *
+     * Page through cold drafts grouped by source and launched provider campaigns, with pitch previews
+     * and conversion counts.
+     *
+     * Operation `sites.seo.backlinks.outreach.campaigns.list` (query, beta, contract v1).
+     * Cursor-paginated: `iterate("sites.seo.backlinks.outreach.campaigns.list", input)` walks every
+     * page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `INVALID_CURSOR`: The cursor is malformed, expired, or was issued for a different query.
+     *   Recovery: `sites.seo.backlinks.outreach.campaigns.list`.
+     *
+     * @example Backlink outreach campaigns.list
+     * ```ts
+     * await moreflow.sitesSeoBacklinksOutreachCampaignsList({
+     *   seoSiteId: "12345678-1234-4234-8234-123456789abd",
+     *   limit: 20
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     * @deprecated Use `sites.seo.backlinks.outreach.campaignSummaries.list`; this operation may be removed after 2027-01-21T00:00:00.000Z.
+     */
+    sitesSeoBacklinksOutreachCampaignsList(input?: SitesContractMap["sites.seo.backlinks.outreach.campaigns.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.backlinks.outreach.campaigns.list"]['output']>;
+    /**
+     * Pause sites SEO backlinks outreach campaign.
+     *
+     * Pause sending at the provider and record the paused state for every linked opportunity on the
+     * site.
+     *
+     * Operation `sites.seo.backlinks.outreach.campaigns.pause` (mutation, beta, contract v1).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *
+     * @example Backlink outreach campaigns.pause
+     * ```ts
+     * await moreflow.sitesSeoBacklinksOutreachCampaignsPause({
+     *   seoSiteId: "12345678-1234-4234-8234-123456789abd",
+     *   connectionId: "12345678-1234-4234-8234-123456789abe",
+     *   campaignId: "123"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    sitesSeoBacklinksOutreachCampaignsPause(input: SitesContractMap["sites.seo.backlinks.outreach.campaigns.pause"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.backlinks.outreach.campaigns.pause"]['output']>;
+    /**
+     * Resume sites SEO backlinks outreach campaign.
+     *
+     * Read the campaign and its recipients at the provider, enroll the approved recipients it is
+     * missing and start it. Works on recoverable campaigns only, including ones paused before the
+     * launch was confirmed. Sends nothing when the provider state cannot be confirmed.
+     *
+     * Operation `sites.seo.backlinks.outreach.campaigns.resume` (mutation, beta, contract v1).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *
+     * @example Backlink outreach campaigns.resume
+     * ```ts
+     * await moreflow.sitesSeoBacklinksOutreachCampaignsResume({
+     *   seoSiteId: "12345678-1234-4234-8234-123456789abd",
+     *   connectionId: "12345678-1234-4234-8234-123456789abe",
+     *   campaignId: "123"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    sitesSeoBacklinksOutreachCampaignsResume(input: SitesContractMap["sites.seo.backlinks.outreach.campaigns.resume"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.backlinks.outreach.campaigns.resume"]['output']>;
+    /**
+     * List sites SEO backlinks outreach campaign summaries.
+     *
+     * Page through cold drafts grouped by source and launched provider campaigns, with conversion
+     * counts. Include targets for pitch previews.
+     *
+     * Operation `sites.seo.backlinks.outreach.campaignSummaries.list` (query, beta, contract v1).
+     * Cursor-paginated: `iterate("sites.seo.backlinks.outreach.campaignSummaries.list", input)` walks
+     * every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `INVALID_CURSOR`: The cursor is malformed, expired, or was issued for a different query.
+     *   Recovery: `sites.seo.backlinks.outreach.campaignSummaries.list`.
+     *
+     * @example Backlink outreach campaigns.list
+     * ```ts
+     * await moreflow.sitesSeoBacklinksOutreachCampaignSummariesList({
+     *   seoSiteId: "12345678-1234-4234-8234-123456789abd",
+     *   limit: 20
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    sitesSeoBacklinksOutreachCampaignSummariesList(input?: SitesContractMap["sites.seo.backlinks.outreach.campaignSummaries.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.backlinks.outreach.campaignSummaries.list"]['output']>;
+    /**
+     * Cancel sites SEO backlinks outreach.
+     *
+     * Stop this backlink outreach enrollment permanently. Price rule: cached reads cost zero; provider
+     * calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.backlinks.outreach.cancel` (mutation, beta, contract v1).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *
+     * @example Cancel remaining sends
+     * ```ts
+     * await moreflow.sitesSeoBacklinksOutreachCancel({
+     *   seoSiteId: "12345678-1234-4234-8234-123456789abd",
+     *   opportunityId: "12345678-1234-4234-8234-123456789abe"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    sitesSeoBacklinksOutreachCancel(input: SitesContractMap["sites.seo.backlinks.outreach.cancel"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.backlinks.outreach.cancel"]['output']>;
+    /**
+     * Create sites SEO backlinks outreach draft.
+     *
+     * Prepare a grounded editorial outreach draft without sending. Price rule: cached reads cost zero;
+     * provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.backlinks.outreach.drafts.create` (mutation, beta, contract v1).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *
+     * @example Draft an editorial suggestion
+     * ```ts
+     * await moreflow.sitesSeoBacklinksOutreachDraftsCreate({
+     *   seoSiteId: "12345678-1234-4234-8234-123456789abd",
+     *   opportunityId: "12345678-1234-4234-8234-123456789abe"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    sitesSeoBacklinksOutreachDraftsCreate(input: SitesContractMap["sites.seo.backlinks.outreach.drafts.create"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.backlinks.outreach.drafts.create"]['output']>;
+    /**
+     * Update sites SEO backlinks outreach draft.
+     *
+     * Edit a backlink outreach draft and recheck recipient and content. Price rule: cached reads cost
+     * zero; provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.backlinks.outreach.drafts.update` (mutation, beta, contract v1).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *
+     * @example Disable follow-ups
+     * ```ts
+     * await moreflow.sitesSeoBacklinksOutreachDraftsUpdate({
+     *   seoSiteId: "12345678-1234-4234-8234-123456789abd",
+     *   opportunityId: "12345678-1234-4234-8234-123456789abe",
+     *   followUpCount: 0
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    sitesSeoBacklinksOutreachDraftsUpdate(input: SitesContractMap["sites.seo.backlinks.outreach.drafts.update"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.backlinks.outreach.drafts.update"]['output']>;
+    /**
+     * List sites SEO backlinks outreach items.
+     *
+     * List editorial drafts and their delivery and follow-up status. Price rule: cached reads cost
+     * zero; provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.backlinks.outreach.items.list` (query, beta, contract v2).
+     * Cursor-paginated: `iterate("sites.seo.backlinks.outreach.items.list", input)` walks every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `INVALID_CURSOR`: The cursor is malformed, expired, or was issued for a different query.
+     *   Recovery: `sites.seo.backlinks.outreach.items.list`.
+     *
+     * @example List editorial outreach
+     * ```ts
+     * await moreflow.sitesSeoBacklinksOutreachItemsList({
+     *   seoSiteId: "12345678-1234-4234-8234-123456789abd"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    sitesSeoBacklinksOutreachItemsList(input?: SitesContractMap["sites.seo.backlinks.outreach.items.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.backlinks.outreach.items.list"]['output']>;
+    /**
+     * List sites SEO backlinks outreach.
+     *
+     * List editorial drafts and their delivery and follow-up status. Price rule: cached reads cost
+     * zero; provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.backlinks.outreach.list` (query, beta, contract v1).
+     *
+     * @example List editorial outreach
+     * ```ts
+     * await moreflow.sitesSeoBacklinksOutreachList({
+     *   seoSiteId: "12345678-1234-4234-8234-123456789abd"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     * @deprecated Use `sites.seo.backlinks.outreach.items.list`; this operation may be removed after 2027-01-20T00:00:00.000Z.
+     */
+    sitesSeoBacklinksOutreachList(input?: SitesContractMap["sites.seo.backlinks.outreach.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.backlinks.outreach.list"]['output']>;
+    /**
+     * Pause sites SEO backlinks outreach.
+     *
+     * Pause this backlink outreach enrollment. Price rule: cached reads cost zero; provider calls stay
+     * within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.backlinks.outreach.pause` (mutation, beta, contract v1).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *
+     * @example Pause remaining sends
+     * ```ts
+     * await moreflow.sitesSeoBacklinksOutreachPause({
+     *   seoSiteId: "12345678-1234-4234-8234-123456789abd",
+     *   opportunityId: "12345678-1234-4234-8234-123456789abe"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    sitesSeoBacklinksOutreachPause(input: SitesContractMap["sites.seo.backlinks.outreach.pause"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.backlinks.outreach.pause"]['output']>;
+    /**
+     * Prepare sites SEO backlinks outreach.
+     *
+     * Prepare a grounded editorial outreach draft without sending. Price rule: cached reads cost zero;
+     * provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.backlinks.outreach.prepare` (mutation, beta, contract v1).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *
+     * @example Draft an editorial suggestion
+     * ```ts
+     * await moreflow.sitesSeoBacklinksOutreachPrepare({
+     *   seoSiteId: "12345678-1234-4234-8234-123456789abd",
+     *   opportunityId: "12345678-1234-4234-8234-123456789abe"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     * @deprecated Use `sites.seo.backlinks.outreach.drafts.create`; this operation may be removed after 2027-01-20T00:00:00.000Z.
+     */
+    sitesSeoBacklinksOutreachPrepare(input: SitesContractMap["sites.seo.backlinks.outreach.prepare"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.backlinks.outreach.prepare"]['output']>;
+    /**
+     * Get sites SEO backlinks outreach readiness.
+     *
+     * Inspect connected Instantly and Smartlead workspaces and list healthy, connected senders with
+     * active warmup.
+     *
+     * Operation `sites.seo.backlinks.outreach.readiness.get` (query, beta, contract v1).
+     *
+     * @example Backlink outreach readiness.get
+     * ```ts
+     * await moreflow.sitesSeoBacklinksOutreachReadinessGet({
+     *   seoSiteId: "12345678-1234-4234-8234-123456789abd"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    sitesSeoBacklinksOutreachReadinessGet(input?: SitesContractMap["sites.seo.backlinks.outreach.readiness.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.backlinks.outreach.readiness.get"]['output']>;
+    /**
+     * Update sites SEO backlinks outreach draft.
+     *
+     * Edit a backlink outreach draft and recheck recipient and content. Price rule: cached reads cost
+     * zero; provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.backlinks.outreach.updateDraft` (mutation, beta, contract v1).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *
+     * @example Disable follow-ups
+     * ```ts
+     * await moreflow.sitesSeoBacklinksOutreachUpdateDraft({
+     *   seoSiteId: "12345678-1234-4234-8234-123456789abd",
+     *   opportunityId: "12345678-1234-4234-8234-123456789abe",
+     *   followUpCount: 0
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     * @deprecated Use `sites.seo.backlinks.outreach.drafts.update`; this operation may be removed after 2027-01-20T00:00:00.000Z.
+     */
+    sitesSeoBacklinksOutreachUpdateDraft(input: SitesContractMap["sites.seo.backlinks.outreach.updateDraft"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.backlinks.outreach.updateDraft"]['output']>;
     /**
      * Get sites SEO backlinks overview.
      *
@@ -16619,6 +19202,34 @@ export interface SitesFlatMethods {
      * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
      */
     sitesSeoBacklinksOverviewGet(input: SitesContractMap["sites.seo.backlinks.overview.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.backlinks.overview.get"]['output']>;
+    /**
+     * Verify sites SEO backlinks placement.
+     *
+     * Verify a live backlink placement and stop remaining outreach follow-ups. Price rule: cached
+     * reads cost zero; provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.backlinks.placement.verify` (mutation, beta, contract v1).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     *
+     * @example Verify a backlink placement
+     * ```ts
+     * await moreflow.sitesSeoBacklinksPlacementVerify({
+     *   seoSiteId: "12345678-1234-4234-8234-123456789abd",
+     *   opportunityId: "12345678-1234-4234-8234-123456789abe"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    sitesSeoBacklinksPlacementVerify(input: SitesContractMap["sites.seo.backlinks.placement.verify"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.backlinks.placement.verify"]['output']>;
     /**
      * List sites SEO backlinks referring domains.
      *
@@ -16664,6 +19275,146 @@ export interface SitesFlatMethods {
      * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
      */
     sitesSeoBacklinksReferringDomainsList(input: SitesContractMap["sites.seo.backlinks.referringDomains.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.backlinks.referringDomains.list"]['output']>;
+    /**
+     * Refresh sites SEO backlink.
+     *
+     * Refresh the managed site backlink inventory and return its latest changes. Price rule: cached
+     * reads cost zero; provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.backlinks.refresh` (mutation, beta, contract v1).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     * - `SEO_PROVIDER_RATE_LIMITED`: DataForSEO refuses a request because its rate limit is reached.
+     *   Recovery: `operations.discovery.get`.
+     * - `SEO_PROVIDER_AUTH_FAILED`: DataForSEO credentials are rejected; an operator must repair
+     *   provider access. Recovery: `operations.discovery.get`.
+     * - `SEO_PROVIDER_ERROR`: DataForSEO returns a failed request or cannot be reached. Recovery:
+     *   `operations.discovery.get`.
+     * - `SEO_BILLING_SETTLEMENT_FAILED`: A provider charge cannot be recorded; reconcile billing before
+     *   retrying paid work. Recovery: `operations.discovery.get`.
+     * - `AI_QUOTA_EXCEEDED`: The account AI allowance cannot reserve the provider cost ceiling.
+     *   Recovery: `billing.entitlements.get`.
+     * - `SEO_RESEARCH_UNAVAILABLE`: The site lacks a domain or backlink refresh is unavailable.
+     *   Recovery: `operations.discovery.get`.
+     *
+     * @example Refresh inbound links for a managed website
+     * ```ts
+     * await moreflow.sitesSeoBacklinksRefresh({
+     *   seoSiteId: "12345678-1234-4234-8234-123456789abd"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    sitesSeoBacklinksRefresh(input?: SitesContractMap["sites.seo.backlinks.refresh"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.backlinks.refresh"]['output']>;
+    /**
+     * Create sites SEO check run.
+     *
+     * Start a background visibility check with Google rankings, AI answers, or both. Price rule:
+     * cached reads cost zero; provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.checkRuns.create` (mutation, beta, contract v1).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     * - `SEO_CHECK_RUNS_UNAVAILABLE`: Background SEO checks are unavailable on this server. Recovery:
+     *   `operations.discovery.get`.
+     * - `SEO_CHECK_START_FAILED`: The workflow could not start. Recovery: `sites.seo.checkRuns.create`.
+     *
+     * @example Start a background visibility check
+     * ```ts
+     * await moreflow.sitesSeoCheckRunsCreate({
+     *   sources: [
+     *     "google",
+     *     "ai"
+     *   ],
+     *   domain: "example.com"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    sitesSeoCheckRunsCreate(input?: SitesContractMap["sites.seo.checkRuns.create"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.checkRuns.create"]['output']>;
+    /**
+     * Get sites SEO check run.
+     *
+     * Read the progress and outcome of a background visibility check. Price rule: cached reads cost
+     * zero; provider calls stay within the declared boundary and record billed cost.
+     *
+     * Operation `sites.seo.checkRuns.get` (query, beta, contract v1).
+     *
+     * @example Read latest background visibility check
+     * ```ts
+     * await moreflow.sitesSeoCheckRunsGet({});
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    sitesSeoCheckRunsGet(input?: SitesContractMap["sites.seo.checkRuns.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.checkRuns.get"]['output']>;
+    /**
+     * List sites SEO check runs.
+     *
+     * Page through the 100 most recently updated checks and their Google and AI outcomes without
+     * starting provider work.
+     *
+     * Operation `sites.seo.checkRuns.list` (query, beta, contract v1).
+     * Cursor-paginated: `iterate("sites.seo.checkRuns.list", input)` walks every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `SEO_CHECK_RUNS_UNAVAILABLE`: Background SEO checks are unavailable on this server. Recovery:
+     *   `operations.discovery.get`.
+     * - `INVALID_CURSOR`: The cursor expired or belongs to another site. Recovery:
+     *   `operations.discovery.get`.
+     *
+     * @example List recent background visibility checks
+     * ```ts
+     * await moreflow.sitesSeoCheckRunsList({
+     *   limit: 10
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     * @deprecated Use `sites.seo.checkRunSummaries.list`; this operation may be removed after 2027-01-21T00:00:00.000Z.
+     */
+    sitesSeoCheckRunsList(input?: SitesContractMap["sites.seo.checkRuns.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.checkRuns.list"]['output']>;
+    /**
+     * List sites SEO check run summaries.
+     *
+     * Page through the 100 most recently updated checks without starting provider work. Include
+     * google, ai or error for results.
+     *
+     * Operation `sites.seo.checkRunSummaries.list` (query, beta, contract v1).
+     * Cursor-paginated: `iterate("sites.seo.checkRunSummaries.list", input)` walks every page.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `SEO_CHECK_RUNS_UNAVAILABLE`: Background SEO checks are unavailable on this server. Recovery:
+     *   `operations.discovery.get`.
+     * - `INVALID_CURSOR`: The cursor expired or belongs to another site. Recovery:
+     *   `operations.discovery.get`.
+     *
+     * @example List recent background visibility checks
+     * ```ts
+     * await moreflow.sitesSeoCheckRunSummariesList({
+     *   limit: 10
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    sitesSeoCheckRunSummariesList(input?: SitesContractMap["sites.seo.checkRunSummaries.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.checkRunSummaries.list"]['output']>;
     /**
      * Get sites SEO connection status.
      *
@@ -16735,10 +19486,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input). The
-     *   request has no Idempotency-Key header; resend it with one.
      * - `SEO_CRM_INSTRUMENTATION_UNAVAILABLE`: No CRM outcome adapter is configured; lead and revenue
      *   measurement remains unavailable. Recovery: `operations.discovery.get`.
      * - `SEO_CRM_OUTCOMES_INGESTION_FAILED`: CRM outcomes were not stored because the CRM read failed.
@@ -16756,6 +19503,22 @@ export interface SitesFlatMethods {
      * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
      */
     sitesSeoCrmOutcomesImport(input: SitesContractMap["sites.seo.crmOutcomes.import"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.crmOutcomes.import"]['output']>;
+    /**
+     * Get sites SEO diagnostics.
+     *
+     * Check SEO site links, domain, provider, market and rank tracking readiness without a paid
+     * request.
+     *
+     * Operation `sites.seo.diagnostics.get` (query, beta, contract v1).
+     *
+     * @example Read SEO readiness diagnostics
+     * ```ts
+     * await moreflow.sitesSeoDiagnosticsGet({});
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    sitesSeoDiagnosticsGet(input?: SitesContractMap["sites.seo.diagnostics.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.diagnostics.get"]['output']>;
     /**
      * Get sites SEO domain overview.
      *
@@ -16861,14 +19624,14 @@ export interface SitesFlatMethods {
      *
      * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
      */
-    sitesSeoIndexCoverageGet(input: SitesContractMap["sites.seo.indexCoverage.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.indexCoverage.get"]['output']>;
+    sitesSeoIndexCoverageGet(input?: SitesContractMap["sites.seo.indexCoverage.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.indexCoverage.get"]['output']>;
     /**
      * Schedule sites SEO index coverage rechecks.
      *
      * Schedule Search Console rechecks after a fix or submission. Price rule: cached reads cost zero;
      * provider calls stay within the declared boundary and record billed cost.
      *
-     * Operation `sites.seo.indexCoverage.scheduleRechecks` (mutation, beta, contract v4).
+     * Operation `sites.seo.indexCoverage.scheduleRechecks` (mutation, beta, contract v5).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -16878,9 +19641,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Typical request
      * ```ts
@@ -16912,9 +19672,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEARCH_CONSOLE_CONNECTION_REQUIRED`: No usable selected Search Console connection exists.
      *   Recovery: `sites.searchConsole.connection.status.get`.
      * - `SEARCH_CONSOLE_SITE_NOT_ACCESSIBLE`: The requested property or URL differs from the selected
@@ -16964,9 +19721,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_SETTINGS_REVISION_CONFLICT`: Inspection settings changed concurrently. Recovery:
      *   `sites.seo.indexCoverage.get`.
      *
@@ -16997,9 +19751,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Typical request
      * ```ts
@@ -17027,9 +19778,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_INDEXNOW_KEY_NOT_PREPARED`: No prepared key or live-page fetch adapter exists. Recovery:
      *   `sites.seo.indexNow.create`.
      *
@@ -17059,9 +19807,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_AI_INSIGHTS_UNAVAILABLE`: The metered AI insight adapter is not configured. Recovery:
      *   `operations.discovery.get`.
      * - `SEO_AI_INSIGHTS_FAILED`: Generation fails or returns an invalid structured result. Recovery:
@@ -17085,7 +19830,7 @@ export interface SitesFlatMethods {
      * Inspect due URLs against Google Search Console within the daily budget. Price rule: cached reads
      * cost zero; provider calls stay within the declared boundary and record billed cost.
      *
-     * Operation `sites.seo.inspections.run` (mutation, beta, contract v4).
+     * Operation `sites.seo.inspections.run` (mutation, beta, contract v5).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -17095,9 +19840,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEARCH_CONSOLE_CONNECTION_REQUIRED`: No usable selected Search Console connection exists.
      *   Recovery: `sites.searchConsole.connection.status.get`.
      * - `SEARCH_CONSOLE_SITE_NOT_ACCESSIBLE`: The requested property or URL differs from the selected
@@ -17142,9 +19884,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEARCH_CONSOLE_CONNECTION_REQUIRED`: No usable selected Search Console connection exists.
      *   Recovery: `sites.searchConsole.connection.status.get`.
      * - `SEARCH_CONSOLE_SITE_NOT_ACCESSIBLE`: The requested property or URL differs from the selected
@@ -17294,9 +20033,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_LOCAL_KEYWORD_NOT_FOUND`: The requested keyword does not exist or has been removed.
      *   Recovery: `sites.seo.local.locations.list`.
      * - `SEO_LOCAL_LOCATION_NOT_FOUND`: The keyword location does not exist or has been removed.
@@ -17426,9 +20162,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_LOCAL_RUN_NOT_FOUND`: The run does not exist in the credential tenant. Recovery:
      *   `sites.seo.local.gridRuns.list`.
      *
@@ -17459,9 +20192,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_LOCAL_LOCATION_NOT_FOUND`: The location does not exist or has been removed. Recovery:
      *   `sites.seo.local.locations.list`.
      * - `SEO_LOCAL_KEYWORD_LIMIT`: The location already tracks fifty keywords. Recovery:
@@ -17496,9 +20226,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_LOCAL_KEYWORD_NOT_FOUND`: The keyword does not exist in the credential tenant. Recovery:
      *   `sites.seo.local.locations.list`.
      *
@@ -17529,9 +20256,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_LOCAL_LOCATION_NOT_FOUND`: The location does not exist or has been removed. Recovery:
      *   `sites.seo.local.locations.list`.
      * - `SEO_LOCAL_LOCATION_COORDINATE_INVALID`: The coordinates cannot form a supported grid. Recovery:
@@ -17569,9 +20293,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_LOCAL_LOCATION_NOT_FOUND`: The location does not exist or has been removed. Recovery:
      *   `sites.seo.local.locations.list`.
      *
@@ -17624,9 +20345,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_LOCAL_LOCATION_NOT_FOUND`: The location does not exist or has been removed. Recovery:
      *   `sites.seo.local.locations.list`.
      * - `SEO_LOCAL_LOCATION_COORDINATE_INVALID`: The coordinates cannot form a supported grid. Recovery:
@@ -17659,9 +20377,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_MARKET_LANGUAGE_UNSUPPORTED`: The selected location does not support the requested market
      *   language. Recovery: `sites.seo.market.update`.
      *
@@ -17692,9 +20407,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_OPPORTUNITY_ALREADY_LINKED`: The opportunity already has linked work. Recovery:
      *   `operations.discovery.get`.
      * - `SEO_OPPORTUNITY_CONFLICT`: The opportunity changed; refresh and retry. Recovery:
@@ -17733,9 +20445,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_OPPORTUNITY_IDEMPOTENCY_CONFLICT`: The idempotency key was reused for different opportunity
      *   input. Recovery: `operations.discovery.get`.
      *
@@ -17767,9 +20476,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_OPPORTUNITY_ALREADY_LINKED`: The opportunity already has linked work. Recovery:
      *   `operations.discovery.get`.
      * - `SEO_OPPORTUNITY_CONFLICT`: The opportunity changed; refresh and retry. Recovery:
@@ -17806,9 +20512,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_OPPORTUNITY_IDEMPOTENCY_CONFLICT`: The idempotency key was reused for different opportunity
      *   input. Recovery: `operations.discovery.get`.
      * - `SEO_RESEARCH_NOT_FOUND`: One or more saved research results were not found. Recovery:
@@ -17845,9 +20548,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_OPPORTUNITY_IDEMPOTENCY_CONFLICT`: The idempotency key was reused for different opportunity
      *   input. Recovery: `operations.discovery.get`.
      * - `SEO_PAGE_SCORING_NO_OBSERVATIONS`: No Search Console property is linked to this SEO site, so
@@ -17908,9 +20608,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_OPPORTUNITY_CONFLICT`: The opportunity changed; refresh and retry. Recovery:
      *   `sites.seo.opportunities.get`.
      * - `SEO_OPPORTUNITY_NOT_FOUND`: The SEO opportunity was not found. Recovery:
@@ -17965,9 +20662,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_OPPORTUNITY_CONFLICT`: The opportunity changed; refresh and retry. Recovery:
      *   `sites.seo.opportunities.get`.
      * - `SEO_OPPORTUNITY_NOT_FOUND`: The SEO opportunity was not found. Recovery:
@@ -18001,9 +20695,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_OPPORTUNITY_PLAN_CONFLICT`: Opportunity plan conflict. Recovery:
      *   `sites.seo.opportunities.list`.
      * - `SEO_OPPORTUNITY_PLAN_NOT_FOUND`: Opportunity plan not found. Recovery:
@@ -18044,10 +20735,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input). The
-     *   request has no Idempotency-Key header; resend it with one.
      * - `SEO_OUTCOMES_INGESTION_FAILED`: Key events were not stored because the analytics read failed.
      *   Recovery: `operations.discovery.get`.
      * - `SEO_KEY_EVENT_INSTRUMENTATION_UNAVAILABLE`: Analytics key events cannot be read: connect Google
@@ -18087,10 +20774,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input). The
-     *   request has no Idempotency-Key header; resend it with one.
      * - `SEO_OUTCOME_REPORT_FAILED`: The SEO outcome report could not be persisted. Recovery:
      *   `operations.discovery.get`.
      *
@@ -18151,7 +20834,7 @@ export interface SitesFlatMethods {
      * Read one index coverage page. Price rule: cached reads cost zero; provider calls stay within the
      * declared boundary and record billed cost.
      *
-     * Operation `sites.seo.pages.get` (query, beta, contract v3).
+     * Operation `sites.seo.pages.get` (query, beta, contract v4).
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
      * - `SEO_PAGE_NOT_FOUND`: The page does not exist in the credential tenant. Recovery:
@@ -18174,7 +20857,7 @@ export interface SitesFlatMethods {
      * List index coverage pages with lifecycle, coverage group, and exclusion filters. Price rule:
      * cached reads cost zero; provider calls stay within the declared boundary and record billed cost.
      *
-     * Operation `sites.seo.pages.list` (query, beta, contract v3).
+     * Operation `sites.seo.pages.list` (query, beta, contract v4).
      * Cursor-paginated: `iterate("sites.seo.pages.list", input)` walks every page.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
@@ -18191,14 +20874,14 @@ export interface SitesFlatMethods {
      *
      * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
      */
-    sitesSeoPagesList(input: SitesContractMap["sites.seo.pages.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.pages.list"]['output']>;
+    sitesSeoPagesList(input?: SitesContractMap["sites.seo.pages.list"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.pages.list"]['output']>;
     /**
      * Reconcile sites SEO page diagnosis.
      *
      * Recompute the diagnosis for one URL from stored crawl and inspection signals. Price rule: cached
      * reads cost zero; provider calls stay within the declared boundary and record billed cost.
      *
-     * Operation `sites.seo.pages.reconcileDiagnosis` (mutation, beta, contract v4).
+     * Operation `sites.seo.pages.reconcileDiagnosis` (mutation, beta, contract v5).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -18208,9 +20891,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_PAGE_NOT_FOUND`: The page does not exist in the credential tenant. Recovery:
      *   `sites.seo.pages.list`.
      * - `SEO_PAGE_REVISION_CONFLICT`: The page changed during the write. Recovery:
@@ -18245,14 +20925,14 @@ export interface SitesFlatMethods {
      *
      * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
      */
-    sitesSeoPagesSummaryGet(input: SitesContractMap["sites.seo.pages.summary.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.pages.summary.get"]['output']>;
+    sitesSeoPagesSummaryGet(input?: SitesContractMap["sites.seo.pages.summary.get"]['input'], options?: RequestOptions): Promise<SitesContractMap["sites.seo.pages.summary.get"]['output']>;
     /**
      * Update sites SEO page.
      *
      * Exclude or include a URL from index coverage automation. Price rule: cached reads cost zero;
      * provider calls stay within the declared boundary and record billed cost.
      *
-     * Operation `sites.seo.pages.update` (mutation, beta, contract v4).
+     * Operation `sites.seo.pages.update` (mutation, beta, contract v5).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -18262,9 +20942,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_PAGE_NOT_FOUND`: The page does not exist in the credential tenant. Recovery:
      *   `sites.seo.pages.list`.
      * - `SEO_PAGE_REVISION_CONFLICT`: The page changed during the write. Recovery:
@@ -18300,9 +20977,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_PAGE_SPEED_URL_OUTSIDE_SITE`: A supplied URL is not an HTTP page on the requested site.
      *   Recovery: `sites.seo.pageSpeed.checks.estimate`.
      * - `SEO_PAGE_SPEED_RUN_NOT_FOUND`: The run does not exist in the credential tenant. Recovery:
@@ -18391,8 +21065,6 @@ export interface SitesFlatMethods {
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_PAGE_SPEED_RUN_NOT_FOUND`: The run does not exist in the credential tenant. Recovery:
      *   `operations.discovery.get`.
      *
@@ -18435,7 +21107,7 @@ export interface SitesFlatMethods {
      * differences are descriptive and not causal proof. Price rule: cached reads cost zero; provider
      * calls stay within the declared boundary and record billed cost.
      *
-     * Operation `sites.seo.performance.comparisons.create` (mutation, beta, contract v3).
+     * Operation `sites.seo.performance.comparisons.create` (mutation, beta, contract v4).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -18445,10 +21117,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input). The
-     *   request has no Idempotency-Key header; resend it with one.
      * - `SEO_PERFORMANCE_COMPARISON_FAILED`: The comparison could not be persisted. Recovery:
      *   `operations.discovery.get`.
      *
@@ -18496,10 +21164,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input). The
-     *   request has no Idempotency-Key header; resend it with one.
      * - `SEO_PERFORMANCE_INGESTION_FAILED`: Search Console observations were not stored because the
      *   provider read failed. Recovery: `operations.discovery.get`.
      *
@@ -18522,10 +21186,12 @@ export interface SitesFlatMethods {
     /**
      * List sites SEO performance observations.
      *
-     * Read tenant-scoped normalized Search Console observations. Price rule: cached reads cost zero;
-     * provider calls stay within the declared boundary and record billed cost.
+     * Read tenant-scoped normalized Search Console observations with metrics, coverage and freshness
+     * per scopeKey. Include scope for the dimension values, provenance for the source, and dimensions
+     * for the grouped dimensions. Price rule: cached reads cost zero; provider calls stay within the
+     * declared boundary and record billed cost.
      *
-     * Operation `sites.seo.performance.observations.list` (query, beta, contract v3).
+     * Operation `sites.seo.performance.observations.list` (query, beta, contract v4).
      * Cursor-paginated: `iterate("sites.seo.performance.observations.list", input)` walks every page.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
@@ -18535,7 +21201,11 @@ export interface SitesFlatMethods {
      * @example Typical request
      * ```ts
      * await moreflow.sitesSeoPerformanceObservationsList({
-     *   siteUrl: "sc-domain:acme.test"
+     *   siteUrl: "sc-domain:acme.test",
+     *   include: [
+     *     "dimensions",
+     *     "scope"
+     *   ]
      * });
      * ```
      *
@@ -18602,9 +21272,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_PLAN_SPONSOR_REQUIRED`: No active owner or administrator can sponsor the proposed work.
      *   Recovery: `operations.discovery.get`.
      * - `SEO_PLANNER_UNAVAILABLE`: Planner evidence is not configured; retry when it is available.
@@ -18644,9 +21311,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_PLAN_NOT_FOUND`: No matching saved plan exists. Recovery: `sites.seo.plans.propose`.
      * - `SEO_PLAN_CONFLICT`: The plan changed during queue admission. Recovery: `sites.seo.plans.get`.
      *
@@ -18676,9 +21340,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Typical request
      * ```ts
@@ -18750,9 +21411,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_PUBLICATION_NOT_FOUND`: The publication receipt was not found. Recovery:
      *   `sites.seo.publications.list`.
      *
@@ -18786,9 +21444,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_DEPLOYMENT_EVIDENCE_UNAVAILABLE`: Configure a supported production deployment evidence
      *   adapter. Recovery: `operations.discovery.get`.
      * - `SEO_PUBLICATION_DEPLOY_NOT_SEEN`: The change is on the default branch, but the public page does
@@ -18848,9 +21503,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_MARKET_MISSING`: No saved market and no complete market override exists. Recovery:
      *   `sites.seo.market.update`.
      * - `SEO_MARKET_LANGUAGE_UNSUPPORTED`: The requested location and language pair is unsupported.
@@ -18887,9 +21539,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_RANK_TRACKING_UNAVAILABLE`: Rank tracking storage is not configured. Recovery:
      *   `operations.discovery.get`.
      * - `SEO_RANK_KEYWORD_NOT_FOUND`: The tracked keyword does not belong to this account or has been
@@ -18946,9 +21595,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_MARKET_MISSING`: No saved market and no complete market override exists. Recovery:
      *   `sites.seo.market.update`.
      * - `SEO_MARKET_LANGUAGE_UNSUPPORTED`: The requested location and language pair is unsupported.
@@ -19027,9 +21673,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_PROVIDER_RATE_LIMITED`: DataForSEO refuses a request because its rate limit is reached.
      *   Recovery: `operations.discovery.get`.
      * - `SEO_PROVIDER_AUTH_FAILED`: DataForSEO credentials are rejected; an operator must repair
@@ -19114,9 +21757,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_RANK_TRACKING_UNAVAILABLE`: Rank tracking storage is not configured. Recovery:
      *   `operations.discovery.get`.
      * - `SEO_RANK_TRACKING_OVER_CEILING`: The fresh rank check estimate exceeds the requested cost
@@ -19414,9 +22054,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_SITE_CONTEXT_EXISTS`: This account already has a saved SEO context. Recovery:
      *   `sites.seo.siteContext.get`.
      *
@@ -19464,7 +22101,7 @@ export interface SitesFlatMethods {
      * website each one is linked to; follow nextCursor for the rest. Price rule: cached reads cost
      * zero; provider calls stay within the declared boundary and record billed cost.
      *
-     * Operation `sites.seo.siteContext.list` (query, beta, contract v2).
+     * Operation `sites.seo.siteContext.list` (query, beta, contract v3).
      * Cursor-paginated: `iterate("sites.seo.siteContext.list", input)` walks every page.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
@@ -19516,9 +22153,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_SITE_CONTEXT_NOT_FOUND`: The credential tenant has no matching saved context. Recovery:
      *   `sites.seo.siteContext.get`.
      * - `SEO_SITE_CONTEXT_CONFLICT`: The expected revision is stale. Recovery:
@@ -19558,9 +22192,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_REPOSITORY_CONNECTION_NOT_FOUND`: Repository connection not found. Recovery:
      *   `repositories.get`.
      * - `SEO_REPOSITORY_CONNECTION_UNAVAILABLE`: The repository connection could not be verified; no SEO
@@ -19655,9 +22286,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_SITE_CONTEXT_NOT_FOUND`: The SEO site does not exist in this account. Recovery:
      *   `sites.seo.siteContext.get`.
      * - `SEO_SITE_REPOSITORY_NOT_LINKED`: The site has no linked website repository, so no page can be
@@ -19702,9 +22330,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_WEBSITE_ANALYSIS_UNAVAILABLE`: Website fetch or metered generation is not configured.
      *   Recovery: `operations.discovery.get`.
      * - `SEO_WEBSITE_MISSING`: Neither the input nor saved site or company has a website. Recovery:
@@ -19763,9 +22388,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_ARTICLE_REVISION_NOT_APPROVED`: The linked article revision is not the current approved
      *   revision. Recovery: `sites.seo.articles.approve`.
      * - `SEO_ARTICLE_REVISION_REQUIRED`: An article ID and its approved revision are required together.
@@ -19899,9 +22521,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_WORK_UNAVAILABLE`: Durable work storage is not configured; retry after service recovery.
      *   Recovery: `operations.discovery.get`.
      * - `SEO_WORK_SCHEDULE_REQUIRES_FLOW`: Recurring review requires delegated work. Recovery:
@@ -19948,9 +22567,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_WORK_UNAVAILABLE`: Durable work storage is not configured; retry after service recovery.
      *   Recovery: `operations.discovery.get`.
      * - `SEO_WORK_NOT_FOUND`: The work does not exist in the credential tenant. Recovery:
@@ -20045,11 +22661,13 @@ export interface SitesFlatMethods {
     /**
      * List sites SEO work.
      *
-     * List persisted SEO work loops and their current autonomy status so Flow and manual UI share the
-     * same state. Price rule: cached reads cost zero; provider calls stay within the declared boundary
-     * and record billed cost.
+     * List persisted SEO work loops and their current autonomy status and next action so Flow and
+     * manual UI share the same state. Include scope or constraints for the tracked keywords, prompts
+     * and market or the spending cap and allowed operations; sites.seo.work.get returns them too.
+     * Price rule: cached reads cost zero; provider calls stay within the declared boundary and record
+     * billed cost.
      *
-     * Operation `sites.seo.work.list` (query, beta, contract v3).
+     * Operation `sites.seo.work.list` (query, beta, contract v4).
      * Cursor-paginated: `iterate("sites.seo.work.list", input)` walks every page.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
@@ -20085,9 +22703,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SEO_WORK_UNAVAILABLE`: Durable work storage is not configured; retry after service recovery.
      *   Recovery: `operations.discovery.get`.
      * - `SEO_WORK_NOT_FOUND`: The work does not exist in the credential tenant. Recovery:
@@ -20156,9 +22771,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_NOT_FOUND`: The site does not exist in this account. Recovery: `sites.list`.
      * - `SITE_ANALYTICS_SITE_NOT_FOUND`: The analytics site does not exist in this account. Recovery:
      *   `analytics.properties.list`.
@@ -20191,9 +22803,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_NOT_FOUND`: The site does not exist in this account. Recovery: `sites.list`.
      * - `SITE_ENV_VAR_NOT_FOUND`: The production secrets have no secret with this name. Recovery:
      *   `sites.variables.list`.
@@ -20235,9 +22844,6 @@ export interface SitesFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SITE_NOT_FOUND`: The site does not exist in this account. Recovery: `sites.list`.
      * - `SITE_SECRETS_NOT_CONFIGURED`: The secret grant key and the secrets broker URL are not
      *   configured on this API. Recovery: `sites.get`.

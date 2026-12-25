@@ -2,11 +2,7 @@
 // scripts/generate-public-api-client.ts. Do not hand-edit this file.
 
 import { createModuleClient, type MoreflowApiClientOptions } from '../client-core.js';
-import {
-  type MediaModuleClient,
-  mediaOperationMetadata,
-  createMediaModuleClient
-} from '../modules/media.generated.js';
+import { type MediaModuleClient, mediaOperationMetadata, createMediaModuleClient } from '../modules/media.generated.js';
 
 export * from '../modules/media.generated.js';
 export {
@@ -20,9 +16,8 @@ export {
   isOperationError,
   MoreflowApiErrorBase,
   type MoreflowApiClientOptions,
-  type PublicApiDeclaredError,
   type PublicApiOperationMetadata,
-  type RequestOptions
+  type RequestOptions,
 } from '../client-core.js';
 
 /**

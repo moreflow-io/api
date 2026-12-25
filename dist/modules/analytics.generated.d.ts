@@ -1,5 +1,5 @@
 import type { ApiUserId, ApiJsonValue, ApiClientId, OperationInvoker, PublicApiOperationMetadata, RequestOptions } from '../client-core.js';
-import type { ApiOperationError, AnalyticsAcquisitionBreakdownGetOutputMetrics, AnalyticsAcquisitionBreakdownGetOutputWindow, AnalyticsAcquisitionSummaryGetOutputCurrent, AnalyticsDashboardsGetOutputInsight, AnalyticsDashboardsGetOutputQuery, AnalyticsDashboardsGetOutputQuery2, AnalyticsDashboardsGetOutputQuery3, AnalyticsDashboardsGetOutputQuery4, AnalyticsDeploymentsListOutputWebVitals, AnalyticsEventsTrendsGetOutputSeries, AnalyticsExperimentsAllocationUpdateOutputConfig, AnalyticsExperimentsAllocationUpdateOutputProposal, AnalyticsExperimentsCreateInputConfig, AnalyticsExperimentsCreateInputTargeting, AnalyticsExperimentsListOutputItems, AnalyticsExperimentsWinnersPublishOutput, AnalyticsGoalsCreateOutput, AnalyticsInsightsAlertsCreateOutput, AnalyticsInsightsRunOutputResult, AnalyticsInsightsRunOutputResult2, AnalyticsInsightsSubscriptionsCreateOutput, AnalyticsPropertiesCreateOutput, AnalyticsReportResultsGetOutputDefinition, AnalyticsReportsCreateInputDefinition, AnalyticsReportsScheduleGetOutputSchedule, AnalyticsSegmentsCreateInputFilters, AnalyticsSegmentsCreateOutputFilters, AnalyticsVideosSummaryGetOutputCurrent, AnalyticsWebVitalsAlertsCreateOutput } from '../shared-types.generated.js';
+import type { ApiOperationError, StandardApiErrorCode, AnalyticsAcquisitionBreakdownGetOutputMetrics, AnalyticsAcquisitionBreakdownGetOutputWindow, AnalyticsAcquisitionSummaryGetOutputCurrent, AnalyticsDashboardsGetOutputInsight, AnalyticsDashboardsGetOutputQuery, AnalyticsDashboardsGetOutputQuery2, AnalyticsDashboardsGetOutputQuery3, AnalyticsDashboardsGetOutputQuery4, AnalyticsDeploymentsListOutputWebVitals, AnalyticsEventsTrendsGetOutputSeries, AnalyticsExperimentsAllocationUpdateOutputConfig, AnalyticsExperimentsAllocationUpdateOutputProposal, AnalyticsExperimentsCreateInputConfig, AnalyticsExperimentsCreateInputTargeting, AnalyticsExperimentsListOutputItems, AnalyticsExperimentsWinnersPublishOutput, AnalyticsGoalsCreateOutput, AnalyticsInsightsAlertsCreateOutput, AnalyticsInsightsRunOutputResult, AnalyticsInsightsRunOutputResult2, AnalyticsInsightsSubscriptionsCreateOutput, AnalyticsPropertiesCreateOutput, AnalyticsReportResultsGetOutputDefinition, AnalyticsReportsCreateInputDefinition, AnalyticsReportsScheduleGetOutputSchedule, AnalyticsSegmentsCreateInputFilters, AnalyticsSegmentsCreateOutputFilters, AnalyticsVideosSummaryGetOutputCurrent, AnalyticsWebVitalsAlertsCreateOutput } from '../shared-types.generated.js';
 export type AnalyticsContractMap = {
     "analytics.acquisition.breakdown.get": {
         input: {
@@ -88,7 +88,7 @@ export type AnalyticsContractMap = {
                 canListClients: boolean;
             };
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "analytics.acquisition.summary.get": {
         input: {
@@ -103,6 +103,24 @@ export type AnalyticsContractMap = {
             kpis: {
                 current: AnalyticsAcquisitionSummaryGetOutputCurrent;
                 previous: AnalyticsAcquisitionSummaryGetOutputCurrent;
+            };
+            totalsByCurrency: {
+                current: Array<{
+                    currency: ("EUR") | ("USD");
+                    collectedRevenueCents: number;
+                    signedRevenueCents: number;
+                    adSpendCents: number;
+                    roas: (number) | (null);
+                    roasBasis: ("attributed") | ("blended");
+                }>;
+                previous: Array<{
+                    currency: ("EUR") | ("USD");
+                    collectedRevenueCents: number;
+                    signedRevenueCents: number;
+                    adSpendCents: number;
+                    roas: (number) | (null);
+                    roasBasis: ("attributed") | ("blended");
+                }>;
             };
             trend: Array<{
                 entryDate: string;
@@ -133,7 +151,7 @@ export type AnalyticsContractMap = {
                 canListClients: boolean;
             };
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "analytics.benchmarks.get": {
         input: {
@@ -161,7 +179,7 @@ export type AnalyticsContractMap = {
             available: false;
             reason: ("pooling_disabled") | ("niche_unknown") | ("no_published_cells");
         });
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "analytics.capabilities.get": {
         input: {
@@ -178,7 +196,7 @@ export type AnalyticsContractMap = {
                 reason: (("site_disabled") | ("platform_disabled")) | (null);
             }) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_PROPERTY_NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode | "ANALYTICS_PROPERTY_NOT_FOUND">;
     };
     "analytics.cohorts.clients.list": {
         input: {
@@ -199,12 +217,12 @@ export type AnalyticsContractMap = {
         };
         output: {
             items: Array<{
-                id: string;
+                id: ApiClientId;
                 displayName: string;
             }>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
     };
     "analytics.cohorts.get": {
         input: {
@@ -236,7 +254,11 @@ export type AnalyticsContractMap = {
                     paidClientCount: number;
                     conversionPercent: number;
                     revenueCents: number;
-                    currency: string;
+                    currency: ("EUR") | ("USD");
+                    totalsByCurrency: Array<{
+                        currency: ("EUR") | ("USD");
+                        revenueCents: number;
+                    }>;
                     stageCounts: Record<"lead" | "contact_attempt" | "appointment_scheduled" | "appointment_attended" | "contract_sent" | "contract_viewed" | "contract_signed" | "paid", number>;
                 }>;
             }>;
@@ -244,7 +266,7 @@ export type AnalyticsContractMap = {
                 canView: boolean;
             };
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "analytics.crawlers.list": {
         input: {
@@ -271,7 +293,7 @@ export type AnalyticsContractMap = {
             }>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_PROPERTY_NOT_FOUND") | ("ANALYTICS_EVENT_STORE_NOT_CONFIGURED") | ("ANALYTICS_EVENT_STORE_UNAVAILABLE") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "ANALYTICS_PROPERTY_NOT_FOUND" | "ANALYTICS_EVENT_STORE_NOT_CONFIGURED" | "ANALYTICS_EVENT_STORE_UNAVAILABLE" | "INVALID_CURSOR">;
     };
     "analytics.crm.influencedRevenue.get": {
         input: {
@@ -281,12 +303,25 @@ export type AnalyticsContractMap = {
         };
         output: {
             id: string;
-            currency: string;
+            currency: ("EUR") | ("USD");
+            totalsByCurrency: Array<{
+                currency: ("EUR") | ("USD");
+                totalRecognizedRevenueCents: number;
+                unattributed: {
+                    revenueCents: number;
+                    currency: ("EUR") | ("USD");
+                    paymentCount: number;
+                };
+            }>;
             reps: Array<{
                 userId: ApiUserId;
                 displayName: (string) | (null);
                 influencedRevenueCents: number;
-                currency: string;
+                currency: ("EUR") | ("USD");
+                totalsByCurrency: Array<{
+                    currency: ("EUR") | ("USD");
+                    influencedRevenueCents: number;
+                }>;
                 paymentsTouchedCount: number;
                 touchCounts: {
                     calls: number;
@@ -298,7 +333,7 @@ export type AnalyticsContractMap = {
             }>;
             unattributed: {
                 revenueCents: number;
-                currency: string;
+                currency: ("EUR") | ("USD");
                 paymentCount: number;
             };
             totalRecognizedRevenueCents: number;
@@ -307,26 +342,26 @@ export type AnalyticsContractMap = {
                 canView: boolean;
             };
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "analytics.crm.influencedRevenue.payments.list": {
         input: {
             startAt?: string | undefined;
             endAt?: string | undefined;
             lookbackDays?: number | undefined;
-            userId: ApiUserId;
+            userId: string;
             limit?: number | undefined;
             cursor?: string | undefined;
         };
         output: {
             items: Array<{
                 paymentId: string;
-                clientId: (ApiClientId) | (null);
+                clientId: (string) | (null);
                 clientDisplayName: (string) | (null);
                 occurredAt: string;
                 grossCents: number;
                 repShareCents: number;
-                currency: string;
+                currency: ("EUR") | ("USD");
                 touches: Array<{
                     type: ("call") | ("message") | ("follow_up") | ("meeting") | ("manual");
                     occurredAt: string;
@@ -336,7 +371,7 @@ export type AnalyticsContractMap = {
             }>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
     };
     "analytics.crm.userActivity.get": {
         input: {
@@ -365,7 +400,7 @@ export type AnalyticsContractMap = {
                 canView: boolean;
             };
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "analytics.dashboards.create": {
         input: {
@@ -393,7 +428,7 @@ export type AnalyticsContractMap = {
             updatedAt: string;
             archivedAt: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_PROPERTY_NOT_FOUND") | ("ANALYTICS_DASHBOARD_DEFINITION_INVALID") | ("ANALYTICS_INSIGHT_NOT_FOUND") | ("ANALYTICS_INSIGHT_ARCHIVED")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "ANALYTICS_PROPERTY_NOT_FOUND" | "ANALYTICS_DASHBOARD_DEFINITION_INVALID" | "ANALYTICS_INSIGHT_NOT_FOUND" | "ANALYTICS_INSIGHT_ARCHIVED">;
     };
     "analytics.dashboards.delete": {
         input: {
@@ -415,7 +450,7 @@ export type AnalyticsContractMap = {
             updatedAt: string;
             archivedAt: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_DASHBOARD_NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "ANALYTICS_DASHBOARD_NOT_FOUND">;
     };
     "analytics.dashboards.get": {
         input: {
@@ -438,10 +473,11 @@ export type AnalyticsContractMap = {
                 insight: AnalyticsDashboardsGetOutputInsight;
             }>;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_DASHBOARD_NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode | "ANALYTICS_DASHBOARD_NOT_FOUND">;
     };
     "analytics.dashboards.list": {
         input: {
+            include?: Array<("items") | ("description")> | undefined;
             propertyId: string;
             includeArchived?: boolean | undefined;
             limit?: number | undefined;
@@ -452,7 +488,7 @@ export type AnalyticsContractMap = {
                 id: string;
                 propertyId: string;
                 name: string;
-                description: string;
+                description: (string) | (null);
                 items: Array<{
                     insightId: string;
                     position: number;
@@ -464,7 +500,7 @@ export type AnalyticsContractMap = {
             }>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_PROPERTY_NOT_FOUND") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "ANALYTICS_PROPERTY_NOT_FOUND" | "INVALID_CURSOR">;
     };
     "analytics.dashboards.update": {
         input: {
@@ -492,7 +528,7 @@ export type AnalyticsContractMap = {
             updatedAt: string;
             archivedAt: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_DASHBOARD_NOT_FOUND") | ("ANALYTICS_DASHBOARD_ARCHIVED") | ("ANALYTICS_DASHBOARD_DEFINITION_INVALID") | ("ANALYTICS_INSIGHT_NOT_FOUND") | ("ANALYTICS_INSIGHT_ARCHIVED")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "ANALYTICS_DASHBOARD_NOT_FOUND" | "ANALYTICS_DASHBOARD_ARCHIVED" | "ANALYTICS_DASHBOARD_DEFINITION_INVALID" | "ANALYTICS_INSIGHT_NOT_FOUND" | "ANALYTICS_INSIGHT_ARCHIVED">;
     };
     "analytics.data.delete": {
         input: {
@@ -514,7 +550,7 @@ export type AnalyticsContractMap = {
             confirm?: true | undefined;
         };
         output: Record<string, never>;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_PROPERTY_NOT_FOUND") | ("ANALYTICS_EVENT_STORE_NOT_CONFIGURED") | ("ANALYTICS_EVENT_STORE_UNAVAILABLE")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "ANALYTICS_PROPERTY_NOT_FOUND" | "ANALYTICS_EVENT_STORE_NOT_CONFIGURED" | "ANALYTICS_EVENT_STORE_UNAVAILABLE">;
     };
     "analytics.data.export": {
         input: {
@@ -558,13 +594,14 @@ export type AnalyticsContractMap = {
             }>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_PROPERTY_NOT_FOUND") | ("INVALID_CURSOR") | ("ANALYTICS_EXPORT_CURSOR_INVALID") | ("ANALYTICS_EVENT_STORE_NOT_CONFIGURED") | ("ANALYTICS_EVENT_STORE_UNAVAILABLE")>;
+        error: ApiOperationError<StandardApiErrorCode | "ANALYTICS_PROPERTY_NOT_FOUND" | "INVALID_CURSOR" | "ANALYTICS_EXPORT_CURSOR_INVALID" | "ANALYTICS_EVENT_STORE_NOT_CONFIGURED" | "ANALYTICS_EVENT_STORE_UNAVAILABLE">;
     };
     "analytics.deployments.list": {
         input: {
             preset?: ("this_month") | ("last_30_days") | ("last_quarter") | ("year_to_date") | undefined;
             startDate?: string | undefined;
             endDate?: string | undefined;
+            include?: Array<("commitMessage") | ("before") | ("after")> | undefined;
             propertyId: string;
             goalId?: string | undefined;
             limit?: number | undefined;
@@ -577,14 +614,14 @@ export type AnalyticsContractMap = {
                 commitMessage: (string) | (null);
                 branch: string;
                 deployedAt: string;
-                before: {
+                before: ({
                     startAt: string;
                     endAt: string;
                     visitors: number;
                     converters: (number) | (null);
                     conversionRate: (number) | (null);
                     webVitals: AnalyticsDeploymentsListOutputWebVitals;
-                };
+                }) | (null);
                 after: ({
                     startAt: string;
                     endAt: string;
@@ -596,7 +633,7 @@ export type AnalyticsContractMap = {
             }>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_PROPERTY_NOT_FOUND") | ("NOT_FOUND") | ("ANALYTICS_EVENT_STORE_NOT_CONFIGURED") | ("ANALYTICS_EVENT_STORE_UNAVAILABLE") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "ANALYTICS_PROPERTY_NOT_FOUND" | "ANALYTICS_EVENT_STORE_NOT_CONFIGURED" | "ANALYTICS_EVENT_STORE_UNAVAILABLE" | "INVALID_CURSOR">;
     };
     "analytics.events.definitions.list": {
         input: {
@@ -621,13 +658,14 @@ export type AnalyticsContractMap = {
             }>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_PROPERTY_NOT_FOUND") | ("ANALYTICS_EVENT_STORE_NOT_CONFIGURED") | ("ANALYTICS_EVENT_STORE_UNAVAILABLE") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "ANALYTICS_PROPERTY_NOT_FOUND" | "ANALYTICS_EVENT_STORE_NOT_CONFIGURED" | "ANALYTICS_EVENT_STORE_UNAVAILABLE" | "INVALID_CURSOR">;
     };
     "analytics.events.list": {
         input: {
             preset?: ("this_month") | ("last_30_days") | ("last_quarter") | ("year_to_date") | undefined;
             startDate?: string | undefined;
             endDate?: string | undefined;
+            include?: Array<"properties"> | undefined;
             propertyId: string;
             name?: string | undefined;
             filters?: Array<{
@@ -658,7 +696,7 @@ export type AnalyticsContractMap = {
             }>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_PROPERTY_NOT_FOUND") | ("ANALYTICS_EVENT_STORE_NOT_CONFIGURED") | ("ANALYTICS_EVENT_STORE_UNAVAILABLE") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "ANALYTICS_PROPERTY_NOT_FOUND" | "ANALYTICS_EVENT_STORE_NOT_CONFIGURED" | "ANALYTICS_EVENT_STORE_UNAVAILABLE" | "INVALID_CURSOR">;
     };
     "analytics.events.trends.get": {
         input: {
@@ -705,7 +743,7 @@ export type AnalyticsContractMap = {
             interval: ("hour") | ("day") | ("week") | ("month");
             series: Array<AnalyticsEventsTrendsGetOutputSeries>;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_PROPERTY_NOT_FOUND") | ("NOT_FOUND") | ("VALIDATION_ERROR") | ("ANALYTICS_EVENT_INTERVAL_INVALID") | ("ANALYTICS_EVENT_STORE_NOT_CONFIGURED") | ("ANALYTICS_EVENT_STORE_UNAVAILABLE")>;
+        error: ApiOperationError<StandardApiErrorCode | "ANALYTICS_PROPERTY_NOT_FOUND" | "ANALYTICS_EVENT_INTERVAL_INVALID" | "ANALYTICS_EVENT_STORE_NOT_CONFIGURED" | "ANALYTICS_EVENT_STORE_UNAVAILABLE">;
     };
     "analytics.experiments.allocation.update": {
         input: {
@@ -800,7 +838,7 @@ export type AnalyticsContractMap = {
                 args: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>;
             };
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("UPGRADE_REQUIRED") | ("ANALYTICS_EXPERIMENT_NOT_FOUND") | ("ANALYTICS_GOAL_NOT_FOUND") | ("ANALYTICS_EVENT_STORE_NOT_CONFIGURED") | ("ANALYTICS_EVENT_STORE_UNAVAILABLE") | ("ANALYTICS_EXPERIMENT_PUBLISH_FAILED")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "ANALYTICS_EXPERIMENT_NOT_FOUND" | "ANALYTICS_GOAL_NOT_FOUND" | "ANALYTICS_EVENT_STORE_NOT_CONFIGURED" | "ANALYTICS_EVENT_STORE_UNAVAILABLE" | "ANALYTICS_EXPERIMENT_PUBLISH_FAILED">;
     };
     "analytics.experiments.complete": {
         input: {
@@ -915,7 +953,7 @@ export type AnalyticsContractMap = {
                 requiredFields: Array<string>;
             }) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_EXPERIMENT_NOT_FOUND") | ("ANALYTICS_EXPERIMENT_STATUS_CONFLICT") | ("ANALYTICS_EXPERIMENT_PUBLISH_FAILED") | ("ANALYTICS_EXPERIMENT_DEFINITION_INVALID")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "ANALYTICS_EXPERIMENT_NOT_FOUND" | "ANALYTICS_EXPERIMENT_STATUS_CONFLICT" | "ANALYTICS_EXPERIMENT_PUBLISH_FAILED" | "ANALYTICS_EXPERIMENT_DEFINITION_INVALID">;
     };
     "analytics.experiments.create": {
         input: {
@@ -1045,7 +1083,7 @@ export type AnalyticsContractMap = {
                 reason: ("ok") | ("run_too_long") | ("no_traffic") | ("no_baseline");
             }) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("UPGRADE_REQUIRED") | ("ANALYTICS_PROPERTY_NOT_FOUND") | ("ANALYTICS_GOAL_NOT_FOUND") | ("ANALYTICS_EXPERIMENT_KEY_TAKEN") | ("ANALYTICS_EXPERIMENT_DEFINITION_INVALID") | ("ANALYTICS_EXPERIMENT_UNDERPOWERED") | ("ANALYTICS_EVENT_STORE_NOT_CONFIGURED") | ("ANALYTICS_EVENT_STORE_UNAVAILABLE")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "ANALYTICS_PROPERTY_NOT_FOUND" | "ANALYTICS_GOAL_NOT_FOUND" | "ANALYTICS_EXPERIMENT_KEY_TAKEN" | "ANALYTICS_EXPERIMENT_DEFINITION_INVALID" | "ANALYTICS_EXPERIMENT_UNDERPOWERED" | "ANALYTICS_EVENT_STORE_NOT_CONFIGURED" | "ANALYTICS_EVENT_STORE_UNAVAILABLE">;
     };
     "analytics.experiments.get": {
         input: {
@@ -1147,7 +1185,7 @@ export type AnalyticsContractMap = {
                 requiredFields: Array<string>;
             }) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_EXPERIMENT_NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode | "ANALYTICS_EXPERIMENT_NOT_FOUND">;
     };
     "analytics.experiments.ledger.list": {
         input: {
@@ -1186,7 +1224,7 @@ export type AnalyticsContractMap = {
             }>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
     };
     "analytics.experiments.list": {
         input: {
@@ -1194,12 +1232,13 @@ export type AnalyticsContractMap = {
             status?: ("draft") | ("running") | ("stopped") | ("completed") | undefined;
             limit?: number | undefined;
             cursor?: string | undefined;
+            include?: Array<("cleanupProposal") | ("proposal") | ("targeting") | ("variants") | ("guardrails") | ("stopReason") | ("productStopReason") | ("personalizationGoLive") | ("createdBy") | ("lastAllocatedAt") | ("variantChangeId") | ("cleanupChangeId") | ("startedAt") | ("stoppedAt") | ("completedAt") | ("siteId") | ("surfaceTargetId")> | undefined;
         };
         output: {
             items: Array<AnalyticsExperimentsListOutputItems>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_PROPERTY_NOT_FOUND") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "ANALYTICS_PROPERTY_NOT_FOUND" | "INVALID_CURSOR">;
     };
     "analytics.experiments.results.get": {
         input: {
@@ -1341,7 +1380,7 @@ export type AnalyticsContractMap = {
                 args: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>;
             };
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_EXPERIMENT_NOT_FOUND") | ("NOT_FOUND") | ("VALIDATION_ERROR") | ("ANALYTICS_EXPERIMENT_NOT_STARTED") | ("ANALYTICS_GOAL_NOT_FOUND") | ("ANALYTICS_EVENT_STORE_NOT_CONFIGURED") | ("ANALYTICS_EVENT_STORE_UNAVAILABLE")>;
+        error: ApiOperationError<StandardApiErrorCode | "ANALYTICS_EXPERIMENT_NOT_FOUND" | "ANALYTICS_EXPERIMENT_NOT_STARTED" | "ANALYTICS_GOAL_NOT_FOUND" | "ANALYTICS_EVENT_STORE_NOT_CONFIGURED" | "ANALYTICS_EVENT_STORE_UNAVAILABLE">;
     };
     "analytics.experiments.start": {
         input: {
@@ -1350,7 +1389,7 @@ export type AnalyticsContractMap = {
             confirm?: true | undefined;
         };
         output: AnalyticsExperimentsListOutputItems;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("UPGRADE_REQUIRED") | ("ANALYTICS_EXPERIMENT_NOT_FOUND") | ("ANALYTICS_EXPERIMENT_STATUS_CONFLICT") | ("ANALYTICS_EXPERIMENT_PUBLISH_FAILED") | ("ANALYTICS_EXPERIMENT_DEFINITION_INVALID")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "ANALYTICS_EXPERIMENT_NOT_FOUND" | "ANALYTICS_EXPERIMENT_STATUS_CONFLICT" | "ANALYTICS_EXPERIMENT_PUBLISH_FAILED" | "ANALYTICS_EXPERIMENT_DEFINITION_INVALID">;
     };
     "analytics.experiments.stop": {
         input: {
@@ -1359,7 +1398,7 @@ export type AnalyticsContractMap = {
             confirm?: true | undefined;
         };
         output: AnalyticsExperimentsListOutputItems;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_EXPERIMENT_NOT_FOUND") | ("ANALYTICS_EXPERIMENT_STATUS_CONFLICT") | ("ANALYTICS_EXPERIMENT_PUBLISH_FAILED")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "ANALYTICS_EXPERIMENT_NOT_FOUND" | "ANALYTICS_EXPERIMENT_STATUS_CONFLICT" | "ANALYTICS_EXPERIMENT_PUBLISH_FAILED">;
     };
     "analytics.experiments.update": {
         input: {
@@ -1391,7 +1430,7 @@ export type AnalyticsContractMap = {
             confirm?: true | undefined;
         };
         output: AnalyticsExperimentsListOutputItems;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("UPGRADE_REQUIRED") | ("ANALYTICS_EXPERIMENT_NOT_FOUND") | ("ANALYTICS_EXPERIMENT_STATUS_CONFLICT") | ("VALIDATION_ERROR") | ("ANALYTICS_EXPERIMENT_DEFINITION_INVALID") | ("ANALYTICS_GOAL_NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "ANALYTICS_EXPERIMENT_NOT_FOUND" | "ANALYTICS_EXPERIMENT_STATUS_CONFLICT" | "ANALYTICS_EXPERIMENT_DEFINITION_INVALID" | "ANALYTICS_GOAL_NOT_FOUND">;
     };
     "analytics.experiments.variants.approve": {
         input: {
@@ -1403,7 +1442,7 @@ export type AnalyticsContractMap = {
             confirm?: true | undefined;
         };
         output: AnalyticsExperimentsListOutputItems;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("UPGRADE_REQUIRED") | ("ANALYTICS_EXPERIMENT_NOT_FOUND") | ("ANALYTICS_EXPERIMENT_PROPOSAL_NOT_FOUND") | ("ANALYTICS_EXPERIMENT_PROPOSAL_NOT_PENDING") | ("ANALYTICS_EXPERIMENT_STATUS_CONFLICT") | ("ANALYTICS_EXPERIMENT_DEFINITION_INVALID")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "ANALYTICS_EXPERIMENT_NOT_FOUND" | "ANALYTICS_EXPERIMENT_PROPOSAL_NOT_FOUND" | "ANALYTICS_EXPERIMENT_PROPOSAL_NOT_PENDING" | "ANALYTICS_EXPERIMENT_STATUS_CONFLICT" | "ANALYTICS_EXPERIMENT_DEFINITION_INVALID">;
     };
     "analytics.experiments.variants.propose": {
         input: {
@@ -1431,7 +1470,7 @@ export type AnalyticsContractMap = {
                 adCreative: boolean;
             };
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("UPGRADE_REQUIRED") | ("ANALYTICS_EXPERIMENT_NOT_FOUND") | ("ANALYTICS_EXPERIMENT_STATUS_CONFLICT") | ("ANALYTICS_EXPERIMENT_PROPOSAL_UNSUPPORTED") | ("ANALYTICS_EXPERIMENT_PROPOSAL_EMPTY") | ("AI_QUOTA_EXCEEDED") | ("AI_UNAVAILABLE")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "ANALYTICS_EXPERIMENT_NOT_FOUND" | "ANALYTICS_EXPERIMENT_STATUS_CONFLICT" | "ANALYTICS_EXPERIMENT_PROPOSAL_UNSUPPORTED" | "ANALYTICS_EXPERIMENT_PROPOSAL_EMPTY" | "AI_QUOTA_EXCEEDED" | "AI_UNAVAILABLE">;
     };
     "analytics.experiments.variants.reject": {
         input: {
@@ -1439,7 +1478,7 @@ export type AnalyticsContractMap = {
             proposalId: string;
         };
         output: AnalyticsExperimentsListOutputItems;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("UPGRADE_REQUIRED") | ("ANALYTICS_EXPERIMENT_NOT_FOUND") | ("ANALYTICS_EXPERIMENT_PROPOSAL_NOT_FOUND") | ("ANALYTICS_EXPERIMENT_PROPOSAL_NOT_PENDING") | ("ANALYTICS_EXPERIMENT_STATUS_CONFLICT")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "ANALYTICS_EXPERIMENT_NOT_FOUND" | "ANALYTICS_EXPERIMENT_PROPOSAL_NOT_FOUND" | "ANALYTICS_EXPERIMENT_PROPOSAL_NOT_PENDING" | "ANALYTICS_EXPERIMENT_STATUS_CONFLICT">;
     };
     "analytics.experiments.winners.publish": {
         input: {
@@ -1450,7 +1489,7 @@ export type AnalyticsContractMap = {
             confirm?: true | undefined;
         };
         output: AnalyticsExperimentsWinnersPublishOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_EXPERIMENT_NOT_FOUND") | ("ANALYTICS_PERSONALIZATION_NOT_ELIGIBLE") | ("ANALYTICS_FLAG_KEY_TAKEN") | ("ANALYTICS_FLAG_DEFINITION_INVALID") | ("ANALYTICS_PROPERTY_NOT_FOUND") | ("ANALYTICS_FLAG_PUBLISH_FAILED")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "ANALYTICS_EXPERIMENT_NOT_FOUND" | "ANALYTICS_PERSONALIZATION_NOT_ELIGIBLE" | "ANALYTICS_FLAG_KEY_TAKEN" | "ANALYTICS_FLAG_DEFINITION_INVALID" | "ANALYTICS_PROPERTY_NOT_FOUND" | "ANALYTICS_FLAG_PUBLISH_FAILED">;
     };
     "analytics.flags.create": {
         input: {
@@ -1478,7 +1517,7 @@ export type AnalyticsContractMap = {
             confirm?: true | undefined;
         };
         output: AnalyticsExperimentsWinnersPublishOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_PROPERTY_NOT_FOUND") | ("ANALYTICS_FLAG_KEY_TAKEN") | ("ANALYTICS_FLAG_DEFINITION_INVALID") | ("ANALYTICS_FLAG_PUBLISH_FAILED")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "ANALYTICS_PROPERTY_NOT_FOUND" | "ANALYTICS_FLAG_KEY_TAKEN" | "ANALYTICS_FLAG_DEFINITION_INVALID" | "ANALYTICS_FLAG_PUBLISH_FAILED">;
     };
     "analytics.flags.delete": {
         input: {
@@ -1487,7 +1526,7 @@ export type AnalyticsContractMap = {
             confirm?: true | undefined;
         };
         output: AnalyticsExperimentsWinnersPublishOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_FLAG_NOT_FOUND") | ("ANALYTICS_FLAG_PUBLISH_FAILED")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "ANALYTICS_FLAG_NOT_FOUND" | "ANALYTICS_FLAG_PUBLISH_FAILED">;
     };
     "analytics.flags.get": {
         input: {
@@ -1531,12 +1570,13 @@ export type AnalyticsContractMap = {
                 canManage: boolean;
             };
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_FLAG_NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode | "ANALYTICS_FLAG_NOT_FOUND">;
     };
     "analytics.flags.list": {
         input: {
             propertyId: string;
             includeArchived?: boolean | undefined;
+            include?: Array<("description") | ("rules") | ("productBindings") | ("contactIds") | ("payload") | ("content")> | undefined;
             limit?: number | undefined;
             cursor?: string | undefined;
         };
@@ -1544,7 +1584,7 @@ export type AnalyticsContractMap = {
             items: Array<AnalyticsExperimentsWinnersPublishOutput>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_PROPERTY_NOT_FOUND") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "ANALYTICS_PROPERTY_NOT_FOUND" | "INVALID_CURSOR">;
     };
     "analytics.flags.propose": {
         input: {
@@ -1614,7 +1654,7 @@ export type AnalyticsContractMap = {
                 requiredFields: Array<string>;
             };
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("UPGRADE_REQUIRED") | ("ANALYTICS_PROPERTY_NOT_FOUND") | ("ANALYTICS_PERSONALIZATION_NOT_ELIGIBLE") | ("AI_QUOTA_EXCEEDED") | ("AI_UNAVAILABLE")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "ANALYTICS_PROPERTY_NOT_FOUND" | "ANALYTICS_PERSONALIZATION_NOT_ELIGIBLE" | "AI_QUOTA_EXCEEDED" | "AI_UNAVAILABLE">;
     };
     "analytics.flags.results.get": {
         input: {
@@ -1695,7 +1735,7 @@ export type AnalyticsContractMap = {
                 seed: number;
             };
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_FLAG_NOT_FOUND") | ("ANALYTICS_GOAL_NOT_FOUND") | ("VALIDATION_ERROR") | ("ANALYTICS_EVENT_STORE_NOT_CONFIGURED") | ("ANALYTICS_EVENT_STORE_UNAVAILABLE")>;
+        error: ApiOperationError<StandardApiErrorCode | "ANALYTICS_FLAG_NOT_FOUND" | "ANALYTICS_GOAL_NOT_FOUND" | "ANALYTICS_EVENT_STORE_NOT_CONFIGURED" | "ANALYTICS_EVENT_STORE_UNAVAILABLE">;
     };
     "analytics.flags.retirement.get": {
         input: {
@@ -1744,7 +1784,7 @@ export type AnalyticsContractMap = {
                 requiredFields: Array<string>;
             }) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_FLAG_NOT_FOUND") | ("ANALYTICS_GOAL_NOT_FOUND") | ("ANALYTICS_EVENT_STORE_NOT_CONFIGURED") | ("ANALYTICS_EVENT_STORE_UNAVAILABLE")>;
+        error: ApiOperationError<StandardApiErrorCode | "ANALYTICS_FLAG_NOT_FOUND" | "ANALYTICS_GOAL_NOT_FOUND" | "ANALYTICS_EVENT_STORE_NOT_CONFIGURED" | "ANALYTICS_EVENT_STORE_UNAVAILABLE">;
     };
     "analytics.flags.update": {
         input: {
@@ -1771,7 +1811,7 @@ export type AnalyticsContractMap = {
             confirm?: true | undefined;
         };
         output: AnalyticsExperimentsWinnersPublishOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_FLAG_NOT_FOUND") | ("ANALYTICS_FLAG_ARCHIVED") | ("ANALYTICS_FLAG_DEFINITION_INVALID") | ("ANALYTICS_FLAG_PUBLISH_FAILED")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "ANALYTICS_FLAG_NOT_FOUND" | "ANALYTICS_FLAG_ARCHIVED" | "ANALYTICS_FLAG_DEFINITION_INVALID" | "ANALYTICS_FLAG_PUBLISH_FAILED">;
     };
     "analytics.funnel.bottleneck.get": {
         input: {
@@ -1830,7 +1870,7 @@ export type AnalyticsContractMap = {
                 why: string;
             };
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "analytics.funnel.clients.list": {
         input: {
@@ -1849,12 +1889,12 @@ export type AnalyticsContractMap = {
         };
         output: {
             items: Array<{
-                id: string;
+                id: ApiClientId;
                 displayName: string;
             }>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
     };
     "analytics.funnel.get": {
         input: {
@@ -1884,7 +1924,11 @@ export type AnalyticsContractMap = {
                 paidConversionPercent: number;
                 showUpRatePercent: (number) | (null);
                 revenueCents: number;
-                currency: string;
+                currency: ("EUR") | ("USD");
+                totalsByCurrency: Array<{
+                    currency: ("EUR") | ("USD");
+                    revenueCents: number;
+                }>;
                 averageDaysToPaid: (number) | (null);
             }) | (null);
             comparison: ({
@@ -1895,7 +1939,11 @@ export type AnalyticsContractMap = {
                     paidConversionPercent: number;
                     showUpRatePercent: (number) | (null);
                     revenueCents: number;
-                    currency: string;
+                    currency: ("EUR") | ("USD");
+                    totalsByCurrency: Array<{
+                        currency: ("EUR") | ("USD");
+                        revenueCents: number;
+                    }>;
                     averageDaysToPaid: (number) | (null);
                 };
                 deltas: {
@@ -1915,7 +1963,7 @@ export type AnalyticsContractMap = {
                         absolute: (number) | (null);
                         percent: (number) | (null);
                     };
-                    currency: string;
+                    currency: ("EUR") | ("USD");
                     averageDaysToPaid: {
                         absolute: (number) | (null);
                         percent: (number) | (null);
@@ -1926,7 +1974,7 @@ export type AnalyticsContractMap = {
                 canView: boolean;
             };
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "analytics.goals.create": {
         input: {
@@ -1945,7 +1993,7 @@ export type AnalyticsContractMap = {
             confirm?: true | undefined;
         };
         output: AnalyticsGoalsCreateOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_PROPERTY_NOT_FOUND") | ("ANALYTICS_GOAL_KEY_TAKEN") | ("ANALYTICS_GOAL_DEFINITION_INVALID")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "ANALYTICS_PROPERTY_NOT_FOUND" | "ANALYTICS_GOAL_KEY_TAKEN" | "ANALYTICS_GOAL_DEFINITION_INVALID">;
     };
     "analytics.goals.delete": {
         input: {
@@ -1954,7 +2002,7 @@ export type AnalyticsContractMap = {
             confirm?: true | undefined;
         };
         output: AnalyticsGoalsCreateOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_GOAL_NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "ANALYTICS_GOAL_NOT_FOUND">;
     };
     "analytics.goals.list": {
         input: {
@@ -1967,7 +2015,7 @@ export type AnalyticsContractMap = {
             items: Array<AnalyticsGoalsCreateOutput>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_PROPERTY_NOT_FOUND") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "ANALYTICS_PROPERTY_NOT_FOUND" | "INVALID_CURSOR">;
     };
     "analytics.growthLoop.get": {
         input: Record<string, never>;
@@ -1991,7 +2039,7 @@ export type AnalyticsContractMap = {
                 createdAt: (string) | (null);
             }>;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "analytics.growthLoop.update": {
         input: {
@@ -2013,7 +2061,7 @@ export type AnalyticsContractMap = {
                 updatedAt: string;
             };
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_PROPERTY_NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "ANALYTICS_PROPERTY_NOT_FOUND">;
     };
     "analytics.heatmaps.get": {
         input: {
@@ -2051,7 +2099,7 @@ export type AnalyticsContractMap = {
                 pageViews: number;
             }>;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_PROPERTY_NOT_FOUND") | ("ANALYTICS_EVENT_STORE_NOT_CONFIGURED") | ("ANALYTICS_EVENT_STORE_UNAVAILABLE")>;
+        error: ApiOperationError<StandardApiErrorCode | "ANALYTICS_PROPERTY_NOT_FOUND" | "ANALYTICS_EVENT_STORE_NOT_CONFIGURED" | "ANALYTICS_EVENT_STORE_UNAVAILABLE">;
     };
     "analytics.heatmaps.snapshot.get": {
         input: {
@@ -2069,9 +2117,10 @@ export type AnalyticsContractMap = {
             expiresAt: string;
             width: number;
             height: number;
+            documentHeight: (number) | (null);
             capturedAt: string;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_PROPERTY_NOT_FOUND") | ("ANALYTICS_HEATMAP_SNAPSHOT_NOT_CONFIGURED") | ("ANALYTICS_HEATMAP_SNAPSHOT_UNAVAILABLE") | ("ANALYTICS_HEATMAP_SNAPSHOT_REJECTED")>;
+        error: ApiOperationError<StandardApiErrorCode | "ANALYTICS_PROPERTY_NOT_FOUND" | "ANALYTICS_HEATMAP_SNAPSHOT_NOT_CONFIGURED" | "ANALYTICS_HEATMAP_SNAPSHOT_UNAVAILABLE" | "ANALYTICS_HEATMAP_SNAPSHOT_REJECTED">;
     };
     "analytics.insights.alerts.create": {
         input: {
@@ -2084,7 +2133,7 @@ export type AnalyticsContractMap = {
             confirm?: true | undefined;
         };
         output: AnalyticsInsightsAlertsCreateOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_INSIGHT_NOT_FOUND") | ("ANALYTICS_INSIGHT_ARCHIVED") | ("ANALYTICS_ALERT_DEFINITION_INVALID") | ("ANALYTICS_NOTIFICATION_LIMIT")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "ANALYTICS_INSIGHT_NOT_FOUND" | "ANALYTICS_INSIGHT_ARCHIVED" | "ANALYTICS_ALERT_DEFINITION_INVALID" | "ANALYTICS_NOTIFICATION_LIMIT">;
     };
     "analytics.insights.alerts.delete": {
         input: {
@@ -2093,7 +2142,7 @@ export type AnalyticsContractMap = {
             confirm?: true | undefined;
         };
         output: Record<string, never>;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_ALERT_NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "ANALYTICS_ALERT_NOT_FOUND">;
     };
     "analytics.insights.alerts.list": {
         input: {
@@ -2105,7 +2154,7 @@ export type AnalyticsContractMap = {
             items: Array<AnalyticsInsightsAlertsCreateOutput>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
     };
     "analytics.insights.alerts.update": {
         input: {
@@ -2119,7 +2168,7 @@ export type AnalyticsContractMap = {
             confirm?: true | undefined;
         };
         output: AnalyticsInsightsAlertsCreateOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_ALERT_NOT_FOUND") | ("ANALYTICS_ALERT_DEFINITION_INVALID")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "ANALYTICS_ALERT_NOT_FOUND" | "ANALYTICS_ALERT_DEFINITION_INVALID">;
     };
     "analytics.insights.create": {
         input: ({
@@ -2216,7 +2265,7 @@ export type AnalyticsContractMap = {
             confirm?: true | undefined;
         });
         output: AnalyticsDashboardsGetOutputInsight;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_PROPERTY_NOT_FOUND") | ("ANALYTICS_INSIGHT_DEFINITION_INVALID")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "ANALYTICS_PROPERTY_NOT_FOUND" | "ANALYTICS_INSIGHT_DEFINITION_INVALID">;
     };
     "analytics.insights.delete": {
         input: {
@@ -2225,7 +2274,7 @@ export type AnalyticsContractMap = {
             confirm?: true | undefined;
         };
         output: AnalyticsDashboardsGetOutputInsight;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_INSIGHT_NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "ANALYTICS_INSIGHT_NOT_FOUND">;
     };
     "analytics.insights.get": {
         input: {
@@ -2245,10 +2294,11 @@ export type AnalyticsContractMap = {
                 canManage: boolean;
             };
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_INSIGHT_NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode | "ANALYTICS_INSIGHT_NOT_FOUND">;
     };
     "analytics.insights.list": {
         input: {
+            include?: Array<"description"> | undefined;
             propertyId: string;
             kind?: ("funnel") | ("trends") | ("paths") | undefined;
             includeArchived?: boolean | undefined;
@@ -2256,10 +2306,20 @@ export type AnalyticsContractMap = {
             cursor?: string | undefined;
         };
         output: {
-            items: Array<AnalyticsDashboardsGetOutputInsight>;
+            items: Array<{
+                id: string;
+                propertyId: string;
+                name: string;
+                description: (string) | (null);
+                query: (AnalyticsDashboardsGetOutputQuery) | (AnalyticsDashboardsGetOutputQuery2) | ((AnalyticsDashboardsGetOutputQuery3) | (AnalyticsDashboardsGetOutputQuery4));
+                createdAt: string;
+                updatedAt: string;
+                archivedAt: (string) | (null);
+                kind: ("funnel") | ("trends") | ("paths");
+            }>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_PROPERTY_NOT_FOUND") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "ANALYTICS_PROPERTY_NOT_FOUND" | "INVALID_CURSOR">;
     };
     "analytics.insights.run": {
         input: {
@@ -2303,7 +2363,7 @@ export type AnalyticsContractMap = {
             };
             result: AnalyticsInsightsRunOutputResult;
         });
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_INSIGHT_NOT_FOUND") | ("ANALYTICS_INSIGHT_ARCHIVED") | ("ANALYTICS_INSIGHT_DEFINITION_INVALID") | ("ANALYTICS_PROPERTY_NOT_FOUND") | ("ANALYTICS_GOAL_NOT_FOUND") | ("ANALYTICS_FUNNEL_DEFINITION_INVALID") | ("NOT_FOUND") | ("VALIDATION_ERROR") | ("ANALYTICS_EVENT_STORE_NOT_CONFIGURED") | ("ANALYTICS_EVENT_STORE_UNAVAILABLE") | ("ANALYTICS_EVENT_INTERVAL_INVALID")>;
+        error: ApiOperationError<StandardApiErrorCode | "ANALYTICS_INSIGHT_NOT_FOUND" | "ANALYTICS_INSIGHT_ARCHIVED" | "ANALYTICS_INSIGHT_DEFINITION_INVALID" | "ANALYTICS_PROPERTY_NOT_FOUND" | "ANALYTICS_GOAL_NOT_FOUND" | "ANALYTICS_FUNNEL_DEFINITION_INVALID" | "ANALYTICS_EVENT_STORE_NOT_CONFIGURED" | "ANALYTICS_EVENT_STORE_UNAVAILABLE" | "ANALYTICS_EVENT_INTERVAL_INVALID">;
     };
     "analytics.insights.subscriptions.create": {
         input: {
@@ -2328,7 +2388,7 @@ export type AnalyticsContractMap = {
             confirm?: true | undefined;
         };
         output: AnalyticsInsightsSubscriptionsCreateOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_INSIGHT_NOT_FOUND") | ("ANALYTICS_INSIGHT_ARCHIVED") | ("ANALYTICS_DASHBOARD_NOT_FOUND") | ("ANALYTICS_DASHBOARD_ARCHIVED") | ("ANALYTICS_NOTIFICATION_LIMIT")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "ANALYTICS_INSIGHT_NOT_FOUND" | "ANALYTICS_INSIGHT_ARCHIVED" | "ANALYTICS_DASHBOARD_NOT_FOUND" | "ANALYTICS_DASHBOARD_ARCHIVED" | "ANALYTICS_NOTIFICATION_LIMIT">;
     };
     "analytics.insights.subscriptions.delete": {
         input: {
@@ -2337,7 +2397,7 @@ export type AnalyticsContractMap = {
             confirm?: true | undefined;
         };
         output: Record<string, never>;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_SUBSCRIPTION_NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "ANALYTICS_SUBSCRIPTION_NOT_FOUND">;
     };
     "analytics.insights.subscriptions.list": {
         input: {
@@ -2349,7 +2409,7 @@ export type AnalyticsContractMap = {
             items: Array<AnalyticsInsightsSubscriptionsCreateOutput>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
     };
     "analytics.insights.subscriptions.update": {
         input: {
@@ -2369,7 +2429,7 @@ export type AnalyticsContractMap = {
             confirm?: true | undefined;
         };
         output: AnalyticsInsightsSubscriptionsCreateOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_SUBSCRIPTION_NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "ANALYTICS_SUBSCRIPTION_NOT_FOUND">;
     };
     "analytics.insights.update": {
         input: {
@@ -2381,7 +2441,7 @@ export type AnalyticsContractMap = {
             confirm?: true | undefined;
         };
         output: AnalyticsDashboardsGetOutputInsight;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_INSIGHT_NOT_FOUND") | ("ANALYTICS_INSIGHT_ARCHIVED") | ("ANALYTICS_INSIGHT_DEFINITION_INVALID")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "ANALYTICS_INSIGHT_NOT_FOUND" | "ANALYTICS_INSIGHT_ARCHIVED" | "ANALYTICS_INSIGHT_DEFINITION_INVALID">;
     };
     "analytics.metricResults.get": {
         input: {
@@ -2398,6 +2458,7 @@ export type AnalyticsContractMap = {
             metric: ("recognized_revenue") | ("successful_payment_count") | ("new_client_count") | ("signed_contract_count") | ("completed_meeting_count") | ("booked_meeting_count") | ("won_deal_count") | ("won_deal_value") | ("won_deal_revenue");
             dimension: ("none") | ("product") | ("payment_provider") | ("lead_source") | ("client_status") | ("meeting_location") | ("utm_source") | ("utm_medium") | ("utm_campaign") | ("channel") | ("campaign");
             currency: (string) | (null);
+            currencies: Array<("EUR") | ("USD")>;
             window: {
                 current: {
                     startAt: string;
@@ -2435,7 +2496,7 @@ export type AnalyticsContractMap = {
             }>;
             truncated: boolean;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "analytics.notFound.list": {
         input: {
@@ -2467,7 +2528,7 @@ export type AnalyticsContractMap = {
             }>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_PROPERTY_NOT_FOUND") | ("ANALYTICS_EVENT_STORE_NOT_CONFIGURED") | ("ANALYTICS_EVENT_STORE_UNAVAILABLE") | ("NOT_FOUND") | ("VALIDATION_ERROR") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "ANALYTICS_PROPERTY_NOT_FOUND" | "ANALYTICS_EVENT_STORE_NOT_CONFIGURED" | "ANALYTICS_EVENT_STORE_UNAVAILABLE" | "INVALID_CURSOR">;
     };
     "analytics.paths.get": {
         input: ({
@@ -2510,7 +2571,7 @@ export type AnalyticsContractMap = {
             goalId: string;
         });
         output: AnalyticsInsightsRunOutputResult;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_PROPERTY_NOT_FOUND") | ("ANALYTICS_GOAL_NOT_FOUND") | ("NOT_FOUND") | ("VALIDATION_ERROR") | ("ANALYTICS_EVENT_STORE_NOT_CONFIGURED") | ("ANALYTICS_EVENT_STORE_UNAVAILABLE")>;
+        error: ApiOperationError<StandardApiErrorCode | "ANALYTICS_PROPERTY_NOT_FOUND" | "ANALYTICS_GOAL_NOT_FOUND" | "ANALYTICS_EVENT_STORE_NOT_CONFIGURED" | "ANALYTICS_EVENT_STORE_UNAVAILABLE">;
     };
     "analytics.properties.create": {
         input: {
@@ -2520,7 +2581,7 @@ export type AnalyticsContractMap = {
             confirm?: true | undefined;
         };
         output: AnalyticsPropertiesCreateOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_PROPERTY_DOMAIN_INVALID") | ("ANALYTICS_PROPERTY_DOMAIN_TAKEN")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "ANALYTICS_PROPERTY_DOMAIN_INVALID" | "ANALYTICS_PROPERTY_DOMAIN_TAKEN">;
     };
     "analytics.properties.delete": {
         input: {
@@ -2529,7 +2590,7 @@ export type AnalyticsContractMap = {
             confirm?: true | undefined;
         };
         output: AnalyticsPropertiesCreateOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_PROPERTY_NOT_FOUND") | ("ANALYTICS_PROPERTY_IN_USE")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "ANALYTICS_PROPERTY_NOT_FOUND" | "ANALYTICS_PROPERTY_IN_USE">;
     };
     "analytics.properties.get": {
         input: {
@@ -2549,7 +2610,7 @@ export type AnalyticsContractMap = {
                 }>;
             }) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_PROPERTY_NOT_FOUND") | ("ANALYTICS_EVENT_STORE_UNAVAILABLE")>;
+        error: ApiOperationError<StandardApiErrorCode | "ANALYTICS_PROPERTY_NOT_FOUND" | "ANALYTICS_EVENT_STORE_UNAVAILABLE">;
     };
     "analytics.properties.keys.rotate": {
         input: {
@@ -2590,11 +2651,12 @@ export type AnalyticsContractMap = {
                 };
             }) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_PROPERTY_NOT_FOUND") | ("ANALYTICS_PROPERTY_ARCHIVED")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "ANALYTICS_PROPERTY_NOT_FOUND" | "ANALYTICS_PROPERTY_ARCHIVED">;
     };
     "analytics.properties.list": {
         input: {
             includeArchived?: boolean | undefined;
+            include?: Array<("replayMaskTextSelector") | ("replayBlockSelector")> | undefined;
             limit?: number | undefined;
             cursor?: string | undefined;
         };
@@ -2602,7 +2664,7 @@ export type AnalyticsContractMap = {
             items: Array<AnalyticsPropertiesCreateOutput>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
     };
     "analytics.properties.update": {
         input: {
@@ -2619,7 +2681,7 @@ export type AnalyticsContractMap = {
             confirm?: true | undefined;
         };
         output: AnalyticsPropertiesCreateOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_PROPERTY_NOT_FOUND") | ("ANALYTICS_PROPERTY_ARCHIVED")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "ANALYTICS_PROPERTY_NOT_FOUND" | "ANALYTICS_PROPERTY_ARCHIVED">;
     };
     "analytics.realtime.get": {
         input: {
@@ -2650,7 +2712,7 @@ export type AnalyticsContractMap = {
                 visitors: number;
             }>;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_PROPERTY_NOT_FOUND") | ("ANALYTICS_EVENT_STORE_NOT_CONFIGURED") | ("ANALYTICS_EVENT_STORE_UNAVAILABLE")>;
+        error: ApiOperationError<StandardApiErrorCode | "ANALYTICS_PROPERTY_NOT_FOUND" | "ANALYTICS_EVENT_STORE_NOT_CONFIGURED" | "ANALYTICS_EVENT_STORE_UNAVAILABLE">;
     };
     "analytics.recordings.delete": {
         input: {
@@ -2659,7 +2721,7 @@ export type AnalyticsContractMap = {
             confirm?: true | undefined;
         };
         output: Record<string, never>;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_RECORDING_NOT_FOUND") | ("ANALYTICS_REPLAY_UNAVAILABLE")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "ANALYTICS_RECORDING_NOT_FOUND" | "ANALYTICS_REPLAY_UNAVAILABLE">;
     };
     "analytics.recordings.get": {
         input: {
@@ -2688,7 +2750,7 @@ export type AnalyticsContractMap = {
                 expiresAt: string;
             }>;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_RECORDING_NOT_FOUND") | ("ANALYTICS_REPLAY_UNAVAILABLE")>;
+        error: ApiOperationError<StandardApiErrorCode | "ANALYTICS_RECORDING_NOT_FOUND" | "ANALYTICS_REPLAY_UNAVAILABLE">;
     };
     "analytics.recordings.goals.list": {
         input: {
@@ -2707,7 +2769,7 @@ export type AnalyticsContractMap = {
             }>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_RECORDING_NOT_FOUND") | ("ANALYTICS_REPLAY_UNAVAILABLE") | ("ANALYTICS_EVENT_STORE_NOT_CONFIGURED") | ("ANALYTICS_EVENT_STORE_UNAVAILABLE") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "ANALYTICS_RECORDING_NOT_FOUND" | "ANALYTICS_REPLAY_UNAVAILABLE" | "ANALYTICS_EVENT_STORE_NOT_CONFIGURED" | "ANALYTICS_EVENT_STORE_UNAVAILABLE" | "INVALID_CURSOR">;
     };
     "analytics.recordings.list": {
         input: {
@@ -2742,7 +2804,7 @@ export type AnalyticsContractMap = {
             }>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_PROPERTY_NOT_FOUND") | ("ANALYTICS_REPLAY_UNAVAILABLE") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "ANALYTICS_PROPERTY_NOT_FOUND" | "ANALYTICS_REPLAY_UNAVAILABLE" | "INVALID_CURSOR">;
     };
     "analytics.reportCsvExports.get": {
         input: {
@@ -2757,7 +2819,7 @@ export type AnalyticsContractMap = {
             content: string;
             rowCount: number;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "analytics.reportResults.get": {
         input: {
@@ -2807,7 +2869,7 @@ export type AnalyticsContractMap = {
                 }>;
             };
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "analytics.reports.create": {
         input: {
@@ -2832,7 +2894,7 @@ export type AnalyticsContractMap = {
                 canDelete: boolean;
             };
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
     };
     "analytics.reports.delete": {
         input: {
@@ -2841,7 +2903,7 @@ export type AnalyticsContractMap = {
             confirm?: true | undefined;
         };
         output: Record<string, never>;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
     };
     "analytics.reports.get": {
         input: {
@@ -2861,11 +2923,12 @@ export type AnalyticsContractMap = {
                 canDelete: boolean;
             };
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "analytics.reports.list": {
         input: {
             limit?: number | undefined;
+            include?: Array<"description"> | undefined;
             cursor?: string | undefined;
         };
         output: {
@@ -2885,7 +2948,7 @@ export type AnalyticsContractMap = {
             }>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
     };
     "analytics.reports.schedule.delete": {
         input: {
@@ -2894,7 +2957,7 @@ export type AnalyticsContractMap = {
             confirm?: true | undefined;
         };
         output: Record<string, never>;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
     };
     "analytics.reports.schedule.get": {
         input: {
@@ -2904,7 +2967,7 @@ export type AnalyticsContractMap = {
             id: string;
             schedule: (AnalyticsReportsScheduleGetOutputSchedule) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "analytics.reports.schedule.pause": {
         input: {
@@ -2913,7 +2976,7 @@ export type AnalyticsContractMap = {
             confirm?: true | undefined;
         };
         output: AnalyticsReportsScheduleGetOutputSchedule;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
     };
     "analytics.reports.schedule.resume": {
         input: {
@@ -2922,7 +2985,7 @@ export type AnalyticsContractMap = {
             confirm?: true | undefined;
         };
         output: AnalyticsReportsScheduleGetOutputSchedule;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
     };
     "analytics.reports.schedule.update": {
         input: {
@@ -2943,7 +3006,7 @@ export type AnalyticsContractMap = {
             confirm?: true | undefined;
         };
         output: AnalyticsReportsScheduleGetOutputSchedule;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_REPORT_RECIPIENT_NOT_MEMBER") | ("ANALYTICS_REPORT_RECIPIENT_CANNOT_VIEW")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "ANALYTICS_REPORT_RECIPIENT_NOT_MEMBER" | "ANALYTICS_REPORT_RECIPIENT_CANNOT_VIEW">;
     };
     "analytics.reports.update": {
         input: {
@@ -2969,7 +3032,7 @@ export type AnalyticsContractMap = {
                 canDelete: boolean;
             };
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
     };
     "analytics.retention.get": {
         input: {
@@ -3020,7 +3083,7 @@ export type AnalyticsContractMap = {
                 }>;
             }>;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_PROPERTY_NOT_FOUND") | ("ANALYTICS_EVENT_STORE_NOT_CONFIGURED") | ("ANALYTICS_EVENT_STORE_UNAVAILABLE") | ("NOT_FOUND") | ("VALIDATION_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode | "ANALYTICS_PROPERTY_NOT_FOUND" | "ANALYTICS_EVENT_STORE_NOT_CONFIGURED" | "ANALYTICS_EVENT_STORE_UNAVAILABLE">;
     };
     "analytics.searchConsole.landingPages.list": {
         input: {
@@ -3050,7 +3113,7 @@ export type AnalyticsContractMap = {
             }>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_PROPERTY_NOT_FOUND") | ("ANALYTICS_SEARCH_CONSOLE_PROPERTY_NOT_LINKED") | ("SEARCH_CONSOLE_CONNECTION_REQUIRED") | ("SEARCH_CONSOLE_REAUTHENTICATION_REQUIRED") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "ANALYTICS_PROPERTY_NOT_FOUND" | "ANALYTICS_SEARCH_CONSOLE_PROPERTY_NOT_LINKED" | "SEARCH_CONSOLE_CONNECTION_REQUIRED" | "SEARCH_CONSOLE_REAUTHENTICATION_REQUIRED" | "INVALID_CURSOR">;
     };
     "analytics.searchConsole.summary.get": {
         input: {
@@ -3071,7 +3134,7 @@ export type AnalyticsContractMap = {
             };
             id: "summary";
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_PROPERTY_NOT_FOUND") | ("ANALYTICS_SEARCH_CONSOLE_PROPERTY_NOT_LINKED") | ("SEARCH_CONSOLE_CONNECTION_REQUIRED") | ("SEARCH_CONSOLE_REAUTHENTICATION_REQUIRED")>;
+        error: ApiOperationError<StandardApiErrorCode | "ANALYTICS_PROPERTY_NOT_FOUND" | "ANALYTICS_SEARCH_CONSOLE_PROPERTY_NOT_LINKED" | "SEARCH_CONSOLE_CONNECTION_REQUIRED" | "SEARCH_CONSOLE_REAUTHENTICATION_REQUIRED">;
     };
     "analytics.segments.create": {
         input: {
@@ -3095,7 +3158,7 @@ export type AnalyticsContractMap = {
                 canManage: boolean;
             };
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_PROPERTY_NOT_FOUND") | ("ANALYTICS_SEGMENT_DEFINITION_INVALID")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "ANALYTICS_PROPERTY_NOT_FOUND" | "ANALYTICS_SEGMENT_DEFINITION_INVALID">;
     };
     "analytics.segments.delete": {
         input: {
@@ -3117,7 +3180,7 @@ export type AnalyticsContractMap = {
                 canManage: boolean;
             };
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_SEGMENT_NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "ANALYTICS_SEGMENT_NOT_FOUND">;
     };
     "analytics.segments.list": {
         input: {
@@ -3143,7 +3206,7 @@ export type AnalyticsContractMap = {
             }>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_PROPERTY_NOT_FOUND") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "ANALYTICS_PROPERTY_NOT_FOUND" | "INVALID_CURSOR">;
     };
     "analytics.segments.update": {
         input: {
@@ -3167,7 +3230,7 @@ export type AnalyticsContractMap = {
                 canManage: boolean;
             };
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_SEGMENT_NOT_FOUND") | ("ANALYTICS_SEGMENT_ARCHIVED") | ("ANALYTICS_SEGMENT_DEFINITION_INVALID")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "ANALYTICS_SEGMENT_NOT_FOUND" | "ANALYTICS_SEGMENT_ARCHIVED" | "ANALYTICS_SEGMENT_DEFINITION_INVALID">;
     };
     "analytics.serverEvents.create": {
         input: {
@@ -3189,7 +3252,7 @@ export type AnalyticsContractMap = {
             occurredAt: string;
             delivery: ("delivered") | ("queued");
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_PROPERTY_NOT_FOUND") | ("ANALYTICS_SERVER_EVENT_INVALID") | ("ANALYTICS_EVENT_NAME_RESERVED") | ("ANALYTICS_CONTACT_NOT_FOUND") | ("ANALYTICS_EVENT_ID_CONFLICT") | ("ANALYTICS_EVENT_NOT_STORED") | ("ANALYTICS_SERVER_EVENT_REJECTED") | ("ANALYTICS_SERVER_EVENTS_NOT_CONFIGURED")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "ANALYTICS_PROPERTY_NOT_FOUND" | "ANALYTICS_SERVER_EVENT_INVALID" | "ANALYTICS_EVENT_NAME_RESERVED" | "ANALYTICS_CONTACT_NOT_FOUND" | "ANALYTICS_EVENT_ID_CONFLICT" | "ANALYTICS_EVENT_NOT_STORED" | "ANALYTICS_SERVER_EVENT_REJECTED" | "ANALYTICS_SERVER_EVENTS_NOT_CONFIGURED">;
     };
     "analytics.traffic.conversionSteps.get": {
         input: {
@@ -3224,7 +3287,7 @@ export type AnalyticsContractMap = {
             os?: string | undefined;
         };
         output: AnalyticsInsightsRunOutputResult2;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_PROPERTY_NOT_FOUND") | ("ANALYTICS_GOAL_NOT_FOUND") | ("ANALYTICS_FUNNEL_DEFINITION_INVALID") | ("NOT_FOUND") | ("VALIDATION_ERROR") | ("ANALYTICS_EVENT_STORE_NOT_CONFIGURED") | ("ANALYTICS_EVENT_STORE_UNAVAILABLE")>;
+        error: ApiOperationError<StandardApiErrorCode | "ANALYTICS_PROPERTY_NOT_FOUND" | "ANALYTICS_GOAL_NOT_FOUND" | "ANALYTICS_FUNNEL_DEFINITION_INVALID" | "ANALYTICS_EVENT_STORE_NOT_CONFIGURED" | "ANALYTICS_EVENT_STORE_UNAVAILABLE">;
     };
     "analytics.traffic.overview.get": {
         input: {
@@ -3444,7 +3507,7 @@ export type AnalyticsContractMap = {
                 avgSessionDurationSeconds: (number) | (null);
             };
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_PROPERTY_NOT_FOUND") | ("NOT_FOUND") | ("VALIDATION_ERROR") | ("ANALYTICS_EVENT_STORE_NOT_CONFIGURED") | ("ANALYTICS_EVENT_STORE_UNAVAILABLE")>;
+        error: ApiOperationError<StandardApiErrorCode | "ANALYTICS_PROPERTY_NOT_FOUND" | "ANALYTICS_EVENT_STORE_NOT_CONFIGURED" | "ANALYTICS_EVENT_STORE_UNAVAILABLE">;
     };
     "analytics.usage.get": {
         input: {
@@ -3483,7 +3546,7 @@ export type AnalyticsContractMap = {
                 }>;
             };
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_USAGE_RANGE_INVALID") | ("ANALYTICS_PROPERTY_NOT_FOUND") | ("ANALYTICS_EVENT_STORE_NOT_CONFIGURED") | ("ANALYTICS_EVENT_STORE_UNAVAILABLE")>;
+        error: ApiOperationError<StandardApiErrorCode | "ANALYTICS_USAGE_RANGE_INVALID" | "ANALYTICS_PROPERTY_NOT_FOUND" | "ANALYTICS_EVENT_STORE_NOT_CONFIGURED" | "ANALYTICS_EVENT_STORE_UNAVAILABLE">;
     };
     "analytics.videos.byPage.get": {
         input: {
@@ -3538,7 +3601,7 @@ export type AnalyticsContractMap = {
                 }>;
             }>;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_PROPERTY_NOT_FOUND") | ("ANALYTICS_EVENT_STORE_NOT_CONFIGURED") | ("ANALYTICS_EVENT_STORE_UNAVAILABLE")>;
+        error: ApiOperationError<StandardApiErrorCode | "ANALYTICS_PROPERTY_NOT_FOUND" | "ANALYTICS_EVENT_STORE_NOT_CONFIGURED" | "ANALYTICS_EVENT_STORE_UNAVAILABLE">;
     };
     "analytics.videos.retention.get": {
         input: {
@@ -3590,7 +3653,7 @@ export type AnalyticsContractMap = {
                 };
             };
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_PROPERTY_NOT_FOUND") | ("ANALYTICS_EVENT_STORE_NOT_CONFIGURED") | ("ANALYTICS_EVENT_STORE_UNAVAILABLE")>;
+        error: ApiOperationError<StandardApiErrorCode | "ANALYTICS_PROPERTY_NOT_FOUND" | "ANALYTICS_EVENT_STORE_NOT_CONFIGURED" | "ANALYTICS_EVENT_STORE_UNAVAILABLE">;
     };
     "analytics.videos.summary.get": {
         input: {
@@ -3661,7 +3724,7 @@ export type AnalyticsContractMap = {
                 };
             };
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_PROPERTY_NOT_FOUND") | ("ANALYTICS_EVENT_STORE_NOT_CONFIGURED") | ("ANALYTICS_EVENT_STORE_UNAVAILABLE")>;
+        error: ApiOperationError<StandardApiErrorCode | "ANALYTICS_PROPERTY_NOT_FOUND" | "ANALYTICS_EVENT_STORE_NOT_CONFIGURED" | "ANALYTICS_EVENT_STORE_UNAVAILABLE">;
     };
     "analytics.webVitals.alerts.create": {
         input: {
@@ -3675,7 +3738,7 @@ export type AnalyticsContractMap = {
             confirm?: true | undefined;
         };
         output: AnalyticsWebVitalsAlertsCreateOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_PROPERTY_NOT_FOUND") | ("ANALYTICS_NOTIFICATION_LIMIT")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "ANALYTICS_PROPERTY_NOT_FOUND" | "ANALYTICS_NOTIFICATION_LIMIT">;
     };
     "analytics.webVitals.alerts.delete": {
         input: {
@@ -3684,7 +3747,7 @@ export type AnalyticsContractMap = {
             confirm?: true | undefined;
         };
         output: Record<string, never>;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_WEB_VITALS_ALERT_NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "ANALYTICS_WEB_VITALS_ALERT_NOT_FOUND">;
     };
     "analytics.webVitals.alerts.list": {
         input: {
@@ -3696,7 +3759,7 @@ export type AnalyticsContractMap = {
             items: Array<AnalyticsWebVitalsAlertsCreateOutput>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
     };
     "analytics.webVitals.alerts.update": {
         input: {
@@ -3711,7 +3774,7 @@ export type AnalyticsContractMap = {
             confirm?: true | undefined;
         };
         output: AnalyticsWebVitalsAlertsCreateOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_WEB_VITALS_ALERT_NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "ANALYTICS_WEB_VITALS_ALERT_NOT_FOUND">;
     };
     "analytics.webVitals.get": {
         input: {
@@ -4213,7 +4276,7 @@ export type AnalyticsContractMap = {
                 };
             }>;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_PROPERTY_NOT_FOUND") | ("ANALYTICS_EVENT_STORE_NOT_CONFIGURED") | ("ANALYTICS_EVENT_STORE_UNAVAILABLE")>;
+        error: ApiOperationError<StandardApiErrorCode | "ANALYTICS_PROPERTY_NOT_FOUND" | "ANALYTICS_EVENT_STORE_NOT_CONFIGURED" | "ANALYTICS_EVENT_STORE_UNAVAILABLE">;
     };
 };
 export type AnalyticsOperationId = keyof AnalyticsContractMap;
@@ -4237,13 +4300,14 @@ export interface AnalyticsModuleClient {
      * (account time zone), a stage counts when the client reached that status by the window end, and
      * revenue is the cohort’s succeeded payments by the window end, gross minus refunds. Ad spend
      * comes from the persisted Google, Meta and TikTok history (scheduled sync, never a live provider
-     * call) in the reporting currency. Campaign spend is matched by provider campaign ID
-     * (utm_campaignid, else a utm_campaign that equals the ID); spend no campaign explains sits on the
-     * channel's 'none' campaign row, so campaigns sum to their channel and channel spend sums to
-     * totals.adSpendCents. Row keys are valid channel/campaign/state/city/webinar filters here and in
-     * the client drill-down in the moreflow app (using window.current.dateFrom/dateTo). Anomalies flag
-     * a change of at least ±30 % against the previous period in cost per lead per paid channel and
-     * no-show rate per campaign, where the row had at least 10 leads or 100.00 spend in either period.
+     * call). Money is in currency, the main currency of the account; other currencies are never added
+     * or converted. Campaign spend is matched by provider campaign ID (utm_campaignid, else a
+     * utm_campaign that equals the ID); spend no campaign explains sits on the channel's 'none'
+     * campaign row, so campaigns sum to their channel and channel spend sums to totals.adSpendCents.
+     * Row keys are valid channel/campaign/state/city/webinar filters here and in the client drill-down
+     * in the moreflow app (using window.current.dateFrom/dateTo). Anomalies flag a change of at least
+     * ±30 % against the previous period in cost per lead per paid channel and no-show rate per
+     * campaign, where the row had at least 10 leads or 100.00 spend in either period.
      *
      * Operation `analytics.acquisition.breakdown.get` (query, beta, contract v2).
      *
@@ -4266,9 +4330,10 @@ export interface AnalyticsModuleClient {
      * the cohort is every client created in the window (account time zone), a stage counts when the
      * client reached that status by the window end, and revenue is the cohort’s succeeded payments by
      * the window end, gross minus refunds. Ad spend comes from the persisted Google, Meta and TikTok
-     * history (scheduled sync, never a live provider call) in the reporting currency. ROAS is
-     * attributed (paid-channel cohort revenue ÷ spend) when any lead of the window came from Google,
-     * Meta, TikTok or ChatGPT Ads, else blended (collected revenue ÷ spend), as roasBasis states.
+     * history (scheduled sync, never a live provider call). Money is in currency, the main currency of
+     * the account; other currencies are never added or converted. ROAS is attributed (paid-channel
+     * cohort revenue ÷ spend) when any lead of the window came from Google, Meta, TikTok or ChatGPT
+     * Ads, else blended (collected revenue ÷ spend), as roasBasis states.
      *
      * Operation `analytics.acquisition.summary.get` (query, beta, contract v2).
      *
@@ -4591,9 +4656,6 @@ export interface AnalyticsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `ANALYTICS_PROPERTY_NOT_FOUND`: propertyId does not name a site of this account. Recovery:
      *   `analytics.properties.list`.
      * - `ANALYTICS_DASHBOARD_DEFINITION_INVALID`: The name, description or items break a limit (at most
@@ -4637,9 +4699,6 @@ export interface AnalyticsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `ANALYTICS_DASHBOARD_NOT_FOUND`: dashboardId does not name a dashboard of this account.
      *   Recovery: `analytics.dashboards.list`.
      *
@@ -4678,8 +4737,9 @@ export interface AnalyticsModuleClient {
     /**
      * List dashboards.
      *
-     * Returns the active dashboards of the site, oldest first, with their items; archived ones with
-     * includeArchived.
+     * Returns the active dashboards of the site, oldest first; archived ones with includeArchived.
+     * include: ["items"] adds the dashboard items and include: ["description"] the description (null
+     * otherwise). Read one with analytics.dashboards.get.
      *
      * Operation `analytics.dashboards.list` (query, stable, contract v1).
      * Cursor-paginated: `iterate("analytics.dashboards.list", input)` walks every page.
@@ -4716,9 +4776,6 @@ export interface AnalyticsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `ANALYTICS_DASHBOARD_NOT_FOUND`: dashboardId does not name a dashboard of this account.
      *   Recovery: `analytics.dashboards.list`.
      * - `ANALYTICS_DASHBOARD_ARCHIVED`: The dashboard is archived; archived dashboards cannot change.
@@ -4764,9 +4821,6 @@ export interface AnalyticsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `ANALYTICS_PROPERTY_NOT_FOUND`: The propertyId of the scope does not name a site of this
      *   account. Recovery: `analytics.properties.list`.
      * - `ANALYTICS_EVENT_STORE_NOT_CONFIGURED`: This deployment has no ClickHouse event store
@@ -4844,10 +4898,12 @@ export interface AnalyticsModuleClient {
      * Lists the production deployments (sites.deployments.list, kind production) of the hosted website
      * linked to the analytics site that went live in the range, by when they last went live. For each,
      * "before" covers up to 7 days before it went live (never earlier than the previous deployment)
-     * and "after" up to 7 days from then (never past the next deployment or now). Each side has
-     * distinct visitors, with goalId the converters and conversion rate (goal baseline rule: browser
-     * goal events by visitor, server goal events by contact), and the LCP, INP and CLS percentiles. A
-     * deployment rolled back to later counts at its latest go-live. Unformatted numbers.
+     * and optional "after" up to 7 days from then (never past the next deployment or now). Each side
+     * has distinct visitors, with goalId the converters and conversion rate (goal baseline rule:
+     * browser goal events by visitor, server goal events by contact), and the LCP, INP and CLS
+     * percentiles. A deployment rolled back to later counts at its latest go-live. Unformatted
+     * numbers. Without include only the deploy markers return; include: ["before", "after",
+     * "commitMessage"] adds the metrics windows and the commit message.
      *
      * Operation `analytics.deployments.list` (query, stable, contract v1).
      * Cursor-paginated: `iterate("analytics.deployments.list", input)` walks every page.
@@ -4930,7 +4986,7 @@ export interface AnalyticsModuleClient {
      * back as cursor until it is null. Name and filters narrow the list with the same rules as the
      * trends. Browser events carry a visitor and session id; server events carry an event id and no
      * visitor id. Contact ids are never returned: use analytics.data.export (owners and
-     * administrators) for a contact’s events.
+     * administrators) for a contact’s events. Use include for properties.
      *
      * Operation `analytics.events.list` (query, stable, contract v1).
      * Cursor-paginated: `iterate("analytics.events.list", input)` walks every page.
@@ -5045,9 +5101,6 @@ export interface AnalyticsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `ANALYTICS_EXPERIMENT_NOT_FOUND`: experimentId does not name an experiment of this account.
      *   Recovery: `analytics.experiments.list`.
      * - `ANALYTICS_GOAL_NOT_FOUND`: The experiment’s goal or a guardrail goal no longer exists.
@@ -5092,9 +5145,6 @@ export interface AnalyticsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `ANALYTICS_EXPERIMENT_NOT_FOUND`: experimentId does not name an experiment of this account.
      *   Recovery: `analytics.experiments.list`.
      * - `ANALYTICS_EXPERIMENT_STATUS_CONFLICT`: The experiment’s status does not allow this step.
@@ -5135,9 +5185,6 @@ export interface AnalyticsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `ANALYTICS_PROPERTY_NOT_FOUND`: propertyId does not name a site of this account. Recovery:
      *   `analytics.properties.list`.
      * - `ANALYTICS_GOAL_NOT_FOUND`: goalId or a guardrail goal does not name an active goal of the site,
@@ -5246,7 +5293,8 @@ export interface AnalyticsModuleClient {
      * List experiments.
      *
      * Returns the experiments of the account, optionally of one site or one status. Read results with
-     * analytics.experiments.results.get.
+     * analytics.experiments.results.get. Use include for variants or targeting. Read one with
+     * analytics.experiments.get.
      *
      * Operation `analytics.experiments.list` (query, stable, contract v1).
      * Cursor-paginated: `iterate("analytics.experiments.list", input)` walks every page.
@@ -5325,9 +5373,6 @@ export interface AnalyticsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `ANALYTICS_EXPERIMENT_NOT_FOUND`: experimentId does not name an experiment of this account.
      *   Recovery: `analytics.experiments.list`.
      * - `ANALYTICS_EXPERIMENT_STATUS_CONFLICT`: The experiment’s status does not allow this step, or a
@@ -5370,9 +5415,6 @@ export interface AnalyticsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `ANALYTICS_EXPERIMENT_NOT_FOUND`: experimentId does not name an experiment of this account.
      *   Recovery: `analytics.experiments.list`.
      * - `ANALYTICS_EXPERIMENT_STATUS_CONFLICT`: The experiment’s status does not allow this step.
@@ -5408,9 +5450,6 @@ export interface AnalyticsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `ANALYTICS_EXPERIMENT_NOT_FOUND`: experimentId does not name an experiment of this account.
      *   Recovery: `analytics.experiments.list`.
      * - `ANALYTICS_EXPERIMENT_STATUS_CONFLICT`: variants, targeting, trafficPercent or siteId changed
@@ -5451,9 +5490,6 @@ export interface AnalyticsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `ANALYTICS_EXPERIMENT_NOT_FOUND`: experimentId does not name an experiment of this account.
      *   Recovery: `analytics.experiments.list`.
      * - `ANALYTICS_EXPERIMENT_PROPOSAL_NOT_FOUND`: The experiment has no proposal with this id (a newer
@@ -5508,8 +5544,6 @@ export interface AnalyticsModuleClient {
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `ANALYTICS_EXPERIMENT_NOT_FOUND`: experimentId does not name an experiment of this account.
      *   Recovery: `analytics.experiments.list`.
      * - `ANALYTICS_EXPERIMENT_STATUS_CONFLICT`: The experiment is not a draft: proposals are drafted
@@ -5548,8 +5582,6 @@ export interface AnalyticsModuleClient {
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `ANALYTICS_EXPERIMENT_NOT_FOUND`: experimentId does not name an experiment of this account.
      *   Recovery: `analytics.experiments.list`.
      * - `ANALYTICS_EXPERIMENT_PROPOSAL_NOT_FOUND`: The experiment has no proposal with this id (a newer
@@ -5593,9 +5625,6 @@ export interface AnalyticsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `ANALYTICS_EXPERIMENT_NOT_FOUND`: experimentId does not name an experiment of this account.
      *   Recovery: `analytics.experiments.list`.
      * - `ANALYTICS_PERSONALIZATION_NOT_ELIGIBLE`: reason NOT_COMPLETED (complete the experiment first),
@@ -5658,9 +5687,6 @@ export interface AnalyticsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `ANALYTICS_PROPERTY_NOT_FOUND`: propertyId does not name a site of this account. Recovery:
      *   `analytics.properties.list`.
      * - `ANALYTICS_FLAG_KEY_TAKEN`: An active flag of the site already has this key. Recovery:
@@ -5720,9 +5746,6 @@ export interface AnalyticsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `ANALYTICS_FLAG_NOT_FOUND`: flagId does not name a flag of this account. Recovery:
      *   `analytics.properties.list`.
      * - `ANALYTICS_FLAG_PUBLISH_FAILED`: The flag is archived but the site platform did not accept the
@@ -5762,8 +5785,9 @@ export interface AnalyticsModuleClient {
     /**
      * List feature flags.
      *
-     * Returns the active flags of the site (archived ones with includeArchived), oldest first, with
-     * rollout, rules, contacts and payload.
+     * Returns the active flags of the site (archived ones with includeArchived), oldest first with
+     * rollout. Request rules, contactIds, description, payload, content and productBindings via
+     * include. Read one with analytics.flags.get.
      *
      * Operation `analytics.flags.list` (query, stable, contract v1).
      * Cursor-paginated: `iterate("analytics.flags.list", input)` walks every page.
@@ -5801,8 +5825,6 @@ export interface AnalyticsModuleClient {
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `ANALYTICS_PROPERTY_NOT_FOUND`: propertyId does not name a site of this account. Recovery:
      *   `analytics.properties.list`.
      * - `ANALYTICS_PERSONALIZATION_NOT_ELIGIBLE`: reason SLOT_MANIFEST_MISSING (moreflow hosts no site
@@ -5871,7 +5893,8 @@ export interface AnalyticsModuleClient {
      * retire when, with at least 200 visitors in both groups and no sample ratio mismatch,
      * P(personalized beats holdout) on the metric is below 0.2 (the holdout is better with 80 % or
      * more). next is then analytics.flags.delete; archiving stays a separate, reversible step. List
-     * personalization flags with analytics.flags.list (flags with content or productBindings).
+     * personalization flags with analytics.flags.list using include: ["content", "productBindings"]
+     * and keep flags with either field populated.
      *
      * Operation `analytics.flags.retirement.get` (query, stable, contract v1).
      *
@@ -5914,9 +5937,6 @@ export interface AnalyticsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `ANALYTICS_FLAG_NOT_FOUND`: flagId does not name a flag of this account. Recovery:
      *   `analytics.properties.list`.
      * - `ANALYTICS_FLAG_ARCHIVED`: The flag is archived; archived flags cannot change. Recovery:
@@ -6093,9 +6113,6 @@ export interface AnalyticsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `ANALYTICS_PROPERTY_NOT_FOUND`: propertyId does not name a site of this account. Recovery:
      *   `analytics.properties.list`.
      * - `ANALYTICS_GOAL_KEY_TAKEN`: An active goal of the site already has this key. Recovery:
@@ -6139,9 +6156,6 @@ export interface AnalyticsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `ANALYTICS_GOAL_NOT_FOUND`: goalId does not name a goal of this account. Recovery:
      *   `analytics.goals.list`.
      *
@@ -6212,9 +6226,6 @@ export interface AnalyticsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `ANALYTICS_PROPERTY_NOT_FOUND`: propertyId does not name a site of this account. Recovery:
      *   `analytics.properties.list`.
      *
@@ -6277,11 +6288,13 @@ export interface AnalyticsModuleClient {
      * Get a heatmap page snapshot.
      *
      * Screenshots the whole page of https://<site domain><path> at a viewport width (desktop 1440×900,
-     * mobile 390×844, tablet 820×1180), cut at 6000 px, and caches it per site, path and viewport for
-     * 7 days, until the site's next production go-live. Returns a short-lived signed image URL with
-     * the image size. The click cells of analytics.heatmaps.get are percentages of the visitor's
-     * document: place a cell at xPct % of the width and yPct % of the height. A page taller than the
-     * cap has no snapshot. forceRefresh recaptures. The screenshot shows the public page only.
+     * mobile 390×844, tablet 820×1180), cut at 6000 px (higher up when the image would be too large),
+     * and caches it per site, path and viewport for 7 days, until the site's next production go-live.
+     * Returns a short-lived signed image URL with the image size. The click cells of
+     * analytics.heatmaps.get are percentages of the visitor's document: place a cell at xPct % of
+     * width and yPct % of documentHeight (of height when documentHeight has no value). When
+     * documentHeight is more than height, the page was cut and cells below height are not on the
+     * image. forceRefresh recaptures. The screenshot shows the public page only.
      *
      * Operation `analytics.heatmaps.snapshot.get` (query, stable, contract v1).
      *
@@ -6295,8 +6308,8 @@ export interface AnalyticsModuleClient {
      * - `ANALYTICS_HEATMAP_SNAPSHOT_REJECTED`: The page could not be captured: path is not a concrete
      *   page path of the site (a scheme, a leading //, backslashes, @, control characters, another host,
      *   or a dynamic route placeholder such as [id]; refused before any capture), or the page is not
-     *   reachable over HTTPS, answers an error status, is taller than the snapshot height cap, or is
-     *   blocked by the browser policy. Recovery: `analytics.heatmaps.get`.
+     *   reachable over HTTPS, answers an error status, has a screenshot that is too large, or is blocked
+     *   by the browser policy. Recovery: `analytics.heatmaps.get`.
      *
      * @example Desktop snapshot of the services page
      * ```ts
@@ -6326,9 +6339,6 @@ export interface AnalyticsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `ANALYTICS_INSIGHT_NOT_FOUND`: The insight does not exist in this account. Recovery:
      *   `analytics.insights.list`.
      * - `ANALYTICS_INSIGHT_ARCHIVED`: The insight is archived. Recovery: `analytics.insights.list`.
@@ -6366,9 +6376,6 @@ export interface AnalyticsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `ANALYTICS_ALERT_NOT_FOUND`: alertId does not name one of your alerts in this account. Recovery:
      *   `analytics.insights.alerts.list`.
      *
@@ -6417,9 +6424,6 @@ export interface AnalyticsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `ANALYTICS_ALERT_NOT_FOUND`: alertId does not name one of your alerts in this account. Recovery:
      *   `analytics.insights.alerts.list`.
      * - `ANALYTICS_ALERT_DEFINITION_INVALID`: The metric does not fit the insight kind, or the series
@@ -6454,9 +6458,6 @@ export interface AnalyticsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `ANALYTICS_PROPERTY_NOT_FOUND`: propertyId does not name a site of this account. Recovery:
      *   `analytics.properties.list`.
      * - `ANALYTICS_INSIGHT_DEFINITION_INVALID`: The name, description or query breaks a limit or the
@@ -6522,9 +6523,6 @@ export interface AnalyticsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `ANALYTICS_INSIGHT_NOT_FOUND`: insightId does not name an insight of this account. Recovery:
      *   `analytics.insights.list`.
      *
@@ -6563,7 +6561,7 @@ export interface AnalyticsModuleClient {
      * List saved insights.
      *
      * Returns the active insights of the site, oldest first, optionally of one kind, archived ones
-     * with includeArchived.
+     * with includeArchived. include: ["description"] adds each description (null otherwise).
      *
      * Operation `analytics.insights.list` (query, stable, contract v1).
      * Cursor-paginated: `iterate("analytics.insights.list", input)` walks every page.
@@ -6642,9 +6640,6 @@ export interface AnalyticsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `ANALYTICS_INSIGHT_NOT_FOUND`: The insight does not exist in this account. Recovery:
      *   `analytics.insights.list`.
      * - `ANALYTICS_INSIGHT_ARCHIVED`: The insight is archived. Recovery: `analytics.insights.list`.
@@ -6688,9 +6683,6 @@ export interface AnalyticsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `ANALYTICS_SUBSCRIPTION_NOT_FOUND`: subscriptionId does not name one of your subscriptions in
      *   this account. Recovery: `analytics.insights.subscriptions.list`.
      *
@@ -6740,9 +6732,6 @@ export interface AnalyticsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `ANALYTICS_SUBSCRIPTION_NOT_FOUND`: subscriptionId does not name one of your subscriptions in
      *   this account. Recovery: `analytics.insights.subscriptions.list`.
      *
@@ -6773,9 +6762,6 @@ export interface AnalyticsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `ANALYTICS_INSIGHT_NOT_FOUND`: insightId does not name an insight of this account. Recovery:
      *   `analytics.insights.list`.
      * - `ANALYTICS_INSIGHT_ARCHIVED`: The insight is archived; archived insights cannot change or run.
@@ -6808,8 +6794,10 @@ export interface AnalyticsModuleClient {
      * the previous period of equal length. won_deal_value sums the won deals’ amounts;
      * won_deal_revenue sums the money collected to date on their linked contracts and offers. Returns
      * totals, per-dimension rows limited by limit, and the comparison deltas. Money metrics
-     * (recognized_revenue, won_deal_value, won_deal_revenue) require currency (ISO 4217, for example
-     * EUR); for per-campaign spend and ROAS use deals.sourceReport.get.
+     * (recognized_revenue, won_deal_value, won_deal_revenue) count one currency: currency (ISO 4217,
+     * for example EUR), or the main currency of the account when omitted. currencies lists every
+     * currency the account has money in; query each on its own and never add them; for per-campaign
+     * spend and ROAS use deals.sourceReport.get.
      *
      * Operation `analytics.metricResults.get` (query, beta, contract v2).
      *
@@ -6925,9 +6913,6 @@ export interface AnalyticsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `ANALYTICS_PROPERTY_DOMAIN_INVALID`: domain is not a public hostname with a top-level domain (an
      *   IP address, localhost or an empty value). Recovery: `analytics.properties.create`.
      * - `ANALYTICS_PROPERTY_DOMAIN_TAKEN`: An active site of the account already tracks this domain.
@@ -6966,9 +6951,6 @@ export interface AnalyticsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `ANALYTICS_PROPERTY_NOT_FOUND`: propertyId does not name a site of this account. Recovery:
      *   `analytics.properties.list`.
      * - `ANALYTICS_PROPERTY_IN_USE`: A hosted website still adds the site’s tracker to its pages (turn
@@ -7032,9 +7014,6 @@ export interface AnalyticsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `ANALYTICS_PROPERTY_NOT_FOUND`: propertyId does not name a site of this account. Recovery:
      *   `analytics.properties.list`.
      * - `ANALYTICS_PROPERTY_ARCHIVED`: The site is archived and accepts no events. Recovery:
@@ -7055,6 +7034,7 @@ export interface AnalyticsModuleClient {
      *
      * Returns every active site of the account (archived ones with includeArchived), oldest first. Use
      * analytics.properties.get for tracker liveness and analytics.traffic.overview.get for traffic.
+     * Use include for replayMaskTextSelector or replayBlockSelector.
      *
      * Operation `analytics.properties.list` (query, stable, contract v1).
      * Cursor-paginated: `iterate("analytics.properties.list", input)` walks every page.
@@ -7099,9 +7079,6 @@ export interface AnalyticsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `ANALYTICS_PROPERTY_NOT_FOUND`: propertyId does not name a site of this account. Recovery:
      *   `analytics.properties.list`.
      * - `ANALYTICS_PROPERTY_ARCHIVED`: The site is archived and cannot change. Recovery:
@@ -7191,9 +7168,6 @@ export interface AnalyticsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `ANALYTICS_RECORDING_NOT_FOUND`: recordingId does not name a recording of this account.
      *   Recovery: `analytics.recordings.list`.
      * - `ANALYTICS_REPLAY_UNAVAILABLE`: Session replay storage is not configured on this deployment, so
@@ -7367,7 +7341,7 @@ export interface AnalyticsModuleClient {
      * owners and admins can create shared reports. It runs nothing; use analytics.reportResults.get
      * for the figures.
      *
-     * Operation `analytics.reports.create` (mutation, beta, contract v2).
+     * Operation `analytics.reports.create` (mutation, beta, contract v3).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -7377,9 +7351,6 @@ export interface AnalyticsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Save a report of new clients by source
      * ```ts
@@ -7426,9 +7397,6 @@ export interface AnalyticsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Delete a report that is no longer used
      * ```ts
@@ -7479,7 +7447,8 @@ export interface AnalyticsModuleClient {
      *
      * Returns saved report definitions the caller can access: their own reports and shared ones, or
      * all account reports for owners and admins, each with canEdit and canDelete capabilities. Run one
-     * with analytics.reportResults.get or create one with analytics.reports.create.
+     * with analytics.reportResults.get or create one with analytics.reports.create. Use include for
+     * description. Read one with analytics.reports.get.
      *
      * Operation `analytics.reports.list` (query, beta, contract v2).
      * Cursor-paginated: `iterate("analytics.reports.list", input)` walks every page.
@@ -7520,9 +7489,6 @@ export interface AnalyticsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example minimal request
      * ```ts
@@ -7570,9 +7536,6 @@ export interface AnalyticsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example minimal request
      * ```ts
@@ -7600,9 +7563,6 @@ export interface AnalyticsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example minimal request
      * ```ts
@@ -7622,7 +7582,7 @@ export interface AnalyticsModuleClient {
      * members. A new schedule starts active; omit paused to keep the current pause state of an
      * existing one.
      *
-     * Operation `analytics.reports.schedule.update` (mutation, beta, contract v2).
+     * Operation `analytics.reports.schedule.update` (mutation, beta, contract v3).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -7632,9 +7592,6 @@ export interface AnalyticsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `ANALYTICS_REPORT_RECIPIENT_NOT_MEMBER`: One or more recipient user IDs are not active members
      *   of the account. Recovery: `users.memberships.list`.
      * - `ANALYTICS_REPORT_RECIPIENT_CANNOT_VIEW`: A recipient cannot view the report because it is
@@ -7665,7 +7622,7 @@ export interface AnalyticsModuleClient {
      * change; a definition replaces the whole previous definition. Only the report owner or an account
      * admin can edit, and only owners and admins can make a report shared.
      *
-     * Operation `analytics.reports.update` (mutation, beta, contract v2).
+     * Operation `analytics.reports.update` (mutation, beta, contract v3).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -7675,9 +7632,6 @@ export interface AnalyticsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Switch a saved report to monthly grouping
      * ```ts
@@ -7834,9 +7788,6 @@ export interface AnalyticsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `ANALYTICS_PROPERTY_NOT_FOUND`: propertyId does not name a site of this account. Recovery:
      *   `analytics.properties.list`.
      * - `ANALYTICS_SEGMENT_DEFINITION_INVALID`: The name is empty or longer than 120 characters, or no
@@ -7874,9 +7825,6 @@ export interface AnalyticsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `ANALYTICS_SEGMENT_NOT_FOUND`: segmentId does not name a segment of this account (or it is not a
      *   segment of the site named). Recovery: `analytics.segments.list`.
      *
@@ -7931,9 +7879,6 @@ export interface AnalyticsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `ANALYTICS_SEGMENT_NOT_FOUND`: segmentId does not name a segment of this account (or it is not a
      *   segment of the site named). Recovery: `analytics.segments.list`.
      * - `ANALYTICS_SEGMENT_ARCHIVED`: The segment is archived and can no longer change. Recovery:
@@ -7970,9 +7915,6 @@ export interface AnalyticsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `ANALYTICS_PROPERTY_NOT_FOUND`: propertyId does not name an active site of this account.
      *   Recovery: `analytics.properties.list`.
      * - `ANALYTICS_SERVER_EVENT_INVALID`: eventId, name, valueCents, currency or occurredAt breaks its
@@ -8250,9 +8192,6 @@ export interface AnalyticsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `ANALYTICS_PROPERTY_NOT_FOUND`: propertyId does not name a site of this account. Recovery:
      *   `analytics.properties.list`.
      * - `ANALYTICS_NOTIFICATION_LIMIT`: You already have 50 Web Vitals alerts in this account. Recovery:
@@ -8287,9 +8226,6 @@ export interface AnalyticsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `ANALYTICS_WEB_VITALS_ALERT_NOT_FOUND`: alertId does not name one of your Web Vitals alerts in
      *   this account. Recovery: `analytics.webVitals.alerts.list`.
      *
@@ -8346,9 +8282,6 @@ export interface AnalyticsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `ANALYTICS_WEB_VITALS_ALERT_NOT_FOUND`: alertId does not name one of your Web Vitals alerts in
      *   this account. Recovery: `analytics.webVitals.alerts.list`.
      *
@@ -8428,13 +8361,14 @@ export interface AnalyticsFlatMethods {
      * (account time zone), a stage counts when the client reached that status by the window end, and
      * revenue is the cohort’s succeeded payments by the window end, gross minus refunds. Ad spend
      * comes from the persisted Google, Meta and TikTok history (scheduled sync, never a live provider
-     * call) in the reporting currency. Campaign spend is matched by provider campaign ID
-     * (utm_campaignid, else a utm_campaign that equals the ID); spend no campaign explains sits on the
-     * channel's 'none' campaign row, so campaigns sum to their channel and channel spend sums to
-     * totals.adSpendCents. Row keys are valid channel/campaign/state/city/webinar filters here and in
-     * the client drill-down in the moreflow app (using window.current.dateFrom/dateTo). Anomalies flag
-     * a change of at least ±30 % against the previous period in cost per lead per paid channel and
-     * no-show rate per campaign, where the row had at least 10 leads or 100.00 spend in either period.
+     * call). Money is in currency, the main currency of the account; other currencies are never added
+     * or converted. Campaign spend is matched by provider campaign ID (utm_campaignid, else a
+     * utm_campaign that equals the ID); spend no campaign explains sits on the channel's 'none'
+     * campaign row, so campaigns sum to their channel and channel spend sums to totals.adSpendCents.
+     * Row keys are valid channel/campaign/state/city/webinar filters here and in the client drill-down
+     * in the moreflow app (using window.current.dateFrom/dateTo). Anomalies flag a change of at least
+     * ±30 % against the previous period in cost per lead per paid channel and no-show rate per
+     * campaign, where the row had at least 10 leads or 100.00 spend in either period.
      *
      * Operation `analytics.acquisition.breakdown.get` (query, beta, contract v2).
      *
@@ -8457,9 +8391,10 @@ export interface AnalyticsFlatMethods {
      * the cohort is every client created in the window (account time zone), a stage counts when the
      * client reached that status by the window end, and revenue is the cohort’s succeeded payments by
      * the window end, gross minus refunds. Ad spend comes from the persisted Google, Meta and TikTok
-     * history (scheduled sync, never a live provider call) in the reporting currency. ROAS is
-     * attributed (paid-channel cohort revenue ÷ spend) when any lead of the window came from Google,
-     * Meta, TikTok or ChatGPT Ads, else blended (collected revenue ÷ spend), as roasBasis states.
+     * history (scheduled sync, never a live provider call). Money is in currency, the main currency of
+     * the account; other currencies are never added or converted. ROAS is attributed (paid-channel
+     * cohort revenue ÷ spend) when any lead of the window came from Google, Meta, TikTok or ChatGPT
+     * Ads, else blended (collected revenue ÷ spend), as roasBasis states.
      *
      * Operation `analytics.acquisition.summary.get` (query, beta, contract v2).
      *
@@ -8782,9 +8717,6 @@ export interface AnalyticsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `ANALYTICS_PROPERTY_NOT_FOUND`: propertyId does not name a site of this account. Recovery:
      *   `analytics.properties.list`.
      * - `ANALYTICS_DASHBOARD_DEFINITION_INVALID`: The name, description or items break a limit (at most
@@ -8828,9 +8760,6 @@ export interface AnalyticsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `ANALYTICS_DASHBOARD_NOT_FOUND`: dashboardId does not name a dashboard of this account.
      *   Recovery: `analytics.dashboards.list`.
      *
@@ -8869,8 +8798,9 @@ export interface AnalyticsFlatMethods {
     /**
      * List dashboards.
      *
-     * Returns the active dashboards of the site, oldest first, with their items; archived ones with
-     * includeArchived.
+     * Returns the active dashboards of the site, oldest first; archived ones with includeArchived.
+     * include: ["items"] adds the dashboard items and include: ["description"] the description (null
+     * otherwise). Read one with analytics.dashboards.get.
      *
      * Operation `analytics.dashboards.list` (query, stable, contract v1).
      * Cursor-paginated: `iterate("analytics.dashboards.list", input)` walks every page.
@@ -8907,9 +8837,6 @@ export interface AnalyticsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `ANALYTICS_DASHBOARD_NOT_FOUND`: dashboardId does not name a dashboard of this account.
      *   Recovery: `analytics.dashboards.list`.
      * - `ANALYTICS_DASHBOARD_ARCHIVED`: The dashboard is archived; archived dashboards cannot change.
@@ -8955,9 +8882,6 @@ export interface AnalyticsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `ANALYTICS_PROPERTY_NOT_FOUND`: The propertyId of the scope does not name a site of this
      *   account. Recovery: `analytics.properties.list`.
      * - `ANALYTICS_EVENT_STORE_NOT_CONFIGURED`: This deployment has no ClickHouse event store
@@ -9035,10 +8959,12 @@ export interface AnalyticsFlatMethods {
      * Lists the production deployments (sites.deployments.list, kind production) of the hosted website
      * linked to the analytics site that went live in the range, by when they last went live. For each,
      * "before" covers up to 7 days before it went live (never earlier than the previous deployment)
-     * and "after" up to 7 days from then (never past the next deployment or now). Each side has
-     * distinct visitors, with goalId the converters and conversion rate (goal baseline rule: browser
-     * goal events by visitor, server goal events by contact), and the LCP, INP and CLS percentiles. A
-     * deployment rolled back to later counts at its latest go-live. Unformatted numbers.
+     * and optional "after" up to 7 days from then (never past the next deployment or now). Each side
+     * has distinct visitors, with goalId the converters and conversion rate (goal baseline rule:
+     * browser goal events by visitor, server goal events by contact), and the LCP, INP and CLS
+     * percentiles. A deployment rolled back to later counts at its latest go-live. Unformatted
+     * numbers. Without include only the deploy markers return; include: ["before", "after",
+     * "commitMessage"] adds the metrics windows and the commit message.
      *
      * Operation `analytics.deployments.list` (query, stable, contract v1).
      * Cursor-paginated: `iterate("analytics.deployments.list", input)` walks every page.
@@ -9121,7 +9047,7 @@ export interface AnalyticsFlatMethods {
      * back as cursor until it is null. Name and filters narrow the list with the same rules as the
      * trends. Browser events carry a visitor and session id; server events carry an event id and no
      * visitor id. Contact ids are never returned: use analytics.data.export (owners and
-     * administrators) for a contact’s events.
+     * administrators) for a contact’s events. Use include for properties.
      *
      * Operation `analytics.events.list` (query, stable, contract v1).
      * Cursor-paginated: `iterate("analytics.events.list", input)` walks every page.
@@ -9236,9 +9162,6 @@ export interface AnalyticsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `ANALYTICS_EXPERIMENT_NOT_FOUND`: experimentId does not name an experiment of this account.
      *   Recovery: `analytics.experiments.list`.
      * - `ANALYTICS_GOAL_NOT_FOUND`: The experiment’s goal or a guardrail goal no longer exists.
@@ -9283,9 +9206,6 @@ export interface AnalyticsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `ANALYTICS_EXPERIMENT_NOT_FOUND`: experimentId does not name an experiment of this account.
      *   Recovery: `analytics.experiments.list`.
      * - `ANALYTICS_EXPERIMENT_STATUS_CONFLICT`: The experiment’s status does not allow this step.
@@ -9326,9 +9246,6 @@ export interface AnalyticsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `ANALYTICS_PROPERTY_NOT_FOUND`: propertyId does not name a site of this account. Recovery:
      *   `analytics.properties.list`.
      * - `ANALYTICS_GOAL_NOT_FOUND`: goalId or a guardrail goal does not name an active goal of the site,
@@ -9437,7 +9354,8 @@ export interface AnalyticsFlatMethods {
      * List experiments.
      *
      * Returns the experiments of the account, optionally of one site or one status. Read results with
-     * analytics.experiments.results.get.
+     * analytics.experiments.results.get. Use include for variants or targeting. Read one with
+     * analytics.experiments.get.
      *
      * Operation `analytics.experiments.list` (query, stable, contract v1).
      * Cursor-paginated: `iterate("analytics.experiments.list", input)` walks every page.
@@ -9516,9 +9434,6 @@ export interface AnalyticsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `ANALYTICS_EXPERIMENT_NOT_FOUND`: experimentId does not name an experiment of this account.
      *   Recovery: `analytics.experiments.list`.
      * - `ANALYTICS_EXPERIMENT_STATUS_CONFLICT`: The experiment’s status does not allow this step, or a
@@ -9561,9 +9476,6 @@ export interface AnalyticsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `ANALYTICS_EXPERIMENT_NOT_FOUND`: experimentId does not name an experiment of this account.
      *   Recovery: `analytics.experiments.list`.
      * - `ANALYTICS_EXPERIMENT_STATUS_CONFLICT`: The experiment’s status does not allow this step.
@@ -9599,9 +9511,6 @@ export interface AnalyticsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `ANALYTICS_EXPERIMENT_NOT_FOUND`: experimentId does not name an experiment of this account.
      *   Recovery: `analytics.experiments.list`.
      * - `ANALYTICS_EXPERIMENT_STATUS_CONFLICT`: variants, targeting, trafficPercent or siteId changed
@@ -9642,9 +9551,6 @@ export interface AnalyticsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `ANALYTICS_EXPERIMENT_NOT_FOUND`: experimentId does not name an experiment of this account.
      *   Recovery: `analytics.experiments.list`.
      * - `ANALYTICS_EXPERIMENT_PROPOSAL_NOT_FOUND`: The experiment has no proposal with this id (a newer
@@ -9699,8 +9605,6 @@ export interface AnalyticsFlatMethods {
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `ANALYTICS_EXPERIMENT_NOT_FOUND`: experimentId does not name an experiment of this account.
      *   Recovery: `analytics.experiments.list`.
      * - `ANALYTICS_EXPERIMENT_STATUS_CONFLICT`: The experiment is not a draft: proposals are drafted
@@ -9739,8 +9643,6 @@ export interface AnalyticsFlatMethods {
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `ANALYTICS_EXPERIMENT_NOT_FOUND`: experimentId does not name an experiment of this account.
      *   Recovery: `analytics.experiments.list`.
      * - `ANALYTICS_EXPERIMENT_PROPOSAL_NOT_FOUND`: The experiment has no proposal with this id (a newer
@@ -9784,9 +9686,6 @@ export interface AnalyticsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `ANALYTICS_EXPERIMENT_NOT_FOUND`: experimentId does not name an experiment of this account.
      *   Recovery: `analytics.experiments.list`.
      * - `ANALYTICS_PERSONALIZATION_NOT_ELIGIBLE`: reason NOT_COMPLETED (complete the experiment first),
@@ -9849,9 +9748,6 @@ export interface AnalyticsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `ANALYTICS_PROPERTY_NOT_FOUND`: propertyId does not name a site of this account. Recovery:
      *   `analytics.properties.list`.
      * - `ANALYTICS_FLAG_KEY_TAKEN`: An active flag of the site already has this key. Recovery:
@@ -9911,9 +9807,6 @@ export interface AnalyticsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `ANALYTICS_FLAG_NOT_FOUND`: flagId does not name a flag of this account. Recovery:
      *   `analytics.properties.list`.
      * - `ANALYTICS_FLAG_PUBLISH_FAILED`: The flag is archived but the site platform did not accept the
@@ -9953,8 +9846,9 @@ export interface AnalyticsFlatMethods {
     /**
      * List feature flags.
      *
-     * Returns the active flags of the site (archived ones with includeArchived), oldest first, with
-     * rollout, rules, contacts and payload.
+     * Returns the active flags of the site (archived ones with includeArchived), oldest first with
+     * rollout. Request rules, contactIds, description, payload, content and productBindings via
+     * include. Read one with analytics.flags.get.
      *
      * Operation `analytics.flags.list` (query, stable, contract v1).
      * Cursor-paginated: `iterate("analytics.flags.list", input)` walks every page.
@@ -9992,8 +9886,6 @@ export interface AnalyticsFlatMethods {
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `ANALYTICS_PROPERTY_NOT_FOUND`: propertyId does not name a site of this account. Recovery:
      *   `analytics.properties.list`.
      * - `ANALYTICS_PERSONALIZATION_NOT_ELIGIBLE`: reason SLOT_MANIFEST_MISSING (moreflow hosts no site
@@ -10062,7 +9954,8 @@ export interface AnalyticsFlatMethods {
      * retire when, with at least 200 visitors in both groups and no sample ratio mismatch,
      * P(personalized beats holdout) on the metric is below 0.2 (the holdout is better with 80 % or
      * more). next is then analytics.flags.delete; archiving stays a separate, reversible step. List
-     * personalization flags with analytics.flags.list (flags with content or productBindings).
+     * personalization flags with analytics.flags.list using include: ["content", "productBindings"]
+     * and keep flags with either field populated.
      *
      * Operation `analytics.flags.retirement.get` (query, stable, contract v1).
      *
@@ -10105,9 +9998,6 @@ export interface AnalyticsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `ANALYTICS_FLAG_NOT_FOUND`: flagId does not name a flag of this account. Recovery:
      *   `analytics.properties.list`.
      * - `ANALYTICS_FLAG_ARCHIVED`: The flag is archived; archived flags cannot change. Recovery:
@@ -10284,9 +10174,6 @@ export interface AnalyticsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `ANALYTICS_PROPERTY_NOT_FOUND`: propertyId does not name a site of this account. Recovery:
      *   `analytics.properties.list`.
      * - `ANALYTICS_GOAL_KEY_TAKEN`: An active goal of the site already has this key. Recovery:
@@ -10330,9 +10217,6 @@ export interface AnalyticsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `ANALYTICS_GOAL_NOT_FOUND`: goalId does not name a goal of this account. Recovery:
      *   `analytics.goals.list`.
      *
@@ -10403,9 +10287,6 @@ export interface AnalyticsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `ANALYTICS_PROPERTY_NOT_FOUND`: propertyId does not name a site of this account. Recovery:
      *   `analytics.properties.list`.
      *
@@ -10468,11 +10349,13 @@ export interface AnalyticsFlatMethods {
      * Get a heatmap page snapshot.
      *
      * Screenshots the whole page of https://<site domain><path> at a viewport width (desktop 1440×900,
-     * mobile 390×844, tablet 820×1180), cut at 6000 px, and caches it per site, path and viewport for
-     * 7 days, until the site's next production go-live. Returns a short-lived signed image URL with
-     * the image size. The click cells of analytics.heatmaps.get are percentages of the visitor's
-     * document: place a cell at xPct % of the width and yPct % of the height. A page taller than the
-     * cap has no snapshot. forceRefresh recaptures. The screenshot shows the public page only.
+     * mobile 390×844, tablet 820×1180), cut at 6000 px (higher up when the image would be too large),
+     * and caches it per site, path and viewport for 7 days, until the site's next production go-live.
+     * Returns a short-lived signed image URL with the image size. The click cells of
+     * analytics.heatmaps.get are percentages of the visitor's document: place a cell at xPct % of
+     * width and yPct % of documentHeight (of height when documentHeight has no value). When
+     * documentHeight is more than height, the page was cut and cells below height are not on the
+     * image. forceRefresh recaptures. The screenshot shows the public page only.
      *
      * Operation `analytics.heatmaps.snapshot.get` (query, stable, contract v1).
      *
@@ -10486,8 +10369,8 @@ export interface AnalyticsFlatMethods {
      * - `ANALYTICS_HEATMAP_SNAPSHOT_REJECTED`: The page could not be captured: path is not a concrete
      *   page path of the site (a scheme, a leading //, backslashes, @, control characters, another host,
      *   or a dynamic route placeholder such as [id]; refused before any capture), or the page is not
-     *   reachable over HTTPS, answers an error status, is taller than the snapshot height cap, or is
-     *   blocked by the browser policy. Recovery: `analytics.heatmaps.get`.
+     *   reachable over HTTPS, answers an error status, has a screenshot that is too large, or is blocked
+     *   by the browser policy. Recovery: `analytics.heatmaps.get`.
      *
      * @example Desktop snapshot of the services page
      * ```ts
@@ -10517,9 +10400,6 @@ export interface AnalyticsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `ANALYTICS_INSIGHT_NOT_FOUND`: The insight does not exist in this account. Recovery:
      *   `analytics.insights.list`.
      * - `ANALYTICS_INSIGHT_ARCHIVED`: The insight is archived. Recovery: `analytics.insights.list`.
@@ -10557,9 +10437,6 @@ export interface AnalyticsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `ANALYTICS_ALERT_NOT_FOUND`: alertId does not name one of your alerts in this account. Recovery:
      *   `analytics.insights.alerts.list`.
      *
@@ -10608,9 +10485,6 @@ export interface AnalyticsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `ANALYTICS_ALERT_NOT_FOUND`: alertId does not name one of your alerts in this account. Recovery:
      *   `analytics.insights.alerts.list`.
      * - `ANALYTICS_ALERT_DEFINITION_INVALID`: The metric does not fit the insight kind, or the series
@@ -10645,9 +10519,6 @@ export interface AnalyticsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `ANALYTICS_PROPERTY_NOT_FOUND`: propertyId does not name a site of this account. Recovery:
      *   `analytics.properties.list`.
      * - `ANALYTICS_INSIGHT_DEFINITION_INVALID`: The name, description or query breaks a limit or the
@@ -10713,9 +10584,6 @@ export interface AnalyticsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `ANALYTICS_INSIGHT_NOT_FOUND`: insightId does not name an insight of this account. Recovery:
      *   `analytics.insights.list`.
      *
@@ -10754,7 +10622,7 @@ export interface AnalyticsFlatMethods {
      * List saved insights.
      *
      * Returns the active insights of the site, oldest first, optionally of one kind, archived ones
-     * with includeArchived.
+     * with includeArchived. include: ["description"] adds each description (null otherwise).
      *
      * Operation `analytics.insights.list` (query, stable, contract v1).
      * Cursor-paginated: `iterate("analytics.insights.list", input)` walks every page.
@@ -10833,9 +10701,6 @@ export interface AnalyticsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `ANALYTICS_INSIGHT_NOT_FOUND`: The insight does not exist in this account. Recovery:
      *   `analytics.insights.list`.
      * - `ANALYTICS_INSIGHT_ARCHIVED`: The insight is archived. Recovery: `analytics.insights.list`.
@@ -10879,9 +10744,6 @@ export interface AnalyticsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `ANALYTICS_SUBSCRIPTION_NOT_FOUND`: subscriptionId does not name one of your subscriptions in
      *   this account. Recovery: `analytics.insights.subscriptions.list`.
      *
@@ -10931,9 +10793,6 @@ export interface AnalyticsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `ANALYTICS_SUBSCRIPTION_NOT_FOUND`: subscriptionId does not name one of your subscriptions in
      *   this account. Recovery: `analytics.insights.subscriptions.list`.
      *
@@ -10964,9 +10823,6 @@ export interface AnalyticsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `ANALYTICS_INSIGHT_NOT_FOUND`: insightId does not name an insight of this account. Recovery:
      *   `analytics.insights.list`.
      * - `ANALYTICS_INSIGHT_ARCHIVED`: The insight is archived; archived insights cannot change or run.
@@ -10999,8 +10855,10 @@ export interface AnalyticsFlatMethods {
      * the previous period of equal length. won_deal_value sums the won deals’ amounts;
      * won_deal_revenue sums the money collected to date on their linked contracts and offers. Returns
      * totals, per-dimension rows limited by limit, and the comparison deltas. Money metrics
-     * (recognized_revenue, won_deal_value, won_deal_revenue) require currency (ISO 4217, for example
-     * EUR); for per-campaign spend and ROAS use deals.sourceReport.get.
+     * (recognized_revenue, won_deal_value, won_deal_revenue) count one currency: currency (ISO 4217,
+     * for example EUR), or the main currency of the account when omitted. currencies lists every
+     * currency the account has money in; query each on its own and never add them; for per-campaign
+     * spend and ROAS use deals.sourceReport.get.
      *
      * Operation `analytics.metricResults.get` (query, beta, contract v2).
      *
@@ -11116,9 +10974,6 @@ export interface AnalyticsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `ANALYTICS_PROPERTY_DOMAIN_INVALID`: domain is not a public hostname with a top-level domain (an
      *   IP address, localhost or an empty value). Recovery: `analytics.properties.create`.
      * - `ANALYTICS_PROPERTY_DOMAIN_TAKEN`: An active site of the account already tracks this domain.
@@ -11157,9 +11012,6 @@ export interface AnalyticsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `ANALYTICS_PROPERTY_NOT_FOUND`: propertyId does not name a site of this account. Recovery:
      *   `analytics.properties.list`.
      * - `ANALYTICS_PROPERTY_IN_USE`: A hosted website still adds the site’s tracker to its pages (turn
@@ -11223,9 +11075,6 @@ export interface AnalyticsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `ANALYTICS_PROPERTY_NOT_FOUND`: propertyId does not name a site of this account. Recovery:
      *   `analytics.properties.list`.
      * - `ANALYTICS_PROPERTY_ARCHIVED`: The site is archived and accepts no events. Recovery:
@@ -11246,6 +11095,7 @@ export interface AnalyticsFlatMethods {
      *
      * Returns every active site of the account (archived ones with includeArchived), oldest first. Use
      * analytics.properties.get for tracker liveness and analytics.traffic.overview.get for traffic.
+     * Use include for replayMaskTextSelector or replayBlockSelector.
      *
      * Operation `analytics.properties.list` (query, stable, contract v1).
      * Cursor-paginated: `iterate("analytics.properties.list", input)` walks every page.
@@ -11290,9 +11140,6 @@ export interface AnalyticsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `ANALYTICS_PROPERTY_NOT_FOUND`: propertyId does not name a site of this account. Recovery:
      *   `analytics.properties.list`.
      * - `ANALYTICS_PROPERTY_ARCHIVED`: The site is archived and cannot change. Recovery:
@@ -11382,9 +11229,6 @@ export interface AnalyticsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `ANALYTICS_RECORDING_NOT_FOUND`: recordingId does not name a recording of this account.
      *   Recovery: `analytics.recordings.list`.
      * - `ANALYTICS_REPLAY_UNAVAILABLE`: Session replay storage is not configured on this deployment, so
@@ -11558,7 +11402,7 @@ export interface AnalyticsFlatMethods {
      * owners and admins can create shared reports. It runs nothing; use analytics.reportResults.get
      * for the figures.
      *
-     * Operation `analytics.reports.create` (mutation, beta, contract v2).
+     * Operation `analytics.reports.create` (mutation, beta, contract v3).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -11568,9 +11412,6 @@ export interface AnalyticsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Save a report of new clients by source
      * ```ts
@@ -11617,9 +11458,6 @@ export interface AnalyticsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Delete a report that is no longer used
      * ```ts
@@ -11670,7 +11508,8 @@ export interface AnalyticsFlatMethods {
      *
      * Returns saved report definitions the caller can access: their own reports and shared ones, or
      * all account reports for owners and admins, each with canEdit and canDelete capabilities. Run one
-     * with analytics.reportResults.get or create one with analytics.reports.create.
+     * with analytics.reportResults.get or create one with analytics.reports.create. Use include for
+     * description. Read one with analytics.reports.get.
      *
      * Operation `analytics.reports.list` (query, beta, contract v2).
      * Cursor-paginated: `iterate("analytics.reports.list", input)` walks every page.
@@ -11711,9 +11550,6 @@ export interface AnalyticsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example minimal request
      * ```ts
@@ -11761,9 +11597,6 @@ export interface AnalyticsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example minimal request
      * ```ts
@@ -11791,9 +11624,6 @@ export interface AnalyticsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example minimal request
      * ```ts
@@ -11813,7 +11643,7 @@ export interface AnalyticsFlatMethods {
      * members. A new schedule starts active; omit paused to keep the current pause state of an
      * existing one.
      *
-     * Operation `analytics.reports.schedule.update` (mutation, beta, contract v2).
+     * Operation `analytics.reports.schedule.update` (mutation, beta, contract v3).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -11823,9 +11653,6 @@ export interface AnalyticsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `ANALYTICS_REPORT_RECIPIENT_NOT_MEMBER`: One or more recipient user IDs are not active members
      *   of the account. Recovery: `users.memberships.list`.
      * - `ANALYTICS_REPORT_RECIPIENT_CANNOT_VIEW`: A recipient cannot view the report because it is
@@ -11856,7 +11683,7 @@ export interface AnalyticsFlatMethods {
      * change; a definition replaces the whole previous definition. Only the report owner or an account
      * admin can edit, and only owners and admins can make a report shared.
      *
-     * Operation `analytics.reports.update` (mutation, beta, contract v2).
+     * Operation `analytics.reports.update` (mutation, beta, contract v3).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -11866,9 +11693,6 @@ export interface AnalyticsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Switch a saved report to monthly grouping
      * ```ts
@@ -12025,9 +11849,6 @@ export interface AnalyticsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `ANALYTICS_PROPERTY_NOT_FOUND`: propertyId does not name a site of this account. Recovery:
      *   `analytics.properties.list`.
      * - `ANALYTICS_SEGMENT_DEFINITION_INVALID`: The name is empty or longer than 120 characters, or no
@@ -12065,9 +11886,6 @@ export interface AnalyticsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `ANALYTICS_SEGMENT_NOT_FOUND`: segmentId does not name a segment of this account (or it is not a
      *   segment of the site named). Recovery: `analytics.segments.list`.
      *
@@ -12122,9 +11940,6 @@ export interface AnalyticsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `ANALYTICS_SEGMENT_NOT_FOUND`: segmentId does not name a segment of this account (or it is not a
      *   segment of the site named). Recovery: `analytics.segments.list`.
      * - `ANALYTICS_SEGMENT_ARCHIVED`: The segment is archived and can no longer change. Recovery:
@@ -12161,9 +11976,6 @@ export interface AnalyticsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `ANALYTICS_PROPERTY_NOT_FOUND`: propertyId does not name an active site of this account.
      *   Recovery: `analytics.properties.list`.
      * - `ANALYTICS_SERVER_EVENT_INVALID`: eventId, name, valueCents, currency or occurredAt breaks its
@@ -12441,9 +12253,6 @@ export interface AnalyticsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `ANALYTICS_PROPERTY_NOT_FOUND`: propertyId does not name a site of this account. Recovery:
      *   `analytics.properties.list`.
      * - `ANALYTICS_NOTIFICATION_LIMIT`: You already have 50 Web Vitals alerts in this account. Recovery:
@@ -12478,9 +12287,6 @@ export interface AnalyticsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `ANALYTICS_WEB_VITALS_ALERT_NOT_FOUND`: alertId does not name one of your Web Vitals alerts in
      *   this account. Recovery: `analytics.webVitals.alerts.list`.
      *
@@ -12537,9 +12343,6 @@ export interface AnalyticsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `ANALYTICS_WEB_VITALS_ALERT_NOT_FOUND`: alertId does not name one of your Web Vitals alerts in
      *   this account. Recovery: `analytics.webVitals.alerts.list`.
      *

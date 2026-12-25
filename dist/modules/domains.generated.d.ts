@@ -1,5 +1,5 @@
 import type { OperationInvoker, PublicApiOperationMetadata, RequestOptions } from '../client-core.js';
-import type { ApiOperationError, DomainsDnsDelegationVerifyOutputZone, DomainsDnsRecordsCreateOutput, DomainsDnsZonesImportOutputEntries } from '../shared-types.generated.js';
+import type { ApiOperationError, StandardApiErrorCode, DomainsDnsDelegationVerifyOutputZone, DomainsDnsRecordsCreateOutput, DomainsDnsZonesImportOutputEntries } from '../shared-types.generated.js';
 export type DomainsContractMap = {
     "domains.dns.delegation.get": {
         input: {
@@ -18,7 +18,7 @@ export type DomainsContractMap = {
             currentProvider: (string) | (null);
             instructions: string;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("DNS_ZONE_NOT_FOUND") | ("DNS_PROVIDER_UNAVAILABLE") | ("DNS_HOSTING_NOT_CONFIGURED") | ("DNS_PROVIDER_REJECTED") | ("DNS_ZONE_EXISTS_AT_PROVIDER")>;
+        error: ApiOperationError<StandardApiErrorCode | "DNS_ZONE_NOT_FOUND" | "DNS_PROVIDER_UNAVAILABLE" | "DNS_HOSTING_NOT_CONFIGURED" | "DNS_PROVIDER_REJECTED" | "DNS_ZONE_EXISTS_AT_PROVIDER">;
     };
     "domains.dns.delegation.verify": {
         input: {
@@ -36,7 +36,7 @@ export type DomainsContractMap = {
             extra: Array<string>;
             providerStatus: ("initializing") | ("pending") | ("active") | ("moved") | ("deactivated") | ("unknown");
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("DNS_ZONE_NOT_FOUND") | ("DNS_PROVIDER_UNAVAILABLE") | ("DNS_HOSTING_NOT_CONFIGURED") | ("DNS_PROVIDER_REJECTED") | ("DNS_ZONE_EXISTS_AT_PROVIDER")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "DNS_ZONE_NOT_FOUND" | "DNS_PROVIDER_UNAVAILABLE" | "DNS_HOSTING_NOT_CONFIGURED" | "DNS_PROVIDER_REJECTED" | "DNS_ZONE_EXISTS_AT_PROVIDER">;
     };
     "domains.dns.records.create": {
         input: {
@@ -55,7 +55,7 @@ export type DomainsContractMap = {
             confirm?: true | undefined;
         };
         output: DomainsDnsRecordsCreateOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("DNS_ZONE_NOT_FOUND") | ("DNS_HOSTING_NOT_CONFIGURED") | ("DNS_PROVIDER_UNAVAILABLE") | ("DNS_PROVIDER_REJECTED") | ("DNS_ZONE_EXISTS_AT_PROVIDER") | ("DNS_MAIL_RECORD_CHANGE_NEEDS_CONFIRMATION") | ("DNS_RECORD_INVALID") | ("DNS_RECORD_NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "DNS_ZONE_NOT_FOUND" | "DNS_HOSTING_NOT_CONFIGURED" | "DNS_PROVIDER_UNAVAILABLE" | "DNS_PROVIDER_REJECTED" | "DNS_ZONE_EXISTS_AT_PROVIDER" | "DNS_MAIL_RECORD_CHANGE_NEEDS_CONFIRMATION" | "DNS_RECORD_INVALID" | "DNS_RECORD_NOT_FOUND">;
     };
     "domains.dns.records.delete": {
         input: {
@@ -66,10 +66,11 @@ export type DomainsContractMap = {
             confirm?: true | undefined;
         };
         output: DomainsDnsRecordsCreateOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("DNS_ZONE_NOT_FOUND") | ("DNS_HOSTING_NOT_CONFIGURED") | ("DNS_PROVIDER_UNAVAILABLE") | ("DNS_PROVIDER_REJECTED") | ("DNS_ZONE_EXISTS_AT_PROVIDER") | ("DNS_MAIL_RECORD_CHANGE_NEEDS_CONFIRMATION") | ("DNS_RECORD_NOT_FOUND") | ("DNS_RECORD_INVALID")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "DNS_ZONE_NOT_FOUND" | "DNS_HOSTING_NOT_CONFIGURED" | "DNS_PROVIDER_UNAVAILABLE" | "DNS_PROVIDER_REJECTED" | "DNS_ZONE_EXISTS_AT_PROVIDER" | "DNS_MAIL_RECORD_CHANGE_NEEDS_CONFIRMATION" | "DNS_RECORD_NOT_FOUND" | "DNS_RECORD_INVALID">;
     };
     "domains.dns.records.list": {
         input: {
+            include?: Array<("comment") | ("content")> | undefined;
             zoneId: string;
             limit?: number | undefined;
             cursor?: string | undefined;
@@ -79,15 +80,16 @@ export type DomainsContractMap = {
                 id: string;
                 type: ("A") | ("AAAA") | ("CNAME") | ("MX") | ("TXT") | ("CAA") | ("SRV") | ("NS");
                 name: string;
-                content: string;
+                content: (string) | (null);
                 ttlSeconds: number;
                 priority: (number) | (null);
                 proxied: (boolean) | (null);
                 comment: (string) | (null);
+                contentPreview: string;
             }>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("DNS_ZONE_NOT_FOUND") | ("DNS_HOSTING_NOT_CONFIGURED") | ("DNS_PROVIDER_UNAVAILABLE") | ("DNS_PROVIDER_REJECTED") | ("DNS_ZONE_EXISTS_AT_PROVIDER") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "DNS_ZONE_NOT_FOUND" | "DNS_HOSTING_NOT_CONFIGURED" | "DNS_PROVIDER_UNAVAILABLE" | "DNS_PROVIDER_REJECTED" | "DNS_ZONE_EXISTS_AT_PROVIDER" | "INVALID_CURSOR">;
     };
     "domains.dns.records.update": {
         input: {
@@ -105,7 +107,7 @@ export type DomainsContractMap = {
             confirm?: true | undefined;
         };
         output: DomainsDnsRecordsCreateOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("DNS_ZONE_NOT_FOUND") | ("DNS_HOSTING_NOT_CONFIGURED") | ("DNS_PROVIDER_UNAVAILABLE") | ("DNS_PROVIDER_REJECTED") | ("DNS_ZONE_EXISTS_AT_PROVIDER") | ("DNS_MAIL_RECORD_CHANGE_NEEDS_CONFIRMATION") | ("DNS_RECORD_NOT_FOUND") | ("DNS_RECORD_INVALID")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "DNS_ZONE_NOT_FOUND" | "DNS_HOSTING_NOT_CONFIGURED" | "DNS_PROVIDER_UNAVAILABLE" | "DNS_PROVIDER_REJECTED" | "DNS_ZONE_EXISTS_AT_PROVIDER" | "DNS_MAIL_RECORD_CHANGE_NEEDS_CONFIRMATION" | "DNS_RECORD_NOT_FOUND" | "DNS_RECORD_INVALID">;
     };
     "domains.dns.zones.delete": {
         input: {
@@ -115,7 +117,7 @@ export type DomainsContractMap = {
             confirm?: true | undefined;
         };
         output: Record<string, never>;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("DNS_ZONE_NOT_FOUND") | ("DNS_ZONE_IN_USE") | ("DNS_ZONE_ACTIVE_NEEDS_CONFIRMATION") | ("DNS_HOSTING_NOT_CONFIGURED") | ("DNS_PROVIDER_REJECTED") | ("DNS_PROVIDER_UNAVAILABLE") | ("DNS_ZONE_EXISTS_AT_PROVIDER")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "DNS_ZONE_NOT_FOUND" | "DNS_ZONE_IN_USE" | "DNS_ZONE_ACTIVE_NEEDS_CONFIRMATION" | "DNS_HOSTING_NOT_CONFIGURED" | "DNS_PROVIDER_REJECTED" | "DNS_PROVIDER_UNAVAILABLE" | "DNS_ZONE_EXISTS_AT_PROVIDER">;
     };
     "domains.dns.zones.export": {
         input: {
@@ -127,14 +129,14 @@ export type DomainsContractMap = {
             format: "bind";
             zoneFile: string;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("DNS_ZONE_NOT_FOUND") | ("DNS_HOSTING_NOT_CONFIGURED") | ("DNS_PROVIDER_REJECTED") | ("DNS_PROVIDER_UNAVAILABLE") | ("DNS_ZONE_EXISTS_AT_PROVIDER")>;
+        error: ApiOperationError<StandardApiErrorCode | "DNS_ZONE_NOT_FOUND" | "DNS_HOSTING_NOT_CONFIGURED" | "DNS_PROVIDER_REJECTED" | "DNS_PROVIDER_UNAVAILABLE" | "DNS_ZONE_EXISTS_AT_PROVIDER">;
     };
     "domains.dns.zones.get": {
         input: {
             zoneId: string;
         };
         output: DomainsDnsDelegationVerifyOutputZone;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("DNS_ZONE_NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode | "DNS_ZONE_NOT_FOUND">;
     };
     "domains.dns.zones.import": {
         input: {
@@ -173,7 +175,7 @@ export type DomainsContractMap = {
             }>;
             recaptured: boolean;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("DNS_DOMAIN_INVALID") | ("DNS_DOMAIN_MANAGED_ELSEWHERE") | ("DNS_ZONE_EXISTS_AT_PROVIDER") | ("DNS_HOSTING_NOT_CONFIGURED") | ("DNS_PROVIDER_UNAVAILABLE") | ("DNS_PROVIDER_REJECTED") | ("DNS_ZONE_NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "DNS_DOMAIN_INVALID" | "DNS_DOMAIN_MANAGED_ELSEWHERE" | "DNS_ZONE_EXISTS_AT_PROVIDER" | "DNS_HOSTING_NOT_CONFIGURED" | "DNS_PROVIDER_UNAVAILABLE" | "DNS_PROVIDER_REJECTED" | "DNS_ZONE_NOT_FOUND">;
     };
     "domains.dns.zones.list": {
         input: {
@@ -184,7 +186,7 @@ export type DomainsContractMap = {
             items: Array<DomainsDnsDelegationVerifyOutputZone>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
     };
     "domains.dns.zones.review.get": {
         input: {
@@ -210,7 +212,7 @@ export type DomainsContractMap = {
             };
             id: string;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("DNS_ZONE_NOT_FOUND") | ("DNS_PROVIDER_UNAVAILABLE") | ("DNS_HOSTING_NOT_CONFIGURED") | ("DNS_PROVIDER_REJECTED") | ("DNS_ZONE_EXISTS_AT_PROVIDER")>;
+        error: ApiOperationError<StandardApiErrorCode | "DNS_ZONE_NOT_FOUND" | "DNS_PROVIDER_UNAVAILABLE" | "DNS_HOSTING_NOT_CONFIGURED" | "DNS_PROVIDER_REJECTED" | "DNS_ZONE_EXISTS_AT_PROVIDER">;
     };
 };
 export type DomainsOperationId = keyof DomainsContractMap;
@@ -267,9 +269,6 @@ export interface DomainsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `DNS_ZONE_NOT_FOUND`: The account manages no zone with this id. Recovery:
      *   `domains.dns.zones.list`.
      * - `DNS_PROVIDER_UNAVAILABLE`: Cloudflare did not answer; retry. Recovery:
@@ -308,9 +307,6 @@ export interface DomainsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `DNS_ZONE_NOT_FOUND`: The account manages no zone with this id. Recovery:
      *   `domains.dns.zones.list`.
      * - `DNS_HOSTING_NOT_CONFIGURED`: The Cloudflare credentials are not set for this deployment.
@@ -362,9 +358,6 @@ export interface DomainsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `DNS_ZONE_NOT_FOUND`: The account manages no zone with this id. Recovery:
      *   `domains.dns.zones.list`.
      * - `DNS_HOSTING_NOT_CONFIGURED`: The Cloudflare credentials are not set for this deployment.
@@ -399,7 +392,8 @@ export interface DomainsModuleClient {
      * List DNS records.
      *
      * Returns every A, AAAA, CNAME, MX, TXT, CAA, SRV and NS record of the zone with its provider id,
-     * TTL, priority and proxy flag. Read-only.
+     * TTL, priority, proxy flag and a contentPreview of the value (its first 280 characters).
+     * Read-only. Use include: ["content"] for the full value and include: ["comment"] for comments.
      *
      * Operation `domains.dns.records.list` (query, stable, contract v1).
      * Cursor-paginated: `iterate("domains.dns.records.list", input)` walks every page.
@@ -445,9 +439,6 @@ export interface DomainsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `DNS_ZONE_NOT_FOUND`: The account manages no zone with this id. Recovery:
      *   `domains.dns.zones.list`.
      * - `DNS_HOSTING_NOT_CONFIGURED`: The Cloudflare credentials are not set for this deployment.
@@ -496,9 +487,6 @@ export interface DomainsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `DNS_ZONE_NOT_FOUND`: The account manages no zone with this id. Recovery:
      *   `domains.dns.zones.list`.
      * - `DNS_ZONE_IN_USE`: A site still uses the domain (details.siteIds); detach the site's domain
@@ -600,9 +588,6 @@ export interface DomainsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `DNS_DOMAIN_INVALID`: domain is not a domain name. Recovery: `domains.dns.zones.import`.
      * - `DNS_DOMAIN_MANAGED_ELSEWHERE`: Another moreflow account manages the domain. Recovery:
      *   `operations.discovery.get`.
@@ -732,9 +717,6 @@ export interface DomainsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `DNS_ZONE_NOT_FOUND`: The account manages no zone with this id. Recovery:
      *   `domains.dns.zones.list`.
      * - `DNS_PROVIDER_UNAVAILABLE`: Cloudflare did not answer; retry. Recovery:
@@ -773,9 +755,6 @@ export interface DomainsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `DNS_ZONE_NOT_FOUND`: The account manages no zone with this id. Recovery:
      *   `domains.dns.zones.list`.
      * - `DNS_HOSTING_NOT_CONFIGURED`: The Cloudflare credentials are not set for this deployment.
@@ -827,9 +806,6 @@ export interface DomainsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `DNS_ZONE_NOT_FOUND`: The account manages no zone with this id. Recovery:
      *   `domains.dns.zones.list`.
      * - `DNS_HOSTING_NOT_CONFIGURED`: The Cloudflare credentials are not set for this deployment.
@@ -864,7 +840,8 @@ export interface DomainsFlatMethods {
      * List DNS records.
      *
      * Returns every A, AAAA, CNAME, MX, TXT, CAA, SRV and NS record of the zone with its provider id,
-     * TTL, priority and proxy flag. Read-only.
+     * TTL, priority, proxy flag and a contentPreview of the value (its first 280 characters).
+     * Read-only. Use include: ["content"] for the full value and include: ["comment"] for comments.
      *
      * Operation `domains.dns.records.list` (query, stable, contract v1).
      * Cursor-paginated: `iterate("domains.dns.records.list", input)` walks every page.
@@ -910,9 +887,6 @@ export interface DomainsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `DNS_ZONE_NOT_FOUND`: The account manages no zone with this id. Recovery:
      *   `domains.dns.zones.list`.
      * - `DNS_HOSTING_NOT_CONFIGURED`: The Cloudflare credentials are not set for this deployment.
@@ -961,9 +935,6 @@ export interface DomainsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `DNS_ZONE_NOT_FOUND`: The account manages no zone with this id. Recovery:
      *   `domains.dns.zones.list`.
      * - `DNS_ZONE_IN_USE`: A site still uses the domain (details.siteIds); detach the site's domain
@@ -1065,9 +1036,6 @@ export interface DomainsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `DNS_DOMAIN_INVALID`: domain is not a domain name. Recovery: `domains.dns.zones.import`.
      * - `DNS_DOMAIN_MANAGED_ELSEWHERE`: Another moreflow account manages the domain. Recovery:
      *   `operations.discovery.get`.

@@ -1,5 +1,5 @@
 import type { OperationInvoker, PublicApiOperationMetadata, RequestOptions } from '../client-core.js';
-import type { ApiOperationError, OutreachConnectionsGetOutput, OutreachSettingsGetOutputSettings } from '../shared-types.generated.js';
+import type { ApiOperationError, StandardApiErrorCode, OutreachConnectionsGetOutput, OutreachSettingsGetOutputSettings } from '../shared-types.generated.js';
 export type OutreachContractMap = {
     "outreach.campaigns.list": {
         input: {
@@ -15,7 +15,7 @@ export type OutreachContractMap = {
             }>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("MISSING_SCOPES") | ("NOT_CONNECTED") | ("PROVIDER_AUTH_FAILED") | ("PROVIDER_CAPABILITY_UNAVAILABLE") | ("PROVIDER_CREDENTIAL_MISSING") | ("PROVIDER_ERROR") | ("PROVIDER_NOT_CONFIGURED") | ("PROVIDER_PLAN_REQUIRED") | ("PROVIDER_RATE_LIMITED") | ("PROVIDER_UNREACHABLE") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "MISSING_SCOPES" | "NOT_CONNECTED" | "PROVIDER_AUTH_FAILED" | "PROVIDER_CAPABILITY_UNAVAILABLE" | "PROVIDER_CREDENTIAL_MISSING" | "PROVIDER_ERROR" | "PROVIDER_NOT_CONFIGURED" | "PROVIDER_PLAN_REQUIRED" | "PROVIDER_RATE_LIMITED" | "PROVIDER_UNREACHABLE" | "INVALID_CURSOR">;
     };
     "outreach.capabilities.get": {
         input: Record<string, never>;
@@ -33,20 +33,21 @@ export type OutreachContractMap = {
                 };
             }>;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "outreach.connections.get": {
         input: {
             connectionId: string;
         };
         output: OutreachConnectionsGetOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("MISSING_SCOPES") | ("NOT_CONNECTED") | ("PROVIDER_AUTH_FAILED") | ("PROVIDER_CAPABILITY_UNAVAILABLE") | ("PROVIDER_CREDENTIAL_MISSING") | ("PROVIDER_ERROR") | ("PROVIDER_NOT_CONFIGURED") | ("PROVIDER_PLAN_REQUIRED") | ("PROVIDER_RATE_LIMITED") | ("PROVIDER_UNREACHABLE")>;
+        error: ApiOperationError<StandardApiErrorCode | "MISSING_SCOPES" | "NOT_CONNECTED" | "PROVIDER_AUTH_FAILED" | "PROVIDER_CAPABILITY_UNAVAILABLE" | "PROVIDER_CREDENTIAL_MISSING" | "PROVIDER_ERROR" | "PROVIDER_NOT_CONFIGURED" | "PROVIDER_PLAN_REQUIRED" | "PROVIDER_RATE_LIMITED" | "PROVIDER_UNREACHABLE">;
     };
     "outreach.connections.list": {
         input: {
             includeDisconnected?: boolean | undefined;
             limit?: number | undefined;
             cursor?: string | undefined;
+            include?: Array<("lastVerificationFailure") | ("webhook.lastFailure")> | undefined;
         };
         output: {
             items: Array<{
@@ -83,7 +84,7 @@ export type OutreachContractMap = {
             }>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
     };
     "outreach.connections.verifications.create": {
         input: {
@@ -92,7 +93,7 @@ export type OutreachContractMap = {
             confirm?: true | undefined;
         };
         output: OutreachConnectionsGetOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("MISSING_SCOPES") | ("NOT_CONNECTED") | ("PROVIDER_AUTH_FAILED") | ("PROVIDER_CAPABILITY_UNAVAILABLE") | ("PROVIDER_CREDENTIAL_MISSING") | ("PROVIDER_ERROR") | ("PROVIDER_NOT_CONFIGURED") | ("PROVIDER_PLAN_REQUIRED") | ("PROVIDER_RATE_LIMITED") | ("PROVIDER_UNREACHABLE")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "MISSING_SCOPES" | "NOT_CONNECTED" | "PROVIDER_AUTH_FAILED" | "PROVIDER_CAPABILITY_UNAVAILABLE" | "PROVIDER_CREDENTIAL_MISSING" | "PROVIDER_ERROR" | "PROVIDER_NOT_CONFIGURED" | "PROVIDER_PLAN_REQUIRED" | "PROVIDER_RATE_LIMITED" | "PROVIDER_UNREACHABLE">;
     };
     "outreach.settings.get": {
         input: {
@@ -107,7 +108,7 @@ export type OutreachContractMap = {
                 canManage: boolean;
             };
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "outreach.settings.update": {
         input: {
@@ -150,7 +151,7 @@ export type OutreachContractMap = {
                 canManage: boolean;
             };
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
     };
 };
 export type OutreachOperationId = keyof OutreachContractMap;
@@ -279,7 +280,8 @@ export interface OutreachModuleClient {
      * (connected, needs_attention, disconnected), what the provider supports, webhook health and the
      * last verification. Disconnected connections only with includeDisconnected. The API key is never
      * returned. outreach.capabilities.get tells whether the caller may connect, change or disconnect
-     * and which tools can be connected.
+     * and which tools can be connected. Use include for lastVerificationFailure or
+     * webhook.lastFailure. Read one with outreach.connections.get.
      *
      * Operation `outreach.connections.list` (query, beta, contract v2).
      * Cursor-paginated: `iterate("outreach.connections.list", input)` walks every page.
@@ -313,9 +315,6 @@ export interface OutreachModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `MISSING_SCOPES`: The outreach provider API key lacks required scopes. Recovery:
      *   `operations.discovery.get`.
      * - `NOT_CONNECTED`: The outreach connection is disconnected. Recovery: `operations.discovery.get`.
@@ -383,11 +382,11 @@ export interface OutreachModuleClient {
      * Update outreach settings.
      *
      * Replaces the connection's settings. The pipeline and stage must belong to the account
-     * (deals.pipelines.list), the stage to the pipeline, and the owner must be an active member
-     * (users.memberships.list); otherwise a navigational error names the field. Requires an owner or
-     * administrator. outreach.settings.get reads the current settings first.
+     * (deals.pipelines.list with include: ["stages"]), the stage to the pipeline, and the owner must
+     * be an active member (users.memberships.list); otherwise a navigational error names the field.
+     * Requires an owner or administrator. outreach.settings.get reads the current settings first.
      *
-     * Operation `outreach.settings.update` (mutation, beta, contract v2).
+     * Operation `outreach.settings.update` (mutation, beta, contract v3).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -397,9 +396,6 @@ export interface OutreachModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Sync two campaigns and create deals on any engagement
      * ```ts
@@ -604,7 +600,8 @@ export interface OutreachFlatMethods {
      * (connected, needs_attention, disconnected), what the provider supports, webhook health and the
      * last verification. Disconnected connections only with includeDisconnected. The API key is never
      * returned. outreach.capabilities.get tells whether the caller may connect, change or disconnect
-     * and which tools can be connected.
+     * and which tools can be connected. Use include for lastVerificationFailure or
+     * webhook.lastFailure. Read one with outreach.connections.get.
      *
      * Operation `outreach.connections.list` (query, beta, contract v2).
      * Cursor-paginated: `iterate("outreach.connections.list", input)` walks every page.
@@ -638,9 +635,6 @@ export interface OutreachFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `MISSING_SCOPES`: The outreach provider API key lacks required scopes. Recovery:
      *   `operations.discovery.get`.
      * - `NOT_CONNECTED`: The outreach connection is disconnected. Recovery: `operations.discovery.get`.
@@ -708,11 +702,11 @@ export interface OutreachFlatMethods {
      * Update outreach settings.
      *
      * Replaces the connection's settings. The pipeline and stage must belong to the account
-     * (deals.pipelines.list), the stage to the pipeline, and the owner must be an active member
-     * (users.memberships.list); otherwise a navigational error names the field. Requires an owner or
-     * administrator. outreach.settings.get reads the current settings first.
+     * (deals.pipelines.list with include: ["stages"]), the stage to the pipeline, and the owner must
+     * be an active member (users.memberships.list); otherwise a navigational error names the field.
+     * Requires an owner or administrator. outreach.settings.get reads the current settings first.
      *
-     * Operation `outreach.settings.update` (mutation, beta, contract v2).
+     * Operation `outreach.settings.update` (mutation, beta, contract v3).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -722,9 +716,6 @@ export interface OutreachFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Sync two campaigns and create deals on any engagement
      * ```ts

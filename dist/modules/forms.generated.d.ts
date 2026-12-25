@@ -1,5 +1,5 @@
-import type { ApiJsonValue, ApiClientId, ApiAccountId, OperationInvoker, PublicApiOperationMetadata, RequestOptions } from '../client-core.js';
-import type { ApiOperationError, FormsDraftGetOutputPages, FormsDraftGetOutputSettings, FormsSubmissionsGetOutput, FormsSubmissionsGetOutputProcessing } from '../shared-types.generated.js';
+import type { ApiJsonValue, ApiClientId, OperationInvoker, PublicApiOperationMetadata, RequestOptions } from '../client-core.js';
+import type { ApiOperationError, StandardApiErrorCode, FormsDraftGetOutputPages, FormsDraftGetOutputSettings, FormsSubmissionsGetOutputProcessing } from '../shared-types.generated.js';
 export type FormsContractMap = {
     "forms.allowedDomains.get": {
         input: {
@@ -10,7 +10,7 @@ export type FormsContractMap = {
             formId: string;
             allowedDomains: Array<string>;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "forms.allowedDomains.update": {
         input: {
@@ -22,7 +22,7 @@ export type FormsContractMap = {
             formId: string;
             allowedDomains: Array<string>;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
     };
     "forms.capabilities.get": {
         input: Record<string, never>;
@@ -32,7 +32,7 @@ export type FormsContractMap = {
             canProvisionEmbeddedWidget: boolean;
             id: "capabilities";
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "forms.conversions.googleAdsAudit.get": {
         input: {
@@ -65,7 +65,7 @@ export type FormsContractMap = {
             nextCursor: (string) | (null);
             totalCount: number;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ADS_INTELLIGENCE_UNAVAILABLE")>;
+        error: ApiOperationError<StandardApiErrorCode | "ADS_INTELLIGENCE_UNAVAILABLE" | "INVALID_CURSOR">;
     };
     "forms.conversions.untriggered.count.get": {
         input: {
@@ -77,7 +77,7 @@ export type FormsContractMap = {
             id: string;
             count: number;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ADS_INTELLIGENCE_UNAVAILABLE")>;
+        error: ApiOperationError<StandardApiErrorCode | "ADS_INTELLIGENCE_UNAVAILABLE">;
     };
     "forms.create": {
         input: {
@@ -96,7 +96,7 @@ export type FormsContractMap = {
             createdAt: string;
             updatedAt: string;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
     };
     "forms.draft.get": {
         input: {
@@ -114,7 +114,7 @@ export type FormsContractMap = {
             }>;
             updatedAt: string;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "forms.draft.update": {
         input: {
@@ -254,7 +254,7 @@ export type FormsContractMap = {
             }>;
             updatedAt: string;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
     };
     "forms.get": {
         input: {
@@ -273,12 +273,13 @@ export type FormsContractMap = {
             createdAt: string;
             updatedAt: string;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "forms.list": {
         input: {
             status?: ("draft") | ("published") | ("archived") | undefined;
             includeArchived?: boolean | undefined;
+            query?: string | undefined;
             include?: Array<("config") | ("current_version")> | undefined;
             limit?: number | undefined;
             cursor?: string | undefined;
@@ -333,7 +334,7 @@ export type FormsContractMap = {
             }>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
     };
     "forms.public.get": {
         input: {
@@ -343,7 +344,7 @@ export type FormsContractMap = {
         };
         output: {
             id: string;
-            accountId: ApiAccountId;
+            accountId: string;
             name: string;
             status: ("draft") | ("published") | ("archived");
             honeypotField: string;
@@ -356,6 +357,25 @@ export type FormsContractMap = {
             accountSlug: (string) | (null);
             companyName: (string) | (null);
             language: ("en") | ("de");
+            phoneCountry: (string) | (null);
+            smsConsent: ({
+                termsUrl: string;
+                privacyUrl: string;
+                texts: {
+                    en: {
+                        version: string;
+                        text: string;
+                        terms: string;
+                        privacy: string;
+                    };
+                    de: {
+                        version: string;
+                        text: string;
+                        terms: string;
+                        privacy: string;
+                    };
+                };
+            }) | (null);
             version: ({
                 id: string;
                 version: number;
@@ -429,7 +449,7 @@ export type FormsContractMap = {
             analyticsSiteKey: (string) | (null);
             analyticsTrackerUrl: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORM_NOT_FOUND") | ("FORM_RETIRED") | ("FORM_UNPUBLISHED") | ("ORIGIN_NOT_ALLOWED") | ("INVALID_STATE")>;
+        error: ApiOperationError<StandardApiErrorCode | "FORM_NOT_FOUND" | "FORM_RETIRED" | "FORM_UNPUBLISHED" | "ORIGIN_NOT_ALLOWED" | "INVALID_STATE">;
     };
     "forms.publish": {
         input: {
@@ -450,7 +470,7 @@ export type FormsContractMap = {
             createdAt: string;
             updatedAt: string;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("FORM_PUBLISH_NOT_READY")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "FORM_PUBLISH_NOT_READY">;
     };
     "forms.publishReadiness.get": {
         input: {
@@ -467,7 +487,7 @@ export type FormsContractMap = {
                 message: string;
             }>;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "forms.spamProtection.get": {
         input: {
@@ -484,116 +504,22 @@ export type FormsContractMap = {
                 canConfigure: boolean;
             };
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "forms.submissions.get": {
         input: {
             submissionId: string;
         };
-        output: FormsSubmissionsGetOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND")>;
-    };
-    "forms.submissions.list": {
-        input: {
-            formId?: string | undefined;
-            status?: ("received") | ("processed") | ("failed") | ("spam") | undefined;
-            submittedFrom?: string | undefined;
-            submittedTo?: string | undefined;
-            startedFrom?: string | undefined;
-            startedTo?: string | undefined;
-            utmKey?: string | undefined;
-            utmValue?: string | undefined;
-            utmPresent?: boolean | undefined;
-            userAgentContains?: string | undefined;
-            device?: {
-                operatingSystem: ("ios") | ("ipados") | ("android") | ("macos") | ("windows") | ("linux") | ("unknown");
-                browser: ("edge") | ("chrome") | ("firefox") | ("safari") | ("unknown");
-            } | undefined;
-            testMode?: boolean | undefined;
-            include?: Array<("attribution") | ("field_snapshot") | ("form_data") | ("form_version") | ("payload") | ("processing") | ("unparsed_fields") | ("utm_params")> | undefined;
-            limit?: number | undefined;
-            cursor?: string | undefined;
-        };
-        output: {
-            items: Array<FormsSubmissionsGetOutput>;
-            nextCursor: (string) | (null);
-            totalCount: number;
-        };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
-    };
-    "forms.submissions.submit": {
-        input: {
-            formId: string;
-            data?: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)> | undefined;
-            fieldMatching?: Array<{
-                formFieldId: string;
-                clientField: string;
-            }> | undefined;
-            utmParams?: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)> | undefined;
-            tracking?: (({
-                utmSource?: string | undefined;
-                utmMedium?: string | undefined;
-                utmCampaign?: string | undefined;
-                utmTerm?: string | undefined;
-                utmContent?: string | undefined;
-                utmCampaignId?: string | undefined;
-                gadCampaignId?: string | undefined;
-                gadSource?: string | undefined;
-                metaEventId?: string | undefined;
-                tiktokEventId?: string | undefined;
-                pageUrl?: string | undefined;
-                userAgent?: string | undefined;
-                visitorId?: string | undefined;
-                sessionId?: string | undefined;
-                requestIp?: string | undefined;
-                gclid?: string | undefined;
-                gbraid?: string | undefined;
-                wbraid?: string | undefined;
-                fbclid?: string | undefined;
-                fbp?: string | undefined;
-                fbc?: string | undefined;
-                eventId?: string | undefined;
-                ttclid?: string | undefined;
-                ttp?: string | undefined;
-                oppref?: string | undefined;
-                referrer?: string | undefined;
-                origin?: string | undefined;
-                consent?: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)> | undefined;
-            }) & (Record<string, ApiJsonValue>)) | undefined;
-            consent?: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)> | undefined;
-            experimentVariants?: Array<{
-                siteKey?: string | undefined;
-                experiment: string;
-                variant: string;
-            }> | undefined;
-            visit?: {
-                eventId: string;
-                at: string;
-            } | undefined;
-            locale?: ("en") | ("de") | undefined;
-            spam?: (({
-                honeypot?: string | undefined;
-                captchaToken?: string | undefined;
-                turnstileToken?: string | undefined;
-            }) & (Record<string, ApiJsonValue>)) | undefined;
-            phoneVerification?: {
-                challengeId: string;
-            } | undefined;
-            origin?: string | undefined;
-            referrer?: string | undefined;
-            userAgent?: string | undefined;
-            requestIp?: string | undefined;
-            testMode?: boolean | undefined;
-        };
         output: {
             id: string;
-            accountId: ApiAccountId;
             formId: string;
             formVersionId: (string) | (null);
             status: ("received") | ("processed") | ("failed") | ("spam");
             lifecycle: ("received") | ("processed") | ("failed") | ("spam");
             clientId: (ApiClientId) | (null);
             progress: (number) | (null);
+            startTime: (string) | (null);
+            submitTime: (string) | (null);
             ipAddress: (string) | (null);
             userAgent: (string) | (null);
             utmParams: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
@@ -658,10 +584,183 @@ export type FormsContractMap = {
                 pageId: (string) | (null);
                 pageTitle: (string) | (null);
             }>;
-            startedAt: (string) | (null);
-            clientSubmittedAt: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORM_NOT_FOUND") | ("INVALID_STATE") | ("ORIGIN_NOT_ALLOWED") | ("ANTI_SPAM_CHALLENGE_REQUIRED") | ("ANTI_SPAM_REQUIRED") | ("ANTI_SPAM_INVALID") | ("IDEMPOTENCY_CONFLICT") | ("AUTOMATION_TRIGGER_DISPATCHER_UNAVAILABLE") | ("PROVIDER_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode>;
+    };
+    "forms.submissions.list": {
+        input: {
+            formId?: string | undefined;
+            status?: ("received") | ("processed") | ("failed") | ("spam") | undefined;
+            submittedFrom?: string | undefined;
+            submittedTo?: string | undefined;
+            startedFrom?: string | undefined;
+            startedTo?: string | undefined;
+            utmKey?: string | undefined;
+            utmValue?: string | undefined;
+            utmPresent?: boolean | undefined;
+            userAgentContains?: string | undefined;
+            device?: {
+                operatingSystem: ("ios") | ("ipados") | ("android") | ("macos") | ("windows") | ("linux") | ("unknown");
+                browser: ("edge") | ("chrome") | ("firefox") | ("safari") | ("unknown");
+            } | undefined;
+            testMode?: boolean | undefined;
+            include?: Array<("formVersion") | ("formData") | ("fieldSnapshot") | ("unparsedFields") | ("utmParams") | ("antiSpam") | ("spamReview") | ("form") | ("startTime") | ("submitTime") | ("ipAddress") | ("userAgent") | ("referrer") | ("siteUrl") | ("landingPageUrl") | ("gclid") | ("gbraid") | ("wbraid") | ("gadSource") | ("fbclid") | ("fbp") | ("fbc") | ("metaEventId") | ("ttclid") | ("ttp") | ("tiktokEventId") | ("oppref") | ("payloadHash") | ("origin") | ("processedAt") | ("formVersionId") | ("clientId") | ("createdAt") | ("updatedAt") | ("attribution") | ("field_snapshot") | ("form_data") | ("form_version") | ("payload") | ("processing") | ("unparsed_fields") | ("utm_params")> | undefined;
+            limit?: number | undefined;
+            cursor?: string | undefined;
+        };
+        output: {
+            items: Array<{
+                id: string;
+                formId: string;
+                formVersionId: (string) | (null);
+                status: ("received") | ("processed") | ("failed") | ("spam");
+                lifecycle: ("received") | ("processed") | ("failed") | ("spam");
+                clientId: (ApiClientId) | (null);
+                progress: (number) | (null);
+                startTime: (string) | (null);
+                submitTime: (string) | (null);
+                ipAddress: (string) | (null);
+                userAgent: (string) | (null);
+                utmParams: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
+                referrer: (string) | (null);
+                siteUrl: (string) | (null);
+                landingPageUrl: (string) | (null);
+                formData: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
+                gclid: (string) | (null);
+                gbraid: (string) | (null);
+                wbraid: (string) | (null);
+                gadSource: (string) | (null);
+                fbclid: (string) | (null);
+                fbp: (string) | (null);
+                fbc: (string) | (null);
+                metaEventId: (string) | (null);
+                ttclid: (string) | (null);
+                ttp: (string) | (null);
+                tiktokEventId: (string) | (null);
+                oppref: (string) | (null);
+                attribution: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
+                payload: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>;
+                payloadHash: (string) | (null);
+                testMode: boolean;
+                processing: (FormsSubmissionsGetOutputProcessing) | (null);
+                antiSpam: ({
+                    reason: string;
+                    errorCodes: Array<string>;
+                }) | (null);
+                spamReview: ({
+                    disposition: ("restored") | ("discarded");
+                    reviewedAt: string;
+                    reviewedByActorId: string;
+                    downstreamEffects: ("replayed") | ("not_replayed") | ("not_applicable");
+                }) | (null);
+                unparsedFields: Array<{
+                    formFieldId: string;
+                    clientField: string;
+                    reason: "invalid_phone_number";
+                }>;
+                origin: (string) | (null);
+                submittedAt: string;
+                processedAt: (string) | (null);
+                createdAt: (string) | (null);
+                updatedAt: (string) | (null);
+                form: ({
+                    id: string;
+                    name: string;
+                    status: ("draft") | ("published") | ("archived");
+                }) | (null);
+                formVersion: ({
+                    id: string;
+                    version: number;
+                    status: ("draft") | ("published") | ("archived");
+                    pages: Array<FormsDraftGetOutputPages>;
+                    publishedAt: (string) | (null);
+                }) | (null);
+                fieldSnapshot: Array<{
+                    id: string;
+                    label: string;
+                    type: string;
+                    optionLabels: (Record<string, string>) | (null);
+                    pageId: (string) | (null);
+                    pageTitle: (string) | (null);
+                }>;
+            }>;
+            nextCursor: (string) | (null);
+            totalCount: number;
+        };
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
+    };
+    "forms.submissions.submit": {
+        input: {
+            formId: string;
+            data?: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)> | undefined;
+            fieldMatching?: Array<{
+                formFieldId: string;
+                clientField: string;
+            }> | undefined;
+            utmParams?: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)> | undefined;
+            tracking?: (({
+                utmSource?: string | undefined;
+                utmMedium?: string | undefined;
+                utmCampaign?: string | undefined;
+                utmTerm?: string | undefined;
+                utmContent?: string | undefined;
+                utmCampaignId?: string | undefined;
+                gadCampaignId?: string | undefined;
+                gadSource?: string | undefined;
+                metaEventId?: string | undefined;
+                tiktokEventId?: string | undefined;
+                pageUrl?: string | undefined;
+                userAgent?: string | undefined;
+                visitorId?: string | undefined;
+                sessionId?: string | undefined;
+                requestIp?: string | undefined;
+                gclid?: string | undefined;
+                gbraid?: string | undefined;
+                wbraid?: string | undefined;
+                fbclid?: string | undefined;
+                fbp?: string | undefined;
+                fbc?: string | undefined;
+                eventId?: string | undefined;
+                ttclid?: string | undefined;
+                ttp?: string | undefined;
+                oppref?: string | undefined;
+                referrer?: string | undefined;
+                origin?: string | undefined;
+                consent?: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)> | undefined;
+            }) & (Record<string, ApiJsonValue>)) | undefined;
+            consent?: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)> | undefined;
+            experimentVariants?: Array<{
+                siteKey?: string | undefined;
+                experiment: string;
+                variant: string;
+            }> | undefined;
+            visit?: {
+                eventId: string;
+                at: string;
+            } | undefined;
+            smsConsent?: {
+                version: string;
+                pageUrl?: string | undefined;
+            } | undefined;
+            locale?: ("en") | ("de") | undefined;
+            spam?: (({
+                honeypot?: string | undefined;
+                captchaToken?: string | undefined;
+                turnstileToken?: string | undefined;
+            }) & (Record<string, ApiJsonValue>)) | undefined;
+            phoneVerification?: {
+                challengeId: string;
+            } | undefined;
+            testMode?: boolean | undefined;
+        };
+        output: {
+            id: string;
+            formId: string;
+            status: "accepted";
+            submittedAt: string;
+            testMode: boolean;
+        };
+        error: ApiOperationError<StandardApiErrorCode | "FORM_NOT_FOUND" | "INVALID_STATE" | "ORIGIN_NOT_ALLOWED" | "ANTI_SPAM_CHALLENGE_REQUIRED" | "ANTI_SPAM_REQUIRED" | "ANTI_SPAM_INVALID" | "AUTOMATION_TRIGGER_DISPATCHER_UNAVAILABLE" | "PROVIDER_ERROR">;
     };
     "forms.tracking.googleAdsConversionActions.list": {
         input: {
@@ -678,7 +777,7 @@ export type FormsContractMap = {
             }>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
     };
     "forms.turnstileWidget.get": {
         input: {
@@ -696,7 +795,7 @@ export type FormsContractMap = {
                 canProvisionEmbeddedWidget: boolean;
             };
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
 };
 export type FormsOperationId = keyof FormsContractMap;
@@ -732,10 +831,6 @@ export interface FormsModuleClient {
      * Operation `forms.allowedDomains.update` (mutation, beta, contract v2).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
-     *
-     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Typical request
      * ```ts
@@ -775,12 +870,14 @@ export interface FormsModuleClient {
      * ADS_INTELLIGENCE_UNAVAILABLE when conversion attribution is not available. Use
      * forms.conversions.untriggered.count.get for just the unsent count.
      *
-     * Operation `forms.conversions.googleAdsAudit.get` (query, beta, contract v2).
+     * Operation `forms.conversions.googleAdsAudit.get` (query, beta, contract v3).
      * Cursor-paginated: `iterate("forms.conversions.googleAdsAudit.get", input)` walks every page.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
      * - `ADS_INTELLIGENCE_UNAVAILABLE`: Google Ads conversion attribution is not available in this
      *   runtime. Recovery: `operations.discovery.get`.
+     * - `INVALID_CURSOR`: The cursor is malformed, expired, or was issued for a different query.
+     *   Recovery: `forms.conversions.googleAdsAudit.get`.
      *
      * @example Audit the latest conversions of a form
      * ```ts
@@ -838,15 +935,13 @@ export interface FormsModuleClient {
     /**
      * Create form.
      *
-     * Create a named account-scoped form in draft status before adding its lead-capture fields.
+     * Create a named account-scoped form in draft status before adding its lead-capture fields. When
+     * another active form already uses the name, the form gets the first free numbered name ('Contact
+     * (2)'); the returned name is the one stored.
      *
      * Operation `forms.create` (mutation, beta, contract v2).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
-     *
-     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Create a lead capture form
      * ```ts
@@ -882,13 +977,9 @@ export interface FormsModuleClient {
      *
      * Save the fields, pages, and settings for an account-scoped lead-capture form draft.
      *
-     * Operation `forms.draft.update` (mutation, beta, contract v2).
+     * Operation `forms.draft.update` (mutation, beta, contract v3).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
-     *
-     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Save name and email fields
      * ```ts
@@ -927,9 +1018,9 @@ export interface FormsModuleClient {
      *
      * Returns one page of the account forms, most recently updated first, each with its status and
      * active published version. Filter by status (draft, published, archived); archived forms are
-     * hidden unless includeArchived is true or status is archived. Page with limit (1-100, default
-     * 100) and cursor: pass nextCursor back until it is null. Use the returned id as formId for
-     * forms.submissions.list and the other form operations.
+     * hidden unless includeArchived is true or status is archived. Find a form by name with query.
+     * Page with limit (1-100, default 100) and cursor: pass nextCursor back until it is null. Use the
+     * returned id as formId for forms.submissions.list and the other form operations.
      *
      * Operation `forms.list` (query, stable, contract v1).
      * Cursor-paginated: `iterate("forms.list", input)` walks every page.
@@ -992,9 +1083,6 @@ export interface FormsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `FORM_PUBLISH_NOT_READY`: The saved form draft is not ready to publish. Recovery:
      *   `forms.publishReadiness.get`.
      *
@@ -1076,15 +1164,16 @@ export interface FormsModuleClient {
     /**
      * List forms submissions.
      *
-     * Returns one page of form submissions for the account, newest first, each enriched with the field
-     * definitions of the form version that was submitted. Filter by formId, status (received,
+     * Returns one page of form submissions for the account, newest first, optionally enriched with the
+     * field definitions of the form version that was submitted. Filter by formId, status (received,
      * processed, failed, spam), submittedFrom/submittedTo or startedFrom/startedTo time windows, UTM
      * key/value presence, user agent, classified device, or testMode. Spam is excluded unless status
      * is set explicitly, and discarded spam never appears. Paging: limit (1-100, default 50) and
      * cursor; pass nextCursor back until it is null. totalCount counts every match across pages.
      * Whether the caller may restore or discard quarantined spam: forms.capabilities.get. Errors:
      * FORBIDDEN when the caller is not an active member of the account. Read one row in full with
-     * forms.submissions.get and its id.
+     * forms.submissions.get and its id. Use include for formData, fieldSnapshot or formVersion;
+     * createdAt and updatedAt are null unless included (submittedAt is always set).
      *
      * Operation `forms.submissions.list` (query, stable, contract v1).
      * Cursor-paginated: `iterate("forms.submissions.list", input)` walks every page.
@@ -1111,8 +1200,10 @@ export interface FormsModuleClient {
      * Submit forms submission.
      *
      * Validates the published fields, origin, spam protection and idempotency key, then stores the
-     * submission and records its CRM processing outcome. Replays return the original submission;
-     * provider side-effect failures stay on the stored submission for retry.
+     * submission and records its CRM processing outcome. Answers with an acknowledgement (id, form,
+     * time) that is the same for every stored submission and never reports spam screening or
+     * processing; read the stored submission with forms.submissions.get. A replay returns the same
+     * acknowledgement.
      *
      * Operation `forms.submissions.submit` (mutation, stable, contract v1).
      *
@@ -1223,10 +1314,6 @@ export interface FormsFlatMethods {
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      *
-     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
-     *
      * @example Typical request
      * ```ts
      * await moreflow.formsAllowedDomainsUpdate({
@@ -1265,12 +1352,14 @@ export interface FormsFlatMethods {
      * ADS_INTELLIGENCE_UNAVAILABLE when conversion attribution is not available. Use
      * forms.conversions.untriggered.count.get for just the unsent count.
      *
-     * Operation `forms.conversions.googleAdsAudit.get` (query, beta, contract v2).
+     * Operation `forms.conversions.googleAdsAudit.get` (query, beta, contract v3).
      * Cursor-paginated: `iterate("forms.conversions.googleAdsAudit.get", input)` walks every page.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
      * - `ADS_INTELLIGENCE_UNAVAILABLE`: Google Ads conversion attribution is not available in this
      *   runtime. Recovery: `operations.discovery.get`.
+     * - `INVALID_CURSOR`: The cursor is malformed, expired, or was issued for a different query.
+     *   Recovery: `forms.conversions.googleAdsAudit.get`.
      *
      * @example Audit the latest conversions of a form
      * ```ts
@@ -1328,15 +1417,13 @@ export interface FormsFlatMethods {
     /**
      * Create form.
      *
-     * Create a named account-scoped form in draft status before adding its lead-capture fields.
+     * Create a named account-scoped form in draft status before adding its lead-capture fields. When
+     * another active form already uses the name, the form gets the first free numbered name ('Contact
+     * (2)'); the returned name is the one stored.
      *
      * Operation `forms.create` (mutation, beta, contract v2).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
-     *
-     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Create a lead capture form
      * ```ts
@@ -1372,13 +1459,9 @@ export interface FormsFlatMethods {
      *
      * Save the fields, pages, and settings for an account-scoped lead-capture form draft.
      *
-     * Operation `forms.draft.update` (mutation, beta, contract v2).
+     * Operation `forms.draft.update` (mutation, beta, contract v3).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
-     *
-     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Save name and email fields
      * ```ts
@@ -1417,9 +1500,9 @@ export interface FormsFlatMethods {
      *
      * Returns one page of the account forms, most recently updated first, each with its status and
      * active published version. Filter by status (draft, published, archived); archived forms are
-     * hidden unless includeArchived is true or status is archived. Page with limit (1-100, default
-     * 100) and cursor: pass nextCursor back until it is null. Use the returned id as formId for
-     * forms.submissions.list and the other form operations.
+     * hidden unless includeArchived is true or status is archived. Find a form by name with query.
+     * Page with limit (1-100, default 100) and cursor: pass nextCursor back until it is null. Use the
+     * returned id as formId for forms.submissions.list and the other form operations.
      *
      * Operation `forms.list` (query, stable, contract v1).
      * Cursor-paginated: `iterate("forms.list", input)` walks every page.
@@ -1482,9 +1565,6 @@ export interface FormsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `FORM_PUBLISH_NOT_READY`: The saved form draft is not ready to publish. Recovery:
      *   `forms.publishReadiness.get`.
      *
@@ -1566,15 +1646,16 @@ export interface FormsFlatMethods {
     /**
      * List forms submissions.
      *
-     * Returns one page of form submissions for the account, newest first, each enriched with the field
-     * definitions of the form version that was submitted. Filter by formId, status (received,
+     * Returns one page of form submissions for the account, newest first, optionally enriched with the
+     * field definitions of the form version that was submitted. Filter by formId, status (received,
      * processed, failed, spam), submittedFrom/submittedTo or startedFrom/startedTo time windows, UTM
      * key/value presence, user agent, classified device, or testMode. Spam is excluded unless status
      * is set explicitly, and discarded spam never appears. Paging: limit (1-100, default 50) and
      * cursor; pass nextCursor back until it is null. totalCount counts every match across pages.
      * Whether the caller may restore or discard quarantined spam: forms.capabilities.get. Errors:
      * FORBIDDEN when the caller is not an active member of the account. Read one row in full with
-     * forms.submissions.get and its id.
+     * forms.submissions.get and its id. Use include for formData, fieldSnapshot or formVersion;
+     * createdAt and updatedAt are null unless included (submittedAt is always set).
      *
      * Operation `forms.submissions.list` (query, stable, contract v1).
      * Cursor-paginated: `iterate("forms.submissions.list", input)` walks every page.
@@ -1601,8 +1682,10 @@ export interface FormsFlatMethods {
      * Submit forms submission.
      *
      * Validates the published fields, origin, spam protection and idempotency key, then stores the
-     * submission and records its CRM processing outcome. Replays return the original submission;
-     * provider side-effect failures stay on the stored submission for retry.
+     * submission and records its CRM processing outcome. Answers with an acknowledgement (id, form,
+     * time) that is the same for every stored submission and never reports spam screening or
+     * processing; read the stored submission with forms.submissions.get. A replay returns the same
+     * acknowledgement.
      *
      * Operation `forms.submissions.submit` (mutation, stable, contract v1).
      *

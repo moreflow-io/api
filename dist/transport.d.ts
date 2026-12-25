@@ -1,11 +1,11 @@
+import { MoreflowSdkError } from './_internal/errors.js';
 import { type ApiFieldViolation } from './field-violations.js';
-import { MoreflowSdkError } from './internal/errors.js';
 import { type ApiNextAction } from './next-action.js';
 import { type OperationCursorPage } from './pagination.js';
-import { type OperationCallResponse } from './response-metadata.js';
+import { type ApiWireId, type OperationCallResponse } from './response-metadata.js';
 export type { ApiNextAction } from './next-action.js';
 export type { OperationCursorPage } from './pagination.js';
-export { type ApiRateLimitMetadata, type ApiResponseMetadata, type OperationCallResponse, parseResponseMetadata } from './response-metadata.js';
+export { type ApiRateLimitMetadata, type ApiResponseMetadata, type ApiWireId, type OperationCallResponse, parseResponseMetadata, } from './response-metadata.js';
 export type ApiJsonPrimitive = string | number | boolean | null;
 export type ApiJsonValue = ApiJsonPrimitive | ApiJsonValue[] | {
     [key: string]: ApiJsonValue;
@@ -19,14 +19,6 @@ export type ApiRecovery = {
     operation: string;
     args?: ApiJsonObject | undefined;
     requiredFields?: string[] | undefined;
-};
-/** One error a public operation declares at design time, with its recovery or next action. */
-export type PublicApiDeclaredError = {
-    category: ApiErrorCategory;
-    code: string;
-    when: string;
-    recovery?: ApiRecovery;
-    nextAction?: ApiNextAction;
 };
 /** The header that names the client account a partner credential acts in. */
 export declare const targetAccountHeader = "x-moreflow-account-id";
@@ -72,7 +64,7 @@ export declare const agentApprovalHeader = "x-moreflow-agent-approval";
  */
 export interface AgentApprovalDetails {
     approvalToken: string;
-    approvalId: string | undefined;
+    approvalId: ApiWireId<'FlowApprovalId'> | undefined;
     idempotencyKey: string | undefined;
     /** `pending` until the person approves, `approved` while it waits for its retry. */
     state: string | undefined;
@@ -110,7 +102,7 @@ export interface MoreflowApiClientOptions {
      * the API answers before running the operation. Defaults to 2; 0 disables.
      */
     maxRetries?: number | undefined;
-    /** Timeout per attempt in milliseconds. Defaults to no timeout. */
+    /** Integer milliseconds per attempt (0–2147483647). Zero schedules immediate expiry. Defaults to no timeout. */
     timeoutMs?: number | undefined;
 }
 /** Codes the client itself reports when the API returned no structured error. */
@@ -141,11 +133,6 @@ export type OperationCallPolicy = {
      * write the server deduplicates by its idempotency key.
      */
     replaySafe: boolean;
-    /**
-     * The errors the operation declares, for `declaredRecovery`. Read only when
-     * a call fails, so a getter may parse them lazily.
-     */
-    readonly declaredErrors: readonly PublicApiDeclaredError[];
 };
 /** A v4 UUID idempotency key from Web Crypto; throws when Web Crypto is unavailable. */
 export declare function createIdempotencyKey(): string;
@@ -166,7 +153,6 @@ export type MoreflowApiErrorInput<Id extends string = string, ErrorBody extends 
     response?: Response;
     responseBody?: unknown;
     cause?: unknown;
-    declaredErrors?: readonly PublicApiDeclaredError[];
 };
 export declare class MoreflowApiErrorBase<Id extends string = string, ErrorBody extends MoreflowApiErrorShape = MoreflowApiErrorShape, ErrorCode extends string = ErrorBody['code']> extends MoreflowSdkError<ErrorCode> {
     readonly code: ErrorCode;
@@ -174,20 +160,8 @@ export declare class MoreflowApiErrorBase<Id extends string = string, ErrorBody 
     readonly operationId: Id;
     readonly error: ErrorBody;
     readonly response: Response | undefined;
-    private readonly declaredErrorsForOperation;
     constructor(input: MoreflowApiErrorInput<Id, ErrorBody>);
     get category(): ApiErrorCategory;
-    /**
-     * The recovery to follow: the runtime error's own recovery when the server
-     * sent one, otherwise the recovery the operation contract declares for this
-     * error code, so a caller always has a navigational next step.
-     */
-    get declaredRecovery(): ApiRecovery | undefined;
-    /**
-     * The next step for an error no operation recovers (`recovery` is then
-     * absent): the runtime error's own `nextAction`, otherwise the one the
-     * operation contract declares for this error code.
-     */
     get nextAction(): ApiNextAction | undefined;
     /**
      * The fields the request got wrong, from `details.fieldViolations`; empty

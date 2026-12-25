@@ -1,5 +1,5 @@
 import type { ApiJsonValue, ApiClientId, OperationInvoker, PublicApiOperationMetadata, RequestOptions } from '../client-core.js';
-import type { ApiOperationError, InstallmentsGetOutputAcceptedTerms, InstallmentsGetOutputAttempts, InstallmentsGetOutputConsentSnapshot, InstallmentsGetOutputRevisions, InstallmentsGetOutputSchedule } from '../shared-types.generated.js';
+import type { ApiOperationError, StandardApiErrorCode, InstallmentsGetOutputAcceptedTerms, InstallmentsGetOutputAttempts, InstallmentsGetOutputConsentSnapshot, InstallmentsGetOutputRevisions, InstallmentsGetOutputSchedule } from '../shared-types.generated.js';
 export type InstallmentsContractMap = {
     "installments.cancel": {
         input: {
@@ -12,7 +12,7 @@ export type InstallmentsContractMap = {
             id: string;
             planId: string;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("INVALID_STATE")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "IDEMPOTENCY_KEY_REQUIRED" | "INVALID_STATE">;
     };
     "installments.charges.create": {
         input: {
@@ -28,16 +28,20 @@ export type InstallmentsContractMap = {
             providerPaymentId: (string) | (null);
             providerOrderId: (string) | (null);
             providerCaptureId: (string) | (null);
+            sellerCharge: {
+                action: ("charge") | ("wait") | ("buyer_approval") | ("none");
+                reason: ("eligible") | ("paid") | ("pending") | ("unknown") | ("buyer_approval") | ("retryable_decline") | ("terminal_decline") | ("blocked") | ("suspended") | ("paypal_link") | ("reconciliation");
+            };
             clientSecret: (string) | (null);
             requestId: (string) | (null);
             approvalUrl: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("INVALID_STATE") | ("PROVIDER_CAPABILITY_UNAVAILABLE") | ("PROVIDER_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "IDEMPOTENCY_KEY_REQUIRED" | "INVALID_STATE" | "PROVIDER_CAPABILITY_UNAVAILABLE" | "PROVIDER_ERROR">;
     };
     "installments.get": {
         input: {
             planId: string;
-            clientId?: ApiClientId | undefined;
+            clientId?: string | undefined;
         };
         output: {
             id: string;
@@ -65,13 +69,14 @@ export type InstallmentsContractMap = {
             revisions: Array<InstallmentsGetOutputRevisions>;
             attempts: Array<InstallmentsGetOutputAttempts>;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("FORBIDDEN")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "installments.list": {
         input: {
-            clientId?: ApiClientId | undefined;
+            clientId?: string | undefined;
             status?: ("draft") | ("pending_acceptance") | ("active") | ("past_due") | ("paused") | ("cancelled") | ("completed") | ("failed") | undefined;
             limit?: number | undefined;
+            include?: Array<("acceptedTerms") | ("consentSnapshot") | ("consentSnapshot.identityVerification") | ("consentSnapshot.ipAddress") | ("consentSnapshot.userAgent") | ("consentSnapshot.disclosureText")> | undefined;
             includeDetail?: boolean | undefined;
             cursor?: string | undefined;
         };
@@ -85,12 +90,12 @@ export type InstallmentsContractMap = {
                 sourceLabel: (string) | (null);
                 status: ("draft") | ("pending_acceptance") | ("active") | ("past_due") | ("paused") | ("cancelled") | ("completed") | ("failed");
                 version: number;
-                acceptedTerms: InstallmentsGetOutputAcceptedTerms;
+                acceptedTerms: (InstallmentsGetOutputAcceptedTerms) | (null);
                 revision: {
                     minMonths: number;
                     maxMonths: number;
                 };
-                consentSnapshot: InstallmentsGetOutputConsentSnapshot;
+                consentSnapshot: (InstallmentsGetOutputConsentSnapshot) | (null);
                 providerStrategy: ("stripe_automatic") | ("paypal_automatic") | ("paypal_link") | ("manual");
                 provider: ("stripe") | ("paypal") | ("manual") | ("bank_transfer");
                 createdAt: string;
@@ -103,7 +108,7 @@ export type InstallmentsContractMap = {
             }>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
     };
     "installments.manualPayments.create": {
         input: {
@@ -130,7 +135,7 @@ export type InstallmentsContractMap = {
             }>;
             overpaymentCents: number;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_IN_PROGRESS") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("IDEMPOTENCY_CONFLICT") | ("INVALID_STATE")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "IDEMPOTENCY_KEY_REQUIRED" | "INVALID_STATE">;
     };
     "installments.pause": {
         input: {
@@ -143,7 +148,7 @@ export type InstallmentsContractMap = {
             id: string;
             planId: string;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("INVALID_STATE")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "IDEMPOTENCY_KEY_REQUIRED" | "INVALID_STATE">;
     };
     "installments.paymentLinks.create": {
         input: {
@@ -158,7 +163,7 @@ export type InstallmentsContractMap = {
             paypalOrderId: string;
             approvalUrl: string;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("INVALID_STATE") | ("PROVIDER_CAPABILITY_UNAVAILABLE") | ("PROVIDER_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "IDEMPOTENCY_KEY_REQUIRED" | "INVALID_STATE" | "PROVIDER_CAPABILITY_UNAVAILABLE" | "PROVIDER_ERROR">;
     };
     "installments.paymentMethod.update": {
         input: {
@@ -193,10 +198,11 @@ export type InstallmentsContractMap = {
             provider: ("stripe") | ("paypal") | ("manual") | ("bank_transfer");
             updatedAt: string;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("INVALID_STATE") | ("INSTALLMENT_CONSENT_REQUIRED") | ("INSTALLMENT_PAYMENT_METHOD_UNAVAILABLE") | ("PROVIDER_CAPABILITY_UNAVAILABLE")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "IDEMPOTENCY_KEY_REQUIRED" | "INVALID_STATE" | "INSTALLMENT_CONSENT_REQUIRED" | "INSTALLMENT_PAYMENT_METHOD_UNAVAILABLE" | "PROVIDER_CAPABILITY_UNAVAILABLE">;
     };
     "installments.reconciliation.findings.list": {
         input: {
+            include?: Array<"evidence"> | undefined;
             status?: ("open") | ("resolved") | ("ignored") | undefined;
             limit?: number | undefined;
             cursor?: string | undefined;
@@ -221,7 +227,7 @@ export type InstallmentsContractMap = {
             }>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
     };
     "installments.resume": {
         input: {
@@ -233,7 +239,7 @@ export type InstallmentsContractMap = {
             id: string;
             planId: string;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("INVALID_STATE")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "IDEMPOTENCY_KEY_REQUIRED" | "INVALID_STATE">;
     };
     "installments.revisions.create": {
         input: {
@@ -249,7 +255,7 @@ export type InstallmentsContractMap = {
             id: string;
             planId: string;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("INSTALLMENT_PAYMENT_IN_PROGRESS") | ("INSTALLMENT_PLAN_VERSION_CONFLICT") | ("INVALID_STATE")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "IDEMPOTENCY_KEY_REQUIRED" | "INSTALLMENT_PAYMENT_IN_PROGRESS" | "INSTALLMENT_PLAN_VERSION_CONFLICT" | "INVALID_STATE">;
     };
 };
 export type InstallmentsOperationId = keyof InstallmentsContractMap;
@@ -274,9 +280,6 @@ export interface InstallmentsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Cancel the plan after the contract was terminated
      * ```ts
@@ -302,8 +305,8 @@ export interface InstallmentsModuleClient {
      *
      * Creates a charge attempt for the installment identified by installmentPaymentId (planId
      * optionally asserts the plan) using the plan’s provider (Stripe payment intent or PayPal order)
-     * and returns the attempt with provider references, a client secret, or an approval URL as
-     * applicable. Requires an idempotencyKey. Money movement is irreversible and needs confirmation.
+     * and returns provider references and the sellerCharge decision. Only a paid reason confirms
+     * settlement. Requires an idempotencyKey. Money movement is irreversible and needs confirmation.
      *
      * Operation `installments.charges.create` (mutation, beta, contract v2).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
@@ -315,9 +318,6 @@ export interface InstallmentsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `PROVIDER_CAPABILITY_UNAVAILABLE`: The payment provider is not connected or enabled. Recovery:
      *   `operations.discovery.get`.
      * - `PROVIDER_ERROR`: The payment provider rejected the charge attempt. Recovery:
@@ -376,11 +376,13 @@ export interface InstallmentsModuleClient {
      * by client_id or status (draft, pending_acceptance, active, past_due, paused, cancelled,
      * completed, failed); limit caps one page (default 50, max 200); page.nextCursor is set when more
      * plans exist; pass it back as cursor for the next page. Every plan carries client_name and
-     * source_label (product name or contract title) for display. Set include_detail to true to receive
+     * source_label (product name or contract title) for display. acceptedTerms and consentSnapshot are
+     * null unless include names them (acceptedTerms, consentSnapshot, or a consentSnapshot.* evidence
+     * selector such as consentSnapshot.identityVerification). Set include_detail to true to receive
      * each plan's schedule, revisions, and payment attempts in the same response instead of calling
      * installments.get per plan. Read-only.
      *
-     * Operation `installments.list` (query, beta, contract v1).
+     * Operation `installments.list` (query, beta, contract v2).
      * Cursor-paginated: `iterate("installments.list", input)` walks every page.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
@@ -406,7 +408,11 @@ export interface InstallmentsModuleClient {
      * @example List installment plans for the tenant.
      * ```ts
      * await moreflow.installments.list({
-     *   limit: 25
+     *   limit: 25,
+     *   include: [
+     *     "acceptedTerms",
+     *     "consentSnapshot"
+     *   ]
      * });
      * ```
      *
@@ -422,7 +428,7 @@ export interface InstallmentsModuleClient {
      * allocations, and any overpayment. Requires an idempotencyKey; the booking is irreversible and
      * needs confirmation.
      *
-     * Operation `installments.manualPayments.create` (mutation, beta, contract v2).
+     * Operation `installments.manualPayments.create` (mutation, beta, contract v3).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -432,9 +438,6 @@ export interface InstallmentsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Book a bank transfer for the September installment
      * ```ts
@@ -477,9 +480,6 @@ export interface InstallmentsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Pause collection during a dispute
      * ```ts
@@ -518,9 +518,6 @@ export interface InstallmentsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `PROVIDER_CAPABILITY_UNAVAILABLE`: PayPal is not connected or enabled for this account.
      *   Recovery: `operations.discovery.get`.
      * - `PROVIDER_ERROR`: PayPal rejected the payment link request. Recovery:
@@ -553,7 +550,7 @@ export interface InstallmentsModuleClient {
      * snapshot for future installments. Returns the plan id, new provider strategy, and update time.
      * Partially reversible by setting another method; requires confirmation.
      *
-     * Operation `installments.paymentMethod.update` (mutation, beta, contract v1).
+     * Operation `installments.paymentMethod.update` (mutation, beta, contract v2).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -563,9 +560,6 @@ export interface InstallmentsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `INSTALLMENT_CONSENT_REQUIRED`: Automatic collection consent is required for the chosen
      *   strategy. Recovery: `operations.discovery.get`.
      * - `INSTALLMENT_PAYMENT_METHOD_UNAVAILABLE`: The SetupIntent or vault setup token could not be
@@ -619,8 +613,8 @@ export interface InstallmentsModuleClient {
      *
      * Returns findings recorded when a payment provider reported a payment, refund or reversal that
      * could not be matched to an installment plan or installment, newest first. Filter by status
-     * (open, resolved, ignored); limit caps one page and nextCursor pages further. Read-only; use it
-     * to investigate money that arrived or left without updating a plan.
+     * (open, resolved, ignored); limit caps one page and nextCursor pages further. Use include for
+     * evidence. Read-only; use it to investigate money that arrived or left without updating a plan.
      *
      * Operation `installments.reconciliation.findings.list` (query, beta, contract v1).
      * Cursor-paginated: `iterate("installments.reconciliation.findings.list", input)` walks every
@@ -665,9 +659,6 @@ export interface InstallmentsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Continue collection after the dispute was settled
      * ```ts
@@ -694,7 +685,7 @@ export interface InstallmentsModuleClient {
      * schedule is superseded and cannot be restored automatically, so this needs explicit
      * confirmation. Returns the planId of the revised plan.
      *
-     * Operation `installments.revisions.create` (mutation, beta, contract v1).
+     * Operation `installments.revisions.create` (mutation, beta, contract v2).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -704,9 +695,6 @@ export interface InstallmentsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `INSTALLMENT_PAYMENT_IN_PROGRESS`: An installment payment for this plan is still in progress.
      *   Recovery: `operations.discovery.get`.
      * - `INSTALLMENT_PLAN_VERSION_CONFLICT`: The installment plan changed concurrently. Recovery:
@@ -753,9 +741,6 @@ export interface InstallmentsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Cancel the plan after the contract was terminated
      * ```ts
@@ -781,8 +766,8 @@ export interface InstallmentsFlatMethods {
      *
      * Creates a charge attempt for the installment identified by installmentPaymentId (planId
      * optionally asserts the plan) using the plan’s provider (Stripe payment intent or PayPal order)
-     * and returns the attempt with provider references, a client secret, or an approval URL as
-     * applicable. Requires an idempotencyKey. Money movement is irreversible and needs confirmation.
+     * and returns provider references and the sellerCharge decision. Only a paid reason confirms
+     * settlement. Requires an idempotencyKey. Money movement is irreversible and needs confirmation.
      *
      * Operation `installments.charges.create` (mutation, beta, contract v2).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
@@ -794,9 +779,6 @@ export interface InstallmentsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `PROVIDER_CAPABILITY_UNAVAILABLE`: The payment provider is not connected or enabled. Recovery:
      *   `operations.discovery.get`.
      * - `PROVIDER_ERROR`: The payment provider rejected the charge attempt. Recovery:
@@ -855,11 +837,13 @@ export interface InstallmentsFlatMethods {
      * by client_id or status (draft, pending_acceptance, active, past_due, paused, cancelled,
      * completed, failed); limit caps one page (default 50, max 200); page.nextCursor is set when more
      * plans exist; pass it back as cursor for the next page. Every plan carries client_name and
-     * source_label (product name or contract title) for display. Set include_detail to true to receive
+     * source_label (product name or contract title) for display. acceptedTerms and consentSnapshot are
+     * null unless include names them (acceptedTerms, consentSnapshot, or a consentSnapshot.* evidence
+     * selector such as consentSnapshot.identityVerification). Set include_detail to true to receive
      * each plan's schedule, revisions, and payment attempts in the same response instead of calling
      * installments.get per plan. Read-only.
      *
-     * Operation `installments.list` (query, beta, contract v1).
+     * Operation `installments.list` (query, beta, contract v2).
      * Cursor-paginated: `iterate("installments.list", input)` walks every page.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
@@ -885,7 +869,11 @@ export interface InstallmentsFlatMethods {
      * @example List installment plans for the tenant.
      * ```ts
      * await moreflow.installmentsList({
-     *   limit: 25
+     *   limit: 25,
+     *   include: [
+     *     "acceptedTerms",
+     *     "consentSnapshot"
+     *   ]
      * });
      * ```
      *
@@ -901,7 +889,7 @@ export interface InstallmentsFlatMethods {
      * allocations, and any overpayment. Requires an idempotencyKey; the booking is irreversible and
      * needs confirmation.
      *
-     * Operation `installments.manualPayments.create` (mutation, beta, contract v2).
+     * Operation `installments.manualPayments.create` (mutation, beta, contract v3).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -911,9 +899,6 @@ export interface InstallmentsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Book a bank transfer for the September installment
      * ```ts
@@ -956,9 +941,6 @@ export interface InstallmentsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Pause collection during a dispute
      * ```ts
@@ -997,9 +979,6 @@ export interface InstallmentsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `PROVIDER_CAPABILITY_UNAVAILABLE`: PayPal is not connected or enabled for this account.
      *   Recovery: `operations.discovery.get`.
      * - `PROVIDER_ERROR`: PayPal rejected the payment link request. Recovery:
@@ -1032,7 +1011,7 @@ export interface InstallmentsFlatMethods {
      * snapshot for future installments. Returns the plan id, new provider strategy, and update time.
      * Partially reversible by setting another method; requires confirmation.
      *
-     * Operation `installments.paymentMethod.update` (mutation, beta, contract v1).
+     * Operation `installments.paymentMethod.update` (mutation, beta, contract v2).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -1042,9 +1021,6 @@ export interface InstallmentsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `INSTALLMENT_CONSENT_REQUIRED`: Automatic collection consent is required for the chosen
      *   strategy. Recovery: `operations.discovery.get`.
      * - `INSTALLMENT_PAYMENT_METHOD_UNAVAILABLE`: The SetupIntent or vault setup token could not be
@@ -1098,8 +1074,8 @@ export interface InstallmentsFlatMethods {
      *
      * Returns findings recorded when a payment provider reported a payment, refund or reversal that
      * could not be matched to an installment plan or installment, newest first. Filter by status
-     * (open, resolved, ignored); limit caps one page and nextCursor pages further. Read-only; use it
-     * to investigate money that arrived or left without updating a plan.
+     * (open, resolved, ignored); limit caps one page and nextCursor pages further. Use include for
+     * evidence. Read-only; use it to investigate money that arrived or left without updating a plan.
      *
      * Operation `installments.reconciliation.findings.list` (query, beta, contract v1).
      * Cursor-paginated: `iterate("installments.reconciliation.findings.list", input)` walks every
@@ -1144,9 +1120,6 @@ export interface InstallmentsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Continue collection after the dispute was settled
      * ```ts
@@ -1173,7 +1146,7 @@ export interface InstallmentsFlatMethods {
      * schedule is superseded and cannot be restored automatically, so this needs explicit
      * confirmation. Returns the planId of the revised plan.
      *
-     * Operation `installments.revisions.create` (mutation, beta, contract v1).
+     * Operation `installments.revisions.create` (mutation, beta, contract v2).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -1183,9 +1156,6 @@ export interface InstallmentsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `INSTALLMENT_PAYMENT_IN_PROGRESS`: An installment payment for this plan is still in progress.
      *   Recovery: `operations.discovery.get`.
      * - `INSTALLMENT_PLAN_VERSION_CONFLICT`: The installment plan changed concurrently. Recovery:

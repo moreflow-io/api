@@ -1,3 +1,6 @@
+// Published clients keep wire identifiers distinct without depending on the private domain package.
+export type ApiWireId<Name extends string> = string & { readonly __domainId?: Name | undefined };
+
 /**
  * What a successful operation response says besides its body: correlation
  * ids, the contract revision, idempotent replay, lifecycle and rate limit.
@@ -20,10 +23,61 @@ export type ApiRateLimitMetadata = {
   windowSeconds?: number | undefined;
 };
 
+/** An exact status read in the same account as the original operation. */
+export type JobFollowUp = {
+  operationId: ApiWireId<'OperationName'>;
+  input: Record<string, unknown>;
+  targetAccountId?: ApiWireId<'AccountId'>;
+  status: string;
+  terminalStatuses: string[];
+  pollAfterMs: number;
+};
+
+function parseJobFollowUp(headers: Headers): JobFollowUp | undefined {
+  const encoded = headers.get('x-moreflow-job-follow-up');
+  if (!encoded) return undefined;
+  try {
+    const value: unknown = JSON.parse(decodeURIComponent(encoded));
+    if (!value || typeof value !== 'object') return undefined;
+    const { operationId, input, targetAccountId, status, terminalStatuses, pollAfterMs } = value as JobFollowUp;
+    if (
+      typeof operationId !== 'string' ||
+      !/^[a-zA-Z][a-zA-Z0-9_.-]*$/u.test(operationId) ||
+      !input ||
+      typeof input !== 'object' ||
+      Array.isArray(input) ||
+      (targetAccountId !== undefined && typeof targetAccountId !== 'string') ||
+      typeof status !== 'string' ||
+      !Array.isArray(terminalStatuses) ||
+      !terminalStatuses.length ||
+      !terminalStatuses.every((item) => typeof item === 'string') ||
+      !Number.isSafeInteger(pollAfterMs) ||
+      pollAfterMs < 1000
+    )
+      return undefined;
+    return {
+      operationId,
+      input,
+      status,
+      terminalStatuses,
+      pollAfterMs,
+      ...(targetAccountId ? { targetAccountId } : {}),
+    };
+  } catch {
+    return undefined;
+  }
+}
+
 /** The metadata of one operation response, parsed from its headers. */
 export type ApiResponseMetadata = {
+  jobFollowUp?: JobFollowUp | undefined;
   /** The HTTP status of the response. */
   status: number;
+  accountMode?: string;
+  sandbox?: boolean;
+  simulated?: boolean;
+  simulatedEffectId?: ApiWireId<'SimulatedEffectId'>;
+  webUrl?: string;
   /** `X-Request-Id`: include it when reporting a response to Moreflow support. */
   requestId: string | undefined;
   /** `X-Trace-Id`: the distributed trace of the request. */
@@ -82,7 +136,7 @@ function parseRateLimit(headers: Headers): ApiRateLimitMetadata | undefined {
     ['remaining', limit, 'r'],
     ['resetSeconds', limit, 't'],
     ['quota', policy, 'q'],
-    ['windowSeconds', policy, 'w']
+    ['windowSeconds', policy, 'w'],
   ] as const;
   for (const [key, item, parameter] of fields) {
     const number = nonNegativeInteger(item?.parameters.get(parameter));
@@ -94,14 +148,23 @@ function parseRateLimit(headers: Headers): ApiRateLimitMetadata | undefined {
 /** Reads the response metadata from a status and its headers. */
 export function parseResponseMetadata(status: number, headers: Headers): ApiResponseMetadata {
   const contractVersion = text(headers, 'x-moreflow-contract-version');
+  const accountMode = text(headers, 'x-moreflow-account-mode');
+  const simulatedEffectId = text(headers, 'x-moreflow-simulated-effect-id');
+  const webUrl = text(headers, 'x-moreflow-web-url');
   return {
     status,
+    jobFollowUp: parseJobFollowUp(headers),
+    ...(accountMode && { accountMode, sandbox: accountMode === 'sandbox' }),
+    ...(text(headers, 'x-moreflow-simulated') === 'true' && { simulated: true }),
+    ...(simulatedEffectId && { simulatedEffectId }),
+    ...(webUrl && { webUrl }),
     requestId: text(headers, 'x-request-id'),
     traceId: text(headers, 'x-trace-id'),
-    contractVersion: contractVersion !== undefined && /^\d+$/u.test(contractVersion) ? Number(contractVersion) : undefined,
+    contractVersion:
+      contractVersion !== undefined && /^\d+$/u.test(contractVersion) ? Number(contractVersion) : undefined,
     idempotencyReplayed: text(headers, 'idempotency-replayed') === 'true',
     deprecation: text(headers, 'deprecation'),
     sunset: text(headers, 'sunset'),
-    rateLimit: parseRateLimit(headers)
+    rateLimit: parseRateLimit(headers),
   };
 }

@@ -1,5 +1,5 @@
-import type { ApiJsonValue, ApiClientId, OperationInvoker, PublicApiOperationMetadata, RequestOptions } from '../client-core.js';
-import type { ApiOperationError, CrmWorkspaceTemplatesExportOutputTool, IntegrationsExternalToolsConnectionsToolsImportOutput, IntegrationsExternalToolsConnectionsToolsImportOutputTools, IntegrationsExternalToolsOpenApiSpecsPreviewOutput, IntegrationsFahrplanClientsCreateOutputClient } from '../shared-types.generated.js';
+import type { ApiJsonValue, OperationInvoker, PublicApiOperationMetadata, RequestOptions } from '../client-core.js';
+import type { ApiOperationError, StandardApiErrorCode, CrmWorkspaceTemplatesExportOutputTool, IntegrationsExternalToolsConnectionsToolsImportOutput, IntegrationsExternalToolsConnectionsToolsImportOutputTools, IntegrationsExternalToolsOpenApiSpecsPreviewOutput } from '../shared-types.generated.js';
 export type IntegrationsContractMap = {
     "integrations.capabilities.get": {
         input: Record<string, never>;
@@ -7,27 +7,28 @@ export type IntegrationsContractMap = {
             id: "capabilities";
             canManage: boolean;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "integrations.catalog.list": {
         input: {
-            slugs?: Array<("stripe") | ("paypal") | ("google_ads") | ("google_search_console") | ("bing_webmaster") | ("github") | ("meta_ads") | ("tiktok") | ("tiktok_ads") | ("openai_ads") | ("fahrplan") | ("learningsuite") | ("whatsapp") | ("instantly") | ("smartlead") | ("pitchlane")> | undefined;
+            slugs?: Array<("stripe") | ("paypal") | ("google_ads") | ("google_search_console") | ("bing_webmaster") | ("github") | ("meta_ads") | ("tiktok") | ("tiktok_ads") | ("openai_ads") | ("learningsuite") | ("whatsapp") | ("instantly") | ("smartlead") | ("pitchlane")> | undefined;
             limit?: number | undefined;
             cursor?: string | undefined;
         };
         output: {
             items: Array<{
-                slug: ("stripe") | ("paypal") | ("google_ads") | ("google_search_console") | ("bing_webmaster") | ("github") | ("meta_ads") | ("tiktok") | ("tiktok_ads") | ("openai_ads") | ("fahrplan") | ("learningsuite") | ("whatsapp") | ("instantly") | ("smartlead") | ("pitchlane");
+                slug: ("stripe") | ("paypal") | ("google_ads") | ("google_search_console") | ("bing_webmaster") | ("github") | ("meta_ads") | ("tiktok") | ("tiktok_ads") | ("openai_ads") | ("learningsuite") | ("whatsapp") | ("instantly") | ("smartlead") | ("pitchlane");
                 connected: boolean;
                 problematic: boolean;
-                problemReason: (("fahrplan_attention") | ("stripe_checkout_unavailable") | ("stripe_requirements_due")) | (null);
+                problemReason: (("stripe_checkout_unavailable") | ("stripe_requirements_due")) | (null);
             }>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
     };
     "integrations.connectionHealth.list": {
         input: {
+            include?: Array<"outreach"> | undefined;
             limit?: number | undefined;
             cursor?: string | undefined;
         };
@@ -69,17 +70,17 @@ export type IntegrationsContractMap = {
             }>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
     };
     "integrations.connections.readiness.get": {
         input: {
-            recipeId: ("stripe") | ("paypal") | ("google_ads") | ("google_search_console") | ("bing_webmaster") | ("github") | ("meta_ads") | ("tiktok") | ("tiktok_ads") | ("openai_ads") | ("fahrplan") | ("learningsuite") | ("whatsapp") | ("instantly") | ("smartlead") | ("pitchlane") | ("content_instagram") | ("content_linkedin") | ("content_tiktok") | ("content_youtube") | ("content_google_analytics") | ("content_google_search_console") | ("external_mcp") | ("wordpress") | ("calendar") | ("mailbox");
+            recipeId: ("stripe") | ("paypal") | ("google_ads") | ("google_search_console") | ("bing_webmaster") | ("github") | ("meta_ads") | ("tiktok") | ("tiktok_ads") | ("openai_ads") | ("learningsuite") | ("whatsapp") | ("instantly") | ("smartlead") | ("pitchlane") | ("content_instagram") | ("content_linkedin") | ("content_tiktok") | ("content_youtube") | ("content_google_analytics") | ("content_google_search_console") | ("external_mcp") | ("wordpress") | ("calendar") | ("mailbox");
             capability: string;
             connectionId?: string | undefined;
             resourceId?: string | undefined;
         };
         output: {
-            recipeId: ("stripe") | ("paypal") | ("google_ads") | ("google_search_console") | ("bing_webmaster") | ("github") | ("meta_ads") | ("tiktok") | ("tiktok_ads") | ("openai_ads") | ("fahrplan") | ("learningsuite") | ("whatsapp") | ("instantly") | ("smartlead") | ("pitchlane") | ("content_instagram") | ("content_linkedin") | ("content_tiktok") | ("content_youtube") | ("content_google_analytics") | ("content_google_search_console") | ("external_mcp") | ("wordpress") | ("calendar") | ("mailbox");
+            recipeId: ("stripe") | ("paypal") | ("google_ads") | ("google_search_console") | ("bing_webmaster") | ("github") | ("meta_ads") | ("tiktok") | ("tiktok_ads") | ("openai_ads") | ("learningsuite") | ("whatsapp") | ("instantly") | ("smartlead") | ("pitchlane") | ("content_instagram") | ("content_linkedin") | ("content_tiktok") | ("content_youtube") | ("content_google_analytics") | ("content_google_search_console") | ("external_mcp") | ("wordpress") | ("calendar") | ("mailbox");
             capability: string;
             status: ("ready") | ("connected") | ("insufficient_scope") | ("expired") | ("disconnected") | ("resource_required") | ("catalog_changed") | ("account_mismatch") | ("forbidden") | ("unavailable");
             usable: boolean;
@@ -93,16 +94,17 @@ export type IntegrationsContractMap = {
             verificationCode: (string) | (null);
             id: string;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("CONNECTION_RECIPE_NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONNECTION_RECIPE_NOT_FOUND">;
     };
     "integrations.connections.recipes.list": {
         input: {
+            include?: Array<"statuses"> | undefined;
             limit?: number | undefined;
             cursor?: string | undefined;
         };
         output: {
             items: Array<{
-                id: ("stripe") | ("paypal") | ("google_ads") | ("google_search_console") | ("bing_webmaster") | ("github") | ("meta_ads") | ("tiktok") | ("tiktok_ads") | ("openai_ads") | ("fahrplan") | ("learningsuite") | ("whatsapp") | ("instantly") | ("smartlead") | ("pitchlane") | ("content_instagram") | ("content_linkedin") | ("content_tiktok") | ("content_youtube") | ("content_google_analytics") | ("content_google_search_console") | ("external_mcp") | ("wordpress") | ("calendar") | ("mailbox");
+                id: ("stripe") | ("paypal") | ("google_ads") | ("google_search_console") | ("bing_webmaster") | ("github") | ("meta_ads") | ("tiktok") | ("tiktok_ads") | ("openai_ads") | ("learningsuite") | ("whatsapp") | ("instantly") | ("smartlead") | ("pitchlane") | ("content_instagram") | ("content_linkedin") | ("content_tiktok") | ("content_youtube") | ("content_google_analytics") | ("content_google_search_console") | ("external_mcp") | ("wordpress") | ("calendar") | ("mailbox");
                 label: string;
                 providerIds: Array<string>;
                 capabilities: Array<string>;
@@ -131,7 +133,7 @@ export type IntegrationsContractMap = {
                 advanced: boolean;
                 family: ("native") | ("content_owned");
                 statuses: Array<{
-                    recipeId: ("stripe") | ("paypal") | ("google_ads") | ("google_search_console") | ("bing_webmaster") | ("github") | ("meta_ads") | ("tiktok") | ("tiktok_ads") | ("openai_ads") | ("fahrplan") | ("learningsuite") | ("whatsapp") | ("instantly") | ("smartlead") | ("pitchlane") | ("content_instagram") | ("content_linkedin") | ("content_tiktok") | ("content_youtube") | ("content_google_analytics") | ("content_google_search_console") | ("external_mcp") | ("wordpress") | ("calendar") | ("mailbox");
+                    recipeId: ("stripe") | ("paypal") | ("google_ads") | ("google_search_console") | ("bing_webmaster") | ("github") | ("meta_ads") | ("tiktok") | ("tiktok_ads") | ("openai_ads") | ("learningsuite") | ("whatsapp") | ("instantly") | ("smartlead") | ("pitchlane") | ("content_instagram") | ("content_linkedin") | ("content_tiktok") | ("content_youtube") | ("content_google_analytics") | ("content_google_search_console") | ("external_mcp") | ("wordpress") | ("calendar") | ("mailbox");
                     capability: string;
                     status: ("ready") | ("connected") | ("insufficient_scope") | ("expired") | ("disconnected") | ("resource_required") | ("catalog_changed") | ("account_mismatch") | ("forbidden") | ("unavailable");
                     usable: boolean;
@@ -147,7 +149,7 @@ export type IntegrationsContractMap = {
             }>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
     };
     "integrations.externalTools.automation.connections.list": {
         input: {
@@ -164,11 +166,12 @@ export type IntegrationsContractMap = {
             }>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
     };
     "integrations.externalTools.automation.tools.list": {
         input: {
             connectionId: string;
+            include?: Array<("parameters") | ("responseFields")> | undefined;
             readOnly?: boolean | undefined;
             limit?: number | undefined;
             cursor?: string | undefined;
@@ -177,7 +180,7 @@ export type IntegrationsContractMap = {
             items: Array<CrmWorkspaceTemplatesExportOutputTool>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("EXTERNAL_TOOL_AUTOMATION_USE_FORBIDDEN") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "EXTERNAL_TOOL_AUTOMATION_USE_FORBIDDEN" | "INVALID_CURSOR">;
     };
     "integrations.externalTools.connections.list": {
         input: {
@@ -227,7 +230,7 @@ export type IntegrationsContractMap = {
             }>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
     };
     "integrations.externalTools.connections.preview": {
         input: {
@@ -246,7 +249,7 @@ export type IntegrationsContractMap = {
             toolCount: (number) | (null);
             unsupportedFeatures: Array<string>;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("EXTERNAL_TOOL_INSPECTION_FAILED")>;
+        error: ApiOperationError<StandardApiErrorCode | "EXTERNAL_TOOL_INSPECTION_FAILED">;
     };
     "integrations.externalTools.connections.test": {
         input: {
@@ -280,7 +283,7 @@ export type IntegrationsContractMap = {
             updatedAt: string;
             healthy: boolean;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("EXTERNAL_TOOL_CONNECTION_NOT_CONNECTED") | ("EXTERNAL_TOOL_CREDENTIAL_MISSING") | ("EXTERNAL_TOOL_OAUTH_RECONNECT_REQUIRED") | ("EXTERNAL_TOOL_OAUTH_REFRESH_FAILED") | ("EXTERNAL_TOOL_CONNECTION_CONFLICT") | ("EXTERNAL_TOOL_HEALTH_CHECK_FAILED") | ("EXTERNAL_TOOL_CATALOG_PAGE_TOO_LARGE")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "EXTERNAL_TOOL_CONNECTION_NOT_CONNECTED" | "EXTERNAL_TOOL_CREDENTIAL_MISSING" | "EXTERNAL_TOOL_OAUTH_RECONNECT_REQUIRED" | "EXTERNAL_TOOL_OAUTH_REFRESH_FAILED" | "EXTERNAL_TOOL_CONNECTION_CONFLICT" | "EXTERNAL_TOOL_HEALTH_CHECK_FAILED" | "EXTERNAL_TOOL_CATALOG_PAGE_TOO_LARGE">;
     };
     "integrations.externalTools.connections.tools.import": {
         input: {
@@ -289,7 +292,7 @@ export type IntegrationsContractMap = {
             confirm?: true | undefined;
         };
         output: IntegrationsExternalToolsConnectionsToolsImportOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("EXTERNAL_TOOL_CONNECTION_NOT_CONNECTED") | ("EXTERNAL_TOOL_CREDENTIAL_MISSING") | ("EXTERNAL_TOOL_OAUTH_RECONNECT_REQUIRED") | ("EXTERNAL_TOOL_OAUTH_REFRESH_FAILED") | ("EXTERNAL_TOOL_CATALOG_CURSOR_INVALID") | ("EXTERNAL_TOOL_CATALOG_TOO_LARGE") | ("EXTERNAL_TOOL_CONNECTION_CONFLICT") | ("EXTERNAL_TOOL_CATALOG_REFRESH_FAILED") | ("EXTERNAL_TOOL_CATALOG_DUPLICATE_EXISTING_TOOL") | ("EXTERNAL_TOOL_CATALOG_REVISION_INVALID") | ("EXTERNAL_TOOL_CATALOG_SCOPE_MISMATCH") | ("EXTERNAL_TOOL_DUPLICATE_TOOL_NAME") | ("EXTERNAL_TOOL_PAGE_INVALID") | ("EXTERNAL_TOOL_SCHEMA_INVALID_KEYWORD") | ("EXTERNAL_TOOL_SCHEMA_NOT_JSON") | ("EXTERNAL_TOOL_SCHEMA_NOT_OBJECT") | ("EXTERNAL_TOOL_SCHEMA_REQUIRED") | ("EXTERNAL_TOOL_SCHEMA_TOO_COMPLEX") | ("EXTERNAL_TOOL_SCHEMA_TOO_DEEP") | ("EXTERNAL_TOOL_SCHEMA_TOO_LARGE") | ("EXTERNAL_TOOL_SCHEMA_UNSUPPORTED") | ("EXTERNAL_TOOL_DESCRIPTION_INVALID") | ("EXTERNAL_TOOL_NAME_INVALID")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "EXTERNAL_TOOL_CONNECTION_NOT_CONNECTED" | "EXTERNAL_TOOL_CREDENTIAL_MISSING" | "EXTERNAL_TOOL_OAUTH_RECONNECT_REQUIRED" | "EXTERNAL_TOOL_OAUTH_REFRESH_FAILED" | "EXTERNAL_TOOL_CATALOG_CURSOR_INVALID" | "EXTERNAL_TOOL_CATALOG_TOO_LARGE" | "EXTERNAL_TOOL_CONNECTION_CONFLICT" | "EXTERNAL_TOOL_CATALOG_REFRESH_FAILED" | "EXTERNAL_TOOL_CATALOG_DUPLICATE_EXISTING_TOOL" | "EXTERNAL_TOOL_CATALOG_REVISION_INVALID" | "EXTERNAL_TOOL_CATALOG_SCOPE_MISMATCH" | "EXTERNAL_TOOL_DUPLICATE_TOOL_NAME" | "EXTERNAL_TOOL_PAGE_INVALID" | "EXTERNAL_TOOL_SCHEMA_INVALID_KEYWORD" | "EXTERNAL_TOOL_SCHEMA_NOT_JSON" | "EXTERNAL_TOOL_SCHEMA_NOT_OBJECT" | "EXTERNAL_TOOL_SCHEMA_REQUIRED" | "EXTERNAL_TOOL_SCHEMA_TOO_COMPLEX" | "EXTERNAL_TOOL_SCHEMA_TOO_DEEP" | "EXTERNAL_TOOL_SCHEMA_TOO_LARGE" | "EXTERNAL_TOOL_SCHEMA_UNSUPPORTED" | "EXTERNAL_TOOL_DESCRIPTION_INVALID" | "EXTERNAL_TOOL_NAME_INVALID">;
     };
     "integrations.externalTools.connections.tools.list": {
         input: {
@@ -297,12 +300,13 @@ export type IntegrationsContractMap = {
             catalogRevision?: number | undefined;
             cursor?: string | undefined;
             limit?: number | undefined;
+            include?: Array<("inputSchema") | ("outputSchema") | ("requestMapping") | ("annotations") | ("description") | ("pathTemplate")> | undefined;
         };
         output: {
             items: Array<IntegrationsExternalToolsConnectionsToolsImportOutputTools>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
     };
     "integrations.externalTools.oauth.preview": {
         input: {
@@ -332,7 +336,7 @@ export type IntegrationsContractMap = {
             };
             resourceScopesSupported: Array<string>;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("EXTERNAL_TOOL_OAUTH_DISCOVERY_FAILED") | ("EXTERNAL_TOOL_OAUTH_METADATA_INVALID") | ("EXTERNAL_TOOL_OAUTH_RESOURCE_MISMATCH") | ("EXTERNAL_TOOL_OAUTH_ISSUER_MISMATCH") | ("EXTERNAL_TOOL_OAUTH_UNSUPPORTED")>;
+        error: ApiOperationError<StandardApiErrorCode | "EXTERNAL_TOOL_OAUTH_DISCOVERY_FAILED" | "EXTERNAL_TOOL_OAUTH_METADATA_INVALID" | "EXTERNAL_TOOL_OAUTH_RESOURCE_MISMATCH" | "EXTERNAL_TOOL_OAUTH_ISSUER_MISMATCH" | "EXTERNAL_TOOL_OAUTH_UNSUPPORTED">;
     };
     "integrations.externalTools.openApi.endpoints.list": {
         input: {
@@ -361,7 +365,7 @@ export type IntegrationsContractMap = {
             }>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("EXTERNAL_TOOL_OPENAPI_DOCUMENT_INVALID") | ("EXTERNAL_TOOL_OPENAPI_DOCUMENT_TOO_LARGE") | ("EXTERNAL_TOOL_OPENAPI_VERSION_UNSUPPORTED") | ("EXTERNAL_TOOL_OPENAPI_REFERENCE_EXTERNAL") | ("EXTERNAL_TOOL_OPENAPI_REFERENCE_INVALID") | ("EXTERNAL_TOOL_OPENAPI_TOO_MANY_OPERATIONS") | ("EXTERNAL_TOOL_OPENAPI_SOURCE_UNSAFE") | ("EXTERNAL_TOOL_OPENAPI_SOURCE_UNAVAILABLE") | ("EXTERNAL_TOOL_OPENAPI_SECURITY_SCHEME_UNKNOWN") | ("EXTERNAL_TOOL_OPENAPI_SECURITY_SCHEME_UNSUPPORTED") | ("EXTERNAL_TOOL_OPENAPI_ENDPOINT_UNKNOWN") | ("EXTERNAL_TOOL_OPENAPI_ENDPOINT_UNSUPPORTED") | ("EXTERNAL_TOOL_CATALOG_TOO_LARGE") | ("EXTERNAL_TOOL_CATALOG_DUPLICATE_EXISTING_TOOL") | ("EXTERNAL_TOOL_CATALOG_REVISION_INVALID") | ("EXTERNAL_TOOL_CATALOG_SCOPE_MISMATCH") | ("EXTERNAL_TOOL_DUPLICATE_TOOL_NAME") | ("EXTERNAL_TOOL_PAGE_INVALID") | ("EXTERNAL_TOOL_NAME_INVALID") | ("EXTERNAL_TOOL_DESCRIPTION_INVALID") | ("EXTERNAL_TOOL_SCHEMA_REQUIRED") | ("EXTERNAL_TOOL_SCHEMA_NOT_OBJECT") | ("EXTERNAL_TOOL_SCHEMA_NOT_JSON") | ("EXTERNAL_TOOL_SCHEMA_INVALID_KEYWORD") | ("EXTERNAL_TOOL_SCHEMA_UNSUPPORTED") | ("EXTERNAL_TOOL_SCHEMA_TOO_COMPLEX") | ("EXTERNAL_TOOL_SCHEMA_TOO_DEEP") | ("EXTERNAL_TOOL_SCHEMA_TOO_LARGE") | ("NOT_FOUND") | ("EXTERNAL_TOOL_PROTOCOL_MISMATCH") | ("EXTERNAL_TOOL_OPENAPI_SPEC_MISSING") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "EXTERNAL_TOOL_OPENAPI_DOCUMENT_INVALID" | "EXTERNAL_TOOL_OPENAPI_DOCUMENT_TOO_LARGE" | "EXTERNAL_TOOL_OPENAPI_VERSION_UNSUPPORTED" | "EXTERNAL_TOOL_OPENAPI_REFERENCE_EXTERNAL" | "EXTERNAL_TOOL_OPENAPI_REFERENCE_INVALID" | "EXTERNAL_TOOL_OPENAPI_TOO_MANY_OPERATIONS" | "EXTERNAL_TOOL_OPENAPI_SOURCE_UNSAFE" | "EXTERNAL_TOOL_OPENAPI_SOURCE_UNAVAILABLE" | "EXTERNAL_TOOL_OPENAPI_SECURITY_SCHEME_UNKNOWN" | "EXTERNAL_TOOL_OPENAPI_SECURITY_SCHEME_UNSUPPORTED" | "EXTERNAL_TOOL_OPENAPI_ENDPOINT_UNKNOWN" | "EXTERNAL_TOOL_OPENAPI_ENDPOINT_UNSUPPORTED" | "EXTERNAL_TOOL_CATALOG_TOO_LARGE" | "EXTERNAL_TOOL_CATALOG_DUPLICATE_EXISTING_TOOL" | "EXTERNAL_TOOL_CATALOG_REVISION_INVALID" | "EXTERNAL_TOOL_CATALOG_SCOPE_MISMATCH" | "EXTERNAL_TOOL_DUPLICATE_TOOL_NAME" | "EXTERNAL_TOOL_PAGE_INVALID" | "EXTERNAL_TOOL_NAME_INVALID" | "EXTERNAL_TOOL_DESCRIPTION_INVALID" | "EXTERNAL_TOOL_SCHEMA_REQUIRED" | "EXTERNAL_TOOL_SCHEMA_NOT_OBJECT" | "EXTERNAL_TOOL_SCHEMA_NOT_JSON" | "EXTERNAL_TOOL_SCHEMA_INVALID_KEYWORD" | "EXTERNAL_TOOL_SCHEMA_UNSUPPORTED" | "EXTERNAL_TOOL_SCHEMA_TOO_COMPLEX" | "EXTERNAL_TOOL_SCHEMA_TOO_DEEP" | "EXTERNAL_TOOL_SCHEMA_TOO_LARGE" | "EXTERNAL_TOOL_PROTOCOL_MISMATCH" | "EXTERNAL_TOOL_OPENAPI_SPEC_MISSING" | "INVALID_CURSOR">;
     };
     "integrations.externalTools.openApi.specs.get": {
         input: {
@@ -387,7 +391,7 @@ export type IntegrationsContractMap = {
             createdAt: string;
             updatedAt: string;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("EXTERNAL_TOOL_PROTOCOL_MISMATCH") | ("EXTERNAL_TOOL_OPENAPI_SPEC_MISSING")>;
+        error: ApiOperationError<StandardApiErrorCode | "EXTERNAL_TOOL_PROTOCOL_MISMATCH" | "EXTERNAL_TOOL_OPENAPI_SPEC_MISSING">;
     };
     "integrations.externalTools.openApi.specs.import": {
         input: {
@@ -396,7 +400,7 @@ export type IntegrationsContractMap = {
             confirm?: true | undefined;
         };
         output: IntegrationsExternalToolsConnectionsToolsImportOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("EXTERNAL_TOOL_OPENAPI_DOCUMENT_INVALID") | ("EXTERNAL_TOOL_OPENAPI_DOCUMENT_TOO_LARGE") | ("EXTERNAL_TOOL_OPENAPI_VERSION_UNSUPPORTED") | ("EXTERNAL_TOOL_OPENAPI_REFERENCE_EXTERNAL") | ("EXTERNAL_TOOL_OPENAPI_REFERENCE_INVALID") | ("EXTERNAL_TOOL_OPENAPI_TOO_MANY_OPERATIONS") | ("EXTERNAL_TOOL_OPENAPI_SOURCE_UNSAFE") | ("EXTERNAL_TOOL_OPENAPI_SOURCE_UNAVAILABLE") | ("EXTERNAL_TOOL_OPENAPI_SECURITY_SCHEME_UNKNOWN") | ("EXTERNAL_TOOL_OPENAPI_SECURITY_SCHEME_UNSUPPORTED") | ("EXTERNAL_TOOL_OPENAPI_ENDPOINT_UNKNOWN") | ("EXTERNAL_TOOL_OPENAPI_ENDPOINT_UNSUPPORTED") | ("EXTERNAL_TOOL_CATALOG_TOO_LARGE") | ("EXTERNAL_TOOL_CATALOG_DUPLICATE_EXISTING_TOOL") | ("EXTERNAL_TOOL_CATALOG_REVISION_INVALID") | ("EXTERNAL_TOOL_CATALOG_SCOPE_MISMATCH") | ("EXTERNAL_TOOL_DUPLICATE_TOOL_NAME") | ("EXTERNAL_TOOL_PAGE_INVALID") | ("EXTERNAL_TOOL_NAME_INVALID") | ("EXTERNAL_TOOL_DESCRIPTION_INVALID") | ("EXTERNAL_TOOL_SCHEMA_REQUIRED") | ("EXTERNAL_TOOL_SCHEMA_NOT_OBJECT") | ("EXTERNAL_TOOL_SCHEMA_NOT_JSON") | ("EXTERNAL_TOOL_SCHEMA_INVALID_KEYWORD") | ("EXTERNAL_TOOL_SCHEMA_UNSUPPORTED") | ("EXTERNAL_TOOL_SCHEMA_TOO_COMPLEX") | ("EXTERNAL_TOOL_SCHEMA_TOO_DEEP") | ("EXTERNAL_TOOL_SCHEMA_TOO_LARGE") | ("NOT_FOUND") | ("EXTERNAL_TOOL_PROTOCOL_MISMATCH") | ("EXTERNAL_TOOL_OPENAPI_SPEC_MISSING") | ("EXTERNAL_TOOL_CONNECTION_NOT_CONNECTED") | ("EXTERNAL_TOOL_OPENAPI_SERVER_UNSAFE") | ("EXTERNAL_TOOL_CONNECTION_CONFLICT")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "EXTERNAL_TOOL_OPENAPI_DOCUMENT_INVALID" | "EXTERNAL_TOOL_OPENAPI_DOCUMENT_TOO_LARGE" | "EXTERNAL_TOOL_OPENAPI_VERSION_UNSUPPORTED" | "EXTERNAL_TOOL_OPENAPI_REFERENCE_EXTERNAL" | "EXTERNAL_TOOL_OPENAPI_REFERENCE_INVALID" | "EXTERNAL_TOOL_OPENAPI_TOO_MANY_OPERATIONS" | "EXTERNAL_TOOL_OPENAPI_SOURCE_UNSAFE" | "EXTERNAL_TOOL_OPENAPI_SOURCE_UNAVAILABLE" | "EXTERNAL_TOOL_OPENAPI_SECURITY_SCHEME_UNKNOWN" | "EXTERNAL_TOOL_OPENAPI_SECURITY_SCHEME_UNSUPPORTED" | "EXTERNAL_TOOL_OPENAPI_ENDPOINT_UNKNOWN" | "EXTERNAL_TOOL_OPENAPI_ENDPOINT_UNSUPPORTED" | "EXTERNAL_TOOL_CATALOG_TOO_LARGE" | "EXTERNAL_TOOL_CATALOG_DUPLICATE_EXISTING_TOOL" | "EXTERNAL_TOOL_CATALOG_REVISION_INVALID" | "EXTERNAL_TOOL_CATALOG_SCOPE_MISMATCH" | "EXTERNAL_TOOL_DUPLICATE_TOOL_NAME" | "EXTERNAL_TOOL_PAGE_INVALID" | "EXTERNAL_TOOL_NAME_INVALID" | "EXTERNAL_TOOL_DESCRIPTION_INVALID" | "EXTERNAL_TOOL_SCHEMA_REQUIRED" | "EXTERNAL_TOOL_SCHEMA_NOT_OBJECT" | "EXTERNAL_TOOL_SCHEMA_NOT_JSON" | "EXTERNAL_TOOL_SCHEMA_INVALID_KEYWORD" | "EXTERNAL_TOOL_SCHEMA_UNSUPPORTED" | "EXTERNAL_TOOL_SCHEMA_TOO_COMPLEX" | "EXTERNAL_TOOL_SCHEMA_TOO_DEEP" | "EXTERNAL_TOOL_SCHEMA_TOO_LARGE" | "EXTERNAL_TOOL_PROTOCOL_MISMATCH" | "EXTERNAL_TOOL_OPENAPI_SPEC_MISSING" | "EXTERNAL_TOOL_CONNECTION_NOT_CONNECTED" | "EXTERNAL_TOOL_OPENAPI_SERVER_UNSAFE" | "EXTERNAL_TOOL_CONNECTION_CONFLICT">;
     };
     "integrations.externalTools.openApi.specs.preview": {
         input: {
@@ -412,7 +416,7 @@ export type IntegrationsContractMap = {
             });
         };
         output: IntegrationsExternalToolsOpenApiSpecsPreviewOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("EXTERNAL_TOOL_OPENAPI_DOCUMENT_INVALID") | ("EXTERNAL_TOOL_OPENAPI_DOCUMENT_TOO_LARGE") | ("EXTERNAL_TOOL_OPENAPI_VERSION_UNSUPPORTED") | ("EXTERNAL_TOOL_OPENAPI_REFERENCE_EXTERNAL") | ("EXTERNAL_TOOL_OPENAPI_REFERENCE_INVALID") | ("EXTERNAL_TOOL_OPENAPI_TOO_MANY_OPERATIONS") | ("EXTERNAL_TOOL_OPENAPI_SOURCE_UNSAFE") | ("EXTERNAL_TOOL_OPENAPI_SOURCE_UNAVAILABLE") | ("NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode | "EXTERNAL_TOOL_OPENAPI_DOCUMENT_INVALID" | "EXTERNAL_TOOL_OPENAPI_DOCUMENT_TOO_LARGE" | "EXTERNAL_TOOL_OPENAPI_VERSION_UNSUPPORTED" | "EXTERNAL_TOOL_OPENAPI_REFERENCE_EXTERNAL" | "EXTERNAL_TOOL_OPENAPI_REFERENCE_INVALID" | "EXTERNAL_TOOL_OPENAPI_TOO_MANY_OPERATIONS" | "EXTERNAL_TOOL_OPENAPI_SOURCE_UNSAFE" | "EXTERNAL_TOOL_OPENAPI_SOURCE_UNAVAILABLE">;
     };
     "integrations.externalTools.openApi.specs.propose": {
         input: {
@@ -441,55 +445,11 @@ export type IntegrationsContractMap = {
             removedEndpointServers: number;
             preview: IntegrationsExternalToolsOpenApiSpecsPreviewOutput;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("EXTERNAL_TOOL_OPENAPI_DRAFT_SOURCE_EMPTY") | ("EXTERNAL_TOOL_OPENAPI_SOURCE_UNSAFE") | ("EXTERNAL_TOOL_OPENAPI_SOURCE_UNAVAILABLE") | ("EXTERNAL_TOOL_OPENAPI_DRAFT_INVALID") | ("EXTERNAL_TOOL_OPENAPI_DOCUMENT_INVALID") | ("EXTERNAL_TOOL_OPENAPI_DOCUMENT_TOO_LARGE") | ("EXTERNAL_TOOL_OPENAPI_VERSION_UNSUPPORTED") | ("EXTERNAL_TOOL_OPENAPI_REFERENCE_EXTERNAL") | ("EXTERNAL_TOOL_OPENAPI_REFERENCE_INVALID") | ("EXTERNAL_TOOL_OPENAPI_TOO_MANY_OPERATIONS") | ("AI_QUOTA_EXCEEDED") | ("AI_UNAVAILABLE")>;
-    };
-    "integrations.fahrplan.clients.create": {
-        input: {
-            clientId: ApiClientId;
-        } & {
-            confirm?: true | undefined;
-        };
-        output: {
-            id: string;
-            client: (IntegrationsFahrplanClientsCreateOutputClient) | (null);
-            notes: Array<IntegrationsFahrplanClientsCreateOutputClient>;
-            payments: Array<IntegrationsFahrplanClientsCreateOutputClient>;
-            files: Array<IntegrationsFahrplanClientsCreateOutputClient>;
-        };
-        error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORBIDDEN") | ("NOT_FOUND") | ("FAHRPLAN_NOT_CONNECTED") | ("CLIENT_EMAIL_MISSING")>;
-    };
-    "integrations.fahrplan.clients.status.get": {
-        input: {
-            clientId: ApiClientId;
-        };
-        output: {
-            id: string;
-            connected: boolean;
-            coverage: ("sync_rule") | ("manual") | ("none");
-            capabilities: {
-                canManage: boolean;
-            };
-        };
-        error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORBIDDEN") | ("NOT_FOUND")>;
-    };
-    "integrations.fahrplan.clients.syncs.create": {
-        input: {
-            clientId: ApiClientId;
-        } & {
-            confirm?: true | undefined;
-        };
-        output: {
-            id: string;
-            client: (IntegrationsFahrplanClientsCreateOutputClient) | (null);
-            notes: Array<IntegrationsFahrplanClientsCreateOutputClient>;
-            payments: Array<IntegrationsFahrplanClientsCreateOutputClient>;
-            files: Array<IntegrationsFahrplanClientsCreateOutputClient>;
-        };
-        error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORBIDDEN") | ("NOT_FOUND") | ("FAHRPLAN_NOT_CONNECTED")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "EXTERNAL_TOOL_OPENAPI_DRAFT_SOURCE_EMPTY" | "EXTERNAL_TOOL_OPENAPI_SOURCE_UNSAFE" | "EXTERNAL_TOOL_OPENAPI_SOURCE_UNAVAILABLE" | "EXTERNAL_TOOL_OPENAPI_DRAFT_INVALID" | "EXTERNAL_TOOL_OPENAPI_DOCUMENT_INVALID" | "EXTERNAL_TOOL_OPENAPI_DOCUMENT_TOO_LARGE" | "EXTERNAL_TOOL_OPENAPI_VERSION_UNSUPPORTED" | "EXTERNAL_TOOL_OPENAPI_REFERENCE_EXTERNAL" | "EXTERNAL_TOOL_OPENAPI_REFERENCE_INVALID" | "EXTERNAL_TOOL_OPENAPI_TOO_MANY_OPERATIONS" | "AI_QUOTA_EXCEEDED" | "AI_UNAVAILABLE">;
     };
 };
 export type IntegrationsOperationId = keyof IntegrationsContractMap;
-export declare const integrationsOperationIds: readonly ["integrations.capabilities.get", "integrations.catalog.list", "integrations.connectionHealth.list", "integrations.connections.readiness.get", "integrations.connections.recipes.list", "integrations.externalTools.automation.connections.list", "integrations.externalTools.automation.tools.list", "integrations.externalTools.connections.list", "integrations.externalTools.connections.preview", "integrations.externalTools.connections.test", "integrations.externalTools.connections.tools.import", "integrations.externalTools.connections.tools.list", "integrations.externalTools.oauth.preview", "integrations.externalTools.openApi.endpoints.list", "integrations.externalTools.openApi.specs.get", "integrations.externalTools.openApi.specs.import", "integrations.externalTools.openApi.specs.preview", "integrations.externalTools.openApi.specs.propose", "integrations.fahrplan.clients.create", "integrations.fahrplan.clients.status.get", "integrations.fahrplan.clients.syncs.create"];
+export declare const integrationsOperationIds: readonly ["integrations.capabilities.get", "integrations.catalog.list", "integrations.connectionHealth.list", "integrations.connections.readiness.get", "integrations.connections.recipes.list", "integrations.externalTools.automation.connections.list", "integrations.externalTools.automation.tools.list", "integrations.externalTools.connections.list", "integrations.externalTools.connections.preview", "integrations.externalTools.connections.test", "integrations.externalTools.connections.tools.import", "integrations.externalTools.connections.tools.list", "integrations.externalTools.oauth.preview", "integrations.externalTools.openApi.endpoints.list", "integrations.externalTools.openApi.specs.get", "integrations.externalTools.openApi.specs.import", "integrations.externalTools.openApi.specs.preview", "integrations.externalTools.openApi.specs.propose"];
 export declare const integrationsOperationMetadata: Readonly<Record<IntegrationsOperationId, PublicApiOperationMetadata>>;
 /** `client.integrations` and `createIntegrationsClient()`: methods named without the `integrations` prefix. */
 export interface IntegrationsModuleClient {
@@ -521,7 +481,7 @@ export interface IntegrationsModuleClient {
      * integrations.connections.readiness.get, and list setup recipes with
      * integrations.connections.recipes.list.
      *
-     * Operation `integrations.catalog.list` (query, beta, contract v4).
+     * Operation `integrations.catalog.list` (query, beta, contract v5).
      * Cursor-paginated: `iterate("integrations.catalog.list", input)` walks every page.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
@@ -557,8 +517,8 @@ export interface IntegrationsModuleClient {
      * Returns every integration and inbound mailbox in one page with status (healthy, degraded,
      * reconnect_required, failing, unknown), last successful sync, consecutive failures, the reason,
      * and a `recovery` {operation, args} to call; outreach connections add webhook and write-back
-     * details. integrations.capabilities.get says whether the caller may run the repairs. Read-only,
-     * active members only.
+     * details when requested via include: ["outreach"]. integrations.capabilities.get says whether the
+     * caller may run the repairs. Read-only, active members only.
      *
      * Operation `integrations.connectionHealth.list` (query, beta, contract v3).
      * Cursor-paginated: `iterate("integrations.connectionHealth.list", input)` walks every page.
@@ -589,7 +549,7 @@ export interface IntegrationsModuleClient {
      * `connectionId` to pick a specific connection and `resourceId` when the recipe needs a resource.
      * Get recipe ids and capabilities from integrations.connections.recipes.list.
      *
-     * Operation `integrations.connections.readiness.get` (query, beta, contract v4).
+     * Operation `integrations.connections.readiness.get` (query, beta, contract v5).
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
      * - `CONNECTION_RECIPE_NOT_FOUND`: The reviewed connection recipe was not found. Recovery:
@@ -627,8 +587,9 @@ export interface IntegrationsModuleClient {
      * List integrations connections recipes.
      *
      * Returns every curated recipe (provider ids, capabilities, required scopes, resource, setup,
-     * repair, and verify actions) plus `statuses` derived from stored connections only; it contacts no
-     * provider. Check one capability live with integrations.connections.readiness.get.
+     * repair, and verify actions) plus optional `statuses` requested via include and derived from
+     * stored connections only; it contacts no provider. Check one capability live with
+     * integrations.connections.readiness.get.
      *
      * Operation `integrations.connections.recipes.list` (query, beta, contract v4).
      * Cursor-paginated: `iterate("integrations.connections.recipes.list", input)` walks every page.
@@ -679,8 +640,9 @@ export interface IntegrationsModuleClient {
      * List integrations external tools automation tools.
      *
      * Returns the reviewed tools of one automation-enabled connection that an automation may call
-     * right now, each shaped as the step to pin in an automation graph with its input schema. Tools
-     * that are unreviewed, disabled or changed since review are left out. Read-only.
+     * right now, with summary fields by default. Include parameters and responseFields before pinning
+     * a step in an automation graph. Tools that are unreviewed, disabled or changed since review are
+     * left out. Read-only.
      *
      * Operation `integrations.externalTools.automation.tools.list` (query, beta, contract v2).
      * Cursor-paginated: `iterate("integrations.externalTools.automation.tools.list", input)` walks
@@ -769,8 +731,6 @@ export interface IntegrationsModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `EXTERNAL_TOOL_CONNECTION_NOT_CONNECTED`: Health checks require a connected server. Recovery:
      *   `integrations.externalTools.connections.list`.
      * - `EXTERNAL_TOOL_CREDENTIAL_MISSING`: The connection has no usable credentials. Recovery:
@@ -814,8 +774,6 @@ export interface IntegrationsModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `EXTERNAL_TOOL_CONNECTION_NOT_CONNECTED`: Refreshing tools requires a connected server.
      *   Recovery: `integrations.externalTools.connections.list`.
      * - `EXTERNAL_TOOL_CREDENTIAL_MISSING`: The reviewed connection has no usable credentials. Recovery:
@@ -1060,8 +1018,6 @@ export interface IntegrationsModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `EXTERNAL_TOOL_OPENAPI_DOCUMENT_INVALID`: The spec is not valid JSON or YAML, has no paths, or
      *   the source URL is not HTTPS. Recovery: `integrations.externalTools.openApi.specs.preview`.
      * - `EXTERNAL_TOOL_OPENAPI_DOCUMENT_TOO_LARGE`: The spec exceeds the 10 MiB import limit. Recovery:
@@ -1203,8 +1159,6 @@ export interface IntegrationsModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `EXTERNAL_TOOL_OPENAPI_DRAFT_SOURCE_EMPTY`: No page URL or documentation text was given, or none
      *   of it had readable text (a page rendered by scripts); paste the documentation text. Recovery:
      *   `integrations.externalTools.openApi.specs.propose`.
@@ -1247,96 +1201,6 @@ export interface IntegrationsModuleClient {
      * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
      */
     externalToolsOpenApiSpecsPropose(input?: IntegrationsContractMap["integrations.externalTools.openApi.specs.propose"]['input'], options?: RequestOptions): Promise<IntegrationsContractMap["integrations.externalTools.openApi.specs.propose"]['output']>;
-    /**
-     * Add client to Fahrplan.
-     *
-     * Use it to onboard a new coaching client into Fahrplan when the account sync rule does not cover
-     * them (integrations.fahrplan.clients.status.get coverage none). The client needs an email
-     * address. The manual add is durable: later changes to the client keep syncing. Returns the queued
-     * deliveries.
-     *
-     * Operation `integrations.fahrplan.clients.create` (mutation, beta, contract v1).
-     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
-     * set, and its retries reuse that key.
-     * Set `confirm: true` only after explicit user confirmation when a prior call returned
-     * `CONFIRMATION_REQUIRED`.
-     *
-     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
-     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
-     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
-     * - `FAHRPLAN_NOT_CONNECTED`: The account has no active Fahrplan connection. Recovery:
-     *   `integrations.fahrplan.clients.status.get`.
-     * - `CLIENT_EMAIL_MISSING`: The client has no email address, which Fahrplan needs. Recovery:
-     *   `clients.update`.
-     *
-     * @example Onboard a new client into Fahrplan
-     * ```ts
-     * await moreflow.integrations.fahrplanClientsCreate({
-     *   clientId: "d4b7f2e1-8c3a-4d9e-b6f5-1a2c3e4d5f60"
-     * });
-     * ```
-     *
-     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
-     */
-    fahrplanClientsCreate(input: IntegrationsContractMap["integrations.fahrplan.clients.create"]['input'], options?: RequestOptions): Promise<IntegrationsContractMap["integrations.fahrplan.clients.create"]['output']>;
-    /**
-     * Get Fahrplan client status.
-     *
-     * Read-only. coverage is sync_rule when the account sync rule already sends the client, manual
-     * when it was added by hand, and none otherwise. Use integrations.fahrplan.clients.create for a
-     * none client and integrations.fahrplan.clients.syncs.create for any other; capabilities.canManage
-     * tells whether the caller may do either.
-     *
-     * Operation `integrations.fahrplan.clients.status.get` (query, beta, contract v1).
-     *
-     * @example Check whether a new client reaches Fahrplan
-     * ```ts
-     * await moreflow.integrations.fahrplanClientsStatusGet({
-     *   clientId: "d4b7f2e1-8c3a-4d9e-b6f5-1a2c3e4d5f60"
-     * });
-     * ```
-     *
-     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
-     */
-    fahrplanClientsStatusGet(input: IntegrationsContractMap["integrations.fahrplan.clients.status.get"]['input'], options?: RequestOptions): Promise<IntegrationsContractMap["integrations.fahrplan.clients.status.get"]['output']>;
-    /**
-     * Sync client to Fahrplan.
-     *
-     * Queues one delivery for the client and one for each note, succeeded payment and file; the
-     * deliveries are sent asynchronously and are idempotent on the Fahrplan side. Respects the sync
-     * rule: a client neither the rule nor a manual add covers gets client null. Returns the queued
-     * deliveries.
-     *
-     * Operation `integrations.fahrplan.clients.syncs.create` (mutation, beta, contract v1).
-     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
-     * set, and its retries reuse that key.
-     * Set `confirm: true` only after explicit user confirmation when a prior call returned
-     * `CONFIRMATION_REQUIRED`.
-     *
-     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
-     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
-     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
-     * - `FAHRPLAN_NOT_CONNECTED`: The account has no active Fahrplan connection. Recovery:
-     *   `integrations.fahrplan.clients.status.get`.
-     *
-     * @example Resync one client after editing their data
-     * ```ts
-     * await moreflow.integrations.fahrplanClientsSyncsCreate({
-     *   clientId: "d4b7f2e1-8c3a-4d9e-b6f5-1a2c3e4d5f60"
-     * });
-     * ```
-     *
-     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
-     */
-    fahrplanClientsSyncsCreate(input: IntegrationsContractMap["integrations.fahrplan.clients.syncs.create"]['input'], options?: RequestOptions): Promise<IntegrationsContractMap["integrations.fahrplan.clients.syncs.create"]['output']>;
 }
 /** The flat, module-prefixed methods `MoreflowApiClient` exposes for this module. */
 export interface IntegrationsFlatMethods {
@@ -1368,7 +1232,7 @@ export interface IntegrationsFlatMethods {
      * integrations.connections.readiness.get, and list setup recipes with
      * integrations.connections.recipes.list.
      *
-     * Operation `integrations.catalog.list` (query, beta, contract v4).
+     * Operation `integrations.catalog.list` (query, beta, contract v5).
      * Cursor-paginated: `iterate("integrations.catalog.list", input)` walks every page.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
@@ -1404,8 +1268,8 @@ export interface IntegrationsFlatMethods {
      * Returns every integration and inbound mailbox in one page with status (healthy, degraded,
      * reconnect_required, failing, unknown), last successful sync, consecutive failures, the reason,
      * and a `recovery` {operation, args} to call; outreach connections add webhook and write-back
-     * details. integrations.capabilities.get says whether the caller may run the repairs. Read-only,
-     * active members only.
+     * details when requested via include: ["outreach"]. integrations.capabilities.get says whether the
+     * caller may run the repairs. Read-only, active members only.
      *
      * Operation `integrations.connectionHealth.list` (query, beta, contract v3).
      * Cursor-paginated: `iterate("integrations.connectionHealth.list", input)` walks every page.
@@ -1436,7 +1300,7 @@ export interface IntegrationsFlatMethods {
      * `connectionId` to pick a specific connection and `resourceId` when the recipe needs a resource.
      * Get recipe ids and capabilities from integrations.connections.recipes.list.
      *
-     * Operation `integrations.connections.readiness.get` (query, beta, contract v4).
+     * Operation `integrations.connections.readiness.get` (query, beta, contract v5).
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
      * - `CONNECTION_RECIPE_NOT_FOUND`: The reviewed connection recipe was not found. Recovery:
@@ -1474,8 +1338,9 @@ export interface IntegrationsFlatMethods {
      * List integrations connections recipes.
      *
      * Returns every curated recipe (provider ids, capabilities, required scopes, resource, setup,
-     * repair, and verify actions) plus `statuses` derived from stored connections only; it contacts no
-     * provider. Check one capability live with integrations.connections.readiness.get.
+     * repair, and verify actions) plus optional `statuses` requested via include and derived from
+     * stored connections only; it contacts no provider. Check one capability live with
+     * integrations.connections.readiness.get.
      *
      * Operation `integrations.connections.recipes.list` (query, beta, contract v4).
      * Cursor-paginated: `iterate("integrations.connections.recipes.list", input)` walks every page.
@@ -1526,8 +1391,9 @@ export interface IntegrationsFlatMethods {
      * List integrations external tools automation tools.
      *
      * Returns the reviewed tools of one automation-enabled connection that an automation may call
-     * right now, each shaped as the step to pin in an automation graph with its input schema. Tools
-     * that are unreviewed, disabled or changed since review are left out. Read-only.
+     * right now, with summary fields by default. Include parameters and responseFields before pinning
+     * a step in an automation graph. Tools that are unreviewed, disabled or changed since review are
+     * left out. Read-only.
      *
      * Operation `integrations.externalTools.automation.tools.list` (query, beta, contract v2).
      * Cursor-paginated: `iterate("integrations.externalTools.automation.tools.list", input)` walks
@@ -1616,8 +1482,6 @@ export interface IntegrationsFlatMethods {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `EXTERNAL_TOOL_CONNECTION_NOT_CONNECTED`: Health checks require a connected server. Recovery:
      *   `integrations.externalTools.connections.list`.
      * - `EXTERNAL_TOOL_CREDENTIAL_MISSING`: The connection has no usable credentials. Recovery:
@@ -1661,8 +1525,6 @@ export interface IntegrationsFlatMethods {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `EXTERNAL_TOOL_CONNECTION_NOT_CONNECTED`: Refreshing tools requires a connected server.
      *   Recovery: `integrations.externalTools.connections.list`.
      * - `EXTERNAL_TOOL_CREDENTIAL_MISSING`: The reviewed connection has no usable credentials. Recovery:
@@ -1907,8 +1769,6 @@ export interface IntegrationsFlatMethods {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `EXTERNAL_TOOL_OPENAPI_DOCUMENT_INVALID`: The spec is not valid JSON or YAML, has no paths, or
      *   the source URL is not HTTPS. Recovery: `integrations.externalTools.openApi.specs.preview`.
      * - `EXTERNAL_TOOL_OPENAPI_DOCUMENT_TOO_LARGE`: The spec exceeds the 10 MiB import limit. Recovery:
@@ -2050,8 +1910,6 @@ export interface IntegrationsFlatMethods {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `EXTERNAL_TOOL_OPENAPI_DRAFT_SOURCE_EMPTY`: No page URL or documentation text was given, or none
      *   of it had readable text (a page rendered by scripts); paste the documentation text. Recovery:
      *   `integrations.externalTools.openApi.specs.propose`.
@@ -2094,96 +1952,6 @@ export interface IntegrationsFlatMethods {
      * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
      */
     integrationsExternalToolsOpenApiSpecsPropose(input?: IntegrationsContractMap["integrations.externalTools.openApi.specs.propose"]['input'], options?: RequestOptions): Promise<IntegrationsContractMap["integrations.externalTools.openApi.specs.propose"]['output']>;
-    /**
-     * Add client to Fahrplan.
-     *
-     * Use it to onboard a new coaching client into Fahrplan when the account sync rule does not cover
-     * them (integrations.fahrplan.clients.status.get coverage none). The client needs an email
-     * address. The manual add is durable: later changes to the client keep syncing. Returns the queued
-     * deliveries.
-     *
-     * Operation `integrations.fahrplan.clients.create` (mutation, beta, contract v1).
-     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
-     * set, and its retries reuse that key.
-     * Set `confirm: true` only after explicit user confirmation when a prior call returned
-     * `CONFIRMATION_REQUIRED`.
-     *
-     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
-     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
-     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
-     * - `FAHRPLAN_NOT_CONNECTED`: The account has no active Fahrplan connection. Recovery:
-     *   `integrations.fahrplan.clients.status.get`.
-     * - `CLIENT_EMAIL_MISSING`: The client has no email address, which Fahrplan needs. Recovery:
-     *   `clients.update`.
-     *
-     * @example Onboard a new client into Fahrplan
-     * ```ts
-     * await moreflow.integrationsFahrplanClientsCreate({
-     *   clientId: "d4b7f2e1-8c3a-4d9e-b6f5-1a2c3e4d5f60"
-     * });
-     * ```
-     *
-     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
-     */
-    integrationsFahrplanClientsCreate(input: IntegrationsContractMap["integrations.fahrplan.clients.create"]['input'], options?: RequestOptions): Promise<IntegrationsContractMap["integrations.fahrplan.clients.create"]['output']>;
-    /**
-     * Get Fahrplan client status.
-     *
-     * Read-only. coverage is sync_rule when the account sync rule already sends the client, manual
-     * when it was added by hand, and none otherwise. Use integrations.fahrplan.clients.create for a
-     * none client and integrations.fahrplan.clients.syncs.create for any other; capabilities.canManage
-     * tells whether the caller may do either.
-     *
-     * Operation `integrations.fahrplan.clients.status.get` (query, beta, contract v1).
-     *
-     * @example Check whether a new client reaches Fahrplan
-     * ```ts
-     * await moreflow.integrationsFahrplanClientsStatusGet({
-     *   clientId: "d4b7f2e1-8c3a-4d9e-b6f5-1a2c3e4d5f60"
-     * });
-     * ```
-     *
-     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
-     */
-    integrationsFahrplanClientsStatusGet(input: IntegrationsContractMap["integrations.fahrplan.clients.status.get"]['input'], options?: RequestOptions): Promise<IntegrationsContractMap["integrations.fahrplan.clients.status.get"]['output']>;
-    /**
-     * Sync client to Fahrplan.
-     *
-     * Queues one delivery for the client and one for each note, succeeded payment and file; the
-     * deliveries are sent asynchronously and are idempotent on the Fahrplan side. Respects the sync
-     * rule: a client neither the rule nor a manual add covers gets client null. Returns the queued
-     * deliveries.
-     *
-     * Operation `integrations.fahrplan.clients.syncs.create` (mutation, beta, contract v1).
-     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
-     * set, and its retries reuse that key.
-     * Set `confirm: true` only after explicit user confirmation when a prior call returned
-     * `CONFIRMATION_REQUIRED`.
-     *
-     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
-     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
-     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
-     * - `FAHRPLAN_NOT_CONNECTED`: The account has no active Fahrplan connection. Recovery:
-     *   `integrations.fahrplan.clients.status.get`.
-     *
-     * @example Resync one client after editing their data
-     * ```ts
-     * await moreflow.integrationsFahrplanClientsSyncsCreate({
-     *   clientId: "d4b7f2e1-8c3a-4d9e-b6f5-1a2c3e4d5f60"
-     * });
-     * ```
-     *
-     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
-     */
-    integrationsFahrplanClientsSyncsCreate(input: IntegrationsContractMap["integrations.fahrplan.clients.syncs.create"]['input'], options?: RequestOptions): Promise<IntegrationsContractMap["integrations.fahrplan.clients.syncs.create"]['output']>;
 }
 export declare const integrationsMethodEntries: ReadonlyArray<readonly [method: string, operationId: IntegrationsOperationId]>;
 export declare function createIntegrationsModuleClient(invoker: OperationInvoker): IntegrationsModuleClient;

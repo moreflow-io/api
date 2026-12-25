@@ -1,5 +1,5 @@
 import type { ApiClientId, OperationInvoker, PublicApiOperationMetadata, RequestOptions } from '../client-core.js';
-import type { ApiOperationError } from '../shared-types.generated.js';
+import type { ApiOperationError, StandardApiErrorCode } from '../shared-types.generated.js';
 export type SearchContractMap = {
     "search.records.search": {
         input: {
@@ -15,14 +15,14 @@ export type SearchContractMap = {
                 subtitle: (string) | (null);
                 matchedField: string;
                 client: ({
-                    id: string;
+                    id: ApiClientId;
                     name: string;
                 }) | (null);
                 entityType: "client";
-                id: string;
+                id: ApiClientId;
                 navigationTarget: {
                     type: "client";
-                    id: string;
+                    id: ApiClientId;
                     clientId: (ApiClientId) | (null);
                 };
             }) | ({
@@ -30,7 +30,7 @@ export type SearchContractMap = {
                 subtitle: (string) | (null);
                 matchedField: string;
                 client: ({
-                    id: string;
+                    id: ApiClientId;
                     name: string;
                 }) | (null);
                 entityType: "deal";
@@ -45,7 +45,7 @@ export type SearchContractMap = {
                 subtitle: (string) | (null);
                 matchedField: string;
                 client: ({
-                    id: string;
+                    id: ApiClientId;
                     name: string;
                 }) | (null);
                 entityType: "offer";
@@ -60,7 +60,7 @@ export type SearchContractMap = {
                 subtitle: (string) | (null);
                 matchedField: string;
                 client: ({
-                    id: string;
+                    id: ApiClientId;
                     name: string;
                 }) | (null);
                 entityType: "invoice";
@@ -75,7 +75,7 @@ export type SearchContractMap = {
                 subtitle: (string) | (null);
                 matchedField: string;
                 client: ({
-                    id: string;
+                    id: ApiClientId;
                     name: string;
                 }) | (null);
                 entityType: "contract";
@@ -90,7 +90,7 @@ export type SearchContractMap = {
                 subtitle: (string) | (null);
                 matchedField: string;
                 client: ({
-                    id: string;
+                    id: ApiClientId;
                     name: string;
                 }) | (null);
                 entityType: "meeting";
@@ -105,7 +105,7 @@ export type SearchContractMap = {
                 subtitle: (string) | (null);
                 matchedField: string;
                 client: ({
-                    id: string;
+                    id: ApiClientId;
                     name: string;
                 }) | (null);
                 entityType: "note";
@@ -120,7 +120,7 @@ export type SearchContractMap = {
                 subtitle: (string) | (null);
                 matchedField: string;
                 client: ({
-                    id: string;
+                    id: ApiClientId;
                     name: string;
                 }) | (null);
                 entityType: "message";
@@ -133,7 +133,7 @@ export type SearchContractMap = {
             })>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
     };
 };
 export type SearchOperationId = keyof SearchContractMap;

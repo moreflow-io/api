@@ -5,7 +5,7 @@ import { createModuleClient, type MoreflowApiClientOptions } from '../client-cor
 import {
   type DomainsModuleClient,
   domainsOperationMetadata,
-  createDomainsModuleClient
+  createDomainsModuleClient,
 } from '../modules/domains.generated.js';
 
 export * from '../modules/domains.generated.js';
@@ -20,9 +20,8 @@ export {
   isOperationError,
   MoreflowApiErrorBase,
   type MoreflowApiClientOptions,
-  type PublicApiDeclaredError,
   type PublicApiOperationMetadata,
-  type RequestOptions
+  type RequestOptions,
 } from '../client-core.js';
 
 /**

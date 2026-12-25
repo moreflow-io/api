@@ -1,8 +1,9 @@
 import type { ApiJsonValue, ApiClientId, OperationInvoker, PublicApiOperationMetadata, RequestOptions } from '../client-core.js';
-import type { ApiOperationError, ContractsCancelOutput, ContractsCancelOutputInstallments, ContractsCsvExportGetInputFilters, ContractsEnvelopesCompleteCompanyOutputEnvelope, ContractsEnvelopesCompleteCompanyOutputRecipients, ContractsFromDraftCreateInputInstallments, ContractsFromDraftCreateOutput, ContractsGetOutputCapabilities, ContractsGetOutputPayments, ContractsPaymentRemindersGetOutputHistory, ContractsTemplatesListOutputItems } from '../shared-types.generated.js';
+import type { ApiOperationError, StandardApiErrorCode, ContractsCancelOutput, ContractsCancelOutputPaymentConfig, ContractsCsvExportGetInputFilters, ContractsEnvelopesCompleteCompanyOutputEnvelope, ContractsEnvelopesCompleteCompanyOutputRecipients, ContractsFromDraftCreateInputPaymentConfig, ContractsFromDraftCreateOutput, ContractsGetOutputCapabilities, ContractsGetOutputPayments, ContractsPaymentRemindersGetOutputHistory, ContractsTemplatesListOutputItems } from '../shared-types.generated.js';
 export type ContractsContractMap = {
     "contracts.auditLogs.list": {
         input: {
+            include?: Array<("details") | ("payload")> | undefined;
             contractId: string;
             limit?: number | undefined;
             cursor?: string | undefined;
@@ -25,7 +26,7 @@ export type ContractsContractMap = {
             }>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR") | ("INVALID_STATE")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR" | "INVALID_STATE">;
     };
     "contracts.cancel": {
         input: {
@@ -36,11 +37,11 @@ export type ContractsContractMap = {
             confirm?: true | undefined;
         };
         output: ContractsCancelOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_STATE") | ("CONFLICT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("CONFIGURATION_ERROR") | ("RECIPIENT_NOT_ON_CLIENT") | ("RECIPIENT_WRONG_KIND") | ("CLIENT_NO_EMAIL") | ("PROVIDER_ERROR") | ("OUTBOUND_GOVERNOR_BLOCKED") | ("AUTOMATION_TRIGGER_DISPATCHER_UNAVAILABLE") | ("PDF_SEAL_FAILED") | ("SANDBOX_REQUIRES_ACCOUNT")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "IDEMPOTENCY_KEY_REQUIRED" | "INVALID_STATE" | "CONFLICT" | "CONFIGURATION_ERROR" | "RECIPIENT_NOT_ON_CLIENT" | "RECIPIENT_WRONG_KIND" | "CLIENT_NO_EMAIL" | "PROVIDER_ERROR" | "OUTBOUND_GOVERNOR_BLOCKED" | "AUTOMATION_TRIGGER_DISPATCHER_UNAVAILABLE" | "PDF_SEAL_FAILED" | "SANDBOX_REQUIRES_ACCOUNT">;
     };
     "contracts.create": {
         input: {
-            clientId: ApiClientId;
+            clientId: string;
             templateId?: string | undefined;
             productId?: string | undefined;
             title: string;
@@ -60,7 +61,7 @@ export type ContractsContractMap = {
             totalGrossCents?: number | undefined;
             amountNetCents?: number | undefined;
             amountGrossCents?: number | undefined;
-            currency: string;
+            currency: ("EUR") | ("USD");
             deliveryMethod?: ("email") | ("sms") | ("phone") | undefined;
             signatureMode?: ("consent") | ("typed") | ("drawn") | undefined;
             expiresAt?: string | undefined;
@@ -70,11 +71,11 @@ export type ContractsContractMap = {
             confirm?: true | undefined;
         };
         output: ContractsCancelOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("CONFLICT") | ("DEAL_NOT_FOUND") | ("DEAL_ARCHIVED") | ("DEAL_CLIENT_MISMATCH")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "CONFLICT" | "DEAL_NOT_FOUND" | "DEAL_ARCHIVED" | "DEAL_CLIENT_MISMATCH">;
     };
     "contracts.csvExport.get": {
         input: {
-            clientId?: ApiClientId | undefined;
+            clientId?: string | undefined;
             dealId?: string | undefined;
             status?: ("draft") | ("sent") | ("delivered") | ("delivery_delayed") | ("complained") | ("bounced") | ("opened") | ("clicked") | ("viewed") | ("signed") | ("withdrawn") | ("declined") | ("paid") | ("email_delivery_failed") | ("sms_delivery_failed") | ("cancelled") | ("warning_sent") | ("debt_collection_in_progress") | ("debt_collection_completed") | ("external_payment") | ("expired") | undefined;
             query?: string | undefined;
@@ -91,7 +92,7 @@ export type ContractsContractMap = {
             content: string;
             rowCount: number;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("EXPORT_TOO_LARGE")>;
+        error: ApiOperationError<StandardApiErrorCode | "EXPORT_TOO_LARGE">;
     };
     "contracts.deal.update": {
         input: {
@@ -101,7 +102,7 @@ export type ContractsContractMap = {
         output: {
             id: string;
             recordType: ("contract") | ("offer");
-            clientId: ApiClientId;
+            clientId: string;
             dealId: (string) | (null);
             partner: ({
                 recordType: ("contract") | ("offer");
@@ -109,7 +110,7 @@ export type ContractsContractMap = {
                 dealId: (string) | (null);
             }) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("DEAL_NOT_FOUND") | ("FORBIDDEN") | ("DEAL_ARCHIVED") | ("DEAL_CLIENT_MISMATCH") | ("DEAL_LINK_CONFLICT") | ("DEAL_LINK_CHANGED")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "DEAL_NOT_FOUND" | "DEAL_ARCHIVED" | "DEAL_CLIENT_MISMATCH" | "DEAL_LINK_CONFLICT" | "DEAL_LINK_CHANGED">;
     };
     "contracts.decline": {
         input: {
@@ -119,7 +120,7 @@ export type ContractsContractMap = {
             confirm?: true | undefined;
         };
         output: ContractsCancelOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_STATE") | ("CONFLICT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("CONFIGURATION_ERROR") | ("RECIPIENT_NOT_ON_CLIENT") | ("RECIPIENT_WRONG_KIND") | ("CLIENT_NO_EMAIL") | ("PROVIDER_ERROR") | ("OUTBOUND_GOVERNOR_BLOCKED") | ("AUTOMATION_TRIGGER_DISPATCHER_UNAVAILABLE") | ("PDF_SEAL_FAILED") | ("SANDBOX_REQUIRES_ACCOUNT")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "IDEMPOTENCY_KEY_REQUIRED" | "INVALID_STATE" | "CONFLICT" | "CONFIGURATION_ERROR" | "RECIPIENT_NOT_ON_CLIENT" | "RECIPIENT_WRONG_KIND" | "CLIENT_NO_EMAIL" | "PROVIDER_ERROR" | "OUTBOUND_GOVERNOR_BLOCKED" | "AUTOMATION_TRIGGER_DISPATCHER_UNAVAILABLE" | "PDF_SEAL_FAILED" | "SANDBOX_REQUIRES_ACCOUNT">;
     };
     "contracts.delete": {
         input: {
@@ -128,7 +129,7 @@ export type ContractsContractMap = {
             confirm?: true | undefined;
         };
         output: ContractsCancelOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_STATE") | ("CONFLICT") | ("AUTOMATION_TRIGGER_DISPATCHER_UNAVAILABLE")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "IDEMPOTENCY_KEY_REQUIRED" | "INVALID_STATE" | "CONFLICT" | "AUTOMATION_TRIGGER_DISPATCHER_UNAVAILABLE">;
     };
     "contracts.emailResends.create": {
         input: {
@@ -142,7 +143,7 @@ export type ContractsContractMap = {
             confirm?: true | undefined;
         };
         output: ContractsCancelOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_STATE") | ("CONFLICT") | ("RECIPIENT_NOT_ON_CLIENT") | ("RECIPIENT_WRONG_KIND") | ("CLIENT_NO_EMAIL") | ("PROVIDER_ERROR") | ("PROVIDER_UNAVAILABLE") | ("PROVIDER_AUTH_ERROR") | ("OUTBOUND_GOVERNOR_BLOCKED") | ("SANDBOX_REQUIRES_ACCOUNT")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "IDEMPOTENCY_KEY_REQUIRED" | "INVALID_STATE" | "CONFLICT" | "RECIPIENT_NOT_ON_CLIENT" | "RECIPIENT_WRONG_KIND" | "CLIENT_NO_EMAIL" | "PROVIDER_ERROR" | "PROVIDER_UNAVAILABLE" | "PROVIDER_AUTH_ERROR" | "OUTBOUND_GOVERNOR_BLOCKED" | "SANDBOX_REQUIRES_ACCOUNT">;
     };
     "contracts.envelopes.completeCompany": {
         input: {
@@ -157,7 +158,7 @@ export type ContractsContractMap = {
             envelope: ContractsEnvelopesCompleteCompanyOutputEnvelope;
             contract: ContractsCancelOutput;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_STATE") | ("CONFLICT") | ("PROVIDER_ERROR") | ("PROVIDER_UNAVAILABLE") | ("PROVIDER_AUTH_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "IDEMPOTENCY_KEY_REQUIRED" | "INVALID_STATE" | "CONFLICT" | "PROVIDER_ERROR" | "PROVIDER_UNAVAILABLE" | "PROVIDER_AUTH_ERROR">;
     };
     "contracts.envelopes.create": {
         input: {
@@ -169,7 +170,7 @@ export type ContractsContractMap = {
             confirm?: true | undefined;
         };
         output: ContractsEnvelopesCompleteCompanyOutputEnvelope;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_STATE") | ("CONFLICT")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "IDEMPOTENCY_KEY_REQUIRED" | "INVALID_STATE" | "CONFLICT">;
     };
     "contracts.envelopes.get": {
         input: {
@@ -191,7 +192,7 @@ export type ContractsContractMap = {
             finalized: boolean;
             canCompleteCompany: boolean;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_STATE")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE">;
     };
     "contracts.expire": {
         input: {
@@ -201,7 +202,7 @@ export type ContractsContractMap = {
             confirm?: true | undefined;
         };
         output: ContractsCancelOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_STATE") | ("CONFLICT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("CONFIGURATION_ERROR") | ("RECIPIENT_NOT_ON_CLIENT") | ("RECIPIENT_WRONG_KIND") | ("CLIENT_NO_EMAIL") | ("PROVIDER_ERROR") | ("OUTBOUND_GOVERNOR_BLOCKED") | ("AUTOMATION_TRIGGER_DISPATCHER_UNAVAILABLE") | ("PDF_SEAL_FAILED") | ("SANDBOX_REQUIRES_ACCOUNT")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "IDEMPOTENCY_KEY_REQUIRED" | "INVALID_STATE" | "CONFLICT" | "CONFIGURATION_ERROR" | "RECIPIENT_NOT_ON_CLIENT" | "RECIPIENT_WRONG_KIND" | "CLIENT_NO_EMAIL" | "PROVIDER_ERROR" | "OUTBOUND_GOVERNOR_BLOCKED" | "AUTOMATION_TRIGGER_DISPATCHER_UNAVAILABLE" | "PDF_SEAL_FAILED" | "SANDBOX_REQUIRES_ACCOUNT">;
     };
     "contracts.files.downloadUrl.get": {
         input: {
@@ -213,12 +214,12 @@ export type ContractsContractMap = {
             url: string;
             filename: string;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_STATE") | ("STORAGE_PRESIGN_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "STORAGE_PRESIGN_ERROR">;
     };
     "contracts.fromDraft.create": {
         input: {
             draft: {
-                clientId: ApiClientId;
+                clientId: string;
                 productId?: string | undefined;
                 lineItems?: Array<{
                     productId: string;
@@ -243,15 +244,7 @@ export type ContractsContractMap = {
                 dueDateDays?: number | undefined;
                 dueDate?: string | undefined;
                 invoiceCreation: ("signature") | ("payment");
-                paymentConfig?: {
-                    allowedMethods?: {
-                        card?: boolean | undefined;
-                        klarna?: boolean | undefined;
-                        paypal?: boolean | undefined;
-                        wallet?: boolean | undefined;
-                    } | undefined;
-                    installments?: ContractsFromDraftCreateInputInstallments | undefined;
-                } | undefined;
+                paymentConfig?: ContractsFromDraftCreateInputPaymentConfig | undefined;
                 signatureMode?: ("consent") | ("typed") | ("drawn") | undefined;
             };
             expectedEmail?: string | undefined;
@@ -260,7 +253,7 @@ export type ContractsContractMap = {
             confirm?: true | undefined;
         };
         output: ContractsFromDraftCreateOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("CONFLICT") | ("RECIPIENT_NOT_ON_CLIENT") | ("RECIPIENT_WRONG_KIND") | ("DEAL_NOT_FOUND") | ("DEAL_ARCHIVED") | ("DEAL_CLIENT_MISMATCH") | ("CONTRACT_CLIENT_NOT_FOUND") | ("CONTRACT_CLIENT_BLOCKED") | ("CONTRACT_CLIENT_NAME_REQUIRED") | ("CONTRACT_CLIENT_ADDRESS_REQUIRED") | ("CONTRACT_CLIENT_CONTACT_REQUIRED") | ("CONTRACT_CLIENT_EMAIL_REQUIRED") | ("CONTRACT_CLIENT_PHONE_REQUIRED") | ("CONTRACT_PRODUCT_NOT_FOUND") | ("CONTRACT_PRODUCT_INACTIVE") | ("CONTRACT_TEMPLATE_NOT_FOUND") | ("CONTRACT_TEMPLATE_INACTIVE") | ("CONTRACT_DATE_INVALID") | ("CONTRACT_DUE_DATE_INVALID") | ("CONTRACT_AMOUNT_INVALID") | ("CONTRACT_AMOUNT_INCONSISTENT") | ("CONTRACT_CURRENCY_MISMATCH") | ("CONTRACT_ITEM_CURRENCY_MISMATCH") | ("INSTALLMENTS_DISABLED") | ("INSTALLMENT_FEE_TREATMENT_REQUIRED")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "CONFLICT" | "RECIPIENT_NOT_ON_CLIENT" | "RECIPIENT_WRONG_KIND" | "DEAL_NOT_FOUND" | "DEAL_ARCHIVED" | "DEAL_CLIENT_MISMATCH" | "CONTRACT_CLIENT_NOT_FOUND" | "CONTRACT_CLIENT_BLOCKED" | "CONTRACT_CLIENT_NAME_REQUIRED" | "CONTRACT_CLIENT_ADDRESS_REQUIRED" | "CONTRACT_CLIENT_CONTACT_REQUIRED" | "CONTRACT_CLIENT_EMAIL_REQUIRED" | "CONTRACT_CLIENT_PHONE_REQUIRED" | "CONTRACT_PRODUCT_NOT_FOUND" | "CONTRACT_PRODUCT_INACTIVE" | "CONTRACT_TEMPLATE_NOT_FOUND" | "CONTRACT_TEMPLATE_INACTIVE" | "CONTRACT_DATE_INVALID" | "CONTRACT_DUE_DATE_INVALID" | "CONTRACT_AMOUNT_INVALID" | "CONTRACT_AMOUNT_INCONSISTENT" | "CONTRACT_CURRENCY_MISMATCH" | "CONTRACT_ITEM_CURRENCY_MISMATCH" | "INSTALLMENTS_DISABLED" | "INSTALLMENT_FEE_TREATMENT_REQUIRED">;
     };
     "contracts.get": {
         input: {
@@ -286,13 +279,13 @@ export type ContractsContractMap = {
                 unitGrossCents: number;
                 taxRateBps: number;
                 priceBasis: ("net") | ("gross");
-                currency: string;
+                currency: ("EUR") | ("USD");
             }>;
             amountNetCents: number;
             amountGrossCents: number;
             totalNetCents: number;
             totalGrossCents: number;
-            currency: string;
+            currency: ("EUR") | ("USD");
             dueDateDays: number;
             signedAt: (string) | (null);
             sentAt: (string) | (null);
@@ -311,15 +304,7 @@ export type ContractsContractMap = {
             clientName: (string) | (null);
             sentToEmail: (string) | (null);
             sentToPhone: (string) | (null);
-            paymentConfig: ({
-                allowedMethods: ({
-                    card: (boolean) | (null);
-                    klarna: (boolean) | (null);
-                    paypal: (boolean) | (null);
-                    wallet: (boolean) | (null);
-                }) | (null);
-                installments: (ContractsCancelOutputInstallments) | (null);
-            }) | (null);
+            paymentConfig: (ContractsCancelOutputPaymentConfig) | (null);
             customSigningCheckboxes: Array<{
                 id: string;
                 text: {
@@ -347,7 +332,7 @@ export type ContractsContractMap = {
                 id: string;
                 name: string;
                 priceCents: number;
-                currency: string;
+                currency: ("EUR") | ("USD");
             }) | (null);
             invoiceAvailable: boolean;
             invoiceDueAt: (string) | (null);
@@ -361,19 +346,19 @@ export type ContractsContractMap = {
                 remainingNetCents: number;
                 remainingGrossCents: number;
                 settled: boolean;
-                currency: string;
+                currency: ("EUR") | ("USD");
             };
             refundablePayments: Array<{
                 id: string;
                 provider: ("stripe") | ("paypal");
                 amountCents: number;
-                currency: string;
+                currency: ("EUR") | ("USD");
             }>;
             voidablePayments: Array<{
                 id: string;
                 provider: ("external") | ("bank_transfer");
                 amountCents: number;
-                currency: string;
+                currency: ("EUR") | ("USD");
                 receivedAt: string;
             }>;
             payments: Array<ContractsGetOutputPayments>;
@@ -382,7 +367,7 @@ export type ContractsContractMap = {
             dealId: (string) | (null);
             capabilities: ContractsGetOutputCapabilities;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "contracts.items.create": {
         input: {
@@ -402,7 +387,7 @@ export type ContractsContractMap = {
             confirm?: true | undefined;
         };
         output: ContractsCancelOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_STATE") | ("CONFLICT") | ("CONTRACT_NOT_DRAFT") | ("PRODUCT_NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "IDEMPOTENCY_KEY_REQUIRED" | "INVALID_STATE" | "CONFLICT" | "CONTRACT_NOT_DRAFT" | "PRODUCT_NOT_FOUND">;
     };
     "contracts.items.delete": {
         input: {
@@ -412,7 +397,7 @@ export type ContractsContractMap = {
             confirm?: true | undefined;
         };
         output: Record<string, never>;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_STATE") | ("CONFLICT") | ("CONTRACT_NOT_DRAFT") | ("CONTRACT_ITEM_NOT_FOUND") | ("CONTRACT_ITEMS_EMPTY")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "IDEMPOTENCY_KEY_REQUIRED" | "INVALID_STATE" | "CONFLICT" | "CONTRACT_NOT_DRAFT" | "CONTRACT_ITEM_NOT_FOUND" | "CONTRACT_ITEMS_EMPTY">;
     };
     "contracts.items.update": {
         input: {
@@ -429,11 +414,11 @@ export type ContractsContractMap = {
             confirm?: true | undefined;
         };
         output: ContractsCancelOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_STATE") | ("CONFLICT") | ("CONTRACT_NOT_DRAFT") | ("CONTRACT_ITEM_NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "IDEMPOTENCY_KEY_REQUIRED" | "INVALID_STATE" | "CONFLICT" | "CONTRACT_NOT_DRAFT" | "CONTRACT_ITEM_NOT_FOUND">;
     };
     "contracts.list": {
         input: {
-            clientId?: ApiClientId | undefined;
+            clientId?: string | undefined;
             dealId?: string | undefined;
             query?: string | undefined;
             filters?: Array<ContractsCsvExportGetInputFilters> | undefined;
@@ -442,7 +427,7 @@ export type ContractsContractMap = {
             cursor?: string | undefined;
             includeTotals?: boolean | undefined;
             includeBody?: boolean | undefined;
-            include?: Array<("capabilities") | ("custom_signing_checkboxes") | ("line_items") | ("payment_config") | ("refundable_payments") | ("voidable_payments")> | undefined;
+            include?: Array<("audit_file_id") | ("auditFileId") | ("audit_storage_id") | ("auditStorageId") | ("cancellation_reason_text") | ("cancellationReasonText") | ("capabilities") | ("custom_signing_checkboxes") | ("customSigningCheckboxes") | ("document_file_id") | ("documentFileId") | ("document_rendered_at") | ("documentRenderedAt") | ("document_sha256") | ("documentSha256") | ("document_storage_id") | ("documentStorageId") | ("external_debt_collection") | ("externalDebtCollection") | ("line_items") | ("lineItems") | ("payment_balance") | ("paymentBalance") | ("payment_config") | ("paymentConfig") | ("product") | ("refundable_payments") | ("refundablePayments") | ("voidable_payments") | ("voidablePayments")> | undefined;
             limit?: number | undefined;
             status?: ("draft") | ("sent") | ("delivered") | ("delivery_delayed") | ("complained") | ("bounced") | ("opened") | ("clicked") | ("viewed") | ("signed") | ("withdrawn") | ("declined") | ("paid") | ("email_delivery_failed") | ("sms_delivery_failed") | ("cancelled") | ("warning_sent") | ("debt_collection_in_progress") | ("debt_collection_completed") | ("external_payment") | ("expired") | undefined;
         };
@@ -466,13 +451,13 @@ export type ContractsContractMap = {
                     unitGrossCents: number;
                     taxRateBps: number;
                     priceBasis: ("net") | ("gross");
-                    currency: string;
+                    currency: ("EUR") | ("USD");
                 }>;
                 amountNetCents: number;
                 amountGrossCents: number;
                 totalNetCents: number;
                 totalGrossCents: number;
-                currency: string;
+                currency: ("EUR") | ("USD");
                 dueDateDays: number;
                 signedAt: (string) | (null);
                 sentAt: (string) | (null);
@@ -491,15 +476,7 @@ export type ContractsContractMap = {
                 clientName: (string) | (null);
                 sentToEmail: (string) | (null);
                 sentToPhone: (string) | (null);
-                paymentConfig: ({
-                    allowedMethods: ({
-                        card: (boolean) | (null);
-                        klarna: (boolean) | (null);
-                        paypal: (boolean) | (null);
-                        wallet: (boolean) | (null);
-                    }) | (null);
-                    installments: (ContractsCancelOutputInstallments) | (null);
-                }) | (null);
+                paymentConfig: (ContractsCancelOutputPaymentConfig) | (null);
                 customSigningCheckboxes: Array<{
                     id: string;
                     text: {
@@ -528,24 +505,24 @@ export type ContractsContractMap = {
                     id: string;
                     name: string;
                     priceCents: number;
-                    currency: string;
+                    currency: ("EUR") | ("USD");
                 }) | (null);
                 invoiceAvailable: boolean;
                 refundablePayments: Array<{
                     id: string;
                     provider: ("stripe") | ("paypal");
                     amountCents: number;
-                    currency: string;
+                    currency: ("EUR") | ("USD");
                 }>;
                 voidablePayments: Array<{
                     id: string;
                     provider: ("external") | ("bank_transfer");
                     amountCents: number;
-                    currency: string;
+                    currency: ("EUR") | ("USD");
                     receivedAt: string;
                 }>;
                 paymentState: ("unpaid") | ("partially_paid") | ("paid");
-                paymentBalance: {
+                paymentBalance: ({
                     totalNetCents: number;
                     totalGrossCents: number;
                     paidNetCents: number;
@@ -553,31 +530,23 @@ export type ContractsContractMap = {
                     remainingNetCents: number;
                     remainingGrossCents: number;
                     settled: boolean;
-                    currency: string;
-                };
+                    currency: ("EUR") | ("USD");
+                }) | (null);
                 capabilities: ContractsGetOutputCapabilities;
             }>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
     };
     "contracts.paymentConfig.update": {
         input: {
             contractId: string;
-            paymentConfig: {
-                allowedMethods?: {
-                    card?: boolean | undefined;
-                    klarna?: boolean | undefined;
-                    paypal?: boolean | undefined;
-                    wallet?: boolean | undefined;
-                } | undefined;
-                installments?: ContractsFromDraftCreateInputInstallments | undefined;
-            };
+            paymentConfig: ContractsFromDraftCreateInputPaymentConfig;
         } & {
             confirm?: true | undefined;
         };
         output: ContractsFromDraftCreateOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INSTALLMENTS_DISABLED") | ("INSTALLMENT_FEE_TREATMENT_REQUIRED")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "INSTALLMENTS_DISABLED" | "INSTALLMENT_FEE_TREATMENT_REQUIRED">;
     };
     "contracts.paymentLinkSends.create": {
         input: {
@@ -610,13 +579,13 @@ export type ContractsContractMap = {
                 unitGrossCents: number;
                 taxRateBps: number;
                 priceBasis: ("net") | ("gross");
-                currency: string;
+                currency: ("EUR") | ("USD");
             }>;
             amountNetCents: number;
             amountGrossCents: number;
             totalNetCents: number;
             totalGrossCents: number;
-            currency: string;
+            currency: ("EUR") | ("USD");
             dueDateDays: number;
             signedAt: (string) | (null);
             sentAt: (string) | (null);
@@ -635,15 +604,7 @@ export type ContractsContractMap = {
             clientName: (string) | (null);
             sentToEmail: (string) | (null);
             sentToPhone: (string) | (null);
-            paymentConfig: ({
-                allowedMethods: ({
-                    card: (boolean) | (null);
-                    klarna: (boolean) | (null);
-                    paypal: (boolean) | (null);
-                    wallet: (boolean) | (null);
-                }) | (null);
-                installments: (ContractsCancelOutputInstallments) | (null);
-            }) | (null);
+            paymentConfig: (ContractsCancelOutputPaymentConfig) | (null);
             customSigningCheckboxes: Array<{
                 id: string;
                 text: {
@@ -667,7 +628,7 @@ export type ContractsContractMap = {
             updatedAt: string;
             recipientEmail: string;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_STATE") | ("CONFLICT") | ("RECIPIENT_NOT_ON_CLIENT") | ("RECIPIENT_WRONG_KIND") | ("CLIENT_NO_EMAIL") | ("PROVIDER_ERROR") | ("PROVIDER_UNAVAILABLE") | ("PROVIDER_AUTH_ERROR") | ("OUTBOUND_GOVERNOR_BLOCKED") | ("SANDBOX_REQUIRES_ACCOUNT")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "IDEMPOTENCY_KEY_REQUIRED" | "INVALID_STATE" | "CONFLICT" | "RECIPIENT_NOT_ON_CLIENT" | "RECIPIENT_WRONG_KIND" | "CLIENT_NO_EMAIL" | "PROVIDER_ERROR" | "PROVIDER_UNAVAILABLE" | "PROVIDER_AUTH_ERROR" | "OUTBOUND_GOVERNOR_BLOCKED" | "SANDBOX_REQUIRES_ACCOUNT">;
     };
     "contracts.paymentReminders.get": {
         input: {
@@ -679,7 +640,7 @@ export type ContractsContractMap = {
             history: Array<ContractsPaymentRemindersGetOutputHistory>;
             historyTruncated: boolean;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_STATE")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE">;
     };
     "contracts.paymentWarningSends.create": {
         input: {
@@ -712,13 +673,13 @@ export type ContractsContractMap = {
                 unitGrossCents: number;
                 taxRateBps: number;
                 priceBasis: ("net") | ("gross");
-                currency: string;
+                currency: ("EUR") | ("USD");
             }>;
             amountNetCents: number;
             amountGrossCents: number;
             totalNetCents: number;
             totalGrossCents: number;
-            currency: string;
+            currency: ("EUR") | ("USD");
             dueDateDays: number;
             signedAt: (string) | (null);
             sentAt: (string) | (null);
@@ -737,15 +698,7 @@ export type ContractsContractMap = {
             clientName: (string) | (null);
             sentToEmail: (string) | (null);
             sentToPhone: (string) | (null);
-            paymentConfig: ({
-                allowedMethods: ({
-                    card: (boolean) | (null);
-                    klarna: (boolean) | (null);
-                    paypal: (boolean) | (null);
-                    wallet: (boolean) | (null);
-                }) | (null);
-                installments: (ContractsCancelOutputInstallments) | (null);
-            }) | (null);
+            paymentConfig: (ContractsCancelOutputPaymentConfig) | (null);
             customSigningCheckboxes: Array<{
                 id: string;
                 text: {
@@ -770,7 +723,7 @@ export type ContractsContractMap = {
             checkoutUrl: string;
             recipientEmail: string;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_STATE") | ("CONFLICT") | ("RECIPIENT_NOT_ON_CLIENT") | ("RECIPIENT_WRONG_KIND") | ("CLIENT_NO_EMAIL") | ("CLIENT_EMAIL_REQUIRED") | ("PROVIDER_ERROR") | ("PROVIDER_UNAVAILABLE") | ("PROVIDER_AUTH_ERROR") | ("OUTBOUND_GOVERNOR_BLOCKED") | ("SANDBOX_REQUIRES_ACCOUNT")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "IDEMPOTENCY_KEY_REQUIRED" | "INVALID_STATE" | "CONFLICT" | "RECIPIENT_NOT_ON_CLIENT" | "RECIPIENT_WRONG_KIND" | "CLIENT_NO_EMAIL" | "CLIENT_EMAIL_REQUIRED" | "PROVIDER_ERROR" | "PROVIDER_UNAVAILABLE" | "PROVIDER_AUTH_ERROR" | "OUTBOUND_GOVERNOR_BLOCKED" | "SANDBOX_REQUIRES_ACCOUNT">;
     };
     "contracts.send": {
         input: {
@@ -783,7 +736,7 @@ export type ContractsContractMap = {
             confirm?: true | undefined;
         };
         output: ContractsCancelOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_STATE") | ("CONFLICT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("CONFIGURATION_ERROR") | ("RECIPIENT_NOT_ON_CLIENT") | ("RECIPIENT_WRONG_KIND") | ("CLIENT_NO_EMAIL") | ("PROVIDER_ERROR") | ("OUTBOUND_GOVERNOR_BLOCKED") | ("AUTOMATION_TRIGGER_DISPATCHER_UNAVAILABLE") | ("PDF_SEAL_FAILED") | ("SANDBOX_REQUIRES_ACCOUNT")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "IDEMPOTENCY_KEY_REQUIRED" | "INVALID_STATE" | "CONFLICT" | "CONFIGURATION_ERROR" | "RECIPIENT_NOT_ON_CLIENT" | "RECIPIENT_WRONG_KIND" | "CLIENT_NO_EMAIL" | "PROVIDER_ERROR" | "OUTBOUND_GOVERNOR_BLOCKED" | "AUTOMATION_TRIGGER_DISPATCHER_UNAVAILABLE" | "PDF_SEAL_FAILED" | "SANDBOX_REQUIRES_ACCOUNT">;
     };
     "contracts.sign": {
         input: {
@@ -793,7 +746,7 @@ export type ContractsContractMap = {
             confirm?: true | undefined;
         };
         output: ContractsCancelOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_STATE") | ("CONFLICT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("CONFIGURATION_ERROR") | ("RECIPIENT_NOT_ON_CLIENT") | ("RECIPIENT_WRONG_KIND") | ("CLIENT_NO_EMAIL") | ("PROVIDER_ERROR") | ("OUTBOUND_GOVERNOR_BLOCKED") | ("AUTOMATION_TRIGGER_DISPATCHER_UNAVAILABLE") | ("PDF_SEAL_FAILED") | ("SANDBOX_REQUIRES_ACCOUNT")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "IDEMPOTENCY_KEY_REQUIRED" | "INVALID_STATE" | "CONFLICT" | "CONFIGURATION_ERROR" | "RECIPIENT_NOT_ON_CLIENT" | "RECIPIENT_WRONG_KIND" | "CLIENT_NO_EMAIL" | "PROVIDER_ERROR" | "OUTBOUND_GOVERNOR_BLOCKED" | "AUTOMATION_TRIGGER_DISPATCHER_UNAVAILABLE" | "PDF_SEAL_FAILED" | "SANDBOX_REQUIRES_ACCOUNT">;
     };
     "contracts.sms.create": {
         input: {
@@ -827,13 +780,13 @@ export type ContractsContractMap = {
                 unitGrossCents: number;
                 taxRateBps: number;
                 priceBasis: ("net") | ("gross");
-                currency: string;
+                currency: ("EUR") | ("USD");
             }>;
             amountNetCents: number;
             amountGrossCents: number;
             totalNetCents: number;
             totalGrossCents: number;
-            currency: string;
+            currency: ("EUR") | ("USD");
             dueDateDays: number;
             signedAt: (string) | (null);
             sentAt: (string) | (null);
@@ -852,15 +805,7 @@ export type ContractsContractMap = {
             clientName: (string) | (null);
             sentToEmail: (string) | (null);
             sentToPhone: (string) | (null);
-            paymentConfig: ({
-                allowedMethods: ({
-                    card: (boolean) | (null);
-                    klarna: (boolean) | (null);
-                    paypal: (boolean) | (null);
-                    wallet: (boolean) | (null);
-                }) | (null);
-                installments: (ContractsCancelOutputInstallments) | (null);
-            }) | (null);
+            paymentConfig: (ContractsCancelOutputPaymentConfig) | (null);
             customSigningCheckboxes: Array<{
                 id: string;
                 text: {
@@ -885,11 +830,11 @@ export type ContractsContractMap = {
             recipientPhoneNumber: string;
             messageId: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_STATE") | ("CONFLICT") | ("RECIPIENT_NOT_ON_CLIENT") | ("RECIPIENT_WRONG_KIND") | ("PROVIDER_ERROR") | ("PROVIDER_UNAVAILABLE") | ("PROVIDER_AUTH_ERROR") | ("OUTBOUND_GOVERNOR_BLOCKED") | ("SANDBOX_REQUIRES_ACCOUNT")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "IDEMPOTENCY_KEY_REQUIRED" | "INVALID_STATE" | "CONFLICT" | "RECIPIENT_NOT_ON_CLIENT" | "RECIPIENT_WRONG_KIND" | "PROVIDER_ERROR" | "PROVIDER_UNAVAILABLE" | "PROVIDER_AUTH_ERROR" | "OUTBOUND_GOVERNOR_BLOCKED" | "SANDBOX_REQUIRES_ACCOUNT">;
     };
     "contracts.summary.get": {
         input: {
-            clientId?: ApiClientId | undefined;
+            clientId?: string | undefined;
             dealId?: string | undefined;
             status?: ("draft") | ("sent") | ("delivered") | ("delivery_delayed") | ("complained") | ("bounced") | ("opened") | ("clicked") | ("viewed") | ("signed") | ("withdrawn") | ("declined") | ("paid") | ("email_delivery_failed") | ("sms_delivery_failed") | ("cancelled") | ("warning_sent") | ("debt_collection_in_progress") | ("debt_collection_completed") | ("external_payment") | ("expired") | undefined;
             query?: string | undefined;
@@ -901,16 +846,17 @@ export type ContractsContractMap = {
                 attention: ("awaiting_signature") | ("delivery_failed") | ("partially_paid") | ("overdue_unpaid") | ("expiring_soon") | ("warning_eligible") | ("debt_collection_eligible");
                 count: number;
                 totalsByCurrency: Array<{
-                    currency: string;
+                    currency: ("EUR") | ("USD");
                     totalGrossCents: number;
                     totalRemainingGrossCents: number;
                 }>;
             }>;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "contracts.templates.list": {
         input: {
+            include?: Array<("body") | ("variables") | ("customSigningCheckboxes")> | undefined;
             status?: ("draft") | ("active") | ("archived") | undefined;
             includeArchived?: boolean | undefined;
             query?: string | undefined;
@@ -921,7 +867,7 @@ export type ContractsContractMap = {
             items: Array<ContractsTemplatesListOutputItems>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
     };
     "contracts.templates.update": {
         input: {
@@ -942,7 +888,7 @@ export type ContractsContractMap = {
             confirm?: true | undefined;
         };
         output: ContractsTemplatesListOutputItems;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_STATE") | ("CONFLICT")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "IDEMPOTENCY_KEY_REQUIRED" | "INVALID_STATE" | "CONFLICT">;
     };
     "contracts.update": {
         input: {
@@ -952,7 +898,7 @@ export type ContractsContractMap = {
             items?: Array<Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>> | undefined;
             totalNetCents?: number | undefined;
             totalGrossCents?: number | undefined;
-            currency?: string | undefined;
+            currency?: ("EUR") | ("USD") | undefined;
             expiresAt?: (string) | (null) | undefined;
             customSigningCheckboxes?: Array<{
                 id: string;
@@ -966,7 +912,7 @@ export type ContractsContractMap = {
             signatureMode?: (("consent") | ("typed") | ("drawn")) | (null) | undefined;
         };
         output: ContractsCancelOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_STATE") | ("CONFLICT") | ("CONTRACT_TOTALS_DERIVED") | ("CONTRACT_TOTALS_MISMATCH")>;
+        error: ApiOperationError<StandardApiErrorCode | "IDEMPOTENCY_KEY_REQUIRED" | "INVALID_STATE" | "CONFLICT" | "CONTRACT_TOTALS_DERIVED" | "CONTRACT_TOTALS_MISMATCH">;
     };
     "contracts.withdraw": {
         input: {
@@ -976,7 +922,7 @@ export type ContractsContractMap = {
             confirm?: true | undefined;
         };
         output: ContractsCancelOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_STATE") | ("CONFLICT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("CONFIGURATION_ERROR") | ("RECIPIENT_NOT_ON_CLIENT") | ("RECIPIENT_WRONG_KIND") | ("CLIENT_NO_EMAIL") | ("PROVIDER_ERROR") | ("OUTBOUND_GOVERNOR_BLOCKED") | ("AUTOMATION_TRIGGER_DISPATCHER_UNAVAILABLE") | ("PDF_SEAL_FAILED") | ("SANDBOX_REQUIRES_ACCOUNT")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "IDEMPOTENCY_KEY_REQUIRED" | "INVALID_STATE" | "CONFLICT" | "CONFIGURATION_ERROR" | "RECIPIENT_NOT_ON_CLIENT" | "RECIPIENT_WRONG_KIND" | "CLIENT_NO_EMAIL" | "PROVIDER_ERROR" | "OUTBOUND_GOVERNOR_BLOCKED" | "AUTOMATION_TRIGGER_DISPATCHER_UNAVAILABLE" | "PDF_SEAL_FAILED" | "SANDBOX_REQUIRES_ACCOUNT">;
     };
 };
 export type ContractsOperationId = keyof ContractsContractMap;
@@ -988,8 +934,9 @@ export interface ContractsModuleClient {
      * List contracts audit logs.
      *
      * Returns the chronological audit log entries recorded for contractId, each with event type,
-     * actor, timestamp, and structured details such as the previous and next status or the delivery
-     * channel. Use it to explain how a contract reached its current state. Read-only.
+     * actor, timestamp, and optional structured details such as the previous and next status or the
+     * delivery channel. Use it to explain how a contract reached its current state. Read-only. Use
+     * include for details or payload.
      *
      * Operation `contracts.auditLogs.list` (query, beta, contract v2).
      * Cursor-paginated: `iterate("contracts.auditLogs.list", input)` walks every page.
@@ -1027,9 +974,6 @@ export interface ContractsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: The resource changed concurrently, or linked client and contract records are
      *   inconsistent. Recovery: `contracts.get`.
      * - `CONFIGURATION_ERROR`: A required document or delivery adapter is not configured.
@@ -1065,12 +1009,13 @@ export interface ContractsModuleClient {
      * Create contract.
      *
      * Creates a contract in draft status for clientId with the given title and ISO currency code.
-     * Either pass lineItems, each priced from a productId in that currency, and the totals are derived
-     * from them; or pass totalNetCents and totalGrossCents (integer cents) directly. Given totals must
-     * match the derived ones. Optionally attach a templateId or productId, a body, a deliveryMethod,
-     * an expiry, and payment due days. Nothing is sent to the client; use contracts.send to send it.
-     * Confirmation is governed by policy; the draft commits no money until it is sent and signed, and
-     * it can be deleted with contracts.delete.
+     * Either pass lineItems, each priced from a productId in that currency (a product or line in
+     * another currency is refused), and the totals are derived from them; or pass totalNetCents and
+     * totalGrossCents (integer cents) directly. Given totals must match the derived ones. Optionally
+     * attach a templateId or productId, a body, a deliveryMethod, an expiry, and payment due days.
+     * Nothing is sent to the client; use contracts.send to send it. Confirmation is governed by
+     * policy; the draft commits no money until it is sent and signed, and it can be deleted with
+     * contracts.delete.
      *
      * Operation `contracts.create` (mutation, stable, contract v1).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
@@ -1082,9 +1027,6 @@ export interface ContractsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: The resource changed concurrently, or linked client and contract records are
      *   inconsistent. Recovery: `contracts.get`.
      * - `DEAL_NOT_FOUND`: The explicit dealId does not name a deal of this account. Recovery:
@@ -1138,7 +1080,7 @@ export interface ContractsModuleClient {
      * with EXPORT_TOO_LARGE; narrow the filter (for example a createdAt or signedAt date range) and
      * export in parts. Read-only.
      *
-     * Operation `contracts.csvExport.get` (query, beta, contract v4).
+     * Operation `contracts.csvExport.get` (query, beta, contract v5).
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
      * - `EXPORT_TOO_LARGE`: The filter matches more than 20000 contracts. Recovery:
@@ -1150,7 +1092,6 @@ export interface ContractsModuleClient {
      *   status: "signed",
      *   filters: [
      *     {
-     *       type: "date",
      *       field: "signedAt",
      *       operator: "after",
      *       value: "2026-01-01"
@@ -1177,8 +1118,6 @@ export interface ContractsModuleClient {
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `DEAL_NOT_FOUND`: The deal does not exist in this account. Recovery: `deals.list`.
      * - `DEAL_ARCHIVED`: An archived deal must be restored before records are linked to it. Recovery:
      *   `deals.unarchive`.
@@ -1225,9 +1164,6 @@ export interface ContractsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: The resource changed concurrently, or linked client and contract records are
      *   inconsistent. Recovery: `contracts.get`.
      * - `CONFIGURATION_ERROR`: A required document or delivery adapter is not configured.
@@ -1276,9 +1212,6 @@ export interface ContractsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: The resource changed concurrently, or linked client and contract records are
      *   inconsistent. Recovery: `contracts.get`.
      * - `AUTOMATION_TRIGGER_DISPATCHER_UNAVAILABLE`: The resource change is saved, but its automation
@@ -1307,7 +1240,7 @@ export interface ContractsModuleClient {
      * INVALID_STATE (recovery contracts.send). Requires a connected email provider and confirmation;
      * the email cannot be recalled. Returns the contract.
      *
-     * Operation `contracts.emailResends.create` (mutation, beta, contract v2).
+     * Operation `contracts.emailResends.create` (mutation, beta, contract v3).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -1317,9 +1250,6 @@ export interface ContractsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: The resource changed concurrently, or linked client and contract records are
      *   inconsistent. Recovery: `contracts.get`.
      * - `RECIPIENT_NOT_ON_CLIENT`: The selected delivery address is not a saved contact point of this
@@ -1353,7 +1283,7 @@ export interface ContractsModuleClient {
      *
      * Records the authenticated company signer countersignature and finalizes the signed contract.
      *
-     * Operation `contracts.envelopes.completeCompany` (mutation, beta, contract v3).
+     * Operation `contracts.envelopes.completeCompany` (mutation, beta, contract v4).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -1363,9 +1293,6 @@ export interface ContractsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: The resource changed concurrently, or linked client and contract records are
      *   inconsistent. Recovery: `contracts.get`.
      * - `PROVIDER_ERROR`: The configured delivery provider rejected the request. Recovery:
@@ -1402,9 +1329,6 @@ export interface ContractsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: The resource changed concurrently, or linked client and contract records are
      *   inconsistent. Recovery: `contracts.get`.
      *
@@ -1456,9 +1380,6 @@ export interface ContractsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: The resource changed concurrently, or linked client and contract records are
      *   inconsistent. Recovery: `contracts.get`.
      * - `CONFIGURATION_ERROR`: A required document or delivery adapter is not configured.
@@ -1524,7 +1445,7 @@ export interface ContractsModuleClient {
      * sentToPhone. Requires an idempotency key and confirmation; the delivery to the client cannot be
      * recalled, though the contract can later be cancelled with contracts.cancel.
      *
-     * Operation `contracts.fromDraft.create` (mutation, beta, contract v1).
+     * Operation `contracts.fromDraft.create` (mutation, beta, contract v3).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -1534,9 +1455,6 @@ export interface ContractsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: The resource changed concurrently, or linked client and contract records are
      *   inconsistent. Recovery: `contracts.get`.
      * - `RECIPIENT_NOT_ON_CLIENT`: The selected delivery address is not a saved contact point of this
@@ -1640,7 +1558,7 @@ export interface ContractsModuleClient {
      * Quantity defaults to one. Totals are recalculated from all lines. Only drafts change; a sent,
      * signed, or paid contract returns CONTRACT_NOT_DRAFT. Returns the contract with its lineItems.
      *
-     * Operation `contracts.items.create` (mutation, beta, contract v2).
+     * Operation `contracts.items.create` (mutation, beta, contract v4).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -1650,9 +1568,6 @@ export interface ContractsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: The resource changed concurrently, or linked client and contract records are
      *   inconsistent. Recovery: `contracts.get`.
      * - `CONTRACT_NOT_DRAFT`: The contract is no longer a draft and its fields or lines cannot be
@@ -1693,9 +1608,6 @@ export interface ContractsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: The resource changed concurrently, or linked client and contract records are
      *   inconsistent. Recovery: `contracts.get`.
      * - `CONTRACT_NOT_DRAFT`: The contract is no longer a draft and its fields or lines cannot be
@@ -1724,7 +1636,7 @@ export interface ContractsModuleClient {
      * with the line VAT rate; a changed VAT rate alone keeps the unit net and re-derives the gross.
      * Totals are recalculated from all lines. Only drafts change.
      *
-     * Operation `contracts.items.update` (mutation, beta, contract v2).
+     * Operation `contracts.items.update` (mutation, beta, contract v3).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -1734,9 +1646,6 @@ export interface ContractsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: The resource changed concurrently, or linked client and contract records are
      *   inconsistent. Recovery: `contracts.get`.
      * - `CONTRACT_NOT_DRAFT`: The contract is no longer a draft and its fields or lines cannot be
@@ -1763,7 +1672,9 @@ export interface ContractsModuleClient {
      * totals, lifecycle status, and dates. Narrow by clientId, dealId, status, a free-text query,
      * typed filters (text, money, date, status), an attention queue such as overdue_unpaid or
      * awaiting_signature, and orderBy; includeTotals adds aggregate sums and includeBody adds the
-     * contract body. Read-only.
+     * contract body. Read-only. Use include for lineItems, capabilities, paymentBalance,
+     * externalDebtCollection, product, cancellationReasonText, or the document and audit file
+     * references; each is null (or empty) by default. Read one with contracts.get.
      *
      * Operation `contracts.list` (query, stable, contract v2).
      * Cursor-paginated: `iterate("contracts.list", input)` walks every page.
@@ -1777,7 +1688,12 @@ export interface ContractsModuleClient {
      * await moreflow.contracts.list({
      *   attention: "overdue_unpaid",
      *   orderBy: "createdAt desc",
-     *   limit: 25
+     *   limit: 25,
+     *   include: [
+     *     "paymentBalance",
+     *     "lineItems",
+     *     "capabilities"
+     *   ]
      * });
      * ```
      *
@@ -1792,7 +1708,7 @@ export interface ContractsModuleClient {
      * strategies, optional upfront payment, and interest. The change applies to future checkouts of
      * this contract only and can be changed again at any time. Returns the updated contract.
      *
-     * Operation `contracts.paymentConfig.update` (mutation, beta, contract v2).
+     * Operation `contracts.paymentConfig.update` (mutation, beta, contract v4).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -1802,9 +1718,6 @@ export interface ContractsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `INSTALLMENTS_DISABLED`: Installments are not enabled or entitled for this account. Recovery:
      *   `operations.discovery.get`.
      * - `INSTALLMENT_FEE_TREATMENT_REQUIRED`: Fee-bearing installment interest requires an explicit fee
@@ -1862,7 +1775,7 @@ export interface ContractsModuleClient {
      * the sent email cannot be recalled. Returns the contract and the server-resolved recipientEmail
      * used for delivery.
      *
-     * Operation `contracts.paymentLinkSends.create` (mutation, beta, contract v2).
+     * Operation `contracts.paymentLinkSends.create` (mutation, beta, contract v3).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -1872,9 +1785,6 @@ export interface ContractsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: The resource changed concurrently, or linked client and contract records are
      *   inconsistent. Recovery: `contracts.get`.
      * - `RECIPIENT_NOT_ON_CLIENT`: The selected delivery address is not a saved contact point of this
@@ -1934,7 +1844,7 @@ export interface ContractsModuleClient {
      * primary. Requires a connected email provider and confirmation; the email cannot be recalled.
      * Returns the contract, checkoutUrl, and server-resolved recipientEmail.
      *
-     * Operation `contracts.paymentWarningSends.create` (mutation, beta, contract v2).
+     * Operation `contracts.paymentWarningSends.create` (mutation, beta, contract v3).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -1944,9 +1854,6 @@ export interface ContractsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: The resource changed concurrently, or linked client and contract records are
      *   inconsistent. Recovery: `contracts.get`.
      * - `RECIPIENT_NOT_ON_CLIENT`: The selected delivery address is not a saved contact point of this
@@ -1998,9 +1905,6 @@ export interface ContractsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: The resource changed concurrently, or linked client and contract records are
      *   inconsistent. Recovery: `contracts.get`.
      * - `CONFIGURATION_ERROR`: A required document or delivery adapter is not configured.
@@ -2047,9 +1951,6 @@ export interface ContractsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: The resource changed concurrently, or linked client and contract records are
      *   inconsistent. Recovery: `contracts.get`.
      * - `CONFIGURATION_ERROR`: A required document or delivery adapter is not configured.
@@ -2093,7 +1994,7 @@ export interface ContractsModuleClient {
      * record. Requires confirmation. Reuse attemptId for retries; use a new attemptId for a deliberate
      * resend.
      *
-     * Operation `contracts.sms.create` (mutation, beta, contract v2).
+     * Operation `contracts.sms.create` (mutation, beta, contract v3).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -2103,9 +2004,6 @@ export interface ContractsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: The resource changed concurrently, or linked client and contract records are
      *   inconsistent. Recovery: `contracts.get`.
      * - `RECIPIENT_NOT_ON_CLIENT`: The selected delivery address is not a saved contact point of this
@@ -2159,7 +2057,6 @@ export interface ContractsModuleClient {
      *   query: "retainer",
      *   filters: [
      *     {
-     *       type: "money",
      *       field: "totalGrossCents",
      *       operator: "greater_than",
      *       value: 100000
@@ -2174,9 +2071,10 @@ export interface ContractsModuleClient {
     /**
      * List contracts templates.
      *
-     * Returns a paginated list of contract templates with name, status (draft, active, archived),
-     * variables, and signing checkboxes. Active templates are returned by default; filter by status,
-     * set includeArchived, or query by name, and pass cursor to continue. Read-only.
+     * Returns a paginated list of contract templates with name, status (draft, active, archived), and
+     * opt-in body, variables, and signing checkboxes. Active templates are returned by default; filter
+     * by status, set includeArchived, or query by name, and pass cursor to continue. Read-only. Use
+     * include for body, variables or customSigningCheckboxes.
      *
      * Operation `contracts.templates.list` (query, stable, contract v1).
      * Cursor-paginated: `iterate("contracts.templates.list", input)` walks every page.
@@ -2214,9 +2112,6 @@ export interface ContractsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: The resource changed concurrently, or linked client and contract records are
      *   inconsistent. Recovery: `contracts.get`.
      *
@@ -2251,16 +2146,16 @@ export interface ContractsModuleClient {
      * single-line contract and are rejected for several lines, which change through
      * contracts.items.update, contracts.items.create, or contracts.items.delete. Only drafts can
      * change; a contract that was sent, signed, or paid returns INVALID_STATE naming the refused
-     * fields. At least one field is required, and the gross total must not be below the net total.
-     * Read the current draft with contracts.get first.
+     * fields. At least one field is required, and the gross total must not be below the net total. The
+     * currency cannot change, because amounts are never relabelled: any other currency returns
+     * VALIDATION_ERROR; create a new contract to use another one. Items must be priced in the contract
+     * currency. Read the current draft with contracts.get first.
      *
-     * Operation `contracts.update` (mutation, beta, contract v2).
+     * Operation `contracts.update` (mutation, beta, contract v4).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: The resource changed concurrently, or linked client and contract records are
      *   inconsistent. Recovery: `contracts.get`.
      * - `CONTRACT_TOTALS_DERIVED`: Contract totals are derived from its line items and cannot be edited
@@ -2306,9 +2201,6 @@ export interface ContractsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: The resource changed concurrently, or linked client and contract records are
      *   inconsistent. Recovery: `contracts.get`.
      * - `CONFIGURATION_ERROR`: A required document or delivery adapter is not configured.
@@ -2345,8 +2237,9 @@ export interface ContractsFlatMethods {
      * List contracts audit logs.
      *
      * Returns the chronological audit log entries recorded for contractId, each with event type,
-     * actor, timestamp, and structured details such as the previous and next status or the delivery
-     * channel. Use it to explain how a contract reached its current state. Read-only.
+     * actor, timestamp, and optional structured details such as the previous and next status or the
+     * delivery channel. Use it to explain how a contract reached its current state. Read-only. Use
+     * include for details or payload.
      *
      * Operation `contracts.auditLogs.list` (query, beta, contract v2).
      * Cursor-paginated: `iterate("contracts.auditLogs.list", input)` walks every page.
@@ -2384,9 +2277,6 @@ export interface ContractsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: The resource changed concurrently, or linked client and contract records are
      *   inconsistent. Recovery: `contracts.get`.
      * - `CONFIGURATION_ERROR`: A required document or delivery adapter is not configured.
@@ -2422,12 +2312,13 @@ export interface ContractsFlatMethods {
      * Create contract.
      *
      * Creates a contract in draft status for clientId with the given title and ISO currency code.
-     * Either pass lineItems, each priced from a productId in that currency, and the totals are derived
-     * from them; or pass totalNetCents and totalGrossCents (integer cents) directly. Given totals must
-     * match the derived ones. Optionally attach a templateId or productId, a body, a deliveryMethod,
-     * an expiry, and payment due days. Nothing is sent to the client; use contracts.send to send it.
-     * Confirmation is governed by policy; the draft commits no money until it is sent and signed, and
-     * it can be deleted with contracts.delete.
+     * Either pass lineItems, each priced from a productId in that currency (a product or line in
+     * another currency is refused), and the totals are derived from them; or pass totalNetCents and
+     * totalGrossCents (integer cents) directly. Given totals must match the derived ones. Optionally
+     * attach a templateId or productId, a body, a deliveryMethod, an expiry, and payment due days.
+     * Nothing is sent to the client; use contracts.send to send it. Confirmation is governed by
+     * policy; the draft commits no money until it is sent and signed, and it can be deleted with
+     * contracts.delete.
      *
      * Operation `contracts.create` (mutation, stable, contract v1).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
@@ -2439,9 +2330,6 @@ export interface ContractsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: The resource changed concurrently, or linked client and contract records are
      *   inconsistent. Recovery: `contracts.get`.
      * - `DEAL_NOT_FOUND`: The explicit dealId does not name a deal of this account. Recovery:
@@ -2495,7 +2383,7 @@ export interface ContractsFlatMethods {
      * with EXPORT_TOO_LARGE; narrow the filter (for example a createdAt or signedAt date range) and
      * export in parts. Read-only.
      *
-     * Operation `contracts.csvExport.get` (query, beta, contract v4).
+     * Operation `contracts.csvExport.get` (query, beta, contract v5).
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
      * - `EXPORT_TOO_LARGE`: The filter matches more than 20000 contracts. Recovery:
@@ -2507,7 +2395,6 @@ export interface ContractsFlatMethods {
      *   status: "signed",
      *   filters: [
      *     {
-     *       type: "date",
      *       field: "signedAt",
      *       operator: "after",
      *       value: "2026-01-01"
@@ -2534,8 +2421,6 @@ export interface ContractsFlatMethods {
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `DEAL_NOT_FOUND`: The deal does not exist in this account. Recovery: `deals.list`.
      * - `DEAL_ARCHIVED`: An archived deal must be restored before records are linked to it. Recovery:
      *   `deals.unarchive`.
@@ -2582,9 +2467,6 @@ export interface ContractsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: The resource changed concurrently, or linked client and contract records are
      *   inconsistent. Recovery: `contracts.get`.
      * - `CONFIGURATION_ERROR`: A required document or delivery adapter is not configured.
@@ -2633,9 +2515,6 @@ export interface ContractsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: The resource changed concurrently, or linked client and contract records are
      *   inconsistent. Recovery: `contracts.get`.
      * - `AUTOMATION_TRIGGER_DISPATCHER_UNAVAILABLE`: The resource change is saved, but its automation
@@ -2664,7 +2543,7 @@ export interface ContractsFlatMethods {
      * INVALID_STATE (recovery contracts.send). Requires a connected email provider and confirmation;
      * the email cannot be recalled. Returns the contract.
      *
-     * Operation `contracts.emailResends.create` (mutation, beta, contract v2).
+     * Operation `contracts.emailResends.create` (mutation, beta, contract v3).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -2674,9 +2553,6 @@ export interface ContractsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: The resource changed concurrently, or linked client and contract records are
      *   inconsistent. Recovery: `contracts.get`.
      * - `RECIPIENT_NOT_ON_CLIENT`: The selected delivery address is not a saved contact point of this
@@ -2710,7 +2586,7 @@ export interface ContractsFlatMethods {
      *
      * Records the authenticated company signer countersignature and finalizes the signed contract.
      *
-     * Operation `contracts.envelopes.completeCompany` (mutation, beta, contract v3).
+     * Operation `contracts.envelopes.completeCompany` (mutation, beta, contract v4).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -2720,9 +2596,6 @@ export interface ContractsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: The resource changed concurrently, or linked client and contract records are
      *   inconsistent. Recovery: `contracts.get`.
      * - `PROVIDER_ERROR`: The configured delivery provider rejected the request. Recovery:
@@ -2759,9 +2632,6 @@ export interface ContractsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: The resource changed concurrently, or linked client and contract records are
      *   inconsistent. Recovery: `contracts.get`.
      *
@@ -2813,9 +2683,6 @@ export interface ContractsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: The resource changed concurrently, or linked client and contract records are
      *   inconsistent. Recovery: `contracts.get`.
      * - `CONFIGURATION_ERROR`: A required document or delivery adapter is not configured.
@@ -2881,7 +2748,7 @@ export interface ContractsFlatMethods {
      * sentToPhone. Requires an idempotency key and confirmation; the delivery to the client cannot be
      * recalled, though the contract can later be cancelled with contracts.cancel.
      *
-     * Operation `contracts.fromDraft.create` (mutation, beta, contract v1).
+     * Operation `contracts.fromDraft.create` (mutation, beta, contract v3).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -2891,9 +2758,6 @@ export interface ContractsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: The resource changed concurrently, or linked client and contract records are
      *   inconsistent. Recovery: `contracts.get`.
      * - `RECIPIENT_NOT_ON_CLIENT`: The selected delivery address is not a saved contact point of this
@@ -2997,7 +2861,7 @@ export interface ContractsFlatMethods {
      * Quantity defaults to one. Totals are recalculated from all lines. Only drafts change; a sent,
      * signed, or paid contract returns CONTRACT_NOT_DRAFT. Returns the contract with its lineItems.
      *
-     * Operation `contracts.items.create` (mutation, beta, contract v2).
+     * Operation `contracts.items.create` (mutation, beta, contract v4).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -3007,9 +2871,6 @@ export interface ContractsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: The resource changed concurrently, or linked client and contract records are
      *   inconsistent. Recovery: `contracts.get`.
      * - `CONTRACT_NOT_DRAFT`: The contract is no longer a draft and its fields or lines cannot be
@@ -3050,9 +2911,6 @@ export interface ContractsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: The resource changed concurrently, or linked client and contract records are
      *   inconsistent. Recovery: `contracts.get`.
      * - `CONTRACT_NOT_DRAFT`: The contract is no longer a draft and its fields or lines cannot be
@@ -3081,7 +2939,7 @@ export interface ContractsFlatMethods {
      * with the line VAT rate; a changed VAT rate alone keeps the unit net and re-derives the gross.
      * Totals are recalculated from all lines. Only drafts change.
      *
-     * Operation `contracts.items.update` (mutation, beta, contract v2).
+     * Operation `contracts.items.update` (mutation, beta, contract v3).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -3091,9 +2949,6 @@ export interface ContractsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: The resource changed concurrently, or linked client and contract records are
      *   inconsistent. Recovery: `contracts.get`.
      * - `CONTRACT_NOT_DRAFT`: The contract is no longer a draft and its fields or lines cannot be
@@ -3120,7 +2975,9 @@ export interface ContractsFlatMethods {
      * totals, lifecycle status, and dates. Narrow by clientId, dealId, status, a free-text query,
      * typed filters (text, money, date, status), an attention queue such as overdue_unpaid or
      * awaiting_signature, and orderBy; includeTotals adds aggregate sums and includeBody adds the
-     * contract body. Read-only.
+     * contract body. Read-only. Use include for lineItems, capabilities, paymentBalance,
+     * externalDebtCollection, product, cancellationReasonText, or the document and audit file
+     * references; each is null (or empty) by default. Read one with contracts.get.
      *
      * Operation `contracts.list` (query, stable, contract v2).
      * Cursor-paginated: `iterate("contracts.list", input)` walks every page.
@@ -3134,7 +2991,12 @@ export interface ContractsFlatMethods {
      * await moreflow.contractsList({
      *   attention: "overdue_unpaid",
      *   orderBy: "createdAt desc",
-     *   limit: 25
+     *   limit: 25,
+     *   include: [
+     *     "paymentBalance",
+     *     "lineItems",
+     *     "capabilities"
+     *   ]
      * });
      * ```
      *
@@ -3149,7 +3011,7 @@ export interface ContractsFlatMethods {
      * strategies, optional upfront payment, and interest. The change applies to future checkouts of
      * this contract only and can be changed again at any time. Returns the updated contract.
      *
-     * Operation `contracts.paymentConfig.update` (mutation, beta, contract v2).
+     * Operation `contracts.paymentConfig.update` (mutation, beta, contract v4).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -3159,9 +3021,6 @@ export interface ContractsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `INSTALLMENTS_DISABLED`: Installments are not enabled or entitled for this account. Recovery:
      *   `operations.discovery.get`.
      * - `INSTALLMENT_FEE_TREATMENT_REQUIRED`: Fee-bearing installment interest requires an explicit fee
@@ -3219,7 +3078,7 @@ export interface ContractsFlatMethods {
      * the sent email cannot be recalled. Returns the contract and the server-resolved recipientEmail
      * used for delivery.
      *
-     * Operation `contracts.paymentLinkSends.create` (mutation, beta, contract v2).
+     * Operation `contracts.paymentLinkSends.create` (mutation, beta, contract v3).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -3229,9 +3088,6 @@ export interface ContractsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: The resource changed concurrently, or linked client and contract records are
      *   inconsistent. Recovery: `contracts.get`.
      * - `RECIPIENT_NOT_ON_CLIENT`: The selected delivery address is not a saved contact point of this
@@ -3291,7 +3147,7 @@ export interface ContractsFlatMethods {
      * primary. Requires a connected email provider and confirmation; the email cannot be recalled.
      * Returns the contract, checkoutUrl, and server-resolved recipientEmail.
      *
-     * Operation `contracts.paymentWarningSends.create` (mutation, beta, contract v2).
+     * Operation `contracts.paymentWarningSends.create` (mutation, beta, contract v3).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -3301,9 +3157,6 @@ export interface ContractsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: The resource changed concurrently, or linked client and contract records are
      *   inconsistent. Recovery: `contracts.get`.
      * - `RECIPIENT_NOT_ON_CLIENT`: The selected delivery address is not a saved contact point of this
@@ -3355,9 +3208,6 @@ export interface ContractsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: The resource changed concurrently, or linked client and contract records are
      *   inconsistent. Recovery: `contracts.get`.
      * - `CONFIGURATION_ERROR`: A required document or delivery adapter is not configured.
@@ -3404,9 +3254,6 @@ export interface ContractsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: The resource changed concurrently, or linked client and contract records are
      *   inconsistent. Recovery: `contracts.get`.
      * - `CONFIGURATION_ERROR`: A required document or delivery adapter is not configured.
@@ -3450,7 +3297,7 @@ export interface ContractsFlatMethods {
      * record. Requires confirmation. Reuse attemptId for retries; use a new attemptId for a deliberate
      * resend.
      *
-     * Operation `contracts.sms.create` (mutation, beta, contract v2).
+     * Operation `contracts.sms.create` (mutation, beta, contract v3).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -3460,9 +3307,6 @@ export interface ContractsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: The resource changed concurrently, or linked client and contract records are
      *   inconsistent. Recovery: `contracts.get`.
      * - `RECIPIENT_NOT_ON_CLIENT`: The selected delivery address is not a saved contact point of this
@@ -3516,7 +3360,6 @@ export interface ContractsFlatMethods {
      *   query: "retainer",
      *   filters: [
      *     {
-     *       type: "money",
      *       field: "totalGrossCents",
      *       operator: "greater_than",
      *       value: 100000
@@ -3531,9 +3374,10 @@ export interface ContractsFlatMethods {
     /**
      * List contracts templates.
      *
-     * Returns a paginated list of contract templates with name, status (draft, active, archived),
-     * variables, and signing checkboxes. Active templates are returned by default; filter by status,
-     * set includeArchived, or query by name, and pass cursor to continue. Read-only.
+     * Returns a paginated list of contract templates with name, status (draft, active, archived), and
+     * opt-in body, variables, and signing checkboxes. Active templates are returned by default; filter
+     * by status, set includeArchived, or query by name, and pass cursor to continue. Read-only. Use
+     * include for body, variables or customSigningCheckboxes.
      *
      * Operation `contracts.templates.list` (query, stable, contract v1).
      * Cursor-paginated: `iterate("contracts.templates.list", input)` walks every page.
@@ -3571,9 +3415,6 @@ export interface ContractsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: The resource changed concurrently, or linked client and contract records are
      *   inconsistent. Recovery: `contracts.get`.
      *
@@ -3608,16 +3449,16 @@ export interface ContractsFlatMethods {
      * single-line contract and are rejected for several lines, which change through
      * contracts.items.update, contracts.items.create, or contracts.items.delete. Only drafts can
      * change; a contract that was sent, signed, or paid returns INVALID_STATE naming the refused
-     * fields. At least one field is required, and the gross total must not be below the net total.
-     * Read the current draft with contracts.get first.
+     * fields. At least one field is required, and the gross total must not be below the net total. The
+     * currency cannot change, because amounts are never relabelled: any other currency returns
+     * VALIDATION_ERROR; create a new contract to use another one. Items must be priced in the contract
+     * currency. Read the current draft with contracts.get first.
      *
-     * Operation `contracts.update` (mutation, beta, contract v2).
+     * Operation `contracts.update` (mutation, beta, contract v4).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: The resource changed concurrently, or linked client and contract records are
      *   inconsistent. Recovery: `contracts.get`.
      * - `CONTRACT_TOTALS_DERIVED`: Contract totals are derived from its line items and cannot be edited
@@ -3663,9 +3504,6 @@ export interface ContractsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: The resource changed concurrently, or linked client and contract records are
      *   inconsistent. Recovery: `contracts.get`.
      * - `CONFIGURATION_ERROR`: A required document or delivery adapter is not configured.

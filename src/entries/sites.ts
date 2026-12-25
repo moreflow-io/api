@@ -2,11 +2,7 @@
 // scripts/generate-public-api-client.ts. Do not hand-edit this file.
 
 import { createModuleClient, type MoreflowApiClientOptions } from '../client-core.js';
-import {
-  type SitesModuleClient,
-  sitesOperationMetadata,
-  createSitesModuleClient
-} from '../modules/sites.generated.js';
+import { type SitesModuleClient, sitesOperationMetadata, createSitesModuleClient } from '../modules/sites.generated.js';
 
 export * from '../modules/sites.generated.js';
 export {
@@ -20,9 +16,8 @@ export {
   isOperationError,
   MoreflowApiErrorBase,
   type MoreflowApiClientOptions,
-  type PublicApiDeclaredError,
   type PublicApiOperationMetadata,
-  type RequestOptions
+  type RequestOptions,
 } from '../client-core.js';
 
 /**

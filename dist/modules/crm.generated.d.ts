@@ -1,5 +1,5 @@
 import type { OperationInvoker, PublicApiOperationMetadata, RequestOptions } from '../client-core.js';
-import type { ApiOperationError, CrmWorkspaceTemplatesApplyInputChanges, CrmWorkspaceTemplatesApplyInputTemplate, CrmWorkspaceTemplatesExportOutputTemplate, CrmWorkspaceTemplatesPlanOutputChanges } from '../shared-types.generated.js';
+import type { ApiOperationError, StandardApiErrorCode, CrmWorkspaceTemplatesApplyInputChanges, CrmWorkspaceTemplatesApplyInputTemplate, CrmWorkspaceTemplatesExportOutputTemplate, CrmWorkspaceTemplatesPlanOutputChanges } from '../shared-types.generated.js';
 export type CrmContractMap = {
     "crm.workspaceTemplates.apply": {
         input: {
@@ -38,7 +38,7 @@ export type CrmContractMap = {
             }>;
             automationDraftsInactive: true;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORBIDDEN") | ("TEMPLATE_PLAN_MISMATCH") | ("STALE_TEMPLATE_PLAN") | ("TEMPLATE_CONFLICT") | ("DESTRUCTIVE_TEMPLATE_CHANGE") | ("TEMPLATE_APPLY_COMPENSATED") | ("TEMPLATE_RECOVERY_REQUIRED")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "TEMPLATE_PLAN_MISMATCH" | "STALE_TEMPLATE_PLAN" | "TEMPLATE_CONFLICT" | "DESTRUCTIVE_TEMPLATE_CHANGE" | "TEMPLATE_APPLY_COMPENSATED" | "TEMPLATE_RECOVERY_REQUIRED">;
     };
     "crm.workspaceTemplates.export": {
         input: {
@@ -59,7 +59,7 @@ export type CrmContractMap = {
                 message: string;
             }>;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "crm.workspaceTemplates.plan": {
         input: {
@@ -84,7 +84,7 @@ export type CrmContractMap = {
             canApply: boolean;
             requiresDestructiveConfirmation: boolean;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORBIDDEN")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "crm.workspaceTemplates.validate": {
         input: {
@@ -99,7 +99,7 @@ export type CrmContractMap = {
             schemaVersion: (number) | (null);
             compatible: boolean;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORBIDDEN")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
 };
 export type CrmOperationId = keyof CrmContractMap;
@@ -115,7 +115,7 @@ export interface CrmModuleClient {
      * Automation installation creates an inactive draft only; it never publishes or activates a
      * workflow.
      *
-     * Operation `crm.workspaceTemplates.apply` (mutation, beta, contract v2).
+     * Operation `crm.workspaceTemplates.apply` (mutation, beta, contract v4).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -125,9 +125,6 @@ export interface CrmModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `TEMPLATE_PLAN_MISMATCH`: The supplied plan belongs to a different template version or payload.
      *   Recovery: `operations.discovery.get`.
      * - `STALE_TEMPLATE_PLAN`: The workspace changed after the plan was generated; plan again before
@@ -312,7 +309,7 @@ export interface CrmModuleClient {
      * filters or sorts by are included with it. Requires an owner or admin of the account; a
      * collaborator with the sales role is refused. Writes nothing.
      *
-     * Operation `crm.workspaceTemplates.export` (query, beta, contract v7).
+     * Operation `crm.workspaceTemplates.export` (query, beta, contract v12).
      *
      * @example Export the whole client setup
      * ```ts
@@ -330,7 +327,7 @@ export interface CrmModuleClient {
      * Reads only the managed custom fields, saved views, and automation drafts, then returns a
      * fingerprinted plan. Existing workspace edits are conflicts, and no state is modified.
      *
-     * Operation `crm.workspaceTemplates.plan` (query, beta, contract v2).
+     * Operation `crm.workspaceTemplates.plan` (query, beta, contract v4).
      *
      * @example Preview lead handoff changes
      * ```ts
@@ -485,7 +482,7 @@ export interface CrmModuleClient {
      * identities, saved-view field references, and automation draft graph. This operation is
      * read-only.
      *
-     * Operation `crm.workspaceTemplates.validate` (query, beta, contract v2).
+     * Operation `crm.workspaceTemplates.validate` (query, beta, contract v4).
      *
      * @example Validate the representative lead handoff template
      * ```ts
@@ -644,7 +641,7 @@ export interface CrmFlatMethods {
      * Automation installation creates an inactive draft only; it never publishes or activates a
      * workflow.
      *
-     * Operation `crm.workspaceTemplates.apply` (mutation, beta, contract v2).
+     * Operation `crm.workspaceTemplates.apply` (mutation, beta, contract v4).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -654,9 +651,6 @@ export interface CrmFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `TEMPLATE_PLAN_MISMATCH`: The supplied plan belongs to a different template version or payload.
      *   Recovery: `operations.discovery.get`.
      * - `STALE_TEMPLATE_PLAN`: The workspace changed after the plan was generated; plan again before
@@ -841,7 +835,7 @@ export interface CrmFlatMethods {
      * filters or sorts by are included with it. Requires an owner or admin of the account; a
      * collaborator with the sales role is refused. Writes nothing.
      *
-     * Operation `crm.workspaceTemplates.export` (query, beta, contract v7).
+     * Operation `crm.workspaceTemplates.export` (query, beta, contract v12).
      *
      * @example Export the whole client setup
      * ```ts
@@ -859,7 +853,7 @@ export interface CrmFlatMethods {
      * Reads only the managed custom fields, saved views, and automation drafts, then returns a
      * fingerprinted plan. Existing workspace edits are conflicts, and no state is modified.
      *
-     * Operation `crm.workspaceTemplates.plan` (query, beta, contract v2).
+     * Operation `crm.workspaceTemplates.plan` (query, beta, contract v4).
      *
      * @example Preview lead handoff changes
      * ```ts
@@ -1014,7 +1008,7 @@ export interface CrmFlatMethods {
      * identities, saved-view field references, and automation draft graph. This operation is
      * read-only.
      *
-     * Operation `crm.workspaceTemplates.validate` (query, beta, contract v2).
+     * Operation `crm.workspaceTemplates.validate` (query, beta, contract v4).
      *
      * @example Validate the representative lead handoff template
      * ```ts

@@ -2,74 +2,74 @@
 // scripts/generate-public-api-client.ts. Do not hand-edit this file.
 
 import type { ApiJsonValue, OperationInvoker, PublicApiOperationMetadata, RequestOptions } from '../client-core.js';
-import { declaredErrors } from '../error-templates.generated.js';
-import type { ApiOperationError, WebhooksDeliveriesGetOutput, WebhooksEndpointsCreateOutput, WebhooksEndpointsEnabledUpdateOutput } from '../shared-types.generated.js';
+
+import type { ApiOperationError, StandardApiErrorCode, WebhooksDeliveriesGetOutput, WebhooksEndpointsCreateOutput, WebhooksEndpointsEnabledUpdateOutput } from '../shared-types.generated.js';
 
 export type WebhooksContractMap = {
   "webhooks.capabilities.get": {
     input: Record<string, never>;
     output: { canManage: boolean; canCreate: boolean; canEnable: boolean; canRedeliver: boolean; id: "capabilities"; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode>;
   };
   "webhooks.deliveries.get": {
     input: { deliveryId: string; };
     output: WebhooksDeliveriesGetOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND")>;
+    error: ApiOperationError<StandardApiErrorCode>;
   };
   "webhooks.deliveries.list": {
-    input: { endpointId?: string | undefined; eventId?: string | undefined; statuses?: Array<("queued") | ("retrying") | ("delivered") | ("failed") | ("exhausted")> | undefined; limit?: number | undefined; cursor?: string | undefined; };
+    input: { include?: Array<("requestExcerpt") | ("responseExcerpt")> | undefined; endpointId?: string | undefined; eventId?: string | undefined; statuses?: Array<("queued") | ("retrying") | ("delivered") | ("failed") | ("exhausted")> | undefined; limit?: number | undefined; cursor?: string | undefined; };
     output: { items: Array<{ id: string; endpointId: string; eventId: string; attempt: number; status: ("queued") | ("retrying") | ("delivered") | ("failed") | ("exhausted"); httpStatus: (number) | (null); durationMs: (number) | (null); requestExcerpt: (string) | (null); responseExcerpt: (string) | (null); error: (string) | (null); nextAttemptAt: string; leaseExpiresAt: (string) | (null); completedAt: (string) | (null); createdAt: string; updatedAt: string; }>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
   };
   "webhooks.deliveries.redeliver": {
     input: { deliveryId: string; } & { confirm?: true | undefined; };
     output: WebhooksDeliveriesGetOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("INVALID_STATE") | ("CONFLICT")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "IDEMPOTENCY_KEY_REQUIRED" | "INVALID_STATE" | "CONFLICT">;
   };
   "webhooks.endpoints.create": {
     input: { name: string; url: string; subscriptions: Array<{ type: string; version?: number | undefined; }>; } & { confirm?: true | undefined; };
     output: WebhooksEndpointsCreateOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("VALIDATION_ERROR") | ("CONFIGURATION_ERROR") | ("UPGRADE_REQUIRED")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "CONFIGURATION_ERROR">;
   };
   "webhooks.endpoints.delete": {
     input: { endpointId: string; } & { confirm?: true | undefined; };
     output: Record<string, never>;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("CONFLICT")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "CONFLICT">;
   };
   "webhooks.endpoints.enabled.update": {
     input: { endpointId: string; enabled: boolean; } & { confirm?: true | undefined; };
     output: WebhooksEndpointsEnabledUpdateOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("UPGRADE_REQUIRED")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
   };
   "webhooks.endpoints.get": {
     input: { endpointId: string; };
     output: WebhooksEndpointsEnabledUpdateOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND")>;
+    error: ApiOperationError<StandardApiErrorCode>;
   };
   "webhooks.endpoints.list": {
     input: { statuses?: Array<("active") | ("disabled") | ("auto_disabled")> | undefined; limit?: number | undefined; cursor?: string | undefined; };
     output: { items: Array<{ id: string; name: string; url: string; subscriptions: Array<{ type: string; version: number; }>; status: ("active") | ("disabled") | ("auto_disabled"); failureStreak: number; lastSuccessAt: (string) | (null); lastFailureAt: (string) | (null); disabledReason: (string) | (null); createdAt: string; updatedAt: string; }>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
   };
   "webhooks.endpoints.rotateSecret": {
     input: { endpointId: string; overlapMs?: number | undefined; } & { confirm?: true | undefined; };
     output: WebhooksEndpointsCreateOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("CONFIGURATION_ERROR") | ("CONFLICT")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "CONFIGURATION_ERROR" | "CONFLICT">;
   };
   "webhooks.endpoints.test": {
     input: { endpointId: string; eventType?: string | undefined; } & { confirm?: true | undefined; };
     output: { id: string; type: string; occurrenceKey: string; occurredAt: string; capabilities: { canManage: boolean; canCreate: boolean; canEnable: boolean; canRedeliver: boolean; }; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("INVALID_STATE") | ("VALIDATION_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "IDEMPOTENCY_KEY_REQUIRED" | "INVALID_STATE">;
   };
   "webhooks.endpoints.update": {
     input: { endpointId: string; name?: string | undefined; url?: string | undefined; subscriptions?: Array<{ type: string; version?: number | undefined; }> | undefined; } & { confirm?: true | undefined; };
     output: WebhooksEndpointsEnabledUpdateOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("VALIDATION_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
   };
   "webhooks.events.list": {
     input: { level?: (1) | (2) | undefined; limit?: number | undefined; cursor?: string | undefined; };
     output: { items: Array<{ id: string; type: string; version: number; supportedVersions: Array<number>; entityType: ("client") | ("note") | ("follow_up") | ("tag") | ("message") | ("form_submission") | ("contract") | ("payment") | ("offer") | ("invoice") | ("meeting") | ("call") | ("deal") | ("agent_approval") | ("studio_export") | ("site_deployment") | ("site_audit") | ("video") | ("lead_research"); summary: string; occurrenceKey: string; payloadSchema: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null); }>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
   };
 };
 
@@ -101,9 +101,6 @@ export const webhooksOperationMetadata: Readonly<Record<WebhooksOperationId, Pub
     method: "webhooksCapabilitiesGet",
     contractUri: "moreflow://operations/webhooks.capabilities.get/contract",
     outputSchemaUri: "moreflow://operations/webhooks.capabilities.get/output-schema",
-    get errors() {
-      return declaredErrors("webhooks.capabilities.get", [22,25,16,0,2,3,4,7,8,9,10,11]);
-    }
   },
   "webhooks.deliveries.get": {
     kind: "query",
@@ -114,9 +111,6 @@ export const webhooksOperationMetadata: Readonly<Record<WebhooksOperationId, Pub
     method: "webhooksDeliveriesGet",
     contractUri: "moreflow://operations/webhooks.deliveries.get/contract",
     outputSchemaUri: "moreflow://operations/webhooks.deliveries.get/output-schema",
-    get errors() {
-      return declaredErrors("webhooks.deliveries.get", [22,25,16,2,3,4,7,8,9,10,11,2138]);
-    }
   },
   "webhooks.deliveries.list": {
     kind: "query",
@@ -127,9 +121,6 @@ export const webhooksOperationMetadata: Readonly<Record<WebhooksOperationId, Pub
     method: "webhooksDeliveriesList",
     contractUri: "moreflow://operations/webhooks.deliveries.list/contract",
     outputSchemaUri: "moreflow://operations/webhooks.deliveries.list/output-schema",
-    get errors() {
-      return declaredErrors("webhooks.deliveries.list", [22,25,16,0,2,3,4,7,8,9,10,11,24]);
-    }
   },
   "webhooks.deliveries.redeliver": {
     kind: "mutation",
@@ -140,9 +131,6 @@ export const webhooksOperationMetadata: Readonly<Record<WebhooksOperationId, Pub
     method: "webhooksDeliveriesRedeliver",
     contractUri: "moreflow://operations/webhooks.deliveries.redeliver/contract",
     outputSchemaUri: "moreflow://operations/webhooks.deliveries.redeliver/output-schema",
-    get errors() {
-      return declaredErrors("webhooks.deliveries.redeliver", [22,25,16,1,2,3,4,6,7,8,9,10,11,2139,2140,2141]);
-    }
   },
   "webhooks.endpoints.create": {
     kind: "mutation",
@@ -153,9 +141,6 @@ export const webhooksOperationMetadata: Readonly<Record<WebhooksOperationId, Pub
     method: "webhooksEndpointsCreate",
     contractUri: "moreflow://operations/webhooks.endpoints.create/contract",
     outputSchemaUri: "moreflow://operations/webhooks.endpoints.create/output-schema",
-    get errors() {
-      return declaredErrors("webhooks.endpoints.create", [22,25,0,1,2,3,4,5,6,8,9,10,11,2142,2143,2144]);
-    }
   },
   "webhooks.endpoints.delete": {
     kind: "mutation",
@@ -166,9 +151,6 @@ export const webhooksOperationMetadata: Readonly<Record<WebhooksOperationId, Pub
     method: "webhooksEndpointsDelete",
     contractUri: "moreflow://operations/webhooks.endpoints.delete/contract",
     outputSchemaUri: "moreflow://operations/webhooks.endpoints.delete/output-schema",
-    get errors() {
-      return declaredErrors("webhooks.endpoints.delete", [22,25,16,1,2,3,4,5,6,7,8,9,10,11,2145,2146]);
-    }
   },
   "webhooks.endpoints.enabled.update": {
     kind: "mutation",
@@ -179,9 +161,6 @@ export const webhooksOperationMetadata: Readonly<Record<WebhooksOperationId, Pub
     method: "webhooksEndpointsEnabledUpdate",
     contractUri: "moreflow://operations/webhooks.endpoints.enabled.update/contract",
     outputSchemaUri: "moreflow://operations/webhooks.endpoints.enabled.update/output-schema",
-    get errors() {
-      return declaredErrors("webhooks.endpoints.enabled.update", [22,25,16,1,2,3,4,5,6,8,9,10,11,2145,2144]);
-    }
   },
   "webhooks.endpoints.get": {
     kind: "query",
@@ -192,9 +171,6 @@ export const webhooksOperationMetadata: Readonly<Record<WebhooksOperationId, Pub
     method: "webhooksEndpointsGet",
     contractUri: "moreflow://operations/webhooks.endpoints.get/contract",
     outputSchemaUri: "moreflow://operations/webhooks.endpoints.get/output-schema",
-    get errors() {
-      return declaredErrors("webhooks.endpoints.get", [22,25,16,2,3,4,7,8,9,10,11,2145]);
-    }
   },
   "webhooks.endpoints.list": {
     kind: "query",
@@ -205,9 +181,6 @@ export const webhooksOperationMetadata: Readonly<Record<WebhooksOperationId, Pub
     method: "webhooksEndpointsList",
     contractUri: "moreflow://operations/webhooks.endpoints.list/contract",
     outputSchemaUri: "moreflow://operations/webhooks.endpoints.list/output-schema",
-    get errors() {
-      return declaredErrors("webhooks.endpoints.list", [22,25,16,0,2,3,4,7,8,9,10,11,24]);
-    }
   },
   "webhooks.endpoints.rotateSecret": {
     kind: "mutation",
@@ -218,9 +191,6 @@ export const webhooksOperationMetadata: Readonly<Record<WebhooksOperationId, Pub
     method: "webhooksEndpointsRotateSecret",
     contractUri: "moreflow://operations/webhooks.endpoints.rotateSecret/contract",
     outputSchemaUri: "moreflow://operations/webhooks.endpoints.rotateSecret/output-schema",
-    get errors() {
-      return declaredErrors("webhooks.endpoints.rotateSecret", [22,25,16,1,2,3,4,5,6,7,8,9,10,11,2145,2143,2147]);
-    }
   },
   "webhooks.endpoints.test": {
     kind: "mutation",
@@ -231,9 +201,6 @@ export const webhooksOperationMetadata: Readonly<Record<WebhooksOperationId, Pub
     method: "webhooksEndpointsTest",
     contractUri: "moreflow://operations/webhooks.endpoints.test/contract",
     outputSchemaUri: "moreflow://operations/webhooks.endpoints.test/output-schema",
-    get errors() {
-      return declaredErrors("webhooks.endpoints.test", [22,25,1,2,3,4,6,7,8,9,10,11,2145,2148,2149]);
-    }
   },
   "webhooks.endpoints.update": {
     kind: "mutation",
@@ -244,9 +211,6 @@ export const webhooksOperationMetadata: Readonly<Record<WebhooksOperationId, Pub
     method: "webhooksEndpointsUpdate",
     contractUri: "moreflow://operations/webhooks.endpoints.update/contract",
     outputSchemaUri: "moreflow://operations/webhooks.endpoints.update/output-schema",
-    get errors() {
-      return declaredErrors("webhooks.endpoints.update", [22,25,1,2,3,4,5,6,7,8,9,10,11,2145,2150]);
-    }
   },
   "webhooks.events.list": {
     kind: "query",
@@ -257,9 +221,6 @@ export const webhooksOperationMetadata: Readonly<Record<WebhooksOperationId, Pub
     method: "webhooksEventsList",
     contractUri: "moreflow://operations/webhooks.events.list/contract",
     outputSchemaUri: "moreflow://operations/webhooks.events.list/output-schema",
-    get errors() {
-      return declaredErrors("webhooks.events.list", [22,25,16,0,2,3,4,7,8,9,10,11,24]);
-    }
   },
 };
 
@@ -360,9 +321,6 @@ export interface WebhooksModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: A newer delivery attempt exists or the attempt changed during redelivery admission.
    *   Recovery: `webhooks.deliveries.list`.
    *
@@ -398,9 +356,6 @@ export interface WebhooksModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFIGURATION_ERROR`: Signing-secret encryption is unavailable; an operator must configure it.
    *
    * @example Create an active webhook endpoint and reveal its signing secret once.
@@ -442,9 +397,6 @@ export interface WebhooksModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: Delivery audit outcomes are pending reconciliation; retry deletion after
    *   reconciliation. Recovery: `webhooks.endpoints.get`.
    *
@@ -479,9 +431,6 @@ export interface WebhooksModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    *
    * @example Enable or disable a webhook endpoint; only enabling requires Pro.
    * ```ts
@@ -569,9 +518,6 @@ export interface WebhooksModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFIGURATION_ERROR`: Signing-secret encryption is unavailable; an operator must configure it.
    * - `CONFLICT`: The endpoint changed during signing-secret rotation. Recovery:
    *   `webhooks.endpoints.get`.
@@ -609,9 +555,6 @@ export interface WebhooksModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    *
    * @example Queue one synthetic subscribed event; the dispatcher sends it asynchronously.
    * ```ts
@@ -646,9 +589,6 @@ export interface WebhooksModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    *
    * @example Update an endpoint name, URL, or subscribed event types.
    * ```ts
@@ -798,9 +738,6 @@ export interface WebhooksFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: A newer delivery attempt exists or the attempt changed during redelivery admission.
    *   Recovery: `webhooks.deliveries.list`.
    *
@@ -836,9 +773,6 @@ export interface WebhooksFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFIGURATION_ERROR`: Signing-secret encryption is unavailable; an operator must configure it.
    *
    * @example Create an active webhook endpoint and reveal its signing secret once.
@@ -880,9 +814,6 @@ export interface WebhooksFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: Delivery audit outcomes are pending reconciliation; retry deletion after
    *   reconciliation. Recovery: `webhooks.endpoints.get`.
    *
@@ -917,9 +848,6 @@ export interface WebhooksFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    *
    * @example Enable or disable a webhook endpoint; only enabling requires Pro.
    * ```ts
@@ -1007,9 +935,6 @@ export interface WebhooksFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFIGURATION_ERROR`: Signing-secret encryption is unavailable; an operator must configure it.
    * - `CONFLICT`: The endpoint changed during signing-secret rotation. Recovery:
    *   `webhooks.endpoints.get`.
@@ -1047,9 +972,6 @@ export interface WebhooksFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    *
    * @example Queue one synthetic subscribed event; the dispatcher sends it asynchronously.
    * ```ts
@@ -1084,9 +1006,6 @@ export interface WebhooksFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    *
    * @example Update an endpoint name, URL, or subscribed event types.
    * ```ts

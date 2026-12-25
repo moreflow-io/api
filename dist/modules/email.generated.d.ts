@@ -1,5 +1,5 @@
-import type { ApiClientId, OperationInvoker, PublicApiOperationMetadata, RequestOptions } from '../client-core.js';
-import type { ApiOperationError, EmailDeliverabilityInsightsGetOutputReason, EmailSenderSettingsGetOutput, EmailSendingDomainsWarmupGetOutput, EmailTrackingSettingsGetOutput } from '../shared-types.generated.js';
+import type { ApiJsonValue, OperationInvoker, PublicApiOperationMetadata, RequestOptions } from '../client-core.js';
+import type { ApiOperationError, StandardApiErrorCode, EmailDeliverabilityInsightsGetOutputReason, EmailSendingDomainsWarmupGetOutput, EmailTrackingSettingsGetOutput } from '../shared-types.generated.js';
 export type EmailContractMap = {
     "email.deliverability.insights.get": {
         input: {
@@ -64,7 +64,7 @@ export type EmailContractMap = {
                 reason: EmailDeliverabilityInsightsGetOutputReason;
             });
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "email.inboundReplies.status.get": {
         input: Record<string, never>;
@@ -73,7 +73,7 @@ export type EmailContractMap = {
             active: boolean;
             replyDomain: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "email.newSenderLimit.get": {
         input: Record<string, never>;
@@ -104,12 +104,54 @@ export type EmailContractMap = {
             };
             liftsWhen: string;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "email.senderSettings.get": {
         input: Record<string, never>;
-        output: EmailSenderSettingsGetOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        output: {
+            id: "sender_settings";
+            displayName: (string) | (null);
+            localPart: (string) | (null);
+            domain: (string) | (null);
+            availableDomains: Array<string>;
+            domainStatus: ("resolved") | ("ambiguous") | ("missing") | ("lookup_unavailable");
+            domainRecovery: ({
+                operation: string;
+                args: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
+                requiredFields: Array<string>;
+                message: string;
+            }) | (null);
+            defaults: {
+                displayName: (string) | (null);
+                localPart: string;
+            };
+            verifiedDomain: (string) | (null);
+            from: string;
+            replyTo: (string) | (null);
+            capabilities: {
+                canManage: boolean;
+                canSendTest: boolean;
+            };
+            dailyLimits: ({
+                used: number;
+                limit: number;
+                nextAvailableAt: (string) | (null);
+                tier: ("starter_shared_domain") | ("verified_domain");
+                paths: Array<{
+                    used: number;
+                    limit: number;
+                    nextAvailableAt: (string) | (null);
+                    sendPath: string;
+                }>;
+                nextStep: ("email.sendingDomains.create") | (null);
+                recentBlocks: Array<{
+                    sendPath: string;
+                    blockedAt: string;
+                    recipients: number;
+                }>;
+            }) | (null);
+        };
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "email.senderSettings.update": {
         input: {
@@ -119,15 +161,39 @@ export type EmailContractMap = {
         } & {
             confirm?: true | undefined;
         };
-        output: EmailSenderSettingsGetOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("DEPENDENCY_UNAVAILABLE") | ("EMAIL_SENDER_DOMAIN_NOT_VERIFIED")>;
+        output: {
+            id: "sender_settings";
+            displayName: (string) | (null);
+            localPart: (string) | (null);
+            domain: (string) | (null);
+            availableDomains: Array<string>;
+            domainStatus: ("resolved") | ("ambiguous") | ("missing") | ("lookup_unavailable");
+            domainRecovery: ({
+                operation: string;
+                args: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null);
+                requiredFields: Array<string>;
+                message: string;
+            }) | (null);
+            defaults: {
+                displayName: (string) | (null);
+                localPart: string;
+            };
+            verifiedDomain: (string) | (null);
+            from: string;
+            replyTo: (string) | (null);
+            capabilities: {
+                canManage: boolean;
+                canSendTest: boolean;
+            };
+        };
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "DEPENDENCY_UNAVAILABLE" | "EMAIL_SENDER_DOMAIN_NOT_VERIFIED">;
     };
     "email.sendingDomains.warmup.get": {
         input: {
             sendingDomainId: string;
         };
         output: EmailSendingDomainsWarmupGetOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "email.sendingDomains.warmup.update": {
         input: {
@@ -137,7 +203,7 @@ export type EmailContractMap = {
             confirm?: true | undefined;
         };
         output: EmailSendingDomainsWarmupGetOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
     };
     "email.suppressions.delete": {
         input: {
@@ -146,7 +212,7 @@ export type EmailContractMap = {
             confirm?: true | undefined;
         };
         output: Record<string, never>;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("EMAIL_SUPPRESSION_IS_CONSENT")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "EMAIL_SUPPRESSION_IS_CONSENT">;
     };
     "email.suppressions.list": {
         input: {
@@ -162,7 +228,7 @@ export type EmailContractMap = {
                 kind: ("deliverability") | ("consent");
                 reason: (string) | (null);
                 source: (string) | (null);
-                clientId: (ApiClientId) | (null);
+                clientId: (string) | (null);
                 campaignId: (string) | (null);
                 suppressedAt: string;
                 blocksTransactionalEmail: boolean;
@@ -171,12 +237,12 @@ export type EmailContractMap = {
             }>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
     };
     "email.trackingSettings.get": {
         input: Record<string, never>;
         output: EmailTrackingSettingsGetOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "email.trackingSettings.update": {
         input: {
@@ -187,7 +253,7 @@ export type EmailContractMap = {
             confirm?: true | undefined;
         };
         output: EmailTrackingSettingsGetOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("EMAIL_TRACKING_ALL_RECIPIENTS_REQUIRES_OWNER_SESSION") | ("EMAIL_TRACKING_ALL_RECIPIENTS_NOT_ACCEPTED")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "EMAIL_TRACKING_ALL_RECIPIENTS_REQUIRES_OWNER_SESSION" | "EMAIL_TRACKING_ALL_RECIPIENTS_NOT_ACCEPTED">;
     };
 };
 export type EmailOperationId = keyof EmailContractMap;
@@ -315,9 +381,6 @@ export interface EmailModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `DEPENDENCY_UNAVAILABLE`: The verified sending domains could not be read, so the default sending
      *   domain was not saved. Recovery: `email.senderSettings.get`.
      * - `EMAIL_SENDER_DOMAIN_NOT_VERIFIED`: The requested domain is not one of the account verified
@@ -406,9 +469,6 @@ export interface EmailModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Warm up a domain fast
      * ```ts
@@ -442,9 +502,6 @@ export interface EmailModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `EMAIL_SUPPRESSION_IS_CONSENT`: The entry is a recipient unsubscribe or opt-out, which cannot be
      *   removed by staff. Recovery: `email.suppressions.list`.
      *
@@ -551,9 +608,6 @@ export interface EmailModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `EMAIL_TRACKING_ALL_RECIPIENTS_REQUIRES_OWNER_SESSION`: Setting or confirming all_recipients
      *   tracking requires an owner or admin app session. Recovery: `email.trackingSettings.get`.
      * - `EMAIL_TRACKING_ALL_RECIPIENTS_NOT_ACCEPTED`: Raising or confirming all_recipients tracking
@@ -700,9 +754,6 @@ export interface EmailFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `DEPENDENCY_UNAVAILABLE`: The verified sending domains could not be read, so the default sending
      *   domain was not saved. Recovery: `email.senderSettings.get`.
      * - `EMAIL_SENDER_DOMAIN_NOT_VERIFIED`: The requested domain is not one of the account verified
@@ -791,9 +842,6 @@ export interface EmailFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Warm up a domain fast
      * ```ts
@@ -827,9 +875,6 @@ export interface EmailFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `EMAIL_SUPPRESSION_IS_CONSENT`: The entry is a recipient unsubscribe or opt-out, which cannot be
      *   removed by staff. Recovery: `email.suppressions.list`.
      *
@@ -936,9 +981,6 @@ export interface EmailFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `EMAIL_TRACKING_ALL_RECIPIENTS_REQUIRES_OWNER_SESSION`: Setting or confirming all_recipients
      *   tracking requires an owner or admin app session. Recovery: `email.trackingSettings.get`.
      * - `EMAIL_TRACKING_ALL_RECIPIENTS_NOT_ACCEPTED`: Raising or confirming all_recipients tracking

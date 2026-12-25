@@ -1,4 +1,4 @@
-import { isRecord } from './internal/values.js';
+import { isRecord } from '@moreflow/sdk-internal/values';
 import type { OperationCallResponse } from './response-metadata.js';
 
 /** One page of a cursor-paginated operation, as the wire returns it. */
@@ -14,9 +14,7 @@ export type CursorPaginationFailure = {
 
 function isCursorPage(body: unknown): body is OperationCursorPage {
   return (
-    isRecord(body) &&
-    Array.isArray(body.items) &&
-    (body.nextCursor === null || typeof body.nextCursor === 'string')
+    isRecord(body) && Array.isArray(body.items) && (body.nextCursor === null || typeof body.nextCursor === 'string')
   );
 }
 
@@ -42,7 +40,7 @@ export async function* followCursorPages(
         code: 'NOT_PAGINATED',
         message: `${operationId} does not return pages ({ items, nextCursor }), so it cannot be iterated.`,
         status: metadata.status,
-        body
+        body,
       });
     }
     yield { body, metadata };
@@ -52,7 +50,7 @@ export async function* followCursorPages(
         code: 'INVALID_RESPONSE',
         message: `The ${operationId} cursor repeated; refusing to loop forever.`,
         status: metadata.status,
-        body
+        body,
       });
     }
     seenCursors.add(body.nextCursor);

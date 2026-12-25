@@ -1,10 +1,10 @@
 import type { OperationInvoker, PublicApiOperationMetadata, RequestOptions } from '../client-core.js';
-import type { ApiOperationError, ConversionsDealWonSettingsGetOutput } from '../shared-types.generated.js';
+import type { ApiOperationError, StandardApiErrorCode, ConversionsDealWonSettingsGetOutput } from '../shared-types.generated.js';
 export type ConversionsContractMap = {
     "conversions.dealWonSettings.get": {
         input: Record<string, never>;
         output: ConversionsDealWonSettingsGetOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "conversions.dealWonSettings.update": {
         input: {
@@ -13,7 +13,7 @@ export type ConversionsContractMap = {
             tiktokEventName?: (string) | (null) | undefined;
         };
         output: ConversionsDealWonSettingsGetOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("PROVIDER_NOT_CONNECTED")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "PROVIDER_NOT_CONNECTED">;
     };
     "conversions.health.get": {
         input: {
@@ -43,7 +43,7 @@ export type ConversionsContractMap = {
                 canManage: boolean;
             };
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
 };
 export type ConversionsOperationId = keyof ConversionsContractMap;
@@ -84,8 +84,6 @@ export interface ConversionsModuleClient {
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `PROVIDER_NOT_CONNECTED`: A target ad platform (Google Ads, Meta Ads, or TikTok) is not
      *   connected or missing a required pixel/account. Recovery: `conversions.dealWonSettings.get`.
      *
@@ -165,8 +163,6 @@ export interface ConversionsFlatMethods {
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `PROVIDER_NOT_CONNECTED`: A target ad platform (Google Ads, Meta Ads, or TikTok) is not
      *   connected or missing a required pixel/account. Recovery: `conversions.dealWonSettings.get`.
      *

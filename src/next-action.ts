@@ -1,4 +1,4 @@
-import { isRecord } from './internal/values.js';
+import { isRecord } from '@moreflow/sdk-internal/values';
 
 /**
  * The one next step for an error no operation can fix (an expired credential,

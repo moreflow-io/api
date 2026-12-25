@@ -1,5 +1,5 @@
-import type { ApiUserId, ApiJsonValue, OperationInvoker, PublicApiOperationMetadata, RequestOptions } from '../client-core.js';
-import type { ApiOperationError, AccountApiTokensListOutputItems, AccountCompanyGetOutputCompany, AccountGetOutputAccount } from '../shared-types.generated.js';
+import type { ApiJsonValue, ApiAccountId, OperationInvoker, PublicApiOperationMetadata, RequestOptions } from '../client-core.js';
+import type { ApiOperationError, StandardApiErrorCode, AccountApiTokensListOutputItems, AccountCompanyGetOutputCompany, AccountGetOutputAccount } from '../shared-types.generated.js';
 export type AccountContractMap = {
     "account.apiTokens.create": {
         input: {
@@ -35,10 +35,11 @@ export type AccountContractMap = {
             stale: boolean;
             token: string;
         };
-        error: ApiOperationError<("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("API_TOKEN_LIMIT_REACHED")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "API_TOKEN_LIMIT_REACHED">;
     };
     "account.apiTokens.list": {
         input: {
+            include?: Array<("createdBy") | ("origin.credentialLabel")> | undefined;
             cursor?: string | undefined;
             limit?: number | undefined;
         };
@@ -46,7 +47,7 @@ export type AccountContractMap = {
             items: Array<AccountApiTokensListOutputItems>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("AUTH_ERROR") | ("FORBIDDEN") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
     };
     "account.apiTokens.revoke": {
         input: {
@@ -55,7 +56,7 @@ export type AccountContractMap = {
             confirm?: true | undefined;
         };
         output: AccountApiTokensListOutputItems;
-        error: ApiOperationError<("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("AUTH_ERROR") | ("FORBIDDEN") | ("NOT_FOUND") | ("INVALID_STATE")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "IDEMPOTENCY_KEY_REQUIRED" | "INVALID_STATE">;
     };
     "account.apiTokens.rotate": {
         input: {
@@ -89,7 +90,7 @@ export type AccountContractMap = {
             token: string;
             replacedTokenId: string;
         };
-        error: ApiOperationError<("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("AUTH_ERROR") | ("FORBIDDEN") | ("NOT_FOUND") | ("INVALID_STATE") | ("CONFLICT")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "IDEMPOTENCY_KEY_REQUIRED" | "INVALID_STATE" | "CONFLICT">;
     };
     "account.auditLog.capabilities.get": {
         input: Record<string, never>;
@@ -98,10 +99,12 @@ export type AccountContractMap = {
             canExport: boolean;
             retentionDays: number;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORBIDDEN")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "account.auditLog.list": {
         input: {
+            include?: Array<"changes"> | undefined;
+            query?: string | undefined;
             actorType?: ("user") | ("api_token") | ("oauth_client") | ("flow") | ("automation") | ("operator") | ("system") | undefined;
             actorId?: string | undefined;
             actions?: Array<("member_invited") | ("member_invite_revoked") | ("member_role_changed") | ("member_removed") | ("member_deactivated") | ("member_reactivated") | ("member_sessions_revoked") | ("account_ownership_transferred") | ("account_deletion_requested") | ("client_deleted") | ("client_purged") | ("clients_trash_emptied") | ("clients_merged") | ("data_export_requested") | ("api_token_created") | ("api_token_rotated") | ("api_token_revoked") | ("oauth_grant_created") | ("oauth_grant_reduced") | ("oauth_grant_revoked") | ("webhook_endpoint_created") | ("webhook_endpoint_updated") | ("webhook_endpoint_enabled_changed") | ("webhook_endpoint_secret_rotated") | ("webhook_endpoint_deleted") | ("integration_connected") | ("integration_disconnected") | ("billing_plan_changed") | ("billing_plan_change_cancelled") | ("billing_subscription_cancelled") | ("billing_subscription_reactivated") | ("billing_subscription_paused") | ("billing_subscription_resumed") | ("billing_payment_method_changed") | ("billing_addon_changed") | ("automation_published") | ("automation_status_changed") | ("automation_deleted") | ("flow_objective_paused") | ("flow_objective_resumed") | ("partner_collaboration_requested") | ("partner_collaboration_approved") | ("partner_collaboration_declined") | ("partner_collaboration_role_changed") | ("partner_collaboration_ended") | ("partner_collaboration_expired") | ("partner_collaboration_agent_access_changed") | ("collaborator_request_code_rotated") | ("client_transfer_created") | ("client_transfer_offered") | ("client_transfer_owner_changed") | ("client_transfer_cancelled") | ("client_transfer_expired") | ("client_transfer_accepted")> | undefined;
@@ -122,11 +125,11 @@ export type AccountContractMap = {
                 actor: {
                     type: ("user") | ("api_token") | ("oauth_client") | ("flow") | ("automation") | ("operator") | ("system");
                     id: (string) | (null);
-                    userId: (ApiUserId) | (null);
+                    userId: (string) | (null);
                     displayName: (string) | (null);
                     oauthClientName: (string) | (null);
                     partner: ({
-                        partnerAccountId: string;
+                        partnerAccountId: ApiAccountId;
                         name: (string) | (null);
                     }) | (null);
                 };
@@ -140,7 +143,7 @@ export type AccountContractMap = {
             }>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORBIDDEN") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
     };
     "account.company.get": {
         input: Record<string, never>;
@@ -151,8 +154,12 @@ export type AccountContractMap = {
                 canEditCompany: boolean;
                 canDeleteAccount: boolean;
             };
+            billingDetailsIssue: ({
+                state: ("pending") | ("incomplete") | ("refused") | ("vat_id_country");
+                fields: Array<string>;
+            }) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "account.company.update": {
         input: {
@@ -201,7 +208,7 @@ export type AccountContractMap = {
             id: string;
             company: AccountCompanyGetOutputCompany;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("PROVIDER_UNAVAILABLE")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "PROVIDER_UNAVAILABLE">;
     };
     "account.externalAgents.settings.get": {
         input: Record<string, never>;
@@ -220,7 +227,7 @@ export type AccountContractMap = {
                 lockedTiers: Array<("read_only") | ("confirm_all") | ("assist") | ("act_independently") | ("full_auto")>;
             };
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "account.get": {
         input: Record<string, never>;
@@ -231,19 +238,20 @@ export type AccountContractMap = {
                 canUpdateSettings: boolean;
             };
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "account.settings.update": {
         input: {
             timezone?: string | undefined;
             language?: (("de") | ("en")) | (null) | undefined;
+            defaultCurrency?: ("EUR") | ("USD") | undefined;
             contractSignatureMode?: ("consent") | ("typed") | ("drawn") | undefined;
         };
         output: {
             id: string;
             account: AccountGetOutputAccount;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
     };
 };
 export type AccountOperationId = keyof AccountContractMap;
@@ -270,9 +278,6 @@ export interface AccountModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `API_TOKEN_LIMIT_REACHED`: The account already holds the maximum number of active API tokens (a
      *   security limit equal for every plan); revoke a token no integration uses any more. Recovery:
      *   `account.apiTokens.revoke`.
@@ -293,8 +298,9 @@ export interface AccountModuleClient {
     /**
      * List account API tokens.
      *
-     * Returns every API token of the account, including revoked ones, with the credential or session
-     * that minted each; secrets are never returned.
+     * Returns every API token of the account, including revoked ones, with optional origin labels and
+     * creator details; secrets are never returned. Use include for createdBy or
+     * origin.credentialLabel.
      *
      * Operation `account.apiTokens.list` (query, stable, contract v1).
      * Cursor-paginated: `iterate("account.apiTokens.list", input)` walks every page.
@@ -329,9 +335,6 @@ export interface AccountModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example minimal request
      * ```ts
@@ -347,9 +350,11 @@ export interface AccountModuleClient {
      * Rotate account API token.
      *
      * The replacement keeps the predecessor’s scopes and restrictions and expires 90 days after
-     * rotation, regardless of the predecessor’s expiry (including no expiry). An integration
-     * credential must hold every scope of the target, cannot rotate itself, and is recorded as the
-     * origin of the replacement.
+     * rotation (clamped to the calling integration credential’s expiry when rotated by one),
+     * regardless of the predecessor’s expiry (including no expiry). An integration credential must
+     * hold every scope of the target, cannot rotate an expired token or one whose origin or form
+     * restrictions are wider than its own, cannot rotate itself, and is recorded as the origin of the
+     * replacement.
      *
      * Operation `account.apiTokens.rotate` (mutation, stable, contract v1).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
@@ -361,11 +366,8 @@ export interface AccountModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
-     * - `CONFLICT`: The target token is revoked, or it was revoked or changed before rotation completed.
-     *   Recovery: `account.apiTokens.list`.
+     * - `CONFLICT`: The target token is revoked, is expired for an integration caller, or was revoked or
+     *   changed before rotation completed. Recovery: `account.apiTokens.list`.
      *
      * @example minimal request
      * ```ts
@@ -397,9 +399,10 @@ export interface AccountModuleClient {
      * List account audit log.
      *
      * Returns sensitive account actions (team changes, client deletion, data exports, API tokens and
-     * connected agents, webhooks, integrations, billing, automations) with actor, time, target, and a
-     * secret-free change summary. Owners and admins only, who may also export it; entries are kept for
-     * 730 days.
+     * connected agents, webhooks, integrations, billing, automations) with actor, time, target, and an
+     * optional secret-free change summary. Owners and admins only, who may also export it; entries are
+     * kept for 730 days. Use query to search names, actions and change values, and include for
+     * changes.
      *
      * Operation `account.auditLog.list` (query, stable, contract v1).
      * Cursor-paginated: `iterate("account.auditLog.list", input)` walks every page.
@@ -430,9 +433,11 @@ export interface AccountModuleClient {
     /**
      * Get account company.
      *
-     * Returns the account's company profile (legal name, address, tax ids, bank details, branding) or
-     * null when none exists, plus capabilities stating whether the caller may edit the company and
-     * whether they may delete the account. Requires membership in the account.
+     * Returns the account's company profile (legal name, address, branding) or null when none exists,
+     * plus capabilities stating whether the caller may edit the company and whether they may delete
+     * the account. Tax IDs and bank details are returned only to an owner or admin signed in to the
+     * Moreflow app; for other members, API tokens and AI agents they are empty, which does not mean
+     * that none are stored. Requires membership in the account.
      *
      * Operation `account.company.get` (query, beta, contract v1).
      *
@@ -447,7 +452,9 @@ export interface AccountModuleClient {
     /**
      * Update account company.
      *
-     * Updates company profile fields such as legal name, address, tax ids, bank details, and branding.
+     * Updates company profile fields such as legal name, legal form, address, tax ids, bank details,
+     * and branding. The returned profile never contains tax ids or bank details. A US EIN and US bank
+     * account are not accepted here: the owner or an admin enters them under Settings > Company.
      * Requires owner or admin role.
      *
      * Operation `account.company.update` (mutation, beta, contract v2).
@@ -455,8 +462,6 @@ export interface AccountModuleClient {
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `PROVIDER_UNAVAILABLE`: The company logo or portal image storage provider is unavailable.
      *   Recovery: `operations.discovery.get`.
      *
@@ -515,10 +520,6 @@ export interface AccountModuleClient {
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      *
-     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
-     *
      * @example Set account timezone
      * ```ts
      * await moreflow.account.settingsUpdate({
@@ -551,9 +552,6 @@ export interface AccountFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `API_TOKEN_LIMIT_REACHED`: The account already holds the maximum number of active API tokens (a
      *   security limit equal for every plan); revoke a token no integration uses any more. Recovery:
      *   `account.apiTokens.revoke`.
@@ -574,8 +572,9 @@ export interface AccountFlatMethods {
     /**
      * List account API tokens.
      *
-     * Returns every API token of the account, including revoked ones, with the credential or session
-     * that minted each; secrets are never returned.
+     * Returns every API token of the account, including revoked ones, with optional origin labels and
+     * creator details; secrets are never returned. Use include for createdBy or
+     * origin.credentialLabel.
      *
      * Operation `account.apiTokens.list` (query, stable, contract v1).
      * Cursor-paginated: `iterate("account.apiTokens.list", input)` walks every page.
@@ -610,9 +609,6 @@ export interface AccountFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example minimal request
      * ```ts
@@ -628,9 +624,11 @@ export interface AccountFlatMethods {
      * Rotate account API token.
      *
      * The replacement keeps the predecessor’s scopes and restrictions and expires 90 days after
-     * rotation, regardless of the predecessor’s expiry (including no expiry). An integration
-     * credential must hold every scope of the target, cannot rotate itself, and is recorded as the
-     * origin of the replacement.
+     * rotation (clamped to the calling integration credential’s expiry when rotated by one),
+     * regardless of the predecessor’s expiry (including no expiry). An integration credential must
+     * hold every scope of the target, cannot rotate an expired token or one whose origin or form
+     * restrictions are wider than its own, cannot rotate itself, and is recorded as the origin of the
+     * replacement.
      *
      * Operation `account.apiTokens.rotate` (mutation, stable, contract v1).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
@@ -642,11 +640,8 @@ export interface AccountFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
-     * - `CONFLICT`: The target token is revoked, or it was revoked or changed before rotation completed.
-     *   Recovery: `account.apiTokens.list`.
+     * - `CONFLICT`: The target token is revoked, is expired for an integration caller, or was revoked or
+     *   changed before rotation completed. Recovery: `account.apiTokens.list`.
      *
      * @example minimal request
      * ```ts
@@ -678,9 +673,10 @@ export interface AccountFlatMethods {
      * List account audit log.
      *
      * Returns sensitive account actions (team changes, client deletion, data exports, API tokens and
-     * connected agents, webhooks, integrations, billing, automations) with actor, time, target, and a
-     * secret-free change summary. Owners and admins only, who may also export it; entries are kept for
-     * 730 days.
+     * connected agents, webhooks, integrations, billing, automations) with actor, time, target, and an
+     * optional secret-free change summary. Owners and admins only, who may also export it; entries are
+     * kept for 730 days. Use query to search names, actions and change values, and include for
+     * changes.
      *
      * Operation `account.auditLog.list` (query, stable, contract v1).
      * Cursor-paginated: `iterate("account.auditLog.list", input)` walks every page.
@@ -711,9 +707,11 @@ export interface AccountFlatMethods {
     /**
      * Get account company.
      *
-     * Returns the account's company profile (legal name, address, tax ids, bank details, branding) or
-     * null when none exists, plus capabilities stating whether the caller may edit the company and
-     * whether they may delete the account. Requires membership in the account.
+     * Returns the account's company profile (legal name, address, branding) or null when none exists,
+     * plus capabilities stating whether the caller may edit the company and whether they may delete
+     * the account. Tax IDs and bank details are returned only to an owner or admin signed in to the
+     * Moreflow app; for other members, API tokens and AI agents they are empty, which does not mean
+     * that none are stored. Requires membership in the account.
      *
      * Operation `account.company.get` (query, beta, contract v1).
      *
@@ -728,7 +726,9 @@ export interface AccountFlatMethods {
     /**
      * Update account company.
      *
-     * Updates company profile fields such as legal name, address, tax ids, bank details, and branding.
+     * Updates company profile fields such as legal name, legal form, address, tax ids, bank details,
+     * and branding. The returned profile never contains tax ids or bank details. A US EIN and US bank
+     * account are not accepted here: the owner or an admin enters them under Settings > Company.
      * Requires owner or admin role.
      *
      * Operation `account.company.update` (mutation, beta, contract v2).
@@ -736,8 +736,6 @@ export interface AccountFlatMethods {
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `PROVIDER_UNAVAILABLE`: The company logo or portal image storage provider is unavailable.
      *   Recovery: `operations.discovery.get`.
      *
@@ -795,10 +793,6 @@ export interface AccountFlatMethods {
      * Operation `account.settings.update` (mutation, beta, contract v2).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
-     *
-     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Set account timezone
      * ```ts

@@ -2,89 +2,89 @@
 // scripts/generate-public-api-client.ts. Do not hand-edit this file.
 
 import type { OperationInvoker, PublicApiOperationMetadata, RequestOptions } from '../client-core.js';
-import { declaredErrors } from '../error-templates.generated.js';
-import type { ApiOperationError, ProductsArchiveOutput, ProductsDiscountCodeReactivationsCreateOutput } from '../shared-types.generated.js';
+
+import type { ApiOperationError, StandardApiErrorCode, ContractsCancelOutputSubscriptionConfig, ProductsArchiveOutput, ProductsDiscountCodeReactivationsCreateOutput } from '../shared-types.generated.js';
 
 export type ProductsContractMap = {
   "products.archive": {
     input: { productId?: string | undefined; } & { confirm?: true | undefined; };
     output: ProductsArchiveOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
   };
   "products.create": {
-    input: { name: string; description?: string | undefined; status?: ("draft") | ("active") | ("archived") | undefined; contractTemplateId?: (string) | (null) | undefined; priceCents: number; currency: string; taxRateBps?: number | undefined; vatExemptionReason?: (string) | (null) | undefined; publicVisible?: boolean | undefined; } & { confirm?: true | undefined; };
+    input: { name: string; description?: string | undefined; status?: ("draft") | ("active") | ("archived") | undefined; contractTemplateId?: (string) | (null) | undefined; priceCents: number; currency: ("EUR") | ("USD"); taxRateBps?: number | undefined; vatExemptionReason?: (string) | (null) | undefined; taxCode?: (string) | (null) | undefined; billingMode?: ("one_time") | ("subscription") | undefined; subscriptionConfig?: (ContractsCancelOutputSubscriptionConfig) | (null) | undefined; publicVisible?: boolean | undefined; } & { confirm?: true | undefined; };
     output: ProductsArchiveOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_STATE") | ("CONFLICT")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "IDEMPOTENCY_KEY_REQUIRED" | "INVALID_STATE" | "CONFLICT">;
   };
   "products.digitalAssets.create": {
     input: { productId: string; storageId: string; filename: string; contentType?: string | undefined; size: number; };
     output: { id: string; storageId: string; filename: string; contentType: (string) | (null); size: number; createdAt: string; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("UNSUPPORTED_DIGITAL_ASSET")>;
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "UNSUPPORTED_DIGITAL_ASSET">;
   };
   "products.digitalAssets.delete": {
     input: { productId: string; assetId: string; } & { confirm?: true | undefined; };
     output: Record<string, never>;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
   };
   "products.digitalAssets.list": {
     input: { productId: string; limit?: number | undefined; cursor?: string | undefined; };
     output: { items: Array<{ id: string; storageId: string; filename: string; contentType: (string) | (null); size: number; createdAt: string; }>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
   };
   "products.discountCodeReactivations.create": {
     input: { id: string; };
     output: ProductsDiscountCodeReactivationsCreateOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
   };
   "products.discountCodes.create": {
-    input: { id?: string | undefined; name: string; description?: (string) | (null) | undefined; type: ("percentage") | ("fixed"); percentageBps?: number | undefined; amountCents?: number | undefined; currency?: "EUR" | undefined; limit?: (number) | (null) | undefined; expiresAt?: (string) | (null) | undefined; net?: boolean | undefined; productIds?: (Array<string>) | (null) | undefined; } & { confirm?: true | undefined; };
+    input: { id?: string | undefined; name: string; description?: (string) | (null) | undefined; type: ("percentage") | ("fixed"); percentageBps?: number | undefined; amountCents?: number | undefined; currency?: ("EUR") | ("USD") | undefined; limit?: (number) | (null) | undefined; expiresAt?: (string) | (null) | undefined; net?: boolean | undefined; productIds?: (Array<string>) | (null) | undefined; } & { confirm?: true | undefined; };
     output: ProductsDiscountCodeReactivationsCreateOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("CONFLICT")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "CONFLICT">;
   };
   "products.discountCodes.delete": {
     input: { id: string; } & { confirm?: true | undefined; };
     output: Record<string, never>;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
   };
   "products.discountCodes.list": {
-    input: { includeArchived?: boolean | undefined; limit?: number | undefined; cursor?: string | undefined; };
-    output: { items: Array<{ id: string; name: string; description: (string) | (null); type: ("percentage") | ("fixed"); percentageBps: (number) | (null); amountCents: (number) | (null); currency: "EUR"; limit: (number) | (null); usageCount: number; expiresAt: (string) | (null); net: boolean; status: ("active") | ("archived"); productIds: Array<string>; createdAt: string; updatedAt: string; paidPaymentCount: number; paidRevenueCents: number; }>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+    input: { include?: Array<"description"> | undefined; includeArchived?: boolean | undefined; limit?: number | undefined; cursor?: string | undefined; };
+    output: { items: Array<{ id: string; name: string; description: (string) | (null); type: ("percentage") | ("fixed"); percentageBps: (number) | (null); amountCents: (number) | (null); currency: ("EUR") | ("USD"); limit: (number) | (null); usageCount: number; expiresAt: (string) | (null); net: boolean; status: ("active") | ("archived"); productIds: Array<string>; createdAt: string; updatedAt: string; paidPaymentCount: number; paidRevenueCents: number; paidRevenueByCurrency: Array<{ currency: ("EUR") | ("USD"); paymentCount: number; revenueCents: number; }>; }>; nextCursor: (string) | (null); };
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
   };
   "products.discountCodes.update": {
-    input: { id: string; name: string; description?: (string) | (null) | undefined; type: ("percentage") | ("fixed"); percentageBps?: number | undefined; amountCents?: number | undefined; currency?: "EUR" | undefined; limit?: (number) | (null) | undefined; expiresAt?: (string) | (null) | undefined; net?: boolean | undefined; productIds?: (Array<string>) | (null) | undefined; } & { confirm?: true | undefined; };
+    input: { id: string; name: string; description?: (string) | (null) | undefined; type: ("percentage") | ("fixed"); percentageBps?: number | undefined; amountCents?: number | undefined; currency?: ("EUR") | ("USD") | undefined; limit?: (number) | (null) | undefined; expiresAt?: (string) | (null) | undefined; net?: boolean | undefined; productIds?: (Array<string>) | (null) | undefined; } & { confirm?: true | undefined; };
     output: ProductsDiscountCodeReactivationsCreateOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
   };
   "products.duplicate": {
     input: { productId?: string | undefined; id?: string | undefined; name?: string | undefined; } & { confirm?: true | undefined; };
     output: ProductsArchiveOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("INSTALLMENTS_DISABLED")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "INSTALLMENTS_DISABLED">;
   };
   "products.get": {
     input: { productId?: string | undefined; };
     output: ProductsArchiveOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode>;
   };
   "products.list": {
-    input: { status?: ("draft") | ("active") | ("archived") | undefined; includeArchived?: boolean | undefined; query?: string | undefined; cursor?: string | undefined; limit?: number | undefined; };
+    input: { include?: Array<("metadata") | ("description") | ("paymentConfig") | ("subscriptionConfig") | ("vatExemptionReason") | ("taxCode")> | undefined; status?: ("draft") | ("active") | ("archived") | undefined; includeArchived?: boolean | undefined; query?: string | undefined; cursor?: string | undefined; limit?: number | undefined; };
     output: { items: Array<ProductsArchiveOutput>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
   };
   "products.status.update": {
     input: { productId?: string | undefined; active?: boolean | undefined; enable?: boolean | undefined; status?: ("draft") | ("active") | ("archived") | undefined; } & { confirm?: true | undefined; };
     output: ProductsArchiveOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INSTALLMENTS_DISABLED")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "INSTALLMENTS_DISABLED">;
   };
   "products.unarchive": {
     input: { productId?: string | undefined; } & { confirm?: true | undefined; };
     output: ProductsArchiveOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
   };
   "products.update": {
-    input: { productId: string; name?: string | undefined; description?: string | undefined; status?: ("draft") | ("active") | ("archived") | undefined; contractTemplateId?: (string) | (null) | undefined; priceCents?: number | undefined; currency?: string | undefined; taxRateBps?: number | undefined; vatExemptionReason?: (string) | (null) | undefined; publicVisible?: boolean | undefined; } & { confirm?: true | undefined; };
+    input: { productId: string; name?: string | undefined; description?: string | undefined; status?: ("draft") | ("active") | ("archived") | undefined; contractTemplateId?: (string) | (null) | undefined; priceCents?: number | undefined; currency?: ("EUR") | ("USD") | undefined; confirmCurrencyChange?: boolean | undefined; taxRateBps?: number | undefined; vatExemptionReason?: (string) | (null) | undefined; taxCode?: (string) | (null) | undefined; billingMode?: ("one_time") | ("subscription") | undefined; subscriptionConfig?: (ContractsCancelOutputSubscriptionConfig) | (null) | undefined; publicVisible?: boolean | undefined; } & { confirm?: true | undefined; };
     output: ProductsArchiveOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_STATE") | ("CONFLICT")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "IDEMPOTENCY_KEY_REQUIRED" | "INVALID_STATE" | "CONFLICT">;
   };
 };
 
@@ -113,15 +113,12 @@ export const productsOperationMetadata: Readonly<Record<ProductsOperationId, Pub
   "products.archive": {
     kind: "mutation",
     stability: "beta",
-    contractVersion: 2,
+    contractVersion: 3,
     idempotencyRequired: true,
     cursor: false,
     method: "productsArchive",
     contractUri: "moreflow://operations/products.archive/contract",
     outputSchemaUri: "moreflow://operations/products.archive/output-schema",
-    get errors() {
-      return declaredErrors("products.archive", [22,25,16,1,2,3,4,5,6,7,8,9,10,11,1383]);
-    }
   },
   "products.create": {
     kind: "mutation",
@@ -132,9 +129,6 @@ export const productsOperationMetadata: Readonly<Record<ProductsOperationId, Pub
     method: "productsCreate",
     contractUri: "moreflow://operations/products.create/contract",
     outputSchemaUri: "moreflow://operations/products.create/output-schema",
-    get errors() {
-      return declaredErrors("products.create", [22,25,16,0,1,2,3,4,6,7,8,9,10,11,1384,1385]);
-    }
   },
   "products.digitalAssets.create": {
     kind: "mutation",
@@ -145,9 +139,6 @@ export const productsOperationMetadata: Readonly<Record<ProductsOperationId, Pub
     method: "productsDigitalAssetsCreate",
     contractUri: "moreflow://operations/products.digitalAssets.create/contract",
     outputSchemaUri: "moreflow://operations/products.digitalAssets.create/output-schema",
-    get errors() {
-      return declaredErrors("products.digitalAssets.create", [22,25,16,0,2,3,4,5,6,7,8,9,10,11,1386]);
-    }
   },
   "products.digitalAssets.delete": {
     kind: "mutation",
@@ -158,9 +149,6 @@ export const productsOperationMetadata: Readonly<Record<ProductsOperationId, Pub
     method: "productsDigitalAssetsDelete",
     contractUri: "moreflow://operations/products.digitalAssets.delete/contract",
     outputSchemaUri: "moreflow://operations/products.digitalAssets.delete/output-schema",
-    get errors() {
-      return declaredErrors("products.digitalAssets.delete", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11]);
-    }
   },
   "products.digitalAssets.list": {
     kind: "query",
@@ -171,35 +159,26 @@ export const productsOperationMetadata: Readonly<Record<ProductsOperationId, Pub
     method: "productsDigitalAssetsList",
     contractUri: "moreflow://operations/products.digitalAssets.list/contract",
     outputSchemaUri: "moreflow://operations/products.digitalAssets.list/output-schema",
-    get errors() {
-      return declaredErrors("products.digitalAssets.list", [22,25,16,0,2,3,4,7,8,9,10,11,1387]);
-    }
   },
   "products.discountCodeReactivations.create": {
     kind: "mutation",
     stability: "beta",
-    contractVersion: 2,
+    contractVersion: 3,
     idempotencyRequired: true,
     cursor: false,
     method: "productsDiscountCodeReactivationsCreate",
     contractUri: "moreflow://operations/products.discountCodeReactivations.create/contract",
     outputSchemaUri: "moreflow://operations/products.discountCodeReactivations.create/output-schema",
-    get errors() {
-      return declaredErrors("products.discountCodeReactivations.create", [22,25,16,0,2,3,4,5,6,7,8,9,10,11]);
-    }
   },
   "products.discountCodes.create": {
     kind: "mutation",
     stability: "beta",
-    contractVersion: 2,
+    contractVersion: 3,
     idempotencyRequired: true,
     cursor: false,
     method: "productsDiscountCodesCreate",
     contractUri: "moreflow://operations/products.discountCodes.create/contract",
     outputSchemaUri: "moreflow://operations/products.discountCodes.create/output-schema",
-    get errors() {
-      return declaredErrors("products.discountCodes.create", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,1388]);
-    }
   },
   "products.discountCodes.delete": {
     kind: "mutation",
@@ -210,48 +189,36 @@ export const productsOperationMetadata: Readonly<Record<ProductsOperationId, Pub
     method: "productsDiscountCodesDelete",
     contractUri: "moreflow://operations/products.discountCodes.delete/contract",
     outputSchemaUri: "moreflow://operations/products.discountCodes.delete/output-schema",
-    get errors() {
-      return declaredErrors("products.discountCodes.delete", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11]);
-    }
   },
   "products.discountCodes.list": {
     kind: "query",
     stability: "beta",
-    contractVersion: 2,
+    contractVersion: 3,
     idempotencyRequired: false,
     cursor: true,
     method: "productsDiscountCodesList",
     contractUri: "moreflow://operations/products.discountCodes.list/contract",
     outputSchemaUri: "moreflow://operations/products.discountCodes.list/output-schema",
-    get errors() {
-      return declaredErrors("products.discountCodes.list", [22,25,16,0,2,3,4,7,8,9,10,11,17]);
-    }
   },
   "products.discountCodes.update": {
     kind: "mutation",
     stability: "beta",
-    contractVersion: 2,
+    contractVersion: 3,
     idempotencyRequired: true,
     cursor: false,
     method: "productsDiscountCodesUpdate",
     contractUri: "moreflow://operations/products.discountCodes.update/contract",
     outputSchemaUri: "moreflow://operations/products.discountCodes.update/output-schema",
-    get errors() {
-      return declaredErrors("products.discountCodes.update", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11]);
-    }
   },
   "products.duplicate": {
     kind: "mutation",
     stability: "beta",
-    contractVersion: 2,
+    contractVersion: 3,
     idempotencyRequired: true,
     cursor: false,
     method: "productsDuplicate",
     contractUri: "moreflow://operations/products.duplicate/contract",
     outputSchemaUri: "moreflow://operations/products.duplicate/output-schema",
-    get errors() {
-      return declaredErrors("products.duplicate", [22,25,16,1,2,3,4,5,6,7,8,9,10,11,1389,1390]);
-    }
   },
   "products.get": {
     kind: "query",
@@ -262,9 +229,6 @@ export const productsOperationMetadata: Readonly<Record<ProductsOperationId, Pub
     method: "productsGet",
     contractUri: "moreflow://operations/products.get/contract",
     outputSchemaUri: "moreflow://operations/products.get/output-schema",
-    get errors() {
-      return declaredErrors("products.get", [22,25,16,0,2,3,4,7,8,9,10,11]);
-    }
   },
   "products.list": {
     kind: "query",
@@ -275,35 +239,26 @@ export const productsOperationMetadata: Readonly<Record<ProductsOperationId, Pub
     method: "productsList",
     contractUri: "moreflow://operations/products.list/contract",
     outputSchemaUri: "moreflow://operations/products.list/output-schema",
-    get errors() {
-      return declaredErrors("products.list", [22,25,16,0,2,3,4,7,8,9,10,11,470]);
-    }
   },
   "products.status.update": {
     kind: "mutation",
     stability: "beta",
-    contractVersion: 2,
+    contractVersion: 3,
     idempotencyRequired: true,
     cursor: false,
     method: "productsStatusUpdate",
     contractUri: "moreflow://operations/products.status.update/contract",
     outputSchemaUri: "moreflow://operations/products.status.update/output-schema",
-    get errors() {
-      return declaredErrors("products.status.update", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,1391]);
-    }
   },
   "products.unarchive": {
     kind: "mutation",
     stability: "beta",
-    contractVersion: 2,
+    contractVersion: 3,
     idempotencyRequired: true,
     cursor: false,
     method: "productsUnarchive",
     contractUri: "moreflow://operations/products.unarchive/contract",
     outputSchemaUri: "moreflow://operations/products.unarchive/output-schema",
-    get errors() {
-      return declaredErrors("products.unarchive", [22,25,16,1,2,3,4,5,6,7,8,9,10,11,1383]);
-    }
   },
   "products.update": {
     kind: "mutation",
@@ -314,9 +269,6 @@ export const productsOperationMetadata: Readonly<Record<ProductsOperationId, Pub
     method: "productsUpdate",
     contractUri: "moreflow://operations/products.update/contract",
     outputSchemaUri: "moreflow://operations/products.update/output-schema",
-    get errors() {
-      return declaredErrors("products.update", [22,25,16,0,1,2,3,4,6,7,8,9,10,11,1384,1385]);
-    }
   },
 };
 
@@ -329,7 +281,7 @@ export interface ProductsModuleClient {
    * pages; existing contracts and payments that reference it are untouched. Reversible with
    * products.unarchive.
    *
-   * Operation `products.archive` (mutation, beta, contract v2).
+   * Operation `products.archive` (mutation, beta, contract v3).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
    * set, and its retries reuse that key.
    * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -339,9 +291,6 @@ export interface ProductsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    *
    * @example Retire a discontinued offer
    * ```ts
@@ -383,9 +332,6 @@ export interface ProductsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: The resource changed concurrently, or linked client and contract records are
    *   inconsistent. Recovery: `operations.discovery.get`.
    *
@@ -420,8 +366,6 @@ export interface ProductsModuleClient {
    * set, and its retries reuse that key.
    *
    * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `UNSUPPORTED_DIGITAL_ASSET`: The digital asset file extension is not allowed or its size exceeds
    *   the maximum limit. Recovery: `operations.discovery.get`.
    *
@@ -457,9 +401,6 @@ export interface ProductsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    *
    * @example example
    * ```ts
@@ -516,13 +457,9 @@ export interface ProductsModuleClient {
    *
    * Restores an archived discount code to active status so it can be redeemed again.
    *
-   * Operation `products.discountCodeReactivations.create` (mutation, beta, contract v2).
+   * Operation `products.discountCodeReactivations.create` (mutation, beta, contract v3).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
    * set, and its retries reuse that key.
-   *
-   * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    *
    * @example example
    * ```ts
@@ -542,11 +479,11 @@ export interface ProductsModuleClient {
    * Create products discount code.
    *
    * Creates an account discount code with a unique name, a percentage (percentageBps) or fixed
-   * amount (amountCents), an optional description, usage limit, expiry time, and net-price flag. A
-   * name already used by another code returns CONFLICT with that code. Requires billing management
-   * rights, which the operation enforces.
+   * amount (amountCents in currency), an optional description, usage limit, expiry time, and
+   * net-price flag. A name already used by another code returns CONFLICT with that code. Requires
+   * billing management rights, which the operation enforces.
    *
-   * Operation `products.discountCodes.create` (mutation, beta, contract v2).
+   * Operation `products.discountCodes.create` (mutation, beta, contract v3).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
    * set, and its retries reuse that key.
    * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -556,9 +493,6 @@ export interface ProductsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: A discount code with the same name already exists in this account (active or
    *   archived). Recovery: `products.discountCodeReactivations.create`.
    *
@@ -606,9 +540,6 @@ export interface ProductsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    *
    * @example Archive a discount code that ended
    * ```ts
@@ -639,7 +570,7 @@ export interface ProductsModuleClient {
    * requires billing management rights. Active codes are returned by default; set includeArchived to
    * include archived codes. Read-only.
    *
-   * Operation `products.discountCodes.list` (query, beta, contract v2).
+   * Operation `products.discountCodes.list` (query, beta, contract v3).
    * Cursor-paginated: `iterate("products.discountCodes.list", input)` walks every page.
    *
    * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
@@ -675,7 +606,7 @@ export interface ProductsModuleClient {
    * percentageBps/amountCents are required on every call, so send the complete code. A code outside
    * the account returns NOT_FOUND. Requires billing management rights, which the operation enforces.
    *
-   * Operation `products.discountCodes.update` (mutation, beta, contract v2).
+   * Operation `products.discountCodes.update` (mutation, beta, contract v3).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
    * set, and its retries reuse that key.
    * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -685,9 +616,6 @@ export interface ProductsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    *
    * @example Raise an early-booking code to 20 percent
    * ```ts
@@ -726,7 +654,7 @@ export interface ProductsModuleClient {
    * Returns the new product, or null when the source does not exist; delete or archive the copy to
    * undo.
    *
-   * Operation `products.duplicate` (mutation, beta, contract v2).
+   * Operation `products.duplicate` (mutation, beta, contract v3).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
    * set, and its retries reuse that key.
    * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -736,9 +664,6 @@ export interface ProductsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `INSTALLMENTS_DISABLED`: The source product has installments enabled, but installments are not
    *   enabled or entitled for this account. Recovery: `billing.entitlements.get`.
    *
@@ -793,9 +718,9 @@ export interface ProductsModuleClient {
    * List products.
    *
    * Returns the account products in pages (limit up to 100, opaque cursor in nextCursor), each with
-   * name, price, currency, tax rate, status, and the fields needed to attach the product to a
-   * contract or checkout. Filter by status, include archived products, or narrow by a query on the
-   * name.
+   * name, price, currency, tax rate and status. Include metadata, description, paymentConfig,
+   * subscriptionConfig and vatExemptionReason for contract or checkout details. Filter by status,
+   * include archived products, or narrow by a query on the name. Read one with products.get.
    *
    * Operation `products.list` (query, stable, contract v1).
    * Cursor-paginated: `iterate("products.list", input)` walks every page.
@@ -828,7 +753,7 @@ export interface ProductsModuleClient {
    * configuration checks the account installment entitlement first. Returns the updated product, or
    * null when it does not exist; the change is local and reversible by setting another status.
    *
-   * Operation `products.status.update` (mutation, beta, contract v2).
+   * Operation `products.status.update` (mutation, beta, contract v3).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
    * set, and its retries reuse that key.
    * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -838,9 +763,6 @@ export interface ProductsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `INSTALLMENTS_DISABLED`: Activating a product with installments enabled while installments are
    *   not enabled or entitled for this account. Recovery: `operations.discovery.get`.
    *
@@ -873,7 +795,7 @@ export interface ProductsModuleClient {
    * Restores an archived product to draft status so it appears in listings again and can be
    * activated. Reversible with products.archive.
    *
-   * Operation `products.unarchive` (mutation, beta, contract v2).
+   * Operation `products.unarchive` (mutation, beta, contract v3).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
    * set, and its retries reuse that key.
    * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -883,9 +805,6 @@ export interface ProductsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    *
    * @example Restore an archived offer
    * ```ts
@@ -913,9 +832,9 @@ export interface ProductsModuleClient {
    *
    * Applies a JSON Merge Patch to the product named by productId: only the fields sent change, null
    * clears contractTemplateId or vatExemptionReason, and an empty description clears it. Price
-   * (priceCents, gross in cents), currency, tax rate, status, public visibility, name, and contract
-   * template are patchable. Returns the stored product, or NOT_FOUND when the product does not
-   * belong to the account.
+   * (priceCents, gross in cents), currency (with confirmCurrencyChange, until the first sale), tax
+   * rate, status, public visibility, name, and contract template are patchable. Returns the stored
+   * product, or NOT_FOUND when the product does not belong to the account.
    *
    * Operation `products.update` (mutation, stable, contract v1).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
@@ -927,9 +846,6 @@ export interface ProductsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: The resource changed concurrently, or linked client and contract records are
    *   inconsistent. Recovery: `operations.discovery.get`.
    *
@@ -958,7 +874,7 @@ export interface ProductsFlatMethods {
    * pages; existing contracts and payments that reference it are untouched. Reversible with
    * products.unarchive.
    *
-   * Operation `products.archive` (mutation, beta, contract v2).
+   * Operation `products.archive` (mutation, beta, contract v3).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
    * set, and its retries reuse that key.
    * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -968,9 +884,6 @@ export interface ProductsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    *
    * @example Retire a discontinued offer
    * ```ts
@@ -1012,9 +925,6 @@ export interface ProductsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: The resource changed concurrently, or linked client and contract records are
    *   inconsistent. Recovery: `operations.discovery.get`.
    *
@@ -1049,8 +959,6 @@ export interface ProductsFlatMethods {
    * set, and its retries reuse that key.
    *
    * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `UNSUPPORTED_DIGITAL_ASSET`: The digital asset file extension is not allowed or its size exceeds
    *   the maximum limit. Recovery: `operations.discovery.get`.
    *
@@ -1086,9 +994,6 @@ export interface ProductsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    *
    * @example example
    * ```ts
@@ -1145,13 +1050,9 @@ export interface ProductsFlatMethods {
    *
    * Restores an archived discount code to active status so it can be redeemed again.
    *
-   * Operation `products.discountCodeReactivations.create` (mutation, beta, contract v2).
+   * Operation `products.discountCodeReactivations.create` (mutation, beta, contract v3).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
    * set, and its retries reuse that key.
-   *
-   * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    *
    * @example example
    * ```ts
@@ -1171,11 +1072,11 @@ export interface ProductsFlatMethods {
    * Create products discount code.
    *
    * Creates an account discount code with a unique name, a percentage (percentageBps) or fixed
-   * amount (amountCents), an optional description, usage limit, expiry time, and net-price flag. A
-   * name already used by another code returns CONFLICT with that code. Requires billing management
-   * rights, which the operation enforces.
+   * amount (amountCents in currency), an optional description, usage limit, expiry time, and
+   * net-price flag. A name already used by another code returns CONFLICT with that code. Requires
+   * billing management rights, which the operation enforces.
    *
-   * Operation `products.discountCodes.create` (mutation, beta, contract v2).
+   * Operation `products.discountCodes.create` (mutation, beta, contract v3).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
    * set, and its retries reuse that key.
    * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -1185,9 +1086,6 @@ export interface ProductsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: A discount code with the same name already exists in this account (active or
    *   archived). Recovery: `products.discountCodeReactivations.create`.
    *
@@ -1235,9 +1133,6 @@ export interface ProductsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    *
    * @example Archive a discount code that ended
    * ```ts
@@ -1268,7 +1163,7 @@ export interface ProductsFlatMethods {
    * requires billing management rights. Active codes are returned by default; set includeArchived to
    * include archived codes. Read-only.
    *
-   * Operation `products.discountCodes.list` (query, beta, contract v2).
+   * Operation `products.discountCodes.list` (query, beta, contract v3).
    * Cursor-paginated: `iterate("products.discountCodes.list", input)` walks every page.
    *
    * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
@@ -1304,7 +1199,7 @@ export interface ProductsFlatMethods {
    * percentageBps/amountCents are required on every call, so send the complete code. A code outside
    * the account returns NOT_FOUND. Requires billing management rights, which the operation enforces.
    *
-   * Operation `products.discountCodes.update` (mutation, beta, contract v2).
+   * Operation `products.discountCodes.update` (mutation, beta, contract v3).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
    * set, and its retries reuse that key.
    * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -1314,9 +1209,6 @@ export interface ProductsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    *
    * @example Raise an early-booking code to 20 percent
    * ```ts
@@ -1355,7 +1247,7 @@ export interface ProductsFlatMethods {
    * Returns the new product, or null when the source does not exist; delete or archive the copy to
    * undo.
    *
-   * Operation `products.duplicate` (mutation, beta, contract v2).
+   * Operation `products.duplicate` (mutation, beta, contract v3).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
    * set, and its retries reuse that key.
    * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -1365,9 +1257,6 @@ export interface ProductsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `INSTALLMENTS_DISABLED`: The source product has installments enabled, but installments are not
    *   enabled or entitled for this account. Recovery: `billing.entitlements.get`.
    *
@@ -1422,9 +1311,9 @@ export interface ProductsFlatMethods {
    * List products.
    *
    * Returns the account products in pages (limit up to 100, opaque cursor in nextCursor), each with
-   * name, price, currency, tax rate, status, and the fields needed to attach the product to a
-   * contract or checkout. Filter by status, include archived products, or narrow by a query on the
-   * name.
+   * name, price, currency, tax rate and status. Include metadata, description, paymentConfig,
+   * subscriptionConfig and vatExemptionReason for contract or checkout details. Filter by status,
+   * include archived products, or narrow by a query on the name. Read one with products.get.
    *
    * Operation `products.list` (query, stable, contract v1).
    * Cursor-paginated: `iterate("products.list", input)` walks every page.
@@ -1457,7 +1346,7 @@ export interface ProductsFlatMethods {
    * configuration checks the account installment entitlement first. Returns the updated product, or
    * null when it does not exist; the change is local and reversible by setting another status.
    *
-   * Operation `products.status.update` (mutation, beta, contract v2).
+   * Operation `products.status.update` (mutation, beta, contract v3).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
    * set, and its retries reuse that key.
    * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -1467,9 +1356,6 @@ export interface ProductsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `INSTALLMENTS_DISABLED`: Activating a product with installments enabled while installments are
    *   not enabled or entitled for this account. Recovery: `operations.discovery.get`.
    *
@@ -1502,7 +1388,7 @@ export interface ProductsFlatMethods {
    * Restores an archived product to draft status so it appears in listings again and can be
    * activated. Reversible with products.archive.
    *
-   * Operation `products.unarchive` (mutation, beta, contract v2).
+   * Operation `products.unarchive` (mutation, beta, contract v3).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
    * set, and its retries reuse that key.
    * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -1512,9 +1398,6 @@ export interface ProductsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    *
    * @example Restore an archived offer
    * ```ts
@@ -1542,9 +1425,9 @@ export interface ProductsFlatMethods {
    *
    * Applies a JSON Merge Patch to the product named by productId: only the fields sent change, null
    * clears contractTemplateId or vatExemptionReason, and an empty description clears it. Price
-   * (priceCents, gross in cents), currency, tax rate, status, public visibility, name, and contract
-   * template are patchable. Returns the stored product, or NOT_FOUND when the product does not
-   * belong to the account.
+   * (priceCents, gross in cents), currency (with confirmCurrencyChange, until the first sale), tax
+   * rate, status, public visibility, name, and contract template are patchable. Returns the stored
+   * product, or NOT_FOUND when the product does not belong to the account.
    *
    * Operation `products.update` (mutation, stable, contract v1).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
@@ -1556,9 +1439,6 @@ export interface ProductsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: The resource changed concurrently, or linked client and contract records are
    *   inconsistent. Recovery: `operations.discovery.get`.
    *

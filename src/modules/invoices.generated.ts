@@ -2,89 +2,89 @@
 // scripts/generate-public-api-client.ts. Do not hand-edit this file.
 
 import type { ApiClientId, OperationInvoker, PublicApiOperationMetadata, RequestOptions } from '../client-core.js';
-import { declaredErrors } from '../error-templates.generated.js';
-import type { ApiOperationError, ContractsPaymentRemindersGetOutputHistory, InvoicesCancelOutput } from '../shared-types.generated.js';
+
+import type { ApiOperationError, StandardApiErrorCode, ContractsPaymentRemindersGetOutputHistory, InvoicesCancelOutput } from '../shared-types.generated.js';
 
 export type InvoicesContractMap = {
   "invoices.cancel": {
     input: { invoiceId: string; } & { confirm?: true | undefined; };
     output: InvoicesCancelOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_IN_PROGRESS") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_STATE") | ("CONFLICT") | ("IDEMPOTENCY_CONFLICT") | ("AUTOMATION_TRIGGER_DISPATCHER_UNAVAILABLE")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "IDEMPOTENCY_KEY_REQUIRED" | "INVALID_STATE" | "CONFLICT" | "AUTOMATION_TRIGGER_DISPATCHER_UNAVAILABLE">;
   };
   "invoices.create": {
-    input: { clientId: ApiClientId; contractId?: string | undefined; totalNetCents?: number | undefined; totalGrossCents?: number | undefined; amountNetCents?: number | undefined; amountGrossCents?: number | undefined; currency: ("EUR") | ("USD"); type: ("contract") | ("product") | ("meeting") | ("offer") | ("manual"); items: Array<{ productId?: (string) | (null) | undefined; name: string; description?: (string) | (null) | undefined; quantity: number; unitNetCents: number; unitGrossCents: number; currency?: ("EUR") | ("USD") | undefined; vatPercentage?: number | undefined; vatExemptionReason?: (string) | (null) | undefined; priceBasis?: (("net") | ("gross")) | (null) | undefined; }>; dueAt?: string | undefined; ccEmails?: Array<string> | undefined; servicePeriodStartDate?: string | undefined; servicePeriodEndDate?: string | undefined; language?: ("de") | ("en") | undefined; } & { confirm?: true | undefined; };
-    output: { id: string; clientId: ApiClientId; contractId: (string) | (null); invoiceNumber: number; status: ("draft") | ("sent") | ("paid") | ("overdue") | ("cancelled") | ("refunded"); type: ("contract") | ("product") | ("meeting") | ("offer") | ("manual"); totalNetCents: number; totalGrossCents: number; currency: ("EUR") | ("USD"); dueAt: (string) | (null); sentAt: (string) | (null); paidAt: (string) | (null); clientFirstName: (string) | (null); clientLastName: (string) | (null); clientName: (string) | (null); sentToEmail: (string) | (null); ccEmails: Array<string>; language: (("de") | ("en")) | (null); servicePeriodStartDate: (string) | (null); servicePeriodEndDate: (string) | (null); createdAt: string; updatedAt: string; lineItems: Array<{ productId: (string) | (null); name: string; description: (string) | (null); quantity: number; unitNetCents: number; unitGrossCents: number; currency: string; vatPercentage: number; vatExemptionReason: (string) | (null); priceBasis: (("net") | ("gross")) | (null); }>; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("CONFLICT")>;
+    input: { clientId: string; contractId?: string | undefined; totalNetCents?: number | undefined; totalGrossCents?: number | undefined; amountNetCents?: number | undefined; amountGrossCents?: number | undefined; currency: ("EUR") | ("USD"); type: ("contract") | ("product") | ("meeting") | ("offer") | ("manual"); items: Array<{ productId?: (string) | (null) | undefined; name: string; description?: (string) | (null) | undefined; quantity: number; unitNetCents: number; unitGrossCents: number; currency?: ("EUR") | ("USD") | undefined; vatPercentage?: number | undefined; vatExemptionReason?: (string) | (null) | undefined; priceBasis?: (("net") | ("gross")) | (null) | undefined; }>; dueAt?: string | undefined; ccEmails?: Array<string> | undefined; servicePeriodStartDate?: string | undefined; servicePeriodEndDate?: string | undefined; language?: ("de") | ("en") | undefined; } & { confirm?: true | undefined; };
+    output: { id: string; clientId: string; contractId: (string) | (null); invoiceNumber: number; status: ("draft") | ("sent") | ("paid") | ("overdue") | ("cancelled") | ("refunded"); type: ("contract") | ("product") | ("meeting") | ("offer") | ("manual"); totalNetCents: number; totalGrossCents: number; currency: ("EUR") | ("USD"); dueAt: (string) | (null); sentAt: (string) | (null); paidAt: (string) | (null); clientFirstName: (string) | (null); clientLastName: (string) | (null); clientName: (string) | (null); sentToEmail: (string) | (null); ccEmails: Array<string>; language: (("de") | ("en")) | (null); servicePeriodStartDate: (string) | (null); servicePeriodEndDate: (string) | (null); createdAt: string; updatedAt: string; lineItems: Array<{ productId: (string) | (null); name: string; description: (string) | (null); quantity: number; unitNetCents: number; unitGrossCents: number; currency: ("EUR") | ("USD"); vatPercentage: number; vatExemptionReason: (string) | (null); priceBasis: (("net") | ("gross")) | (null); }>; };
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "CONFLICT">;
   };
   "invoices.datevExport.get": {
     input: { dateFrom: string; dateTo: string; chartOfAccounts?: ("skr03") | ("skr04") | undefined; consultantNumber?: number | undefined; clientNumber?: number | undefined; };
-    output: { id: "datev_export"; fileName: string; contentType: "application/zip"; zipBase64: string; csvFileName: string; documentCount: number; bookingCount: number; documentsWithoutPdf: Array<number>; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_INPUT") | ("INVALID_STATE")>;
+    output: { id: "datev_export"; fileName: string; contentType: "application/zip"; zipBase64: string; csvFileName: string; documentCount: number; bookingCount: number; documentsWithoutPdf: Array<number>; excludedDocumentCount: number; excludedDocuments: Array<{ invoiceNumber: number; documentKind: ("invoice") | ("cancellation") | ("credit_note"); reversesCreditNote: (true) | (null); currency: ("EUR") | ("USD"); reason: "no_exchange_rate"; }>; excludedForVatRate: Array<{ invoiceNumber: number; documentKind: ("invoice") | ("cancellation") | ("credit_note"); reversesCreditNote: (true) | (null); currency: ("EUR") | ("USD"); reason: ("unsupported_vat_rate") | ("corrected_invoice_left_out"); unsupportedVatPercentages: Array<number>; correctedInvoiceNumber: (number) | (null); }>; };
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_INPUT" | "INVALID_STATE">;
   };
   "invoices.downloadUrl.get": {
     input: { invoiceId?: string | undefined; };
     output: { id: string; invoiceUrl: string; filename: string; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVOICE_FILE_UNAVAILABLE") | ("STORAGE_PRESIGN_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode | "INVOICE_FILE_UNAVAILABLE" | "STORAGE_PRESIGN_ERROR">;
   };
   "invoices.eInvoice.get": {
     input: { invoiceId: string; };
     output: { id: string; invoiceNumber: number; profile: ("xrechnung") | ("en16931") | ("other"); fileName: string; contentType: "application/xml"; xml: string; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVOICE_FILE_UNAVAILABLE")>;
+    error: ApiOperationError<StandardApiErrorCode | "INVOICE_FILE_UNAVAILABLE">;
   };
   "invoices.eInvoiceReadiness.get": {
-    input: { clientId: ApiClientId; items?: Array<{ taxRateBps: number; }> | undefined; dueAt?: string | undefined; };
-    output: { id: "e_invoice_readiness"; clientId: ApiClientId; profile: ("en16931") | ("xrechnung"); ready: boolean; issues: Array<{ code: ("SELLER_NAME_MISSING") | ("SELLER_ADDRESS_INCOMPLETE") | ("SELLER_COUNTRY_UNKNOWN") | ("SELLER_TAX_IDENTIFIER_MISSING") | ("SELLER_CONTACT_INCOMPLETE") | ("SELLER_IBAN_MISSING") | ("BUYER_NAME_MISSING") | ("BUYER_ADDRESS_INCOMPLETE") | ("BUYER_COUNTRY_UNKNOWN") | ("BUYER_EMAIL_MISSING") | ("BUYER_VAT_ID_MISSING"); party: ("seller") | ("buyer"); fields: Array<string>; blocking: boolean; message: string; recovery: { operation: ("account.company.update") | ("clients.update"); args: Record<string, string>; requiredFields: Array<string>; }; }>; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    input: { clientId: string; items?: Array<{ taxRateBps: number; }> | undefined; dueAt?: string | undefined; };
+    output: { id: "e_invoice_readiness"; clientId: string; profile: ("en16931") | ("xrechnung"); ready: boolean; issues: Array<{ code: ("SELLER_NAME_MISSING") | ("SELLER_ADDRESS_INCOMPLETE") | ("SELLER_COUNTRY_UNKNOWN") | ("SELLER_TAX_IDENTIFIER_MISSING") | ("SELLER_CONTACT_INCOMPLETE") | ("SELLER_IBAN_MISSING") | ("BUYER_NAME_MISSING") | ("BUYER_ADDRESS_INCOMPLETE") | ("BUYER_COUNTRY_UNKNOWN") | ("BUYER_EMAIL_MISSING") | ("BUYER_VAT_ID_MISSING"); party: ("seller") | ("buyer"); fields: Array<string>; blocking: boolean; message: string; recovery: { operation: ("account.company.update") | ("clients.update"); args: Record<string, string>; requiredFields: Array<string>; }; }>; };
+    error: ApiOperationError<StandardApiErrorCode>;
   };
   "invoices.emailSends.create": {
     input: { invoiceId: string; recipient?: { contactPointId: string; } | undefined; expectedEmail?: string | undefined; ccEmails?: Array<string> | undefined; } & { confirm?: true | undefined; };
     output: { id: string; invoiceId: string; deliveries: Array<{ recipientRole: ("client") | ("account_owner"); messageId: (string) | (null); }>; recipientEmail: (string) | (null); ccEmails: Array<string>; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_STATE") | ("CONFLICT") | ("RECIPIENT_NOT_ON_CLIENT") | ("RECIPIENT_WRONG_KIND") | ("CLIENT_NO_EMAIL") | ("PROVIDER_ERROR") | ("PROVIDER_UNAVAILABLE") | ("PROVIDER_AUTH_ERROR") | ("CONFIGURATION_ERROR") | ("OUTBOUND_GOVERNOR_BLOCKED")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "IDEMPOTENCY_KEY_REQUIRED" | "INVALID_STATE" | "CONFLICT" | "RECIPIENT_NOT_ON_CLIENT" | "RECIPIENT_WRONG_KIND" | "CLIENT_NO_EMAIL" | "PROVIDER_ERROR" | "PROVIDER_UNAVAILABLE" | "PROVIDER_AUTH_ERROR" | "CONFIGURATION_ERROR" | "OUTBOUND_GOVERNOR_BLOCKED">;
   };
   "invoices.get": {
     input: { invoiceId: string; };
-    output: { id: string; clientId: ApiClientId; contractId: (string) | (null); invoiceNumber: number; status: ("draft") | ("sent") | ("paid") | ("overdue") | ("cancelled") | ("refunded"); type: ("contract") | ("product") | ("meeting") | ("offer") | ("manual"); totalNetCents: number; totalGrossCents: number; currency: ("EUR") | ("USD"); dueAt: (string) | (null); sentAt: (string) | (null); paidAt: (string) | (null); clientFirstName: (string) | (null); clientLastName: (string) | (null); clientName: (string) | (null); sentToEmail: (string) | (null); ccEmails: Array<string>; language: (("de") | ("en")) | (null); servicePeriodStartDate: (string) | (null); servicePeriodEndDate: (string) | (null); createdAt: string; updatedAt: string; lineItems: Array<{ productId: (string) | (null); name: string; description: (string) | (null); quantity: number; unitNetCents: number; unitGrossCents: number; currency: string; vatPercentage: number; vatExemptionReason: (string) | (null); priceBasis: (("net") | ("gross")) | (null); }>; clientEmail: (string) | (null); fileAvailable: boolean; correctionKind: (("cancellation") | ("credit_note")) | (null); correctsInvoice: ({ id: string; invoiceNumber: number; }) | (null); correctionDocuments: Array<{ id: string; invoiceNumber: number; kind: ("cancellation") | ("credit_note"); totalGrossCents: number; currency: ("EUR") | ("USD"); createdAt: string; }>; capabilities: { canDownload: boolean; canSendEmail: boolean; canMarkSent: boolean; canMarkPaid: boolean; canCancel: boolean; canRefund: boolean; }; paymentLinkUrl: (string) | (null); payments: Array<{ id: string; amountCents: number; currency: string; status: ("pending") | ("requires_action") | ("succeeded") | ("failed") | ("refunded") | ("cancelled") | ("voided"); paymentMethod: string; paidAt: (string) | (null); }>; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    output: { id: string; clientId: string; contractId: (string) | (null); invoiceNumber: number; status: ("draft") | ("sent") | ("paid") | ("overdue") | ("cancelled") | ("refunded"); type: ("contract") | ("product") | ("meeting") | ("offer") | ("manual"); totalNetCents: number; totalGrossCents: number; currency: ("EUR") | ("USD"); dueAt: (string) | (null); sentAt: (string) | (null); paidAt: (string) | (null); clientFirstName: (string) | (null); clientLastName: (string) | (null); clientName: (string) | (null); sentToEmail: (string) | (null); ccEmails: Array<string>; language: (("de") | ("en")) | (null); servicePeriodStartDate: (string) | (null); servicePeriodEndDate: (string) | (null); createdAt: string; updatedAt: string; lineItems: Array<{ productId: (string) | (null); name: string; description: (string) | (null); quantity: number; unitNetCents: number; unitGrossCents: number; currency: ("EUR") | ("USD"); vatPercentage: number; vatExemptionReason: (string) | (null); priceBasis: (("net") | ("gross")) | (null); }>; clientEmail: (string) | (null); fileAvailable: boolean; correctionKind: (("cancellation") | ("credit_note")) | (null); correctsInvoice: ({ id: string; invoiceNumber: number; }) | (null); correctionDocuments: Array<{ id: string; invoiceNumber: number; kind: ("cancellation") | ("credit_note"); totalGrossCents: number; currency: ("EUR") | ("USD"); createdAt: string; reversedBy: ({ id: string; invoiceNumber: number; createdAt: string; }) | (null); }>; capabilities: { canDownload: boolean; canSendEmail: boolean; canMarkSent: boolean; canMarkPaid: boolean; canCancel: boolean; canRefund: boolean; canDownloadEInvoice: (boolean) | (null); }; taxRows: Array<{ label: (string) | (null); jurisdiction: (string) | (null); ratePercent: (string) | (null); taxCents: number; currency: ("EUR") | ("USD"); }>; paymentLinkUrl: (string) | (null); payments: Array<{ id: string; amountCents: number; currency: string; status: ("pending") | ("requires_action") | ("succeeded") | ("failed") | ("refunded") | ("cancelled") | ("voided"); paymentMethod: string; paidAt: (string) | (null); canVoid: boolean; dispute: ({ state: ("inquiry") | ("open") | ("won") | ("lost") | ("closed"); amountCents: number; currency: string; reason: (string) | (null); evidenceDueAt: (string) | (null); stateChangedAt: string; }) | (null); }>; };
+    error: ApiOperationError<StandardApiErrorCode>;
   };
   "invoices.list": {
-    input: { clientId?: ApiClientId | undefined; contractId?: string | undefined; statuses?: Array<("draft") | ("sent") | ("paid") | ("overdue") | ("cancelled") | ("refunded")> | undefined; dueStartAt?: string | undefined; dueEndAt?: string | undefined; createdStartAt?: string | undefined; createdEndAt?: string | undefined; query?: string | undefined; orderBy?: ("invoiceNumber asc") | ("invoiceNumber desc") | ("createdAt asc") | ("createdAt desc") | ("totalGross asc") | ("totalGross desc") | ("status asc") | ("status desc") | ("client asc") | ("client desc") | undefined; limit?: number | undefined; cursor?: string | undefined; includeTotal?: boolean | undefined; };
-    output: { nextCursor: (string) | (null); items: Array<{ id: string; clientId: ApiClientId; contractId: (string) | (null); invoiceNumber: number; status: ("draft") | ("sent") | ("paid") | ("overdue") | ("cancelled") | ("refunded"); type: ("contract") | ("product") | ("meeting") | ("offer") | ("manual"); totalNetCents: number; totalGrossCents: number; currency: ("EUR") | ("USD"); dueAt: (string) | (null); sentAt: (string) | (null); paidAt: (string) | (null); clientFirstName: (string) | (null); clientLastName: (string) | (null); clientName: (string) | (null); sentToEmail: (string) | (null); ccEmails: Array<string>; language: (("de") | ("en")) | (null); servicePeriodStartDate: (string) | (null); servicePeriodEndDate: (string) | (null); createdAt: string; updatedAt: string; lineItems: Array<{ productId: (string) | (null); name: string; description: (string) | (null); quantity: number; unitNetCents: number; unitGrossCents: number; currency: string; vatPercentage: number; vatExemptionReason: (string) | (null); priceBasis: (("net") | ("gross")) | (null); }>; clientEmail: (string) | (null); fileAvailable: boolean; correctionKind: (("cancellation") | ("credit_note")) | (null); correctsInvoice: ({ id: string; invoiceNumber: number; }) | (null); correctionDocuments: Array<{ id: string; invoiceNumber: number; kind: ("cancellation") | ("credit_note"); totalGrossCents: number; currency: ("EUR") | ("USD"); createdAt: string; }>; capabilities: { canDownload: boolean; canSendEmail: boolean; canMarkSent: boolean; canMarkPaid: boolean; canCancel: boolean; canRefund: boolean; }; }>; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+    input: { clientId?: string | undefined; contractId?: string | undefined; statuses?: Array<("draft") | ("sent") | ("paid") | ("overdue") | ("cancelled") | ("refunded")> | undefined; dueStartAt?: string | undefined; dueEndAt?: string | undefined; createdStartAt?: string | undefined; createdEndAt?: string | undefined; query?: string | undefined; orderBy?: ("invoiceNumber asc") | ("invoiceNumber desc") | ("createdAt asc") | ("createdAt desc") | ("totalGross asc") | ("totalGross desc") | ("status asc") | ("status desc") | ("client asc") | ("client desc") | undefined; limit?: number | undefined; cursor?: string | undefined; includeTotal?: boolean | undefined; include?: Array<("correctionDocuments") | ("lineItems") | ("ccEmails") | ("correctsInvoice") | ("servicePeriodStartDate") | ("servicePeriodEndDate") | ("sentToEmail") | ("clientEmail") | ("clientFirstName") | ("clientLastName") | ("clientName") | ("contractId")> | undefined; };
+    output: { nextCursor: (string) | (null); items: Array<{ id: string; clientId: string; contractId: (string) | (null); invoiceNumber: number; status: ("draft") | ("sent") | ("paid") | ("overdue") | ("cancelled") | ("refunded"); type: ("contract") | ("product") | ("meeting") | ("offer") | ("manual"); totalNetCents: number; totalGrossCents: number; currency: ("EUR") | ("USD"); dueAt: (string) | (null); sentAt: (string) | (null); paidAt: (string) | (null); clientFirstName: (string) | (null); clientLastName: (string) | (null); clientName: (string) | (null); sentToEmail: (string) | (null); ccEmails: Array<string>; language: (("de") | ("en")) | (null); servicePeriodStartDate: (string) | (null); servicePeriodEndDate: (string) | (null); createdAt: string; updatedAt: string; lineItems: Array<{ productId: (string) | (null); name: string; description: (string) | (null); quantity: number; unitNetCents: number; unitGrossCents: number; currency: ("EUR") | ("USD"); vatPercentage: number; vatExemptionReason: (string) | (null); priceBasis: (("net") | ("gross")) | (null); }>; clientEmail: (string) | (null); fileAvailable: boolean; correctionKind: (("cancellation") | ("credit_note")) | (null); correctsInvoice: ({ id: string; invoiceNumber: number; }) | (null); correctionDocuments: Array<{ id: string; invoiceNumber: number; kind: ("cancellation") | ("credit_note"); totalGrossCents: number; currency: ("EUR") | ("USD"); createdAt: string; reversedBy: ({ id: string; invoiceNumber: number; createdAt: string; }) | (null); }>; capabilities: { canDownload: boolean; canSendEmail: boolean; canMarkSent: boolean; canMarkPaid: boolean; canCancel: boolean; canRefund: boolean; }; }>; };
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
   };
   "invoices.overdue.list": {
-    input: { limit?: number | undefined; cursor?: string | undefined; clientId?: ApiClientId | undefined; contractId?: string | undefined; dueStartAt?: string | undefined; };
-    output: { items: Array<{ id: string; clientId: ApiClientId; contractId: (string) | (null); invoiceNumber: number; status: ("draft") | ("sent") | ("paid") | ("overdue") | ("cancelled") | ("refunded"); type: ("contract") | ("product") | ("meeting") | ("offer") | ("manual"); totalNetCents: number; totalGrossCents: number; currency: ("EUR") | ("USD"); dueAt: (string) | (null); sentAt: (string) | (null); paidAt: (string) | (null); clientFirstName: (string) | (null); clientLastName: (string) | (null); clientName: (string) | (null); sentToEmail: (string) | (null); ccEmails: Array<string>; language: (("de") | ("en")) | (null); servicePeriodStartDate: (string) | (null); servicePeriodEndDate: (string) | (null); createdAt: string; updatedAt: string; items: Array<{ productId: (string) | (null); name: string; description: (string) | (null); quantity: number; unitNetCents: number; unitGrossCents: number; currency: string; vatPercentage: number; vatExemptionReason: (string) | (null); priceBasis: (("net") | ("gross")) | (null); }>; }>; nextCursor: (string) | (null); totalCount: number; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+    input: { limit?: number | undefined; cursor?: string | undefined; clientId?: string | undefined; contractId?: string | undefined; dueStartAt?: string | undefined; include?: Array<"items"> | undefined; };
+    output: { items: Array<{ id: string; clientId: ApiClientId; contractId: (string) | (null); invoiceNumber: number; status: ("draft") | ("sent") | ("paid") | ("overdue") | ("cancelled") | ("refunded"); type: ("contract") | ("product") | ("meeting") | ("offer") | ("manual"); totalNetCents: number; totalGrossCents: number; currency: ("EUR") | ("USD"); dueAt: (string) | (null); sentAt: (string) | (null); paidAt: (string) | (null); clientFirstName: (string) | (null); clientLastName: (string) | (null); clientName: (string) | (null); sentToEmail: (string) | (null); ccEmails: Array<string>; language: (("de") | ("en")) | (null); servicePeriodStartDate: (string) | (null); servicePeriodEndDate: (string) | (null); createdAt: string; updatedAt: string; items: Array<{ productId: (string) | (null); name: string; description: (string) | (null); quantity: number; unitNetCents: number; unitGrossCents: number; currency: ("EUR") | ("USD"); vatPercentage: number; vatExemptionReason: (string) | (null); priceBasis: (("net") | ("gross")) | (null); }>; }>; nextCursor: (string) | (null); totalCount: number; };
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
   };
   "invoices.pay": {
-    input: { invoiceId: string; } & { confirm?: true | undefined; };
+    input: { invoiceId: string; receivedAt?: string | undefined; } & { confirm?: true | undefined; };
     output: InvoicesCancelOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_IN_PROGRESS") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_STATE") | ("CONFLICT") | ("IDEMPOTENCY_CONFLICT") | ("AUTOMATION_TRIGGER_DISPATCHER_UNAVAILABLE")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "IDEMPOTENCY_KEY_REQUIRED" | "INVALID_STATE" | "CONFLICT" | "AUTOMATION_TRIGGER_DISPATCHER_UNAVAILABLE">;
   };
   "invoices.paymentReminders.get": {
     input: { invoiceId: string; };
     output: { id: string; stage: ("none") | ("reminder_sent") | ("warning_sent"); history: Array<ContractsPaymentRemindersGetOutputHistory>; historyTruncated: boolean; paymentRemindersEnabled: (boolean) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_STATE")>;
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE">;
   };
   "invoices.pdf.create": {
     input: { invoiceId?: string | undefined; contractId?: string | undefined; } & { confirm?: true | undefined; };
     output: { id: string; fileId: (string) | (null); storageId: (string) | (null); filename: (string) | (null); size: (number) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
   };
   "invoices.send": {
     input: { invoiceId: string; } & { confirm?: true | undefined; };
     output: InvoicesCancelOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_IN_PROGRESS") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_STATE") | ("CONFLICT") | ("IDEMPOTENCY_CONFLICT") | ("AUTOMATION_TRIGGER_DISPATCHER_UNAVAILABLE")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "IDEMPOTENCY_KEY_REQUIRED" | "INVALID_STATE" | "CONFLICT" | "AUTOMATION_TRIGGER_DISPATCHER_UNAVAILABLE">;
   };
   "invoices.summary.get": {
-    input: { clientId?: ApiClientId | undefined; statuses?: Array<("draft") | ("sent") | ("paid") | ("overdue") | ("cancelled") | ("refunded")> | undefined; createdStartAt?: string | undefined; createdEndAt?: string | undefined; query?: string | undefined; };
+    input: { clientId?: string | undefined; statuses?: Array<("draft") | ("sent") | ("paid") | ("overdue") | ("cancelled") | ("refunded")> | undefined; createdStartAt?: string | undefined; createdEndAt?: string | undefined; query?: string | undefined; };
     output: { id: "invoice_summary"; matched: { count: number; totals: Array<{ currency: ("EUR") | ("USD"); count: number; grossCents: number; netCents: number; }>; byStatus: Array<{ status: ("draft") | ("sent") | ("paid") | ("overdue") | ("cancelled") | ("refunded"); count: number; totals: Array<{ currency: ("EUR") | ("USD"); count: number; grossCents: number; netCents: number; }>; }>; }; statusFacets: Array<{ status: ("draft") | ("sent") | ("paid") | ("overdue") | ("cancelled") | ("refunded"); count: number; }>; accountTotal: number; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode>;
   };
   "invoices.totals.preview": {
     input: { currency: ("EUR") | ("USD"); items: Array<{ productId?: string | undefined; name: string; description?: string | undefined; quantity: number; unitNetCents: number; currency?: ("EUR") | ("USD") | undefined; vatPercentage: number; vatExemptionReason?: string | undefined; }>; };
-    output: { id: "invoice_totals"; items: Array<{ productId: (string) | (null); name: string; description: (string) | (null); quantity: number; unitNetCents: number; unitGrossCents: number; currency: ("EUR") | ("USD"); vatPercentage: number; vatExemptionReason: (string) | (null); priceBasis: (("net") | ("gross")) | (null); }>; lines: Array<{ netCents: number; vatCents: number; grossCents: number; currency: ("EUR") | ("USD"); }>; vatBreakdown: Array<{ vatPercentage: number; netCents: number; vatCents: number; currency: ("EUR") | ("USD"); }>; totalNetCents: number; totalVatCents: number; totalGrossCents: number; currency: ("EUR") | ("USD"); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    output: { id: "invoice_totals"; items: Array<{ productId: (string) | (null); name: string; description: (string) | (null); quantity: number; unitNetCents: number; unitGrossCents: number; currency: ("EUR") | ("USD"); vatPercentage: number; vatExemptionReason: (string) | (null); priceBasis: (("net") | ("gross")) | (null); }>; lines: Array<{ netCents: number; vatCents: number; grossCents: number; currency: ("EUR") | ("USD"); }>; vatBreakdown: Array<{ vatPercentage: number; netCents: number; vatCents: number; currency: ("EUR") | ("USD"); }>; totalNetCents: number; totalVatCents: number; totalGrossCents: number; currency: ("EUR") | ("USD"); tax: ({ status: "calculated_on_create"; }) | (null); };
+    error: ApiOperationError<StandardApiErrorCode>;
   };
 };
 
@@ -119,9 +119,6 @@ export const invoicesOperationMetadata: Readonly<Record<InvoicesOperationId, Pub
     method: "invoicesCancel",
     contractUri: "moreflow://operations/invoices.cancel/contract",
     outputSchemaUri: "moreflow://operations/invoices.cancel/output-schema",
-    get errors() {
-      return declaredErrors("invoices.cancel", [22,25,16,0,1,2,4,6,7,8,9,10,11,836,837,422,430]);
-    }
   },
   "invoices.create": {
     kind: "mutation",
@@ -132,9 +129,6 @@ export const invoicesOperationMetadata: Readonly<Record<InvoicesOperationId, Pub
     method: "invoicesCreate",
     contractUri: "moreflow://operations/invoices.create/contract",
     outputSchemaUri: "moreflow://operations/invoices.create/output-schema",
-    get errors() {
-      return declaredErrors("invoices.create", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,421]);
-    }
   },
   "invoices.datevExport.get": {
     kind: "query",
@@ -145,9 +139,6 @@ export const invoicesOperationMetadata: Readonly<Record<InvoicesOperationId, Pub
     method: "invoicesDatevExportGet",
     contractUri: "moreflow://operations/invoices.datevExport.get/contract",
     outputSchemaUri: "moreflow://operations/invoices.datevExport.get/output-schema",
-    get errors() {
-      return declaredErrors("invoices.datevExport.get", [22,25,16,0,2,3,4,7,8,9,10,11,838,839]);
-    }
   },
   "invoices.downloadUrl.get": {
     kind: "query",
@@ -158,9 +149,6 @@ export const invoicesOperationMetadata: Readonly<Record<InvoicesOperationId, Pub
     method: "invoicesDownloadUrlGet",
     contractUri: "moreflow://operations/invoices.downloadUrl.get/contract",
     outputSchemaUri: "moreflow://operations/invoices.downloadUrl.get/output-schema",
-    get errors() {
-      return declaredErrors("invoices.downloadUrl.get", [22,25,16,0,2,3,4,7,8,9,10,11,840,446]);
-    }
   },
   "invoices.eInvoice.get": {
     kind: "query",
@@ -171,9 +159,6 @@ export const invoicesOperationMetadata: Readonly<Record<InvoicesOperationId, Pub
     method: "invoicesEInvoiceGet",
     contractUri: "moreflow://operations/invoices.eInvoice.get/contract",
     outputSchemaUri: "moreflow://operations/invoices.eInvoice.get/output-schema",
-    get errors() {
-      return declaredErrors("invoices.eInvoice.get", [22,25,16,0,2,3,4,7,8,9,10,11,840]);
-    }
   },
   "invoices.eInvoiceReadiness.get": {
     kind: "query",
@@ -184,9 +169,6 @@ export const invoicesOperationMetadata: Readonly<Record<InvoicesOperationId, Pub
     method: "invoicesEInvoiceReadinessGet",
     contractUri: "moreflow://operations/invoices.eInvoiceReadiness.get/contract",
     outputSchemaUri: "moreflow://operations/invoices.eInvoiceReadiness.get/output-schema",
-    get errors() {
-      return declaredErrors("invoices.eInvoiceReadiness.get", [22,25,16,0,2,3,4,7,8,9,10,11]);
-    }
   },
   "invoices.emailSends.create": {
     kind: "mutation",
@@ -197,9 +179,6 @@ export const invoicesOperationMetadata: Readonly<Record<InvoicesOperationId, Pub
     method: "invoicesEmailSendsCreate",
     contractUri: "moreflow://operations/invoices.emailSends.create/contract",
     outputSchemaUri: "moreflow://operations/invoices.emailSends.create/output-schema",
-    get errors() {
-      return declaredErrors("invoices.emailSends.create", [22,25,16,0,1,2,3,4,6,7,8,9,10,11,836,837,425,426,427,428,444,445,424,429]);
-    }
   },
   "invoices.get": {
     kind: "query",
@@ -210,9 +189,6 @@ export const invoicesOperationMetadata: Readonly<Record<InvoicesOperationId, Pub
     method: "invoicesGet",
     contractUri: "moreflow://operations/invoices.get/contract",
     outputSchemaUri: "moreflow://operations/invoices.get/output-schema",
-    get errors() {
-      return declaredErrors("invoices.get", [22,25,16,0,2,3,4,7,8,9,10,11]);
-    }
   },
   "invoices.list": {
     kind: "query",
@@ -223,9 +199,6 @@ export const invoicesOperationMetadata: Readonly<Record<InvoicesOperationId, Pub
     method: "invoicesList",
     contractUri: "moreflow://operations/invoices.list/contract",
     outputSchemaUri: "moreflow://operations/invoices.list/output-schema",
-    get errors() {
-      return declaredErrors("invoices.list", [22,25,16,0,2,3,4,7,8,9,10,11,470]);
-    }
   },
   "invoices.overdue.list": {
     kind: "query",
@@ -236,9 +209,6 @@ export const invoicesOperationMetadata: Readonly<Record<InvoicesOperationId, Pub
     method: "invoicesOverdueList",
     contractUri: "moreflow://operations/invoices.overdue.list/contract",
     outputSchemaUri: "moreflow://operations/invoices.overdue.list/output-schema",
-    get errors() {
-      return declaredErrors("invoices.overdue.list", [22,25,16,0,2,3,4,7,8,9,10,11,470]);
-    }
   },
   "invoices.pay": {
     kind: "mutation",
@@ -249,9 +219,6 @@ export const invoicesOperationMetadata: Readonly<Record<InvoicesOperationId, Pub
     method: "invoicesPay",
     contractUri: "moreflow://operations/invoices.pay/contract",
     outputSchemaUri: "moreflow://operations/invoices.pay/output-schema",
-    get errors() {
-      return declaredErrors("invoices.pay", [22,25,16,0,1,2,4,6,7,8,9,10,11,836,837,422,430]);
-    }
   },
   "invoices.paymentReminders.get": {
     kind: "query",
@@ -262,9 +229,6 @@ export const invoicesOperationMetadata: Readonly<Record<InvoicesOperationId, Pub
     method: "invoicesPaymentRemindersGet",
     contractUri: "moreflow://operations/invoices.paymentReminders.get/contract",
     outputSchemaUri: "moreflow://operations/invoices.paymentReminders.get/output-schema",
-    get errors() {
-      return declaredErrors("invoices.paymentReminders.get", [22,25,16,0,2,3,4,7,8,9,10,11,839]);
-    }
   },
   "invoices.pdf.create": {
     kind: "mutation",
@@ -275,9 +239,6 @@ export const invoicesOperationMetadata: Readonly<Record<InvoicesOperationId, Pub
     method: "invoicesPdfCreate",
     contractUri: "moreflow://operations/invoices.pdf.create/contract",
     outputSchemaUri: "moreflow://operations/invoices.pdf.create/output-schema",
-    get errors() {
-      return declaredErrors("invoices.pdf.create", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11]);
-    }
   },
   "invoices.send": {
     kind: "mutation",
@@ -288,9 +249,6 @@ export const invoicesOperationMetadata: Readonly<Record<InvoicesOperationId, Pub
     method: "invoicesSend",
     contractUri: "moreflow://operations/invoices.send/contract",
     outputSchemaUri: "moreflow://operations/invoices.send/output-schema",
-    get errors() {
-      return declaredErrors("invoices.send", [22,25,16,0,1,2,4,6,7,8,9,10,11,836,837,422,430]);
-    }
   },
   "invoices.summary.get": {
     kind: "query",
@@ -301,9 +259,6 @@ export const invoicesOperationMetadata: Readonly<Record<InvoicesOperationId, Pub
     method: "invoicesSummaryGet",
     contractUri: "moreflow://operations/invoices.summary.get/contract",
     outputSchemaUri: "moreflow://operations/invoices.summary.get/output-schema",
-    get errors() {
-      return declaredErrors("invoices.summary.get", [22,25,16,0,2,3,4,7,8,9,10,11]);
-    }
   },
   "invoices.totals.preview": {
     kind: "query",
@@ -314,9 +269,6 @@ export const invoicesOperationMetadata: Readonly<Record<InvoicesOperationId, Pub
     method: "invoicesTotalsPreview",
     contractUri: "moreflow://operations/invoices.totals.preview/contract",
     outputSchemaUri: "moreflow://operations/invoices.totals.preview/output-schema",
-    get errors() {
-      return declaredErrors("invoices.totals.preview", [22,25,16,0,2,3,4,7,8,9,10,11]);
-    }
   },
 };
 
@@ -343,9 +295,6 @@ export interface InvoicesModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: The resource changed concurrently, or linked client and contract records are
    *   inconsistent. Recovery: `invoices.get`.
    * - `AUTOMATION_TRIGGER_DISPATCHER_UNAVAILABLE`: The resource change is saved, but its automation
@@ -378,7 +327,10 @@ export interface InvoicesModuleClient {
    * cents; omitted totals are derived with the VAT computed once per rate on the summed net (EN
    * 16931 BR-CO-17). Every invoice is an EN 16931 e-invoice, so missing seller or buyer data it
    * legally needs fails with VALIDATION_ERROR (reason e_invoice_data_incomplete), listing each gap
-   * in context.issues with its fix (check first with invoices.eInvoiceReadiness.get).
+   * in context.issues with its fix (check first with invoices.eInvoiceReadiness.get). When Stripe
+   * Tax calculates the tax of the account, the rates on the lines are ignored: the draft carries the
+   * tax for the saved address of the client, and an address that is not enough fails with
+   * checkout_tax_address_required, naming the missing fields for clients.update.
    * servicePeriodStartDate/End state the service date or period printed on the invoice. The draft
    * moves no money and confirmation is governed by policy; use invoices.send, invoices.pay, or
    * invoices.cancel afterwards.
@@ -393,9 +345,6 @@ export interface InvoicesModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: The resource changed concurrently, or linked client and contract records are
    *   inconsistent. Recovery: `contracts.get`.
    *
@@ -435,10 +384,14 @@ export interface InvoicesModuleClient {
    * drafts are never exported), booking one gross line per VAT rate on the SKR03 or SKR04 default
    * receivable and revenue accounts with the BU-Schlüssel for 19 % and 7 %; 0 % rows book on the §
    * 19 UStG, VAT-exempt, reverse-charge or not-taxable revenue account. Net and VAT per rate equal
-   * the invoice totals to the cent. Returns a base64 ZIP with the CSV and each document PDF under
-   * Belege/, named as the CSV Beleglink column. Fails with INVALID_INPUT for a period that ends
-   * before it starts or spans two years, or for a VAT rate other than 19, 7 or 0 %, and with
-   * INVALID_STATE when the period holds more documents or PDF bytes than one export carries.
+   * the invoice totals to the cent. Only EUR documents are booked: invoices store no exchange rate,
+   * so a document in another currency is left out and named in excludedDocuments with the reason. A
+   * document with a VAT rate other than 19, 7 or 0 % and every correction of such an invoice is left
+   * out and named in excludedForVatRate; excludedDocumentCount says how many are missing. Returns a
+   * base64 ZIP with the CSV and each document PDF under Belege/, named as the CSV Beleglink column.
+   * Fails with INVALID_INPUT for a period that ends before it starts or spans two years, with
+   * FORBIDDEN when the account has no DATEV export in its country, and with INVALID_STATE when the
+   * period holds more documents or PDF bytes than one export carries.
    *
    * Operation `invoices.datevExport.get` (query, beta, contract v1).
    *
@@ -553,15 +506,19 @@ export interface InvoicesModuleClient {
   ): Promise<InvoicesContractMap["invoices.eInvoiceReadiness.get"]['output']>;
 
   /**
-   * Create invoices email send.
+   * Send invoice by email.
    *
-   * Emails the invoice PDF to the client and a copy to the account owner. The client copy goes to
-   * recipient.contactPointId when given (one of the client's saved emails; free-form addresses are
-   * rejected with RECIPIENT_NOT_ON_CLIENT, recovery clients.contactPoints.create), otherwise to the
-   * client's first billing-labelled email, else the primary. The client copy carries the invoice's
-   * ccEmails as CC recipients (ccEmails in the input overrides them for this send; an address equal
-   * to the recipient is left out). Automatic invoice emails use the same default rules. The address
-   * used is recorded as invoice.sentToEmail and the CC recipients on the delivery record.
+   * For sent, overdue, or paid invoices only. Only with explicit consent, use invoices.send to
+   * finalize a draft as sent without emailing it. Success records submission only. After a timeout
+   * the outcome is unknown. Reuse the same Idempotency-Key to retry safely or use a new key to
+   * resend. Emails the invoice PDF to the client and a copy to the account owner. The client copy
+   * goes to recipient.contactPointId when given (one of the client's saved emails; free-form
+   * addresses are rejected with RECIPIENT_NOT_ON_CLIENT, recovery clients.contactPoints.create),
+   * otherwise to the client's first billing-labelled email, else the primary. The client copy
+   * carries the invoice's ccEmails as CC recipients (ccEmails in the input overrides them for this
+   * send; an address equal to the recipient is left out). Automatic invoice emails use the same
+   * default rules. The address used is recorded as invoice.sentToEmail and the CC recipients on the
+   * delivery record.
    *
    * Operation `invoices.emailSends.create` (mutation, stable, contract v1).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
@@ -573,9 +530,6 @@ export interface InvoicesModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: The resource changed concurrently, or linked client and contract records are
    *   inconsistent. Recovery: `invoices.get`.
    * - `RECIPIENT_NOT_ON_CLIENT`: The selected delivery address is not a saved contact point of this
@@ -593,7 +547,7 @@ export interface InvoicesModuleClient {
    * - `CONFIGURATION_ERROR`: A required document or delivery adapter is not configured.
    * - `OUTBOUND_GOVERNOR_BLOCKED`: The account outbound-delivery policy prevents sending the document.
    *
-   * @example Email an invoice to the default address
+   * @example Email the issued invoice PDF to the client’s default billing address
    * ```ts
    * await moreflow.invoices.emailSendsCreate({
    *   invoiceId: "8d2e4f6a-1c3b-4a7e-9f05-6b8c2d4e1a93"
@@ -642,7 +596,7 @@ export interface InvoicesModuleClient {
    * window, a createdStartAt (inclusive)/createdEndAt (exclusive) creation window and query (invoice
    * number, client name, company or email). Pass page.nextCursor as cursor for the next page; a
    * stale cursor fails with INVALID_CURSOR. Use invoices.get for one invoice and
-   * invoices.downloadUrl.get for its PDF.
+   * invoices.downloadUrl.get for its PDF. Use include for lineItems or correctionDocuments.
    *
    * Operation `invoices.list` (query, stable, contract v1).
    * Cursor-paginated: `iterate("invoices.list", input)` walks every page.
@@ -713,10 +667,12 @@ export interface InvoicesModuleClient {
    *
    * Marks a sent or overdue invoice as paid after a payment that arrived outside moreflow (for
    * example a bank transfer), writes the succeeded settlement row in the payment ledger, records the
-   * conversion event and dispatches the payment-received automation trigger. Calling it again for an
-   * already paid invoice is a safe convergence retry that repairs a missing ledger row, conversion
-   * event or automation dispatch. Requires billing membership and always requires confirmation;
-   * status changes are not undone automatically.
+   * conversion event and dispatches the payment-received automation trigger. Send receivedAt when
+   * the money arrived earlier: it dates the payment and the invoice's paidAt; without it, both are
+   * now. Calling it again for an already paid invoice keeps the recorded date and is a safe
+   * convergence retry that repairs a missing ledger row, conversion event or automation dispatch.
+   * Requires billing membership and always requires confirmation; status changes are not undone
+   * automatically.
    *
    * Operation `invoices.pay` (mutation, stable, contract v1).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
@@ -728,9 +684,6 @@ export interface InvoicesModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: The resource changed concurrently, or linked client and contract records are
    *   inconsistent. Recovery: `invoices.get`.
    * - `AUTOMATION_TRIGGER_DISPATCHER_UNAVAILABLE`: The resource change is saved, but its automation
@@ -789,9 +742,6 @@ export interface InvoicesModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    *
    * @example example
    * ```ts
@@ -808,12 +758,15 @@ export interface InvoicesModuleClient {
   ): Promise<InvoicesContractMap["invoices.pdf.create"]['output']>;
 
   /**
-   * Send invoice.
+   * Issue draft invoice.
    *
-   * Moves a draft invoice to sent and publishes an operation event that downstream automations
-   * consume. It does not deliver anything; email the invoice with invoices.emailSends.create. Fails
-   * with INVALID_STATE unless the invoice is a draft. Requires billing membership and always
-   * requires confirmation; status changes are not undone automatically.
+   * Finalizes a draft by changing its status to sent and publishing an event for downstream
+   * automations. This operation does not email the client. Use invoices.emailSends.create for
+   * delivery. Fails with INVALID_STATE unless the invoice is a draft. When Stripe Tax calculates the
+   * seller's tax and the total changed since the draft (another client address or rate), it issues
+   * nothing, saves the new total and fails with invoice_total_changed; check the total and call it
+   * again. Requires billing membership and always requires confirmation; status changes are not
+   * undone automatically.
    *
    * Operation `invoices.send` (mutation, stable, contract v1).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
@@ -825,15 +778,12 @@ export interface InvoicesModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: The resource changed concurrently, or linked client and contract records are
    *   inconsistent. Recovery: `invoices.get`.
    * - `AUTOMATION_TRIGGER_DISPATCHER_UNAVAILABLE`: The resource change is saved, but its automation
    *   dispatch is pending.
    *
-   * @example Mark a draft invoice as sent
+   * @example Issue a draft invoice without emailing the client
    * ```ts
    * await moreflow.invoices.send({
    *   invoiceId: "5b8e3d1c-7f2a-4c9e-8d6b-0a4f1e2c3b57"
@@ -943,9 +893,6 @@ export interface InvoicesFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: The resource changed concurrently, or linked client and contract records are
    *   inconsistent. Recovery: `invoices.get`.
    * - `AUTOMATION_TRIGGER_DISPATCHER_UNAVAILABLE`: The resource change is saved, but its automation
@@ -978,7 +925,10 @@ export interface InvoicesFlatMethods {
    * cents; omitted totals are derived with the VAT computed once per rate on the summed net (EN
    * 16931 BR-CO-17). Every invoice is an EN 16931 e-invoice, so missing seller or buyer data it
    * legally needs fails with VALIDATION_ERROR (reason e_invoice_data_incomplete), listing each gap
-   * in context.issues with its fix (check first with invoices.eInvoiceReadiness.get).
+   * in context.issues with its fix (check first with invoices.eInvoiceReadiness.get). When Stripe
+   * Tax calculates the tax of the account, the rates on the lines are ignored: the draft carries the
+   * tax for the saved address of the client, and an address that is not enough fails with
+   * checkout_tax_address_required, naming the missing fields for clients.update.
    * servicePeriodStartDate/End state the service date or period printed on the invoice. The draft
    * moves no money and confirmation is governed by policy; use invoices.send, invoices.pay, or
    * invoices.cancel afterwards.
@@ -993,9 +943,6 @@ export interface InvoicesFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: The resource changed concurrently, or linked client and contract records are
    *   inconsistent. Recovery: `contracts.get`.
    *
@@ -1035,10 +982,14 @@ export interface InvoicesFlatMethods {
    * drafts are never exported), booking one gross line per VAT rate on the SKR03 or SKR04 default
    * receivable and revenue accounts with the BU-Schlüssel for 19 % and 7 %; 0 % rows book on the §
    * 19 UStG, VAT-exempt, reverse-charge or not-taxable revenue account. Net and VAT per rate equal
-   * the invoice totals to the cent. Returns a base64 ZIP with the CSV and each document PDF under
-   * Belege/, named as the CSV Beleglink column. Fails with INVALID_INPUT for a period that ends
-   * before it starts or spans two years, or for a VAT rate other than 19, 7 or 0 %, and with
-   * INVALID_STATE when the period holds more documents or PDF bytes than one export carries.
+   * the invoice totals to the cent. Only EUR documents are booked: invoices store no exchange rate,
+   * so a document in another currency is left out and named in excludedDocuments with the reason. A
+   * document with a VAT rate other than 19, 7 or 0 % and every correction of such an invoice is left
+   * out and named in excludedForVatRate; excludedDocumentCount says how many are missing. Returns a
+   * base64 ZIP with the CSV and each document PDF under Belege/, named as the CSV Beleglink column.
+   * Fails with INVALID_INPUT for a period that ends before it starts or spans two years, with
+   * FORBIDDEN when the account has no DATEV export in its country, and with INVALID_STATE when the
+   * period holds more documents or PDF bytes than one export carries.
    *
    * Operation `invoices.datevExport.get` (query, beta, contract v1).
    *
@@ -1153,15 +1104,19 @@ export interface InvoicesFlatMethods {
   ): Promise<InvoicesContractMap["invoices.eInvoiceReadiness.get"]['output']>;
 
   /**
-   * Create invoices email send.
+   * Send invoice by email.
    *
-   * Emails the invoice PDF to the client and a copy to the account owner. The client copy goes to
-   * recipient.contactPointId when given (one of the client's saved emails; free-form addresses are
-   * rejected with RECIPIENT_NOT_ON_CLIENT, recovery clients.contactPoints.create), otherwise to the
-   * client's first billing-labelled email, else the primary. The client copy carries the invoice's
-   * ccEmails as CC recipients (ccEmails in the input overrides them for this send; an address equal
-   * to the recipient is left out). Automatic invoice emails use the same default rules. The address
-   * used is recorded as invoice.sentToEmail and the CC recipients on the delivery record.
+   * For sent, overdue, or paid invoices only. Only with explicit consent, use invoices.send to
+   * finalize a draft as sent without emailing it. Success records submission only. After a timeout
+   * the outcome is unknown. Reuse the same Idempotency-Key to retry safely or use a new key to
+   * resend. Emails the invoice PDF to the client and a copy to the account owner. The client copy
+   * goes to recipient.contactPointId when given (one of the client's saved emails; free-form
+   * addresses are rejected with RECIPIENT_NOT_ON_CLIENT, recovery clients.contactPoints.create),
+   * otherwise to the client's first billing-labelled email, else the primary. The client copy
+   * carries the invoice's ccEmails as CC recipients (ccEmails in the input overrides them for this
+   * send; an address equal to the recipient is left out). Automatic invoice emails use the same
+   * default rules. The address used is recorded as invoice.sentToEmail and the CC recipients on the
+   * delivery record.
    *
    * Operation `invoices.emailSends.create` (mutation, stable, contract v1).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
@@ -1173,9 +1128,6 @@ export interface InvoicesFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: The resource changed concurrently, or linked client and contract records are
    *   inconsistent. Recovery: `invoices.get`.
    * - `RECIPIENT_NOT_ON_CLIENT`: The selected delivery address is not a saved contact point of this
@@ -1193,7 +1145,7 @@ export interface InvoicesFlatMethods {
    * - `CONFIGURATION_ERROR`: A required document or delivery adapter is not configured.
    * - `OUTBOUND_GOVERNOR_BLOCKED`: The account outbound-delivery policy prevents sending the document.
    *
-   * @example Email an invoice to the default address
+   * @example Email the issued invoice PDF to the client’s default billing address
    * ```ts
    * await moreflow.invoicesEmailSendsCreate({
    *   invoiceId: "8d2e4f6a-1c3b-4a7e-9f05-6b8c2d4e1a93"
@@ -1242,7 +1194,7 @@ export interface InvoicesFlatMethods {
    * window, a createdStartAt (inclusive)/createdEndAt (exclusive) creation window and query (invoice
    * number, client name, company or email). Pass page.nextCursor as cursor for the next page; a
    * stale cursor fails with INVALID_CURSOR. Use invoices.get for one invoice and
-   * invoices.downloadUrl.get for its PDF.
+   * invoices.downloadUrl.get for its PDF. Use include for lineItems or correctionDocuments.
    *
    * Operation `invoices.list` (query, stable, contract v1).
    * Cursor-paginated: `iterate("invoices.list", input)` walks every page.
@@ -1313,10 +1265,12 @@ export interface InvoicesFlatMethods {
    *
    * Marks a sent or overdue invoice as paid after a payment that arrived outside moreflow (for
    * example a bank transfer), writes the succeeded settlement row in the payment ledger, records the
-   * conversion event and dispatches the payment-received automation trigger. Calling it again for an
-   * already paid invoice is a safe convergence retry that repairs a missing ledger row, conversion
-   * event or automation dispatch. Requires billing membership and always requires confirmation;
-   * status changes are not undone automatically.
+   * conversion event and dispatches the payment-received automation trigger. Send receivedAt when
+   * the money arrived earlier: it dates the payment and the invoice's paidAt; without it, both are
+   * now. Calling it again for an already paid invoice keeps the recorded date and is a safe
+   * convergence retry that repairs a missing ledger row, conversion event or automation dispatch.
+   * Requires billing membership and always requires confirmation; status changes are not undone
+   * automatically.
    *
    * Operation `invoices.pay` (mutation, stable, contract v1).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
@@ -1328,9 +1282,6 @@ export interface InvoicesFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: The resource changed concurrently, or linked client and contract records are
    *   inconsistent. Recovery: `invoices.get`.
    * - `AUTOMATION_TRIGGER_DISPATCHER_UNAVAILABLE`: The resource change is saved, but its automation
@@ -1389,9 +1340,6 @@ export interface InvoicesFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    *
    * @example example
    * ```ts
@@ -1408,12 +1356,15 @@ export interface InvoicesFlatMethods {
   ): Promise<InvoicesContractMap["invoices.pdf.create"]['output']>;
 
   /**
-   * Send invoice.
+   * Issue draft invoice.
    *
-   * Moves a draft invoice to sent and publishes an operation event that downstream automations
-   * consume. It does not deliver anything; email the invoice with invoices.emailSends.create. Fails
-   * with INVALID_STATE unless the invoice is a draft. Requires billing membership and always
-   * requires confirmation; status changes are not undone automatically.
+   * Finalizes a draft by changing its status to sent and publishing an event for downstream
+   * automations. This operation does not email the client. Use invoices.emailSends.create for
+   * delivery. Fails with INVALID_STATE unless the invoice is a draft. When Stripe Tax calculates the
+   * seller's tax and the total changed since the draft (another client address or rate), it issues
+   * nothing, saves the new total and fails with invoice_total_changed; check the total and call it
+   * again. Requires billing membership and always requires confirmation; status changes are not
+   * undone automatically.
    *
    * Operation `invoices.send` (mutation, stable, contract v1).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
@@ -1425,15 +1376,12 @@ export interface InvoicesFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: The resource changed concurrently, or linked client and contract records are
    *   inconsistent. Recovery: `invoices.get`.
    * - `AUTOMATION_TRIGGER_DISPATCHER_UNAVAILABLE`: The resource change is saved, but its automation
    *   dispatch is pending.
    *
-   * @example Mark a draft invoice as sent
+   * @example Issue a draft invoice without emailing the client
    * ```ts
    * await moreflow.invoicesSend({
    *   invoiceId: "5b8e3d1c-7f2a-4c9e-8d6b-0a4f1e2c3b57"

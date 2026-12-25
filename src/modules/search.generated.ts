@@ -2,14 +2,14 @@
 // scripts/generate-public-api-client.ts. Do not hand-edit this file.
 
 import type { ApiClientId, OperationInvoker, PublicApiOperationMetadata, RequestOptions } from '../client-core.js';
-import { declaredErrors } from '../error-templates.generated.js';
-import type { ApiOperationError } from '../shared-types.generated.js';
+
+import type { ApiOperationError, StandardApiErrorCode } from '../shared-types.generated.js';
 
 export type SearchContractMap = {
   "search.records.search": {
     input: { query: string; entityTypes?: Array<("client") | ("deal") | ("offer") | ("invoice") | ("contract") | ("meeting") | ("note") | ("message")> | undefined; limitPerGroup?: number | undefined; limit?: number | undefined; cursor?: string | undefined; };
-    output: { items: Array<({ title: string; subtitle: (string) | (null); matchedField: string; client: ({ id: string; name: string; }) | (null); entityType: "client"; id: string; navigationTarget: { type: "client"; id: string; clientId: (ApiClientId) | (null); }; }) | ({ title: string; subtitle: (string) | (null); matchedField: string; client: ({ id: string; name: string; }) | (null); entityType: "deal"; id: string; navigationTarget: { type: "deal"; id: string; clientId: (ApiClientId) | (null); }; }) | ({ title: string; subtitle: (string) | (null); matchedField: string; client: ({ id: string; name: string; }) | (null); entityType: "offer"; id: string; navigationTarget: { type: "offer"; id: string; clientId: (ApiClientId) | (null); }; }) | ({ title: string; subtitle: (string) | (null); matchedField: string; client: ({ id: string; name: string; }) | (null); entityType: "invoice"; id: string; navigationTarget: { type: "invoice"; id: string; clientId: (ApiClientId) | (null); }; }) | ({ title: string; subtitle: (string) | (null); matchedField: string; client: ({ id: string; name: string; }) | (null); entityType: "contract"; id: string; navigationTarget: { type: "contract"; id: string; clientId: (ApiClientId) | (null); }; }) | ({ title: string; subtitle: (string) | (null); matchedField: string; client: ({ id: string; name: string; }) | (null); entityType: "meeting"; id: string; navigationTarget: { type: "meeting"; id: string; clientId: (ApiClientId) | (null); }; }) | ({ title: string; subtitle: (string) | (null); matchedField: string; client: ({ id: string; name: string; }) | (null); entityType: "note"; id: string; navigationTarget: { type: "note"; id: string; clientId: (ApiClientId) | (null); }; }) | ({ title: string; subtitle: (string) | (null); matchedField: string; client: ({ id: string; name: string; }) | (null); entityType: "message"; id: string; navigationTarget: { type: "message"; id: string; clientId: (ApiClientId) | (null); }; })>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+    output: { items: Array<({ title: string; subtitle: (string) | (null); matchedField: string; client: ({ id: ApiClientId; name: string; }) | (null); entityType: "client"; id: ApiClientId; navigationTarget: { type: "client"; id: ApiClientId; clientId: (ApiClientId) | (null); }; }) | ({ title: string; subtitle: (string) | (null); matchedField: string; client: ({ id: ApiClientId; name: string; }) | (null); entityType: "deal"; id: string; navigationTarget: { type: "deal"; id: string; clientId: (ApiClientId) | (null); }; }) | ({ title: string; subtitle: (string) | (null); matchedField: string; client: ({ id: ApiClientId; name: string; }) | (null); entityType: "offer"; id: string; navigationTarget: { type: "offer"; id: string; clientId: (ApiClientId) | (null); }; }) | ({ title: string; subtitle: (string) | (null); matchedField: string; client: ({ id: ApiClientId; name: string; }) | (null); entityType: "invoice"; id: string; navigationTarget: { type: "invoice"; id: string; clientId: (ApiClientId) | (null); }; }) | ({ title: string; subtitle: (string) | (null); matchedField: string; client: ({ id: ApiClientId; name: string; }) | (null); entityType: "contract"; id: string; navigationTarget: { type: "contract"; id: string; clientId: (ApiClientId) | (null); }; }) | ({ title: string; subtitle: (string) | (null); matchedField: string; client: ({ id: ApiClientId; name: string; }) | (null); entityType: "meeting"; id: string; navigationTarget: { type: "meeting"; id: string; clientId: (ApiClientId) | (null); }; }) | ({ title: string; subtitle: (string) | (null); matchedField: string; client: ({ id: ApiClientId; name: string; }) | (null); entityType: "note"; id: string; navigationTarget: { type: "note"; id: string; clientId: (ApiClientId) | (null); }; }) | ({ title: string; subtitle: (string) | (null); matchedField: string; client: ({ id: ApiClientId; name: string; }) | (null); entityType: "message"; id: string; navigationTarget: { type: "message"; id: string; clientId: (ApiClientId) | (null); }; })>; nextCursor: (string) | (null); };
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
   };
 };
 
@@ -29,9 +29,6 @@ export const searchOperationMetadata: Readonly<Record<SearchOperationId, PublicA
     method: "searchRecordsSearch",
     contractUri: "moreflow://operations/search.records.search/contract",
     outputSchemaUri: "moreflow://operations/search.records.search/output-schema",
-    get errors() {
-      return declaredErrors("search.records.search", [22,25,16,0,2,3,4,7,8,9,10,11,656]);
-    }
   },
 };
 

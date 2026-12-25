@@ -1,18 +1,16 @@
 import {
-  MoreflowOperationTransport,
   type MoreflowApiClientOptions,
+  MoreflowOperationTransport,
   type OperationCallPolicy,
   type OperationCallResponse,
   type OperationCursorPage,
-  type PublicApiDeclaredError,
-  type RequestOptions
+  type RequestOptions,
 } from './transport.js';
 
+export { isMoreflowError } from '@moreflow/sdk-internal/errors';
 export type { ApiFieldViolation } from './field-violations.js';
-export { isMoreflowError } from './internal/errors.js';
 export {
   type AgentApprovalDetails,
-  agentApprovalHeader,
   type ApiClientError,
   type ApiClientErrorCode,
   type ApiErrorCategory,
@@ -24,20 +22,20 @@ export {
   type ApiRecovery,
   type ApiResponseMetadata,
   type ApiTokenProvider,
+  agentApprovalHeader,
   apiErrorCategories,
   createIdempotencyKey,
   type FetchLike,
   isOperationError,
-  MoreflowApiErrorBase,
   type MoreflowApiClientOptions,
+  MoreflowApiErrorBase,
   type MoreflowApiErrorShape,
   type OperationCallResponse,
   type OperationCursorPage,
-  type PublicApiDeclaredError,
   type RequestOptions,
-  targetAccountHeader
+  targetAccountHeader,
 } from './transport.js';
-export { verifyWebhook, type VerifyWebhookInput, type WebhookHeaders, WEBHOOK_TOLERANCE_SECONDS } from './webhooks.js';
+export { type VerifyWebhookInput, verifyWebhook, WEBHOOK_TOLERANCE_SECONDS, type WebhookHeaders } from './webhooks.js';
 
 /** Wire ids stay assignable to ordinary strings at the public package boundary. */
 export type ApiAccountId = string;
@@ -53,7 +51,6 @@ export type PublicApiOperationMetadata = {
   method: string;
   contractUri: string;
   outputSchemaUri: string;
-  errors: readonly PublicApiDeclaredError[];
 };
 
 export interface OperationInvoker {
@@ -75,11 +72,7 @@ export abstract class MoreflowApiClientBase extends MoreflowOperationTransport i
     this.operationMetadata = operationMetadata;
   }
 
-  async invokeOperation(
-    operationId: string,
-    input: unknown,
-    options: RequestOptions = {}
-  ): Promise<unknown> {
+  async invokeOperation(operationId: string, input: unknown, options: RequestOptions = {}): Promise<unknown> {
     return (await this.invokeOperationWithMetadata(operationId, input, options)).body;
   }
 
@@ -110,10 +103,6 @@ export abstract class MoreflowApiClientBase extends MoreflowOperationTransport i
     return {
       idempotencyRequired: metadata.idempotencyRequired,
       replaySafe: metadata.kind === 'query' || metadata.idempotencyRequired,
-      // A getter: the declared errors are parsed only when a call fails.
-      get declaredErrors() {
-        return metadata.errors;
-      }
     };
   }
 }

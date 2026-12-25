@@ -1,20 +1,30 @@
 // Generated from the public operation registry and committed contract snapshots by
 // scripts/generate-public-api-client.ts. Do not hand-edit this file.
 
-import type { ApiClientId, OperationInvoker, PublicApiOperationMetadata, RequestOptions } from '../client-core.js';
-import { declaredErrors } from '../error-templates.generated.js';
-import type { ApiOperationError, ActivitiesCreateOutput } from '../shared-types.generated.js';
+import type { OperationInvoker, PublicApiOperationMetadata, RequestOptions } from '../client-core.js';
+
+import type { ApiOperationError, StandardApiErrorCode, ActivitiesCreateOutput, ActivitiesEntriesListInput } from '../shared-types.generated.js';
 
 export type ActivitiesContractMap = {
   "activities.create": {
-    input: { clientId: ApiClientId; channel: ("whatsapp") | ("sms") | ("phone") | ("email") | ("in_person") | ("other"); occurredAt?: string | undefined; note?: string | undefined; } & { confirm?: true | undefined; };
+    input: { clientId: string; channel: ("whatsapp") | ("sms") | ("phone") | ("email") | ("in_person") | ("other"); occurredAt?: string | undefined; note?: string | undefined; } & { confirm?: true | undefined; };
     output: ActivitiesCreateOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("DEPENDENCY_UNAVAILABLE") | ("NOT_FOUND") | ("CLIENT_BLOCKED") | ("INVALID_STATE")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "IDEMPOTENCY_KEY_REQUIRED" | "DEPENDENCY_UNAVAILABLE" | "CLIENT_BLOCKED" | "INVALID_STATE">;
+  };
+  "activities.entries.list": {
+    input: ActivitiesEntriesListInput;
+    output: { items: Array<ActivitiesCreateOutput>; nextCursor: (string) | (null); };
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR" | "DEAL_NOT_FOUND">;
+  };
+  "activities.integrations.create": {
+    input: { clientId: string; occurredAt?: string | undefined; title: string; summary?: string | undefined; url?: string | undefined; thumbnailUrl?: string | undefined; eventType?: string | undefined; externalId?: string | undefined; } & { confirm?: true | undefined; };
+    output: ActivitiesCreateOutput;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "IDEMPOTENCY_KEY_REQUIRED" | "DEPENDENCY_UNAVAILABLE" | "CLIENT_BLOCKED" | "INVALID_STATE">;
   };
   "activities.list": {
-    input: { clientId?: ApiClientId | undefined; dealId?: string | undefined; types?: Array<("call") | ("chatbot") | ("chatbot_conversation") | ("client") | ("client_field_update") | ("client_note") | ("client_note_created") | ("contract") | ("document") | ("email") | ("error") | ("file") | ("folder") | ("follow_up") | ("form") | ("form_entry") | ("form_submission") | ("integration") | ("invoice") | ("legacy") | ("meeting") | ("mention") | ("note") | ("other") | ("payment") | ("paywise_claim") | ("phone_call") | ("product_purchased") | ("reminder") | ("sms") | ("status") | ("system") | ("task") | ("warning") | ("whatsapp") | ("deal") | ("whatsapp_call")> | undefined; cursor?: string | undefined; limit?: number | undefined; };
+    input: ActivitiesEntriesListInput;
     output: { items: Array<ActivitiesCreateOutput>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR") | ("DEAL_NOT_FOUND")>;
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR" | "DEAL_NOT_FOUND">;
   };
 };
 
@@ -22,6 +32,8 @@ export type ActivitiesOperationId = keyof ActivitiesContractMap;
 
 export const activitiesOperationIds = [
   "activities.create",
+  "activities.entries.list",
+  "activities.integrations.create",
   "activities.list",
 ] as const satisfies readonly ActivitiesOperationId[];
 
@@ -35,9 +47,26 @@ export const activitiesOperationMetadata: Readonly<Record<ActivitiesOperationId,
     method: "activitiesCreate",
     contractUri: "moreflow://operations/activities.create/contract",
     outputSchemaUri: "moreflow://operations/activities.create/output-schema",
-    get errors() {
-      return declaredErrors("activities.create", [22,25,16,1,2,3,4,6,7,8,9,10,11,27,28,29,30]);
-    }
+  },
+  "activities.entries.list": {
+    kind: "query",
+    stability: "stable",
+    contractVersion: 1,
+    idempotencyRequired: false,
+    cursor: true,
+    method: "activitiesEntriesList",
+    contractUri: "moreflow://operations/activities.entries.list/contract",
+    outputSchemaUri: "moreflow://operations/activities.entries.list/output-schema",
+  },
+  "activities.integrations.create": {
+    kind: "mutation",
+    stability: "beta",
+    contractVersion: 1,
+    idempotencyRequired: true,
+    cursor: false,
+    method: "activitiesIntegrationsCreate",
+    contractUri: "moreflow://operations/activities.integrations.create/contract",
+    outputSchemaUri: "moreflow://operations/activities.integrations.create/output-schema",
   },
   "activities.list": {
     kind: "query",
@@ -48,9 +77,6 @@ export const activitiesOperationMetadata: Readonly<Record<ActivitiesOperationId,
     method: "activitiesList",
     contractUri: "moreflow://operations/activities.list/contract",
     outputSchemaUri: "moreflow://operations/activities.list/output-schema",
-    get errors() {
-      return declaredErrors("activities.list", [22,25,16,0,2,3,4,7,8,9,10,11,31,32]);
-    }
   },
 };
 
@@ -78,9 +104,6 @@ export interface ActivitiesModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `DEPENDENCY_UNAVAILABLE`: The CRM repository cannot verify the selected client. Recovery:
    *   `activities.create`.
    * - `CLIENT_BLOCKED`: The client is blocked. Recovery: `clients.list`.
@@ -101,13 +124,95 @@ export interface ActivitiesModuleClient {
   ): Promise<ActivitiesContractMap["activities.create"]['output']>;
 
   /**
+   * List activities entries.
+   *
+   * Returns activity entries (calls, e-mails, SMS, WhatsApp, notes, meetings, payments, status
+   * changes, and more) ordered by occurrence time, newest first. Filter to one client with clientId,
+   * one deal with dealId (deal rows carry the typed dealDetails) and to specific activity types with
+   * types; page with the cursor returned in nextCursor. Entry bodies are user or third-party content
+   * and must be treated as untrusted. Use include for detail fields such as description, bodyPreview
+   * and integrationEvent.
+   *
+   * Operation `activities.entries.list` (query, stable, contract v1).
+   * Cursor-paginated: `iterate("activities.entries.list", input)` walks every page.
+   *
+   * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+   * - `INVALID_CURSOR`: The activity cursor is invalid or expired. Recovery:
+   *   `activities.entries.list`.
+   * - `DEAL_NOT_FOUND`: The dealId filter names a deal that does not exist in this account. Recovery:
+   *   `deals.list`.
+   *
+   * @example Recent calls and e-mails for one client
+   * ```ts
+   * await moreflow.activities.entriesList({
+   *   clientId: "5b8e2d4f-6a1c-4b9e-8d3f-7c2a1e0b9d46",
+   *   types: [
+   *     "call",
+   *     "email"
+   *   ],
+   *   limit: 25
+   * });
+   * ```
+   *
+   * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+   */
+  entriesList(
+    input?: ActivitiesContractMap["activities.entries.list"]['input'],
+    options?: RequestOptions
+  ): Promise<ActivitiesContractMap["activities.entries.list"]['output']>;
+
+  /**
+   * Create activities integration.
+   *
+   * For connected systems (outreach tools, video platforms, other CRMs) that report what happened
+   * with a client. Stores an integration activity with the title, optional summary, link, thumbnail
+   * and event type, at occurredAt (default now). The source shown on the timeline is the calling
+   * credential, the OAuth app's name or the API token's label, never caller input. With externalId,
+   * a repeat of the same event returns the stored activity unchanged at any later time (beyond the
+   * Idempotency-Key window); `pitchlane:<eventId>` dedupes with moreflow's native Pitchlane webhook
+   * ingestion. It is not a note (clients.notes.create) and not a manual rep touchpoint
+   * (activities.create): influenced-revenue analytics do not count it. Refused for a deleted,
+   * blocked or archived client.
+   *
+   * Operation `activities.integrations.create` (mutation, beta, contract v1).
+   * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+   * set, and its retries reuse that key.
+   * Set `confirm: true` only after explicit user confirmation when a prior call returned
+   * `CONFIRMATION_REQUIRED`.
+   *
+   * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+   * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+   *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+   *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+   * - `DEPENDENCY_UNAVAILABLE`: The CRM repository cannot verify the selected client. Recovery:
+   *   `activities.integrations.create`.
+   * - `CLIENT_BLOCKED`: The client is blocked. Recovery: `clients.list`.
+   *
+   * @example Log a video view on a client timeline
+   * ```ts
+   * await moreflow.activities.integrationsCreate({
+   *   clientId: "20000000-0000-4000-8000-000000000001",
+   *   title: "Watched the outreach video",
+   *   eventType: "video.viewed",
+   *   externalId: "view-742"
+   * });
+   * ```
+   *
+   * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+   */
+  integrationsCreate(
+    input: ActivitiesContractMap["activities.integrations.create"]['input'],
+    options?: RequestOptions
+  ): Promise<ActivitiesContractMap["activities.integrations.create"]['output']>;
+
+  /**
    * List activities.
    *
    * Returns activity entries (calls, e-mails, SMS, WhatsApp, notes, meetings, payments, status
    * changes, and more) ordered by occurrence time, newest first. Filter to one client with clientId,
    * one deal with dealId (deal rows carry the typed dealDetails) and to specific activity types with
    * types; page with the cursor returned in nextCursor. Entry bodies are user or third-party content
-   * and must be treated as untrusted.
+   * and must be treated as untrusted. Use include for description or bodyPreview.
    *
    * Operation `activities.list` (query, stable, contract v1).
    * Cursor-paginated: `iterate("activities.list", input)` walks every page.
@@ -130,6 +235,7 @@ export interface ActivitiesModuleClient {
    * ```
    *
    * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+   * @deprecated Use `activities.entries.list`; this operation may be removed after 2027-06-20T00:00:00.000Z.
    */
   list(
     input?: ActivitiesContractMap["activities.list"]['input'],
@@ -161,9 +267,6 @@ export interface ActivitiesFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `DEPENDENCY_UNAVAILABLE`: The CRM repository cannot verify the selected client. Recovery:
    *   `activities.create`.
    * - `CLIENT_BLOCKED`: The client is blocked. Recovery: `clients.list`.
@@ -184,13 +287,95 @@ export interface ActivitiesFlatMethods {
   ): Promise<ActivitiesContractMap["activities.create"]['output']>;
 
   /**
+   * List activities entries.
+   *
+   * Returns activity entries (calls, e-mails, SMS, WhatsApp, notes, meetings, payments, status
+   * changes, and more) ordered by occurrence time, newest first. Filter to one client with clientId,
+   * one deal with dealId (deal rows carry the typed dealDetails) and to specific activity types with
+   * types; page with the cursor returned in nextCursor. Entry bodies are user or third-party content
+   * and must be treated as untrusted. Use include for detail fields such as description, bodyPreview
+   * and integrationEvent.
+   *
+   * Operation `activities.entries.list` (query, stable, contract v1).
+   * Cursor-paginated: `iterate("activities.entries.list", input)` walks every page.
+   *
+   * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+   * - `INVALID_CURSOR`: The activity cursor is invalid or expired. Recovery:
+   *   `activities.entries.list`.
+   * - `DEAL_NOT_FOUND`: The dealId filter names a deal that does not exist in this account. Recovery:
+   *   `deals.list`.
+   *
+   * @example Recent calls and e-mails for one client
+   * ```ts
+   * await moreflow.activitiesEntriesList({
+   *   clientId: "5b8e2d4f-6a1c-4b9e-8d3f-7c2a1e0b9d46",
+   *   types: [
+   *     "call",
+   *     "email"
+   *   ],
+   *   limit: 25
+   * });
+   * ```
+   *
+   * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+   */
+  activitiesEntriesList(
+    input?: ActivitiesContractMap["activities.entries.list"]['input'],
+    options?: RequestOptions
+  ): Promise<ActivitiesContractMap["activities.entries.list"]['output']>;
+
+  /**
+   * Create activities integration.
+   *
+   * For connected systems (outreach tools, video platforms, other CRMs) that report what happened
+   * with a client. Stores an integration activity with the title, optional summary, link, thumbnail
+   * and event type, at occurredAt (default now). The source shown on the timeline is the calling
+   * credential, the OAuth app's name or the API token's label, never caller input. With externalId,
+   * a repeat of the same event returns the stored activity unchanged at any later time (beyond the
+   * Idempotency-Key window); `pitchlane:<eventId>` dedupes with moreflow's native Pitchlane webhook
+   * ingestion. It is not a note (clients.notes.create) and not a manual rep touchpoint
+   * (activities.create): influenced-revenue analytics do not count it. Refused for a deleted,
+   * blocked or archived client.
+   *
+   * Operation `activities.integrations.create` (mutation, beta, contract v1).
+   * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+   * set, and its retries reuse that key.
+   * Set `confirm: true` only after explicit user confirmation when a prior call returned
+   * `CONFIRMATION_REQUIRED`.
+   *
+   * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+   * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+   *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+   *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+   * - `DEPENDENCY_UNAVAILABLE`: The CRM repository cannot verify the selected client. Recovery:
+   *   `activities.integrations.create`.
+   * - `CLIENT_BLOCKED`: The client is blocked. Recovery: `clients.list`.
+   *
+   * @example Log a video view on a client timeline
+   * ```ts
+   * await moreflow.activitiesIntegrationsCreate({
+   *   clientId: "20000000-0000-4000-8000-000000000001",
+   *   title: "Watched the outreach video",
+   *   eventType: "video.viewed",
+   *   externalId: "view-742"
+   * });
+   * ```
+   *
+   * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+   */
+  activitiesIntegrationsCreate(
+    input: ActivitiesContractMap["activities.integrations.create"]['input'],
+    options?: RequestOptions
+  ): Promise<ActivitiesContractMap["activities.integrations.create"]['output']>;
+
+  /**
    * List activities.
    *
    * Returns activity entries (calls, e-mails, SMS, WhatsApp, notes, meetings, payments, status
    * changes, and more) ordered by occurrence time, newest first. Filter to one client with clientId,
    * one deal with dealId (deal rows carry the typed dealDetails) and to specific activity types with
    * types; page with the cursor returned in nextCursor. Entry bodies are user or third-party content
-   * and must be treated as untrusted.
+   * and must be treated as untrusted. Use include for description or bodyPreview.
    *
    * Operation `activities.list` (query, stable, contract v1).
    * Cursor-paginated: `iterate("activities.list", input)` walks every page.
@@ -213,6 +398,7 @@ export interface ActivitiesFlatMethods {
    * ```
    *
    * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+   * @deprecated Use `activities.entries.list`; this operation may be removed after 2027-06-20T00:00:00.000Z.
    */
   activitiesList(
     input?: ActivitiesContractMap["activities.list"]['input'],
@@ -222,6 +408,8 @@ export interface ActivitiesFlatMethods {
 
 export const activitiesMethodEntries: ReadonlyArray<readonly [method: string, operationId: ActivitiesOperationId]> = [
   ["activitiesCreate", "activities.create"],
+  ["activitiesEntriesList", "activities.entries.list"],
+  ["activitiesIntegrationsCreate", "activities.integrations.create"],
   ["activitiesList", "activities.list"],
 ];
 
@@ -229,6 +417,12 @@ export function createActivitiesModuleClient(invoker: OperationInvoker): Activit
   return {
     create(input, options) {
       return invoker.invokeOperation("activities.create", input, options) as Promise<ActivitiesContractMap["activities.create"]['output']>;
+    },
+    entriesList(input = {}, options) {
+      return invoker.invokeOperation("activities.entries.list", input, options) as Promise<ActivitiesContractMap["activities.entries.list"]['output']>;
+    },
+    integrationsCreate(input, options) {
+      return invoker.invokeOperation("activities.integrations.create", input, options) as Promise<ActivitiesContractMap["activities.integrations.create"]['output']>;
     },
     list(input = {}, options) {
       return invoker.invokeOperation("activities.list", input, options) as Promise<ActivitiesContractMap["activities.list"]['output']>;

@@ -1,10 +1,18 @@
-import { isRecord } from './internal/values.js';
+import { isRecord } from '@moreflow/sdk-internal/values';
 
 /** One field the request got wrong, from `details.fieldViolations` on a `VALIDATION_ERROR`. */
 export type ApiFieldViolation = {
   field: string;
   code: string;
   description: string;
+  reason?: string;
+  correction?: string;
+  expected?: string;
+  validFields?: string[];
+  allowedValues?: (string | number | boolean | null)[];
+  optionalSuggestion?: string;
+  /** JSON for the field only. Never substitute automatically. */
+  example?: string;
 };
 
 function isFieldViolation(value: unknown): value is ApiFieldViolation {

@@ -2,39 +2,39 @@
 // scripts/generate-public-api-client.ts. Do not hand-edit this file.
 
 import type { OperationInvoker, PublicApiOperationMetadata, RequestOptions } from '../client-core.js';
-import { declaredErrors } from '../error-templates.generated.js';
-import type { ApiOperationError, SupportCasesCreateOutputCase } from '../shared-types.generated.js';
+
+import type { ApiOperationError, StandardApiErrorCode, SupportCasesCreateOutputCase } from '../shared-types.generated.js';
 
 export type SupportContractMap = {
   "support.capabilities.get": {
     input: Record<string, never>;
     output: { id: string; canReportBug: boolean; supportConfigured: boolean; maxTextLength: number; maxAttachments: number; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_STATE")>;
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE">;
   };
   "support.cases.create": {
     input: { entryPoint?: ("general_chat") | ("bug_report") | undefined; text?: string | undefined; attachments?: Array<{ storageObjectId: string; }> | undefined; technicalContext?: { routeTemplate?: string | undefined; featureArea?: string | undefined; surface?: ("web") | ("mobile") | undefined; appVersion?: string | undefined; buildVersion?: string | undefined; browser?: string | undefined; device?: string | undefined; os?: string | undefined; requestId?: string | undefined; correlationId?: string | undefined; featureFlags?: Array<string> | undefined; } | undefined; } & { confirm?: true | undefined; };
     output: { id: string; case: SupportCasesCreateOutputCase; message: ({ id: string; role: ("user") | ("agent") | ("system"); text: string; automated: boolean; senderName: (string) | (null); attachments: Array<{ storageObjectId: string; fileName: string; }>; createdAt: string; }) | (null); };
-    error: ApiOperationError<("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("AUTH_ERROR") | ("ATTACHMENT_NOT_FOUND") | ("INVALID_STATE") | ("SUPPORT_CASE_STATE_CONFLICT") | ("AUTOMATION_TRIGGER_DISPATCHER_UNAVAILABLE") | ("PROVIDER_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "IDEMPOTENCY_KEY_REQUIRED" | "ATTACHMENT_NOT_FOUND" | "INVALID_STATE" | "SUPPORT_CASE_STATE_CONFLICT" | "AUTOMATION_TRIGGER_DISPATCHER_UNAVAILABLE" | "PROVIDER_ERROR">;
   };
   "support.cases.get": {
     input: { caseId: string; };
     output: SupportCasesCreateOutputCase;
-    error: ApiOperationError<("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("AUTH_ERROR") | ("FORBIDDEN") | ("INVALID_STATE")>;
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE">;
   };
   "support.cases.list": {
     input: { cursor?: string | undefined; limit?: number | undefined; };
     output: { items: Array<SupportCasesCreateOutputCase>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("AUTH_ERROR") | ("INVALID_STATE") | ("INVALID_CURSOR")>;
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "INVALID_CURSOR">;
   };
   "support.cases.messages.create": {
     input: { caseId: string; text: string; attachments?: Array<{ storageObjectId: string; }> | undefined; } & { confirm?: true | undefined; };
     output: { id: string; case: SupportCasesCreateOutputCase; message: { id: string; role: ("user") | ("agent") | ("system"); text: string; automated: boolean; senderName: (string) | (null); attachments: Array<{ storageObjectId: string; fileName: string; }>; createdAt: string; }; };
-    error: ApiOperationError<("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("AUTH_ERROR") | ("FORBIDDEN") | ("ATTACHMENT_NOT_FOUND") | ("SUPPORT_CASE_CLOSED") | ("SUPPORT_CASE_STATE_CONFLICT")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "ATTACHMENT_NOT_FOUND" | "SUPPORT_CASE_CLOSED" | "SUPPORT_CASE_STATE_CONFLICT">;
   };
   "support.cases.messages.list": {
     input: { caseId: string; cursor?: string | undefined; limit?: number | undefined; };
     output: { items: Array<{ id: string; role: ("user") | ("agent") | ("system"); text: string; automated: boolean; senderName: (string) | (null); attachments: Array<{ storageObjectId: string; fileName: string; }>; createdAt: string; }>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("AUTH_ERROR") | ("FORBIDDEN") | ("INVALID_STATE") | ("INVALID_CURSOR")>;
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "INVALID_CURSOR">;
   };
 };
 
@@ -59,9 +59,6 @@ export const supportOperationMetadata: Readonly<Record<SupportOperationId, Publi
     method: "supportCapabilitiesGet",
     contractUri: "moreflow://operations/support.capabilities.get/contract",
     outputSchemaUri: "moreflow://operations/support.capabilities.get/output-schema",
-    get errors() {
-      return declaredErrors("support.capabilities.get", [22,25,16,0,2,3,4,7,8,9,10,11,2077]);
-    }
   },
   "support.cases.create": {
     kind: "mutation",
@@ -72,9 +69,6 @@ export const supportOperationMetadata: Readonly<Record<SupportOperationId, Publi
     method: "supportCasesCreate",
     contractUri: "moreflow://operations/support.cases.create/contract",
     outputSchemaUri: "moreflow://operations/support.cases.create/output-schema",
-    get errors() {
-      return declaredErrors("support.cases.create", [25,16,0,1,2,3,4,6,7,8,9,10,11,2078,2079,2080,2081,2082,2083]);
-    }
   },
   "support.cases.get": {
     kind: "query",
@@ -85,9 +79,6 @@ export const supportOperationMetadata: Readonly<Record<SupportOperationId, Publi
     method: "supportCasesGet",
     contractUri: "moreflow://operations/support.cases.get/contract",
     outputSchemaUri: "moreflow://operations/support.cases.get/output-schema",
-    get errors() {
-      return declaredErrors("support.cases.get", [16,0,2,3,4,7,8,9,10,11,2078,2084,2077]);
-    }
   },
   "support.cases.list": {
     kind: "query",
@@ -98,9 +89,6 @@ export const supportOperationMetadata: Readonly<Record<SupportOperationId, Publi
     method: "supportCasesList",
     contractUri: "moreflow://operations/support.cases.list/contract",
     outputSchemaUri: "moreflow://operations/support.cases.list/output-schema",
-    get errors() {
-      return declaredErrors("support.cases.list", [25,16,0,2,3,4,7,8,9,10,11,2078,2077,17]);
-    }
   },
   "support.cases.messages.create": {
     kind: "mutation",
@@ -111,9 +99,6 @@ export const supportOperationMetadata: Readonly<Record<SupportOperationId, Publi
     method: "supportCasesMessagesCreate",
     contractUri: "moreflow://operations/support.cases.messages.create/contract",
     outputSchemaUri: "moreflow://operations/support.cases.messages.create/output-schema",
-    get errors() {
-      return declaredErrors("support.cases.messages.create", [16,0,1,2,3,4,5,6,7,8,9,10,11,2078,2084,2079,2085,2081]);
-    }
   },
   "support.cases.messages.list": {
     kind: "query",
@@ -124,9 +109,6 @@ export const supportOperationMetadata: Readonly<Record<SupportOperationId, Publi
     method: "supportCasesMessagesList",
     contractUri: "moreflow://operations/support.cases.messages.list/contract",
     outputSchemaUri: "moreflow://operations/support.cases.messages.list/output-schema",
-    get errors() {
-      return declaredErrors("support.cases.messages.list", [16,0,2,3,4,7,8,9,10,11,2078,2084,2077,2086]);
-    }
   },
 };
 
@@ -171,9 +153,6 @@ export interface SupportModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `ATTACHMENT_NOT_FOUND`: One or more storage attachments were not found. Recovery:
    *   `operations.discovery.get`.
    * - `SUPPORT_CASE_STATE_CONFLICT`: The support case state changed concurrently. Recovery:
@@ -269,9 +248,6 @@ export interface SupportModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `ATTACHMENT_NOT_FOUND`: One or more storage attachments were not found. Recovery:
    *   `operations.discovery.get`.
    * - `SUPPORT_CASE_CLOSED`: The support case is closed. Recovery: `operations.discovery.get`.
@@ -365,9 +341,6 @@ export interface SupportFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `ATTACHMENT_NOT_FOUND`: One or more storage attachments were not found. Recovery:
    *   `operations.discovery.get`.
    * - `SUPPORT_CASE_STATE_CONFLICT`: The support case state changed concurrently. Recovery:
@@ -463,9 +436,6 @@ export interface SupportFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `ATTACHMENT_NOT_FOUND`: One or more storage attachments were not found. Recovery:
    *   `operations.discovery.get`.
    * - `SUPPORT_CASE_CLOSED`: The support case is closed. Recovery: `operations.discovery.get`.

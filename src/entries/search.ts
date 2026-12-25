@@ -5,7 +5,7 @@ import { createModuleClient, type MoreflowApiClientOptions } from '../client-cor
 import {
   type SearchModuleClient,
   searchOperationMetadata,
-  createSearchModuleClient
+  createSearchModuleClient,
 } from '../modules/search.generated.js';
 
 export * from '../modules/search.generated.js';
@@ -20,9 +20,8 @@ export {
   isOperationError,
   MoreflowApiErrorBase,
   type MoreflowApiClientOptions,
-  type PublicApiDeclaredError,
   type PublicApiOperationMetadata,
-  type RequestOptions
+  type RequestOptions,
 } from '../client-core.js';
 
 /**

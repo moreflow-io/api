@@ -1,645 +1,645 @@
 // Generated from the public operation registry and committed contract snapshots by
 // scripts/generate-public-api-client.ts. Do not hand-edit this file.
 
-import type { ApiJsonValue, ApiClientId, OperationInvoker, PublicApiOperationMetadata, RequestOptions } from '../client-core.js';
-import { declaredErrors } from '../error-templates.generated.js';
-import type { ApiOperationError, EmailCampaignsAudiencesCreateInputFilters, MarketingAdsRecommendationApplicationsCreateOutputRecommendation, MarketingBusinessContextGetOutput, MarketingExperimentsCreateOutput, MarketingGoogleAdsAdsGetOutputItem, MarketingGoogleAdsBidAdjustmentsUpdateInputCriterion, MarketingMetaAdsAdsGetOutputAd, MarketingMetaAdsAdsGetOutputMetrics, MarketingMetaAdsConversionSettingsGetOutputReadiness, MarketingOpenaiAdsAdGroupsCreateOutputAdGroup, MarketingOpenaiAdsAdsCreateOutputAd, MarketingOpenaiAdsCampaignsCreateOutputCampaign, MarketingOpenaiAdsInsightsListOutputMetrics, MarketingPerformanceHistoryGetOutputTotals, MarketingTargetsCreateOutput, MarketingTiktokAdsAdGroupsUpdateOutputPrevious, MarketingTiktokAdsAdsUpdateOutputPrevious, MarketingTiktokAdsSparkPostAuthorizationsCreateOutputPost } from '../shared-types.generated.js';
+import type { ApiJsonValue, OperationInvoker, PublicApiOperationMetadata, RequestOptions } from '../client-core.js';
+
+import type { ApiOperationError, StandardApiErrorCode, EmailCampaignsAudiencesCreateInputFilters, MarketingAdsRecommendationApplicationsCreateOutputRecommendation, MarketingBusinessContextGetOutput, MarketingExperimentsCreateOutput, MarketingGoogleAdsAdsGetOutputItem, MarketingGoogleAdsBidAdjustmentsUpdateInputCriterion, MarketingMetaAdsAdsGetOutputAd, MarketingMetaAdsAdsGetOutputMetrics, MarketingMetaAdsConversionSettingsGetOutputReadiness, MarketingOpenaiAdsAdGroupsCreateOutputAdGroup, MarketingOpenaiAdsAdsCreateOutputAd, MarketingOpenaiAdsCampaignsCreateOutputCampaign, MarketingOpenaiAdsInsightsListOutputMetrics, MarketingPerformanceHistoryGetOutputTotals, MarketingTargetsCreateOutput, MarketingTiktokAdsAdGroupsUpdateOutputPrevious, MarketingTiktokAdsAdsUpdateOutputPrevious, MarketingTiktokAdsSparkPostAuthorizationsCreateOutputPost } from '../shared-types.generated.js';
 
 export type MarketingContractMap = {
   "marketing.ads.clickTaggingApplications.create": {
     input: { provider: "google_ads"; currentFinalUrlSuffix: (string) | (null); proposedFinalUrlSuffix: string; } & { confirm?: true | undefined; };
     output: { id: string; provider: "google_ads"; providerAccountId: string; previousFinalUrlSuffix: (string) | (null); currentFinalUrlSuffix: string; auditEventId: string; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_STATE") | ("GOOGLE_ADS_CONNECTION_REQUIRED") | ("GOOGLE_ADS_REAUTHENTICATION_REQUIRED") | ("GOOGLE_ADS_ACCOUNT_SELECTION_REQUIRED") | ("GOOGLE_ADS_DUPLICATE_NAME") | ("PROVIDER_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "IDEMPOTENCY_KEY_REQUIRED" | "INVALID_STATE" | "GOOGLE_ADS_CONNECTION_REQUIRED" | "GOOGLE_ADS_REAUTHENTICATION_REQUIRED" | "GOOGLE_ADS_ACCOUNT_SELECTION_REQUIRED" | "GOOGLE_ADS_DUPLICATE_NAME" | "PROVIDER_ERROR">;
   };
   "marketing.ads.clickTaggingProposal.get": {
     input: Record<string, never>;
     output: { id: "click_tagging_proposal"; proposals: Array<{ provider: ("google_ads") | ("meta_ads") | ("tiktok_ads"); level: ("account") | ("ad"); setting: ("final_url_suffix") | ("url_tags") | ("landing_page_url_macros"); providerAccountId: (string) | (null); currentSetting: (string) | (null); proposedSetting: string; changeNeeded: boolean; applicable: boolean; appliedBy: string; reason: string; }>; unavailableProviders: Array<{ provider: ("google_ads") | ("meta_ads") | ("tiktok_ads"); code: string; }>; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("GOOGLE_ADS_CONNECTION_REQUIRED") | ("GOOGLE_ADS_REAUTHENTICATION_REQUIRED") | ("GOOGLE_ADS_ACCOUNT_SELECTION_REQUIRED") | ("GOOGLE_ADS_DUPLICATE_NAME") | ("PROVIDER_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode | "GOOGLE_ADS_CONNECTION_REQUIRED" | "GOOGLE_ADS_REAUTHENTICATION_REQUIRED" | "GOOGLE_ADS_ACCOUNT_SELECTION_REQUIRED" | "GOOGLE_ADS_DUPLICATE_NAME" | "PROVIDER_ERROR">;
   };
   "marketing.ads.creative.get": {
     input: { provider: ("google_ads") | ("meta_ads") | ("tiktok_ads"); adId: string; adGroupId?: string | undefined; };
     output: { id: string; provider: ("google_ads") | ("meta_ads") | ("tiktok_ads"); adId: string; campaignId: string; headlines: Array<string>; texts: Array<string>; callToAction: (string) | (null); landingUrl: (string) | (null); video: ({ studioVariantId: string; hook: string; transcript: (string) | (null); }) | (null); videoSource: ("studio") | ("not_studio") | ("unavailable") | ("not_applicable"); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("PROVIDER_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode | "PROVIDER_ERROR">;
   };
   "marketing.ads.finalUrlApplications.create": {
     input: { provider: ("tiktok_ads") | ("google_ads") | ("meta_ads"); adId: string; adGroupId?: string | undefined; currentFinalUrl: string; proposedFinalUrl: string; } & { confirm?: true | undefined; };
     output: { id: string; adId: string; previousFinalUrl: string; currentFinalUrl: string; appliedOperationId: string; result: ((string) | (number) | (boolean) | (null)) | (Array<((string) | (number) | (boolean) | (null)) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (Record<string, ((string) | (number) | (boolean) | (null)) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_STATE")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "IDEMPOTENCY_KEY_REQUIRED" | "INVALID_STATE">;
   };
   "marketing.ads.finalUrlProposal.get": {
     input: { dateFrom: string; dateTo: string; fromUrl: string; toUrl: string; };
     output: { id: "final_url_proposal"; period: { dateFrom: string; dateTo: string; }; proposals: Array<{ provider: ("tiktok_ads") | ("google_ads") | ("meta_ads"); adId: string; adGroupId: (string) | (null); campaignId: string; name: string; currentFinalUrl: string; proposedFinalUrl: string; applicable: boolean; reason: string; }>; unavailableProviders: Array<{ provider: ("tiktok_ads") | ("google_ads") | ("meta_ads"); code: string; }>; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode>;
   };
   "marketing.ads.recommendationApplications.create": {
     input: ({ recommendationId: string; dateFrom: string; dateTo: string; }) | ({ actionType: "add_negative_keywords"; provider: "google_ads"; adGroupId: string; keywords: Array<{ keywordText: string; matchType?: ("exact") | ("phrase") | ("broad") | undefined; }>; recommendationId?: string | undefined; dateFrom?: string | undefined; dateTo?: string | undefined; }) | ({ actionType: "update_copy_url"; provider: ("google_ads") | ("meta_ads") | ("tiktok_ads"); adId: string; adGroupId?: string | undefined; finalUrl?: string | undefined; headlines?: Array<{ text: string; pinnedField?: ("headline_1") | ("headline_2") | ("headline_3") | undefined; }> | undefined; descriptions?: Array<{ text: string; pinnedField?: ("description_1") | ("description_2") | undefined; }> | undefined; adText?: string | undefined; recommendationId?: string | undefined; dateFrom?: string | undefined; dateTo?: string | undefined; }) & { confirm?: true | undefined; };
     output: { id: string; recommendation: MarketingAdsRecommendationApplicationsCreateOutputRecommendation; appliedOperationId: string; result: ((string) | (number) | (boolean) | (null)) | (Array<((string) | (number) | (boolean) | (null)) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (Record<string, ((string) | (number) | (boolean) | (null)) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>); capabilities: { apply: { allowed: true; }; }; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_STATE")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "IDEMPOTENCY_KEY_REQUIRED" | "INVALID_STATE">;
   };
   "marketing.ads.recommendationCoverage.get": {
     input: { dateFrom: string; dateTo: string; providers?: Array<("meta_ads") | ("google_ads") | ("tiktok_ads")> | undefined; };
     output: { id: "recommendation_coverage"; providers: Array<{ provider: ("meta_ads") | ("google_ads") | ("tiktok_ads"); status: ("available") | ("unavailable"); error: ({ code: string; message: string; recovery: { operation: string; args: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null); requiredFields: Array<string>; }; }) | (null); }>; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode>;
   };
   "marketing.ads.recommendations.list": {
-    input: { dateFrom: string; dateTo: string; providers?: Array<("meta_ads") | ("google_ads") | ("tiktok_ads")> | undefined; includeNarrative?: boolean | undefined; limit?: number | undefined; cursor?: string | undefined; };
+    input: { dateFrom: string; dateTo: string; providers?: Array<("meta_ads") | ("google_ads") | ("tiktok_ads")> | undefined; includeNarrative?: boolean | undefined; limit?: number | undefined; cursor?: string | undefined; include?: Array<"nextOperations"> | undefined; };
     output: { items: Array<MarketingAdsRecommendationApplicationsCreateOutputRecommendation>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
   };
   "marketing.attribution.adOutcomes.list": {
     input: { startDate: string; endDate: string; groups: Array<{ key: string; adIds?: Array<string> | undefined; utmContents?: Array<string> | undefined; }>; limit?: number | undefined; cursor?: string | undefined; };
     output: { items: Array<{ key: string; touches: number; leads: number; dealsCreated: number; dealsWon: number; openDeals: number; wonValue: Array<{ currency: string; amountCents: number; }>; }>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
   };
   "marketing.attribution.adsCrmReconciliation.get": {
     input: { startDate: string; endDate: string; channels?: Array<("google_ads") | ("meta_ads") | ("openai_ads")> | undefined; };
     output: { id: "ads_crm_reconciliation"; startDate: string; endDate: string; method: "per_campaign_count"; channels: Array<({ channel: ("google_ads") | ("meta_ads") | ("openai_ads"); status: "connected"; platformConversions: number; crmClientsAttributed: number; crmClientsWithCampaignMatch: number; crmClientsWithoutCampaignMatch: number; crmClientsByEvidence: { clickId: number; utmSource: number; sourceField: number; referrer: number; }; platformConversionsWithoutCrmClient: number; crmClientsWithoutPlatformConversion: number; campaigns: Array<{ campaignId: string; campaignName: string; platformConversions: number; matchedCrmClients: number; platformConversionsWithoutCrmClient: number; crmClientsWithoutPlatformConversion: number; }>; }) | ({ channel: ("google_ads") | ("meta_ads") | ("openai_ads"); status: "unavailable"; code: string; message: string; recovery: ({ operation: string; args: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null); requiredFields: Array<string>; }) | (null); })>; totals: { platformConversions: number; crmClientsAttributed: number; platformConversionsWithoutCrmClient: number; crmClientsWithoutPlatformConversion: number; }; excluded: { testSubmissions: number; spamSubmissions: number; }; coverage: { crmClientsScanned: number; complete: boolean; }; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("GOOGLE_ADS_CONNECTION_REQUIRED") | ("GOOGLE_ADS_REAUTHENTICATION_REQUIRED") | ("GOOGLE_ADS_ACCOUNT_SELECTION_REQUIRED") | ("GOOGLE_ADS_DUPLICATE_NAME") | ("META_ADS_CONNECTION_REQUIRED") | ("META_ADS_REAUTHENTICATION_REQUIRED") | ("OPENAI_ADS_CONNECTION_REQUIRED") | ("OPENAI_ADS_API_KEY_INVALID") | ("OPENAI_ADS_REQUEST_REJECTED") | ("OPENAI_ADS_UNAVAILABLE") | ("PROVIDER_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode | "GOOGLE_ADS_CONNECTION_REQUIRED" | "GOOGLE_ADS_REAUTHENTICATION_REQUIRED" | "GOOGLE_ADS_ACCOUNT_SELECTION_REQUIRED" | "GOOGLE_ADS_DUPLICATE_NAME" | "META_ADS_CONNECTION_REQUIRED" | "META_ADS_REAUTHENTICATION_REQUIRED" | "OPENAI_ADS_CONNECTION_REQUIRED" | "OPENAI_ADS_API_KEY_INVALID" | "OPENAI_ADS_REQUEST_REJECTED" | "OPENAI_ADS_UNAVAILABLE" | "PROVIDER_ERROR">;
   };
   "marketing.businessContext.get": {
     input: { objectiveKind?: ("lead_reactivation") | ("lead_acquisition") | ("paid_acquisition") | undefined; seoSiteId?: string | undefined; };
     output: MarketingBusinessContextGetOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode>;
   };
   "marketing.businessContext.update": {
     input: { seoSiteId?: string | undefined; websiteUrl?: (string) | (null) | undefined; audience?: (string) | (null) | undefined; offer?: (string) | (null) | undefined; services?: Array<string> | undefined; capacity?: ({ newClientsPerWeek: number; }) | (null) | undefined; permittedBudget?: ({ amountCents: number; currency: string; period: "month"; }) | (null) | undefined; offerTiers?: (string) | (null) | undefined; ltv?: (string) | (null) | undefined; funnelStages?: (Array<string>) | (null) | undefined; icpObjections?: (Array<string>) | (null) | undefined; brandVoice?: (string) | (null) | undefined; } & { confirm?: true | undefined; };
     output: MarketingBusinessContextGetOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("BUSINESS_CONTEXT_NOT_FOUND") | ("BUSINESS_CONTEXT_CONFLICT")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "BUSINESS_CONTEXT_NOT_FOUND" | "BUSINESS_CONTEXT_CONFLICT">;
   };
   "marketing.businessContext.websiteDraft.create": {
     input: { url?: string | undefined; seoSiteId?: string | undefined; } & { confirm?: true | undefined; };
     output: { id: string; seoSiteId: (string) | (null); websiteUrl: (string) | (null); audience: (string) | (null); offer: (string) | (null); services: (Array<string>) | (null); capacity: ({ newClientsPerWeek: number; }) | (null); permittedBudget: ({ amountCents: number; currency: string; period: "month"; }) | (null); offerTiers: (string) | (null); ltv: (string) | (null); funnelStages: (Array<string>) | (null); icpObjections: (Array<string>) | (null); brandVoice: (string) | (null); details: Array<{ field: ("websiteUrl") | ("audience") | ("offer") | ("services"); value: (string) | (Array<string>); provenance: ("inferred") | ("confirmed") | ("user_entered"); sourceUrl: (string) | (null); updatedAt: string; }>; gaps: Array<{ field: ("websiteUrl") | ("audience") | ("offer") | ("services"); reason: "missing"; }>; constraintDetails: Array<{ field: ("capacity") | ("permittedBudget"); value: ({ newClientsPerWeek: number; }) | ({ amountCents: number; currency: string; period: "month"; }); provenance: ("inferred") | ("confirmed") | ("user_entered"); sourceUrl: (string) | (null); updatedAt: string; }>; constraintGaps: Array<{ field: ("capacity") | ("permittedBudget"); reason: "missing"; }>; inferredFields: Array<("websiteUrl") | ("audience") | ("offer") | ("services")>; keptFields: Array<("websiteUrl") | ("audience") | ("offer") | ("services")>; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("AI_UNAVAILABLE") | ("BUSINESS_CONTEXT_CONFLICT")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "AI_UNAVAILABLE" | "AI_QUOTA_EXCEEDED" | "BUSINESS_CONTEXT_CONFLICT">;
   };
   "marketing.experiments.create": {
     input: { hypothesis: string; targetId?: string | undefined; metric: ("cost_per_lead") | ("roas") | ("spend") | ("leads") | ("conversions"); scope: { provider: ("google_ads") | ("meta_ads") | ("tiktok_ads"); externalAccountId: string; campaignId?: string | undefined; }; expectedDirection: ("increase") | ("decrease"); expectedMagnitudePct: number; evaluationWindowDays: number; applied?: { operationId: string; input: Record<string, ((string) | (number) | (boolean) | (null)) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>; compensationOperationId: string; compensationInput: Record<string, ((string) | (number) | (boolean) | (null)) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>; runId?: string | undefined; stepId?: string | undefined; appliedAt: string; } | undefined; } & { confirm?: true | undefined; };
     output: MarketingExperimentsCreateOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("MARKETING_EXPERIMENT_STEP_REQUIRED") | ("MARKETING_EXPERIMENT_UNSUPPORTED_MUTATION") | ("MARKETING_EXPERIMENT_COMPENSATION_MISMATCH")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "MARKETING_EXPERIMENT_STEP_REQUIRED" | "MARKETING_EXPERIMENT_UNSUPPORTED_MUTATION" | "MARKETING_EXPERIMENT_COMPENSATION_MISMATCH">;
   };
   "marketing.experiments.get": {
     input: { experimentId: string; };
     output: MarketingExperimentsCreateOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode>;
   };
   "marketing.experiments.list": {
-    input: { status?: ("proposed") | ("running") | ("evaluating") | ("kept") | ("reverted") | ("inconclusive") | ("closed") | undefined; limit?: number | undefined; cursor?: string | undefined; };
+    input: { include?: Array<("applied") | ("compensation") | ("lastError") | ("decisionReason") | ("closeReason") | ("sourceAgentId") | ("targetId")> | undefined; status?: ("proposed") | ("running") | ("evaluating") | ("kept") | ("reverted") | ("inconclusive") | ("closed") | undefined; limit?: number | undefined; cursor?: string | undefined; };
     output: { items: Array<MarketingExperimentsCreateOutput>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
   };
   "marketing.experiments.update": {
     input: { experimentId: string; expectedRevision: number; status: "closed"; reason?: string | undefined; } & { confirm?: true | undefined; };
     output: MarketingExperimentsCreateOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("MARKETING_EXPERIMENT_NOT_CLOSABLE") | ("CONFLICT")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "MARKETING_EXPERIMENT_NOT_CLOSABLE" | "CONFLICT">;
   };
   "marketing.googleAds.accounts.list": {
     input: { limit?: number | undefined; cursor?: string | undefined; };
     output: { items: Array<{ customerId: string; resourceName: string; displayName: string; manager: boolean; testAccount: boolean; currencyCode: (string) | (null); timeZone: (string) | (null); selected: boolean; }>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("GOOGLE_ADS_CONNECTION_REQUIRED") | ("GOOGLE_ADS_REAUTHENTICATION_REQUIRED") | ("GOOGLE_ADS_PROVIDER_ERROR") | ("INVALID_CURSOR")>;
+    error: ApiOperationError<StandardApiErrorCode | "GOOGLE_ADS_CONNECTION_REQUIRED" | "GOOGLE_ADS_REAUTHENTICATION_REQUIRED" | "GOOGLE_ADS_PROVIDER_ERROR" | "INVALID_CURSOR">;
   };
   "marketing.googleAds.adGroups.create": {
     input: { campaignId: string; name: string; currency?: string | undefined; cpcBidCents?: number | undefined; } & { confirm?: true | undefined; };
     output: { id: string; resourceType: ("campaign") | ("ad_group") | ("keyword") | ("ad") | ("campaign_criterion"); resourceId: string; status: "paused"; auditEventId: string; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("GOOGLE_ADS_CONNECTION_REQUIRED") | ("GOOGLE_ADS_REAUTHENTICATION_REQUIRED") | ("GOOGLE_ADS_ACCOUNT_SELECTION_REQUIRED") | ("GOOGLE_ADS_DUPLICATE_NAME") | ("PROVIDER_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "GOOGLE_ADS_CONNECTION_REQUIRED" | "GOOGLE_ADS_REAUTHENTICATION_REQUIRED" | "GOOGLE_ADS_ACCOUNT_SELECTION_REQUIRED" | "GOOGLE_ADS_DUPLICATE_NAME" | "PROVIDER_ERROR">;
   };
   "marketing.googleAds.adGroups.list": {
     input: { startDate: string; endDate: string; limit?: number | undefined; cursor?: string | undefined; campaignId: string; };
     output: { items: Array<{ id: string; customerId: string; campaignId: string; name: string; status: string; currency: (string) | (null); cpcBidCents: (number) | (null); metrics: { currency: (string) | (null); spendCents: number; impressions: number; clicks: number; conversions: number; conversionValueCents: (number) | (null); ctr: number; averageCpcCents: number; cpaCents: (number) | (null); roas: (number) | (null); }; }>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("GOOGLE_ADS_CONNECTION_REQUIRED") | ("GOOGLE_ADS_REAUTHENTICATION_REQUIRED") | ("GOOGLE_ADS_ACCOUNT_SELECTION_REQUIRED") | ("GOOGLE_ADS_DUPLICATE_NAME") | ("PROVIDER_ERROR") | ("INVALID_CURSOR")>;
+    error: ApiOperationError<StandardApiErrorCode | "GOOGLE_ADS_CONNECTION_REQUIRED" | "GOOGLE_ADS_REAUTHENTICATION_REQUIRED" | "GOOGLE_ADS_ACCOUNT_SELECTION_REQUIRED" | "GOOGLE_ADS_DUPLICATE_NAME" | "PROVIDER_ERROR" | "INVALID_CURSOR">;
   };
   "marketing.googleAds.ads.get": {
     input: { startDate: string; endDate: string; adGroupId: string; adId: string; };
     output: { id: string; customerId: string; startDate: string; endDate: string; item: MarketingGoogleAdsAdsGetOutputItem; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("GOOGLE_ADS_CONNECTION_REQUIRED") | ("GOOGLE_ADS_REAUTHENTICATION_REQUIRED") | ("GOOGLE_ADS_ACCOUNT_SELECTION_REQUIRED") | ("GOOGLE_ADS_DUPLICATE_NAME") | ("PROVIDER_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode | "GOOGLE_ADS_CONNECTION_REQUIRED" | "GOOGLE_ADS_REAUTHENTICATION_REQUIRED" | "GOOGLE_ADS_ACCOUNT_SELECTION_REQUIRED" | "GOOGLE_ADS_DUPLICATE_NAME" | "PROVIDER_ERROR">;
   };
   "marketing.googleAds.ads.list": {
-    input: { startDate: string; endDate: string; campaignId?: string | undefined; adGroupId?: string | undefined; limit?: number | undefined; cursor?: string | undefined; };
+    input: { startDate: string; endDate: string; include?: Array<("headlines") | ("descriptions")> | undefined; campaignId?: string | undefined; adGroupId?: string | undefined; limit?: number | undefined; cursor?: string | undefined; };
     output: { items: Array<MarketingGoogleAdsAdsGetOutputItem>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR") | ("GOOGLE_ADS_CONNECTION_REQUIRED") | ("GOOGLE_ADS_REAUTHENTICATION_REQUIRED") | ("GOOGLE_ADS_ACCOUNT_SELECTION_REQUIRED") | ("GOOGLE_ADS_DUPLICATE_NAME") | ("PROVIDER_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR" | "GOOGLE_ADS_CONNECTION_REQUIRED" | "GOOGLE_ADS_REAUTHENTICATION_REQUIRED" | "GOOGLE_ADS_ACCOUNT_SELECTION_REQUIRED" | "GOOGLE_ADS_DUPLICATE_NAME" | "PROVIDER_ERROR">;
   };
   "marketing.googleAds.bidAdjustments.update": {
     input: { campaignId: string; bidModifier: number; criterion: ({ type: "device"; deviceType: ("mobile") | ("desktop") | ("tablet"); }) | ({ type: "location"; geoTargetConstantId: string; }) | (MarketingGoogleAdsBidAdjustmentsUpdateInputCriterion); } & { confirm?: true | undefined; };
     output: { id: string; campaignId: string; criterion: ({ type: "device"; deviceType: ("mobile") | ("desktop") | ("tablet"); }) | ({ type: "location"; geoTargetConstantId: string; }) | (MarketingGoogleAdsBidAdjustmentsUpdateInputCriterion); previousBidModifier: (number) | (null); bidModifier: number; created: boolean; auditEventId: string; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("GOOGLE_ADS_CONNECTION_REQUIRED") | ("GOOGLE_ADS_REAUTHENTICATION_REQUIRED") | ("GOOGLE_ADS_ACCOUNT_SELECTION_REQUIRED") | ("GOOGLE_ADS_DUPLICATE_NAME") | ("PROVIDER_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "GOOGLE_ADS_CONNECTION_REQUIRED" | "GOOGLE_ADS_REAUTHENTICATION_REQUIRED" | "GOOGLE_ADS_ACCOUNT_SELECTION_REQUIRED" | "GOOGLE_ADS_DUPLICATE_NAME" | "PROVIDER_ERROR">;
   };
   "marketing.googleAds.campaignBiddingTarget.update": {
     input: { campaignId: string; targetType: ("target_cpa") | ("target_roas") | ("none"); targetValue: number; } & { confirm?: true | undefined; };
     output: { id: string; campaignId: string; previousTargetType: ("target_cpa") | ("target_roas") | ("none"); previousTargetValue: number; targetType: ("target_cpa") | ("target_roas") | ("none"); targetValue: number; auditEventId: string; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("GOOGLE_ADS_CONNECTION_REQUIRED") | ("GOOGLE_ADS_REAUTHENTICATION_REQUIRED") | ("GOOGLE_ADS_ACCOUNT_SELECTION_REQUIRED") | ("GOOGLE_ADS_DUPLICATE_NAME") | ("PROVIDER_ERROR") | ("BIDDING_TARGET_UNSUPPORTED") | ("CONFIRMATION_REQUIRED")>;
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "GOOGLE_ADS_CONNECTION_REQUIRED" | "GOOGLE_ADS_REAUTHENTICATION_REQUIRED" | "GOOGLE_ADS_ACCOUNT_SELECTION_REQUIRED" | "GOOGLE_ADS_DUPLICATE_NAME" | "PROVIDER_ERROR" | "BIDDING_TARGET_UNSUPPORTED" | "CONFIRMATION_REQUIRED">;
   };
   "marketing.googleAds.campaignBudget.update": {
     input: { campaignId: string; currency?: string | undefined; dailyBudgetCents: number; } & { confirm?: true | undefined; };
     output: { id: string; campaignId: string; currency: (string) | (null); previousDailyBudgetCents: number; dailyBudgetCents: number; changeCents: number; auditEventId: string; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("GOOGLE_ADS_CONNECTION_REQUIRED") | ("GOOGLE_ADS_REAUTHENTICATION_REQUIRED") | ("GOOGLE_ADS_ACCOUNT_SELECTION_REQUIRED") | ("GOOGLE_ADS_DUPLICATE_NAME") | ("PROVIDER_ERROR") | ("CONFIRMATION_REQUIRED")>;
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "GOOGLE_ADS_CONNECTION_REQUIRED" | "GOOGLE_ADS_REAUTHENTICATION_REQUIRED" | "GOOGLE_ADS_ACCOUNT_SELECTION_REQUIRED" | "GOOGLE_ADS_DUPLICATE_NAME" | "PROVIDER_ERROR" | "CONFIRMATION_REQUIRED">;
   };
   "marketing.googleAds.campaigns.create": {
     input: { name: string; containsEuPoliticalAdvertising: ("contains_eu_political_advertising") | ("does_not_contain_eu_political_advertising"); currency?: string | undefined; dailyBudgetCents: number; } & { confirm?: true | undefined; };
     output: { id: string; resourceType: "campaign"; resourceId: string; status: "paused"; auditEventId: string; containsEuPoliticalAdvertising: ("contains_eu_political_advertising") | ("does_not_contain_eu_political_advertising"); currency: (string) | (null); dailyBudgetCents: number; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("GOOGLE_ADS_CONNECTION_REQUIRED") | ("GOOGLE_ADS_REAUTHENTICATION_REQUIRED") | ("GOOGLE_ADS_ACCOUNT_SELECTION_REQUIRED") | ("GOOGLE_ADS_DUPLICATE_NAME") | ("PROVIDER_ERROR") | ("COST_BOUNDARY_EXCEEDED")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "GOOGLE_ADS_CONNECTION_REQUIRED" | "GOOGLE_ADS_REAUTHENTICATION_REQUIRED" | "GOOGLE_ADS_ACCOUNT_SELECTION_REQUIRED" | "GOOGLE_ADS_DUPLICATE_NAME" | "PROVIDER_ERROR" | "COST_BOUNDARY_EXCEEDED">;
   };
   "marketing.googleAds.campaigns.list": {
     input: { startDate: string; endDate: string; limit?: number | undefined; cursor?: string | undefined; };
     output: { items: Array<{ id: string; customerId: string; name: string; status: string; channelType: string; currency: (string) | (null); dailyBudgetCents: (number) | (null); biddingStrategyType: (string) | (null); targetCpaCents: (number) | (null); targetRoas: (number) | (null); metrics: { currency: (string) | (null); spendCents: number; impressions: number; clicks: number; conversions: number; conversionValueCents: (number) | (null); ctr: number; averageCpcCents: number; cpaCents: (number) | (null); roas: (number) | (null); }; }>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("GOOGLE_ADS_CONNECTION_REQUIRED") | ("GOOGLE_ADS_REAUTHENTICATION_REQUIRED") | ("GOOGLE_ADS_ACCOUNT_SELECTION_REQUIRED") | ("GOOGLE_ADS_DUPLICATE_NAME") | ("PROVIDER_ERROR") | ("INVALID_CURSOR")>;
+    error: ApiOperationError<StandardApiErrorCode | "GOOGLE_ADS_CONNECTION_REQUIRED" | "GOOGLE_ADS_REAUTHENTICATION_REQUIRED" | "GOOGLE_ADS_ACCOUNT_SELECTION_REQUIRED" | "GOOGLE_ADS_DUPLICATE_NAME" | "PROVIDER_ERROR" | "INVALID_CURSOR">;
   };
   "marketing.googleAds.connection.status.get": {
     input: Record<string, never>;
     output: { connection: { provider: "google_ads"; integrationId: (string) | (null); status: ("disconnected") | ("needs_account_selection") | ("connected") | ("needs_reconnect"); selectedCustomerId: (string) | (null); scopes: Array<string>; credentialStatus: ("resolved") | ("missing") | ("ambiguous"); recoveryOperationId: ("marketing.googleAds.connection.initiate") | (null); }; capabilities: { canManage: boolean; mobileConnect: ({ mode: "in_app"; }) | ({ mode: "desktop_web"; webUrl: (string) | (null); }); }; id: string; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode>;
   };
   "marketing.googleAds.diagnosis.get": {
     input: { startDate: string; endDate: string; limit?: number | undefined; };
     output: { id: string; customerId: string; startDate: string; endDate: string; summary: string; totals: { currency: (string) | (null); spendCents: number; impressions: number; clicks: number; conversions: number; conversionValueCents: (number) | (null); ctr: number; averageCpcCents: number; cpaCents: (number) | (null); roas: (number) | (null); }; signals: Array<{ severity: ("info") | ("warning") | ("critical"); code: string; summary: string; campaignId: (string) | (null); evidence: Record<string, (string) | (number) | (boolean) | (null)>; }>; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("GOOGLE_ADS_CONNECTION_REQUIRED") | ("GOOGLE_ADS_REAUTHENTICATION_REQUIRED") | ("GOOGLE_ADS_ACCOUNT_SELECTION_REQUIRED") | ("GOOGLE_ADS_DUPLICATE_NAME") | ("PROVIDER_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode | "GOOGLE_ADS_CONNECTION_REQUIRED" | "GOOGLE_ADS_REAUTHENTICATION_REQUIRED" | "GOOGLE_ADS_ACCOUNT_SELECTION_REQUIRED" | "GOOGLE_ADS_DUPLICATE_NAME" | "PROVIDER_ERROR">;
   };
   "marketing.googleAds.keywords.create": {
     input: { adGroupId: string; keywordText: string; matchType: ("exact") | ("phrase") | ("broad"); } & { confirm?: true | undefined; };
     output: { id: string; resourceType: ("campaign") | ("ad_group") | ("keyword") | ("ad") | ("campaign_criterion"); resourceId: string; status: "paused"; auditEventId: string; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("GOOGLE_ADS_CONNECTION_REQUIRED") | ("GOOGLE_ADS_REAUTHENTICATION_REQUIRED") | ("GOOGLE_ADS_ACCOUNT_SELECTION_REQUIRED") | ("GOOGLE_ADS_DUPLICATE_NAME") | ("PROVIDER_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "GOOGLE_ADS_CONNECTION_REQUIRED" | "GOOGLE_ADS_REAUTHENTICATION_REQUIRED" | "GOOGLE_ADS_ACCOUNT_SELECTION_REQUIRED" | "GOOGLE_ADS_DUPLICATE_NAME" | "PROVIDER_ERROR">;
   };
   "marketing.googleAds.keywords.list": {
     input: { startDate: string; endDate: string; limit?: number | undefined; cursor?: string | undefined; campaignId: string; };
     output: { items: Array<{ resourceName: string; customerId: string; campaignId: string; adGroupId: string; text: string; matchType: string; status: string; qualityScore: (number) | (null); metrics: { currency: (string) | (null); spendCents: number; impressions: number; clicks: number; conversions: number; conversionValueCents: (number) | (null); ctr: number; averageCpcCents: number; cpaCents: (number) | (null); roas: (number) | (null); }; }>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("GOOGLE_ADS_CONNECTION_REQUIRED") | ("GOOGLE_ADS_REAUTHENTICATION_REQUIRED") | ("GOOGLE_ADS_ACCOUNT_SELECTION_REQUIRED") | ("GOOGLE_ADS_DUPLICATE_NAME") | ("PROVIDER_ERROR") | ("INVALID_CURSOR")>;
+    error: ApiOperationError<StandardApiErrorCode | "GOOGLE_ADS_CONNECTION_REQUIRED" | "GOOGLE_ADS_REAUTHENTICATION_REQUIRED" | "GOOGLE_ADS_ACCOUNT_SELECTION_REQUIRED" | "GOOGLE_ADS_DUPLICATE_NAME" | "PROVIDER_ERROR" | "INVALID_CURSOR">;
   };
   "marketing.googleAds.negativeKeywords.create": {
     input: { adGroupId: string; keywordText: string; matchType: ("exact") | ("phrase") | ("broad"); } & { confirm?: true | undefined; };
     output: { id: string; resourceName: string; adGroupId: string; keywordText: string; matchType: ("exact") | ("phrase") | ("broad"); removed: boolean; auditEventId: string; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("GOOGLE_ADS_CONNECTION_REQUIRED") | ("GOOGLE_ADS_REAUTHENTICATION_REQUIRED") | ("GOOGLE_ADS_ACCOUNT_SELECTION_REQUIRED") | ("GOOGLE_ADS_DUPLICATE_NAME") | ("PROVIDER_ERROR") | ("CONFIRMATION_REQUIRED")>;
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "GOOGLE_ADS_CONNECTION_REQUIRED" | "GOOGLE_ADS_REAUTHENTICATION_REQUIRED" | "GOOGLE_ADS_ACCOUNT_SELECTION_REQUIRED" | "GOOGLE_ADS_DUPLICATE_NAME" | "PROVIDER_ERROR" | "CONFIRMATION_REQUIRED">;
   };
   "marketing.googleAds.negativeKeywords.delete": {
     input: { adGroupId: string; keywordText: string; matchType: ("exact") | ("phrase") | ("broad"); resourceName: string; } & { confirm?: true | undefined; };
     output: { id: string; resourceName: string; adGroupId: string; keywordText: string; matchType: ("exact") | ("phrase") | ("broad"); removed: boolean; auditEventId: string; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("GOOGLE_ADS_CONNECTION_REQUIRED") | ("GOOGLE_ADS_REAUTHENTICATION_REQUIRED") | ("GOOGLE_ADS_ACCOUNT_SELECTION_REQUIRED") | ("GOOGLE_ADS_DUPLICATE_NAME") | ("PROVIDER_ERROR") | ("CONFIRMATION_REQUIRED")>;
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "GOOGLE_ADS_CONNECTION_REQUIRED" | "GOOGLE_ADS_REAUTHENTICATION_REQUIRED" | "GOOGLE_ADS_ACCOUNT_SELECTION_REQUIRED" | "GOOGLE_ADS_DUPLICATE_NAME" | "PROVIDER_ERROR" | "CONFIRMATION_REQUIRED">;
   };
   "marketing.googleAds.performance.get": {
     input: { startDate: string; endDate: string; };
     output: { id: string; customerId: string; startDate: string; endDate: string; totals: { currency: (string) | (null); spendCents: number; impressions: number; clicks: number; conversions: number; conversionValueCents: (number) | (null); ctr: number; averageCpcCents: number; cpaCents: (number) | (null); roas: (number) | (null); }; daily: Array<{ metricDate: string; metrics: { currency: (string) | (null); spendCents: number; impressions: number; clicks: number; conversions: number; conversionValueCents: (number) | (null); ctr: number; averageCpcCents: number; cpaCents: (number) | (null); roas: (number) | (null); }; }>; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("GOOGLE_ADS_CONNECTION_REQUIRED") | ("GOOGLE_ADS_REAUTHENTICATION_REQUIRED") | ("GOOGLE_ADS_ACCOUNT_SELECTION_REQUIRED") | ("GOOGLE_ADS_DUPLICATE_NAME") | ("PROVIDER_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode | "GOOGLE_ADS_CONNECTION_REQUIRED" | "GOOGLE_ADS_REAUTHENTICATION_REQUIRED" | "GOOGLE_ADS_ACCOUNT_SELECTION_REQUIRED" | "GOOGLE_ADS_DUPLICATE_NAME" | "PROVIDER_ERROR">;
   };
   "marketing.googleAds.resourceStatus.update": {
     input: { resourceType: ("campaign") | ("ad_group") | ("keyword") | ("ad") | ("campaign_criterion"); resourceId: string; status: ("enabled") | ("paused"); } & { confirm?: true | undefined; };
     output: { id: string; resourceType: ("campaign") | ("ad_group") | ("keyword") | ("ad") | ("campaign_criterion"); previousStatus: ("enabled") | ("paused"); status: ("enabled") | ("paused"); auditEventId: string; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("GOOGLE_ADS_CONNECTION_REQUIRED") | ("GOOGLE_ADS_REAUTHENTICATION_REQUIRED") | ("GOOGLE_ADS_ACCOUNT_SELECTION_REQUIRED") | ("GOOGLE_ADS_DUPLICATE_NAME") | ("PROVIDER_ERROR") | ("CONFIRMATION_REQUIRED")>;
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "GOOGLE_ADS_CONNECTION_REQUIRED" | "GOOGLE_ADS_REAUTHENTICATION_REQUIRED" | "GOOGLE_ADS_ACCOUNT_SELECTION_REQUIRED" | "GOOGLE_ADS_DUPLICATE_NAME" | "PROVIDER_ERROR" | "CONFIRMATION_REQUIRED">;
   };
   "marketing.googleAds.responsiveSearchAds.create": {
     input: { adGroupId: string; headlines: Array<{ text: string; pinnedField?: ("headline_1") | ("headline_2") | ("headline_3") | undefined; }>; descriptions: Array<{ text: string; pinnedField?: ("description_1") | ("description_2") | undefined; }>; finalUrls: Array<string>; path1?: string | undefined; path2?: string | undefined; } & { confirm?: true | undefined; };
     output: { id: string; resourceType: ("campaign") | ("ad_group") | ("keyword") | ("ad") | ("campaign_criterion"); resourceId: string; status: "paused"; auditEventId: string; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("GOOGLE_ADS_CONNECTION_REQUIRED") | ("GOOGLE_ADS_REAUTHENTICATION_REQUIRED") | ("GOOGLE_ADS_ACCOUNT_SELECTION_REQUIRED") | ("GOOGLE_ADS_DUPLICATE_NAME") | ("PROVIDER_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "GOOGLE_ADS_CONNECTION_REQUIRED" | "GOOGLE_ADS_REAUTHENTICATION_REQUIRED" | "GOOGLE_ADS_ACCOUNT_SELECTION_REQUIRED" | "GOOGLE_ADS_DUPLICATE_NAME" | "PROVIDER_ERROR">;
   };
   "marketing.googleAds.responsiveSearchAds.update": {
     input: { adGroupId: string; headlines: Array<{ text: string; pinnedField?: ("headline_1") | ("headline_2") | ("headline_3") | undefined; }>; descriptions: Array<{ text: string; pinnedField?: ("description_1") | ("description_2") | undefined; }>; adId: string; } & { confirm?: true | undefined; };
     output: { id: string; adGroupId: string; adId: string; previousHeadlines: Array<{ text: string; pinnedField: (("headline_1") | ("headline_2") | ("headline_3") | ("description_1") | ("description_2")) | (null); }>; previousDescriptions: Array<{ text: string; pinnedField: (("headline_1") | ("headline_2") | ("headline_3") | ("description_1") | ("description_2")) | (null); }>; headlines: Array<{ text: string; pinnedField: (("headline_1") | ("headline_2") | ("headline_3") | ("description_1") | ("description_2")) | (null); }>; descriptions: Array<{ text: string; pinnedField: (("headline_1") | ("headline_2") | ("headline_3") | ("description_1") | ("description_2")) | (null); }>; auditEventId: string; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("GOOGLE_ADS_CONNECTION_REQUIRED") | ("GOOGLE_ADS_REAUTHENTICATION_REQUIRED") | ("GOOGLE_ADS_ACCOUNT_SELECTION_REQUIRED") | ("GOOGLE_ADS_DUPLICATE_NAME") | ("PROVIDER_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "GOOGLE_ADS_CONNECTION_REQUIRED" | "GOOGLE_ADS_REAUTHENTICATION_REQUIRED" | "GOOGLE_ADS_ACCOUNT_SELECTION_REQUIRED" | "GOOGLE_ADS_DUPLICATE_NAME" | "PROVIDER_ERROR">;
   };
   "marketing.googleAds.searchTerms.list": {
     input: { startDate: string; endDate: string; limit?: number | undefined; cursor?: string | undefined; campaignId: string; };
     output: { items: Array<{ customerId: string; campaignId: string; adGroupId: string; text: string; status: string; metrics: { currency: (string) | (null); spendCents: number; impressions: number; clicks: number; conversions: number; conversionValueCents: (number) | (null); ctr: number; averageCpcCents: number; cpaCents: (number) | (null); roas: (number) | (null); }; }>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("GOOGLE_ADS_CONNECTION_REQUIRED") | ("GOOGLE_ADS_REAUTHENTICATION_REQUIRED") | ("GOOGLE_ADS_ACCOUNT_SELECTION_REQUIRED") | ("GOOGLE_ADS_DUPLICATE_NAME") | ("PROVIDER_ERROR") | ("INVALID_CURSOR")>;
+    error: ApiOperationError<StandardApiErrorCode | "GOOGLE_ADS_CONNECTION_REQUIRED" | "GOOGLE_ADS_REAUTHENTICATION_REQUIRED" | "GOOGLE_ADS_ACCOUNT_SELECTION_REQUIRED" | "GOOGLE_ADS_DUPLICATE_NAME" | "PROVIDER_ERROR" | "INVALID_CURSOR">;
   };
   "marketing.metaAds.accounts.list": {
     input: { limit?: number | undefined; cursor?: string | undefined; };
     output: { items: Array<{ id: string; providerAccountId: string; name: string; currency: (string) | (null); timeZone: (string) | (null); status: (number) | (null); selected: boolean; }>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("META_ADS_CONNECTION_REQUIRED") | ("META_ADS_REAUTHENTICATION_REQUIRED") | ("META_ADS_ACCOUNT_LIST_FAILED") | ("INVALID_CURSOR")>;
+    error: ApiOperationError<StandardApiErrorCode | "META_ADS_CONNECTION_REQUIRED" | "META_ADS_REAUTHENTICATION_REQUIRED" | "META_ADS_ACCOUNT_LIST_FAILED" | "INVALID_CURSOR">;
   };
   "marketing.metaAds.ads.create": {
     input: { adSetId: string; creativeId: string; name: string; } & { confirm?: true | undefined; };
     output: { id: string; resourceType: ("campaign") | ("ad_set") | ("ad") | ("creative"); resourceId: string; status: ("paused") | (null); auditEventId: string; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("META_ADS_CONNECTION_REQUIRED") | ("META_ADS_REAUTHENTICATION_REQUIRED") | ("PROVIDER_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "META_ADS_CONNECTION_REQUIRED" | "META_ADS_REAUTHENTICATION_REQUIRED" | "PROVIDER_ERROR">;
   };
   "marketing.metaAds.ads.get": {
     input: { startDate: string; endDate: string; adId: string; };
     output: { id: string; ad: MarketingMetaAdsAdsGetOutputAd; evidence: { provider: "meta_ads"; adAccountId: string; currency: (string) | (null); startDate: string; endDate: string; measuredAt: string; }; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("META_ADS_CONNECTION_REQUIRED") | ("META_ADS_REAUTHENTICATION_REQUIRED") | ("PROVIDER_ERROR") | ("META_ADS_INVALID_RESPONSE")>;
+    error: ApiOperationError<StandardApiErrorCode | "META_ADS_CONNECTION_REQUIRED" | "META_ADS_REAUTHENTICATION_REQUIRED" | "PROVIDER_ERROR" | "META_ADS_INVALID_RESPONSE">;
   };
   "marketing.metaAds.ads.list": {
-    input: { limit?: number | undefined; cursor?: string | undefined; startDate: string; endDate: string; };
+    input: { limit?: number | undefined; cursor?: string | undefined; include?: Array<("creative.description") | ("creative.primaryText") | ("metrics") | ("objective") | ("optimizationGoal") | ("conversionEvent")> | undefined; startDate: string; endDate: string; };
     output: { items: Array<MarketingMetaAdsAdsGetOutputAd>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR") | ("META_ADS_CONNECTION_REQUIRED") | ("META_ADS_REAUTHENTICATION_REQUIRED") | ("PROVIDER_ERROR") | ("META_ADS_INVALID_RESPONSE")>;
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR" | "META_ADS_CONNECTION_REQUIRED" | "META_ADS_REAUTHENTICATION_REQUIRED" | "PROVIDER_ERROR" | "META_ADS_INVALID_RESPONSE">;
   };
   "marketing.metaAds.ads.update": {
     input: { adId: string; name?: string | undefined; status?: ("active") | ("paused") | undefined; creativeId?: string | undefined; creative?: { pageId: string; name: string; linkUrl: string; primaryText: string; headline: string; callToAction?: ("learn_more") | ("shop_now") | ("sign_up") | ("contact_us") | undefined; imageHash?: string | undefined; videoId?: string | undefined; thumbnailImageHash?: string | undefined; } | undefined; destinationUrl?: string | undefined; trackingSpecs?: Array<Record<string, ((string) | (number) | (boolean) | (null)) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>> | undefined; } & { confirm?: true | undefined; };
     output: { id: string; adId: string; changedFields: Array<string>; previous: Record<string, ((string) | (number) | (boolean) | (null)) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>; current: Record<string, ((string) | (number) | (boolean) | (null)) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>; createdCreativeId: (string) | (null); auditEventId: string; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("META_ADS_CONNECTION_REQUIRED") | ("META_ADS_REAUTHENTICATION_REQUIRED") | ("PROVIDER_ERROR") | ("META_ADS_PAGE_VERIFICATION_FAILED") | ("META_ADS_PAGE_UNAVAILABLE") | ("META_ADS_CREATIVE_UNSUPPORTED") | ("CONFLICT")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "META_ADS_CONNECTION_REQUIRED" | "META_ADS_REAUTHENTICATION_REQUIRED" | "PROVIDER_ERROR" | "META_ADS_PAGE_VERIFICATION_FAILED" | "META_ADS_PAGE_UNAVAILABLE" | "META_ADS_CREATIVE_UNSUPPORTED" | "CONFLICT">;
   };
   "marketing.metaAds.adSetBid.update": {
     input: { adSetId: string; bidAmountCents: number; currency?: string | undefined; } & { confirm?: true | undefined; };
     output: { id: string; adSetId: string; currency: (string) | (null); previousBidAmountCents: number; bidAmountCents: number; changeCents: number; auditEventId: string; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("META_ADS_CONNECTION_REQUIRED") | ("META_ADS_REAUTHENTICATION_REQUIRED") | ("PROVIDER_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "META_ADS_CONNECTION_REQUIRED" | "META_ADS_REAUTHENTICATION_REQUIRED" | "PROVIDER_ERROR">;
   };
   "marketing.metaAds.adSetBudget.update": {
     input: { adSetId: string; dailyBudgetCents: number; currency?: string | undefined; } & { confirm?: true | undefined; };
     output: { id: string; adSetId: string; currency: (string) | (null); previousDailyBudgetCents: number; dailyBudgetCents: number; changeCents: number; auditEventId: string; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("META_ADS_CONNECTION_REQUIRED") | ("META_ADS_REAUTHENTICATION_REQUIRED") | ("PROVIDER_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "META_ADS_CONNECTION_REQUIRED" | "META_ADS_REAUTHENTICATION_REQUIRED" | "PROVIDER_ERROR">;
   };
   "marketing.metaAds.adSets.create": {
     input: { campaignId: string; name: string; dailyBudgetCents: number; currency?: string | undefined; billingEvent?: "impressions" | undefined; destinationType: "website"; optimizationGoal: ("reach") | ("link_clicks") | ("landing_page_views") | ("offsite_conversions"); promotedObject?: { pixelId: string; conversionEvent: ("lead") | ("purchase"); } | undefined; dsaBeneficiary?: string | undefined; dsaPayor?: string | undefined; targeting: Record<string, ((string) | (number) | (boolean) | (null)) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>; } & { confirm?: true | undefined; };
     output: { id: string; resourceType: ("campaign") | ("ad_set") | ("ad") | ("creative"); resourceId: string; status: ("paused") | (null); auditEventId: string; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("META_ADS_CONNECTION_REQUIRED") | ("META_ADS_REAUTHENTICATION_REQUIRED") | ("PROVIDER_ERROR") | ("META_ADS_UNSUPPORTED_OBJECTIVE_GOAL") | ("META_ADS_PIXEL_SELECTION_REQUIRED") | ("META_ADS_PIXEL_UNAVAILABLE")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "META_ADS_CONNECTION_REQUIRED" | "META_ADS_REAUTHENTICATION_REQUIRED" | "PROVIDER_ERROR" | "META_ADS_UNSUPPORTED_OBJECTIVE_GOAL" | "META_ADS_PIXEL_SELECTION_REQUIRED" | "META_ADS_PIXEL_UNAVAILABLE">;
   };
   "marketing.metaAds.adSets.list": {
     input: { startDate: string; endDate: string; limit?: number | undefined; cursor?: string | undefined; };
     output: { items: Array<{ id: string; campaignId: string; name: string; status: string; currency: (string) | (null); dailyBudgetCents: (number) | (null); bidAmountCents: (number) | (null); optimizationGoal: (string) | (null); objective: (string) | (null); conversionEvent: (string) | (null); bidStrategy: (string) | (null); targetCpaCents: (number) | (null); metrics: MarketingMetaAdsAdsGetOutputMetrics; }>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("META_ADS_CONNECTION_REQUIRED") | ("META_ADS_REAUTHENTICATION_REQUIRED") | ("PROVIDER_ERROR") | ("INVALID_CURSOR")>;
+    error: ApiOperationError<StandardApiErrorCode | "META_ADS_CONNECTION_REQUIRED" | "META_ADS_REAUTHENTICATION_REQUIRED" | "PROVIDER_ERROR" | "INVALID_CURSOR">;
   };
   "marketing.metaAds.adSets.update": {
     input: { adSetId: string; name?: string | undefined; status?: ("active") | ("paused") | undefined; dailyBudgetCents?: number | undefined; lifetimeBudgetCents?: number | undefined; bidAmountCents?: number | undefined; currency?: string | undefined; bidStrategy?: ("lowest_cost_without_cap") | ("lowest_cost_with_bid_cap") | ("cost_cap") | ("lowest_cost_with_min_roas") | undefined; optimizationGoal?: ("reach") | ("link_clicks") | ("landing_page_views") | ("offsite_conversions") | ("impressions") | ("lead_generation") | undefined; billingEvent?: ("impressions") | ("link_clicks") | undefined; startAt?: string | undefined; endAt?: (string) | (null) | undefined; targeting?: Record<string, ((string) | (number) | (boolean) | (null)) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)> | undefined; placements?: { publisherPlatforms?: Array<("facebook") | ("instagram") | ("audience_network") | ("messenger")> | undefined; facebookPositions?: Array<string> | undefined; instagramPositions?: Array<string> | undefined; audienceNetworkPositions?: Array<string> | undefined; messengerPositions?: Array<string> | undefined; } | undefined; dsaBeneficiary?: string | undefined; dsaPayor?: string | undefined; } & { confirm?: true | undefined; };
     output: { id: string; adSetId: string; changedFields: Array<string>; previous: Record<string, ((string) | (number) | (boolean) | (null)) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>; current: Record<string, ((string) | (number) | (boolean) | (null)) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>; auditEventId: string; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("META_ADS_CONNECTION_REQUIRED") | ("META_ADS_REAUTHENTICATION_REQUIRED") | ("PROVIDER_ERROR") | ("CONFLICT")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "META_ADS_CONNECTION_REQUIRED" | "META_ADS_REAUTHENTICATION_REQUIRED" | "PROVIDER_ERROR" | "CONFLICT">;
   };
   "marketing.metaAds.assets.create": {
     input: { mediaAssetId: string; } & { confirm?: true | undefined; };
     output: { id: string; mediaAssetId: string; kind: ("image") | ("video"); providerAssetId: string; imageHash: (string) | (null); auditEventId: string; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("META_ADS_CONNECTION_REQUIRED") | ("META_ADS_REAUTHENTICATION_REQUIRED") | ("PROVIDER_ERROR") | ("MEDIA_ASSET_RESOLUTION_UNAVAILABLE") | ("MEDIA_ASSET_NOT_FOUND")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "META_ADS_CONNECTION_REQUIRED" | "META_ADS_REAUTHENTICATION_REQUIRED" | "PROVIDER_ERROR" | "MEDIA_ASSET_RESOLUTION_UNAVAILABLE" | "MEDIA_ASSET_NOT_FOUND">;
   };
   "marketing.metaAds.campaigns.create": {
     input: { name: string; objective: ("outcome_awareness") | ("outcome_traffic") | ("outcome_leads") | ("outcome_sales"); specialAdCategories?: Array<("credit") | ("employment") | ("housing") | ("issues_elections_politics")> | undefined; } & { confirm?: true | undefined; };
     output: { id: string; resourceType: ("campaign") | ("ad_set") | ("ad") | ("creative"); resourceId: string; status: ("paused") | (null); auditEventId: string; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("META_ADS_CONNECTION_REQUIRED") | ("META_ADS_REAUTHENTICATION_REQUIRED") | ("PROVIDER_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "META_ADS_CONNECTION_REQUIRED" | "META_ADS_REAUTHENTICATION_REQUIRED" | "PROVIDER_ERROR">;
   };
   "marketing.metaAds.campaigns.list": {
     input: { startDate: string; endDate: string; limit?: number | undefined; cursor?: string | undefined; };
     output: { items: Array<{ id: string; name: string; status: string; objective: (string) | (null); metrics: MarketingMetaAdsAdsGetOutputMetrics; }>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("META_ADS_CONNECTION_REQUIRED") | ("META_ADS_REAUTHENTICATION_REQUIRED") | ("PROVIDER_ERROR") | ("INVALID_CURSOR")>;
+    error: ApiOperationError<StandardApiErrorCode | "META_ADS_CONNECTION_REQUIRED" | "META_ADS_REAUTHENTICATION_REQUIRED" | "PROVIDER_ERROR" | "INVALID_CURSOR">;
   };
   "marketing.metaAds.connection.status.get": {
     input: Record<string, never>;
     output: { connection: { provider: "meta_ads"; integrationId: (string) | (null); status: ("disconnected") | ("needs_account_selection") | ("connected") | ("needs_reconnect"); selectedAdAccountId: (string) | (null); credentialStatus: ("resolved") | ("missing") | ("ambiguous"); recoveryOperationId: ("marketing.metaAds.connection.initiate") | (null); }; capabilities: { canManage: boolean; mobileConnect: ({ mode: "in_app"; }) | ({ mode: "desktop_web"; webUrl: (string) | (null); }); }; id: "meta_ads"; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode>;
   };
   "marketing.metaAds.conversions.backfillRuns.create": {
     input: { nowAt?: string | undefined; } & { confirm?: true | undefined; };
     output: { id: "meta_ads"; success: boolean; queued: number; processed: number; successful: number; failed: number; remaining: number; rehydrated: number; results: Array<Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>>; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("META_ADS_CONNECTION_REQUIRED") | ("META_ADS_REAUTHENTICATION_REQUIRED") | ("META_ADS_BACKFILL_FAILED")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "META_ADS_CONNECTION_REQUIRED" | "META_ADS_REAUTHENTICATION_REQUIRED" | "META_ADS_BACKFILL_FAILED">;
   };
   "marketing.metaAds.conversions.backfillStatus.get": {
     input: Record<string, never>;
     output: { id: "meta_ads"; running: false; lastRunAt: (string) | (null); lastError: null; forms: { available: number; triggerable: number; configured: boolean; }; payments: { available: number; triggerable: number; configured: boolean; }; contracts: { available: number; triggerable: number; configured: boolean; }; meetings: { available: number; triggerable: number; configured: boolean; }; totals: { available: number; triggerable: number; configured: number; }; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode>;
   };
   "marketing.metaAds.conversionSettings.get": {
     input: Record<string, never>;
     output: { id: "meta_ads"; settings: { pixelId: (string) | (null); eventNames: { paymentReceived: (string) | (null); contractSigned: (string) | (null); meetingBooked: (string) | (null); }; readiness: MarketingMetaAdsConversionSettingsGetOutputReadiness; }; capabilities: { canManage: boolean; }; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode>;
   };
   "marketing.metaAds.conversionSettings.update": {
     input: { pixelId?: (string) | (null) | undefined; eventNames?: { paymentReceived?: (string) | (null) | undefined; contractSigned?: (string) | (null) | undefined; meetingBooked?: (string) | (null) | undefined; } | undefined; };
     output: { id: "meta_ads"; settings: { pixelId: (string) | (null); eventNames: { paymentReceived: (string) | (null); contractSigned: (string) | (null); meetingBooked: (string) | (null); }; readiness: MarketingMetaAdsConversionSettingsGetOutputReadiness; }; capabilities: { canManage: boolean; }; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("META_ADS_CONNECTION_REQUIRED") | ("META_ADS_REAUTHENTICATION_REQUIRED") | ("META_ADS_PIXEL_NOT_ACCESSIBLE")>;
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "META_ADS_CONNECTION_REQUIRED" | "META_ADS_REAUTHENTICATION_REQUIRED" | "META_ADS_PIXEL_NOT_ACCESSIBLE">;
   };
   "marketing.metaAds.conversionTracking.status.get": {
     input: Record<string, never>;
     output: { id: "meta_ads"; configured: boolean; settings: { pixelId: (string) | (null); eventNames: { paymentReceived: (string) | (null); contractSigned: (string) | (null); meetingBooked: (string) | (null); }; readiness: MarketingMetaAdsConversionSettingsGetOutputReadiness; }; eventHealth: { status: ("receiving") | ("not_receiving") | ("unknown"); lastEventAt: (string) | (null); windowDays: 7; checkedAt: string; source: ("meta_pixel_last_fired_time") | ("none"); reason: ({ code: string; message: string; }) | (null); recovery: ({ operation: (("marketing.metaAds.connection.initiate") | ("marketing.metaAds.accounts.list") | ("marketing.metaAds.pixels.list") | ("marketing.metaAds.conversionSettings.update") | ("marketing.metaAds.conversionTracking.status.get")) | (null); steps: Array<string>; }) | (null); }; capabilities: { canManage: boolean; }; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("META_ADS_CONNECTION_REQUIRED") | ("META_ADS_REAUTHENTICATION_REQUIRED")>;
+    error: ApiOperationError<StandardApiErrorCode | "META_ADS_CONNECTION_REQUIRED" | "META_ADS_REAUTHENTICATION_REQUIRED">;
   };
   "marketing.metaAds.creatives.create": {
     input: { pageId: string; name: string; linkUrl: string; primaryText: string; headline: string; callToAction?: ("learn_more") | ("shop_now") | ("sign_up") | ("contact_us") | undefined; imageHash?: string | undefined; videoId?: string | undefined; thumbnailImageHash?: string | undefined; } & { confirm?: true | undefined; };
     output: { id: string; resourceType: ("campaign") | ("ad_set") | ("ad") | ("creative"); resourceId: string; status: ("paused") | (null); auditEventId: string; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("META_ADS_CONNECTION_REQUIRED") | ("META_ADS_REAUTHENTICATION_REQUIRED") | ("PROVIDER_ERROR") | ("META_ADS_PAGE_VERIFICATION_FAILED") | ("META_ADS_PAGE_UNAVAILABLE")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "META_ADS_CONNECTION_REQUIRED" | "META_ADS_REAUTHENTICATION_REQUIRED" | "PROVIDER_ERROR" | "META_ADS_PAGE_VERIFICATION_FAILED" | "META_ADS_PAGE_UNAVAILABLE">;
   };
   "marketing.metaAds.creativeSignals.list": {
     input: { startDate: string; endDate: string; limit?: number | undefined; cursor?: string | undefined; adIds?: Array<string> | undefined; };
     output: { items: Array<{ adId: string; adSetId: string; name: string; status: string; creativeName: (string) | (null); fatigueRisk: ("low") | ("medium") | ("high"); signals: { videoViews3s: (number) | (null); threeSecondViewRate: (number) | (null); }; metrics: MarketingMetaAdsAdsGetOutputMetrics; }>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("META_ADS_CONNECTION_REQUIRED") | ("META_ADS_REAUTHENTICATION_REQUIRED") | ("PROVIDER_ERROR") | ("INVALID_CURSOR")>;
+    error: ApiOperationError<StandardApiErrorCode | "META_ADS_CONNECTION_REQUIRED" | "META_ADS_REAUTHENTICATION_REQUIRED" | "PROVIDER_ERROR" | "INVALID_CURSOR">;
   };
   "marketing.metaAds.pages.list": {
     input: { limit?: number | undefined; cursor?: string | undefined; };
     output: { items: Array<{ id: string; name: string; canAdvertise: true; }>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR") | ("META_ADS_CONNECTION_REQUIRED") | ("META_ADS_REAUTHENTICATION_REQUIRED") | ("PROVIDER_ERROR") | ("META_ADS_INVALID_RESPONSE")>;
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR" | "META_ADS_CONNECTION_REQUIRED" | "META_ADS_REAUTHENTICATION_REQUIRED" | "PROVIDER_ERROR" | "META_ADS_INVALID_RESPONSE">;
   };
   "marketing.metaAds.performance.get": {
     input: { startDate: string; endDate: string; };
     output: { id: string; adAccountId: string; startDate: string; endDate: string; totals: MarketingMetaAdsAdsGetOutputMetrics; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("META_ADS_CONNECTION_REQUIRED") | ("META_ADS_REAUTHENTICATION_REQUIRED") | ("PROVIDER_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode | "META_ADS_CONNECTION_REQUIRED" | "META_ADS_REAUTHENTICATION_REQUIRED" | "PROVIDER_ERROR">;
   };
   "marketing.metaAds.pixels.list": {
     input: { limit?: number | undefined; cursor?: string | undefined; };
     output: { items: Array<{ id: string; name: string; lastFiredAt: (string) | (null); selected: boolean; }>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("META_ADS_CONNECTION_REQUIRED") | ("META_ADS_REAUTHENTICATION_REQUIRED") | ("META_ADS_PIXEL_LIST_FAILED") | ("INVALID_CURSOR")>;
+    error: ApiOperationError<StandardApiErrorCode | "META_ADS_CONNECTION_REQUIRED" | "META_ADS_REAUTHENTICATION_REQUIRED" | "META_ADS_PIXEL_LIST_FAILED" | "INVALID_CURSOR">;
   };
   "marketing.metaAds.resourceStatus.update": {
     input: { resourceType: ("campaign") | ("ad_set") | ("ad"); resourceId: string; status: ("active") | ("paused"); } & { confirm?: true | undefined; };
     output: { id: string; resourceType: ("campaign") | ("ad_set") | ("ad"); resourceId: string; previousStatus: ("active") | ("paused"); status: ("active") | ("paused"); auditEventId: string; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("META_ADS_CONNECTION_REQUIRED") | ("META_ADS_REAUTHENTICATION_REQUIRED") | ("PROVIDER_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "META_ADS_CONNECTION_REQUIRED" | "META_ADS_REAUTHENTICATION_REQUIRED" | "PROVIDER_ERROR">;
   };
   "marketing.openaiAds.adGroups.create": {
     input: { campaignId: string; name: string; contextHints?: Array<string> | undefined; maxBid: { amountCents: number; currency: string; }; } & { confirm?: true | undefined; };
     output: { id: string; adGroupId: string; campaignId: string; status: string; adGroup: MarketingOpenaiAdsAdGroupsCreateOutputAdGroup; currency: (string) | (null); auditEventId: string; };
-    error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORBIDDEN") | ("OPENAI_ADS_CONNECTION_REQUIRED") | ("OPENAI_ADS_API_KEY_INVALID") | ("OPENAI_ADS_CURRENCY_MISMATCH") | ("OPENAI_ADS_RESOURCE_NOT_FOUND") | ("OPENAI_ADS_ARCHIVED") | ("OPENAI_ADS_UPDATE_EMPTY") | ("OPENAI_ADS_UNAVAILABLE") | ("OPENAI_ADS_REQUEST_REJECTED")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "OPENAI_ADS_CONNECTION_REQUIRED" | "OPENAI_ADS_API_KEY_INVALID" | "OPENAI_ADS_CURRENCY_MISMATCH" | "OPENAI_ADS_RESOURCE_NOT_FOUND" | "OPENAI_ADS_ARCHIVED" | "OPENAI_ADS_UPDATE_EMPTY" | "OPENAI_ADS_UNAVAILABLE" | "OPENAI_ADS_REQUEST_REJECTED">;
   };
   "marketing.openaiAds.adGroups.get": {
     input: { adGroupId: string; };
     output: { id: string; adGroup: MarketingOpenaiAdsAdGroupsCreateOutputAdGroup; currency: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORBIDDEN") | ("OPENAI_ADS_CONNECTION_REQUIRED") | ("OPENAI_ADS_API_KEY_INVALID") | ("OPENAI_ADS_RESOURCE_NOT_FOUND") | ("OPENAI_ADS_UNAVAILABLE") | ("OPENAI_ADS_REQUEST_REJECTED")>;
+    error: ApiOperationError<StandardApiErrorCode | "OPENAI_ADS_CONNECTION_REQUIRED" | "OPENAI_ADS_API_KEY_INVALID" | "OPENAI_ADS_RESOURCE_NOT_FOUND" | "OPENAI_ADS_UNAVAILABLE" | "OPENAI_ADS_REQUEST_REJECTED">;
   };
   "marketing.openaiAds.adGroups.list": {
-    input: { campaignId: string; limit?: number | undefined; cursor?: string | undefined; };
+    input: { campaignId: string; limit?: number | undefined; cursor?: string | undefined; include?: Array<"description"> | undefined; };
     output: { items: Array<MarketingOpenaiAdsAdGroupsCreateOutputAdGroup>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORBIDDEN") | ("OPENAI_ADS_CONNECTION_REQUIRED") | ("OPENAI_ADS_API_KEY_INVALID") | ("OPENAI_ADS_RESOURCE_NOT_FOUND") | ("OPENAI_ADS_UNAVAILABLE") | ("OPENAI_ADS_REQUEST_REJECTED") | ("INVALID_CURSOR")>;
+    error: ApiOperationError<StandardApiErrorCode | "OPENAI_ADS_CONNECTION_REQUIRED" | "OPENAI_ADS_API_KEY_INVALID" | "OPENAI_ADS_RESOURCE_NOT_FOUND" | "OPENAI_ADS_UNAVAILABLE" | "OPENAI_ADS_REQUEST_REJECTED" | "INVALID_CURSOR">;
   };
   "marketing.openaiAds.adGroups.update": {
     input: { adGroupId: string; name?: string | undefined; contextHints?: Array<string> | undefined; maxBid?: { amountCents: number; currency: string; } | undefined; } & { confirm?: true | undefined; };
     output: { id: string; adGroupId: string; previous: { name: string; contextHints: Array<string>; maxBid: ({ amountCents: number; currency: string; }) | (null); }; adGroup: MarketingOpenaiAdsAdGroupsCreateOutputAdGroup; auditEventId: string; };
-    error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORBIDDEN") | ("OPENAI_ADS_CONNECTION_REQUIRED") | ("OPENAI_ADS_API_KEY_INVALID") | ("OPENAI_ADS_CURRENCY_MISMATCH") | ("OPENAI_ADS_RESOURCE_NOT_FOUND") | ("OPENAI_ADS_ARCHIVED") | ("OPENAI_ADS_UPDATE_EMPTY") | ("OPENAI_ADS_UNAVAILABLE") | ("OPENAI_ADS_REQUEST_REJECTED")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "OPENAI_ADS_CONNECTION_REQUIRED" | "OPENAI_ADS_API_KEY_INVALID" | "OPENAI_ADS_CURRENCY_MISMATCH" | "OPENAI_ADS_RESOURCE_NOT_FOUND" | "OPENAI_ADS_ARCHIVED" | "OPENAI_ADS_UPDATE_EMPTY" | "OPENAI_ADS_UNAVAILABLE" | "OPENAI_ADS_REQUEST_REJECTED">;
   };
   "marketing.openaiAds.ads.create": {
     input: { adGroupId: string; name: string; title: string; body: string; targetUrl: string; fileIds: Array<string>; } & { confirm?: true | undefined; };
     output: { id: string; adId: string; adGroupId: string; status: string; reviewStatus: (string) | (null); ad: MarketingOpenaiAdsAdsCreateOutputAd; auditEventId: string; };
-    error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORBIDDEN") | ("OPENAI_ADS_CONNECTION_REQUIRED") | ("OPENAI_ADS_API_KEY_INVALID") | ("OPENAI_ADS_RESOURCE_NOT_FOUND") | ("MEDIA_ASSET_NOT_FOUND") | ("MEDIA_ASSET_RESOLUTION_UNAVAILABLE") | ("OPENAI_ADS_IMAGE_UNSUPPORTED") | ("OPENAI_ADS_ARCHIVED") | ("OPENAI_ADS_UPDATE_EMPTY") | ("OPENAI_ADS_UNAVAILABLE") | ("OPENAI_ADS_REQUEST_REJECTED")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "OPENAI_ADS_CONNECTION_REQUIRED" | "OPENAI_ADS_API_KEY_INVALID" | "OPENAI_ADS_RESOURCE_NOT_FOUND" | "MEDIA_ASSET_NOT_FOUND" | "MEDIA_ASSET_RESOLUTION_UNAVAILABLE" | "OPENAI_ADS_IMAGE_UNSUPPORTED" | "OPENAI_ADS_ARCHIVED" | "OPENAI_ADS_UPDATE_EMPTY" | "OPENAI_ADS_UNAVAILABLE" | "OPENAI_ADS_REQUEST_REJECTED">;
   };
   "marketing.openaiAds.ads.get": {
     input: { adId: string; };
     output: { id: string; ad: MarketingOpenaiAdsAdsCreateOutputAd; };
-    error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORBIDDEN") | ("OPENAI_ADS_CONNECTION_REQUIRED") | ("OPENAI_ADS_API_KEY_INVALID") | ("OPENAI_ADS_RESOURCE_NOT_FOUND") | ("OPENAI_ADS_UNAVAILABLE") | ("OPENAI_ADS_REQUEST_REJECTED")>;
+    error: ApiOperationError<StandardApiErrorCode | "OPENAI_ADS_CONNECTION_REQUIRED" | "OPENAI_ADS_API_KEY_INVALID" | "OPENAI_ADS_RESOURCE_NOT_FOUND" | "OPENAI_ADS_UNAVAILABLE" | "OPENAI_ADS_REQUEST_REJECTED">;
   };
   "marketing.openaiAds.ads.list": {
-    input: { adGroupId: string; limit?: number | undefined; cursor?: string | undefined; };
+    input: { include?: Array<("creative.body") | ("servingIssues")> | undefined; adGroupId: string; limit?: number | undefined; cursor?: string | undefined; };
     output: { items: Array<MarketingOpenaiAdsAdsCreateOutputAd>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORBIDDEN") | ("OPENAI_ADS_CONNECTION_REQUIRED") | ("OPENAI_ADS_API_KEY_INVALID") | ("OPENAI_ADS_RESOURCE_NOT_FOUND") | ("OPENAI_ADS_UNAVAILABLE") | ("OPENAI_ADS_REQUEST_REJECTED") | ("INVALID_CURSOR")>;
+    error: ApiOperationError<StandardApiErrorCode | "OPENAI_ADS_CONNECTION_REQUIRED" | "OPENAI_ADS_API_KEY_INVALID" | "OPENAI_ADS_RESOURCE_NOT_FOUND" | "OPENAI_ADS_UNAVAILABLE" | "OPENAI_ADS_REQUEST_REJECTED" | "INVALID_CURSOR">;
   };
   "marketing.openaiAds.ads.preview.get": {
     input: { adId: string; };
     output: { id: string; adId: string; html: string; expiresAt: string; };
-    error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORBIDDEN") | ("OPENAI_ADS_CONNECTION_REQUIRED") | ("OPENAI_ADS_API_KEY_INVALID") | ("OPENAI_ADS_RESOURCE_NOT_FOUND") | ("OPENAI_ADS_UNAVAILABLE") | ("OPENAI_ADS_REQUEST_REJECTED")>;
+    error: ApiOperationError<StandardApiErrorCode | "OPENAI_ADS_CONNECTION_REQUIRED" | "OPENAI_ADS_API_KEY_INVALID" | "OPENAI_ADS_RESOURCE_NOT_FOUND" | "OPENAI_ADS_UNAVAILABLE" | "OPENAI_ADS_REQUEST_REJECTED">;
   };
   "marketing.openaiAds.ads.update": {
     input: { adId: string; name?: string | undefined; title?: string | undefined; body?: string | undefined; targetUrl?: string | undefined; fileIds?: Array<string> | undefined; } & { confirm?: true | undefined; };
     output: { id: string; adId: string; previous: { name: string; title: (string) | (null); body: (string) | (null); targetUrl: (string) | (null); fileIds: Array<string>; }; ad: MarketingOpenaiAdsAdsCreateOutputAd; auditEventId: string; };
-    error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORBIDDEN") | ("OPENAI_ADS_CONNECTION_REQUIRED") | ("OPENAI_ADS_API_KEY_INVALID") | ("OPENAI_ADS_RESOURCE_NOT_FOUND") | ("MEDIA_ASSET_NOT_FOUND") | ("MEDIA_ASSET_RESOLUTION_UNAVAILABLE") | ("OPENAI_ADS_IMAGE_UNSUPPORTED") | ("OPENAI_ADS_ARCHIVED") | ("OPENAI_ADS_UPDATE_EMPTY") | ("OPENAI_ADS_UNAVAILABLE") | ("OPENAI_ADS_REQUEST_REJECTED")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "OPENAI_ADS_CONNECTION_REQUIRED" | "OPENAI_ADS_API_KEY_INVALID" | "OPENAI_ADS_RESOURCE_NOT_FOUND" | "MEDIA_ASSET_NOT_FOUND" | "MEDIA_ASSET_RESOLUTION_UNAVAILABLE" | "OPENAI_ADS_IMAGE_UNSUPPORTED" | "OPENAI_ADS_ARCHIVED" | "OPENAI_ADS_UPDATE_EMPTY" | "OPENAI_ADS_UNAVAILABLE" | "OPENAI_ADS_REQUEST_REJECTED">;
   };
   "marketing.openaiAds.campaigns.create": {
     input: { name: string; description?: string | undefined; biddingType: ("impressions") | ("clicks") | ("conversions"); conversionEvent?: ("lead_created") | ("appointment_scheduled") | ("order_created") | undefined; budget: { period: ("daily") | ("lifetime"); amountCents: number; currency: string; }; countries: Array<string>; startAt?: string | undefined; endAt?: string | undefined; } & { confirm?: true | undefined; };
     output: { id: string; campaignId: string; status: string; campaign: MarketingOpenaiAdsCampaignsCreateOutputCampaign; currency: (string) | (null); auditEventId: string; };
-    error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORBIDDEN") | ("OPENAI_ADS_CONNECTION_REQUIRED") | ("OPENAI_ADS_API_KEY_INVALID") | ("OPENAI_ADS_CURRENCY_MISMATCH") | ("OPENAI_ADS_CONVERSION_EVENT_UNAVAILABLE") | ("OPENAI_ADS_RESOURCE_NOT_FOUND") | ("OPENAI_ADS_ARCHIVED") | ("OPENAI_ADS_UPDATE_EMPTY") | ("OPENAI_ADS_UNAVAILABLE") | ("OPENAI_ADS_REQUEST_REJECTED")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "OPENAI_ADS_CONNECTION_REQUIRED" | "OPENAI_ADS_API_KEY_INVALID" | "OPENAI_ADS_CURRENCY_MISMATCH" | "OPENAI_ADS_CONVERSION_EVENT_UNAVAILABLE" | "OPENAI_ADS_RESOURCE_NOT_FOUND" | "OPENAI_ADS_ARCHIVED" | "OPENAI_ADS_UPDATE_EMPTY" | "OPENAI_ADS_UNAVAILABLE" | "OPENAI_ADS_REQUEST_REJECTED">;
   };
   "marketing.openaiAds.campaigns.get": {
     input: { campaignId: string; };
     output: { id: string; campaign: MarketingOpenaiAdsCampaignsCreateOutputCampaign; currency: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORBIDDEN") | ("OPENAI_ADS_CONNECTION_REQUIRED") | ("OPENAI_ADS_API_KEY_INVALID") | ("OPENAI_ADS_RESOURCE_NOT_FOUND") | ("OPENAI_ADS_UNAVAILABLE") | ("OPENAI_ADS_REQUEST_REJECTED")>;
+    error: ApiOperationError<StandardApiErrorCode | "OPENAI_ADS_CONNECTION_REQUIRED" | "OPENAI_ADS_API_KEY_INVALID" | "OPENAI_ADS_RESOURCE_NOT_FOUND" | "OPENAI_ADS_UNAVAILABLE" | "OPENAI_ADS_REQUEST_REJECTED">;
   };
   "marketing.openaiAds.campaigns.list": {
-    input: { limit?: number | undefined; cursor?: string | undefined; };
+    input: { limit?: number | undefined; cursor?: string | undefined; include?: Array<"description"> | undefined; };
     output: { items: Array<MarketingOpenaiAdsCampaignsCreateOutputCampaign>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORBIDDEN") | ("OPENAI_ADS_CONNECTION_REQUIRED") | ("OPENAI_ADS_API_KEY_INVALID") | ("OPENAI_ADS_RESOURCE_NOT_FOUND") | ("OPENAI_ADS_UNAVAILABLE") | ("OPENAI_ADS_REQUEST_REJECTED") | ("INVALID_CURSOR")>;
+    error: ApiOperationError<StandardApiErrorCode | "OPENAI_ADS_CONNECTION_REQUIRED" | "OPENAI_ADS_API_KEY_INVALID" | "OPENAI_ADS_RESOURCE_NOT_FOUND" | "OPENAI_ADS_UNAVAILABLE" | "OPENAI_ADS_REQUEST_REJECTED" | "INVALID_CURSOR">;
   };
   "marketing.openaiAds.campaigns.update": {
     input: { campaignId: string; name?: string | undefined; budget?: { period: ("daily") | ("lifetime"); amountCents: number; currency: string; } | undefined; countries?: Array<string> | undefined; } & { confirm?: true | undefined; };
     output: { id: string; campaignId: string; previous: { name: string; budget: ({ period: ("daily") | ("lifetime"); amountCents: number; currency: string; }) | (null); countries: Array<string>; }; campaign: MarketingOpenaiAdsCampaignsCreateOutputCampaign; auditEventId: string; };
-    error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORBIDDEN") | ("OPENAI_ADS_CONNECTION_REQUIRED") | ("OPENAI_ADS_API_KEY_INVALID") | ("OPENAI_ADS_CURRENCY_MISMATCH") | ("OPENAI_ADS_CONVERSION_EVENT_UNAVAILABLE") | ("OPENAI_ADS_RESOURCE_NOT_FOUND") | ("OPENAI_ADS_ARCHIVED") | ("OPENAI_ADS_UPDATE_EMPTY") | ("OPENAI_ADS_UNAVAILABLE") | ("OPENAI_ADS_REQUEST_REJECTED")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "OPENAI_ADS_CONNECTION_REQUIRED" | "OPENAI_ADS_API_KEY_INVALID" | "OPENAI_ADS_CURRENCY_MISMATCH" | "OPENAI_ADS_CONVERSION_EVENT_UNAVAILABLE" | "OPENAI_ADS_RESOURCE_NOT_FOUND" | "OPENAI_ADS_ARCHIVED" | "OPENAI_ADS_UPDATE_EMPTY" | "OPENAI_ADS_UNAVAILABLE" | "OPENAI_ADS_REQUEST_REJECTED">;
   };
   "marketing.openaiAds.connection.get": {
     input: Record<string, never>;
     output: { id: string; connected: boolean; canManage: boolean; setupStatus: (("ready") | ("needs_conversion_credentials")) | (null); adAccount: ({ id: string; name: (string) | (null); url: (string) | (null); currencyCode: (string) | (null); timezone: (string) | (null); reviewStatus: (string) | (null); reviewReason: (string) | (null); }) | (null); pixelId: (string) | (null); conversionsApiKeyConfigured: boolean; eventSettings: Array<{ eventName: string; eventSettingId: string; }>; eventSettingsIssue: (string) | (null); nextStep: ("connect") | ("paste_conversion_credentials") | ("none"); };
-    error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORBIDDEN")>;
+    error: ApiOperationError<StandardApiErrorCode>;
   };
   "marketing.openaiAds.conversions.retries.create": {
     input: { limit?: number | undefined; requestedAt?: string | undefined; } & { confirm?: true | undefined; };
     output: { id: string; success: boolean; queued: number; processed: number; successful: number; failed: number; remaining: number; results: Array<Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>>; };
-    error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORBIDDEN") | ("OPENAI_ADS_TRACKING_NOT_READY") | ("OPENAI_ADS_CONVERSIONS_KEY_UNAVAILABLE")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "OPENAI_ADS_TRACKING_NOT_READY" | "OPENAI_ADS_CONVERSIONS_KEY_UNAVAILABLE">;
   };
   "marketing.openaiAds.conversions.testEvents.create": {
     input: { confirm?: true | undefined; };
     output: { id: string; accepted: boolean; pixelId: string; eventId: string; httpStatus: (number) | (null); providerMessage: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORBIDDEN") | ("OPENAI_ADS_TRACKING_NOT_READY") | ("OPENAI_ADS_CONVERSIONS_KEY_UNAVAILABLE")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "OPENAI_ADS_TRACKING_NOT_READY" | "OPENAI_ADS_CONVERSIONS_KEY_UNAVAILABLE">;
   };
   "marketing.openaiAds.images.create": {
     input: { mediaAssetId: string; } & { confirm?: true | undefined; };
     output: { id: string; mediaAssetId: string; fileId: string; auditEventId: string; };
-    error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORBIDDEN") | ("OPENAI_ADS_CONNECTION_REQUIRED") | ("OPENAI_ADS_API_KEY_INVALID") | ("OPENAI_ADS_RESOURCE_NOT_FOUND") | ("MEDIA_ASSET_NOT_FOUND") | ("MEDIA_ASSET_RESOLUTION_UNAVAILABLE") | ("OPENAI_ADS_IMAGE_UNSUPPORTED") | ("OPENAI_ADS_ARCHIVED") | ("OPENAI_ADS_UPDATE_EMPTY") | ("OPENAI_ADS_UNAVAILABLE") | ("OPENAI_ADS_REQUEST_REJECTED")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "OPENAI_ADS_CONNECTION_REQUIRED" | "OPENAI_ADS_API_KEY_INVALID" | "OPENAI_ADS_RESOURCE_NOT_FOUND" | "MEDIA_ASSET_NOT_FOUND" | "MEDIA_ASSET_RESOLUTION_UNAVAILABLE" | "OPENAI_ADS_IMAGE_UNSUPPORTED" | "OPENAI_ADS_ARCHIVED" | "OPENAI_ADS_UPDATE_EMPTY" | "OPENAI_ADS_UNAVAILABLE" | "OPENAI_ADS_REQUEST_REJECTED">;
   };
   "marketing.openaiAds.insights.list": {
     input: { startDate: string; endDate: string; level?: ("campaign") | ("ad_group") | ("ad") | undefined; granularity?: ("none") | ("daily") | undefined; campaignIds?: Array<string> | undefined; limit?: number | undefined; cursor?: string | undefined; };
     output: { items: Array<{ level: ("campaign") | ("ad_group") | ("ad"); id: string; name: (string) | (null); reportDate: (string) | (null); currency: (string) | (null); campaignId: (string) | (null); campaignName: (string) | (null); adGroupId: (string) | (null); adGroupName: (string) | (null); metrics: MarketingOpenaiAdsInsightsListOutputMetrics; }>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("OPENAI_ADS_CONNECTION_REQUIRED") | ("OPENAI_ADS_API_KEY_INVALID") | ("OPENAI_ADS_UNAVAILABLE") | ("OPENAI_ADS_REQUEST_REJECTED") | ("INVALID_CURSOR")>;
+    error: ApiOperationError<StandardApiErrorCode | "OPENAI_ADS_CONNECTION_REQUIRED" | "OPENAI_ADS_API_KEY_INVALID" | "OPENAI_ADS_UNAVAILABLE" | "OPENAI_ADS_REQUEST_REJECTED" | "INVALID_CURSOR">;
   };
   "marketing.openaiAds.performance.get": {
     input: { startDate: string; endDate: string; };
     output: { id: string; adAccountId: string; currency: (string) | (null); timeZone: string; startDate: string; endDate: string; dataAsOfAt: string; totals: MarketingOpenaiAdsInsightsListOutputMetrics; };
-    error: ApiOperationError<("AUTH_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("OPENAI_ADS_CONNECTION_REQUIRED") | ("OPENAI_ADS_API_KEY_INVALID") | ("OPENAI_ADS_UNAVAILABLE") | ("OPENAI_ADS_REQUEST_REJECTED")>;
+    error: ApiOperationError<StandardApiErrorCode | "OPENAI_ADS_CONNECTION_REQUIRED" | "OPENAI_ADS_API_KEY_INVALID" | "OPENAI_ADS_UNAVAILABLE" | "OPENAI_ADS_REQUEST_REJECTED">;
   };
   "marketing.openaiAds.resourceStatus.update": {
     input: { resourceType: ("campaign") | ("ad_group") | ("ad"); resourceId: string; status: ("active") | ("paused"); } & { confirm?: true | undefined; };
     output: { id: string; resourceType: ("campaign") | ("ad_group") | ("ad"); resourceId: string; previousStatus: ("active") | ("paused"); status: ("active") | ("paused"); auditEventId: string; };
-    error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORBIDDEN") | ("OPENAI_ADS_CONNECTION_REQUIRED") | ("OPENAI_ADS_API_KEY_INVALID") | ("OPENAI_ADS_RESOURCE_NOT_FOUND") | ("OPENAI_ADS_ARCHIVED") | ("OPENAI_ADS_UNAVAILABLE") | ("OPENAI_ADS_REQUEST_REJECTED")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "OPENAI_ADS_CONNECTION_REQUIRED" | "OPENAI_ADS_API_KEY_INVALID" | "OPENAI_ADS_RESOURCE_NOT_FOUND" | "OPENAI_ADS_ARCHIVED" | "OPENAI_ADS_UNAVAILABLE" | "OPENAI_ADS_REQUEST_REJECTED">;
   };
   "marketing.performance.history.get": {
     input: { provider?: ("google_ads") | ("meta_ads") | ("tiktok_ads") | ("openai_ads") | ("google_search_console") | undefined; externalAccountId?: string | undefined; entityType?: ("account") | ("campaign") | ("ad_group") | ("property") | undefined; dateFrom?: string | undefined; dateTo?: string | undefined; };
     output: { id: string; timezone: string; dateFrom: string; dateTo: string; filters: { provider: (("google_ads") | ("meta_ads") | ("tiktok_ads") | ("openai_ads") | ("google_search_console")) | (null); externalAccountId: (string) | (null); entityType: (("account") | ("campaign") | ("ad_group") | ("property")) | (null); }; rows: Array<{ id: string; provider: ("google_ads") | ("meta_ads") | ("tiktok_ads") | ("openai_ads") | ("google_search_console"); externalAccountId: string; entityType: ("account") | ("campaign") | ("ad_group") | ("property"); entityId: string; campaignId: (string) | (null); adGroupId: (string) | (null); property: (string) | (null); date: string; currency: (string) | (null); spendCents: number; impressions: number; clicks: number; conversions: number; leads: number; conversionValueCents: number; ctr: number; position: number; createdAt: string; updatedAt: string; }>; rollup: { providers: Array<{ provider: ("google_ads") | ("meta_ads") | ("tiktok_ads") | ("openai_ads") | ("google_search_console"); entityType: ("account") | ("campaign") | ("ad_group") | ("property"); totals: MarketingPerformanceHistoryGetOutputTotals; }>; overall: MarketingPerformanceHistoryGetOutputTotals; }; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode>;
   };
   "marketing.targets.create": {
     input: { metric: ("cost_per_lead") | ("roas") | ("spend") | ("leads") | ("conversions") | ("organic_clicks") | ("organic_impressions") | ("average_position") | ("keyword_position"); scope: ({ provider: ("google_ads") | ("meta_ads") | ("tiktok_ads"); externalAccountId: string; campaignId?: string | undefined; }) | ({ provider: "google_search_console"; property: string; }) | ({ provider: "dataforseo"; keywordId: string; seoSiteId?: string | undefined; }); targetValue: number; direction: ("at_most") | ("at_least"); evaluationWindowDays: number; seoSiteId?: string | undefined; } & { confirm?: true | undefined; };
     output: MarketingTargetsCreateOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INSUFFICIENT_HISTORY")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "INSUFFICIENT_HISTORY">;
   };
   "marketing.targets.delete": {
     input: { targetId: string; expectedRevision: number; retirementReason?: string | undefined; } & { confirm?: true | undefined; };
     output: MarketingTargetsCreateOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("CONFLICT")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "CONFLICT">;
   };
   "marketing.targets.get": {
     input: { targetId: string; };
     output: MarketingTargetsCreateOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode>;
   };
   "marketing.targets.list": {
-    input: { status?: ("active") | ("retired") | undefined; limit?: number | undefined; cursor?: string | undefined; };
+    input: { status?: ("active") | ("retired") | undefined; limit?: number | undefined; cursor?: string | undefined; include?: Array<"retirementReason"> | undefined; };
     output: { items: Array<{ id: string; createdByUserId: string; metric: ("cost_per_lead") | ("roas") | ("spend") | ("leads") | ("conversions") | ("organic_clicks") | ("organic_impressions") | ("average_position") | ("keyword_position"); scope: ({ provider: ("google_ads") | ("meta_ads") | ("tiktok_ads"); externalAccountId: string; campaignId: (string) | (null); }) | ({ provider: "google_search_console"; property: string; }) | ({ provider: "dataforseo"; keywordId: string; seoSiteId: (string) | (null); }); targetValue: number; direction: ("at_most") | ("at_least"); evaluationWindowDays: number; baseline: number; baselineValue: number; baselineObservedAt: string; currentValue: (number) | (null); currentObservedAt: (string) | (null); delta: (number) | (null); trend: ("up") | ("down") | ("flat") | ("unavailable"); targetMet: (boolean) | (null); status: ("active") | ("retired"); revision: number; retiredByUserId: (string) | (null); retiredAt: (string) | (null); retirementReason: (string) | (null); createdAt: string; updatedAt: string; canManage: boolean; }>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
   };
   "marketing.targets.update": {
     input: { targetId: string; expectedRevision: number; targetValue?: number | undefined; direction?: ("at_most") | ("at_least") | undefined; evaluationWindowDays?: number | undefined; } & { confirm?: true | undefined; };
     output: MarketingTargetsCreateOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("CONFLICT")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "CONFLICT">;
   };
   "marketing.tiktokAds.accounts.list": {
     input: { limit?: number | undefined; cursor?: string | undefined; };
     output: { items: Array<{ id: string; advertiserId: string; name: string; currency: (string) | (null); timeZone: (string) | (null); status: (string) | (null); selected: boolean; }>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORBIDDEN") | ("TIKTOK_ADS_CONNECTION_REQUIRED") | ("TIKTOK_ADS_REAUTHENTICATION_REQUIRED") | ("PROVIDER_ERROR") | ("TIKTOK_ADS_PROVIDER_ERROR") | ("INVALID_CURSOR")>;
+    error: ApiOperationError<StandardApiErrorCode | "TIKTOK_ADS_CONNECTION_REQUIRED" | "TIKTOK_ADS_REAUTHENTICATION_REQUIRED" | "PROVIDER_ERROR" | "TIKTOK_ADS_PROVIDER_ERROR" | "INVALID_CURSOR">;
   };
   "marketing.tiktokAds.adGroupBid.update": {
     input: { adGroupId: string; bidStrategy: ("lowest_cost") | ("cost_cap") | ("bid_cap"); bidCents?: number | undefined; currency?: string | undefined; } & { confirm?: true | undefined; };
     output: { id: string; adGroupId: string; currency: (string) | (null); previousBidStrategy: ("lowest_cost") | ("cost_cap") | ("bid_cap"); previousBidCents: number; bidStrategy: ("lowest_cost") | ("cost_cap") | ("bid_cap"); bidCents: number; changeCents: number; auditEventId: string; };
-    error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORBIDDEN") | ("CONFLICT") | ("NOT_FOUND") | ("TIKTOK_ADS_INVALID_RESPONSE") | ("TIKTOK_BID_ABOVE_BUDGET") | ("TIKTOK_BID_AMOUNT_REQUIRED") | ("TIKTOK_BID_AMOUNT_UNEXPECTED") | ("TIKTOK_BID_SETUP_UNSUPPORTED") | ("TIKTOK_BID_STRATEGY_UNSUPPORTED") | ("PROVIDER_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "CONFLICT" | "TIKTOK_ADS_INVALID_RESPONSE" | "TIKTOK_BID_ABOVE_BUDGET" | "TIKTOK_BID_AMOUNT_REQUIRED" | "TIKTOK_BID_AMOUNT_UNEXPECTED" | "TIKTOK_BID_SETUP_UNSUPPORTED" | "TIKTOK_BID_STRATEGY_UNSUPPORTED" | "PROVIDER_ERROR">;
   };
   "marketing.tiktokAds.adGroupBudget.update": {
     input: { adGroupId: string; budgetCents: number; currency?: string | undefined; } & { confirm?: true | undefined; };
     output: { id: string; adGroupId: string; budgetMode: ("budget_mode_day") | ("budget_mode_total"); currency: (string) | (null); previousBudgetCents: number; budgetCents: number; changeCents: number; auditEventId: string; };
-    error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORBIDDEN") | ("CONFLICT") | ("NOT_FOUND") | ("TIKTOK_CAMPAIGN_BUDGET_REQUIRED") | ("PROVIDER_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "CONFLICT" | "TIKTOK_CAMPAIGN_BUDGET_REQUIRED" | "PROVIDER_ERROR">;
   };
   "marketing.tiktokAds.adGroups.create": {
     input: { campaignId: string; name: string; budgetMode?: ("daily") | ("total") | undefined; dailyBudgetCents?: number | undefined; totalBudgetCents?: number | undefined; optimizationGoal: ("click") | ("page_visit") | ("convert") | ("lead_generation") | ("reach") | ("show") | ("engaged_view") | ("engaged_view_fifteen"); scheduleStartTime: string; scheduleEndTime?: string | undefined; dayparting?: Array<{ weekday: ("monday") | ("tuesday") | ("wednesday") | ("thursday") | ("friday") | ("saturday") | ("sunday"); start: string; end: string; }> | undefined; bidStrategy?: ("lowest_cost") | ("cost_cap") | ("bid_cap") | undefined; currency?: string | undefined; bidPriceCents?: number | undefined; conversionBidPriceCents?: number | undefined; pixelId?: string | undefined; optimizationEvent?: string | undefined; locationIds: Array<string>; placements?: Array<("placement_tiktok") | ("placement_pangle") | ("placement_global_app_bundle")> | undefined; gender?: ("gender_unlimited") | ("gender_male") | ("gender_female") | undefined; operatingSystems?: Array<("android") | ("ios")> | undefined; pacing?: ("pacing_mode_smooth") | ("pacing_mode_fast") | undefined; ageGroups?: Array<("age_13_17") | ("age_18_24") | ("age_25_34") | ("age_35_44") | ("age_45_54") | ("age_55_100")> | undefined; languages?: Array<string> | undefined; interestCategoryIds?: Array<string> | undefined; behaviors?: Array<({ actionScene: "video_related"; categoryIds: Array<string>; userActions: Array<("watched_to_end") | ("liked") | ("commented") | ("shared")>; periodDays?: (0) | (7) | (15) | undefined; }) | ({ actionScene: "creator_related"; categoryIds: Array<string>; userActions: Array<("following") | ("view_homepage")>; }) | ({ actionScene: "hashtag_related"; categoryIds: Array<string>; userActions?: Array<"view_hashtag"> | undefined; })> | undefined; audienceIds?: Array<string> | undefined; excludedAudienceIds?: Array<string> | undefined; } & { confirm?: true | undefined; };
     output: { id: string; resourceType: ("campaign") | ("ad_group") | ("ad"); resourceId: string; status: "disable"; auditEventId: string; };
-    error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORBIDDEN") | ("CONFLICT") | ("NOT_FOUND") | ("TIKTOK_ADS_INVALID_RESPONSE") | ("TIKTOK_OPTIMIZATION_GOAL_MISMATCH") | ("TIKTOK_CAMPAIGN_BUDGET_OPTIMIZATION_ON") | ("TIKTOK_AD_GROUP_BUDGET_REQUIRED") | ("TIKTOK_BUDGET_MODE_MISMATCH") | ("TIKTOK_SCHEDULE_END_REQUIRED") | ("TIKTOK_SCHEDULE_END_INVALID") | ("TIKTOK_DAYPARTING_INVALID") | ("TIKTOK_BID_STRATEGY_UNSUPPORTED") | ("TIKTOK_BID_AMOUNT_REQUIRED") | ("TIKTOK_BID_AMOUNT_UNEXPECTED") | ("TIKTOK_BID_ABOVE_BUDGET") | ("TIKTOK_PIXEL_REQUIRED") | ("TIKTOK_PIXEL_NOT_FOUND") | ("TIKTOK_AUDIENCE_OVERLAP") | ("TIKTOK_BEHAVIOR_SCENE_REPEATED") | ("TIKTOK_BEHAVIOR_PLACEMENT_UNSUPPORTED") | ("PROVIDER_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "CONFLICT" | "TIKTOK_ADS_INVALID_RESPONSE" | "TIKTOK_OPTIMIZATION_GOAL_MISMATCH" | "TIKTOK_CAMPAIGN_BUDGET_OPTIMIZATION_ON" | "TIKTOK_AD_GROUP_BUDGET_REQUIRED" | "TIKTOK_BUDGET_MODE_MISMATCH" | "TIKTOK_SCHEDULE_END_REQUIRED" | "TIKTOK_SCHEDULE_END_INVALID" | "TIKTOK_DAYPARTING_INVALID" | "TIKTOK_BID_STRATEGY_UNSUPPORTED" | "TIKTOK_BID_AMOUNT_REQUIRED" | "TIKTOK_BID_AMOUNT_UNEXPECTED" | "TIKTOK_BID_ABOVE_BUDGET" | "TIKTOK_PIXEL_REQUIRED" | "TIKTOK_PIXEL_NOT_FOUND" | "TIKTOK_AUDIENCE_OVERLAP" | "TIKTOK_BEHAVIOR_SCENE_REPEATED" | "TIKTOK_BEHAVIOR_PLACEMENT_UNSUPPORTED" | "PROVIDER_ERROR">;
   };
   "marketing.tiktokAds.adGroups.get": {
     input: { adGroupId: string; };
     output: { id: string; adGroup: { id: string; campaignId: string; advertiserId: string; name: string; status: string; secondaryStatus: (string) | (null); budgetMode: (string) | (null); currency: (string) | (null); budgetCents: (number) | (null); schedule: { type: (string) | (null); startTime: (string) | (null); endTime: (string) | (null); dayparting: (string) | (null); }; optimizationGoal: (string) | (null); optimizationEvent: (string) | (null); pixelId: (string) | (null); billingEvent: (string) | (null); bidType: (string) | (null); bidPriceCents: (number) | (null); conversionBidPriceCents: (number) | (null); deepBidType: (string) | (null); roasBid: (number) | (null); pacing: (string) | (null); placementType: (string) | (null); placements: Array<string>; targeting: { locationIds: Array<string>; gender: (string) | (null); ageGroups: Array<string>; languages: Array<string>; interestCategoryIds: Array<string>; interestKeywordIds: Array<string>; behaviors: Array<{ scene: (string) | (null); periodDays: (number) | (null); userActions: Array<string>; categoryIds: Array<string>; }>; audienceIds: Array<string>; excludedAudienceIds: Array<string>; operatingSystems: Array<string>; networkTypes: Array<string>; devicePriceRanges: Array<number>; spendingPower: (string) | (null); householdIncome: Array<string>; }; createdAt: (string) | (null); modifiedAt: (string) | (null); }; evidence: { provider: "tiktok_ads"; advertiserId: string; fetchedAt: string; }; };
-    error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORBIDDEN") | ("TIKTOK_ADS_CONNECTION_REQUIRED") | ("TIKTOK_ADS_REAUTHENTICATION_REQUIRED") | ("PROVIDER_ERROR") | ("TIKTOK_ADS_INVALID_RESPONSE") | ("NOT_FOUND")>;
+    error: ApiOperationError<StandardApiErrorCode | "TIKTOK_ADS_CONNECTION_REQUIRED" | "TIKTOK_ADS_REAUTHENTICATION_REQUIRED" | "PROVIDER_ERROR" | "TIKTOK_ADS_INVALID_RESPONSE">;
   };
   "marketing.tiktokAds.adGroups.list": {
     input: { startDate: string; endDate: string; limit?: number | undefined; cursor?: string | undefined; };
     output: { items: Array<{ id: string; campaignId: string; name: string; status: string; currency: (string) | (null); dailyBudgetCents: (number) | (null); budgetMode: (string) | (null); bidType: (string) | (null); bidStrategy: (("lowest_cost") | ("cost_cap") | ("bid_cap")) | (null); bidCents: (number) | (null); optimizationGoal: (string) | (null); metrics: { currency: (string) | (null); spendCents: number; impressions: number; clicks: number; conversions: number; conversionValueCents: number; ctr: number; cpcCents: (number) | (null); cpaCents: (number) | (null); roas: (number) | (null); frequency: (number) | (null); }; }>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORBIDDEN") | ("TIKTOK_ADS_CONNECTION_REQUIRED") | ("TIKTOK_ADS_REAUTHENTICATION_REQUIRED") | ("PROVIDER_ERROR") | ("INVALID_CURSOR")>;
+    error: ApiOperationError<StandardApiErrorCode | "TIKTOK_ADS_CONNECTION_REQUIRED" | "TIKTOK_ADS_REAUTHENTICATION_REQUIRED" | "PROVIDER_ERROR" | "INVALID_CURSOR">;
   };
   "marketing.tiktokAds.adGroups.update": {
     input: { name?: string | undefined; scheduleEndTime?: (string) | (null) | undefined; dayparting?: (Array<{ weekday: ("monday") | ("tuesday") | ("wednesday") | ("thursday") | ("friday") | ("saturday") | ("sunday"); start: string; end: string; }>) | (null) | undefined; pacing?: ("pacing_mode_smooth") | ("pacing_mode_fast") | undefined; locationIds?: Array<string> | undefined; gender?: ("gender_unlimited") | ("gender_male") | ("gender_female") | undefined; operatingSystems?: Array<("android") | ("ios")> | undefined; ageGroups?: Array<("age_13_17") | ("age_18_24") | ("age_25_34") | ("age_35_44") | ("age_45_54") | ("age_55_100")> | undefined; languages?: Array<string> | undefined; interestCategoryIds?: Array<string> | undefined; behaviors?: Array<({ actionScene: "video_related"; categoryIds: Array<string>; userActions: Array<("watched_to_end") | ("liked") | ("commented") | ("shared")>; periodDays?: (0) | (7) | (15) | undefined; }) | ({ actionScene: "creator_related"; categoryIds: Array<string>; userActions: Array<("following") | ("view_homepage")>; }) | ({ actionScene: "hashtag_related"; categoryIds: Array<string>; userActions?: Array<"view_hashtag"> | undefined; })> | undefined; audienceIds?: Array<string> | undefined; excludedAudienceIds?: Array<string> | undefined; adGroupId: string; } & { confirm?: true | undefined; };
     output: { id: string; adGroupId: string; changedFields: Array<string>; previous: MarketingTiktokAdsAdGroupsUpdateOutputPrevious; current: MarketingTiktokAdsAdGroupsUpdateOutputPrevious; auditEventId: string; };
-    error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORBIDDEN") | ("CONFLICT") | ("NOT_FOUND") | ("TIKTOK_ADS_INVALID_RESPONSE") | ("TIKTOK_AD_GROUP_UPDATE_EMPTY") | ("TIKTOK_SCHEDULE_END_REQUIRED") | ("TIKTOK_SCHEDULE_END_INVALID") | ("TIKTOK_DAYPARTING_INVALID") | ("TIKTOK_AUDIENCE_OVERLAP") | ("TIKTOK_BEHAVIOR_SCENE_REPEATED") | ("TIKTOK_BEHAVIOR_PLACEMENT_UNSUPPORTED") | ("PROVIDER_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "CONFLICT" | "TIKTOK_ADS_INVALID_RESPONSE" | "TIKTOK_AD_GROUP_UPDATE_EMPTY" | "TIKTOK_SCHEDULE_END_REQUIRED" | "TIKTOK_SCHEDULE_END_INVALID" | "TIKTOK_DAYPARTING_INVALID" | "TIKTOK_AUDIENCE_OVERLAP" | "TIKTOK_BEHAVIOR_SCENE_REPEATED" | "TIKTOK_BEHAVIOR_PLACEMENT_UNSUPPORTED" | "PROVIDER_ERROR">;
   };
   "marketing.tiktokAds.ads.create": {
     input: { adGroupId: string; name: string; adFormat?: ("single_video") | ("single_image") | ("carousel_ads") | undefined; videoId?: string | undefined; coverImageId?: string | undefined; imageIds?: Array<string> | undefined; musicId?: string | undefined; tiktokItemId?: string | undefined; adText?: string | undefined; landingPageUrl: string; pageId?: string | undefined; callToAction?: ("apply_now") | ("book_now") | ("call_now") | ("check_availability") | ("contact_us") | ("download_now") | ("experience_now") | ("get_quote") | ("get_showtimes") | ("get_tickets_now") | ("install_now") | ("interested") | ("join_this_hashtag") | ("learn_more") | ("listen_now") | ("order_now") | ("play_game") | ("preorder_now") | ("read_more") | ("send_message") | ("shoot_with_this_effect") | ("shop_now") | ("sign_up") | ("subscribe") | ("view_now") | ("view_profile") | ("view_video_with_this_effect") | ("visit_store") | ("watch_live") | ("watch_now") | undefined; aigcDisclosure?: boolean | undefined; identityType: ("CUSTOMIZED_USER") | ("BC_AUTH_TT") | ("TT_USER") | ("AUTH_CODE"); identityId: string; identityAuthorizedBusinessCenterId?: string | undefined; } & { confirm?: true | undefined; };
     output: { id: string; resourceType: ("campaign") | ("ad_group") | ("ad"); resourceId: string; status: "disable"; auditEventId: string; };
-    error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORBIDDEN") | ("CONFLICT") | ("NOT_FOUND") | ("INVALID_INPUT") | ("TIKTOK_ADS_INVALID_RESPONSE") | ("TIKTOK_AD_FORMAT_PLACEMENT_MISMATCH") | ("TIKTOK_CUSTOM_IDENTITY_UNAVAILABLE") | ("TIKTOK_LEAD_FORM_REQUIRED") | ("TIKTOK_LEAD_FORM_NOT_SUPPORTED") | ("PROVIDER_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "CONFLICT" | "INVALID_INPUT" | "TIKTOK_ADS_INVALID_RESPONSE" | "TIKTOK_AD_FORMAT_PLACEMENT_MISMATCH" | "TIKTOK_CUSTOM_IDENTITY_UNAVAILABLE" | "TIKTOK_LEAD_FORM_REQUIRED" | "TIKTOK_LEAD_FORM_NOT_SUPPORTED" | "PROVIDER_ERROR">;
   };
   "marketing.tiktokAds.ads.get": {
     input: { adId: string; };
     output: { id: string; ad: { id: string; adGroupId: string; campaignId: string; advertiserId: string; name: string; status: string; secondaryStatus: (string) | (null); adFormat: (string) | (null); videoId: (string) | (null); imageIds: Array<string>; coverImageId: (string) | (null); adText: (string) | (null); callToAction: (string) | (null); callToActionId: (string) | (null); landingPageUrl: (string) | (null); pageId: (string) | (null); displayName: (string) | (null); identityType: (string) | (null); identityId: (string) | (null); identityAuthorizedBusinessCenterId: (string) | (null); tiktokItemId: (string) | (null); trackingPixelId: (string) | (null); deeplink: (string) | (null); createdAt: (string) | (null); modifiedAt: (string) | (null); }; evidence: { provider: "tiktok_ads"; advertiserId: string; fetchedAt: string; }; };
-    error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORBIDDEN") | ("TIKTOK_ADS_CONNECTION_REQUIRED") | ("TIKTOK_ADS_REAUTHENTICATION_REQUIRED") | ("PROVIDER_ERROR") | ("TIKTOK_ADS_INVALID_RESPONSE") | ("NOT_FOUND")>;
+    error: ApiOperationError<StandardApiErrorCode | "TIKTOK_ADS_CONNECTION_REQUIRED" | "TIKTOK_ADS_REAUTHENTICATION_REQUIRED" | "PROVIDER_ERROR" | "TIKTOK_ADS_INVALID_RESPONSE">;
   };
   "marketing.tiktokAds.ads.list": {
-    input: { startDate: string; endDate: string; campaignId?: string | undefined; adGroupId?: string | undefined; limit?: number | undefined; cursor?: string | undefined; };
+    input: { startDate: string; endDate: string; campaignId?: string | undefined; adGroupId?: string | undefined; limit?: number | undefined; cursor?: string | undefined; include?: Array<"adText"> | undefined; };
     output: { items: Array<{ id: string; adGroupId: string; campaignId: string; name: string; status: string; secondaryStatus: (string) | (null); adFormat: (string) | (null); videoId: (string) | (null); imageIds: Array<string>; adText: (string) | (null); landingPageUrl: (string) | (null); callToAction: (string) | (null); identityId: (string) | (null); identityType: (string) | (null); metrics: { currency: (string) | (null); spendCents: number; impressions: number; clicks: number; conversions: number; conversionValueCents: number; ctr: number; cpcCents: (number) | (null); cpaCents: (number) | (null); roas: (number) | (null); frequency: (number) | (null); }; }>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORBIDDEN") | ("TIKTOK_ADS_CONNECTION_REQUIRED") | ("TIKTOK_ADS_REAUTHENTICATION_REQUIRED") | ("PROVIDER_ERROR") | ("INVALID_CURSOR")>;
+    error: ApiOperationError<StandardApiErrorCode | "TIKTOK_ADS_CONNECTION_REQUIRED" | "TIKTOK_ADS_REAUTHENTICATION_REQUIRED" | "PROVIDER_ERROR" | "INVALID_CURSOR">;
   };
   "marketing.tiktokAds.ads.update": {
     input: { adId: string; name?: string | undefined; adText?: string | undefined; callToAction?: ("apply_now") | ("book_now") | ("call_now") | ("check_availability") | ("contact_us") | ("download_now") | ("experience_now") | ("get_quote") | ("get_showtimes") | ("get_tickets_now") | ("install_now") | ("interested") | ("join_this_hashtag") | ("learn_more") | ("listen_now") | ("order_now") | ("play_game") | ("preorder_now") | ("read_more") | ("send_message") | ("shoot_with_this_effect") | ("shop_now") | ("sign_up") | ("subscribe") | ("view_now") | ("view_profile") | ("view_video_with_this_effect") | ("visit_store") | ("watch_live") | ("watch_now") | undefined; landingPageUrl?: string | undefined; pageId?: string | undefined; adFormat?: ("single_video") | ("single_image") | ("carousel_ads") | undefined; videoId?: string | undefined; coverImageId?: string | undefined; imageIds?: Array<string> | undefined; musicId?: string | undefined; tiktokItemId?: string | undefined; identityType?: ("CUSTOMIZED_USER") | ("BC_AUTH_TT") | ("TT_USER") | ("AUTH_CODE") | undefined; identityId?: string | undefined; identityAuthorizedBusinessCenterId?: string | undefined; } & { confirm?: true | undefined; };
     output: { id: string; adId: string; adGroupId: string; changedFields: Array<("name") | ("adText") | ("callToAction") | ("landingPageUrl") | ("pageId") | ("creative") | ("identity")>; previous: MarketingTiktokAdsAdsUpdateOutputPrevious; current: MarketingTiktokAdsAdsUpdateOutputPrevious; status: string; auditEventId: string; };
-    error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORBIDDEN") | ("CONFLICT") | ("NOT_FOUND") | ("TIKTOK_ADS_INVALID_RESPONSE") | ("TIKTOK_AD_UPDATE_NO_CHANGES") | ("TIKTOK_AD_FORMAT_CHANGE_NOT_SUPPORTED") | ("TIKTOK_IDENTITY_REQUIRED") | ("TIKTOK_IDENTITY_CREATIVE_MISMATCH") | ("TIKTOK_LEAD_FORM_REQUIRED") | ("TIKTOK_LEAD_FORM_NOT_SUPPORTED") | ("TIKTOK_LEAD_FORM_AD_LANDING_PAGE") | ("PROVIDER_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "CONFLICT" | "TIKTOK_ADS_INVALID_RESPONSE" | "TIKTOK_AD_UPDATE_NO_CHANGES" | "TIKTOK_AD_FORMAT_CHANGE_NOT_SUPPORTED" | "TIKTOK_IDENTITY_REQUIRED" | "TIKTOK_IDENTITY_CREATIVE_MISMATCH" | "TIKTOK_LEAD_FORM_REQUIRED" | "TIKTOK_LEAD_FORM_NOT_SUPPORTED" | "TIKTOK_LEAD_FORM_AD_LANDING_PAGE" | "PROVIDER_ERROR">;
   };
   "marketing.tiktokAds.assets.create": {
     input: { mediaAssetId: string; forceReupload?: boolean | undefined; } & { confirm?: true | undefined; };
     output: { id: string; mediaAssetId: string; kind: ("video") | ("image"); advertiserId: string; videoId: (string) | (null); imageId: (string) | (null); reused: boolean; uploadedAt: string; specCheck: { aspectRatio: (("9:16") | ("1:1") | ("16:9")) | (null); unverifiedChecks: Array<("format") | ("file_size") | ("duration") | ("aspect_ratio") | ("resolution")>; }; auditEventId: string; };
-    error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORBIDDEN") | ("TIKTOK_ADS_CONNECTION_REQUIRED") | ("TIKTOK_ADS_REAUTHENTICATION_REQUIRED") | ("MEDIA_ASSET_NOT_FOUND") | ("MEDIA_ASSET_RESOLUTION_UNAVAILABLE") | ("TIKTOK_AD_CREATIVE_SPEC_VIOLATION") | ("PROVIDER_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "TIKTOK_ADS_CONNECTION_REQUIRED" | "TIKTOK_ADS_REAUTHENTICATION_REQUIRED" | "MEDIA_ASSET_NOT_FOUND" | "MEDIA_ASSET_RESOLUTION_UNAVAILABLE" | "TIKTOK_AD_CREATIVE_SPEC_VIOLATION" | "PROVIDER_ERROR">;
   };
   "marketing.tiktokAds.audiences.list": {
-    input: { limit?: number | undefined; cursor?: string | undefined; audienceIds?: Array<string> | undefined; };
+    input: { limit?: number | undefined; cursor?: string | undefined; audienceIds?: Array<string> | undefined; include?: Array<("lookalikeSpec") | ("statusMessage")> | undefined; };
     output: { items: Array<{ audienceId: string; name: string; audienceType: (string) | (null); audienceSubType: (string) | (null); coverageCount: (number) | (null); valid: boolean; expiring: boolean; autoRefresh: (boolean) | (null); shared: boolean; creator: (boolean) | (null); ownerAdvertiserId: (string) | (null); calculateType: (string) | (null); rule: (string) | (null); lookalikeSpec: ({ sourceAudienceId: (string) | (null); includeSource: (boolean) | (null); mobileOs: (string) | (null); placements: Array<string>; locationIds: Array<string>; audienceSize: (string) | (null); }) | (null); statusMessage: (string) | (null); errorMessage: (string) | (null); createdAt: (string) | (null); expiresAt: (string) | (null); }>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR") | ("FORBIDDEN") | ("TIKTOK_ADS_CONNECTION_REQUIRED") | ("TIKTOK_ADS_REAUTHENTICATION_REQUIRED") | ("TIKTOK_ADS_PERMISSION_REQUIRED") | ("TIKTOK_TARGETING_REQUEST_INVALID") | ("PROVIDER_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR" | "TIKTOK_ADS_CONNECTION_REQUIRED" | "TIKTOK_ADS_REAUTHENTICATION_REQUIRED" | "TIKTOK_ADS_PERMISSION_REQUIRED" | "TIKTOK_TARGETING_REQUEST_INVALID" | "PROVIDER_ERROR">;
   };
   "marketing.tiktokAds.campaignBudget.update": {
     input: { campaignId: string; budgetCents: number; currency?: string | undefined; } & { confirm?: true | undefined; };
     output: { id: string; campaignId: string; budgetMode: ("budget_mode_day") | ("budget_mode_total"); currency: (string) | (null); budgetOptimizationEnabled: (boolean) | (null); previousBudgetCents: number; budgetCents: number; changeCents: number; auditEventId: string; };
-    error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORBIDDEN") | ("CONFLICT") | ("NOT_FOUND") | ("TIKTOK_ADS_INVALID_RESPONSE") | ("TIKTOK_AD_GROUP_BUDGET_REQUIRED") | ("TIKTOK_CAMPAIGN_BUDGET_MODE_UNSUPPORTED") | ("PROVIDER_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "CONFLICT" | "TIKTOK_ADS_INVALID_RESPONSE" | "TIKTOK_AD_GROUP_BUDGET_REQUIRED" | "TIKTOK_CAMPAIGN_BUDGET_MODE_UNSUPPORTED" | "PROVIDER_ERROR">;
   };
   "marketing.tiktokAds.campaigns.create": {
     input: { name: string; objective: ("reach") | ("traffic") | ("video_views") | ("lead_generation") | ("web_conversions"); campaignBudget?: { budgetMode: ("budget_mode_day") | ("budget_mode_total"); budgetCents: number; currency?: string | undefined; } | undefined; } & { confirm?: true | undefined; };
     output: { id: string; resourceType: ("campaign") | ("ad_group") | ("ad"); resourceId: string; status: "disable"; auditEventId: string; };
-    error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORBIDDEN") | ("CONFLICT") | ("PROVIDER_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "CONFLICT" | "PROVIDER_ERROR">;
   };
   "marketing.tiktokAds.campaigns.get": {
     input: { campaignId: string; };
     output: { id: string; campaign: { id: string; advertiserId: string; name: string; objective: (string) | (null); campaignType: (string) | (null); status: string; secondaryStatus: (string) | (null); budgetMode: (string) | (null); currency: (string) | (null); budgetCents: (number) | (null); budgetOptimizationEnabled: (boolean) | (null); bidType: (string) | (null); optimizationGoal: (string) | (null); smartPerformanceCampaign: (boolean) | (null); createdAt: (string) | (null); modifiedAt: (string) | (null); }; evidence: { provider: "tiktok_ads"; advertiserId: string; fetchedAt: string; }; };
-    error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORBIDDEN") | ("TIKTOK_ADS_CONNECTION_REQUIRED") | ("TIKTOK_ADS_REAUTHENTICATION_REQUIRED") | ("PROVIDER_ERROR") | ("TIKTOK_ADS_INVALID_RESPONSE") | ("NOT_FOUND")>;
+    error: ApiOperationError<StandardApiErrorCode | "TIKTOK_ADS_CONNECTION_REQUIRED" | "TIKTOK_ADS_REAUTHENTICATION_REQUIRED" | "PROVIDER_ERROR" | "TIKTOK_ADS_INVALID_RESPONSE">;
   };
   "marketing.tiktokAds.campaigns.list": {
     input: { startDate: string; endDate: string; limit?: number | undefined; cursor?: string | undefined; };
     output: { items: Array<{ id: string; name: string; status: string; objective: (string) | (null); budgetMode: (string) | (null); currency: (string) | (null); budgetCents: (number) | (null); budgetOptimizationEnabled: (boolean) | (null); metrics: { currency: (string) | (null); spendCents: number; impressions: number; clicks: number; conversions: number; conversionValueCents: number; ctr: number; cpcCents: (number) | (null); cpaCents: (number) | (null); roas: (number) | (null); frequency: (number) | (null); }; }>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORBIDDEN") | ("TIKTOK_ADS_CONNECTION_REQUIRED") | ("TIKTOK_ADS_REAUTHENTICATION_REQUIRED") | ("PROVIDER_ERROR") | ("INVALID_CURSOR")>;
+    error: ApiOperationError<StandardApiErrorCode | "TIKTOK_ADS_CONNECTION_REQUIRED" | "TIKTOK_ADS_REAUTHENTICATION_REQUIRED" | "PROVIDER_ERROR" | "INVALID_CURSOR">;
   };
   "marketing.tiktokAds.campaigns.update": {
     input: { campaignId: string; name: string; } & { confirm?: true | undefined; };
     output: { id: string; campaignId: string; previousName: string; name: string; auditEventId: string; };
-    error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORBIDDEN") | ("CONFLICT") | ("NOT_FOUND") | ("TIKTOK_ADS_INVALID_RESPONSE") | ("PROVIDER_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "CONFLICT" | "TIKTOK_ADS_INVALID_RESPONSE" | "PROVIDER_ERROR">;
   };
   "marketing.tiktokAds.connection.status.get": {
     input: Record<string, never>;
     output: { id: string; connection: { provider: "tiktok_ads"; integrationId: (string) | (null); status: ("disconnected") | ("needs_account_selection") | ("connected") | ("needs_reconnect"); selectedAdvertiserId: (string) | (null); credentialStatus: ("resolved") | ("missing") | ("ambiguous"); recoveryOperationId: ("marketing.tiktokAds.connection.initiate") | (null); }; capabilities: { canManage: boolean; }; };
-    error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORBIDDEN")>;
+    error: ApiOperationError<StandardApiErrorCode>;
   };
   "marketing.tiktokAds.conversions.backfillRuns.create": {
     input: { requestedAt?: string | undefined; } & { confirm?: true | undefined; };
     output: { id: string; success: boolean; queued: number; processed: number; successful: number; failed: number; remaining: number; results: Array<Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>>; materialization: { sourceCandidates: number; sourceRowsTruncated: boolean; created: number; refreshed: number; ready: number; skipped: number; alreadyDelivered: number; processing: number; }; };
-    error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORBIDDEN") | ("TIKTOK_CONNECTION_REQUIRED") | ("TIKTOK_BACKFILL_FAILED")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "TIKTOK_CONNECTION_REQUIRED" | "TIKTOK_BACKFILL_FAILED">;
   };
   "marketing.tiktokAds.conversions.backfillStatus.get": {
     input: Record<string, never>;
     output: { id: string; running: false; lastRunAt: (string) | (null); lastError: null; forms: { available: number; triggerable: number; configured: boolean; }; totals: { available: number; triggerable: number; configured: number; }; };
-    error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORBIDDEN")>;
+    error: ApiOperationError<StandardApiErrorCode>;
   };
   "marketing.tiktokAds.conversions.testEvents.create": {
     input: { pixelId?: string | undefined; eventName?: string | undefined; testEventCode?: string | undefined; requestedAt?: string | undefined; } & { confirm?: true | undefined; };
     output: { id: string; delivered: boolean; pixelId: string; eventName: string; eventId: string; testEventCode: (string) | (null); httpStatus: (number) | (null); providerCode: (number) | (null); providerMessage: (string) | (null); requestId: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORBIDDEN") | ("TIKTOK_CONNECTION_REQUIRED") | ("TIKTOK_PIXEL_REQUIRED") | ("TIKTOK_ACCESS_TOKEN_UNAVAILABLE") | ("PROVIDER_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "TIKTOK_CONNECTION_REQUIRED" | "TIKTOK_PIXEL_REQUIRED" | "TIKTOK_ACCESS_TOKEN_UNAVAILABLE" | "PROVIDER_ERROR">;
   };
   "marketing.tiktokAds.creativeSignals.list": {
     input: { startDate: string; endDate: string; campaignId?: string | undefined; adGroupId?: string | undefined; adIds?: Array<string> | undefined; granularity?: ("total") | ("daily") | undefined; limit?: number | undefined; cursor?: string | undefined; };
     output: { items: Array<{ adId: string; adGroupId: (string) | (null); campaignId: (string) | (null); name: string; metricDate: (string) | (null); fatigueRisk: ("low") | ("medium") | ("high"); signals: { videoPlays: number; videoWatched2s: number; videoWatched6s: number; videoCompletions: number; twoSecondViewRate: (number) | (null); sixSecondViewRate: (number) | (null); completionRate: (number) | (null); averageWatchSeconds: (number) | (null); }; metrics: { currency: (string) | (null); spendCents: number; impressions: number; clicks: number; conversions: number; conversionValueCents: number; ctr: number; cpcCents: (number) | (null); cpaCents: (number) | (null); roas: (number) | (null); frequency: (number) | (null); }; }>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORBIDDEN") | ("TIKTOK_ADS_CONNECTION_REQUIRED") | ("TIKTOK_ADS_REAUTHENTICATION_REQUIRED") | ("PROVIDER_ERROR") | ("INVALID_CURSOR")>;
+    error: ApiOperationError<StandardApiErrorCode | "TIKTOK_ADS_CONNECTION_REQUIRED" | "TIKTOK_ADS_REAUTHENTICATION_REQUIRED" | "PROVIDER_ERROR" | "INVALID_CURSOR">;
   };
   "marketing.tiktokAds.identities.list": {
     input: { identityType?: ("CUSTOMIZED_USER") | ("BC_AUTH_TT") | ("TT_USER") | ("AUTH_CODE") | undefined; identityAuthorizedBusinessCenterId?: string | undefined; limit?: number | undefined; cursor?: string | undefined; };
     output: { items: Array<{ identityId: string; identityType: ("CUSTOMIZED_USER") | ("BC_AUTH_TT") | ("TT_USER") | ("AUTH_CODE"); displayName: string; username: (string) | (null); avatarUrl: (string) | (null); identityAuthorizedBusinessCenterId: (string) | (null); availableStatus: (string) | (null); usableForAdsCreate: boolean; }>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORBIDDEN") | ("TIKTOK_ADS_CONNECTION_REQUIRED") | ("TIKTOK_ADS_REAUTHENTICATION_REQUIRED") | ("PROVIDER_ERROR") | ("INVALID_CURSOR")>;
+    error: ApiOperationError<StandardApiErrorCode | "TIKTOK_ADS_CONNECTION_REQUIRED" | "TIKTOK_ADS_REAUTHENTICATION_REQUIRED" | "PROVIDER_ERROR" | "INVALID_CURSOR">;
   };
   "marketing.tiktokAds.leadForms.list": {
     input: { limit?: number | undefined; cursor?: string | undefined; status?: ("published") | ("edited") | undefined; title?: string | undefined; };
     output: { items: Array<{ pageId: string; title: string; status: (string) | (null); previewUrl: (string) | (null); thumbnailUrl: (string) | (null); templateName: (string) | (null); supportedObjectives: Array<string>; destinationUrls: Array<string>; createdAt: (string) | (null); updatedAt: (string) | (null); publishedAt: (string) | (null); }>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR") | ("FORBIDDEN") | ("TIKTOK_ADS_CONNECTION_REQUIRED") | ("TIKTOK_ADS_REAUTHENTICATION_REQUIRED") | ("TIKTOK_ADS_PERMISSION_REQUIRED") | ("PROVIDER_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR" | "TIKTOK_ADS_CONNECTION_REQUIRED" | "TIKTOK_ADS_REAUTHENTICATION_REQUIRED" | "TIKTOK_ADS_PERMISSION_REQUIRED" | "PROVIDER_ERROR">;
   };
   "marketing.tiktokAds.leadImports.create": {
     input: { pageId: string; leadRegion?: ("eu") | ("us") | ("other") | undefined; taskId?: string | undefined; } & { confirm?: true | undefined; };
-    output: { advertiserId: string; pageId: string; leadRegion: ("eu") | ("us") | ("other"); taskId: string; status: ("pending") | ("completed"); totalLeads: number; created: number; matched: number; alreadyImported: number; skipped: number; remaining: number; leads: Array<{ leadId: string; outcome: ("created") | ("matched") | ("already_imported") | ("skipped"); clientId: (ApiClientId) | (null); reason: (("no_contact_data") | ("ambiguous_contact")) | (null); campaignId: (string) | (null); adGroupId: (string) | (null); adId: (string) | (null); leadCreatedAt: (string) | (null); }>; pendingTriggerDispatches: Array<{ clientId: ApiClientId; triggerEvent: string; sourceEventId: string; errorCode: string; }>; id: string; auditEventId: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORBIDDEN") | ("CONFLICT") | ("PROVIDER_ERROR")>;
+    output: { advertiserId: string; pageId: string; leadRegion: ("eu") | ("us") | ("other"); taskId: string; status: ("pending") | ("completed"); totalLeads: number; created: number; matched: number; alreadyImported: number; skipped: number; remaining: number; leads: Array<{ leadId: string; outcome: ("created") | ("matched") | ("already_imported") | ("skipped"); clientId: (string) | (null); reason: (("no_contact_data") | ("ambiguous_contact")) | (null); campaignId: (string) | (null); adGroupId: (string) | (null); adId: (string) | (null); leadCreatedAt: (string) | (null); }>; pendingTriggerDispatches: Array<{ clientId: string; triggerEvent: string; sourceEventId: string; errorCode: string; }>; id: string; auditEventId: (string) | (null); };
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "CONFLICT" | "PROVIDER_ERROR">;
   };
   "marketing.tiktokAds.lookalikes.create": {
     input: { name: string; sourceAudienceId: string; locationIds: Array<string>; audienceSize?: ("narrow") | ("balanced") | ("broad") | undefined; mobileOs?: ("all") | ("android") | ("ios") | undefined; placements?: Array<("tiktok") | ("pangle")> | undefined; includeSource?: boolean | undefined; } & { confirm?: true | undefined; };
     output: { id: string; audienceId: string; name: string; sourceAudienceId: string; audienceSize: ("narrow") | ("balanced") | ("broad"); inUse: false; auditEventId: string; };
-    error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORBIDDEN") | ("CONFLICT") | ("TIKTOK_SOURCE_AUDIENCE_NOT_FOUND") | ("TIKTOK_SOURCE_AUDIENCE_IS_LOOKALIKE") | ("TIKTOK_SOURCE_AUDIENCE_TOO_SMALL") | ("PROVIDER_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "CONFLICT" | "TIKTOK_SOURCE_AUDIENCE_NOT_FOUND" | "TIKTOK_SOURCE_AUDIENCE_IS_LOOKALIKE" | "TIKTOK_SOURCE_AUDIENCE_TOO_SMALL" | "PROVIDER_ERROR">;
   };
   "marketing.tiktokAds.music.list": {
     input: { query?: string | undefined; imageIds?: Array<string> | undefined; collection?: ("uploaded") | ("liked") | ("recent") | undefined; limit?: number | undefined; cursor?: string | undefined; };
     output: { items: Array<{ musicId: string; name: (string) | (null); author: (string) | (null); source: (("user") | ("system")) | (null); style: (string) | (null); durationSeconds: (number) | (null); liked: (boolean) | (null); coverUrl: (string) | (null); previewUrl: (string) | (null); copyright: (string) | (null); }>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORBIDDEN") | ("TIKTOK_ADS_CONNECTION_REQUIRED") | ("TIKTOK_ADS_REAUTHENTICATION_REQUIRED") | ("TIKTOK_ADS_PERMISSION_REQUIRED") | ("TIKTOK_AD_CREATIVE_SPEC_VIOLATION") | ("TIKTOK_IMAGE_NOT_FOUND") | ("TIKTOK_MUSIC_REQUEST_INVALID") | ("PROVIDER_ERROR") | ("INVALID_CURSOR")>;
+    error: ApiOperationError<StandardApiErrorCode | "TIKTOK_ADS_CONNECTION_REQUIRED" | "TIKTOK_ADS_REAUTHENTICATION_REQUIRED" | "TIKTOK_ADS_PERMISSION_REQUIRED" | "TIKTOK_AD_CREATIVE_SPEC_VIOLATION" | "TIKTOK_IMAGE_NOT_FOUND" | "TIKTOK_MUSIC_REQUEST_INVALID" | "PROVIDER_ERROR" | "INVALID_CURSOR">;
   };
   "marketing.tiktokAds.performance.get": {
     input: { startDate: string; endDate: string; };
     output: { id: string; advertiserId: string; startDate: string; endDate: string; totals: { currency: (string) | (null); spendCents: number; impressions: number; clicks: number; conversions: number; conversionValueCents: number; ctr: number; cpcCents: (number) | (null); cpaCents: (number) | (null); roas: (number) | (null); frequency: (number) | (null); }; };
-    error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORBIDDEN") | ("TIKTOK_ADS_CONNECTION_REQUIRED") | ("TIKTOK_ADS_REAUTHENTICATION_REQUIRED") | ("PROVIDER_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode | "TIKTOK_ADS_CONNECTION_REQUIRED" | "TIKTOK_ADS_REAUTHENTICATION_REQUIRED" | "PROVIDER_ERROR">;
   };
   "marketing.tiktokAds.pixels.list": {
     input: { limit?: number | undefined; cursor?: string | undefined; };
     output: { items: Array<{ pixelId: string; pixelCode: (string) | (null); name: string; setupMode: (string) | (null); ownedByAdvertiser: (boolean) | (null); events: Array<{ name: (string) | (null); eventType: (string) | (null); optimizationEvent: (string) | (null); }>; }>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORBIDDEN") | ("TIKTOK_ADS_CONNECTION_REQUIRED") | ("TIKTOK_ADS_REAUTHENTICATION_REQUIRED") | ("PROVIDER_ERROR") | ("INVALID_CURSOR")>;
+    error: ApiOperationError<StandardApiErrorCode | "TIKTOK_ADS_CONNECTION_REQUIRED" | "TIKTOK_ADS_REAUTHENTICATION_REQUIRED" | "PROVIDER_ERROR" | "INVALID_CURSOR">;
   };
   "marketing.tiktokAds.resource.delete": {
     input: { resourceType: ("campaign") | ("ad_group") | ("ad"); resourceId: string; } & { confirm?: true | undefined; };
     output: Record<string, never>;
-    error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORBIDDEN") | ("CONFLICT") | ("NOT_FOUND") | ("TIKTOK_ADS_INVALID_RESPONSE") | ("PROVIDER_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "CONFLICT" | "TIKTOK_ADS_INVALID_RESPONSE" | "PROVIDER_ERROR">;
   };
   "marketing.tiktokAds.resourceStatus.update": {
     input: { resourceType: ("campaign") | ("ad_group") | ("ad"); resourceId: string; status: ("enable") | ("disable"); } & { confirm?: true | undefined; };
     output: { id: string; resourceType: ("campaign") | ("ad_group") | ("ad"); resourceId: string; previousStatus: ("enable") | ("disable"); status: ("enable") | ("disable"); auditEventId: string; };
-    error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORBIDDEN") | ("CONFLICT") | ("NOT_FOUND") | ("PROVIDER_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "CONFLICT" | "PROVIDER_ERROR">;
   };
   "marketing.tiktokAds.segmentAudiences.create": {
     input: { name: string; segment?: { filters?: Array<EmailCampaignsAudiencesCreateInputFilters> | undefined; tagIds?: Array<string> | undefined; } | undefined; } & { confirm?: true | undefined; };
     output: { id: string; resourceType: "custom_audience"; audienceId: string; name: string; segmentClientCount: number; uploadedClientCount: number; excludedCount: number; skippedCount: number; hashedEmailCount: number; hashedPhoneCount: number; auditEventId: string; };
-    error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORBIDDEN") | ("CONFLICT") | ("CLIENT_OWNER_FILTER_INVALID") | ("TIKTOK_AUDIENCE_SEGMENT_TOO_LARGE") | ("TIKTOK_AUDIENCE_NO_CONSENTED_CLIENTS") | ("PROVIDER_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "CONFLICT" | "CLIENT_OWNER_FILTER_INVALID" | "TIKTOK_AUDIENCE_SEGMENT_TOO_LARGE" | "TIKTOK_AUDIENCE_NO_CONSENTED_CLIENTS" | "PROVIDER_ERROR">;
   };
   "marketing.tiktokAds.sparkPostAuthorizations.create": {
     input: { authCode: string; originalPostAuthCode?: string | undefined; } & { confirm?: true | undefined; };
     output: { id: string; post: MarketingTiktokAdsSparkPostAuthorizationsCreateOutputPost; auditEventId: string; };
-    error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORBIDDEN") | ("CONFLICT") | ("TIKTOK_SPARK_AUTH_CODE_REJECTED") | ("TIKTOK_ADS_INVALID_RESPONSE") | ("TIKTOK_ADS_PERMISSION_REQUIRED") | ("TIKTOK_SPARK_POSTS_REQUEST_INVALID") | ("PROVIDER_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "CONFLICT" | "TIKTOK_SPARK_AUTH_CODE_REJECTED" | "TIKTOK_ADS_INVALID_RESPONSE" | "TIKTOK_ADS_PERMISSION_REQUIRED" | "TIKTOK_SPARK_POSTS_REQUEST_INVALID" | "PROVIDER_ERROR">;
   };
   "marketing.tiktokAds.sparkPosts.list": {
     input: { identityType?: ("TT_USER") | ("BC_AUTH_TT") | undefined; identityId?: string | undefined; identityAuthorizedBusinessCenterId?: string | undefined; itemType?: ("video") | ("carousel") | undefined; limit?: number | undefined; cursor?: string | undefined; };
     output: { items: Array<MarketingTiktokAdsSparkPostAuthorizationsCreateOutputPost>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORBIDDEN") | ("TIKTOK_ADS_CONNECTION_REQUIRED") | ("TIKTOK_ADS_REAUTHENTICATION_REQUIRED") | ("TIKTOK_ADS_PERMISSION_REQUIRED") | ("TIKTOK_SPARK_AUTH_CODE_REJECTED") | ("TIKTOK_SPARK_POSTS_REQUEST_INVALID") | ("PROVIDER_ERROR") | ("INVALID_CURSOR")>;
+    error: ApiOperationError<StandardApiErrorCode | "TIKTOK_ADS_CONNECTION_REQUIRED" | "TIKTOK_ADS_REAUTHENTICATION_REQUIRED" | "TIKTOK_ADS_PERMISSION_REQUIRED" | "TIKTOK_SPARK_AUTH_CODE_REJECTED" | "TIKTOK_SPARK_POSTS_REQUEST_INVALID" | "PROVIDER_ERROR" | "INVALID_CURSOR">;
   };
   "marketing.tiktokAds.targeting.interests.list": {
-    input: { kinds?: Array<("interest") | ("behavior")> | undefined; language?: ("en") | ("zh") | ("ja") | ("de") | ("es") | ("fr") | ("id") | ("it") | ("ko") | ("ru") | ("th") | ("tr") | ("vi") | ("ar") | ("pt") | ("ms") | undefined; placements?: Array<("placement_tiktok") | ("placement_pangle") | ("placement_global_app_bundle")> | undefined; specialIndustries?: Array<("housing") | ("employment") | ("credit")> | undefined; limit?: number | undefined; cursor?: string | undefined; };
+    input: { kinds?: Array<("interest") | ("behavior")> | undefined; language?: ("en") | ("zh") | ("ja") | ("de") | ("es") | ("fr") | ("id") | ("it") | ("ko") | ("ru") | ("th") | ("tr") | ("vi") | ("ar") | ("pt") | ("ms") | undefined; placements?: Array<("placement_tiktok") | ("placement_pangle") | ("placement_global_app_bundle")> | undefined; specialIndustries?: Array<("housing") | ("employment") | ("credit")> | undefined; limit?: number | undefined; cursor?: string | undefined; include?: Array<"description"> | undefined; };
     output: { items: Array<{ kind: ("interest") | ("behavior"); id: string; name: string; level: (number) | (null); parentId: (string) | (null); childIds: Array<string>; specialIndustries: Array<string>; placements: Array<string>; actionScene: (string) | (null); description: (string) | (null); }>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORBIDDEN") | ("TIKTOK_ADS_CONNECTION_REQUIRED") | ("TIKTOK_ADS_REAUTHENTICATION_REQUIRED") | ("PROVIDER_ERROR") | ("TIKTOK_ADS_PERMISSION_REQUIRED") | ("TIKTOK_TARGETING_REQUEST_INVALID") | ("INVALID_CURSOR")>;
+    error: ApiOperationError<StandardApiErrorCode | "TIKTOK_ADS_CONNECTION_REQUIRED" | "TIKTOK_ADS_REAUTHENTICATION_REQUIRED" | "PROVIDER_ERROR" | "TIKTOK_ADS_PERMISSION_REQUIRED" | "TIKTOK_TARGETING_REQUEST_INVALID" | "INVALID_CURSOR">;
   };
   "marketing.tiktokAds.targeting.languages.list": {
     input: { limit?: number | undefined; cursor?: string | undefined; };
     output: { items: Array<{ code: string; name: string; }>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORBIDDEN") | ("TIKTOK_ADS_CONNECTION_REQUIRED") | ("TIKTOK_ADS_REAUTHENTICATION_REQUIRED") | ("PROVIDER_ERROR") | ("TIKTOK_ADS_PERMISSION_REQUIRED") | ("TIKTOK_TARGETING_REQUEST_INVALID") | ("INVALID_CURSOR")>;
+    error: ApiOperationError<StandardApiErrorCode | "TIKTOK_ADS_CONNECTION_REQUIRED" | "TIKTOK_ADS_REAUTHENTICATION_REQUIRED" | "PROVIDER_ERROR" | "TIKTOK_ADS_PERMISSION_REQUIRED" | "TIKTOK_TARGETING_REQUEST_INVALID" | "INVALID_CURSOR">;
   };
   "marketing.tiktokAds.targeting.locations.list": {
-    input: { query: string; objective?: ("reach") | ("traffic") | ("video_views") | ("lead_generation") | ("web_conversions") | undefined; placements?: Array<("placement_tiktok") | ("placement_pangle") | ("placement_global_app_bundle")> | undefined; locationTypes?: Array<("country") | ("province") | ("city") | ("district") | ("dma")> | undefined; regionCodes?: Array<string> | undefined; limit?: number | undefined; cursor?: string | undefined; };
+    input: { query: string; objective?: ("reach") | ("traffic") | ("video_views") | ("lead_generation") | ("web_conversions") | undefined; placements?: Array<("placement_tiktok") | ("placement_pangle") | ("placement_global_app_bundle")> | undefined; locationTypes?: Array<("country") | ("province") | ("city") | ("district") | ("dma")> | undefined; regionCodes?: Array<string> | undefined; limit?: number | undefined; cursor?: string | undefined; include?: Array<"description"> | undefined; };
     output: { items: Array<{ locationId: string; name: string; type: (string) | (null); regionCode: (string) | (null); parentId: (string) | (null); description: (string) | (null); matchedKeyword: (string) | (null); targetable: boolean; unavailableReason: (string) | (null); }>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORBIDDEN") | ("TIKTOK_ADS_CONNECTION_REQUIRED") | ("TIKTOK_ADS_REAUTHENTICATION_REQUIRED") | ("PROVIDER_ERROR") | ("TIKTOK_ADS_PERMISSION_REQUIRED") | ("TIKTOK_TARGETING_REQUEST_INVALID") | ("INVALID_CURSOR")>;
+    error: ApiOperationError<StandardApiErrorCode | "TIKTOK_ADS_CONNECTION_REQUIRED" | "TIKTOK_ADS_REAUTHENTICATION_REQUIRED" | "PROVIDER_ERROR" | "TIKTOK_ADS_PERMISSION_REQUIRED" | "TIKTOK_TARGETING_REQUEST_INVALID" | "INVALID_CURSOR">;
   };
 };
 
@@ -785,9 +785,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingAdsClickTaggingApplicationsCreate",
     contractUri: "moreflow://operations/marketing.ads.clickTaggingApplications.create/contract",
     outputSchemaUri: "moreflow://operations/marketing.ads.clickTaggingApplications.create/output-schema",
-    get errors() {
-      return declaredErrors("marketing.ads.clickTaggingApplications.create", [22,25,16,0,1,2,3,4,6,7,8,9,10,11,841,842,843,844,845,846]);
-    }
   },
   "marketing.ads.clickTaggingProposal.get": {
     kind: "query",
@@ -798,9 +795,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingAdsClickTaggingProposalGet",
     contractUri: "moreflow://operations/marketing.ads.clickTaggingProposal.get/contract",
     outputSchemaUri: "moreflow://operations/marketing.ads.clickTaggingProposal.get/output-schema",
-    get errors() {
-      return declaredErrors("marketing.ads.clickTaggingProposal.get", [22,25,16,0,2,3,4,7,8,9,10,11,842,843,844,845,846]);
-    }
   },
   "marketing.ads.creative.get": {
     kind: "query",
@@ -811,9 +805,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingAdsCreativeGet",
     contractUri: "moreflow://operations/marketing.ads.creative.get/contract",
     outputSchemaUri: "moreflow://operations/marketing.ads.creative.get/output-schema",
-    get errors() {
-      return declaredErrors("marketing.ads.creative.get", [22,25,16,0,2,3,4,7,8,9,10,11,847]);
-    }
   },
   "marketing.ads.finalUrlApplications.create": {
     kind: "mutation",
@@ -824,9 +815,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingAdsFinalUrlApplicationsCreate",
     contractUri: "moreflow://operations/marketing.ads.finalUrlApplications.create/contract",
     outputSchemaUri: "moreflow://operations/marketing.ads.finalUrlApplications.create/output-schema",
-    get errors() {
-      return declaredErrors("marketing.ads.finalUrlApplications.create", [22,25,16,0,1,2,3,4,6,7,8,9,10,11,848]);
-    }
   },
   "marketing.ads.finalUrlProposal.get": {
     kind: "query",
@@ -837,9 +825,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingAdsFinalUrlProposalGet",
     contractUri: "moreflow://operations/marketing.ads.finalUrlProposal.get/contract",
     outputSchemaUri: "moreflow://operations/marketing.ads.finalUrlProposal.get/output-schema",
-    get errors() {
-      return declaredErrors("marketing.ads.finalUrlProposal.get", [22,25,16,0,2,3,4,7,8,9,10,11]);
-    }
   },
   "marketing.ads.recommendationApplications.create": {
     kind: "mutation",
@@ -850,9 +835,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingAdsRecommendationApplicationsCreate",
     contractUri: "moreflow://operations/marketing.ads.recommendationApplications.create/contract",
     outputSchemaUri: "moreflow://operations/marketing.ads.recommendationApplications.create/output-schema",
-    get errors() {
-      return declaredErrors("marketing.ads.recommendationApplications.create", [22,25,16,0,1,2,3,4,6,7,8,9,10,11,849]);
-    }
   },
   "marketing.ads.recommendationCoverage.get": {
     kind: "query",
@@ -863,9 +845,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingAdsRecommendationCoverageGet",
     contractUri: "moreflow://operations/marketing.ads.recommendationCoverage.get/contract",
     outputSchemaUri: "moreflow://operations/marketing.ads.recommendationCoverage.get/output-schema",
-    get errors() {
-      return declaredErrors("marketing.ads.recommendationCoverage.get", [22,25,16,0,2,3,4,7,8,9,10,11]);
-    }
   },
   "marketing.ads.recommendations.list": {
     kind: "query",
@@ -876,9 +855,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingAdsRecommendationsList",
     contractUri: "moreflow://operations/marketing.ads.recommendations.list/contract",
     outputSchemaUri: "moreflow://operations/marketing.ads.recommendations.list/output-schema",
-    get errors() {
-      return declaredErrors("marketing.ads.recommendations.list", [22,25,16,0,2,3,4,7,8,9,10,11,850]);
-    }
   },
   "marketing.attribution.adOutcomes.list": {
     kind: "query",
@@ -889,9 +865,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingAttributionAdOutcomesList",
     contractUri: "moreflow://operations/marketing.attribution.adOutcomes.list/contract",
     outputSchemaUri: "moreflow://operations/marketing.attribution.adOutcomes.list/output-schema",
-    get errors() {
-      return declaredErrors("marketing.attribution.adOutcomes.list", [22,25,16,0,2,3,4,7,8,9,10,11,851]);
-    }
   },
   "marketing.attribution.adsCrmReconciliation.get": {
     kind: "query",
@@ -902,9 +875,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingAttributionAdsCrmReconciliationGet",
     contractUri: "moreflow://operations/marketing.attribution.adsCrmReconciliation.get/contract",
     outputSchemaUri: "moreflow://operations/marketing.attribution.adsCrmReconciliation.get/output-schema",
-    get errors() {
-      return declaredErrors("marketing.attribution.adsCrmReconciliation.get", [22,25,16,0,2,3,4,7,8,9,10,11,852,853,854,855,856,857,858,859,860,861,862]);
-    }
   },
   "marketing.businessContext.get": {
     kind: "query",
@@ -915,9 +885,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingBusinessContextGet",
     contractUri: "moreflow://operations/marketing.businessContext.get/contract",
     outputSchemaUri: "moreflow://operations/marketing.businessContext.get/output-schema",
-    get errors() {
-      return declaredErrors("marketing.businessContext.get", [22,25,16,0,2,3,4,7,8,9,10,11]);
-    }
   },
   "marketing.businessContext.update": {
     kind: "mutation",
@@ -928,9 +895,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingBusinessContextUpdate",
     contractUri: "moreflow://operations/marketing.businessContext.update/contract",
     outputSchemaUri: "moreflow://operations/marketing.businessContext.update/output-schema",
-    get errors() {
-      return declaredErrors("marketing.businessContext.update", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,863,864]);
-    }
   },
   "marketing.businessContext.websiteDraft.create": {
     kind: "mutation",
@@ -941,9 +905,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingBusinessContextWebsiteDraftCreate",
     contractUri: "moreflow://operations/marketing.businessContext.websiteDraft.create/contract",
     outputSchemaUri: "moreflow://operations/marketing.businessContext.websiteDraft.create/output-schema",
-    get errors() {
-      return declaredErrors("marketing.businessContext.websiteDraft.create", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,865,866]);
-    }
   },
   "marketing.experiments.create": {
     kind: "mutation",
@@ -954,9 +915,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingExperimentsCreate",
     contractUri: "moreflow://operations/marketing.experiments.create/contract",
     outputSchemaUri: "moreflow://operations/marketing.experiments.create/output-schema",
-    get errors() {
-      return declaredErrors("marketing.experiments.create", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,867,868,869]);
-    }
   },
   "marketing.experiments.get": {
     kind: "query",
@@ -967,9 +925,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingExperimentsGet",
     contractUri: "moreflow://operations/marketing.experiments.get/contract",
     outputSchemaUri: "moreflow://operations/marketing.experiments.get/output-schema",
-    get errors() {
-      return declaredErrors("marketing.experiments.get", [22,25,16,0,2,3,4,7,8,9,10,11]);
-    }
   },
   "marketing.experiments.list": {
     kind: "query",
@@ -980,9 +935,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingExperimentsList",
     contractUri: "moreflow://operations/marketing.experiments.list/contract",
     outputSchemaUri: "moreflow://operations/marketing.experiments.list/output-schema",
-    get errors() {
-      return declaredErrors("marketing.experiments.list", [22,25,16,0,2,3,4,7,8,9,10,11,17]);
-    }
   },
   "marketing.experiments.update": {
     kind: "mutation",
@@ -993,9 +945,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingExperimentsUpdate",
     contractUri: "moreflow://operations/marketing.experiments.update/contract",
     outputSchemaUri: "moreflow://operations/marketing.experiments.update/output-schema",
-    get errors() {
-      return declaredErrors("marketing.experiments.update", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,870,871]);
-    }
   },
   "marketing.googleAds.accounts.list": {
     kind: "query",
@@ -1006,9 +955,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingGoogleAdsAccountsList",
     contractUri: "moreflow://operations/marketing.googleAds.accounts.list/contract",
     outputSchemaUri: "moreflow://operations/marketing.googleAds.accounts.list/output-schema",
-    get errors() {
-      return declaredErrors("marketing.googleAds.accounts.list", [22,25,16,0,2,3,4,7,8,9,10,11,872,873,874,17]);
-    }
   },
   "marketing.googleAds.adGroups.create": {
     kind: "mutation",
@@ -1019,9 +965,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingGoogleAdsAdGroupsCreate",
     contractUri: "moreflow://operations/marketing.googleAds.adGroups.create/contract",
     outputSchemaUri: "moreflow://operations/marketing.googleAds.adGroups.create/output-schema",
-    get errors() {
-      return declaredErrors("marketing.googleAds.adGroups.create", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,872,873,875,876,877]);
-    }
   },
   "marketing.googleAds.adGroups.list": {
     kind: "query",
@@ -1032,9 +975,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingGoogleAdsAdGroupsList",
     contractUri: "moreflow://operations/marketing.googleAds.adGroups.list/contract",
     outputSchemaUri: "moreflow://operations/marketing.googleAds.adGroups.list/output-schema",
-    get errors() {
-      return declaredErrors("marketing.googleAds.adGroups.list", [22,25,16,0,2,3,4,7,8,9,10,11,872,873,875,876,877,878]);
-    }
   },
   "marketing.googleAds.ads.get": {
     kind: "query",
@@ -1045,9 +985,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingGoogleAdsAdsGet",
     contractUri: "moreflow://operations/marketing.googleAds.ads.get/contract",
     outputSchemaUri: "moreflow://operations/marketing.googleAds.ads.get/output-schema",
-    get errors() {
-      return declaredErrors("marketing.googleAds.ads.get", [22,25,16,0,2,3,4,7,8,9,10,11,872,873,875,876,877]);
-    }
   },
   "marketing.googleAds.ads.list": {
     kind: "query",
@@ -1058,22 +995,16 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingGoogleAdsAdsList",
     contractUri: "moreflow://operations/marketing.googleAds.ads.list/contract",
     outputSchemaUri: "moreflow://operations/marketing.googleAds.ads.list/output-schema",
-    get errors() {
-      return declaredErrors("marketing.googleAds.ads.list", [22,25,16,0,2,3,4,7,8,9,10,11,879,872,873,875,876,877]);
-    }
   },
   "marketing.googleAds.bidAdjustments.update": {
     kind: "mutation",
     stability: "beta",
-    contractVersion: 2,
+    contractVersion: 3,
     idempotencyRequired: true,
     cursor: false,
     method: "marketingGoogleAdsBidAdjustmentsUpdate",
     contractUri: "moreflow://operations/marketing.googleAds.bidAdjustments.update/contract",
     outputSchemaUri: "moreflow://operations/marketing.googleAds.bidAdjustments.update/output-schema",
-    get errors() {
-      return declaredErrors("marketing.googleAds.bidAdjustments.update", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,872,873,875,876,877]);
-    }
   },
   "marketing.googleAds.campaignBiddingTarget.update": {
     kind: "mutation",
@@ -1084,9 +1015,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingGoogleAdsCampaignBiddingTargetUpdate",
     contractUri: "moreflow://operations/marketing.googleAds.campaignBiddingTarget.update/contract",
     outputSchemaUri: "moreflow://operations/marketing.googleAds.campaignBiddingTarget.update/output-schema",
-    get errors() {
-      return declaredErrors("marketing.googleAds.campaignBiddingTarget.update", [22,25,16,0,2,3,4,5,6,7,8,9,10,11,872,873,875,876,877,880,881]);
-    }
   },
   "marketing.googleAds.campaignBudget.update": {
     kind: "mutation",
@@ -1097,9 +1025,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingGoogleAdsCampaignBudgetUpdate",
     contractUri: "moreflow://operations/marketing.googleAds.campaignBudget.update/contract",
     outputSchemaUri: "moreflow://operations/marketing.googleAds.campaignBudget.update/output-schema",
-    get errors() {
-      return declaredErrors("marketing.googleAds.campaignBudget.update", [22,25,16,0,2,3,4,5,6,7,8,9,10,11,872,873,875,876,877,882]);
-    }
   },
   "marketing.googleAds.campaigns.create": {
     kind: "mutation",
@@ -1110,9 +1035,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingGoogleAdsCampaignsCreate",
     contractUri: "moreflow://operations/marketing.googleAds.campaigns.create/contract",
     outputSchemaUri: "moreflow://operations/marketing.googleAds.campaigns.create/output-schema",
-    get errors() {
-      return declaredErrors("marketing.googleAds.campaigns.create", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,872,873,875,876,877,883]);
-    }
   },
   "marketing.googleAds.campaigns.list": {
     kind: "query",
@@ -1123,9 +1045,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingGoogleAdsCampaignsList",
     contractUri: "moreflow://operations/marketing.googleAds.campaigns.list/contract",
     outputSchemaUri: "moreflow://operations/marketing.googleAds.campaigns.list/output-schema",
-    get errors() {
-      return declaredErrors("marketing.googleAds.campaigns.list", [22,25,16,0,2,3,4,7,8,9,10,11,872,873,875,876,877,879]);
-    }
   },
   "marketing.googleAds.connection.status.get": {
     kind: "query",
@@ -1136,9 +1055,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingGoogleAdsConnectionStatusGet",
     contractUri: "moreflow://operations/marketing.googleAds.connection.status.get/contract",
     outputSchemaUri: "moreflow://operations/marketing.googleAds.connection.status.get/output-schema",
-    get errors() {
-      return declaredErrors("marketing.googleAds.connection.status.get", [22,25,16,0,2,3,4,7,8,9,10,11]);
-    }
   },
   "marketing.googleAds.diagnosis.get": {
     kind: "query",
@@ -1149,9 +1065,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingGoogleAdsDiagnosisGet",
     contractUri: "moreflow://operations/marketing.googleAds.diagnosis.get/contract",
     outputSchemaUri: "moreflow://operations/marketing.googleAds.diagnosis.get/output-schema",
-    get errors() {
-      return declaredErrors("marketing.googleAds.diagnosis.get", [22,25,16,0,2,3,4,7,8,9,10,11,872,873,875,876,877]);
-    }
   },
   "marketing.googleAds.keywords.create": {
     kind: "mutation",
@@ -1162,9 +1075,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingGoogleAdsKeywordsCreate",
     contractUri: "moreflow://operations/marketing.googleAds.keywords.create/contract",
     outputSchemaUri: "moreflow://operations/marketing.googleAds.keywords.create/output-schema",
-    get errors() {
-      return declaredErrors("marketing.googleAds.keywords.create", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,872,873,875,876,877]);
-    }
   },
   "marketing.googleAds.keywords.list": {
     kind: "query",
@@ -1175,9 +1085,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingGoogleAdsKeywordsList",
     contractUri: "moreflow://operations/marketing.googleAds.keywords.list/contract",
     outputSchemaUri: "moreflow://operations/marketing.googleAds.keywords.list/output-schema",
-    get errors() {
-      return declaredErrors("marketing.googleAds.keywords.list", [22,25,16,0,2,3,4,7,8,9,10,11,872,873,875,876,877,878]);
-    }
   },
   "marketing.googleAds.negativeKeywords.create": {
     kind: "mutation",
@@ -1188,9 +1095,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingGoogleAdsNegativeKeywordsCreate",
     contractUri: "moreflow://operations/marketing.googleAds.negativeKeywords.create/contract",
     outputSchemaUri: "moreflow://operations/marketing.googleAds.negativeKeywords.create/output-schema",
-    get errors() {
-      return declaredErrors("marketing.googleAds.negativeKeywords.create", [22,25,16,0,2,3,4,5,6,7,8,9,10,11,872,873,875,876,877,884]);
-    }
   },
   "marketing.googleAds.negativeKeywords.delete": {
     kind: "mutation",
@@ -1201,9 +1105,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingGoogleAdsNegativeKeywordsDelete",
     contractUri: "moreflow://operations/marketing.googleAds.negativeKeywords.delete/contract",
     outputSchemaUri: "moreflow://operations/marketing.googleAds.negativeKeywords.delete/output-schema",
-    get errors() {
-      return declaredErrors("marketing.googleAds.negativeKeywords.delete", [22,25,16,0,2,3,4,5,6,7,8,9,10,11,872,873,875,876,877,885]);
-    }
   },
   "marketing.googleAds.performance.get": {
     kind: "query",
@@ -1214,9 +1115,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingGoogleAdsPerformanceGet",
     contractUri: "moreflow://operations/marketing.googleAds.performance.get/contract",
     outputSchemaUri: "moreflow://operations/marketing.googleAds.performance.get/output-schema",
-    get errors() {
-      return declaredErrors("marketing.googleAds.performance.get", [22,25,16,0,2,3,4,7,8,9,10,11,872,873,875,876,877]);
-    }
   },
   "marketing.googleAds.resourceStatus.update": {
     kind: "mutation",
@@ -1227,35 +1125,26 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingGoogleAdsResourceStatusUpdate",
     contractUri: "moreflow://operations/marketing.googleAds.resourceStatus.update/contract",
     outputSchemaUri: "moreflow://operations/marketing.googleAds.resourceStatus.update/output-schema",
-    get errors() {
-      return declaredErrors("marketing.googleAds.resourceStatus.update", [22,25,16,0,2,3,4,5,6,7,8,9,10,11,872,873,875,876,877,886]);
-    }
   },
   "marketing.googleAds.responsiveSearchAds.create": {
     kind: "mutation",
     stability: "beta",
-    contractVersion: 2,
+    contractVersion: 3,
     idempotencyRequired: true,
     cursor: false,
     method: "marketingGoogleAdsResponsiveSearchAdsCreate",
     contractUri: "moreflow://operations/marketing.googleAds.responsiveSearchAds.create/contract",
     outputSchemaUri: "moreflow://operations/marketing.googleAds.responsiveSearchAds.create/output-schema",
-    get errors() {
-      return declaredErrors("marketing.googleAds.responsiveSearchAds.create", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,872,873,875,876,877]);
-    }
   },
   "marketing.googleAds.responsiveSearchAds.update": {
     kind: "mutation",
     stability: "beta",
-    contractVersion: 2,
+    contractVersion: 3,
     idempotencyRequired: true,
     cursor: false,
     method: "marketingGoogleAdsResponsiveSearchAdsUpdate",
     contractUri: "moreflow://operations/marketing.googleAds.responsiveSearchAds.update/contract",
     outputSchemaUri: "moreflow://operations/marketing.googleAds.responsiveSearchAds.update/output-schema",
-    get errors() {
-      return declaredErrors("marketing.googleAds.responsiveSearchAds.update", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,872,873,875,876,877]);
-    }
   },
   "marketing.googleAds.searchTerms.list": {
     kind: "query",
@@ -1266,9 +1155,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingGoogleAdsSearchTermsList",
     contractUri: "moreflow://operations/marketing.googleAds.searchTerms.list/contract",
     outputSchemaUri: "moreflow://operations/marketing.googleAds.searchTerms.list/output-schema",
-    get errors() {
-      return declaredErrors("marketing.googleAds.searchTerms.list", [22,25,16,0,2,3,4,7,8,9,10,11,872,873,875,876,877,878]);
-    }
   },
   "marketing.metaAds.accounts.list": {
     kind: "query",
@@ -1279,9 +1165,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingMetaAdsAccountsList",
     contractUri: "moreflow://operations/marketing.metaAds.accounts.list/contract",
     outputSchemaUri: "moreflow://operations/marketing.metaAds.accounts.list/output-schema",
-    get errors() {
-      return declaredErrors("marketing.metaAds.accounts.list", [22,25,16,0,2,3,4,7,8,9,10,11,887,888,889,17]);
-    }
   },
   "marketing.metaAds.ads.create": {
     kind: "mutation",
@@ -1292,9 +1175,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingMetaAdsAdsCreate",
     contractUri: "moreflow://operations/marketing.metaAds.ads.create/contract",
     outputSchemaUri: "moreflow://operations/marketing.metaAds.ads.create/output-schema",
-    get errors() {
-      return declaredErrors("marketing.metaAds.ads.create", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,887,888,890]);
-    }
   },
   "marketing.metaAds.ads.get": {
     kind: "query",
@@ -1305,9 +1185,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingMetaAdsAdsGet",
     contractUri: "moreflow://operations/marketing.metaAds.ads.get/contract",
     outputSchemaUri: "moreflow://operations/marketing.metaAds.ads.get/output-schema",
-    get errors() {
-      return declaredErrors("marketing.metaAds.ads.get", [22,25,16,0,2,3,4,7,8,9,10,11,887,888,890,891]);
-    }
   },
   "marketing.metaAds.ads.list": {
     kind: "query",
@@ -1318,9 +1195,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingMetaAdsAdsList",
     contractUri: "moreflow://operations/marketing.metaAds.ads.list/contract",
     outputSchemaUri: "moreflow://operations/marketing.metaAds.ads.list/output-schema",
-    get errors() {
-      return declaredErrors("marketing.metaAds.ads.list", [22,25,16,0,2,3,4,7,8,9,10,11,879,887,888,890,891]);
-    }
   },
   "marketing.metaAds.ads.update": {
     kind: "mutation",
@@ -1331,9 +1205,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingMetaAdsAdsUpdate",
     contractUri: "moreflow://operations/marketing.metaAds.ads.update/contract",
     outputSchemaUri: "moreflow://operations/marketing.metaAds.ads.update/output-schema",
-    get errors() {
-      return declaredErrors("marketing.metaAds.ads.update", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,887,888,890,892,893,894,895]);
-    }
   },
   "marketing.metaAds.adSetBid.update": {
     kind: "mutation",
@@ -1344,9 +1215,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingMetaAdsAdSetBidUpdate",
     contractUri: "moreflow://operations/marketing.metaAds.adSetBid.update/contract",
     outputSchemaUri: "moreflow://operations/marketing.metaAds.adSetBid.update/output-schema",
-    get errors() {
-      return declaredErrors("marketing.metaAds.adSetBid.update", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,887,888,890]);
-    }
   },
   "marketing.metaAds.adSetBudget.update": {
     kind: "mutation",
@@ -1357,9 +1225,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingMetaAdsAdSetBudgetUpdate",
     contractUri: "moreflow://operations/marketing.metaAds.adSetBudget.update/contract",
     outputSchemaUri: "moreflow://operations/marketing.metaAds.adSetBudget.update/output-schema",
-    get errors() {
-      return declaredErrors("marketing.metaAds.adSetBudget.update", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,887,888,890]);
-    }
   },
   "marketing.metaAds.adSets.create": {
     kind: "mutation",
@@ -1370,9 +1235,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingMetaAdsAdSetsCreate",
     contractUri: "moreflow://operations/marketing.metaAds.adSets.create/contract",
     outputSchemaUri: "moreflow://operations/marketing.metaAds.adSets.create/output-schema",
-    get errors() {
-      return declaredErrors("marketing.metaAds.adSets.create", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,887,888,890,896,897,898]);
-    }
   },
   "marketing.metaAds.adSets.list": {
     kind: "query",
@@ -1383,9 +1245,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingMetaAdsAdSetsList",
     contractUri: "moreflow://operations/marketing.metaAds.adSets.list/contract",
     outputSchemaUri: "moreflow://operations/marketing.metaAds.adSets.list/output-schema",
-    get errors() {
-      return declaredErrors("marketing.metaAds.adSets.list", [22,25,16,0,2,3,4,7,8,9,10,11,887,888,890,879]);
-    }
   },
   "marketing.metaAds.adSets.update": {
     kind: "mutation",
@@ -1396,9 +1255,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingMetaAdsAdSetsUpdate",
     contractUri: "moreflow://operations/marketing.metaAds.adSets.update/contract",
     outputSchemaUri: "moreflow://operations/marketing.metaAds.adSets.update/output-schema",
-    get errors() {
-      return declaredErrors("marketing.metaAds.adSets.update", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,887,888,890,899]);
-    }
   },
   "marketing.metaAds.assets.create": {
     kind: "mutation",
@@ -1409,9 +1265,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingMetaAdsAssetsCreate",
     contractUri: "moreflow://operations/marketing.metaAds.assets.create/contract",
     outputSchemaUri: "moreflow://operations/marketing.metaAds.assets.create/output-schema",
-    get errors() {
-      return declaredErrors("marketing.metaAds.assets.create", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,887,888,890,900,901]);
-    }
   },
   "marketing.metaAds.campaigns.create": {
     kind: "mutation",
@@ -1422,9 +1275,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingMetaAdsCampaignsCreate",
     contractUri: "moreflow://operations/marketing.metaAds.campaigns.create/contract",
     outputSchemaUri: "moreflow://operations/marketing.metaAds.campaigns.create/output-schema",
-    get errors() {
-      return declaredErrors("marketing.metaAds.campaigns.create", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,887,888,890]);
-    }
   },
   "marketing.metaAds.campaigns.list": {
     kind: "query",
@@ -1435,9 +1285,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingMetaAdsCampaignsList",
     contractUri: "moreflow://operations/marketing.metaAds.campaigns.list/contract",
     outputSchemaUri: "moreflow://operations/marketing.metaAds.campaigns.list/output-schema",
-    get errors() {
-      return declaredErrors("marketing.metaAds.campaigns.list", [22,25,16,0,2,3,4,7,8,9,10,11,887,888,890,879]);
-    }
   },
   "marketing.metaAds.connection.status.get": {
     kind: "query",
@@ -1448,9 +1295,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingMetaAdsConnectionStatusGet",
     contractUri: "moreflow://operations/marketing.metaAds.connection.status.get/contract",
     outputSchemaUri: "moreflow://operations/marketing.metaAds.connection.status.get/output-schema",
-    get errors() {
-      return declaredErrors("marketing.metaAds.connection.status.get", [22,25,16,0,2,3,4,7,8,9,10,11]);
-    }
   },
   "marketing.metaAds.conversions.backfillRuns.create": {
     kind: "mutation",
@@ -1461,9 +1305,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingMetaAdsConversionsBackfillRunsCreate",
     contractUri: "moreflow://operations/marketing.metaAds.conversions.backfillRuns.create/contract",
     outputSchemaUri: "moreflow://operations/marketing.metaAds.conversions.backfillRuns.create/output-schema",
-    get errors() {
-      return declaredErrors("marketing.metaAds.conversions.backfillRuns.create", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,887,888,902]);
-    }
   },
   "marketing.metaAds.conversions.backfillStatus.get": {
     kind: "query",
@@ -1474,9 +1315,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingMetaAdsConversionsBackfillStatusGet",
     contractUri: "moreflow://operations/marketing.metaAds.conversions.backfillStatus.get/contract",
     outputSchemaUri: "moreflow://operations/marketing.metaAds.conversions.backfillStatus.get/output-schema",
-    get errors() {
-      return declaredErrors("marketing.metaAds.conversions.backfillStatus.get", [22,25,16,0,2,3,4,7,8,9,10,11]);
-    }
   },
   "marketing.metaAds.conversionSettings.get": {
     kind: "query",
@@ -1487,22 +1325,16 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingMetaAdsConversionSettingsGet",
     contractUri: "moreflow://operations/marketing.metaAds.conversionSettings.get/contract",
     outputSchemaUri: "moreflow://operations/marketing.metaAds.conversionSettings.get/output-schema",
-    get errors() {
-      return declaredErrors("marketing.metaAds.conversionSettings.get", [22,25,16,0,2,3,4,7,8,9,10,11]);
-    }
   },
   "marketing.metaAds.conversionSettings.update": {
     kind: "mutation",
     stability: "beta",
-    contractVersion: 2,
+    contractVersion: 3,
     idempotencyRequired: true,
     cursor: false,
     method: "marketingMetaAdsConversionSettingsUpdate",
     contractUri: "moreflow://operations/marketing.metaAds.conversionSettings.update/contract",
     outputSchemaUri: "moreflow://operations/marketing.metaAds.conversionSettings.update/output-schema",
-    get errors() {
-      return declaredErrors("marketing.metaAds.conversionSettings.update", [22,25,16,0,2,3,4,5,6,7,8,9,10,11,887,888,903]);
-    }
   },
   "marketing.metaAds.conversionTracking.status.get": {
     kind: "query",
@@ -1513,9 +1345,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingMetaAdsConversionTrackingStatusGet",
     contractUri: "moreflow://operations/marketing.metaAds.conversionTracking.status.get/contract",
     outputSchemaUri: "moreflow://operations/marketing.metaAds.conversionTracking.status.get/output-schema",
-    get errors() {
-      return declaredErrors("marketing.metaAds.conversionTracking.status.get", [22,25,16,0,2,3,4,7,8,9,10,11,887,888]);
-    }
   },
   "marketing.metaAds.creatives.create": {
     kind: "mutation",
@@ -1526,9 +1355,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingMetaAdsCreativesCreate",
     contractUri: "moreflow://operations/marketing.metaAds.creatives.create/contract",
     outputSchemaUri: "moreflow://operations/marketing.metaAds.creatives.create/output-schema",
-    get errors() {
-      return declaredErrors("marketing.metaAds.creatives.create", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,887,888,890,892,893]);
-    }
   },
   "marketing.metaAds.creativeSignals.list": {
     kind: "query",
@@ -1539,9 +1365,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingMetaAdsCreativeSignalsList",
     contractUri: "moreflow://operations/marketing.metaAds.creativeSignals.list/contract",
     outputSchemaUri: "moreflow://operations/marketing.metaAds.creativeSignals.list/output-schema",
-    get errors() {
-      return declaredErrors("marketing.metaAds.creativeSignals.list", [22,25,16,0,2,3,4,7,8,9,10,11,887,888,890,879]);
-    }
   },
   "marketing.metaAds.pages.list": {
     kind: "query",
@@ -1552,9 +1375,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingMetaAdsPagesList",
     contractUri: "moreflow://operations/marketing.metaAds.pages.list/contract",
     outputSchemaUri: "moreflow://operations/marketing.metaAds.pages.list/output-schema",
-    get errors() {
-      return declaredErrors("marketing.metaAds.pages.list", [22,25,16,0,2,3,4,7,8,9,10,11,17,887,888,890,904]);
-    }
   },
   "marketing.metaAds.performance.get": {
     kind: "query",
@@ -1565,9 +1385,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingMetaAdsPerformanceGet",
     contractUri: "moreflow://operations/marketing.metaAds.performance.get/contract",
     outputSchemaUri: "moreflow://operations/marketing.metaAds.performance.get/output-schema",
-    get errors() {
-      return declaredErrors("marketing.metaAds.performance.get", [22,25,16,0,2,3,4,7,8,9,10,11,887,888,890]);
-    }
   },
   "marketing.metaAds.pixels.list": {
     kind: "query",
@@ -1578,9 +1395,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingMetaAdsPixelsList",
     contractUri: "moreflow://operations/marketing.metaAds.pixels.list/contract",
     outputSchemaUri: "moreflow://operations/marketing.metaAds.pixels.list/output-schema",
-    get errors() {
-      return declaredErrors("marketing.metaAds.pixels.list", [22,25,16,0,2,3,4,7,8,9,10,11,887,888,905,17]);
-    }
   },
   "marketing.metaAds.resourceStatus.update": {
     kind: "mutation",
@@ -1591,22 +1405,16 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingMetaAdsResourceStatusUpdate",
     contractUri: "moreflow://operations/marketing.metaAds.resourceStatus.update/contract",
     outputSchemaUri: "moreflow://operations/marketing.metaAds.resourceStatus.update/output-schema",
-    get errors() {
-      return declaredErrors("marketing.metaAds.resourceStatus.update", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,887,888,890]);
-    }
   },
   "marketing.openaiAds.adGroups.create": {
     kind: "mutation",
     stability: "beta",
-    contractVersion: 2,
+    contractVersion: 3,
     idempotencyRequired: true,
     cursor: false,
     method: "marketingOpenaiAdsAdGroupsCreate",
     contractUri: "moreflow://operations/marketing.openaiAds.adGroups.create/contract",
     outputSchemaUri: "moreflow://operations/marketing.openaiAds.adGroups.create/output-schema",
-    get errors() {
-      return declaredErrors("marketing.openaiAds.adGroups.create", [22,16,0,1,2,3,4,5,6,7,8,9,10,11,906,907,908,909,910,911,912,913,914]);
-    }
   },
   "marketing.openaiAds.adGroups.get": {
     kind: "query",
@@ -1617,9 +1425,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingOpenaiAdsAdGroupsGet",
     contractUri: "moreflow://operations/marketing.openaiAds.adGroups.get/contract",
     outputSchemaUri: "moreflow://operations/marketing.openaiAds.adGroups.get/output-schema",
-    get errors() {
-      return declaredErrors("marketing.openaiAds.adGroups.get", [22,16,0,2,3,4,7,8,9,10,11,915,907,908,916,913,914]);
-    }
   },
   "marketing.openaiAds.adGroups.list": {
     kind: "query",
@@ -1630,22 +1435,16 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingOpenaiAdsAdGroupsList",
     contractUri: "moreflow://operations/marketing.openaiAds.adGroups.list/contract",
     outputSchemaUri: "moreflow://operations/marketing.openaiAds.adGroups.list/output-schema",
-    get errors() {
-      return declaredErrors("marketing.openaiAds.adGroups.list", [22,16,0,2,3,4,7,8,9,10,11,915,907,908,916,913,914,585]);
-    }
   },
   "marketing.openaiAds.adGroups.update": {
     kind: "mutation",
     stability: "beta",
-    contractVersion: 2,
+    contractVersion: 3,
     idempotencyRequired: true,
     cursor: false,
     method: "marketingOpenaiAdsAdGroupsUpdate",
     contractUri: "moreflow://operations/marketing.openaiAds.adGroups.update/contract",
     outputSchemaUri: "moreflow://operations/marketing.openaiAds.adGroups.update/output-schema",
-    get errors() {
-      return declaredErrors("marketing.openaiAds.adGroups.update", [22,16,0,1,2,3,4,5,6,7,8,9,10,11,906,907,908,909,910,911,912,913,914]);
-    }
   },
   "marketing.openaiAds.ads.create": {
     kind: "mutation",
@@ -1656,9 +1455,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingOpenaiAdsAdsCreate",
     contractUri: "moreflow://operations/marketing.openaiAds.ads.create/contract",
     outputSchemaUri: "moreflow://operations/marketing.openaiAds.ads.create/output-schema",
-    get errors() {
-      return declaredErrors("marketing.openaiAds.ads.create", [22,16,0,1,2,3,4,5,6,7,8,9,10,11,906,907,908,917,918,919,920,921,912,913,914]);
-    }
   },
   "marketing.openaiAds.ads.get": {
     kind: "query",
@@ -1669,9 +1465,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingOpenaiAdsAdsGet",
     contractUri: "moreflow://operations/marketing.openaiAds.ads.get/contract",
     outputSchemaUri: "moreflow://operations/marketing.openaiAds.ads.get/output-schema",
-    get errors() {
-      return declaredErrors("marketing.openaiAds.ads.get", [22,16,0,2,3,4,7,8,9,10,11,915,907,908,916,913,914]);
-    }
   },
   "marketing.openaiAds.ads.list": {
     kind: "query",
@@ -1682,9 +1475,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingOpenaiAdsAdsList",
     contractUri: "moreflow://operations/marketing.openaiAds.ads.list/contract",
     outputSchemaUri: "moreflow://operations/marketing.openaiAds.ads.list/output-schema",
-    get errors() {
-      return declaredErrors("marketing.openaiAds.ads.list", [22,16,0,2,3,4,7,8,9,10,11,915,907,908,916,913,914,922]);
-    }
   },
   "marketing.openaiAds.ads.preview.get": {
     kind: "query",
@@ -1695,9 +1485,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingOpenaiAdsAdsPreviewGet",
     contractUri: "moreflow://operations/marketing.openaiAds.ads.preview.get/contract",
     outputSchemaUri: "moreflow://operations/marketing.openaiAds.ads.preview.get/output-schema",
-    get errors() {
-      return declaredErrors("marketing.openaiAds.ads.preview.get", [22,16,0,2,3,4,7,8,9,10,11,915,907,908,916,913,914]);
-    }
   },
   "marketing.openaiAds.ads.update": {
     kind: "mutation",
@@ -1708,22 +1495,16 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingOpenaiAdsAdsUpdate",
     contractUri: "moreflow://operations/marketing.openaiAds.ads.update/contract",
     outputSchemaUri: "moreflow://operations/marketing.openaiAds.ads.update/output-schema",
-    get errors() {
-      return declaredErrors("marketing.openaiAds.ads.update", [22,16,0,1,2,3,4,5,6,7,8,9,10,11,906,907,908,917,918,919,920,921,912,913,914]);
-    }
   },
   "marketing.openaiAds.campaigns.create": {
     kind: "mutation",
     stability: "beta",
-    contractVersion: 2,
+    contractVersion: 3,
     idempotencyRequired: true,
     cursor: false,
     method: "marketingOpenaiAdsCampaignsCreate",
     contractUri: "moreflow://operations/marketing.openaiAds.campaigns.create/contract",
     outputSchemaUri: "moreflow://operations/marketing.openaiAds.campaigns.create/output-schema",
-    get errors() {
-      return declaredErrors("marketing.openaiAds.campaigns.create", [22,16,0,1,2,3,4,5,6,7,8,9,10,11,906,907,908,909,923,924,925,912,913,914]);
-    }
   },
   "marketing.openaiAds.campaigns.get": {
     kind: "query",
@@ -1734,9 +1515,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingOpenaiAdsCampaignsGet",
     contractUri: "moreflow://operations/marketing.openaiAds.campaigns.get/contract",
     outputSchemaUri: "moreflow://operations/marketing.openaiAds.campaigns.get/output-schema",
-    get errors() {
-      return declaredErrors("marketing.openaiAds.campaigns.get", [22,16,0,2,3,4,7,8,9,10,11,915,907,908,916,913,914]);
-    }
   },
   "marketing.openaiAds.campaigns.list": {
     kind: "query",
@@ -1747,22 +1525,16 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingOpenaiAdsCampaignsList",
     contractUri: "moreflow://operations/marketing.openaiAds.campaigns.list/contract",
     outputSchemaUri: "moreflow://operations/marketing.openaiAds.campaigns.list/output-schema",
-    get errors() {
-      return declaredErrors("marketing.openaiAds.campaigns.list", [22,16,0,2,3,4,7,8,9,10,11,915,907,908,916,913,914,17]);
-    }
   },
   "marketing.openaiAds.campaigns.update": {
     kind: "mutation",
     stability: "beta",
-    contractVersion: 2,
+    contractVersion: 3,
     idempotencyRequired: true,
     cursor: false,
     method: "marketingOpenaiAdsCampaignsUpdate",
     contractUri: "moreflow://operations/marketing.openaiAds.campaigns.update/contract",
     outputSchemaUri: "moreflow://operations/marketing.openaiAds.campaigns.update/output-schema",
-    get errors() {
-      return declaredErrors("marketing.openaiAds.campaigns.update", [22,16,0,1,2,3,4,5,6,7,8,9,10,11,906,907,908,909,923,924,925,912,913,914]);
-    }
   },
   "marketing.openaiAds.connection.get": {
     kind: "query",
@@ -1773,9 +1545,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingOpenaiAdsConnectionGet",
     contractUri: "moreflow://operations/marketing.openaiAds.connection.get/contract",
     outputSchemaUri: "moreflow://operations/marketing.openaiAds.connection.get/output-schema",
-    get errors() {
-      return declaredErrors("marketing.openaiAds.connection.get", [22,16,0,2,3,4,7,8,9,10,11,915]);
-    }
   },
   "marketing.openaiAds.conversions.retries.create": {
     kind: "mutation",
@@ -1786,9 +1555,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingOpenaiAdsConversionsRetriesCreate",
     contractUri: "moreflow://operations/marketing.openaiAds.conversions.retries.create/contract",
     outputSchemaUri: "moreflow://operations/marketing.openaiAds.conversions.retries.create/output-schema",
-    get errors() {
-      return declaredErrors("marketing.openaiAds.conversions.retries.create", [22,16,0,1,2,3,4,5,6,7,8,9,10,11,906,926,927]);
-    }
   },
   "marketing.openaiAds.conversions.testEvents.create": {
     kind: "mutation",
@@ -1799,9 +1565,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingOpenaiAdsConversionsTestEventsCreate",
     contractUri: "moreflow://operations/marketing.openaiAds.conversions.testEvents.create/contract",
     outputSchemaUri: "moreflow://operations/marketing.openaiAds.conversions.testEvents.create/output-schema",
-    get errors() {
-      return declaredErrors("marketing.openaiAds.conversions.testEvents.create", [22,16,0,1,2,3,4,5,6,7,8,9,10,11,906,926,928]);
-    }
   },
   "marketing.openaiAds.images.create": {
     kind: "mutation",
@@ -1812,9 +1575,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingOpenaiAdsImagesCreate",
     contractUri: "moreflow://operations/marketing.openaiAds.images.create/contract",
     outputSchemaUri: "moreflow://operations/marketing.openaiAds.images.create/output-schema",
-    get errors() {
-      return declaredErrors("marketing.openaiAds.images.create", [22,16,0,1,2,3,4,5,6,7,8,9,10,11,906,907,908,917,918,919,920,921,912,913,914]);
-    }
   },
   "marketing.openaiAds.insights.list": {
     kind: "query",
@@ -1825,9 +1585,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingOpenaiAdsInsightsList",
     contractUri: "moreflow://operations/marketing.openaiAds.insights.list/contract",
     outputSchemaUri: "moreflow://operations/marketing.openaiAds.insights.list/output-schema",
-    get errors() {
-      return declaredErrors("marketing.openaiAds.insights.list", [22,0,2,3,4,7,8,9,10,11,915,929,907,908,930,931,879]);
-    }
   },
   "marketing.openaiAds.performance.get": {
     kind: "query",
@@ -1838,9 +1595,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingOpenaiAdsPerformanceGet",
     contractUri: "moreflow://operations/marketing.openaiAds.performance.get/contract",
     outputSchemaUri: "moreflow://operations/marketing.openaiAds.performance.get/output-schema",
-    get errors() {
-      return declaredErrors("marketing.openaiAds.performance.get", [22,0,2,3,4,7,8,9,10,11,915,929,907,908,930,931]);
-    }
   },
   "marketing.openaiAds.resourceStatus.update": {
     kind: "mutation",
@@ -1851,9 +1605,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingOpenaiAdsResourceStatusUpdate",
     contractUri: "moreflow://operations/marketing.openaiAds.resourceStatus.update/contract",
     outputSchemaUri: "moreflow://operations/marketing.openaiAds.resourceStatus.update/output-schema",
-    get errors() {
-      return declaredErrors("marketing.openaiAds.resourceStatus.update", [22,16,0,1,2,3,4,5,6,7,8,9,10,11,906,907,908,916,932,913,914]);
-    }
   },
   "marketing.performance.history.get": {
     kind: "query",
@@ -1864,9 +1615,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingPerformanceHistoryGet",
     contractUri: "moreflow://operations/marketing.performance.history.get/contract",
     outputSchemaUri: "moreflow://operations/marketing.performance.history.get/output-schema",
-    get errors() {
-      return declaredErrors("marketing.performance.history.get", [22,25,16,0,2,3,4,7,8,9,10,11]);
-    }
   },
   "marketing.targets.create": {
     kind: "mutation",
@@ -1877,9 +1625,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingTargetsCreate",
     contractUri: "moreflow://operations/marketing.targets.create/contract",
     outputSchemaUri: "moreflow://operations/marketing.targets.create/output-schema",
-    get errors() {
-      return declaredErrors("marketing.targets.create", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,933]);
-    }
   },
   "marketing.targets.delete": {
     kind: "mutation",
@@ -1890,9 +1635,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingTargetsDelete",
     contractUri: "moreflow://operations/marketing.targets.delete/contract",
     outputSchemaUri: "moreflow://operations/marketing.targets.delete/output-schema",
-    get errors() {
-      return declaredErrors("marketing.targets.delete", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,934]);
-    }
   },
   "marketing.targets.get": {
     kind: "query",
@@ -1903,9 +1645,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingTargetsGet",
     contractUri: "moreflow://operations/marketing.targets.get/contract",
     outputSchemaUri: "moreflow://operations/marketing.targets.get/output-schema",
-    get errors() {
-      return declaredErrors("marketing.targets.get", [22,25,16,0,2,3,4,7,8,9,10,11]);
-    }
   },
   "marketing.targets.list": {
     kind: "query",
@@ -1916,9 +1655,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingTargetsList",
     contractUri: "moreflow://operations/marketing.targets.list/contract",
     outputSchemaUri: "moreflow://operations/marketing.targets.list/output-schema",
-    get errors() {
-      return declaredErrors("marketing.targets.list", [22,25,16,0,2,3,4,7,8,9,10,11,17]);
-    }
   },
   "marketing.targets.update": {
     kind: "mutation",
@@ -1929,9 +1665,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingTargetsUpdate",
     contractUri: "moreflow://operations/marketing.targets.update/contract",
     outputSchemaUri: "moreflow://operations/marketing.targets.update/output-schema",
-    get errors() {
-      return declaredErrors("marketing.targets.update", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,935]);
-    }
   },
   "marketing.tiktokAds.accounts.list": {
     kind: "query",
@@ -1942,9 +1675,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingTiktokAdsAccountsList",
     contractUri: "moreflow://operations/marketing.tiktokAds.accounts.list/contract",
     outputSchemaUri: "moreflow://operations/marketing.tiktokAds.accounts.list/output-schema",
-    get errors() {
-      return declaredErrors("marketing.tiktokAds.accounts.list", [22,16,0,2,3,4,7,8,9,10,11,936,937,938,939,940,17]);
-    }
   },
   "marketing.tiktokAds.adGroupBid.update": {
     kind: "mutation",
@@ -1955,9 +1685,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingTiktokAdsAdGroupBidUpdate",
     contractUri: "moreflow://operations/marketing.tiktokAds.adGroupBid.update/contract",
     outputSchemaUri: "moreflow://operations/marketing.tiktokAds.adGroupBid.update/output-schema",
-    get errors() {
-      return declaredErrors("marketing.tiktokAds.adGroupBid.update", [22,16,1,2,3,4,5,6,7,8,9,10,11,906,941,942,943,944,945,946,947,948,939]);
-    }
   },
   "marketing.tiktokAds.adGroupBudget.update": {
     kind: "mutation",
@@ -1968,9 +1695,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingTiktokAdsAdGroupBudgetUpdate",
     contractUri: "moreflow://operations/marketing.tiktokAds.adGroupBudget.update/contract",
     outputSchemaUri: "moreflow://operations/marketing.tiktokAds.adGroupBudget.update/output-schema",
-    get errors() {
-      return declaredErrors("marketing.tiktokAds.adGroupBudget.update", [22,16,1,2,3,4,5,6,7,8,9,10,11,906,941,942,949,939]);
-    }
   },
   "marketing.tiktokAds.adGroups.create": {
     kind: "mutation",
@@ -1981,9 +1705,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingTiktokAdsAdGroupsCreate",
     contractUri: "moreflow://operations/marketing.tiktokAds.adGroups.create/contract",
     outputSchemaUri: "moreflow://operations/marketing.tiktokAds.adGroups.create/output-schema",
-    get errors() {
-      return declaredErrors("marketing.tiktokAds.adGroups.create", [22,16,1,2,3,4,5,6,7,8,9,10,11,906,941,950,951,952,953,954,955,956,957,958,959,960,961,944,962,963,964,965,966,939]);
-    }
   },
   "marketing.tiktokAds.adGroups.get": {
     kind: "query",
@@ -1994,9 +1715,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingTiktokAdsAdGroupsGet",
     contractUri: "moreflow://operations/marketing.tiktokAds.adGroups.get/contract",
     outputSchemaUri: "moreflow://operations/marketing.tiktokAds.adGroups.get/output-schema",
-    get errors() {
-      return declaredErrors("marketing.tiktokAds.adGroups.get", [22,16,2,3,4,7,8,9,10,11,936,937,938,939,967,968]);
-    }
   },
   "marketing.tiktokAds.adGroups.list": {
     kind: "query",
@@ -2007,9 +1725,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingTiktokAdsAdGroupsList",
     contractUri: "moreflow://operations/marketing.tiktokAds.adGroups.list/contract",
     outputSchemaUri: "moreflow://operations/marketing.tiktokAds.adGroups.list/output-schema",
-    get errors() {
-      return declaredErrors("marketing.tiktokAds.adGroups.list", [22,16,0,2,3,4,7,8,9,10,11,936,937,938,939,879]);
-    }
   },
   "marketing.tiktokAds.adGroups.update": {
     kind: "mutation",
@@ -2020,9 +1735,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingTiktokAdsAdGroupsUpdate",
     contractUri: "moreflow://operations/marketing.tiktokAds.adGroups.update/contract",
     outputSchemaUri: "moreflow://operations/marketing.tiktokAds.adGroups.update/output-schema",
-    get errors() {
-      return declaredErrors("marketing.tiktokAds.adGroups.update", [22,16,1,2,3,4,5,6,7,8,9,10,11,906,941,942,951,969,970,957,971,964,965,966,939]);
-    }
   },
   "marketing.tiktokAds.ads.create": {
     kind: "mutation",
@@ -2033,9 +1745,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingTiktokAdsAdsCreate",
     contractUri: "moreflow://operations/marketing.tiktokAds.ads.create/contract",
     outputSchemaUri: "moreflow://operations/marketing.tiktokAds.ads.create/output-schema",
-    get errors() {
-      return declaredErrors("marketing.tiktokAds.ads.create", [22,16,1,2,3,4,5,6,7,8,9,10,11,906,941,972,973,951,974,975,976,977,939]);
-    }
   },
   "marketing.tiktokAds.ads.get": {
     kind: "query",
@@ -2046,9 +1755,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingTiktokAdsAdsGet",
     contractUri: "moreflow://operations/marketing.tiktokAds.ads.get/contract",
     outputSchemaUri: "moreflow://operations/marketing.tiktokAds.ads.get/output-schema",
-    get errors() {
-      return declaredErrors("marketing.tiktokAds.ads.get", [22,16,2,3,4,7,8,9,10,11,936,937,938,939,967,968]);
-    }
   },
   "marketing.tiktokAds.ads.list": {
     kind: "query",
@@ -2059,9 +1765,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingTiktokAdsAdsList",
     contractUri: "moreflow://operations/marketing.tiktokAds.ads.list/contract",
     outputSchemaUri: "moreflow://operations/marketing.tiktokAds.ads.list/output-schema",
-    get errors() {
-      return declaredErrors("marketing.tiktokAds.ads.list", [22,16,0,2,3,4,7,8,9,10,11,936,937,938,939,879]);
-    }
   },
   "marketing.tiktokAds.ads.update": {
     kind: "mutation",
@@ -2072,9 +1775,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingTiktokAdsAdsUpdate",
     contractUri: "moreflow://operations/marketing.tiktokAds.ads.update/contract",
     outputSchemaUri: "moreflow://operations/marketing.tiktokAds.ads.update/output-schema",
-    get errors() {
-      return declaredErrors("marketing.tiktokAds.ads.update", [22,16,1,2,3,4,5,6,7,8,9,10,11,906,941,978,951,979,980,981,982,976,977,983,939]);
-    }
   },
   "marketing.tiktokAds.assets.create": {
     kind: "mutation",
@@ -2085,9 +1785,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingTiktokAdsAssetsCreate",
     contractUri: "moreflow://operations/marketing.tiktokAds.assets.create/contract",
     outputSchemaUri: "moreflow://operations/marketing.tiktokAds.assets.create/output-schema",
-    get errors() {
-      return declaredErrors("marketing.tiktokAds.assets.create", [22,16,0,1,2,3,4,5,6,7,8,9,10,11,906,937,938,984,900,985,986]);
-    }
   },
   "marketing.tiktokAds.audiences.list": {
     kind: "query",
@@ -2098,9 +1795,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingTiktokAdsAudiencesList",
     contractUri: "moreflow://operations/marketing.tiktokAds.audiences.list/contract",
     outputSchemaUri: "moreflow://operations/marketing.tiktokAds.audiences.list/output-schema",
-    get errors() {
-      return declaredErrors("marketing.tiktokAds.audiences.list", [22,16,0,2,3,4,7,8,9,10,11,17,936,937,938,987,988,939]);
-    }
   },
   "marketing.tiktokAds.campaignBudget.update": {
     kind: "mutation",
@@ -2111,22 +1805,16 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingTiktokAdsCampaignBudgetUpdate",
     contractUri: "moreflow://operations/marketing.tiktokAds.campaignBudget.update/contract",
     outputSchemaUri: "moreflow://operations/marketing.tiktokAds.campaignBudget.update/output-schema",
-    get errors() {
-      return declaredErrors("marketing.tiktokAds.campaignBudget.update", [22,16,1,2,3,4,5,6,7,8,9,10,11,906,941,989,990,991,992,939]);
-    }
   },
   "marketing.tiktokAds.campaigns.create": {
     kind: "mutation",
     stability: "beta",
-    contractVersion: 2,
+    contractVersion: 3,
     idempotencyRequired: true,
     cursor: false,
     method: "marketingTiktokAdsCampaignsCreate",
     contractUri: "moreflow://operations/marketing.tiktokAds.campaigns.create/contract",
     outputSchemaUri: "moreflow://operations/marketing.tiktokAds.campaigns.create/output-schema",
-    get errors() {
-      return declaredErrors("marketing.tiktokAds.campaigns.create", [22,16,0,1,2,3,4,5,6,7,8,9,10,11,906,941,939]);
-    }
   },
   "marketing.tiktokAds.campaigns.get": {
     kind: "query",
@@ -2137,9 +1825,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingTiktokAdsCampaignsGet",
     contractUri: "moreflow://operations/marketing.tiktokAds.campaigns.get/contract",
     outputSchemaUri: "moreflow://operations/marketing.tiktokAds.campaigns.get/output-schema",
-    get errors() {
-      return declaredErrors("marketing.tiktokAds.campaigns.get", [22,16,2,3,4,7,8,9,10,11,936,937,938,939,967,968]);
-    }
   },
   "marketing.tiktokAds.campaigns.list": {
     kind: "query",
@@ -2150,9 +1835,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingTiktokAdsCampaignsList",
     contractUri: "moreflow://operations/marketing.tiktokAds.campaigns.list/contract",
     outputSchemaUri: "moreflow://operations/marketing.tiktokAds.campaigns.list/output-schema",
-    get errors() {
-      return declaredErrors("marketing.tiktokAds.campaigns.list", [22,16,0,2,3,4,7,8,9,10,11,936,937,938,939,879]);
-    }
   },
   "marketing.tiktokAds.campaigns.update": {
     kind: "mutation",
@@ -2163,9 +1845,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingTiktokAdsCampaignsUpdate",
     contractUri: "moreflow://operations/marketing.tiktokAds.campaigns.update/contract",
     outputSchemaUri: "moreflow://operations/marketing.tiktokAds.campaigns.update/output-schema",
-    get errors() {
-      return declaredErrors("marketing.tiktokAds.campaigns.update", [22,16,1,2,3,4,5,6,7,8,9,10,11,906,941,989,990,939]);
-    }
   },
   "marketing.tiktokAds.connection.status.get": {
     kind: "query",
@@ -2176,9 +1855,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingTiktokAdsConnectionStatusGet",
     contractUri: "moreflow://operations/marketing.tiktokAds.connection.status.get/contract",
     outputSchemaUri: "moreflow://operations/marketing.tiktokAds.connection.status.get/output-schema",
-    get errors() {
-      return declaredErrors("marketing.tiktokAds.connection.status.get", [22,16,0,2,3,4,7,8,9,10,11,936]);
-    }
   },
   "marketing.tiktokAds.conversions.backfillRuns.create": {
     kind: "mutation",
@@ -2189,9 +1865,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingTiktokAdsConversionsBackfillRunsCreate",
     contractUri: "moreflow://operations/marketing.tiktokAds.conversions.backfillRuns.create/contract",
     outputSchemaUri: "moreflow://operations/marketing.tiktokAds.conversions.backfillRuns.create/output-schema",
-    get errors() {
-      return declaredErrors("marketing.tiktokAds.conversions.backfillRuns.create", [22,16,0,1,2,3,4,5,6,7,8,9,10,11,936,993,994]);
-    }
   },
   "marketing.tiktokAds.conversions.backfillStatus.get": {
     kind: "query",
@@ -2202,9 +1875,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingTiktokAdsConversionsBackfillStatusGet",
     contractUri: "moreflow://operations/marketing.tiktokAds.conversions.backfillStatus.get/contract",
     outputSchemaUri: "moreflow://operations/marketing.tiktokAds.conversions.backfillStatus.get/output-schema",
-    get errors() {
-      return declaredErrors("marketing.tiktokAds.conversions.backfillStatus.get", [22,16,0,2,3,4,7,8,9,10,11,936]);
-    }
   },
   "marketing.tiktokAds.conversions.testEvents.create": {
     kind: "mutation",
@@ -2215,9 +1885,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingTiktokAdsConversionsTestEventsCreate",
     contractUri: "moreflow://operations/marketing.tiktokAds.conversions.testEvents.create/contract",
     outputSchemaUri: "moreflow://operations/marketing.tiktokAds.conversions.testEvents.create/output-schema",
-    get errors() {
-      return declaredErrors("marketing.tiktokAds.conversions.testEvents.create", [22,16,0,1,2,3,4,5,6,7,8,9,10,11,936,993,995,996,939]);
-    }
   },
   "marketing.tiktokAds.creativeSignals.list": {
     kind: "query",
@@ -2228,9 +1895,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingTiktokAdsCreativeSignalsList",
     contractUri: "moreflow://operations/marketing.tiktokAds.creativeSignals.list/contract",
     outputSchemaUri: "moreflow://operations/marketing.tiktokAds.creativeSignals.list/output-schema",
-    get errors() {
-      return declaredErrors("marketing.tiktokAds.creativeSignals.list", [22,16,0,2,3,4,7,8,9,10,11,936,937,938,939,879]);
-    }
   },
   "marketing.tiktokAds.identities.list": {
     kind: "query",
@@ -2241,9 +1905,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingTiktokAdsIdentitiesList",
     contractUri: "moreflow://operations/marketing.tiktokAds.identities.list/contract",
     outputSchemaUri: "moreflow://operations/marketing.tiktokAds.identities.list/output-schema",
-    get errors() {
-      return declaredErrors("marketing.tiktokAds.identities.list", [22,16,0,2,3,4,7,8,9,10,11,936,937,938,939,17]);
-    }
   },
   "marketing.tiktokAds.leadForms.list": {
     kind: "query",
@@ -2254,9 +1915,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingTiktokAdsLeadFormsList",
     contractUri: "moreflow://operations/marketing.tiktokAds.leadForms.list/contract",
     outputSchemaUri: "moreflow://operations/marketing.tiktokAds.leadForms.list/output-schema",
-    get errors() {
-      return declaredErrors("marketing.tiktokAds.leadForms.list", [22,16,0,2,3,4,7,8,9,10,11,17,936,937,938,997,939]);
-    }
   },
   "marketing.tiktokAds.leadImports.create": {
     kind: "mutation",
@@ -2267,9 +1925,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingTiktokAdsLeadImportsCreate",
     contractUri: "moreflow://operations/marketing.tiktokAds.leadImports.create/contract",
     outputSchemaUri: "moreflow://operations/marketing.tiktokAds.leadImports.create/output-schema",
-    get errors() {
-      return declaredErrors("marketing.tiktokAds.leadImports.create", [22,16,0,1,2,3,4,5,6,7,8,9,10,11,906,941,998]);
-    }
   },
   "marketing.tiktokAds.lookalikes.create": {
     kind: "mutation",
@@ -2280,9 +1935,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingTiktokAdsLookalikesCreate",
     contractUri: "moreflow://operations/marketing.tiktokAds.lookalikes.create/contract",
     outputSchemaUri: "moreflow://operations/marketing.tiktokAds.lookalikes.create/output-schema",
-    get errors() {
-      return declaredErrors("marketing.tiktokAds.lookalikes.create", [22,16,0,1,2,3,4,5,6,7,8,9,10,11,906,941,999,1000,1001,939]);
-    }
   },
   "marketing.tiktokAds.music.list": {
     kind: "query",
@@ -2293,9 +1945,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingTiktokAdsMusicList",
     contractUri: "moreflow://operations/marketing.tiktokAds.music.list/contract",
     outputSchemaUri: "moreflow://operations/marketing.tiktokAds.music.list/output-schema",
-    get errors() {
-      return declaredErrors("marketing.tiktokAds.music.list", [22,16,0,2,3,4,7,8,9,10,11,936,937,938,1002,1003,1004,1005,939,656]);
-    }
   },
   "marketing.tiktokAds.performance.get": {
     kind: "query",
@@ -2306,9 +1955,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingTiktokAdsPerformanceGet",
     contractUri: "moreflow://operations/marketing.tiktokAds.performance.get/contract",
     outputSchemaUri: "moreflow://operations/marketing.tiktokAds.performance.get/output-schema",
-    get errors() {
-      return declaredErrors("marketing.tiktokAds.performance.get", [22,16,0,2,3,4,7,8,9,10,11,936,937,938,939]);
-    }
   },
   "marketing.tiktokAds.pixels.list": {
     kind: "query",
@@ -2319,9 +1965,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingTiktokAdsPixelsList",
     contractUri: "moreflow://operations/marketing.tiktokAds.pixels.list/contract",
     outputSchemaUri: "moreflow://operations/marketing.tiktokAds.pixels.list/output-schema",
-    get errors() {
-      return declaredErrors("marketing.tiktokAds.pixels.list", [22,16,0,2,3,4,7,8,9,10,11,936,937,938,939,17]);
-    }
   },
   "marketing.tiktokAds.resource.delete": {
     kind: "mutation",
@@ -2332,9 +1975,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingTiktokAdsResourceDelete",
     contractUri: "moreflow://operations/marketing.tiktokAds.resource.delete/contract",
     outputSchemaUri: "moreflow://operations/marketing.tiktokAds.resource.delete/output-schema",
-    get errors() {
-      return declaredErrors("marketing.tiktokAds.resource.delete", [22,16,1,2,3,4,5,6,7,8,9,10,11,906,941,1006,951,939]);
-    }
   },
   "marketing.tiktokAds.resourceStatus.update": {
     kind: "mutation",
@@ -2345,22 +1985,16 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingTiktokAdsResourceStatusUpdate",
     contractUri: "moreflow://operations/marketing.tiktokAds.resourceStatus.update/contract",
     outputSchemaUri: "moreflow://operations/marketing.tiktokAds.resourceStatus.update/output-schema",
-    get errors() {
-      return declaredErrors("marketing.tiktokAds.resourceStatus.update", [22,16,1,2,3,4,5,6,7,8,9,10,11,906,941,1006,939]);
-    }
   },
   "marketing.tiktokAds.segmentAudiences.create": {
     kind: "mutation",
     stability: "beta",
-    contractVersion: 2,
+    contractVersion: 3,
     idempotencyRequired: true,
     cursor: false,
     method: "marketingTiktokAdsSegmentAudiencesCreate",
     contractUri: "moreflow://operations/marketing.tiktokAds.segmentAudiences.create/contract",
     outputSchemaUri: "moreflow://operations/marketing.tiktokAds.segmentAudiences.create/output-schema",
-    get errors() {
-      return declaredErrors("marketing.tiktokAds.segmentAudiences.create", [22,16,0,1,2,3,4,5,6,7,8,9,10,11,906,941,1007,1008,1009,939]);
-    }
   },
   "marketing.tiktokAds.sparkPostAuthorizations.create": {
     kind: "mutation",
@@ -2371,9 +2005,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingTiktokAdsSparkPostAuthorizationsCreate",
     contractUri: "moreflow://operations/marketing.tiktokAds.sparkPostAuthorizations.create/contract",
     outputSchemaUri: "moreflow://operations/marketing.tiktokAds.sparkPostAuthorizations.create/output-schema",
-    get errors() {
-      return declaredErrors("marketing.tiktokAds.sparkPostAuthorizations.create", [22,16,0,1,2,3,4,5,6,7,8,9,10,11,1010,941,1011,1012,1013,1014,939]);
-    }
   },
   "marketing.tiktokAds.sparkPosts.list": {
     kind: "query",
@@ -2384,9 +2015,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingTiktokAdsSparkPostsList",
     contractUri: "moreflow://operations/marketing.tiktokAds.sparkPosts.list/contract",
     outputSchemaUri: "moreflow://operations/marketing.tiktokAds.sparkPosts.list/output-schema",
-    get errors() {
-      return declaredErrors("marketing.tiktokAds.sparkPosts.list", [22,16,0,2,3,4,7,8,9,10,11,936,937,938,1013,1011,1015,939,17]);
-    }
   },
   "marketing.tiktokAds.targeting.interests.list": {
     kind: "query",
@@ -2397,9 +2025,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingTiktokAdsTargetingInterestsList",
     contractUri: "moreflow://operations/marketing.tiktokAds.targeting.interests.list/contract",
     outputSchemaUri: "moreflow://operations/marketing.tiktokAds.targeting.interests.list/output-schema",
-    get errors() {
-      return declaredErrors("marketing.tiktokAds.targeting.interests.list", [22,16,0,2,3,4,7,8,9,10,11,936,937,938,939,1016,1017,17]);
-    }
   },
   "marketing.tiktokAds.targeting.languages.list": {
     kind: "query",
@@ -2410,9 +2035,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingTiktokAdsTargetingLanguagesList",
     contractUri: "moreflow://operations/marketing.tiktokAds.targeting.languages.list/contract",
     outputSchemaUri: "moreflow://operations/marketing.tiktokAds.targeting.languages.list/output-schema",
-    get errors() {
-      return declaredErrors("marketing.tiktokAds.targeting.languages.list", [22,16,0,2,3,4,7,8,9,10,11,936,937,938,939,1016,1017,17]);
-    }
   },
   "marketing.tiktokAds.targeting.locations.list": {
     kind: "query",
@@ -2423,9 +2045,6 @@ export const marketingOperationMetadata: Readonly<Record<MarketingOperationId, P
     method: "marketingTiktokAdsTargetingLocationsList",
     contractUri: "moreflow://operations/marketing.tiktokAds.targeting.locations.list/contract",
     outputSchemaUri: "moreflow://operations/marketing.tiktokAds.targeting.locations.list/output-schema",
-    get errors() {
-      return declaredErrors("marketing.tiktokAds.targeting.locations.list", [22,16,0,2,3,4,7,8,9,10,11,936,937,938,939,1016,1017,656]);
-    }
   },
 };
 
@@ -2450,9 +2069,6 @@ export interface MarketingModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `GOOGLE_ADS_CONNECTION_REQUIRED`: No Google Ads integration is connected for this account.
    *   Recovery: `operations.discovery.get`.
    * - `GOOGLE_ADS_REAUTHENTICATION_REQUIRED`: The Google Ads OAuth token is expired or revoked and
@@ -2599,9 +2215,6 @@ export interface MarketingModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    *
    * @example Apply one approved change
    * ```ts
@@ -2686,9 +2299,6 @@ export interface MarketingModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    *
    * @example Apply the budget recommendation for one ad set
    * ```ts
@@ -2754,7 +2364,8 @@ export interface MarketingModuleClient {
    * reports that applying is allowed. TikTok Ads entries change the daily ad-group budget, the
    * campaign budget under campaign budget optimization (lifetime budgets get no budget change), the
    * cost or bid cap, or pause the ad group; a TikTok finding without an automatic action (creative
-   * fatigue) lists `nextOperations` for the detail read and the creative or targeting edit.
+   * fatigue) optionally lists `nextOperations` for the detail read and the creative or targeting
+   * edit. Use include for nextOperations.
    *
    * Operation `marketing.ads.recommendations.list` (query, beta, contract v3).
    * Cursor-paginated: `iterate("marketing.ads.recommendations.list", input)` walks every page.
@@ -2944,9 +2555,6 @@ export interface MarketingModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `BUSINESS_CONTEXT_NOT_FOUND`: The business context row no longer exists for this account.
    *   Recovery: `marketing.businessContext.get`.
    * - `BUSINESS_CONTEXT_CONFLICT`: The business context changed concurrently; re-read it before
@@ -2998,11 +2606,11 @@ export interface MarketingModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `AI_UNAVAILABLE`: Business context generation is not configured on this deployment; retry later.
    *   Recovery: `operations.discovery.get`.
+   * - `AI_QUOTA_EXCEEDED`: The account has no AI credits left to read the website. Nothing is saved;
+   *   retry after a top-up, or enter the context with marketing.businessContext.update. Recovery:
+   *   `billing.entitlements.get`.
    * - `BUSINESS_CONTEXT_CONFLICT`: The business context changed while the website was read; re-read
    *   it, then retry the import. Recovery: `marketing.businessContext.get`.
    *
@@ -3040,9 +2648,6 @@ export interface MarketingModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `MARKETING_EXPERIMENT_STEP_REQUIRED`: An applied experiment references an operation without a
    *   completed execution step. Recovery: `operations.discovery.get`.
    * - `MARKETING_EXPERIMENT_UNSUPPORTED_MUTATION`: The applied operation is not a supported reversible
@@ -3125,7 +2730,8 @@ export interface MarketingModuleClient {
    * Lists the marketing experiments of the authenticated account, optionally filtered by status,
    * most recently changed first. Pass the returned nextCursor back as cursor to read the next page;
    * it is null on the last page. Each experiment shows the hypothesis, the expected direction and
-   * magnitude, when it is due, and its decision and observed delta once evaluated.
+   * magnitude, and its decision and observed delta once evaluated. Use include for targetId, applied
+   * or decisionReason. Read one with marketing.experiments.get.
    *
    * Operation `marketing.experiments.list` (query, beta, contract v1).
    * Cursor-paginated: `iterate("marketing.experiments.list", input)` walks every page.
@@ -3175,9 +2781,6 @@ export interface MarketingModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `MARKETING_EXPERIMENT_NOT_CLOSABLE`: The experiment is already closed or cannot transition to
    *   closed. Recovery: `operations.discovery.get`.
    * - `CONFLICT`: The experiment revision changed before the update could be applied. Recovery:
@@ -3268,9 +2871,6 @@ export interface MarketingModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `GOOGLE_ADS_CONNECTION_REQUIRED`: The tenant has not connected a Google Ads integration.
    *   Recovery: `operations.discovery.get`.
    * - `GOOGLE_ADS_REAUTHENTICATION_REQUIRED`: The stored Google Ads OAuth credential is missing,
@@ -3312,7 +2912,9 @@ export interface MarketingModuleClient {
    * List marketing Google ads ad groups.
    *
    * Returns the ad groups of one campaign with status and performance metrics for the date range.
-   * campaignId is the Google Ads campaign id as returned by marketing.googleAds.campaigns.list.
+   * campaignId is the Google Ads campaign id as returned by marketing.googleAds.campaigns.list. Rows
+   * are ordered by spend, highest first; a non-null nextCursor means more rows exist, so pass it as
+   * cursor before you state totals or counts.
    *
    * Operation `marketing.googleAds.adGroups.list` (query, beta, contract v2).
    * Cursor-paginated: `iterate("marketing.googleAds.adGroups.list", input)` walks every page.
@@ -3410,12 +3012,13 @@ export interface MarketingModuleClient {
   /**
    * List marketing Google ads ads.
    *
-   * Lists responsive search ads in the authenticated tenant’s connected Google customer, including
-   * current headlines, descriptions, pins, URLs, paths, campaign/ad-group identities, status, and
-   * metrics for the requested dates. Includes ads with no activity. Optional campaignId/adGroupId
-   * filters and an opaque cursor return at most 200 ads per page. Read marketing.googleAds.ads.get
-   * before proposing existing-copy edits with responsiveSearchAds.update, which replaces every
-   * headline and description.
+   * Lists responsive search ads in the authenticated tenant’s connected Google customer, with opt-in
+   * headlines and descriptions (including pins), URLs, paths, campaign/ad-group identities, status,
+   * and metrics for the requested dates. Includes ads with no activity. Optional
+   * campaignId/adGroupId filters and an opaque cursor return at most 200 ads per page. Read
+   * marketing.googleAds.ads.get before proposing existing-copy edits with
+   * responsiveSearchAds.update, which replaces every headline and description. Use include for
+   * headlines or descriptions.
    *
    * Operation `marketing.googleAds.ads.list` (query, beta, contract v2).
    * Cursor-paginated: `iterate("marketing.googleAds.ads.list", input)` walks every page.
@@ -3440,6 +3043,10 @@ export interface MarketingModuleClient {
    *   startDate: "2026-09-01",
    *   endDate: "2026-09-30",
    *   adGroupId: "150932874411",
+   *   include: [
+   *     "headlines",
+   *     "descriptions"
+   *   ],
    *   limit: 25
    * });
    * ```
@@ -3470,7 +3077,7 @@ export interface MarketingModuleClient {
    * hour. Returns the criterion resource name and the previous modifier when one existed. Changes
    * bids and therefore spend; the compensation pauses the criterion.
    *
-   * Operation `marketing.googleAds.bidAdjustments.update` (mutation, beta, contract v2).
+   * Operation `marketing.googleAds.bidAdjustments.update` (mutation, beta, contract v3).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
    * set, and its retries reuse that key.
    * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -3480,9 +3087,6 @@ export interface MarketingModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `GOOGLE_ADS_CONNECTION_REQUIRED`: The tenant has not connected a Google Ads integration.
    *   Recovery: `operations.discovery.get`.
    * - `GOOGLE_ADS_REAUTHENTICATION_REQUIRED`: The stored Google Ads OAuth credential is missing,
@@ -3543,8 +3147,6 @@ export interface MarketingModuleClient {
    * `CONFIRMATION_REQUIRED`.
    *
    * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `GOOGLE_ADS_CONNECTION_REQUIRED`: The tenant has not connected a Google Ads integration.
    *   Recovery: `operations.discovery.get`.
    * - `GOOGLE_ADS_REAUTHENTICATION_REQUIRED`: The stored Google Ads OAuth credential is missing,
@@ -3561,7 +3163,7 @@ export interface MarketingModuleClient {
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
    *   The cumulative bidding target shift exceeds the approval boundary or the standing approval no
-   *   longer covers the change. Recovery: `operations.discovery.get`.
+   *   longer covers the change.
    *
    * @example Set a 25 EUR target CPA
    * ```ts
@@ -3594,7 +3196,7 @@ export interface MarketingModuleClient {
    * Updates the shared budget of a Google Ads campaign to dailyBudgetCents (integer cents of the
    * account currency; 1 EUR = 100). Returns the previous and new budget plus the change in cents and
    * an audit event id. This is a financial commitment that takes effect immediately. Increases are
-   * measured cumulatively per campaign over a rolling 24 hours against the budget before the first
+   * measured cumulatively per budget over a rolling 24 hours against the budget before the first
    * change in that window; an increase of more than 500 units of the account currency (50,000 cents)
    * over that baseline fails with CONFIRMATION_REQUIRED (details.approvalRequirement) until the user
    * approves the exact change, so splitting it into smaller calls does not avoid approval. Decreases
@@ -3607,8 +3209,6 @@ export interface MarketingModuleClient {
    * `CONFIRMATION_REQUIRED`.
    *
    * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `GOOGLE_ADS_CONNECTION_REQUIRED`: The tenant has not connected a Google Ads integration.
    *   Recovery: `operations.discovery.get`.
    * - `GOOGLE_ADS_REAUTHENTICATION_REQUIRED`: The stored Google Ads OAuth credential is missing,
@@ -3623,7 +3223,7 @@ export interface MarketingModuleClient {
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
    *   The cumulative daily budget increase exceeds the approval boundary or the standing approval no
-   *   longer covers the change. Recovery: `operations.discovery.get`.
+   *   longer covers the change.
    *
    * @example Raise a campaign budget to 45 EUR per day
    * ```ts
@@ -3669,9 +3269,6 @@ export interface MarketingModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `GOOGLE_ADS_CONNECTION_REQUIRED`: The tenant has not connected a Google Ads integration.
    *   Recovery: `operations.discovery.get`.
    * - `GOOGLE_ADS_REAUTHENTICATION_REQUIRED`: The stored Google Ads OAuth credential is missing,
@@ -3714,9 +3311,11 @@ export interface MarketingModuleClient {
   /**
    * List marketing Google ads campaigns.
    *
-   * Returns every campaign in the connected Google Ads account with status, daily budget, bidding
+   * Returns the campaigns in the connected Google Ads account with status, daily budget, bidding
    * strategy, and performance metrics for the date range (spend, clicks, conversions, CPA, ROAS).
-   * Use the campaign ids from the result for the ad group, keyword, and search term operations.
+   * Use the campaign ids from the result for the ad group, keyword, and search term operations. Rows
+   * are ordered by spend, highest first; a non-null nextCursor means more rows exist, so pass it as
+   * cursor before you state totals or counts.
    *
    * Operation `marketing.googleAds.campaigns.list` (query, beta, contract v2).
    * Cursor-paginated: `iterate("marketing.googleAds.campaigns.list", input)` walks every page.
@@ -3851,9 +3450,6 @@ export interface MarketingModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `GOOGLE_ADS_CONNECTION_REQUIRED`: The tenant has not connected a Google Ads integration.
    *   Recovery: `operations.discovery.get`.
    * - `GOOGLE_ADS_REAUTHENTICATION_REQUIRED`: The stored Google Ads OAuth credential is missing,
@@ -3895,7 +3491,9 @@ export interface MarketingModuleClient {
    *
    * Returns the keywords of one campaign with match type, status, quality score components, and
    * performance metrics for the date range, so weak or expensive keywords can be identified.
-   * campaignId comes from marketing.googleAds.campaigns.list.
+   * campaignId comes from marketing.googleAds.campaigns.list. Rows are ordered by spend, highest
+   * first; a non-null nextCursor means more rows exist, so pass it as cursor before you state totals
+   * or counts.
    *
    * Operation `marketing.googleAds.keywords.list` (query, beta, contract v2).
    * Cursor-paginated: `iterate("marketing.googleAds.keywords.list", input)` walks every page.
@@ -3954,8 +3552,6 @@ export interface MarketingModuleClient {
    * `CONFIRMATION_REQUIRED`.
    *
    * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `GOOGLE_ADS_CONNECTION_REQUIRED`: The tenant has not connected a Google Ads integration.
    *   Recovery: `operations.discovery.get`.
    * - `GOOGLE_ADS_REAUTHENTICATION_REQUIRED`: The stored Google Ads OAuth credential is missing,
@@ -3969,8 +3565,7 @@ export interface MarketingModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   The standing approval no longer covers this negative keyword change. Recovery:
-   *   `operations.discovery.get`.
+   *   The standing approval no longer covers this negative keyword change.
    *
    * @example Exclude job seekers
    * ```ts
@@ -4012,8 +3607,6 @@ export interface MarketingModuleClient {
    * `CONFIRMATION_REQUIRED`.
    *
    * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `GOOGLE_ADS_CONNECTION_REQUIRED`: The tenant has not connected a Google Ads integration.
    *   Recovery: `operations.discovery.get`.
    * - `GOOGLE_ADS_REAUTHENTICATION_REQUIRED`: The stored Google Ads OAuth credential is missing,
@@ -4027,8 +3620,7 @@ export interface MarketingModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   The standing approval no longer covers this negative keyword removal. Recovery:
-   *   `operations.discovery.get`.
+   *   The standing approval no longer covers this negative keyword removal.
    *
    * @example Lift an exclusion
    * ```ts
@@ -4117,8 +3709,6 @@ export interface MarketingModuleClient {
    * `CONFIRMATION_REQUIRED`.
    *
    * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `GOOGLE_ADS_CONNECTION_REQUIRED`: The tenant has not connected a Google Ads integration.
    *   Recovery: `operations.discovery.get`.
    * - `GOOGLE_ADS_REAUTHENTICATION_REQUIRED`: The stored Google Ads OAuth credential is missing,
@@ -4132,7 +3722,7 @@ export interface MarketingModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   The standing approval no longer covers this status change. Recovery: `operations.discovery.get`.
+   *   The standing approval no longer covers this status change.
    *
    * @example Pause a campaign
    * ```ts
@@ -4174,7 +3764,7 @@ export interface MarketingModuleClient {
    * (pinnedField) to headline_1, headline_2, headline_3, description_1 or description_2. Returns the
    * new ad id and resource name; Google reviews the ad before it can serve.
    *
-   * Operation `marketing.googleAds.responsiveSearchAds.create` (mutation, beta, contract v2).
+   * Operation `marketing.googleAds.responsiveSearchAds.create` (mutation, beta, contract v3).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
    * set, and its retries reuse that key.
    * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -4184,9 +3774,6 @@ export interface MarketingModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `GOOGLE_ADS_CONNECTION_REQUIRED`: The tenant has not connected a Google Ads integration.
    *   Recovery: `operations.discovery.get`.
    * - `GOOGLE_ADS_REAUTHENTICATION_REQUIRED`: The stored Google Ads OAuth credential is missing,
@@ -4277,7 +3864,7 @@ export interface MarketingModuleClient {
    * unchanged. Returns the previous and new assets so the edit can be reverted with the same
    * operation. The ad goes back into Google review after the change; always confirm before applying.
    *
-   * Operation `marketing.googleAds.responsiveSearchAds.update` (mutation, beta, contract v2).
+   * Operation `marketing.googleAds.responsiveSearchAds.update` (mutation, beta, contract v3).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
    * set, and its retries reuse that key.
    * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -4287,9 +3874,6 @@ export interface MarketingModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `GOOGLE_ADS_CONNECTION_REQUIRED`: The tenant has not connected a Google Ads integration.
    *   Recovery: `operations.discovery.get`.
    * - `GOOGLE_ADS_REAUTHENTICATION_REQUIRED`: The stored Google Ads OAuth credential is missing,
@@ -4369,7 +3953,9 @@ export interface MarketingModuleClient {
    *
    * Returns the actual search queries that triggered ads in one campaign over the date range, with
    * spend, clicks, and conversions, and flags terms that consumed budget without converting as
-   * negative-keyword candidates. campaignId comes from marketing.googleAds.campaigns.list.
+   * negative-keyword candidates. campaignId comes from marketing.googleAds.campaigns.list. Rows are
+   * ordered by spend, highest first; a non-null nextCursor means more rows exist, so pass it as
+   * cursor before you state totals or counts.
    *
    * Operation `marketing.googleAds.searchTerms.list` (query, beta, contract v2).
    * Cursor-paginated: `iterate("marketing.googleAds.searchTerms.list", input)` walks every page.
@@ -4472,9 +4058,6 @@ export interface MarketingModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `META_ADS_CONNECTION_REQUIRED`: The tenant has not connected Meta Ads or selected an ad account.
    *   Recovery: `marketing.metaAds.connection.status.get`.
    * - `META_ADS_REAUTHENTICATION_REQUIRED`: The stored Meta Ads credential is missing, expired, or
@@ -4556,10 +4139,10 @@ export interface MarketingModuleClient {
    * List marketing Meta ads ads.
    *
    * Reads up to 100 ads from the tenant-selected Meta ad account with ad, ad-set and campaign
-   * identity, delivery state, current primary text, headline, destination, Page and image/video
-   * references plus date-bounded metrics. Unsupported carousel, dynamic and inaccessible
-   * existing-post creatives explicitly report content availability. Follow the opaque cursor for
-   * more ads, or use marketing.metaAds.ads.get before proposing copy changes.
+   * identity, delivery state, headline, destination, Page and image/video references. Request
+   * creative.primaryText, creative.description and metrics via include. Unsupported carousel,
+   * dynamic and inaccessible existing-post creatives explicitly report content availability. Follow
+   * the opaque cursor for more ads, or use marketing.metaAds.ads.get before proposing copy changes.
    *
    * Operation `marketing.metaAds.ads.list` (query, beta, contract v2).
    * Cursor-paginated: `iterate("marketing.metaAds.ads.list", input)` walks every page.
@@ -4620,9 +4203,6 @@ export interface MarketingModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `META_ADS_CONNECTION_REQUIRED`: The tenant has not connected Meta Ads or selected an ad account.
    *   Recovery: `marketing.metaAds.connection.status.get`.
    * - `META_ADS_REAUTHENTICATION_REQUIRED`: The stored Meta Ads credential is missing, expired, or
@@ -4678,9 +4258,6 @@ export interface MarketingModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `META_ADS_CONNECTION_REQUIRED`: The tenant has not connected Meta Ads or selected an ad account.
    *   Recovery: `marketing.metaAds.connection.status.get`.
    * - `META_ADS_REAUTHENTICATION_REQUIRED`: The stored Meta Ads credential is missing, expired, or
@@ -4729,9 +4306,6 @@ export interface MarketingModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `META_ADS_CONNECTION_REQUIRED`: The tenant has not connected Meta Ads or selected an ad account.
    *   Recovery: `marketing.metaAds.connection.status.get`.
    * - `META_ADS_REAUTHENTICATION_REQUIRED`: The stored Meta Ads credential is missing, expired, or
@@ -4785,9 +4359,6 @@ export interface MarketingModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `META_ADS_CONNECTION_REQUIRED`: The tenant has not connected Meta Ads or selected an ad account.
    *   Recovery: `marketing.metaAds.connection.status.get`.
    * - `META_ADS_REAUTHENTICATION_REQUIRED`: The stored Meta Ads credential is missing, expired, or
@@ -4918,9 +4489,6 @@ export interface MarketingModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `META_ADS_CONNECTION_REQUIRED`: The tenant has not connected Meta Ads or selected an ad account.
    *   Recovery: `marketing.metaAds.connection.status.get`.
    * - `META_ADS_REAUTHENTICATION_REQUIRED`: The stored Meta Ads credential is missing, expired, or
@@ -4980,9 +4548,6 @@ export interface MarketingModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `META_ADS_CONNECTION_REQUIRED`: The tenant has not connected Meta Ads or selected an ad account.
    *   Recovery: `marketing.metaAds.connection.status.get`.
    * - `META_ADS_REAUTHENTICATION_REQUIRED`: The stored Meta Ads credential is missing, expired, or
@@ -5036,9 +4601,6 @@ export interface MarketingModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `META_ADS_CONNECTION_REQUIRED`: The tenant has not connected Meta Ads or selected an ad account.
    *   Recovery: `marketing.metaAds.connection.status.get`.
    * - `META_ADS_REAUTHENTICATION_REQUIRED`: The stored Meta Ads credential is missing, expired, or
@@ -5160,9 +4722,6 @@ export interface MarketingModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `META_ADS_CONNECTION_REQUIRED`: The tenant has not connected Meta Ads or selected an ad account.
    *   Recovery: `marketing.metaAds.connection.status.get`.
    * - `META_ADS_REAUTHENTICATION_REQUIRED`: The stored Meta Ads credential is missing, expired, or
@@ -5247,13 +4806,11 @@ export interface MarketingModuleClient {
    * marketing.metaAds.pixels.list; calling again with the previous values restores them. This
    * changes configuration only and sends no events.
    *
-   * Operation `marketing.metaAds.conversionSettings.update` (mutation, beta, contract v2).
+   * Operation `marketing.metaAds.conversionSettings.update` (mutation, beta, contract v3).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
    * set, and its retries reuse that key.
    *
    * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `META_ADS_CONNECTION_REQUIRED`: The tenant has not connected Meta Ads or selected an ad account.
    *   Recovery: `marketing.metaAds.connection.status.get`.
    * - `META_ADS_REAUTHENTICATION_REQUIRED`: The stored Meta Ads credential is missing, expired, or
@@ -5334,9 +4891,6 @@ export interface MarketingModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `META_ADS_CONNECTION_REQUIRED`: The tenant has not connected Meta Ads or selected an ad account.
    *   Recovery: `marketing.metaAds.connection.status.get`.
    * - `META_ADS_REAUTHENTICATION_REQUIRED`: The stored Meta Ads credential is missing, expired, or
@@ -5569,9 +5123,6 @@ export interface MarketingModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `META_ADS_CONNECTION_REQUIRED`: The tenant has not connected Meta Ads or selected an ad account.
    *   Recovery: `marketing.metaAds.connection.status.get`.
    * - `META_ADS_REAUTHENTICATION_REQUIRED`: The stored Meta Ads credential is missing, expired, or
@@ -5614,7 +5165,7 @@ export interface MarketingModuleClient {
    * campaigns. Nothing is delivered until the campaign, ad group and an ad are active. Requires an
    * owner or administrator.
    *
-   * Operation `marketing.openaiAds.adGroups.create` (mutation, beta, contract v2).
+   * Operation `marketing.openaiAds.adGroups.create` (mutation, beta, contract v3).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
    * set, and its retries reuse that key.
    * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -5624,9 +5175,6 @@ export interface MarketingModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `OPENAI_ADS_CONNECTION_REQUIRED`: ChatGPT Ads is not connected. Recovery:
    *   `operations.discovery.get`.
    * - `OPENAI_ADS_API_KEY_INVALID`: OpenAI rejected the stored Ads API key. Recovery:
@@ -5720,7 +5268,7 @@ export interface MarketingModuleClient {
    *
    * Returns the ad groups of one ChatGPT Ads campaign with status, context hints and maximum bid in
    * micros of the account currency. Pass nextCursor as cursor for the next page; null on the last
-   * page.
+   * page. Use include for description. Read one with marketing.openaiAds.adGroups.get.
    *
    * Operation `marketing.openaiAds.adGroups.list` (query, beta, contract v2).
    * Cursor-paginated: `iterate("marketing.openaiAds.adGroups.list", input)` walks every page.
@@ -5762,7 +5310,7 @@ export interface MarketingModuleClient {
    * event. Returns the previous values to revert with the same operation. Requires an owner or
    * administrator.
    *
-   * Operation `marketing.openaiAds.adGroups.update` (mutation, beta, contract v2).
+   * Operation `marketing.openaiAds.adGroups.update` (mutation, beta, contract v3).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
    * set, and its retries reuse that key.
    * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -5772,9 +5320,6 @@ export interface MarketingModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `OPENAI_ADS_CONNECTION_REQUIRED`: ChatGPT Ads is not connected. Recovery:
    *   `operations.discovery.get`.
    * - `OPENAI_ADS_API_KEY_INVALID`: OpenAI rejected the stored Ads API key. Recovery:
@@ -5830,9 +5375,6 @@ export interface MarketingModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `OPENAI_ADS_CONNECTION_REQUIRED`: ChatGPT Ads is not connected. Recovery:
    *   `operations.discovery.get`.
    * - `OPENAI_ADS_API_KEY_INVALID`: OpenAI rejected the stored Ads API key. Recovery:
@@ -5928,7 +5470,9 @@ export interface MarketingModuleClient {
    * List marketing openai ads ads.
    *
    * Returns the ads of one ChatGPT Ads ad group with status, review status and creative (title,
-   * text, landing page, images). Pass nextCursor as cursor for the next page; null on the last page.
+   * landing page, images). Include creative.body for ad text and servingIssues for delivery
+   * problems. Pass nextCursor as cursor for the next page; null on the last page. Read one with
+   * marketing.openaiAds.ads.get.
    *
    * Operation `marketing.openaiAds.ads.list` (query, beta, contract v2).
    * Cursor-paginated: `iterate("marketing.openaiAds.ads.list", input)` walks every page.
@@ -6015,9 +5559,6 @@ export interface MarketingModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `OPENAI_ADS_CONNECTION_REQUIRED`: ChatGPT Ads is not connected. Recovery:
    *   `operations.discovery.get`.
    * - `OPENAI_ADS_API_KEY_INVALID`: OpenAI rejected the stored Ads API key. Recovery:
@@ -6073,7 +5614,7 @@ export interface MarketingModuleClient {
    * (lead_created, appointment_scheduled or order_created) that moreflow set up on connect and needs
    * conversion bidding enabled by OpenAI, otherwise use clicks. Requires an owner or administrator.
    *
-   * Operation `marketing.openaiAds.campaigns.create` (mutation, beta, contract v2).
+   * Operation `marketing.openaiAds.campaigns.create` (mutation, beta, contract v3).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
    * set, and its retries reuse that key.
    * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -6083,9 +5624,6 @@ export interface MarketingModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `OPENAI_ADS_CONNECTION_REQUIRED`: ChatGPT Ads is not connected. Recovery:
    *   `operations.discovery.get`.
    * - `OPENAI_ADS_API_KEY_INVALID`: OpenAI rejected the stored Ads API key. Recovery:
@@ -6186,6 +5724,7 @@ export interface MarketingModuleClient {
    * Returns the campaigns of the connected ChatGPT Ads (OpenAI Ads) account, newest first, with
    * status, bidding type, budget in micros of the account currency, targeted countries and
    * conversion event settings. Pass nextCursor as cursor for the next page; null on the last page.
+   * Use include for description. Read one with marketing.openaiAds.campaigns.get.
    *
    * Operation `marketing.openaiAds.campaigns.list` (query, beta, contract v2).
    * Cursor-paginated: `iterate("marketing.openaiAds.campaigns.list", input)` walks every page.
@@ -6227,7 +5766,7 @@ export interface MarketingModuleClient {
    * Bidding type and conversion event cannot change; create a new campaign instead. Returns the
    * previous values to revert with the same operation. Requires an owner or administrator.
    *
-   * Operation `marketing.openaiAds.campaigns.update` (mutation, beta, contract v2).
+   * Operation `marketing.openaiAds.campaigns.update` (mutation, beta, contract v3).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
    * set, and its retries reuse that key.
    * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -6237,9 +5776,6 @@ export interface MarketingModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `OPENAI_ADS_CONNECTION_REQUIRED`: ChatGPT Ads is not connected. Recovery:
    *   `operations.discovery.get`.
    * - `OPENAI_ADS_API_KEY_INVALID`: OpenAI rejected the stored Ads API key. Recovery:
@@ -6327,9 +5863,6 @@ export interface MarketingModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `OPENAI_ADS_TRACKING_NOT_READY`: ChatGPT Ads conversion tracking is not ready. Recovery:
    *   `operations.discovery.get`.
    * - `OPENAI_ADS_CONVERSIONS_KEY_UNAVAILABLE`: The stored Conversions API key could not be read or
@@ -6371,9 +5904,6 @@ export interface MarketingModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `OPENAI_ADS_TRACKING_NOT_READY`: ChatGPT Ads conversion tracking is not ready. Recovery:
    *   `operations.discovery.get`.
    * - `OPENAI_ADS_CONVERSIONS_KEY_UNAVAILABLE`: The stored Conversions API key could not be read.
@@ -6409,9 +5939,6 @@ export interface MarketingModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `OPENAI_ADS_CONNECTION_REQUIRED`: ChatGPT Ads is not connected. Recovery:
    *   `operations.discovery.get`.
    * - `OPENAI_ADS_API_KEY_INVALID`: OpenAI rejected the stored Ads API key. Recovery:
@@ -6566,9 +6093,6 @@ export interface MarketingModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `OPENAI_ADS_CONNECTION_REQUIRED`: ChatGPT Ads is not connected. Recovery:
    *   `operations.discovery.get`.
    * - `OPENAI_ADS_API_KEY_INVALID`: OpenAI rejected the stored Ads API key. Recovery:
@@ -6675,9 +6199,6 @@ export interface MarketingModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `INSUFFICIENT_HISTORY`: Not enough persisted performance history exists to establish a baseline
    *   for the target. Recovery: `operations.discovery.get`.
    *
@@ -6733,9 +6254,6 @@ export interface MarketingModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: The marketing target revision changed before it could be deleted. Recovery:
    *   `operations.discovery.get`.
    *
@@ -6801,7 +6319,7 @@ export interface MarketingModuleClient {
    * Lists the account marketing targets, optionally filtered by active or retired status. Each
    * target includes its immutable creation baseline, current value over its evaluation window,
    * delta, trend, and whether the caller can manage it. Current values come from persisted marketing
-   * performance history.
+   * performance history. Use include for retirementReason. Read one with marketing.targets.get.
    *
    * Operation `marketing.targets.list` (query, beta, contract v1).
    * Cursor-paginated: `iterate("marketing.targets.list", input)` walks every page.
@@ -6848,9 +6366,6 @@ export interface MarketingModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: The marketing target revision changed before the update could be applied. Recovery:
    *   `operations.discovery.get`.
    *
@@ -6944,9 +6459,6 @@ export interface MarketingModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: TikTok Ads is not connected or no advertiser account is selected. Recovery:
    *   `operations.discovery.get`.
    * - `TIKTOK_ADS_INVALID_RESPONSE`: TikTok Ads returned an invalid ad group payload. Recovery:
@@ -6992,13 +6504,15 @@ export interface MarketingModuleClient {
   /**
    * Update marketing TikTok ads ad group budget.
    *
-   * Updates the budget of one TikTok ad group (numeric id) to budgetCents in the advertiser
-   * currency, keeping its existing budget mode: per day for a daily budget, the total for the whole
-   * schedule for a lifetime (total) budget. Increases of more than 500 within 24 hours, cumulative
-   * across calls and measured on the lifetime amount for total budgets, need explicit user approval.
-   * TikTok requires a new budget of at least 105% of the spend so far, which matters for lifetime
-   * budgets. Records an integration audit entry and returns the previous budget for rollback. A
-   * financial commitment bounded by the account cost policy; requires an owner or administrator.
+   * With a Smart+ dynamic daily budget, the daily amount is an average. TikTok may spend up to 125%
+   * of it on a single day. Updates the budget of one TikTok ad group (numeric id) to budgetCents in
+   * the advertiser currency, keeping its existing budget mode: per day for a daily budget, the total
+   * for the whole schedule for a lifetime (total) budget. Increases of more than 500 within 24
+   * hours, cumulative across calls and measured on the lifetime amount for total budgets, need
+   * explicit user approval. TikTok requires a new budget of at least 105% of the spend so far, which
+   * matters for lifetime budgets. Records an integration audit entry and returns the previous budget
+   * for rollback. A financial commitment bounded by the account cost policy; requires an owner or
+   * administrator.
    *
    * Operation `marketing.tiktokAds.adGroupBudget.update` (mutation, beta, contract v2).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
@@ -7010,9 +6524,6 @@ export interface MarketingModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: TikTok Ads is not connected or no advertiser account is selected. Recovery:
    *   `operations.discovery.get`.
    * - `TIKTOK_CAMPAIGN_BUDGET_REQUIRED`: Campaign budget optimization is enabled; update the campaign
@@ -7059,10 +6570,11 @@ export interface MarketingModuleClient {
    * interest and behaviour categories (marketing.tiktokAds.targeting.interests.list) and included or
    * excluded audiences (marketing.tiktokAds.audiences.list). The goal must fit the campaign
    * objective (reach: reach or show; traffic: click; video_views: engaged_view or
-   * engaged_view_fifteen; lead_generation: lead_generation, sent as an Instant Form lead ad group;
-   * web_conversions: convert), otherwise TIKTOK_OPTIMIZATION_GOAL_MISMATCH names the fitting goal.
-   * optimizationGoal convert also needs a pixelId (or pixelCode) of this advertiser and its
-   * optimizationEvent from marketing.tiktokAds.pixels.list. Created disabled so no spend occurs
+   * engaged_view_fifteen), otherwise TIKTOK_OPTIMIZATION_GOAL_MISMATCH names the fitting goal. For
+   * lead_generation and web_conversions use Smart+ automatic optimisation with lead_generation and
+   * convert respectively. Convert requires an advertiser pixelId or pixelCode and optimizationEvent
+   * from marketing.tiktokAds.pixels.list. Daily amounts are averages and TikTok may spend up to 125%
+   * on a single day. Replace retired manual campaigns first. Created disabled so no spend occurs
    * until enabled. Returns the numeric ad group id. A financial commitment that always requires
    * confirmation and an owner or administrator.
    *
@@ -7076,9 +6588,6 @@ export interface MarketingModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: TikTok Ads is not connected or no advertiser account is selected. Recovery:
    *   `operations.discovery.get`.
    * - `TIKTOK_ADS_INVALID_RESPONSE`: TikTok Ads returned an invalid resource payload. Recovery:
@@ -7284,7 +6793,8 @@ export interface MarketingModuleClient {
   /**
    * Update marketing TikTok ads ad group.
    *
-   * Updates only the given fields of one ad group (numeric adGroupId) of the tenant-selected TikTok
+   * Smart+ supports changes to name, schedule end and dayparting here. For other campaigns, updates
+   * only the given fields of one ad group (numeric adGroupId) of the tenant-selected TikTok
    * advertiser: name, scheduleEndTime (UTC "YYYY-MM-DD HH:mm:ss", null to run continuously; a total
    * budget keeps an end), dayparting windows (null for all day), pacing, locations, gender,
    * operating systems, age groups, languages, interest and behaviour categories and included or
@@ -7306,9 +6816,6 @@ export interface MarketingModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: TikTok Ads is not connected or no advertiser account is selected. Recovery:
    *   `operations.discovery.get`.
    * - `TIKTOK_ADS_INVALID_RESPONSE`: TikTok Ads returned an invalid resource payload. Recovery:
@@ -7380,11 +6887,14 @@ export interface MarketingModuleClient {
    * as unable to use them fails with TIKTOK_CUSTOM_IDENTITY_UNAVAILABLE on the TikTok placement).
    * The identity is verified against the advertiser, image and carousel ads are checked against
    * their specs, and a format the ad group placements cannot serve fails with
-   * TIKTOK_AD_FORMAT_PLACEMENT_MISMATCH naming the compatible placements. Created disabled; enable
-   * the ad, ad group, and campaign with marketing.tiktokAds.resourceStatus.update to start delivery.
-   * Returns the numeric ad id. Click tagging: the landing page URL gets the UTMs it does not set
-   * (utm_source=tiktok, utm_medium=paid_social, utm_campaign=__CAMPAIGN_NAME__, utm_content=__CID__,
-   * the ad id); UTMs it already sets are kept. Requires confirmation and an owner or administrator.
+   * TIKTOK_AD_FORMAT_PLACEMENT_MISMATCH naming the compatible placements. Lead generation and web
+   * conversions require Smart+ automatic optimisation. Use a video or carousel and a reviewed CTA
+   * for the dynamic portfolio. Use pageId for Instant Forms. Replace retired manual campaigns first.
+   * Created disabled; enable the ad, ad group, and campaign with
+   * marketing.tiktokAds.resourceStatus.update to start delivery. Returns the numeric ad id. Click
+   * tagging: the landing page URL gets the UTMs it does not set (utm_source=tiktok,
+   * utm_medium=paid_social, utm_campaign=__CAMPAIGN_NAME__, utm_content=__CID__, the ad id); UTMs it
+   * already sets are kept. Requires confirmation and an owner or administrator.
    *
    * Operation `marketing.tiktokAds.ads.create` (mutation, beta, contract v2).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
@@ -7396,9 +6906,6 @@ export interface MarketingModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: TikTok Ads is not connected or no advertiser account is selected. Recovery:
    *   `operations.discovery.get`.
    * - `INVALID_INPUT`: Ad input failed validation. Recovery: `operations.discovery.get`.
@@ -7511,12 +7018,12 @@ export interface MarketingModuleClient {
    *
    * Lists up to limit (default 50, max 100) ads of the selected TikTok advertiser, optionally
    * narrowed to one campaignId and/or adGroupId, with ad, ad group and campaign ids, status and
-   * secondary status, format, videoId or imageIds, ad text, landing page, call to action, posting
-   * identity, and ad-level reporting metrics (spendCents, impressions, clicks, conversions, CTR,
-   * CPA) between startDate and endDate (YYYY-MM-DD, at most 365 days). Use the id with
+   * secondary status, format, videoId or imageIds, optional ad text, landing page, call to action,
+   * posting identity, and ad-level reporting metrics (spendCents, impressions, clicks, conversions,
+   * CTR, CPA) between startDate and endDate (YYYY-MM-DD, at most 365 days). Use the id with
    * marketing.tiktokAds.resourceStatus.update (resourceType ad) and
    * marketing.tiktokAds.creativeSignals.list for video watch signals. Requires a connected TikTok
-   * Ads account. Read-only.
+   * Ads account. Read-only. Use include for adText. Read one with marketing.tiktokAds.ads.get.
    *
    * Operation `marketing.tiktokAds.ads.list` (query, beta, contract v2).
    * Cursor-paginated: `iterate("marketing.tiktokAds.ads.list", input)` walks every page.
@@ -7558,24 +7065,24 @@ export interface MarketingModuleClient {
   /**
    * Update marketing TikTok ads ad.
    *
-   * Updates one ad of the tenant-selected TikTok advertiser by numeric adId: name, adText (max 100
-   * characters), callToAction (v1.3 set), landingPageUrl (or pageId, the Instant Form a
-   * lead_generation ad opens instead; the ads.create destination rule applies), and/or the creative,
-   * swapped with exactly one ads.create creative source (videoId with coverImageId, imageIds for a
-   * single-image or carousel ad with musicId from marketing.tiktokAds.music.list, or tiktokItemId of
-   * an authorized post for a Spark Ad), and optionally the posting identity (identityType with
-   * identityId, for example AUTH_CODE when swapping in an authorized post). Only the passed fields
-   * change; the ad format cannot change (TIKTOK_AD_FORMAT_CHANGE_NOT_SUPPORTED points at
-   * ads.create). The current ad is read first (as marketing.tiktokAds.ads.get does); an unknown ad
-   * fails with NOT_FOUND pointing at marketing.tiktokAds.ads.list, a request that changes nothing
-   * with TIKTOK_AD_UPDATE_NO_CHANGES, an identity that cannot post the creative with
-   * TIKTOK_IDENTITY_CREATIVE_MISMATCH, and a format the ad group placements cannot serve with
-   * TIKTOK_AD_FORMAT_PLACEMENT_MISMATCH. The ad keeps its status; TikTok reviews the changed ad
-   * again, and an active ad may pause delivery until approved. Returns previous and current values
-   * (pass previous back to restore) and the audit event. Click tagging: the landing page URL gets
-   * the UTMs it does not set (utm_source=tiktok, utm_medium=paid_social,
-   * utm_campaign=__CAMPAIGN_NAME__, utm_content=__CID__, the ad id); UTMs it already sets are kept.
-   * Requires confirmation and an owner or administrator.
+   * Smart+ supports name and text changes here. For other campaigns, updates one ad of the
+   * tenant-selected TikTok advertiser by numeric adId: name, adText (max 100 characters),
+   * callToAction (v1.3 set), landingPageUrl (or pageId, the Instant Form a lead_generation ad opens
+   * instead; the ads.create destination rule applies), and/or the creative, swapped with exactly one
+   * ads.create creative source (videoId with coverImageId, imageIds for a single-image or carousel
+   * ad with musicId from marketing.tiktokAds.music.list, or tiktokItemId of an authorized post for a
+   * Spark Ad), and optionally the posting identity (identityType with identityId, for example
+   * AUTH_CODE when swapping in an authorized post). Only the passed fields change; the ad format
+   * cannot change (TIKTOK_AD_FORMAT_CHANGE_NOT_SUPPORTED points at ads.create). The current ad is
+   * read first (as marketing.tiktokAds.ads.get does); an unknown ad fails with NOT_FOUND pointing at
+   * marketing.tiktokAds.ads.list, a request that changes nothing with TIKTOK_AD_UPDATE_NO_CHANGES,
+   * an identity that cannot post the creative with TIKTOK_IDENTITY_CREATIVE_MISMATCH, and a format
+   * the ad group placements cannot serve with TIKTOK_AD_FORMAT_PLACEMENT_MISMATCH. The ad keeps its
+   * status; TikTok reviews the changed ad again, and an active ad may pause delivery until approved.
+   * Returns previous and current values (pass previous back to restore) and the audit event. Click
+   * tagging: the landing page URL gets the UTMs it does not set (utm_source=tiktok,
+   * utm_medium=paid_social, utm_campaign=__CAMPAIGN_NAME__, utm_content=__CID__, the ad id); UTMs it
+   * already sets are kept. Requires confirmation and an owner or administrator.
    *
    * Operation `marketing.tiktokAds.ads.update` (mutation, beta, contract v3).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
@@ -7587,9 +7094,6 @@ export interface MarketingModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: TikTok Ads is not connected or no advertiser account is selected. Recovery:
    *   `operations.discovery.get`.
    * - `TIKTOK_ADS_INVALID_RESPONSE`: TikTok Ads returned an invalid resource payload. Recovery:
@@ -7670,9 +7174,6 @@ export interface MarketingModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `TIKTOK_ADS_CONNECTION_REQUIRED`: TikTok Ads is not connected or no advertiser account is
    *   selected. Recovery: `operations.discovery.get`.
    * - `TIKTOK_ADS_REAUTHENTICATION_REQUIRED`: The stored TikTok Ads credential is missing, expired, or
@@ -7712,11 +7213,12 @@ export interface MarketingModuleClient {
    * Reads one page (limit up to 100, continue with cursor = nextCursor) of the custom and lookalike
    * audiences the selected TikTok advertiser owns or was shared, with audienceId, name,
    * audienceType, sub type, coverageCount (matched users), isValid (false while calculating or after
-   * expiry), isExpiring, shared and owner flags, lookalike settings, status messages, and create and
-   * expiry times, plus nextCursor (null on the last page). Optionally filter by audienceIds. Returns
-   * audience metadata only, never customer data. Use a valid audienceId to include or exclude the
-   * audience in TikTok ad group targeting. Requires a connected TikTok Ads account authorized for
-   * audience management. Read-only.
+   * expiry), isExpiring, shared and owner flags, optional lookalike settings and status messages,
+   * and create and expiry times, plus nextCursor (null on the last page). Optionally filter by
+   * audienceIds. Returns audience metadata only, never customer data. Use a valid audienceId to
+   * include or exclude the audience in TikTok ad group targeting. Requires a connected TikTok Ads
+   * account authorized for audience management. Read-only. Use include for lookalikeSpec or
+   * statusMessage.
    *
    * Operation `marketing.tiktokAds.audiences.list` (query, beta, contract v2).
    * Cursor-paginated: `iterate("marketing.tiktokAds.audiences.list", input)` walks every page.
@@ -7768,14 +7270,16 @@ export interface MarketingModuleClient {
   /**
    * Update marketing TikTok ads campaign budget.
    *
-   * Updates the campaign budget of one TikTok campaign (numeric campaignId) to budgetCents in the
-   * advertiser currency, keeping its budget mode (daily or lifetime), and records an integration
-   * audit entry. Returns the previous budget for rollback. With campaign budget optimization this is
-   * the only budget of the campaign; a campaign without a campaign budget (BUDGET_MODE_INFINITE)
-   * fails with TIKTOK_AD_GROUP_BUDGET_REQUIRED pointing at marketing.tiktokAds.adGroupBudget.update.
-   * Increases are measured cumulatively per campaign over a rolling 24 hours; more than the account
-   * cost boundary of 500 fails with CONFIRMATION_REQUIRED (details.approvalRequirement) until the
-   * user approves the exact change. A financial commitment; requires an owner or administrator.
+   * With a Smart+ dynamic daily budget, the daily amount is an average. TikTok may spend up to 125%
+   * of it on a single day. Updates the campaign budget of one TikTok campaign (numeric campaignId)
+   * to budgetCents in the advertiser currency, keeping its budget mode (daily or lifetime), and
+   * records an integration audit entry. Returns the previous budget for rollback. With campaign
+   * budget optimization this is the only budget of the campaign; a campaign without a campaign
+   * budget (BUDGET_MODE_INFINITE) fails with TIKTOK_AD_GROUP_BUDGET_REQUIRED pointing at
+   * marketing.tiktokAds.adGroupBudget.update. Increases are measured cumulatively per campaign over
+   * a rolling 24 hours; more than the account cost boundary of 500 fails with CONFIRMATION_REQUIRED
+   * (details.approvalRequirement) until the user approves the exact change. A financial commitment;
+   * requires an owner or administrator.
    *
    * Operation `marketing.tiktokAds.campaignBudget.update` (mutation, beta, contract v2).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
@@ -7787,9 +7291,6 @@ export interface MarketingModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: TikTok Ads is not connected or no advertiser account is selected. Recovery:
    *   `operations.discovery.get`.
    * - `TIKTOK_ADS_INVALID_RESPONSE`: TikTok Ads returned an invalid campaign payload. Recovery:
@@ -7827,16 +7328,19 @@ export interface MarketingModuleClient {
   /**
    * Create marketing TikTok ads campaign.
    *
-   * Creates a campaign in the connected TikTok advertiser account with the given name and objective,
-   * always disabled so nothing is delivered until an ad group and ad exist and it is enabled
-   * explicitly. Optional campaignBudget (budgetMode budget_mode_day or budget_mode_total,
-   * budgetCents up to the account cost boundary of 500) turns on campaign budget optimization:
-   * TikTok then spreads that budget across the ad groups, which carry no budget of their own, and
-   * later changes go through marketing.tiktokAds.campaignBudget.update. Without it each ad group has
-   * its own budget. Returns the numeric campaign id. Reversible by disabling; requires confirmation
-   * and an owner or administrator.
+   * Creates a campaign in the connected TikTok advertiser account with the given name and objective
+   * (reach, traffic, video_views, lead_generation or web_conversions), always disabled so nothing is
+   * delivered until an ad group and ad exist and it is enabled explicitly. Lead generation and web
+   * conversions use Smart+ automatic optimisation. The daily amount is an average and TikTok may
+   * spend up to 125% of it on a single day (maximum average 400). Optional campaignBudget
+   * (budgetMode budget_mode_day or budget_mode_total, budgetCents up to the account cost boundary of
+   * 500) turns on campaign budget optimization: TikTok then spreads that budget across the ad
+   * groups, which carry no budget of their own, and later changes go through
+   * marketing.tiktokAds.campaignBudget.update. Without it each ad group has its own budget. Returns
+   * the numeric campaign id. Reversible by disabling; requires confirmation and an owner or
+   * administrator.
    *
-   * Operation `marketing.tiktokAds.campaigns.create` (mutation, beta, contract v2).
+   * Operation `marketing.tiktokAds.campaigns.create` (mutation, beta, contract v3).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
    * set, and its retries reuse that key.
    * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -7846,9 +7350,6 @@ export interface MarketingModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: TikTok Ads is not connected or no advertiser account is selected. Recovery:
    *   `operations.discovery.get`.
    * - `PROVIDER_ERROR`: TikTok Ads API request failed. Recovery: `operations.discovery.get`.
@@ -7998,9 +7499,6 @@ export interface MarketingModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: TikTok Ads is not connected or no advertiser account is selected. Recovery:
    *   `operations.discovery.get`.
    * - `TIKTOK_ADS_INVALID_RESPONSE`: TikTok Ads returned an invalid campaign payload. Recovery:
@@ -8076,9 +7574,6 @@ export interface MarketingModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `TIKTOK_CONNECTION_REQUIRED`: TikTok Events API integration is not connected. Recovery:
    *   `operations.discovery.get`.
    * - `TIKTOK_BACKFILL_FAILED`: TikTok conversion backfill delivery failed. Recovery:
@@ -8146,9 +7641,6 @@ export interface MarketingModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `TIKTOK_CONNECTION_REQUIRED`: TikTok Events API integration is not connected. Recovery:
    *   `operations.discovery.get`.
    * - `TIKTOK_PIXEL_REQUIRED`: No TikTok pixel id is configured. Recovery: `operations.discovery.get`.
@@ -8363,9 +7855,6 @@ export interface MarketingModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: TikTok Ads is not connected or no advertiser account is selected. Recovery:
    *   `operations.discovery.get`.
    * - `PROVIDER_ERROR`: TikTok Ads lead import request failed. Recovery: `operations.discovery.get`.
@@ -8426,9 +7915,6 @@ export interface MarketingModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: TikTok Ads is not connected or no advertiser account is selected. Recovery:
    *   `operations.discovery.get`.
    * - `TIKTOK_SOURCE_AUDIENCE_NOT_FOUND`: Source audience was not found. Recovery:
@@ -8645,9 +8131,6 @@ export interface MarketingModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: TikTok Ads is not connected or no advertiser account is selected. Recovery:
    *   `operations.discovery.get`.
    * - `TIKTOK_ADS_INVALID_RESPONSE`: TikTok Ads returned an invalid resource payload. Recovery:
@@ -8696,9 +8179,6 @@ export interface MarketingModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: TikTok Ads is not connected or no advertiser account is selected. Recovery:
    *   `operations.discovery.get`.
    * - `PROVIDER_ERROR`: TikTok Ads API request failed. Recovery: `operations.discovery.get`.
@@ -8742,7 +8222,7 @@ export interface MarketingModuleClient {
    * to match it (see marketing.tiktokAds.audiences.list). Segments are limited to 50,000 clients.
    * Uploaded data cannot be recalled; requires confirmation and an owner or administrator.
    *
-   * Operation `marketing.tiktokAds.segmentAudiences.create` (mutation, beta, contract v2).
+   * Operation `marketing.tiktokAds.segmentAudiences.create` (mutation, beta, contract v3).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
    * set, and its retries reuse that key.
    * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -8752,9 +8232,6 @@ export interface MarketingModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: TikTok Ads is not connected or no advertiser account is selected. Recovery:
    *   `operations.discovery.get`.
    * - `CLIENT_OWNER_FILTER_INVALID`: Segment filter specifies an invalid client owner value. Recovery:
@@ -8836,9 +8313,6 @@ export interface MarketingModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: TikTok Ads is not connected or no advertiser account is selected. Recovery:
    *   `operations.discovery.get`.
    * - `TIKTOK_SPARK_AUTH_CODE_REJECTED`: The Spark Ads authorization code was rejected by TikTok.
@@ -8941,7 +8415,7 @@ export interface MarketingModuleClient {
    * the actionScene of each behaviour category, as one items list where kind tells interest from
    * behavior (the two id spaces are separate). Narrow with kinds; category names come in language
    * (default en). Use the ids as interest or behaviour targeting of a TikTok ad group. Requires a
-   * connected TikTok Ads account. Read-only.
+   * connected TikTok Ads account. Read-only. Use include for description.
    *
    * Operation `marketing.tiktokAds.targeting.interests.list` (query, beta, contract v2).
    * Cursor-paginated: `iterate("marketing.tiktokAds.targeting.interests.list", input)` walks every
@@ -9043,7 +8517,7 @@ export interface MarketingModuleClient {
    * targetable with these settings, plus the parent locations of the matches. Pass the chosen
    * locationId values as locationIds to marketing.tiktokAds.adGroups.create; never guess location
    * ids. Do not combine a country with one of its own provinces or cities. Requires a connected
-   * TikTok Ads account. Read-only.
+   * TikTok Ads account. Read-only. Use include for description.
    *
    * Operation `marketing.tiktokAds.targeting.locations.list` (query, beta, contract v2).
    * Cursor-paginated: `iterate("marketing.tiktokAds.targeting.locations.list", input)` walks every
@@ -9121,9 +8595,6 @@ export interface MarketingFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `GOOGLE_ADS_CONNECTION_REQUIRED`: No Google Ads integration is connected for this account.
    *   Recovery: `operations.discovery.get`.
    * - `GOOGLE_ADS_REAUTHENTICATION_REQUIRED`: The Google Ads OAuth token is expired or revoked and
@@ -9270,9 +8741,6 @@ export interface MarketingFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    *
    * @example Apply one approved change
    * ```ts
@@ -9357,9 +8825,6 @@ export interface MarketingFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    *
    * @example Apply the budget recommendation for one ad set
    * ```ts
@@ -9425,7 +8890,8 @@ export interface MarketingFlatMethods {
    * reports that applying is allowed. TikTok Ads entries change the daily ad-group budget, the
    * campaign budget under campaign budget optimization (lifetime budgets get no budget change), the
    * cost or bid cap, or pause the ad group; a TikTok finding without an automatic action (creative
-   * fatigue) lists `nextOperations` for the detail read and the creative or targeting edit.
+   * fatigue) optionally lists `nextOperations` for the detail read and the creative or targeting
+   * edit. Use include for nextOperations.
    *
    * Operation `marketing.ads.recommendations.list` (query, beta, contract v3).
    * Cursor-paginated: `iterate("marketing.ads.recommendations.list", input)` walks every page.
@@ -9615,9 +9081,6 @@ export interface MarketingFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `BUSINESS_CONTEXT_NOT_FOUND`: The business context row no longer exists for this account.
    *   Recovery: `marketing.businessContext.get`.
    * - `BUSINESS_CONTEXT_CONFLICT`: The business context changed concurrently; re-read it before
@@ -9669,11 +9132,11 @@ export interface MarketingFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `AI_UNAVAILABLE`: Business context generation is not configured on this deployment; retry later.
    *   Recovery: `operations.discovery.get`.
+   * - `AI_QUOTA_EXCEEDED`: The account has no AI credits left to read the website. Nothing is saved;
+   *   retry after a top-up, or enter the context with marketing.businessContext.update. Recovery:
+   *   `billing.entitlements.get`.
    * - `BUSINESS_CONTEXT_CONFLICT`: The business context changed while the website was read; re-read
    *   it, then retry the import. Recovery: `marketing.businessContext.get`.
    *
@@ -9711,9 +9174,6 @@ export interface MarketingFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `MARKETING_EXPERIMENT_STEP_REQUIRED`: An applied experiment references an operation without a
    *   completed execution step. Recovery: `operations.discovery.get`.
    * - `MARKETING_EXPERIMENT_UNSUPPORTED_MUTATION`: The applied operation is not a supported reversible
@@ -9796,7 +9256,8 @@ export interface MarketingFlatMethods {
    * Lists the marketing experiments of the authenticated account, optionally filtered by status,
    * most recently changed first. Pass the returned nextCursor back as cursor to read the next page;
    * it is null on the last page. Each experiment shows the hypothesis, the expected direction and
-   * magnitude, when it is due, and its decision and observed delta once evaluated.
+   * magnitude, and its decision and observed delta once evaluated. Use include for targetId, applied
+   * or decisionReason. Read one with marketing.experiments.get.
    *
    * Operation `marketing.experiments.list` (query, beta, contract v1).
    * Cursor-paginated: `iterate("marketing.experiments.list", input)` walks every page.
@@ -9846,9 +9307,6 @@ export interface MarketingFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `MARKETING_EXPERIMENT_NOT_CLOSABLE`: The experiment is already closed or cannot transition to
    *   closed. Recovery: `operations.discovery.get`.
    * - `CONFLICT`: The experiment revision changed before the update could be applied. Recovery:
@@ -9939,9 +9397,6 @@ export interface MarketingFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `GOOGLE_ADS_CONNECTION_REQUIRED`: The tenant has not connected a Google Ads integration.
    *   Recovery: `operations.discovery.get`.
    * - `GOOGLE_ADS_REAUTHENTICATION_REQUIRED`: The stored Google Ads OAuth credential is missing,
@@ -9983,7 +9438,9 @@ export interface MarketingFlatMethods {
    * List marketing Google ads ad groups.
    *
    * Returns the ad groups of one campaign with status and performance metrics for the date range.
-   * campaignId is the Google Ads campaign id as returned by marketing.googleAds.campaigns.list.
+   * campaignId is the Google Ads campaign id as returned by marketing.googleAds.campaigns.list. Rows
+   * are ordered by spend, highest first; a non-null nextCursor means more rows exist, so pass it as
+   * cursor before you state totals or counts.
    *
    * Operation `marketing.googleAds.adGroups.list` (query, beta, contract v2).
    * Cursor-paginated: `iterate("marketing.googleAds.adGroups.list", input)` walks every page.
@@ -10081,12 +9538,13 @@ export interface MarketingFlatMethods {
   /**
    * List marketing Google ads ads.
    *
-   * Lists responsive search ads in the authenticated tenant’s connected Google customer, including
-   * current headlines, descriptions, pins, URLs, paths, campaign/ad-group identities, status, and
-   * metrics for the requested dates. Includes ads with no activity. Optional campaignId/adGroupId
-   * filters and an opaque cursor return at most 200 ads per page. Read marketing.googleAds.ads.get
-   * before proposing existing-copy edits with responsiveSearchAds.update, which replaces every
-   * headline and description.
+   * Lists responsive search ads in the authenticated tenant’s connected Google customer, with opt-in
+   * headlines and descriptions (including pins), URLs, paths, campaign/ad-group identities, status,
+   * and metrics for the requested dates. Includes ads with no activity. Optional
+   * campaignId/adGroupId filters and an opaque cursor return at most 200 ads per page. Read
+   * marketing.googleAds.ads.get before proposing existing-copy edits with
+   * responsiveSearchAds.update, which replaces every headline and description. Use include for
+   * headlines or descriptions.
    *
    * Operation `marketing.googleAds.ads.list` (query, beta, contract v2).
    * Cursor-paginated: `iterate("marketing.googleAds.ads.list", input)` walks every page.
@@ -10111,6 +9569,10 @@ export interface MarketingFlatMethods {
    *   startDate: "2026-09-01",
    *   endDate: "2026-09-30",
    *   adGroupId: "150932874411",
+   *   include: [
+   *     "headlines",
+   *     "descriptions"
+   *   ],
    *   limit: 25
    * });
    * ```
@@ -10141,7 +9603,7 @@ export interface MarketingFlatMethods {
    * hour. Returns the criterion resource name and the previous modifier when one existed. Changes
    * bids and therefore spend; the compensation pauses the criterion.
    *
-   * Operation `marketing.googleAds.bidAdjustments.update` (mutation, beta, contract v2).
+   * Operation `marketing.googleAds.bidAdjustments.update` (mutation, beta, contract v3).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
    * set, and its retries reuse that key.
    * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -10151,9 +9613,6 @@ export interface MarketingFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `GOOGLE_ADS_CONNECTION_REQUIRED`: The tenant has not connected a Google Ads integration.
    *   Recovery: `operations.discovery.get`.
    * - `GOOGLE_ADS_REAUTHENTICATION_REQUIRED`: The stored Google Ads OAuth credential is missing,
@@ -10214,8 +9673,6 @@ export interface MarketingFlatMethods {
    * `CONFIRMATION_REQUIRED`.
    *
    * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `GOOGLE_ADS_CONNECTION_REQUIRED`: The tenant has not connected a Google Ads integration.
    *   Recovery: `operations.discovery.get`.
    * - `GOOGLE_ADS_REAUTHENTICATION_REQUIRED`: The stored Google Ads OAuth credential is missing,
@@ -10232,7 +9689,7 @@ export interface MarketingFlatMethods {
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
    *   The cumulative bidding target shift exceeds the approval boundary or the standing approval no
-   *   longer covers the change. Recovery: `operations.discovery.get`.
+   *   longer covers the change.
    *
    * @example Set a 25 EUR target CPA
    * ```ts
@@ -10265,7 +9722,7 @@ export interface MarketingFlatMethods {
    * Updates the shared budget of a Google Ads campaign to dailyBudgetCents (integer cents of the
    * account currency; 1 EUR = 100). Returns the previous and new budget plus the change in cents and
    * an audit event id. This is a financial commitment that takes effect immediately. Increases are
-   * measured cumulatively per campaign over a rolling 24 hours against the budget before the first
+   * measured cumulatively per budget over a rolling 24 hours against the budget before the first
    * change in that window; an increase of more than 500 units of the account currency (50,000 cents)
    * over that baseline fails with CONFIRMATION_REQUIRED (details.approvalRequirement) until the user
    * approves the exact change, so splitting it into smaller calls does not avoid approval. Decreases
@@ -10278,8 +9735,6 @@ export interface MarketingFlatMethods {
    * `CONFIRMATION_REQUIRED`.
    *
    * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `GOOGLE_ADS_CONNECTION_REQUIRED`: The tenant has not connected a Google Ads integration.
    *   Recovery: `operations.discovery.get`.
    * - `GOOGLE_ADS_REAUTHENTICATION_REQUIRED`: The stored Google Ads OAuth credential is missing,
@@ -10294,7 +9749,7 @@ export interface MarketingFlatMethods {
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
    *   The cumulative daily budget increase exceeds the approval boundary or the standing approval no
-   *   longer covers the change. Recovery: `operations.discovery.get`.
+   *   longer covers the change.
    *
    * @example Raise a campaign budget to 45 EUR per day
    * ```ts
@@ -10340,9 +9795,6 @@ export interface MarketingFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `GOOGLE_ADS_CONNECTION_REQUIRED`: The tenant has not connected a Google Ads integration.
    *   Recovery: `operations.discovery.get`.
    * - `GOOGLE_ADS_REAUTHENTICATION_REQUIRED`: The stored Google Ads OAuth credential is missing,
@@ -10385,9 +9837,11 @@ export interface MarketingFlatMethods {
   /**
    * List marketing Google ads campaigns.
    *
-   * Returns every campaign in the connected Google Ads account with status, daily budget, bidding
+   * Returns the campaigns in the connected Google Ads account with status, daily budget, bidding
    * strategy, and performance metrics for the date range (spend, clicks, conversions, CPA, ROAS).
-   * Use the campaign ids from the result for the ad group, keyword, and search term operations.
+   * Use the campaign ids from the result for the ad group, keyword, and search term operations. Rows
+   * are ordered by spend, highest first; a non-null nextCursor means more rows exist, so pass it as
+   * cursor before you state totals or counts.
    *
    * Operation `marketing.googleAds.campaigns.list` (query, beta, contract v2).
    * Cursor-paginated: `iterate("marketing.googleAds.campaigns.list", input)` walks every page.
@@ -10522,9 +9976,6 @@ export interface MarketingFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `GOOGLE_ADS_CONNECTION_REQUIRED`: The tenant has not connected a Google Ads integration.
    *   Recovery: `operations.discovery.get`.
    * - `GOOGLE_ADS_REAUTHENTICATION_REQUIRED`: The stored Google Ads OAuth credential is missing,
@@ -10566,7 +10017,9 @@ export interface MarketingFlatMethods {
    *
    * Returns the keywords of one campaign with match type, status, quality score components, and
    * performance metrics for the date range, so weak or expensive keywords can be identified.
-   * campaignId comes from marketing.googleAds.campaigns.list.
+   * campaignId comes from marketing.googleAds.campaigns.list. Rows are ordered by spend, highest
+   * first; a non-null nextCursor means more rows exist, so pass it as cursor before you state totals
+   * or counts.
    *
    * Operation `marketing.googleAds.keywords.list` (query, beta, contract v2).
    * Cursor-paginated: `iterate("marketing.googleAds.keywords.list", input)` walks every page.
@@ -10625,8 +10078,6 @@ export interface MarketingFlatMethods {
    * `CONFIRMATION_REQUIRED`.
    *
    * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `GOOGLE_ADS_CONNECTION_REQUIRED`: The tenant has not connected a Google Ads integration.
    *   Recovery: `operations.discovery.get`.
    * - `GOOGLE_ADS_REAUTHENTICATION_REQUIRED`: The stored Google Ads OAuth credential is missing,
@@ -10640,8 +10091,7 @@ export interface MarketingFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   The standing approval no longer covers this negative keyword change. Recovery:
-   *   `operations.discovery.get`.
+   *   The standing approval no longer covers this negative keyword change.
    *
    * @example Exclude job seekers
    * ```ts
@@ -10683,8 +10133,6 @@ export interface MarketingFlatMethods {
    * `CONFIRMATION_REQUIRED`.
    *
    * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `GOOGLE_ADS_CONNECTION_REQUIRED`: The tenant has not connected a Google Ads integration.
    *   Recovery: `operations.discovery.get`.
    * - `GOOGLE_ADS_REAUTHENTICATION_REQUIRED`: The stored Google Ads OAuth credential is missing,
@@ -10698,8 +10146,7 @@ export interface MarketingFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   The standing approval no longer covers this negative keyword removal. Recovery:
-   *   `operations.discovery.get`.
+   *   The standing approval no longer covers this negative keyword removal.
    *
    * @example Lift an exclusion
    * ```ts
@@ -10788,8 +10235,6 @@ export interface MarketingFlatMethods {
    * `CONFIRMATION_REQUIRED`.
    *
    * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `GOOGLE_ADS_CONNECTION_REQUIRED`: The tenant has not connected a Google Ads integration.
    *   Recovery: `operations.discovery.get`.
    * - `GOOGLE_ADS_REAUTHENTICATION_REQUIRED`: The stored Google Ads OAuth credential is missing,
@@ -10803,7 +10248,7 @@ export interface MarketingFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   The standing approval no longer covers this status change. Recovery: `operations.discovery.get`.
+   *   The standing approval no longer covers this status change.
    *
    * @example Pause a campaign
    * ```ts
@@ -10845,7 +10290,7 @@ export interface MarketingFlatMethods {
    * (pinnedField) to headline_1, headline_2, headline_3, description_1 or description_2. Returns the
    * new ad id and resource name; Google reviews the ad before it can serve.
    *
-   * Operation `marketing.googleAds.responsiveSearchAds.create` (mutation, beta, contract v2).
+   * Operation `marketing.googleAds.responsiveSearchAds.create` (mutation, beta, contract v3).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
    * set, and its retries reuse that key.
    * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -10855,9 +10300,6 @@ export interface MarketingFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `GOOGLE_ADS_CONNECTION_REQUIRED`: The tenant has not connected a Google Ads integration.
    *   Recovery: `operations.discovery.get`.
    * - `GOOGLE_ADS_REAUTHENTICATION_REQUIRED`: The stored Google Ads OAuth credential is missing,
@@ -10948,7 +10390,7 @@ export interface MarketingFlatMethods {
    * unchanged. Returns the previous and new assets so the edit can be reverted with the same
    * operation. The ad goes back into Google review after the change; always confirm before applying.
    *
-   * Operation `marketing.googleAds.responsiveSearchAds.update` (mutation, beta, contract v2).
+   * Operation `marketing.googleAds.responsiveSearchAds.update` (mutation, beta, contract v3).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
    * set, and its retries reuse that key.
    * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -10958,9 +10400,6 @@ export interface MarketingFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `GOOGLE_ADS_CONNECTION_REQUIRED`: The tenant has not connected a Google Ads integration.
    *   Recovery: `operations.discovery.get`.
    * - `GOOGLE_ADS_REAUTHENTICATION_REQUIRED`: The stored Google Ads OAuth credential is missing,
@@ -11040,7 +10479,9 @@ export interface MarketingFlatMethods {
    *
    * Returns the actual search queries that triggered ads in one campaign over the date range, with
    * spend, clicks, and conversions, and flags terms that consumed budget without converting as
-   * negative-keyword candidates. campaignId comes from marketing.googleAds.campaigns.list.
+   * negative-keyword candidates. campaignId comes from marketing.googleAds.campaigns.list. Rows are
+   * ordered by spend, highest first; a non-null nextCursor means more rows exist, so pass it as
+   * cursor before you state totals or counts.
    *
    * Operation `marketing.googleAds.searchTerms.list` (query, beta, contract v2).
    * Cursor-paginated: `iterate("marketing.googleAds.searchTerms.list", input)` walks every page.
@@ -11143,9 +10584,6 @@ export interface MarketingFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `META_ADS_CONNECTION_REQUIRED`: The tenant has not connected Meta Ads or selected an ad account.
    *   Recovery: `marketing.metaAds.connection.status.get`.
    * - `META_ADS_REAUTHENTICATION_REQUIRED`: The stored Meta Ads credential is missing, expired, or
@@ -11227,10 +10665,10 @@ export interface MarketingFlatMethods {
    * List marketing Meta ads ads.
    *
    * Reads up to 100 ads from the tenant-selected Meta ad account with ad, ad-set and campaign
-   * identity, delivery state, current primary text, headline, destination, Page and image/video
-   * references plus date-bounded metrics. Unsupported carousel, dynamic and inaccessible
-   * existing-post creatives explicitly report content availability. Follow the opaque cursor for
-   * more ads, or use marketing.metaAds.ads.get before proposing copy changes.
+   * identity, delivery state, headline, destination, Page and image/video references. Request
+   * creative.primaryText, creative.description and metrics via include. Unsupported carousel,
+   * dynamic and inaccessible existing-post creatives explicitly report content availability. Follow
+   * the opaque cursor for more ads, or use marketing.metaAds.ads.get before proposing copy changes.
    *
    * Operation `marketing.metaAds.ads.list` (query, beta, contract v2).
    * Cursor-paginated: `iterate("marketing.metaAds.ads.list", input)` walks every page.
@@ -11291,9 +10729,6 @@ export interface MarketingFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `META_ADS_CONNECTION_REQUIRED`: The tenant has not connected Meta Ads or selected an ad account.
    *   Recovery: `marketing.metaAds.connection.status.get`.
    * - `META_ADS_REAUTHENTICATION_REQUIRED`: The stored Meta Ads credential is missing, expired, or
@@ -11349,9 +10784,6 @@ export interface MarketingFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `META_ADS_CONNECTION_REQUIRED`: The tenant has not connected Meta Ads or selected an ad account.
    *   Recovery: `marketing.metaAds.connection.status.get`.
    * - `META_ADS_REAUTHENTICATION_REQUIRED`: The stored Meta Ads credential is missing, expired, or
@@ -11400,9 +10832,6 @@ export interface MarketingFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `META_ADS_CONNECTION_REQUIRED`: The tenant has not connected Meta Ads or selected an ad account.
    *   Recovery: `marketing.metaAds.connection.status.get`.
    * - `META_ADS_REAUTHENTICATION_REQUIRED`: The stored Meta Ads credential is missing, expired, or
@@ -11456,9 +10885,6 @@ export interface MarketingFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `META_ADS_CONNECTION_REQUIRED`: The tenant has not connected Meta Ads or selected an ad account.
    *   Recovery: `marketing.metaAds.connection.status.get`.
    * - `META_ADS_REAUTHENTICATION_REQUIRED`: The stored Meta Ads credential is missing, expired, or
@@ -11589,9 +11015,6 @@ export interface MarketingFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `META_ADS_CONNECTION_REQUIRED`: The tenant has not connected Meta Ads or selected an ad account.
    *   Recovery: `marketing.metaAds.connection.status.get`.
    * - `META_ADS_REAUTHENTICATION_REQUIRED`: The stored Meta Ads credential is missing, expired, or
@@ -11651,9 +11074,6 @@ export interface MarketingFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `META_ADS_CONNECTION_REQUIRED`: The tenant has not connected Meta Ads or selected an ad account.
    *   Recovery: `marketing.metaAds.connection.status.get`.
    * - `META_ADS_REAUTHENTICATION_REQUIRED`: The stored Meta Ads credential is missing, expired, or
@@ -11707,9 +11127,6 @@ export interface MarketingFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `META_ADS_CONNECTION_REQUIRED`: The tenant has not connected Meta Ads or selected an ad account.
    *   Recovery: `marketing.metaAds.connection.status.get`.
    * - `META_ADS_REAUTHENTICATION_REQUIRED`: The stored Meta Ads credential is missing, expired, or
@@ -11831,9 +11248,6 @@ export interface MarketingFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `META_ADS_CONNECTION_REQUIRED`: The tenant has not connected Meta Ads or selected an ad account.
    *   Recovery: `marketing.metaAds.connection.status.get`.
    * - `META_ADS_REAUTHENTICATION_REQUIRED`: The stored Meta Ads credential is missing, expired, or
@@ -11918,13 +11332,11 @@ export interface MarketingFlatMethods {
    * marketing.metaAds.pixels.list; calling again with the previous values restores them. This
    * changes configuration only and sends no events.
    *
-   * Operation `marketing.metaAds.conversionSettings.update` (mutation, beta, contract v2).
+   * Operation `marketing.metaAds.conversionSettings.update` (mutation, beta, contract v3).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
    * set, and its retries reuse that key.
    *
    * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `META_ADS_CONNECTION_REQUIRED`: The tenant has not connected Meta Ads or selected an ad account.
    *   Recovery: `marketing.metaAds.connection.status.get`.
    * - `META_ADS_REAUTHENTICATION_REQUIRED`: The stored Meta Ads credential is missing, expired, or
@@ -12005,9 +11417,6 @@ export interface MarketingFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `META_ADS_CONNECTION_REQUIRED`: The tenant has not connected Meta Ads or selected an ad account.
    *   Recovery: `marketing.metaAds.connection.status.get`.
    * - `META_ADS_REAUTHENTICATION_REQUIRED`: The stored Meta Ads credential is missing, expired, or
@@ -12240,9 +11649,6 @@ export interface MarketingFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `META_ADS_CONNECTION_REQUIRED`: The tenant has not connected Meta Ads or selected an ad account.
    *   Recovery: `marketing.metaAds.connection.status.get`.
    * - `META_ADS_REAUTHENTICATION_REQUIRED`: The stored Meta Ads credential is missing, expired, or
@@ -12285,7 +11691,7 @@ export interface MarketingFlatMethods {
    * campaigns. Nothing is delivered until the campaign, ad group and an ad are active. Requires an
    * owner or administrator.
    *
-   * Operation `marketing.openaiAds.adGroups.create` (mutation, beta, contract v2).
+   * Operation `marketing.openaiAds.adGroups.create` (mutation, beta, contract v3).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
    * set, and its retries reuse that key.
    * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -12295,9 +11701,6 @@ export interface MarketingFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `OPENAI_ADS_CONNECTION_REQUIRED`: ChatGPT Ads is not connected. Recovery:
    *   `operations.discovery.get`.
    * - `OPENAI_ADS_API_KEY_INVALID`: OpenAI rejected the stored Ads API key. Recovery:
@@ -12391,7 +11794,7 @@ export interface MarketingFlatMethods {
    *
    * Returns the ad groups of one ChatGPT Ads campaign with status, context hints and maximum bid in
    * micros of the account currency. Pass nextCursor as cursor for the next page; null on the last
-   * page.
+   * page. Use include for description. Read one with marketing.openaiAds.adGroups.get.
    *
    * Operation `marketing.openaiAds.adGroups.list` (query, beta, contract v2).
    * Cursor-paginated: `iterate("marketing.openaiAds.adGroups.list", input)` walks every page.
@@ -12433,7 +11836,7 @@ export interface MarketingFlatMethods {
    * event. Returns the previous values to revert with the same operation. Requires an owner or
    * administrator.
    *
-   * Operation `marketing.openaiAds.adGroups.update` (mutation, beta, contract v2).
+   * Operation `marketing.openaiAds.adGroups.update` (mutation, beta, contract v3).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
    * set, and its retries reuse that key.
    * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -12443,9 +11846,6 @@ export interface MarketingFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `OPENAI_ADS_CONNECTION_REQUIRED`: ChatGPT Ads is not connected. Recovery:
    *   `operations.discovery.get`.
    * - `OPENAI_ADS_API_KEY_INVALID`: OpenAI rejected the stored Ads API key. Recovery:
@@ -12501,9 +11901,6 @@ export interface MarketingFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `OPENAI_ADS_CONNECTION_REQUIRED`: ChatGPT Ads is not connected. Recovery:
    *   `operations.discovery.get`.
    * - `OPENAI_ADS_API_KEY_INVALID`: OpenAI rejected the stored Ads API key. Recovery:
@@ -12599,7 +11996,9 @@ export interface MarketingFlatMethods {
    * List marketing openai ads ads.
    *
    * Returns the ads of one ChatGPT Ads ad group with status, review status and creative (title,
-   * text, landing page, images). Pass nextCursor as cursor for the next page; null on the last page.
+   * landing page, images). Include creative.body for ad text and servingIssues for delivery
+   * problems. Pass nextCursor as cursor for the next page; null on the last page. Read one with
+   * marketing.openaiAds.ads.get.
    *
    * Operation `marketing.openaiAds.ads.list` (query, beta, contract v2).
    * Cursor-paginated: `iterate("marketing.openaiAds.ads.list", input)` walks every page.
@@ -12686,9 +12085,6 @@ export interface MarketingFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `OPENAI_ADS_CONNECTION_REQUIRED`: ChatGPT Ads is not connected. Recovery:
    *   `operations.discovery.get`.
    * - `OPENAI_ADS_API_KEY_INVALID`: OpenAI rejected the stored Ads API key. Recovery:
@@ -12744,7 +12140,7 @@ export interface MarketingFlatMethods {
    * (lead_created, appointment_scheduled or order_created) that moreflow set up on connect and needs
    * conversion bidding enabled by OpenAI, otherwise use clicks. Requires an owner or administrator.
    *
-   * Operation `marketing.openaiAds.campaigns.create` (mutation, beta, contract v2).
+   * Operation `marketing.openaiAds.campaigns.create` (mutation, beta, contract v3).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
    * set, and its retries reuse that key.
    * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -12754,9 +12150,6 @@ export interface MarketingFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `OPENAI_ADS_CONNECTION_REQUIRED`: ChatGPT Ads is not connected. Recovery:
    *   `operations.discovery.get`.
    * - `OPENAI_ADS_API_KEY_INVALID`: OpenAI rejected the stored Ads API key. Recovery:
@@ -12857,6 +12250,7 @@ export interface MarketingFlatMethods {
    * Returns the campaigns of the connected ChatGPT Ads (OpenAI Ads) account, newest first, with
    * status, bidding type, budget in micros of the account currency, targeted countries and
    * conversion event settings. Pass nextCursor as cursor for the next page; null on the last page.
+   * Use include for description. Read one with marketing.openaiAds.campaigns.get.
    *
    * Operation `marketing.openaiAds.campaigns.list` (query, beta, contract v2).
    * Cursor-paginated: `iterate("marketing.openaiAds.campaigns.list", input)` walks every page.
@@ -12898,7 +12292,7 @@ export interface MarketingFlatMethods {
    * Bidding type and conversion event cannot change; create a new campaign instead. Returns the
    * previous values to revert with the same operation. Requires an owner or administrator.
    *
-   * Operation `marketing.openaiAds.campaigns.update` (mutation, beta, contract v2).
+   * Operation `marketing.openaiAds.campaigns.update` (mutation, beta, contract v3).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
    * set, and its retries reuse that key.
    * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -12908,9 +12302,6 @@ export interface MarketingFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `OPENAI_ADS_CONNECTION_REQUIRED`: ChatGPT Ads is not connected. Recovery:
    *   `operations.discovery.get`.
    * - `OPENAI_ADS_API_KEY_INVALID`: OpenAI rejected the stored Ads API key. Recovery:
@@ -12998,9 +12389,6 @@ export interface MarketingFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `OPENAI_ADS_TRACKING_NOT_READY`: ChatGPT Ads conversion tracking is not ready. Recovery:
    *   `operations.discovery.get`.
    * - `OPENAI_ADS_CONVERSIONS_KEY_UNAVAILABLE`: The stored Conversions API key could not be read or
@@ -13042,9 +12430,6 @@ export interface MarketingFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `OPENAI_ADS_TRACKING_NOT_READY`: ChatGPT Ads conversion tracking is not ready. Recovery:
    *   `operations.discovery.get`.
    * - `OPENAI_ADS_CONVERSIONS_KEY_UNAVAILABLE`: The stored Conversions API key could not be read.
@@ -13080,9 +12465,6 @@ export interface MarketingFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `OPENAI_ADS_CONNECTION_REQUIRED`: ChatGPT Ads is not connected. Recovery:
    *   `operations.discovery.get`.
    * - `OPENAI_ADS_API_KEY_INVALID`: OpenAI rejected the stored Ads API key. Recovery:
@@ -13237,9 +12619,6 @@ export interface MarketingFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `OPENAI_ADS_CONNECTION_REQUIRED`: ChatGPT Ads is not connected. Recovery:
    *   `operations.discovery.get`.
    * - `OPENAI_ADS_API_KEY_INVALID`: OpenAI rejected the stored Ads API key. Recovery:
@@ -13346,9 +12725,6 @@ export interface MarketingFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `INSUFFICIENT_HISTORY`: Not enough persisted performance history exists to establish a baseline
    *   for the target. Recovery: `operations.discovery.get`.
    *
@@ -13404,9 +12780,6 @@ export interface MarketingFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: The marketing target revision changed before it could be deleted. Recovery:
    *   `operations.discovery.get`.
    *
@@ -13472,7 +12845,7 @@ export interface MarketingFlatMethods {
    * Lists the account marketing targets, optionally filtered by active or retired status. Each
    * target includes its immutable creation baseline, current value over its evaluation window,
    * delta, trend, and whether the caller can manage it. Current values come from persisted marketing
-   * performance history.
+   * performance history. Use include for retirementReason. Read one with marketing.targets.get.
    *
    * Operation `marketing.targets.list` (query, beta, contract v1).
    * Cursor-paginated: `iterate("marketing.targets.list", input)` walks every page.
@@ -13519,9 +12892,6 @@ export interface MarketingFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: The marketing target revision changed before the update could be applied. Recovery:
    *   `operations.discovery.get`.
    *
@@ -13615,9 +12985,6 @@ export interface MarketingFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: TikTok Ads is not connected or no advertiser account is selected. Recovery:
    *   `operations.discovery.get`.
    * - `TIKTOK_ADS_INVALID_RESPONSE`: TikTok Ads returned an invalid ad group payload. Recovery:
@@ -13663,13 +13030,15 @@ export interface MarketingFlatMethods {
   /**
    * Update marketing TikTok ads ad group budget.
    *
-   * Updates the budget of one TikTok ad group (numeric id) to budgetCents in the advertiser
-   * currency, keeping its existing budget mode: per day for a daily budget, the total for the whole
-   * schedule for a lifetime (total) budget. Increases of more than 500 within 24 hours, cumulative
-   * across calls and measured on the lifetime amount for total budgets, need explicit user approval.
-   * TikTok requires a new budget of at least 105% of the spend so far, which matters for lifetime
-   * budgets. Records an integration audit entry and returns the previous budget for rollback. A
-   * financial commitment bounded by the account cost policy; requires an owner or administrator.
+   * With a Smart+ dynamic daily budget, the daily amount is an average. TikTok may spend up to 125%
+   * of it on a single day. Updates the budget of one TikTok ad group (numeric id) to budgetCents in
+   * the advertiser currency, keeping its existing budget mode: per day for a daily budget, the total
+   * for the whole schedule for a lifetime (total) budget. Increases of more than 500 within 24
+   * hours, cumulative across calls and measured on the lifetime amount for total budgets, need
+   * explicit user approval. TikTok requires a new budget of at least 105% of the spend so far, which
+   * matters for lifetime budgets. Records an integration audit entry and returns the previous budget
+   * for rollback. A financial commitment bounded by the account cost policy; requires an owner or
+   * administrator.
    *
    * Operation `marketing.tiktokAds.adGroupBudget.update` (mutation, beta, contract v2).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
@@ -13681,9 +13050,6 @@ export interface MarketingFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: TikTok Ads is not connected or no advertiser account is selected. Recovery:
    *   `operations.discovery.get`.
    * - `TIKTOK_CAMPAIGN_BUDGET_REQUIRED`: Campaign budget optimization is enabled; update the campaign
@@ -13730,10 +13096,11 @@ export interface MarketingFlatMethods {
    * interest and behaviour categories (marketing.tiktokAds.targeting.interests.list) and included or
    * excluded audiences (marketing.tiktokAds.audiences.list). The goal must fit the campaign
    * objective (reach: reach or show; traffic: click; video_views: engaged_view or
-   * engaged_view_fifteen; lead_generation: lead_generation, sent as an Instant Form lead ad group;
-   * web_conversions: convert), otherwise TIKTOK_OPTIMIZATION_GOAL_MISMATCH names the fitting goal.
-   * optimizationGoal convert also needs a pixelId (or pixelCode) of this advertiser and its
-   * optimizationEvent from marketing.tiktokAds.pixels.list. Created disabled so no spend occurs
+   * engaged_view_fifteen), otherwise TIKTOK_OPTIMIZATION_GOAL_MISMATCH names the fitting goal. For
+   * lead_generation and web_conversions use Smart+ automatic optimisation with lead_generation and
+   * convert respectively. Convert requires an advertiser pixelId or pixelCode and optimizationEvent
+   * from marketing.tiktokAds.pixels.list. Daily amounts are averages and TikTok may spend up to 125%
+   * on a single day. Replace retired manual campaigns first. Created disabled so no spend occurs
    * until enabled. Returns the numeric ad group id. A financial commitment that always requires
    * confirmation and an owner or administrator.
    *
@@ -13747,9 +13114,6 @@ export interface MarketingFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: TikTok Ads is not connected or no advertiser account is selected. Recovery:
    *   `operations.discovery.get`.
    * - `TIKTOK_ADS_INVALID_RESPONSE`: TikTok Ads returned an invalid resource payload. Recovery:
@@ -13955,7 +13319,8 @@ export interface MarketingFlatMethods {
   /**
    * Update marketing TikTok ads ad group.
    *
-   * Updates only the given fields of one ad group (numeric adGroupId) of the tenant-selected TikTok
+   * Smart+ supports changes to name, schedule end and dayparting here. For other campaigns, updates
+   * only the given fields of one ad group (numeric adGroupId) of the tenant-selected TikTok
    * advertiser: name, scheduleEndTime (UTC "YYYY-MM-DD HH:mm:ss", null to run continuously; a total
    * budget keeps an end), dayparting windows (null for all day), pacing, locations, gender,
    * operating systems, age groups, languages, interest and behaviour categories and included or
@@ -13977,9 +13342,6 @@ export interface MarketingFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: TikTok Ads is not connected or no advertiser account is selected. Recovery:
    *   `operations.discovery.get`.
    * - `TIKTOK_ADS_INVALID_RESPONSE`: TikTok Ads returned an invalid resource payload. Recovery:
@@ -14051,11 +13413,14 @@ export interface MarketingFlatMethods {
    * as unable to use them fails with TIKTOK_CUSTOM_IDENTITY_UNAVAILABLE on the TikTok placement).
    * The identity is verified against the advertiser, image and carousel ads are checked against
    * their specs, and a format the ad group placements cannot serve fails with
-   * TIKTOK_AD_FORMAT_PLACEMENT_MISMATCH naming the compatible placements. Created disabled; enable
-   * the ad, ad group, and campaign with marketing.tiktokAds.resourceStatus.update to start delivery.
-   * Returns the numeric ad id. Click tagging: the landing page URL gets the UTMs it does not set
-   * (utm_source=tiktok, utm_medium=paid_social, utm_campaign=__CAMPAIGN_NAME__, utm_content=__CID__,
-   * the ad id); UTMs it already sets are kept. Requires confirmation and an owner or administrator.
+   * TIKTOK_AD_FORMAT_PLACEMENT_MISMATCH naming the compatible placements. Lead generation and web
+   * conversions require Smart+ automatic optimisation. Use a video or carousel and a reviewed CTA
+   * for the dynamic portfolio. Use pageId for Instant Forms. Replace retired manual campaigns first.
+   * Created disabled; enable the ad, ad group, and campaign with
+   * marketing.tiktokAds.resourceStatus.update to start delivery. Returns the numeric ad id. Click
+   * tagging: the landing page URL gets the UTMs it does not set (utm_source=tiktok,
+   * utm_medium=paid_social, utm_campaign=__CAMPAIGN_NAME__, utm_content=__CID__, the ad id); UTMs it
+   * already sets are kept. Requires confirmation and an owner or administrator.
    *
    * Operation `marketing.tiktokAds.ads.create` (mutation, beta, contract v2).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
@@ -14067,9 +13432,6 @@ export interface MarketingFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: TikTok Ads is not connected or no advertiser account is selected. Recovery:
    *   `operations.discovery.get`.
    * - `INVALID_INPUT`: Ad input failed validation. Recovery: `operations.discovery.get`.
@@ -14182,12 +13544,12 @@ export interface MarketingFlatMethods {
    *
    * Lists up to limit (default 50, max 100) ads of the selected TikTok advertiser, optionally
    * narrowed to one campaignId and/or adGroupId, with ad, ad group and campaign ids, status and
-   * secondary status, format, videoId or imageIds, ad text, landing page, call to action, posting
-   * identity, and ad-level reporting metrics (spendCents, impressions, clicks, conversions, CTR,
-   * CPA) between startDate and endDate (YYYY-MM-DD, at most 365 days). Use the id with
+   * secondary status, format, videoId or imageIds, optional ad text, landing page, call to action,
+   * posting identity, and ad-level reporting metrics (spendCents, impressions, clicks, conversions,
+   * CTR, CPA) between startDate and endDate (YYYY-MM-DD, at most 365 days). Use the id with
    * marketing.tiktokAds.resourceStatus.update (resourceType ad) and
    * marketing.tiktokAds.creativeSignals.list for video watch signals. Requires a connected TikTok
-   * Ads account. Read-only.
+   * Ads account. Read-only. Use include for adText. Read one with marketing.tiktokAds.ads.get.
    *
    * Operation `marketing.tiktokAds.ads.list` (query, beta, contract v2).
    * Cursor-paginated: `iterate("marketing.tiktokAds.ads.list", input)` walks every page.
@@ -14229,24 +13591,24 @@ export interface MarketingFlatMethods {
   /**
    * Update marketing TikTok ads ad.
    *
-   * Updates one ad of the tenant-selected TikTok advertiser by numeric adId: name, adText (max 100
-   * characters), callToAction (v1.3 set), landingPageUrl (or pageId, the Instant Form a
-   * lead_generation ad opens instead; the ads.create destination rule applies), and/or the creative,
-   * swapped with exactly one ads.create creative source (videoId with coverImageId, imageIds for a
-   * single-image or carousel ad with musicId from marketing.tiktokAds.music.list, or tiktokItemId of
-   * an authorized post for a Spark Ad), and optionally the posting identity (identityType with
-   * identityId, for example AUTH_CODE when swapping in an authorized post). Only the passed fields
-   * change; the ad format cannot change (TIKTOK_AD_FORMAT_CHANGE_NOT_SUPPORTED points at
-   * ads.create). The current ad is read first (as marketing.tiktokAds.ads.get does); an unknown ad
-   * fails with NOT_FOUND pointing at marketing.tiktokAds.ads.list, a request that changes nothing
-   * with TIKTOK_AD_UPDATE_NO_CHANGES, an identity that cannot post the creative with
-   * TIKTOK_IDENTITY_CREATIVE_MISMATCH, and a format the ad group placements cannot serve with
-   * TIKTOK_AD_FORMAT_PLACEMENT_MISMATCH. The ad keeps its status; TikTok reviews the changed ad
-   * again, and an active ad may pause delivery until approved. Returns previous and current values
-   * (pass previous back to restore) and the audit event. Click tagging: the landing page URL gets
-   * the UTMs it does not set (utm_source=tiktok, utm_medium=paid_social,
-   * utm_campaign=__CAMPAIGN_NAME__, utm_content=__CID__, the ad id); UTMs it already sets are kept.
-   * Requires confirmation and an owner or administrator.
+   * Smart+ supports name and text changes here. For other campaigns, updates one ad of the
+   * tenant-selected TikTok advertiser by numeric adId: name, adText (max 100 characters),
+   * callToAction (v1.3 set), landingPageUrl (or pageId, the Instant Form a lead_generation ad opens
+   * instead; the ads.create destination rule applies), and/or the creative, swapped with exactly one
+   * ads.create creative source (videoId with coverImageId, imageIds for a single-image or carousel
+   * ad with musicId from marketing.tiktokAds.music.list, or tiktokItemId of an authorized post for a
+   * Spark Ad), and optionally the posting identity (identityType with identityId, for example
+   * AUTH_CODE when swapping in an authorized post). Only the passed fields change; the ad format
+   * cannot change (TIKTOK_AD_FORMAT_CHANGE_NOT_SUPPORTED points at ads.create). The current ad is
+   * read first (as marketing.tiktokAds.ads.get does); an unknown ad fails with NOT_FOUND pointing at
+   * marketing.tiktokAds.ads.list, a request that changes nothing with TIKTOK_AD_UPDATE_NO_CHANGES,
+   * an identity that cannot post the creative with TIKTOK_IDENTITY_CREATIVE_MISMATCH, and a format
+   * the ad group placements cannot serve with TIKTOK_AD_FORMAT_PLACEMENT_MISMATCH. The ad keeps its
+   * status; TikTok reviews the changed ad again, and an active ad may pause delivery until approved.
+   * Returns previous and current values (pass previous back to restore) and the audit event. Click
+   * tagging: the landing page URL gets the UTMs it does not set (utm_source=tiktok,
+   * utm_medium=paid_social, utm_campaign=__CAMPAIGN_NAME__, utm_content=__CID__, the ad id); UTMs it
+   * already sets are kept. Requires confirmation and an owner or administrator.
    *
    * Operation `marketing.tiktokAds.ads.update` (mutation, beta, contract v3).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
@@ -14258,9 +13620,6 @@ export interface MarketingFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: TikTok Ads is not connected or no advertiser account is selected. Recovery:
    *   `operations.discovery.get`.
    * - `TIKTOK_ADS_INVALID_RESPONSE`: TikTok Ads returned an invalid resource payload. Recovery:
@@ -14341,9 +13700,6 @@ export interface MarketingFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `TIKTOK_ADS_CONNECTION_REQUIRED`: TikTok Ads is not connected or no advertiser account is
    *   selected. Recovery: `operations.discovery.get`.
    * - `TIKTOK_ADS_REAUTHENTICATION_REQUIRED`: The stored TikTok Ads credential is missing, expired, or
@@ -14383,11 +13739,12 @@ export interface MarketingFlatMethods {
    * Reads one page (limit up to 100, continue with cursor = nextCursor) of the custom and lookalike
    * audiences the selected TikTok advertiser owns or was shared, with audienceId, name,
    * audienceType, sub type, coverageCount (matched users), isValid (false while calculating or after
-   * expiry), isExpiring, shared and owner flags, lookalike settings, status messages, and create and
-   * expiry times, plus nextCursor (null on the last page). Optionally filter by audienceIds. Returns
-   * audience metadata only, never customer data. Use a valid audienceId to include or exclude the
-   * audience in TikTok ad group targeting. Requires a connected TikTok Ads account authorized for
-   * audience management. Read-only.
+   * expiry), isExpiring, shared and owner flags, optional lookalike settings and status messages,
+   * and create and expiry times, plus nextCursor (null on the last page). Optionally filter by
+   * audienceIds. Returns audience metadata only, never customer data. Use a valid audienceId to
+   * include or exclude the audience in TikTok ad group targeting. Requires a connected TikTok Ads
+   * account authorized for audience management. Read-only. Use include for lookalikeSpec or
+   * statusMessage.
    *
    * Operation `marketing.tiktokAds.audiences.list` (query, beta, contract v2).
    * Cursor-paginated: `iterate("marketing.tiktokAds.audiences.list", input)` walks every page.
@@ -14439,14 +13796,16 @@ export interface MarketingFlatMethods {
   /**
    * Update marketing TikTok ads campaign budget.
    *
-   * Updates the campaign budget of one TikTok campaign (numeric campaignId) to budgetCents in the
-   * advertiser currency, keeping its budget mode (daily or lifetime), and records an integration
-   * audit entry. Returns the previous budget for rollback. With campaign budget optimization this is
-   * the only budget of the campaign; a campaign without a campaign budget (BUDGET_MODE_INFINITE)
-   * fails with TIKTOK_AD_GROUP_BUDGET_REQUIRED pointing at marketing.tiktokAds.adGroupBudget.update.
-   * Increases are measured cumulatively per campaign over a rolling 24 hours; more than the account
-   * cost boundary of 500 fails with CONFIRMATION_REQUIRED (details.approvalRequirement) until the
-   * user approves the exact change. A financial commitment; requires an owner or administrator.
+   * With a Smart+ dynamic daily budget, the daily amount is an average. TikTok may spend up to 125%
+   * of it on a single day. Updates the campaign budget of one TikTok campaign (numeric campaignId)
+   * to budgetCents in the advertiser currency, keeping its budget mode (daily or lifetime), and
+   * records an integration audit entry. Returns the previous budget for rollback. With campaign
+   * budget optimization this is the only budget of the campaign; a campaign without a campaign
+   * budget (BUDGET_MODE_INFINITE) fails with TIKTOK_AD_GROUP_BUDGET_REQUIRED pointing at
+   * marketing.tiktokAds.adGroupBudget.update. Increases are measured cumulatively per campaign over
+   * a rolling 24 hours; more than the account cost boundary of 500 fails with CONFIRMATION_REQUIRED
+   * (details.approvalRequirement) until the user approves the exact change. A financial commitment;
+   * requires an owner or administrator.
    *
    * Operation `marketing.tiktokAds.campaignBudget.update` (mutation, beta, contract v2).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
@@ -14458,9 +13817,6 @@ export interface MarketingFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: TikTok Ads is not connected or no advertiser account is selected. Recovery:
    *   `operations.discovery.get`.
    * - `TIKTOK_ADS_INVALID_RESPONSE`: TikTok Ads returned an invalid campaign payload. Recovery:
@@ -14498,16 +13854,19 @@ export interface MarketingFlatMethods {
   /**
    * Create marketing TikTok ads campaign.
    *
-   * Creates a campaign in the connected TikTok advertiser account with the given name and objective,
-   * always disabled so nothing is delivered until an ad group and ad exist and it is enabled
-   * explicitly. Optional campaignBudget (budgetMode budget_mode_day or budget_mode_total,
-   * budgetCents up to the account cost boundary of 500) turns on campaign budget optimization:
-   * TikTok then spreads that budget across the ad groups, which carry no budget of their own, and
-   * later changes go through marketing.tiktokAds.campaignBudget.update. Without it each ad group has
-   * its own budget. Returns the numeric campaign id. Reversible by disabling; requires confirmation
-   * and an owner or administrator.
+   * Creates a campaign in the connected TikTok advertiser account with the given name and objective
+   * (reach, traffic, video_views, lead_generation or web_conversions), always disabled so nothing is
+   * delivered until an ad group and ad exist and it is enabled explicitly. Lead generation and web
+   * conversions use Smart+ automatic optimisation. The daily amount is an average and TikTok may
+   * spend up to 125% of it on a single day (maximum average 400). Optional campaignBudget
+   * (budgetMode budget_mode_day or budget_mode_total, budgetCents up to the account cost boundary of
+   * 500) turns on campaign budget optimization: TikTok then spreads that budget across the ad
+   * groups, which carry no budget of their own, and later changes go through
+   * marketing.tiktokAds.campaignBudget.update. Without it each ad group has its own budget. Returns
+   * the numeric campaign id. Reversible by disabling; requires confirmation and an owner or
+   * administrator.
    *
-   * Operation `marketing.tiktokAds.campaigns.create` (mutation, beta, contract v2).
+   * Operation `marketing.tiktokAds.campaigns.create` (mutation, beta, contract v3).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
    * set, and its retries reuse that key.
    * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -14517,9 +13876,6 @@ export interface MarketingFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: TikTok Ads is not connected or no advertiser account is selected. Recovery:
    *   `operations.discovery.get`.
    * - `PROVIDER_ERROR`: TikTok Ads API request failed. Recovery: `operations.discovery.get`.
@@ -14669,9 +14025,6 @@ export interface MarketingFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: TikTok Ads is not connected or no advertiser account is selected. Recovery:
    *   `operations.discovery.get`.
    * - `TIKTOK_ADS_INVALID_RESPONSE`: TikTok Ads returned an invalid campaign payload. Recovery:
@@ -14747,9 +14100,6 @@ export interface MarketingFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `TIKTOK_CONNECTION_REQUIRED`: TikTok Events API integration is not connected. Recovery:
    *   `operations.discovery.get`.
    * - `TIKTOK_BACKFILL_FAILED`: TikTok conversion backfill delivery failed. Recovery:
@@ -14817,9 +14167,6 @@ export interface MarketingFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `TIKTOK_CONNECTION_REQUIRED`: TikTok Events API integration is not connected. Recovery:
    *   `operations.discovery.get`.
    * - `TIKTOK_PIXEL_REQUIRED`: No TikTok pixel id is configured. Recovery: `operations.discovery.get`.
@@ -15034,9 +14381,6 @@ export interface MarketingFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: TikTok Ads is not connected or no advertiser account is selected. Recovery:
    *   `operations.discovery.get`.
    * - `PROVIDER_ERROR`: TikTok Ads lead import request failed. Recovery: `operations.discovery.get`.
@@ -15097,9 +14441,6 @@ export interface MarketingFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: TikTok Ads is not connected or no advertiser account is selected. Recovery:
    *   `operations.discovery.get`.
    * - `TIKTOK_SOURCE_AUDIENCE_NOT_FOUND`: Source audience was not found. Recovery:
@@ -15316,9 +14657,6 @@ export interface MarketingFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: TikTok Ads is not connected or no advertiser account is selected. Recovery:
    *   `operations.discovery.get`.
    * - `TIKTOK_ADS_INVALID_RESPONSE`: TikTok Ads returned an invalid resource payload. Recovery:
@@ -15367,9 +14705,6 @@ export interface MarketingFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: TikTok Ads is not connected or no advertiser account is selected. Recovery:
    *   `operations.discovery.get`.
    * - `PROVIDER_ERROR`: TikTok Ads API request failed. Recovery: `operations.discovery.get`.
@@ -15413,7 +14748,7 @@ export interface MarketingFlatMethods {
    * to match it (see marketing.tiktokAds.audiences.list). Segments are limited to 50,000 clients.
    * Uploaded data cannot be recalled; requires confirmation and an owner or administrator.
    *
-   * Operation `marketing.tiktokAds.segmentAudiences.create` (mutation, beta, contract v2).
+   * Operation `marketing.tiktokAds.segmentAudiences.create` (mutation, beta, contract v3).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
    * set, and its retries reuse that key.
    * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -15423,9 +14758,6 @@ export interface MarketingFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: TikTok Ads is not connected or no advertiser account is selected. Recovery:
    *   `operations.discovery.get`.
    * - `CLIENT_OWNER_FILTER_INVALID`: Segment filter specifies an invalid client owner value. Recovery:
@@ -15507,9 +14839,6 @@ export interface MarketingFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: TikTok Ads is not connected or no advertiser account is selected. Recovery:
    *   `operations.discovery.get`.
    * - `TIKTOK_SPARK_AUTH_CODE_REJECTED`: The Spark Ads authorization code was rejected by TikTok.
@@ -15612,7 +14941,7 @@ export interface MarketingFlatMethods {
    * the actionScene of each behaviour category, as one items list where kind tells interest from
    * behavior (the two id spaces are separate). Narrow with kinds; category names come in language
    * (default en). Use the ids as interest or behaviour targeting of a TikTok ad group. Requires a
-   * connected TikTok Ads account. Read-only.
+   * connected TikTok Ads account. Read-only. Use include for description.
    *
    * Operation `marketing.tiktokAds.targeting.interests.list` (query, beta, contract v2).
    * Cursor-paginated: `iterate("marketing.tiktokAds.targeting.interests.list", input)` walks every
@@ -15714,7 +15043,7 @@ export interface MarketingFlatMethods {
    * targetable with these settings, plus the parent locations of the matches. Pass the chosen
    * locationId values as locationIds to marketing.tiktokAds.adGroups.create; never guess location
    * ids. Do not combine a country with one of its own provinces or cities. Requires a connected
-   * TikTok Ads account. Read-only.
+   * TikTok Ads account. Read-only. Use include for description.
    *
    * Operation `marketing.tiktokAds.targeting.locations.list` (query, beta, contract v2).
    * Cursor-paginated: `iterate("marketing.tiktokAds.targeting.locations.list", input)` walks every

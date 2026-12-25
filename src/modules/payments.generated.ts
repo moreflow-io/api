@@ -1,45 +1,45 @@
 // Generated from the public operation registry and committed contract snapshots by
 // scripts/generate-public-api-client.ts. Do not hand-edit this file.
 
-import type { ApiJsonValue, ApiClientId, OperationInvoker, PublicApiOperationMetadata, RequestOptions } from '../client-core.js';
-import { declaredErrors } from '../error-templates.generated.js';
-import type { ApiOperationError, ContractsGetOutputPayments } from '../shared-types.generated.js';
+import type { ApiJsonValue, OperationInvoker, PublicApiOperationMetadata, RequestOptions } from '../client-core.js';
+
+import type { ApiOperationError, StandardApiErrorCode, ContractsGetOutputPayments } from '../shared-types.generated.js';
 
 export type PaymentsContractMap = {
   "payments.create": {
-    input: { clientId?: ApiClientId | undefined; contractId?: string | undefined; invoiceId?: string | undefined; meetingId?: string | undefined; type?: ("product") | ("contract") | ("meeting") | undefined; totalNetCents: number; totalGrossCents: number; amountCents?: number | undefined; currency: string; provider: string; paymentMethod?: ("card") | ("klarna") | ("paypal") | ("visa") | ("mastercard") | ("amex") | ("stripe") | ("stripe_card") | ("bank_transfer") | ("transfer") | ("external_payment") | ("manual") | undefined; items?: Array<Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>> | undefined; metadata?: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)> | undefined; } & { confirm?: true | undefined; };
-    output: { id: string; clientId: (ApiClientId) | (null); contractId: (string) | (null); invoiceId: (string) | (null); meetingId: (string) | (null); status: ("pending") | ("requires_action") | ("succeeded") | ("failed") | ("refunded") | ("cancelled") | ("voided"); type: ("product") | ("contract") | ("meeting"); amountCents: number; currency: string; provider: string; paymentMethod: ("card") | ("klarna") | ("paypal") | ("visa") | ("mastercard") | ("amex") | ("stripe") | ("stripe_card") | ("bank_transfer") | ("transfer") | ("external_payment") | ("manual"); createdAt: string; updatedAt: string; lineItems: Array<{ productId: (string) | (null); name: string; description: (string) | (null); quantity: number; unitNetCents: number; unitGrossCents: number; currency: string; vatPercentage: number; vatExemptionReason: (string) | (null); priceBasis: (("net") | ("gross")) | (null); }>; replayed: boolean; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("IDEMPOTENCY_CONFLICT") | ("CONFLICT")>;
+    input: { clientId?: string | undefined; contractId?: string | undefined; invoiceId?: string | undefined; meetingId?: string | undefined; type?: ("product") | ("contract") | ("meeting") | undefined; totalNetCents: number; totalGrossCents: number; amountCents?: number | undefined; currency: ("EUR") | ("USD"); provider: string; paymentMethod?: ("card") | ("klarna") | ("paypal") | ("visa") | ("mastercard") | ("amex") | ("stripe") | ("stripe_card") | ("bank_transfer") | ("transfer") | ("external_payment") | ("manual") | undefined; items?: Array<Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>> | undefined; metadata?: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)> | undefined; } & { confirm?: true | undefined; };
+    output: { id: string; clientId: (string) | (null); contractId: (string) | (null); invoiceId: (string) | (null); meetingId: (string) | (null); status: ("pending") | ("requires_action") | ("succeeded") | ("failed") | ("refunded") | ("cancelled") | ("voided"); type: ("product") | ("contract") | ("meeting"); amountCents: number; currency: ("EUR") | ("USD"); provider: string; paymentMethod: ("card") | ("klarna") | ("paypal") | ("visa") | ("mastercard") | ("amex") | ("stripe") | ("stripe_card") | ("bank_transfer") | ("transfer") | ("external_payment") | ("manual"); createdAt: string; updatedAt: string; lineItems: Array<{ productId: (string) | (null); name: string; description: (string) | (null); quantity: number; unitNetCents: number; unitGrossCents: number; currency: ("EUR") | ("USD"); vatPercentage: number; vatExemptionReason: (string) | (null); priceBasis: (("net") | ("gross")) | (null); }>; dispute: ({ state: ("inquiry") | ("open") | ("won") | ("lost") | ("closed"); amountCents: number; currency: string; reason: (string) | (null); evidenceDueAt: (string) | (null); stateChangedAt: string; }) | (null); replayed: boolean; };
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "IDEMPOTENCY_KEY_REQUIRED" | "CONFLICT" | "INVALID_STATE">;
   };
   "payments.get": {
     input: { paymentId?: string | undefined; };
     output: ContractsGetOutputPayments;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode>;
   };
   "payments.list": {
-    input: { limit?: number | undefined; cursor?: string | undefined; clientId?: ApiClientId | undefined; contractId?: string | undefined; invoiceId?: string | undefined; meetingId?: string | undefined; status?: ("pending") | ("requires_action") | ("succeeded") | ("failed") | ("refunded") | ("cancelled") | ("voided") | undefined; type?: ("product") | ("contract") | ("meeting") | undefined; provider?: string | undefined; createdStartAt?: string | undefined; createdEndAt?: string | undefined; orderBy?: ("createdAt desc") | ("createdAt asc") | ("amountCents desc") | ("amountCents asc") | undefined; };
+    input: { limit?: number | undefined; cursor?: string | undefined; clientId?: string | undefined; contractId?: string | undefined; invoiceId?: string | undefined; meetingId?: string | undefined; status?: ("pending") | ("requires_action") | ("succeeded") | ("failed") | ("refunded") | ("cancelled") | ("voided") | undefined; type?: ("product") | ("contract") | ("meeting") | undefined; provider?: string | undefined; createdStartAt?: string | undefined; createdEndAt?: string | undefined; orderBy?: ("createdAt desc") | ("createdAt asc") | ("amountCents desc") | ("amountCents asc") | undefined; include?: Array<"lineItems"> | undefined; };
     output: { items: Array<ContractsGetOutputPayments>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR") | ("INVALID_STATE")>;
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR" | "INVALID_STATE">;
   };
   "payments.public.contractPayments.list": {
     input: { contractId: string; shortLink: string; limit?: number | undefined; cursor?: string | undefined; };
     output: { items: Array<{ id: string; contractId: (string) | (null); invoiceId: (string) | (null); status: string; type: string; paymentMethod: string; provider: string; amountCents: number; currency: string; receivedAt: (string) | (null); createdAt: string; updatedAt: string; }>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("INVALID_CURSOR")>;
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
   };
   "payments.refunds.create": {
     input: { paymentId: string; amountCents?: number | undefined; currency?: string | undefined; reason?: string | undefined; refundId?: string | undefined; } & { confirm?: true | undefined; };
-    output: { id: string; paymentId: string; paymentStatus: ("pending") | ("requires_action") | ("succeeded") | ("failed") | ("refunded") | ("cancelled") | ("voided"); provider: ("stripe") | ("paypal"); amountCents: number; currency: string; status: ("completed") | ("pending"); replayed: boolean; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("UNSUPPORTED_PROVIDER")>;
+    output: { id: string; paymentId: string; paymentStatus: ("pending") | ("requires_action") | ("succeeded") | ("failed") | ("refunded") | ("cancelled") | ("voided"); provider: ("stripe") | ("paypal"); amountCents: number; currency: ("EUR") | ("USD"); status: ("completed") | ("pending"); pendingReason: (("insufficient_balance") | ("processing")) | (null); replayed: boolean; };
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "UNSUPPORTED_PROVIDER">;
   };
   "payments.succeeded.count.get": {
     input: { receivedStartAt: string; receivedEndAt: string; };
     output: { id: "succeeded_payments_count"; count: number; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("PAYMENT_COUNT_UNAVAILABLE")>;
+    error: ApiOperationError<StandardApiErrorCode | "PAYMENT_COUNT_UNAVAILABLE">;
   };
   "payments.summary.get": {
     input: Record<string, never>;
-    output: { id: "payment_stats"; totalsByCurrency: Array<{ currency: string; invoicedGrossCents: number; collectedGrossCents: number; pendingGrossCents: number; }>; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    output: { id: "payment_stats"; totalsByCurrency: Array<{ currency: ("EUR") | ("USD"); invoicedGrossCents: number; collectedGrossCents: number; pendingGrossCents: number; }>; };
+    error: ApiOperationError<StandardApiErrorCode>;
   };
 };
 
@@ -65,9 +65,6 @@ export const paymentsOperationMetadata: Readonly<Record<PaymentsOperationId, Pub
     method: "paymentsCreate",
     contractUri: "moreflow://operations/payments.create/contract",
     outputSchemaUri: "moreflow://operations/payments.create/output-schema",
-    get errors() {
-      return declaredErrors("payments.create", [22,25,16,0,1,2,4,5,6,7,8,9,10,11,422,1302]);
-    }
   },
   "payments.get": {
     kind: "query",
@@ -78,9 +75,6 @@ export const paymentsOperationMetadata: Readonly<Record<PaymentsOperationId, Pub
     method: "paymentsGet",
     contractUri: "moreflow://operations/payments.get/contract",
     outputSchemaUri: "moreflow://operations/payments.get/output-schema",
-    get errors() {
-      return declaredErrors("payments.get", [22,25,16,0,2,3,4,7,8,9,10,11]);
-    }
   },
   "payments.list": {
     kind: "query",
@@ -91,9 +85,6 @@ export const paymentsOperationMetadata: Readonly<Record<PaymentsOperationId, Pub
     method: "paymentsList",
     contractUri: "moreflow://operations/payments.list/contract",
     outputSchemaUri: "moreflow://operations/payments.list/output-schema",
-    get errors() {
-      return declaredErrors("payments.list", [22,25,16,0,2,3,4,7,8,9,10,11,470,1303]);
-    }
   },
   "payments.public.contractPayments.list": {
     kind: "query",
@@ -104,9 +95,6 @@ export const paymentsOperationMetadata: Readonly<Record<PaymentsOperationId, Pub
     method: "paymentsPublicContractPaymentsList",
     contractUri: "moreflow://operations/payments.public.contractPayments.list/contract",
     outputSchemaUri: "moreflow://operations/payments.public.contractPayments.list/output-schema",
-    get errors() {
-      return declaredErrors("payments.public.contractPayments.list", [22,25,16,2,3,4,7,8,9,10,11,1304,1305]);
-    }
   },
   "payments.refunds.create": {
     kind: "mutation",
@@ -117,9 +105,6 @@ export const paymentsOperationMetadata: Readonly<Record<PaymentsOperationId, Pub
     method: "paymentsRefundsCreate",
     contractUri: "moreflow://operations/payments.refunds.create/contract",
     outputSchemaUri: "moreflow://operations/payments.refunds.create/output-schema",
-    get errors() {
-      return declaredErrors("payments.refunds.create", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,1306]);
-    }
   },
   "payments.succeeded.count.get": {
     kind: "query",
@@ -130,9 +115,6 @@ export const paymentsOperationMetadata: Readonly<Record<PaymentsOperationId, Pub
     method: "paymentsSucceededCountGet",
     contractUri: "moreflow://operations/payments.succeeded.count.get/contract",
     outputSchemaUri: "moreflow://operations/payments.succeeded.count.get/output-schema",
-    get errors() {
-      return declaredErrors("payments.succeeded.count.get", [22,25,16,0,2,3,4,7,8,9,10,11,1307]);
-    }
   },
   "payments.summary.get": {
     kind: "query",
@@ -143,9 +125,6 @@ export const paymentsOperationMetadata: Readonly<Record<PaymentsOperationId, Pub
     method: "paymentsSummaryGet",
     contractUri: "moreflow://operations/payments.summary.get/contract",
     outputSchemaUri: "moreflow://operations/payments.summary.get/output-schema",
-    get errors() {
-      return declaredErrors("payments.summary.get", [22,25,16,0,2,3,4,7,8,9,10,11]);
-    }
   },
 };
 
@@ -171,9 +150,6 @@ export interface PaymentsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: The resource changed concurrently, or linked client and contract records are
    *   inconsistent. Recovery: `payments.list`.
    *
@@ -202,9 +178,10 @@ export interface PaymentsModuleClient {
    * Get payment.
    *
    * Returns the public payment record for id with its business amounts, currency, provider, payment
-   * method, status, timestamps, and references to the client, contract, invoice, or meeting it
-   * settles. Provider, tenant, and internal settlement identifiers are omitted. Returns NOT_FOUND
-   * when no such payment exists; membership in the owning account is enforced. Read-only.
+   * method, status, timestamps, its most recent dispute (null without one), and references to the
+   * client, contract, invoice, or meeting it settles. Provider, tenant, and internal settlement
+   * identifiers are omitted. Returns NOT_FOUND when no such payment exists; membership in the owning
+   * account is enforced. Read-only.
    *
    * Operation `payments.get` (query, stable, contract v1).
    *
@@ -226,9 +203,9 @@ export interface PaymentsModuleClient {
    * List payments.
    *
    * Returns a cursor page of public payment records (default createdAt desc) with integer
-   * amountCents, currency, provider, paymentMethod, status, timestamps, and linked clientId,
-   * contractId, invoiceId, or meetingId. Provider, tenant, and internal settlement identifiers are
-   * omitted. Use payments.get to read one payment by id.
+   * amountCents, currency, provider, paymentMethod, status, timestamps, the most recent dispute
+   * (null without one), and linked clientId, contractId, invoiceId, or meetingId. Provider, tenant,
+   * and internal settlement identifiers are omitted. Use payments.get to read one payment by id.
    *
    * Operation `payments.list` (query, beta, contract v2).
    * Cursor-paginated: `iterate("payments.list", input)` walks every page.
@@ -304,9 +281,6 @@ export interface PaymentsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `UNSUPPORTED_PROVIDER`: The payment belongs to a provider that does not support refunds.
    *   Recovery: `payments.get`.
    *
@@ -405,9 +379,6 @@ export interface PaymentsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: The resource changed concurrently, or linked client and contract records are
    *   inconsistent. Recovery: `payments.list`.
    *
@@ -436,9 +407,10 @@ export interface PaymentsFlatMethods {
    * Get payment.
    *
    * Returns the public payment record for id with its business amounts, currency, provider, payment
-   * method, status, timestamps, and references to the client, contract, invoice, or meeting it
-   * settles. Provider, tenant, and internal settlement identifiers are omitted. Returns NOT_FOUND
-   * when no such payment exists; membership in the owning account is enforced. Read-only.
+   * method, status, timestamps, its most recent dispute (null without one), and references to the
+   * client, contract, invoice, or meeting it settles. Provider, tenant, and internal settlement
+   * identifiers are omitted. Returns NOT_FOUND when no such payment exists; membership in the owning
+   * account is enforced. Read-only.
    *
    * Operation `payments.get` (query, stable, contract v1).
    *
@@ -460,9 +432,9 @@ export interface PaymentsFlatMethods {
    * List payments.
    *
    * Returns a cursor page of public payment records (default createdAt desc) with integer
-   * amountCents, currency, provider, paymentMethod, status, timestamps, and linked clientId,
-   * contractId, invoiceId, or meetingId. Provider, tenant, and internal settlement identifiers are
-   * omitted. Use payments.get to read one payment by id.
+   * amountCents, currency, provider, paymentMethod, status, timestamps, the most recent dispute
+   * (null without one), and linked clientId, contractId, invoiceId, or meetingId. Provider, tenant,
+   * and internal settlement identifiers are omitted. Use payments.get to read one payment by id.
    *
    * Operation `payments.list` (query, beta, contract v2).
    * Cursor-paginated: `iterate("payments.list", input)` walks every page.
@@ -538,9 +510,6 @@ export interface PaymentsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `UNSUPPORTED_PROVIDER`: The payment belongs to a provider that does not support refunds.
    *   Recovery: `payments.get`.
    *

@@ -1,45 +1,45 @@
 // Generated from the public operation registry and committed contract snapshots by
 // scripts/generate-public-api-client.ts. Do not hand-edit this file.
 
-import type { ApiUserId, ApiJsonValue, OperationInvoker, PublicApiOperationMetadata, RequestOptions } from '../client-core.js';
-import { declaredErrors } from '../error-templates.generated.js';
-import type { ApiOperationError, BillingAiAutonomyBudgetGetOutput } from '../shared-types.generated.js';
+import type { ApiJsonValue, OperationInvoker, PublicApiOperationMetadata, RequestOptions } from '../client-core.js';
+
+import type { ApiOperationError, StandardApiErrorCode, BillingAiAutonomyBudgetGetOutput } from '../shared-types.generated.js';
 
 export type BillingContractMap = {
   "billing.aiAutonomyBudget.get": {
     input: Record<string, never>;
     output: BillingAiAutonomyBudgetGetOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode>;
   };
   "billing.aiAutonomyBudget.update": {
-    input: { currency?: "EUR" | undefined; budgetCents: (number) | (null); };
+    input: { currency?: "EUR" | undefined; budgetCents: (number) | (null); } & { confirm?: true | undefined; };
     output: BillingAiAutonomyBudgetGetOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
   };
   "billing.entitlements.get": {
     input: { capabilities?: Array<("power_dialer") | ("chatbot_support_mode")> | undefined; usage?: Array<("email") | ("sms") | ("automation_runs") | ("ai_usage") | ("api_requests") | ("users") | ("chatbots") | ("sending_domains") | ("storage_bytes")> | undefined; doses?: Array<("creative_images") | ("email_campaigns") | ("email_campaign_recipients") | ("power_dialer_sessions") | ("power_dialer_calls_per_session") | ("paywise_claims") | ("ads_recommendation_applies") | ("automation_scenarios") | ("chatbot_rag_sources") | ("flow_voice_minutes")> | undefined; features?: Array<("client_portal") | ("installments") | ("dunning")> | undefined; };
     output: { id: string; pricingPlanId: (string) | (null); tierSlug: (("base") | ("pro") | ("max") | ("enterprise")) | (null); capabilities: Partial<Record<"power_dialer" | "chatbot_support_mode", { allowed: boolean; reason: (("plan_unresolved") | ("plan_inactive") | ("billing_onboarding_incomplete") | ("capability_not_included") | ("limit_reached") | ("ghost_only") | ("counter_unavailable")) | (null); limit: (number) | (null); current: (number) | (null); remaining: (number) | (null); }>>; usage: Partial<Record<"email" | "sms" | "automation_runs" | "ai_usage" | "api_requests" | "users" | "chatbots" | "sending_domains" | "storage_bytes", { allowed: boolean; reason: (("plan_unresolved") | ("plan_inactive") | ("billing_onboarding_incomplete") | ("capability_not_included") | ("limit_reached") | ("ghost_only") | ("counter_unavailable")) | (null); limit: (number) | (null); current: (number) | (null); remaining: (number) | (null); }>>; doses: Partial<Record<"creative_images" | "email_campaigns" | "email_campaign_recipients" | "power_dialer_sessions" | "power_dialer_calls_per_session" | "paywise_claims" | "ads_recommendation_applies" | "automation_scenarios" | "chatbot_rag_sources" | "flow_voice_minutes", { allowed: boolean; reason: (("plan_unresolved") | ("plan_inactive") | ("billing_onboarding_incomplete") | ("capability_not_included") | ("limit_reached") | ("ghost_only") | ("counter_unavailable")) | (null); limit: (number) | (null); current: (number) | (null); remaining: (number) | (null); }>>; features: Partial<Record<"client_portal" | "installments" | "dunning", { available: boolean; reason: (("plan") | ("plan_unresolved") | ("plan_inactive") | ("billing_onboarding_incomplete")) | (null); upgradeTo: ("base") | ("pro") | ("max") | ("enterprise"); }>>; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode>;
   };
   "billing.usage.activity.list": {
-    input: { periodOffset?: number | undefined; category?: (("calls") | ("ai") | ("video_generation") | ("sms") | ("seo") | ("transcription") | ("extra_emails") | ("live_video") | ("website_analytics")) | ("money") | undefined; feature?: string | undefined; trigger?: (string) | ("automatic") | ("unattributed") | undefined; cursor?: string | undefined; limit?: number | undefined; };
-    output: { items: Array<({ kind: "entry"; id: string; currency: "EUR"; entryKind: ("credit_deposit") | ("credit_expiry") | ("top_up") | ("hold") | ("settle") | ("release") | ("charge") | ("adjustment"); occurredAt: string; category: (("calls") | ("ai") | ("video_generation") | ("sms") | ("seo") | ("transcription") | ("extra_emails") | ("live_video") | ("website_analytics")) | (null); itemKey: (string) | (null); quantity: (number) | (null); amountMicroCents: number; description: string; feature: (string) | (null); trigger: (({ kind: "member"; userId: ApiUserId; name: string; }) | ({ kind: "automatic"; }) | ({ kind: "unattributed"; })) | (null); subject: (({ kind: "phone_call"; callId: string; label: string; durationSeconds: (number) | (null); }) | ({ kind: "record"; id: string; })) | (null); }) | ({ kind: "daily_group"; currency: "EUR"; date: string; lastOccurredAt: string; category: ("calls") | ("ai") | ("video_generation") | ("sms") | ("seo") | ("transcription") | ("extra_emails") | ("live_video") | ("website_analytics"); feature: (string) | (null); trigger: ({ kind: "member"; userId: ApiUserId; name: string; }) | ({ kind: "automatic"; }) | ({ kind: "unattributed"; }); uses: number; amountMicroCents: number; })>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("USAGE_BREAKDOWN_UNAVAILABLE") | ("INVALID_CURSOR")>;
+    input: { include?: Array<"description"> | undefined; periodOffset?: number | undefined; category?: (("calls") | ("ai") | ("video_generation") | ("sms") | ("seo") | ("transcription") | ("extra_emails") | ("live_video") | ("outreach") | ("website_analytics")) | ("money") | undefined; feature?: string | undefined; trigger?: (string) | ("automatic") | ("unattributed") | undefined; cursor?: string | undefined; limit?: number | undefined; };
+    output: { items: Array<({ kind: "entry"; id: string; currency: "EUR"; entryKind: ("credit_deposit") | ("credit_expiry") | ("top_up") | ("hold") | ("settle") | ("release") | ("charge") | ("adjustment"); occurredAt: string; category: (("calls") | ("ai") | ("video_generation") | ("sms") | ("seo") | ("transcription") | ("extra_emails") | ("live_video") | ("outreach") | ("website_analytics")) | (null); itemKey: (string) | (null); quantity: (number) | (null); amountMicroCents: number; description: (string) | (null); feature: (string) | (null); trigger: (({ kind: "member"; userId: string; name: string; }) | ({ kind: "automatic"; }) | ({ kind: "unattributed"; })) | (null); subject: (({ kind: "phone_call"; callId: string; label: string; durationSeconds: (number) | (null); }) | ({ kind: "record"; id: string; })) | (null); }) | ({ kind: "daily_group"; currency: "EUR"; date: string; lastOccurredAt: string; category: ("calls") | ("ai") | ("video_generation") | ("sms") | ("seo") | ("transcription") | ("extra_emails") | ("live_video") | ("outreach") | ("website_analytics"); feature: (string) | (null); trigger: ({ kind: "member"; userId: string; name: string; }) | ({ kind: "automatic"; }) | ({ kind: "unattributed"; }); uses: number; amountMicroCents: number; })>; nextCursor: (string) | (null); };
+    error: ApiOperationError<StandardApiErrorCode | "USAGE_BREAKDOWN_UNAVAILABLE" | "INVALID_CURSOR">;
   };
   "billing.usage.breakdown.get": {
     input: { periodOffset?: number | undefined; };
-    output: { id: string; period: { startAt: string; endAt: string; timezone: string; offset: number; current: boolean; }; totals: { currency: "EUR"; spentMicroCents: number; fromCreditMicroCents: number; fromTopUpMicroCents: number; }; categories: Array<{ category: ("calls") | ("ai") | ("video_generation") | ("sms") | ("seo") | ("transcription") | ("extra_emails") | ("live_video") | ("website_analytics"); currency: "EUR"; amountMicroCents: number; quantity: number; count: number; }>; daily: Array<{ date: string; amounts: Record<"calls" | "ai" | "video_generation" | "sms" | "seo" | "transcription" | "extra_emails" | "live_video" | "website_analytics", number>; }>; forecast: ({ currency: "EUR"; projectedMicroCents: number; }) | (null); calls: { byDestination: Array<{ itemKey: string; currency: "EUR"; minutes: number; amountMicroCents: number; count: number; }>; byTrigger: Array<{ trigger: ({ kind: "member"; userId: ApiUserId; name: string; }) | ({ kind: "automatic"; }) | ({ kind: "unattributed"; }); currency: "EUR"; amountMicroCents: number; quantity: number; count: number; }>; }; ai: { byFeature: Array<{ category: ("calls") | ("ai") | ("video_generation") | ("sms") | ("seo") | ("transcription") | ("extra_emails") | ("live_video") | ("website_analytics"); currency: "EUR"; feature: (string) | (null); uses: number; amountMicroCents: number; }>; byTrigger: Array<{ trigger: ({ kind: "member"; userId: ApiUserId; name: string; }) | ({ kind: "automatic"; }) | ({ kind: "unattributed"; }); currency: "EUR"; amountMicroCents: number; quantity: number; count: number; }>; }; triggers: Array<{ trigger: ({ kind: "member"; userId: ApiUserId; name: string; }) | ({ kind: "automatic"; }) | ({ kind: "unattributed"; }); currency: "EUR"; amountMicroCents: number; quantity: number; count: number; }>; capabilities: { canManageBilling: boolean; }; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("USAGE_BREAKDOWN_UNAVAILABLE")>;
+    output: { id: string; period: { startAt: string; endAt: string; timezone: string; offset: number; current: boolean; }; totals: { currency: "EUR"; spentMicroCents: number; fromCreditMicroCents: number; fromTopUpMicroCents: number; }; categories: Array<{ category: ("calls") | ("ai") | ("video_generation") | ("sms") | ("seo") | ("transcription") | ("extra_emails") | ("live_video") | ("outreach") | ("website_analytics"); currency: "EUR"; amountMicroCents: number; quantity: number; count: number; }>; daily: Array<{ date: string; amounts: Record<"calls" | "ai" | "video_generation" | "sms" | "seo" | "transcription" | "extra_emails" | "live_video" | "outreach" | "website_analytics", number>; }>; forecast: ({ currency: "EUR"; projectedMicroCents: number; }) | (null); calls: { byDestination: Array<{ itemKey: string; currency: "EUR"; minutes: number; amountMicroCents: number; count: number; }>; byTrigger: Array<{ trigger: ({ kind: "member"; userId: string; name: string; }) | ({ kind: "automatic"; }) | ({ kind: "unattributed"; }); currency: "EUR"; amountMicroCents: number; quantity: number; count: number; }>; }; ai: { byFeature: Array<{ category: ("calls") | ("ai") | ("video_generation") | ("sms") | ("seo") | ("transcription") | ("extra_emails") | ("live_video") | ("outreach") | ("website_analytics"); currency: "EUR"; feature: (string) | (null); uses: number; amountMicroCents: number; }>; byTrigger: Array<{ trigger: ({ kind: "member"; userId: string; name: string; }) | ({ kind: "automatic"; }) | ({ kind: "unattributed"; }); currency: "EUR"; amountMicroCents: number; quantity: number; count: number; }>; }; triggers: Array<{ trigger: ({ kind: "member"; userId: string; name: string; }) | ({ kind: "automatic"; }) | ({ kind: "unattributed"; }); currency: "EUR"; amountMicroCents: number; quantity: number; count: number; }>; capabilities: { canManageBilling: boolean; }; };
+    error: ApiOperationError<StandardApiErrorCode | "USAGE_BREAKDOWN_UNAVAILABLE">;
   };
   "billing.wallet.entries.list": {
-    input: { limit?: number | undefined; cursor?: string | undefined; };
-    output: { items: Array<{ id: string; currency: "EUR"; kind: ("credit_deposit") | ("credit_expiry") | ("top_up") | ("hold") | ("settle") | ("release") | ("charge") | ("adjustment"); occurredAt: string; amountMicroCents: number; creditMicroCents: number; topUpMicroCents: number; heldMicroCents: number; itemKey: (string) | (null); quantity: (number) | (null); holdId: (string) | (null); description: string; }>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+    input: { include?: Array<"description"> | undefined; limit?: number | undefined; cursor?: string | undefined; };
+    output: { items: Array<{ id: string; currency: "EUR"; kind: ("credit_deposit") | ("credit_expiry") | ("top_up") | ("hold") | ("settle") | ("release") | ("charge") | ("adjustment"); occurredAt: string; amountMicroCents: number; creditMicroCents: number; topUpMicroCents: number; heldMicroCents: number; itemKey: (string) | (null); quantity: (number) | (null); holdId: (string) | (null); description: (string) | (null); }>; nextCursor: (string) | (null); };
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
   };
   "billing.wallet.get": {
     input: Record<string, never>;
     output: { id: string; currency: "EUR"; balanceMicroCents: number; creditMicroCents: number; topUpMicroCents: number; heldMicroCents: number; availableMicroCents: number; topUpFailedAt: (string) | (null); blocked: ({ code: ("WALLET_NOT_ENABLED") | ("WALLET_EMPTY") | ("WALLET_TOP_UP_FAILED") | ("WALLET_INSUFFICIENT_FUNDS") | ("WALLET_INVALID_AMOUNT") | ("WALLET_HOLD_NOT_FOUND") | ("WALLET_HOLD_CLOSED") | ("WALLET_SETTLEMENT_EXCEEDS_HOLD") | ("WALLET_NEGATIVE_NOT_ALLOWED") | ("WALLET_IDEMPOTENCY_CONFLICT") | ("USAGE_PRICE_NOT_CONFIGURED") | ("USAGE_PROVIDER_COST_UNKNOWN") | ("USAGE_FX_RATE_MISSING"); reason: ("trial_credit_used_up") | (null); message: string; recovery: ({ operation: string; args: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null); requiredFields: Array<string>; }) | (null); context: Record<string, (number) | (string)>; }) | (null); capabilities: { canManageBilling: boolean; }; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode>;
   };
 };
 
@@ -65,22 +65,16 @@ export const billingOperationMetadata: Readonly<Record<BillingOperationId, Publi
     method: "billingAiAutonomyBudgetGet",
     contractUri: "moreflow://operations/billing.aiAutonomyBudget.get/contract",
     outputSchemaUri: "moreflow://operations/billing.aiAutonomyBudget.get/output-schema",
-    get errors() {
-      return declaredErrors("billing.aiAutonomyBudget.get", [22,25,16,0,2,3,4,7,8,9,10,11]);
-    }
   },
   "billing.aiAutonomyBudget.update": {
     kind: "mutation",
     stability: "beta",
-    contractVersion: 2,
+    contractVersion: 3,
     idempotencyRequired: true,
     cursor: false,
     method: "billingAiAutonomyBudgetUpdate",
     contractUri: "moreflow://operations/billing.aiAutonomyBudget.update/contract",
     outputSchemaUri: "moreflow://operations/billing.aiAutonomyBudget.update/output-schema",
-    get errors() {
-      return declaredErrors("billing.aiAutonomyBudget.update", [22,25,16,0,2,3,4,5,6,7,8,9,10,11]);
-    }
   },
   "billing.entitlements.get": {
     kind: "query",
@@ -91,48 +85,36 @@ export const billingOperationMetadata: Readonly<Record<BillingOperationId, Publi
     method: "billingEntitlementsGet",
     contractUri: "moreflow://operations/billing.entitlements.get/contract",
     outputSchemaUri: "moreflow://operations/billing.entitlements.get/output-schema",
-    get errors() {
-      return declaredErrors("billing.entitlements.get", [22,25,16,0,2,3,4,184,185,9,10,11]);
-    }
   },
   "billing.usage.activity.list": {
     kind: "query",
     stability: "beta",
-    contractVersion: 2,
+    contractVersion: 3,
     idempotencyRequired: false,
     cursor: true,
     method: "billingUsageActivityList",
     contractUri: "moreflow://operations/billing.usage.activity.list/contract",
     outputSchemaUri: "moreflow://operations/billing.usage.activity.list/output-schema",
-    get errors() {
-      return declaredErrors("billing.usage.activity.list", [22,25,16,0,2,3,4,7,8,9,10,11,186,17]);
-    }
   },
   "billing.usage.breakdown.get": {
     kind: "query",
     stability: "beta",
-    contractVersion: 2,
+    contractVersion: 3,
     idempotencyRequired: false,
     cursor: false,
     method: "billingUsageBreakdownGet",
     contractUri: "moreflow://operations/billing.usage.breakdown.get/contract",
     outputSchemaUri: "moreflow://operations/billing.usage.breakdown.get/output-schema",
-    get errors() {
-      return declaredErrors("billing.usage.breakdown.get", [22,25,16,0,2,3,4,7,8,9,10,11,187]);
-    }
   },
   "billing.wallet.entries.list": {
     kind: "query",
     stability: "beta",
-    contractVersion: 2,
+    contractVersion: 3,
     idempotencyRequired: false,
     cursor: true,
     method: "billingWalletEntriesList",
     contractUri: "moreflow://operations/billing.wallet.entries.list/contract",
     outputSchemaUri: "moreflow://operations/billing.wallet.entries.list/output-schema",
-    get errors() {
-      return declaredErrors("billing.wallet.entries.list", [22,25,16,0,2,3,4,7,8,9,10,11,17]);
-    }
   },
   "billing.wallet.get": {
     kind: "query",
@@ -143,9 +125,6 @@ export const billingOperationMetadata: Readonly<Record<BillingOperationId, Publi
     method: "billingWalletGet",
     contractUri: "moreflow://operations/billing.wallet.get/contract",
     outputSchemaUri: "moreflow://operations/billing.wallet.get/output-schema",
-    get errors() {
-      return declaredErrors("billing.wallet.get", [22,25,16,0,2,3,4,7,8,9,10,11]);
-    }
   },
 };
 
@@ -179,13 +158,16 @@ export interface BillingModuleClient {
    * billing.aiAutonomyBudget.get returns, or clears it with null. Only billing managers may change
    * it; work the user starts directly is not capped by this budget.
    *
-   * Operation `billing.aiAutonomyBudget.update` (mutation, beta, contract v2).
+   * Operation `billing.aiAutonomyBudget.update` (mutation, beta, contract v3).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
    * set, and its retries reuse that key.
+   * Set `confirm: true` only after explicit user confirmation when a prior call returned
+   * `CONFIRMATION_REQUIRED`.
    *
    * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+   * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+   *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+   *   retries after a person approves; other callers retry with confirm: true after the user confirms.
    *
    * @example set monthly autonomy budget
    * ```ts
@@ -237,9 +219,9 @@ export interface BillingModuleClient {
    * Returns one page of a billing period's wallet activity, newest first, selected by periodOffset
    * (0 is the current period). Each charge says what it was for and who started it; top-ups and
    * credits are included and many small AI uses are grouped into one row per day. Filter by
-   * category, feature or member.
+   * category, feature or member. Entry descriptions are null unless include: ['description'].
    *
-   * Operation `billing.usage.activity.list` (query, beta, contract v2).
+   * Operation `billing.usage.activity.list` (query, beta, contract v3).
    * Cursor-paginated: `iterate("billing.usage.activity.list", input)` walks every page.
    *
    * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
@@ -271,7 +253,7 @@ export interface BillingModuleClient {
    * destination and member, and AI, video and transcription usage by feature and trigger. Use
    * billing.usage.activity.list for the individual entries.
    *
-   * Operation `billing.usage.breakdown.get` (query, beta, contract v2).
+   * Operation `billing.usage.breakdown.get` (query, beta, contract v3).
    *
    * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
    * - `USAGE_BREAKDOWN_UNAVAILABLE`: The usage breakdown read store is temporarily unavailable; retry
@@ -295,10 +277,11 @@ export interface BillingModuleClient {
    * List billing wallet entries.
    *
    * Returns one page of wallet ledger entries, newest first: monthly credits, top-ups, reservations,
-   * settlements and charges, each with its net amount and bucket. Use billing.usage.activity.list
-   * for spend explained by feature and member.
+   * settlements and charges, each with its net amount and bucket. Descriptions are null unless
+   * include: ["description"]. Use billing.usage.activity.list for spend explained by feature and
+   * member.
    *
-   * Operation `billing.wallet.entries.list` (query, beta, contract v2).
+   * Operation `billing.wallet.entries.list` (query, beta, contract v3).
    * Cursor-paginated: `iterate("billing.wallet.entries.list", input)` walks every page.
    *
    * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
@@ -371,13 +354,16 @@ export interface BillingFlatMethods {
    * billing.aiAutonomyBudget.get returns, or clears it with null. Only billing managers may change
    * it; work the user starts directly is not capped by this budget.
    *
-   * Operation `billing.aiAutonomyBudget.update` (mutation, beta, contract v2).
+   * Operation `billing.aiAutonomyBudget.update` (mutation, beta, contract v3).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
    * set, and its retries reuse that key.
+   * Set `confirm: true` only after explicit user confirmation when a prior call returned
+   * `CONFIRMATION_REQUIRED`.
    *
    * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+   * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+   *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+   *   retries after a person approves; other callers retry with confirm: true after the user confirms.
    *
    * @example set monthly autonomy budget
    * ```ts
@@ -429,9 +415,9 @@ export interface BillingFlatMethods {
    * Returns one page of a billing period's wallet activity, newest first, selected by periodOffset
    * (0 is the current period). Each charge says what it was for and who started it; top-ups and
    * credits are included and many small AI uses are grouped into one row per day. Filter by
-   * category, feature or member.
+   * category, feature or member. Entry descriptions are null unless include: ['description'].
    *
-   * Operation `billing.usage.activity.list` (query, beta, contract v2).
+   * Operation `billing.usage.activity.list` (query, beta, contract v3).
    * Cursor-paginated: `iterate("billing.usage.activity.list", input)` walks every page.
    *
    * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
@@ -463,7 +449,7 @@ export interface BillingFlatMethods {
    * destination and member, and AI, video and transcription usage by feature and trigger. Use
    * billing.usage.activity.list for the individual entries.
    *
-   * Operation `billing.usage.breakdown.get` (query, beta, contract v2).
+   * Operation `billing.usage.breakdown.get` (query, beta, contract v3).
    *
    * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
    * - `USAGE_BREAKDOWN_UNAVAILABLE`: The usage breakdown read store is temporarily unavailable; retry
@@ -487,10 +473,11 @@ export interface BillingFlatMethods {
    * List billing wallet entries.
    *
    * Returns one page of wallet ledger entries, newest first: monthly credits, top-ups, reservations,
-   * settlements and charges, each with its net amount and bucket. Use billing.usage.activity.list
-   * for spend explained by feature and member.
+   * settlements and charges, each with its net amount and bucket. Descriptions are null unless
+   * include: ["description"]. Use billing.usage.activity.list for spend explained by feature and
+   * member.
    *
-   * Operation `billing.wallet.entries.list` (query, beta, contract v2).
+   * Operation `billing.wallet.entries.list` (query, beta, contract v3).
    * Cursor-paginated: `iterate("billing.wallet.entries.list", input)` walks every page.
    *
    * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):

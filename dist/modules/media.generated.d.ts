@@ -1,5 +1,5 @@
 import type { ApiJsonValue, OperationInvoker, PublicApiOperationMetadata, RequestOptions } from '../client-core.js';
-import type { ApiOperationError, MediaAssetsCreateOutput, MediaImagesCreateInputQuote, MediaImagesEstimateOutput, MediaJobsCancelOutput, MediaTranscriptionsCreateOutputTranscript, MediaUploadSessionsCancelOutput } from '../shared-types.generated.js';
+import type { ApiOperationError, StandardApiErrorCode, MediaAssetsCreateOutput, MediaImagesCreateInputQuote, MediaImagesEstimateOutput, MediaJobsCancelOutput, MediaTranscriptionsCreateOutputTranscript, MediaUploadSessionsCancelOutput } from '../shared-types.generated.js';
 export type MediaContractMap = {
     "media.assets.create": {
         input: {
@@ -19,7 +19,7 @@ export type MediaContractMap = {
             confirm?: true | undefined;
         };
         output: MediaAssetsCreateOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("MEDIA_ASSET_INVALID") | ("MEDIA_ASSET_NOT_FOUND") | ("MEDIA_CONTENT_TYPE_UNSUPPORTED") | ("MEDIA_DURATION_LIMIT") | ("MEDIA_STORAGE_REFERENCE_REQUIRED") | ("MEDIA_TOO_LARGE") | ("MEDIA_SIZE_INVALID") | ("MEDIA_NOT_FINALIZED")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "MEDIA_ASSET_INVALID" | "MEDIA_ASSET_NOT_FOUND" | "MEDIA_CONTENT_TYPE_UNSUPPORTED" | "MEDIA_DURATION_LIMIT" | "MEDIA_STORAGE_REFERENCE_REQUIRED" | "MEDIA_TOO_LARGE" | "MEDIA_SIZE_INVALID" | "MEDIA_NOT_FINALIZED">;
     };
     "media.assets.delete": {
         input: {
@@ -28,14 +28,14 @@ export type MediaContractMap = {
             confirm?: true | undefined;
         };
         output: MediaAssetsCreateOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
     };
     "media.assets.get": {
         input: {
             assetId: string;
         };
         output: MediaAssetsCreateOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "media.assets.import": {
         input: {
@@ -44,7 +44,7 @@ export type MediaContractMap = {
             title?: string | undefined;
         };
         output: MediaAssetsCreateOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_INPUT") | ("MEDIA_CONTENT_TYPE_UNSUPPORTED") | ("MEDIA_TOO_LARGE") | ("MEDIA_SIZE_INVALID") | ("MEDIA_UPLOAD_UNAVAILABLE")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "INVALID_INPUT" | "MEDIA_CONTENT_TYPE_UNSUPPORTED" | "MEDIA_TOO_LARGE" | "MEDIA_SIZE_INVALID" | "MEDIA_UPLOAD_UNAVAILABLE">;
     };
     "media.assets.inlineUploads.create": {
         input: {
@@ -54,7 +54,7 @@ export type MediaContractMap = {
             title?: string | undefined;
         };
         output: MediaAssetsCreateOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("MEDIA_ASSET_INVALID") | ("MEDIA_CONTENT_TYPE_UNSUPPORTED") | ("MEDIA_TOO_LARGE") | ("MEDIA_SIZE_INVALID") | ("MEDIA_UPLOAD_UNAVAILABLE")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "MEDIA_ASSET_INVALID" | "MEDIA_CONTENT_TYPE_UNSUPPORTED" | "MEDIA_TOO_LARGE" | "MEDIA_SIZE_INVALID" | "MEDIA_UPLOAD_UNAVAILABLE">;
     };
     "media.assets.list": {
         input: {
@@ -67,7 +67,7 @@ export type MediaContractMap = {
             items: Array<MediaAssetsCreateOutput>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
     };
     "media.assets.playbackUrl.batchGet": {
         input: {
@@ -84,7 +84,7 @@ export type MediaContractMap = {
                 }) | (null);
             }>;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "media.assets.playbackUrl.get": {
         input: {
@@ -96,7 +96,44 @@ export type MediaContractMap = {
             url: (string) | (null);
             expiresAt: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode>;
+    };
+    "media.images.compositions.create": {
+        input: {
+            layers: Array<{
+                assetId: string;
+                visible?: boolean | undefined;
+                x?: number | undefined;
+                y?: number | undefined;
+                scale?: number | undefined;
+                text?: {
+                    content: string;
+                    fontSize?: number | undefined;
+                    color?: string | undefined;
+                    fontFamily?: string | undefined;
+                    fontWeight?: ("normal") | ("bold") | undefined;
+                } | undefined;
+            }>;
+            background?: ("transparent") | (string) | undefined;
+            width?: number | undefined;
+            height?: number | undefined;
+            format?: ("square") | ("portrait") | ("landscape") | ("story") | undefined;
+            title?: string | undefined;
+        } & {
+            confirm?: true | undefined;
+        };
+        output: {
+            id: string;
+            assetId: string;
+            storageObjectId: string;
+            contentType: ("image/jpeg") | ("image/png") | ("image/webp");
+            alphaChannelPresent: boolean;
+            width: (number) | (null);
+            height: (number) | (null);
+            url: (string) | (null);
+            urlExpiresAt: (string) | (null);
+        };
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "IMAGE_EDITOR_SOURCE_NOT_FOUND" | "IMAGE_EDITOR_UNAVAILABLE" | "IMAGE_EDITOR_CANVAS_INVALID">;
     };
     "media.images.create": {
         input: {
@@ -118,6 +155,13 @@ export type MediaContractMap = {
                 referenceId: string;
                 label: string;
             }> | undefined;
+            backgroundMode?: ("auto") | ("transparent") | ("opaque") | undefined;
+            layers?: {
+                background?: string | undefined;
+                subject?: string | undefined;
+                graphics?: string | undefined;
+                text?: string | undefined;
+            } | undefined;
             quote: MediaImagesCreateInputQuote;
         } & {
             confirm?: true | undefined;
@@ -161,7 +205,33 @@ export type MediaContractMap = {
                 variantIndex: number;
             }>;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("CREATIVE_IMAGE_REFERENCE_NOT_FOUND") | ("MEDIA_MODEL_CAPABILITY_VIOLATION") | ("CREATIVE_IMAGE_QUOTE_INVALID") | ("CREATIVE_IMAGE_QUOTE_EXPIRED") | ("CREATIVE_IMAGE_QUOTE_STALE") | ("CREATIVE_IMAGE_QUOTE_CONSUMED") | ("MEDIA_JOB_LIMIT") | ("AI_QUOTA_EXCEEDED")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "CREATIVE_IMAGE_REFERENCE_NOT_FOUND" | "MEDIA_MODEL_CAPABILITY_VIOLATION" | "CREATIVE_IMAGE_QUOTE_INVALID" | "CREATIVE_IMAGE_QUOTE_EXPIRED" | "CREATIVE_IMAGE_QUOTE_STALE" | "CREATIVE_IMAGE_QUOTE_CONSUMED" | "MEDIA_JOB_LIMIT" | "AI_QUOTA_EXCEEDED">;
+    };
+    "media.images.edits.create": {
+        input: {
+            mediaAssetId?: string | undefined;
+            storageObjectId?: string | undefined;
+            compositionMediaAssetId?: string | undefined;
+            compositionStorageObjectId?: string | undefined;
+            maskMediaAssetId?: string | undefined;
+            maskStorageObjectId?: string | undefined;
+            prompt: string;
+            backgroundMode?: ("auto") | ("transparent") | ("opaque") | undefined;
+        } & {
+            confirm?: true | undefined;
+        };
+        output: {
+            id: string;
+            assetId: string;
+            storageObjectId: string;
+            contentType: ("image/jpeg") | ("image/png") | ("image/webp");
+            alphaChannelPresent: boolean;
+            width: (number) | (null);
+            height: (number) | (null);
+            url: (string) | (null);
+            urlExpiresAt: (string) | (null);
+        };
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "IMAGE_EDITOR_SOURCE_NOT_FOUND" | "IMAGE_EDITOR_UNAVAILABLE" | "AI_QUOTA_EXCEEDED" | "IMAGE_EDITOR_PROVIDER_FAILED">;
     };
     "media.images.estimate": {
         input: {
@@ -183,9 +253,83 @@ export type MediaContractMap = {
                 referenceId: string;
                 label: string;
             }> | undefined;
+            backgroundMode?: ("auto") | ("transparent") | ("opaque") | undefined;
+            layers?: {
+                background?: string | undefined;
+                subject?: string | undefined;
+                graphics?: string | undefined;
+                text?: string | undefined;
+            } | undefined;
         };
         output: MediaImagesEstimateOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("CREATIVE_IMAGE_REFERENCE_NOT_FOUND") | ("MEDIA_MODEL_CAPABILITY_VIOLATION")>;
+        error: ApiOperationError<StandardApiErrorCode | "CREATIVE_IMAGE_REFERENCE_NOT_FOUND" | "MEDIA_MODEL_CAPABILITY_VIOLATION">;
+    };
+    "media.images.generate": {
+        input: {
+            prompt: string;
+            layers?: {
+                background?: string | undefined;
+                subject?: string | undefined;
+                graphics?: string | undefined;
+                text?: string | undefined;
+            } | undefined;
+            backgroundMode?: ("auto") | ("transparent") | ("opaque") | undefined;
+            format?: ("square") | ("portrait") | ("landscape") | ("story") | undefined;
+            brandSnapshotId?: string | undefined;
+            referenceMediaAssetIds?: Array<string> | undefined;
+            referenceStorageObjectIds?: Array<string> | undefined;
+            referenceLabels?: Array<{
+                referenceId: string;
+                label: string;
+            }> | undefined;
+        } & {
+            confirm?: true | undefined;
+        };
+        output: {
+            id: string;
+            assetId: string;
+            storageObjectId: string;
+            contentType: ("image/jpeg") | ("image/png") | ("image/webp");
+            alphaChannelPresent: boolean;
+            width: (number) | (null);
+            height: (number) | (null);
+            url: (string) | (null);
+            urlExpiresAt: (string) | (null);
+        };
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "IMAGE_EDITOR_SOURCE_NOT_FOUND" | "IMAGE_EDITOR_UNAVAILABLE" | "AI_QUOTA_EXCEEDED" | "IMAGE_EDITOR_PROVIDER_FAILED" | "MEDIA_MODEL_CAPABILITY_VIOLATION">;
+    };
+    "media.images.layers.generate": {
+        input: {
+            mediaAssetId?: string | undefined;
+            storageObjectId?: string | undefined;
+            maxLayers?: number | undefined;
+            layerLabels?: Array<string> | undefined;
+            includeSvg?: boolean | undefined;
+        } & {
+            confirm?: true | undefined;
+        };
+        output: {
+            layers: Array<{
+                id: string;
+                assetId: string;
+                storageObjectId: string;
+                contentType: ("image/jpeg") | ("image/png") | ("image/webp");
+                alphaChannelPresent: boolean;
+                width: (number) | (null);
+                height: (number) | (null);
+                url: (string) | (null);
+                urlExpiresAt: (string) | (null);
+                index: number;
+                role: ("background") | ("element");
+                label: (string) | (null);
+                editableText: (string) | (null);
+            }>;
+            svg: ({
+                markup: string;
+            }) | (null);
+            notes: (string) | (null);
+        };
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "IMAGE_EDITOR_SOURCE_NOT_FOUND" | "IMAGE_EDITOR_UNAVAILABLE" | "AI_QUOTA_EXCEEDED" | "IMAGE_EDITOR_PROVIDER_FAILED">;
     };
     "media.jobs.cancel": {
         input: {
@@ -194,21 +338,21 @@ export type MediaContractMap = {
             confirm?: true | undefined;
         };
         output: MediaJobsCancelOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
     };
     "media.jobs.get": {
         input: {
             jobId: string;
         };
         output: MediaJobsCancelOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "media.jobs.reconcile": {
         input: {
             jobId: string;
         };
         output: MediaJobsCancelOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
     };
     "media.transcriptions.create": {
         input: {
@@ -224,7 +368,7 @@ export type MediaContractMap = {
             transcript: MediaTranscriptionsCreateOutputTranscript;
             job: MediaJobsCancelOutput;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("WORKER_FFMPEG_UNAVAILABLE") | ("TRANSCRIPTION_SOURCE_TOO_LARGE") | ("TRANSCRIPTION_DURATION_LIMIT") | ("TRANSCRIPTION_QUOTE_INVALID") | ("TRANSCRIPTION_QUOTE_EXPIRED") | ("TRANSCRIPTION_QUOTE_STALE") | ("TRANSCRIPTION_QUOTE_CONSUMED") | ("MEDIA_JOB_LIMIT") | ("AI_QUOTA_EXCEEDED")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "WORKER_FFMPEG_UNAVAILABLE" | "TRANSCRIPTION_SOURCE_TOO_LARGE" | "TRANSCRIPTION_DURATION_LIMIT" | "TRANSCRIPTION_QUOTE_INVALID" | "TRANSCRIPTION_QUOTE_EXPIRED" | "TRANSCRIPTION_QUOTE_STALE" | "TRANSCRIPTION_QUOTE_CONSUMED" | "MEDIA_JOB_LIMIT" | "AI_QUOTA_EXCEEDED">;
     };
     "media.transcriptions.estimate": {
         input: {
@@ -233,14 +377,14 @@ export type MediaContractMap = {
             language?: string | undefined;
         };
         output: MediaImagesEstimateOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("WORKER_FFMPEG_UNAVAILABLE") | ("TRANSCRIPTION_SOURCE_TOO_LARGE") | ("TRANSCRIPTION_DURATION_LIMIT")>;
+        error: ApiOperationError<StandardApiErrorCode | "WORKER_FFMPEG_UNAVAILABLE" | "TRANSCRIPTION_SOURCE_TOO_LARGE" | "TRANSCRIPTION_DURATION_LIMIT">;
     };
     "media.transcriptions.get": {
         input: {
             transcriptId: string;
         };
         output: MediaTranscriptionsCreateOutputTranscript;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "media.uploadSessions.cancel": {
         input: {
@@ -249,7 +393,7 @@ export type MediaContractMap = {
             confirm?: true | undefined;
         };
         output: MediaUploadSessionsCancelOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("MEDIA_UPLOAD_SESSION_NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "MEDIA_UPLOAD_SESSION_NOT_FOUND">;
     };
     "media.uploadSessions.complete": {
         input: {
@@ -258,7 +402,7 @@ export type MediaContractMap = {
             confirm?: true | undefined;
         };
         output: MediaUploadSessionsCancelOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("MEDIA_UPLOAD_COMPLETE_FAILED") | ("MEDIA_UPLOAD_CONTRACT_INVALID") | ("MEDIA_UPLOAD_INCOMPLETE") | ("MEDIA_UPLOAD_SESSION_CLOSED") | ("MEDIA_UPLOAD_SESSION_NOT_FOUND") | ("MEDIA_UPLOAD_UNAVAILABLE")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "MEDIA_UPLOAD_COMPLETE_FAILED" | "MEDIA_UPLOAD_CONTRACT_INVALID" | "MEDIA_UPLOAD_INCOMPLETE" | "MEDIA_UPLOAD_SESSION_CLOSED" | "MEDIA_UPLOAD_SESSION_NOT_FOUND" | "MEDIA_UPLOAD_UNAVAILABLE">;
     };
     "media.uploadSessions.part.complete": {
         input: {
@@ -271,7 +415,7 @@ export type MediaContractMap = {
             confirm?: true | undefined;
         };
         output: MediaUploadSessionsCancelOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("MEDIA_UPLOAD_PART_INVALID") | ("MEDIA_UPLOAD_SESSION_CLOSED") | ("MEDIA_UPLOAD_SESSION_NOT_FOUND") | ("MEDIA_UPLOAD_SIZE_MISMATCH")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "MEDIA_UPLOAD_PART_INVALID" | "MEDIA_UPLOAD_SESSION_CLOSED" | "MEDIA_UPLOAD_SESSION_NOT_FOUND" | "MEDIA_UPLOAD_SIZE_MISMATCH">;
     };
     "media.uploadSessions.partUrls.create": {
         input: {
@@ -289,7 +433,7 @@ export type MediaContractMap = {
                 expiresAt: string;
             }>;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("MEDIA_UPLOAD_PART_INVALID") | ("MEDIA_UPLOAD_PRESIGN_FAILED") | ("MEDIA_UPLOAD_SESSION_CLOSED") | ("MEDIA_UPLOAD_SESSION_NOT_FOUND") | ("MEDIA_UPLOAD_UNAVAILABLE")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "MEDIA_UPLOAD_PART_INVALID" | "MEDIA_UPLOAD_PRESIGN_FAILED" | "MEDIA_UPLOAD_SESSION_CLOSED" | "MEDIA_UPLOAD_SESSION_NOT_FOUND" | "MEDIA_UPLOAD_UNAVAILABLE">;
     };
     "media.uploadSessions.start": {
         input: {
@@ -302,18 +446,18 @@ export type MediaContractMap = {
             confirm?: true | undefined;
         };
         output: MediaUploadSessionsCancelOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("MEDIA_UPLOAD_BEGIN_FAILED") | ("MEDIA_UPLOAD_CONTRACT_INVALID") | ("MEDIA_UPLOAD_UNAVAILABLE") | ("MEDIA_TYPE_UNSUPPORTED") | ("MEDIA_SIZE_INVALID") | ("MEDIA_TOO_LARGE") | ("MEDIA_UPLOAD_INVALID")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "MEDIA_UPLOAD_BEGIN_FAILED" | "MEDIA_UPLOAD_CONTRACT_INVALID" | "MEDIA_UPLOAD_UNAVAILABLE" | "MEDIA_TYPE_UNSUPPORTED" | "MEDIA_SIZE_INVALID" | "MEDIA_TOO_LARGE" | "MEDIA_UPLOAD_INVALID">;
     };
     "media.uploadSessions.status.get": {
         input: {
             uploadSessionId: string;
         };
         output: MediaUploadSessionsCancelOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
 };
 export type MediaOperationId = keyof MediaContractMap;
-export declare const mediaOperationIds: readonly ["media.assets.create", "media.assets.delete", "media.assets.get", "media.assets.import", "media.assets.inlineUploads.create", "media.assets.list", "media.assets.playbackUrl.batchGet", "media.assets.playbackUrl.get", "media.images.create", "media.images.estimate", "media.jobs.cancel", "media.jobs.get", "media.jobs.reconcile", "media.transcriptions.create", "media.transcriptions.estimate", "media.transcriptions.get", "media.uploadSessions.cancel", "media.uploadSessions.complete", "media.uploadSessions.part.complete", "media.uploadSessions.partUrls.create", "media.uploadSessions.start", "media.uploadSessions.status.get"];
+export declare const mediaOperationIds: readonly ["media.assets.create", "media.assets.delete", "media.assets.get", "media.assets.import", "media.assets.inlineUploads.create", "media.assets.list", "media.assets.playbackUrl.batchGet", "media.assets.playbackUrl.get", "media.images.compositions.create", "media.images.create", "media.images.edits.create", "media.images.estimate", "media.images.generate", "media.images.layers.generate", "media.jobs.cancel", "media.jobs.get", "media.jobs.reconcile", "media.transcriptions.create", "media.transcriptions.estimate", "media.transcriptions.get", "media.uploadSessions.cancel", "media.uploadSessions.complete", "media.uploadSessions.part.complete", "media.uploadSessions.partUrls.create", "media.uploadSessions.start", "media.uploadSessions.status.get"];
 export declare const mediaOperationMetadata: Readonly<Record<MediaOperationId, PublicApiOperationMetadata>>;
 /** `client.media` and `createMediaClient()`: methods named without the `media` prefix. */
 export interface MediaModuleClient {
@@ -333,9 +477,6 @@ export interface MediaModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `MEDIA_ASSET_INVALID`: The uploaded asset cannot be validated. Recovery:
      *   `operations.discovery.get`.
      * - `MEDIA_ASSET_NOT_FOUND`: A source asset or finalized storage object is unavailable to this
@@ -382,9 +523,6 @@ export interface MediaModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Archive a private media asset.
      * ```ts
@@ -425,8 +563,6 @@ export interface MediaModuleClient {
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `INVALID_INPUT`: The clip end must be after the clip start. Recovery:
      *   `operations.discovery.get`.
      * - `MEDIA_CONTENT_TYPE_UNSUPPORTED`: The media MIME type is unsupported. Recovery:
@@ -458,8 +594,6 @@ export interface MediaModuleClient {
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `MEDIA_ASSET_INVALID`: The uploaded asset cannot be validated. Recovery:
      *   `operations.discovery.get`.
      * - `MEDIA_CONTENT_TYPE_UNSUPPORTED`: The media MIME type is unsupported. Recovery:
@@ -546,14 +680,13 @@ export interface MediaModuleClient {
      */
     assetsPlaybackUrlGet(input: MediaContractMap["media.assets.playbackUrl.get"]['input'], options?: RequestOptions): Promise<MediaContractMap["media.assets.playbackUrl.get"]['output']>;
     /**
-     * Create media image.
+     * Create media images composition.
      *
-     * Start a quoted, durable image job from the same brief, edit instructions, and reference images,
-     * including private Flow chat attachments, and return canonical media asset references for each
-     * planned variant. Referenced people and products are preserved unless the instructions change
-     * them.
+     * Render an ordered stack of account-owned image layers (with visibility, position, scale, and
+     * optional live text) onto a transparent or solid-color canvas server-side, and save the RGBA PNG
+     * as a new media asset. Uses no AI quota.
      *
-     * Operation `media.images.create` (job, beta, contract v1).
+     * Operation `media.images.compositions.create` (mutation, beta, contract v2).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -563,9 +696,80 @@ export interface MediaModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     * - `IMAGE_EDITOR_SOURCE_NOT_FOUND`: An image asset or storage object is not available to this
+     *   account. Recovery: `operations.discovery.get`.
+     * - `IMAGE_EDITOR_UNAVAILABLE`: Managed image generation or image storage is not configured.
      *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `IMAGE_EDITOR_CANVAS_INVALID`: The canvas size is missing, too large, or a layer could not be
+     *   decoded. Recovery: `operations.discovery.get`.
+     *
+     * @example Flatten decomposed layers with new headline text
+     * ```ts
+     * await moreflow.media.imagesCompositionsCreate({
+     *   layers: [
+     *     {
+     *       assetId: "30000000-0000-4000-8000-000000000003",
+     *       visible: true,
+     *       x: 0,
+     *       y: 0,
+     *       scale: 1
+     *     },
+     *     {
+     *       assetId: "30000000-0000-4000-8000-000000000004",
+     *       visible: true,
+     *       x: 40,
+     *       y: 40,
+     *       scale: 1,
+     *       text: {
+     *         content: "Book now",
+     *         fontSize: 64,
+     *         color: "#FFFFFF",
+     *         fontFamily: "sans-serif",
+     *         fontWeight: "bold"
+     *       }
+     *     }
+     *   ],
+     *   background: "transparent"
+     * });
+     * ```
+     *
+     * @example Flatten a layer stack into a transparent PNG
+     * ```ts
+     * await moreflow.media.imagesCompositionsCreate({
+     *   layers: [
+     *     {
+     *       assetId: "30000000-0000-4000-8000-000000000021",
+     *       visible: true,
+     *       x: 0,
+     *       y: 0,
+     *       scale: 1
+     *     }
+     *   ],
+     *   background: "transparent"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    imagesCompositionsCreate(input: MediaContractMap["media.images.compositions.create"]['input'], options?: RequestOptions): Promise<MediaContractMap["media.images.compositions.create"]['output']>;
+    /**
+     * Create media image.
+     *
+     * Start a quoted, durable image job from the same brief, edit instructions, and reference images,
+     * including private Flow chat attachments, and return canonical media asset references for each
+     * planned variant. Referenced people and products are preserved unless the instructions change
+     * them.
+     *
+     * Operation `media.images.create` (job, beta, contract v2).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
      * - `CREATIVE_IMAGE_REFERENCE_NOT_FOUND`: A reference image or brand snapshot is not available to
      *   this account. Recovery: `operations.discovery.get`.
      * - `MEDIA_MODEL_CAPABILITY_VIOLATION`: The active image model does not support the requested format
@@ -648,6 +852,52 @@ export interface MediaModuleClient {
      */
     imagesCreate(input: MediaContractMap["media.images.create"]['input'], options?: RequestOptions): Promise<MediaContractMap["media.images.create"]['output']>;
     /**
+     * Create media images edit.
+     *
+     * Regenerate a single account-owned layer (or the region a mask marks) from an instruction,
+     * keeping its transparency and untouched pixels, and save the result as a new PNG media asset.
+     * Pass the flattened composition for context. The source layer is left unchanged. Runs
+     * synchronously against the plan AI quota.
+     *
+     * Operation `media.images.edits.create` (mutation, beta, contract v2).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     * - `IMAGE_EDITOR_SOURCE_NOT_FOUND`: An image asset or storage object is not available to this
+     *   account. Recovery: `operations.discovery.get`.
+     * - `IMAGE_EDITOR_UNAVAILABLE`: Managed image generation or image storage is not configured.
+     *   Recovery: `operations.discovery.get`.
+     * - `AI_QUOTA_EXCEEDED`: The account does not have enough included AI usage. Recovery:
+     *   `billing.entitlements.get`.
+     * - `IMAGE_EDITOR_PROVIDER_FAILED`: The image model failed or returned unusable output. Recovery:
+     *   `operations.discovery.get`.
+     *
+     * @example Recolour a logo layer
+     * ```ts
+     * await moreflow.media.imagesEditsCreate({
+     *   mediaAssetId: "30000000-0000-4000-8000-000000000002",
+     *   prompt: "Make the logo dark blue"
+     * });
+     * ```
+     *
+     * @example Regenerate a single image layer while keeping transparency
+     * ```ts
+     * await moreflow.media.imagesEditsCreate({
+     *   mediaAssetId: "30000000-0000-4000-8000-000000000021",
+     *   prompt: "Recolor the logo to deep navy blue"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    imagesEditsCreate(input: MediaContractMap["media.images.edits.create"]['input'], options?: RequestOptions): Promise<MediaContractMap["media.images.edits.create"]['output']>;
+    /**
      * Estimate media image.
      *
      * Price one to ten account-owned image variants from a structured brief or free-form edit
@@ -720,6 +970,120 @@ export interface MediaModuleClient {
      */
     imagesEstimate(input: MediaContractMap["media.images.estimate"]['input'], options?: RequestOptions): Promise<MediaContractMap["media.images.estimate"]['output']>;
     /**
+     * Generate media image.
+     *
+     * Generate one image from a prompt, an optional back-to-front layer brief, a background mode
+     * (transparent returns an RGBA PNG), a brand snapshot, and up to five @label reference images.
+     * Runs synchronously against the plan AI quota and returns the saved media asset with a
+     * short-lived URL. For quoted batches use media.images.estimate and media.images.create.
+     *
+     * Operation `media.images.generate` (mutation, beta, contract v2).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     * - `IMAGE_EDITOR_SOURCE_NOT_FOUND`: An image asset or storage object is not available to this
+     *   account. Recovery: `operations.discovery.get`.
+     * - `IMAGE_EDITOR_UNAVAILABLE`: Managed image generation or image storage is not configured.
+     *   Recovery: `operations.discovery.get`.
+     * - `AI_QUOTA_EXCEEDED`: The account does not have enough included AI usage. Recovery:
+     *   `billing.entitlements.get`.
+     * - `IMAGE_EDITOR_PROVIDER_FAILED`: The image model failed or returned unusable output. Recovery:
+     *   `operations.discovery.get`.
+     * - `MEDIA_MODEL_CAPABILITY_VIOLATION`: The active image model does not support the requested format
+     *   or reference count. Recovery: `operations.discovery.get`.
+     *
+     * @example Transparent product cut-out
+     * ```ts
+     * await moreflow.media.imagesGenerate({
+     *   prompt: "A ceramic coffee mug, studio lighting",
+     *   backgroundMode: "transparent",
+     *   format: "square",
+     *   referenceMediaAssetIds: [],
+     *   referenceStorageObjectIds: [],
+     *   referenceLabels: []
+     * });
+     * ```
+     *
+     * @example Generate a transparent product cut-out image
+     * ```ts
+     * await moreflow.media.imagesGenerate({
+     *   prompt: "A ceramic coffee mug, studio lighting",
+     *   backgroundMode: "transparent",
+     *   format: "square",
+     *   referenceMediaAssetIds: [],
+     *   referenceStorageObjectIds: [],
+     *   referenceLabels: []
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    imagesGenerate(input: MediaContractMap["media.images.generate"]['input'], options?: RequestOptions): Promise<MediaContractMap["media.images.generate"]['output']>;
+    /**
+     * Generate media images layer.
+     *
+     * Split an account-owned image into an inpainted background (index 0) and up to five transparent
+     * full-canvas element layers, save each as a PNG media asset, and return them back to front with
+     * short-lived URLs. Edit a layer with media.images.edits.create and flatten the stack with
+     * media.images.compositions.create. Runs synchronously against the plan AI quota.
+     *
+     * Operation `media.images.layers.generate` (mutation, beta, contract v2).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     * - `IMAGE_EDITOR_SOURCE_NOT_FOUND`: An image asset or storage object is not available to this
+     *   account. Recovery: `operations.discovery.get`.
+     * - `IMAGE_EDITOR_UNAVAILABLE`: Managed image generation or image storage is not configured.
+     *   Recovery: `operations.discovery.get`.
+     * - `AI_QUOTA_EXCEEDED`: The account does not have enough included AI usage. Recovery:
+     *   `billing.entitlements.get`.
+     * - `IMAGE_EDITOR_PROVIDER_FAILED`: The image model failed or returned unusable output. Recovery:
+     *   `operations.discovery.get`.
+     *
+     * @example Split an ad into layers
+     * ```ts
+     * await moreflow.media.imagesLayersGenerate({
+     *   mediaAssetId: "30000000-0000-4000-8000-000000000001",
+     *   maxLayers: 3,
+     *   layerLabels: [
+     *     "person",
+     *     "logo",
+     *     "headline"
+     *   ],
+     *   includeSvg: false
+     * });
+     * ```
+     *
+     * @example Split an image into background and foreground layers
+     * ```ts
+     * await moreflow.media.imagesLayersGenerate({
+     *   mediaAssetId: "30000000-0000-4000-8000-000000000010",
+     *   maxLayers: 3,
+     *   layerLabels: [
+     *     "subject",
+     *     "logo",
+     *     "headline"
+     *   ],
+     *   includeSvg: false
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    imagesLayersGenerate(input?: MediaContractMap["media.images.layers.generate"]['input'], options?: RequestOptions): Promise<MediaContractMap["media.images.layers.generate"]['output']>;
+    /**
      * Cancel media job.
      *
      * Cancel a queued or running media job.
@@ -734,9 +1098,6 @@ export interface MediaModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Cancel a queued or running media job.
      * ```ts
@@ -774,10 +1135,6 @@ export interface MediaModuleClient {
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      *
-     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
-     *
      * @example Reconcile a durable media job after reconnect or worker restart.
      * ```ts
      * await moreflow.media.jobsReconcile({
@@ -794,7 +1151,7 @@ export interface MediaModuleClient {
      * Start an idempotent transcription job from an account-owned media asset using a fresh quote;
      * read completion and text through the transcript handle.
      *
-     * Operation `media.transcriptions.create` (job, beta, contract v1).
+     * Operation `media.transcriptions.create` (job, beta, contract v2).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -804,9 +1161,6 @@ export interface MediaModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `WORKER_FFMPEG_UNAVAILABLE`: Video transcription requires the managed FFmpeg worker. Recovery:
      *   `operations.discovery.get`.
      * - `TRANSCRIPTION_SOURCE_TOO_LARGE`: The source media exceeds the supported size limit. Recovery:
@@ -941,8 +1295,6 @@ export interface MediaModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `MEDIA_UPLOAD_SESSION_NOT_FOUND`: The resumable upload session is unavailable to this account.
      *   Recovery: `operations.discovery.get`.
      *
@@ -968,8 +1320,6 @@ export interface MediaModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `MEDIA_UPLOAD_COMPLETE_FAILED`: Managed storage could not finish the resumable upload. Recovery:
      *   `operations.discovery.get`.
      * - `MEDIA_UPLOAD_CONTRACT_INVALID`: The managed storage adapter returned an invalid resumable
@@ -1005,8 +1355,6 @@ export interface MediaModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `MEDIA_UPLOAD_PART_INVALID`: A part number or size is outside the declared upload contract.
      *   Recovery: `media.uploadSessions.status.get`.
      * - `MEDIA_UPLOAD_SESSION_CLOSED`: The upload has expired or its lifecycle no longer accepts this
@@ -1041,8 +1389,6 @@ export interface MediaModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `MEDIA_UPLOAD_PART_INVALID`: A part number or size is outside the declared upload contract.
      *   Recovery: `media.uploadSessions.status.get`.
      * - `MEDIA_UPLOAD_PRESIGN_FAILED`: Managed storage could not sign the requested upload part URLs.
@@ -1081,8 +1427,6 @@ export interface MediaModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `MEDIA_UPLOAD_BEGIN_FAILED`: Managed storage could not start the resumable upload. Recovery:
      *   `operations.discovery.get`.
      * - `MEDIA_UPLOAD_CONTRACT_INVALID`: The managed storage adapter returned an invalid resumable
@@ -1145,9 +1489,6 @@ export interface MediaFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `MEDIA_ASSET_INVALID`: The uploaded asset cannot be validated. Recovery:
      *   `operations.discovery.get`.
      * - `MEDIA_ASSET_NOT_FOUND`: A source asset or finalized storage object is unavailable to this
@@ -1194,9 +1535,6 @@ export interface MediaFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Archive a private media asset.
      * ```ts
@@ -1237,8 +1575,6 @@ export interface MediaFlatMethods {
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `INVALID_INPUT`: The clip end must be after the clip start. Recovery:
      *   `operations.discovery.get`.
      * - `MEDIA_CONTENT_TYPE_UNSUPPORTED`: The media MIME type is unsupported. Recovery:
@@ -1270,8 +1606,6 @@ export interface MediaFlatMethods {
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `MEDIA_ASSET_INVALID`: The uploaded asset cannot be validated. Recovery:
      *   `operations.discovery.get`.
      * - `MEDIA_CONTENT_TYPE_UNSUPPORTED`: The media MIME type is unsupported. Recovery:
@@ -1358,14 +1692,13 @@ export interface MediaFlatMethods {
      */
     mediaAssetsPlaybackUrlGet(input: MediaContractMap["media.assets.playbackUrl.get"]['input'], options?: RequestOptions): Promise<MediaContractMap["media.assets.playbackUrl.get"]['output']>;
     /**
-     * Create media image.
+     * Create media images composition.
      *
-     * Start a quoted, durable image job from the same brief, edit instructions, and reference images,
-     * including private Flow chat attachments, and return canonical media asset references for each
-     * planned variant. Referenced people and products are preserved unless the instructions change
-     * them.
+     * Render an ordered stack of account-owned image layers (with visibility, position, scale, and
+     * optional live text) onto a transparent or solid-color canvas server-side, and save the RGBA PNG
+     * as a new media asset. Uses no AI quota.
      *
-     * Operation `media.images.create` (job, beta, contract v1).
+     * Operation `media.images.compositions.create` (mutation, beta, contract v2).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -1375,9 +1708,80 @@ export interface MediaFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     * - `IMAGE_EDITOR_SOURCE_NOT_FOUND`: An image asset or storage object is not available to this
+     *   account. Recovery: `operations.discovery.get`.
+     * - `IMAGE_EDITOR_UNAVAILABLE`: Managed image generation or image storage is not configured.
      *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `IMAGE_EDITOR_CANVAS_INVALID`: The canvas size is missing, too large, or a layer could not be
+     *   decoded. Recovery: `operations.discovery.get`.
+     *
+     * @example Flatten decomposed layers with new headline text
+     * ```ts
+     * await moreflow.mediaImagesCompositionsCreate({
+     *   layers: [
+     *     {
+     *       assetId: "30000000-0000-4000-8000-000000000003",
+     *       visible: true,
+     *       x: 0,
+     *       y: 0,
+     *       scale: 1
+     *     },
+     *     {
+     *       assetId: "30000000-0000-4000-8000-000000000004",
+     *       visible: true,
+     *       x: 40,
+     *       y: 40,
+     *       scale: 1,
+     *       text: {
+     *         content: "Book now",
+     *         fontSize: 64,
+     *         color: "#FFFFFF",
+     *         fontFamily: "sans-serif",
+     *         fontWeight: "bold"
+     *       }
+     *     }
+     *   ],
+     *   background: "transparent"
+     * });
+     * ```
+     *
+     * @example Flatten a layer stack into a transparent PNG
+     * ```ts
+     * await moreflow.mediaImagesCompositionsCreate({
+     *   layers: [
+     *     {
+     *       assetId: "30000000-0000-4000-8000-000000000021",
+     *       visible: true,
+     *       x: 0,
+     *       y: 0,
+     *       scale: 1
+     *     }
+     *   ],
+     *   background: "transparent"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    mediaImagesCompositionsCreate(input: MediaContractMap["media.images.compositions.create"]['input'], options?: RequestOptions): Promise<MediaContractMap["media.images.compositions.create"]['output']>;
+    /**
+     * Create media image.
+     *
+     * Start a quoted, durable image job from the same brief, edit instructions, and reference images,
+     * including private Flow chat attachments, and return canonical media asset references for each
+     * planned variant. Referenced people and products are preserved unless the instructions change
+     * them.
+     *
+     * Operation `media.images.create` (job, beta, contract v2).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
      * - `CREATIVE_IMAGE_REFERENCE_NOT_FOUND`: A reference image or brand snapshot is not available to
      *   this account. Recovery: `operations.discovery.get`.
      * - `MEDIA_MODEL_CAPABILITY_VIOLATION`: The active image model does not support the requested format
@@ -1460,6 +1864,52 @@ export interface MediaFlatMethods {
      */
     mediaImagesCreate(input: MediaContractMap["media.images.create"]['input'], options?: RequestOptions): Promise<MediaContractMap["media.images.create"]['output']>;
     /**
+     * Create media images edit.
+     *
+     * Regenerate a single account-owned layer (or the region a mask marks) from an instruction,
+     * keeping its transparency and untouched pixels, and save the result as a new PNG media asset.
+     * Pass the flattened composition for context. The source layer is left unchanged. Runs
+     * synchronously against the plan AI quota.
+     *
+     * Operation `media.images.edits.create` (mutation, beta, contract v2).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     * - `IMAGE_EDITOR_SOURCE_NOT_FOUND`: An image asset or storage object is not available to this
+     *   account. Recovery: `operations.discovery.get`.
+     * - `IMAGE_EDITOR_UNAVAILABLE`: Managed image generation or image storage is not configured.
+     *   Recovery: `operations.discovery.get`.
+     * - `AI_QUOTA_EXCEEDED`: The account does not have enough included AI usage. Recovery:
+     *   `billing.entitlements.get`.
+     * - `IMAGE_EDITOR_PROVIDER_FAILED`: The image model failed or returned unusable output. Recovery:
+     *   `operations.discovery.get`.
+     *
+     * @example Recolour a logo layer
+     * ```ts
+     * await moreflow.mediaImagesEditsCreate({
+     *   mediaAssetId: "30000000-0000-4000-8000-000000000002",
+     *   prompt: "Make the logo dark blue"
+     * });
+     * ```
+     *
+     * @example Regenerate a single image layer while keeping transparency
+     * ```ts
+     * await moreflow.mediaImagesEditsCreate({
+     *   mediaAssetId: "30000000-0000-4000-8000-000000000021",
+     *   prompt: "Recolor the logo to deep navy blue"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    mediaImagesEditsCreate(input: MediaContractMap["media.images.edits.create"]['input'], options?: RequestOptions): Promise<MediaContractMap["media.images.edits.create"]['output']>;
+    /**
      * Estimate media image.
      *
      * Price one to ten account-owned image variants from a structured brief or free-form edit
@@ -1532,6 +1982,120 @@ export interface MediaFlatMethods {
      */
     mediaImagesEstimate(input: MediaContractMap["media.images.estimate"]['input'], options?: RequestOptions): Promise<MediaContractMap["media.images.estimate"]['output']>;
     /**
+     * Generate media image.
+     *
+     * Generate one image from a prompt, an optional back-to-front layer brief, a background mode
+     * (transparent returns an RGBA PNG), a brand snapshot, and up to five @label reference images.
+     * Runs synchronously against the plan AI quota and returns the saved media asset with a
+     * short-lived URL. For quoted batches use media.images.estimate and media.images.create.
+     *
+     * Operation `media.images.generate` (mutation, beta, contract v2).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     * - `IMAGE_EDITOR_SOURCE_NOT_FOUND`: An image asset or storage object is not available to this
+     *   account. Recovery: `operations.discovery.get`.
+     * - `IMAGE_EDITOR_UNAVAILABLE`: Managed image generation or image storage is not configured.
+     *   Recovery: `operations.discovery.get`.
+     * - `AI_QUOTA_EXCEEDED`: The account does not have enough included AI usage. Recovery:
+     *   `billing.entitlements.get`.
+     * - `IMAGE_EDITOR_PROVIDER_FAILED`: The image model failed or returned unusable output. Recovery:
+     *   `operations.discovery.get`.
+     * - `MEDIA_MODEL_CAPABILITY_VIOLATION`: The active image model does not support the requested format
+     *   or reference count. Recovery: `operations.discovery.get`.
+     *
+     * @example Transparent product cut-out
+     * ```ts
+     * await moreflow.mediaImagesGenerate({
+     *   prompt: "A ceramic coffee mug, studio lighting",
+     *   backgroundMode: "transparent",
+     *   format: "square",
+     *   referenceMediaAssetIds: [],
+     *   referenceStorageObjectIds: [],
+     *   referenceLabels: []
+     * });
+     * ```
+     *
+     * @example Generate a transparent product cut-out image
+     * ```ts
+     * await moreflow.mediaImagesGenerate({
+     *   prompt: "A ceramic coffee mug, studio lighting",
+     *   backgroundMode: "transparent",
+     *   format: "square",
+     *   referenceMediaAssetIds: [],
+     *   referenceStorageObjectIds: [],
+     *   referenceLabels: []
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    mediaImagesGenerate(input: MediaContractMap["media.images.generate"]['input'], options?: RequestOptions): Promise<MediaContractMap["media.images.generate"]['output']>;
+    /**
+     * Generate media images layer.
+     *
+     * Split an account-owned image into an inpainted background (index 0) and up to five transparent
+     * full-canvas element layers, save each as a PNG media asset, and return them back to front with
+     * short-lived URLs. Edit a layer with media.images.edits.create and flatten the stack with
+     * media.images.compositions.create. Runs synchronously against the plan AI quota.
+     *
+     * Operation `media.images.layers.generate` (mutation, beta, contract v2).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     * - `IMAGE_EDITOR_SOURCE_NOT_FOUND`: An image asset or storage object is not available to this
+     *   account. Recovery: `operations.discovery.get`.
+     * - `IMAGE_EDITOR_UNAVAILABLE`: Managed image generation or image storage is not configured.
+     *   Recovery: `operations.discovery.get`.
+     * - `AI_QUOTA_EXCEEDED`: The account does not have enough included AI usage. Recovery:
+     *   `billing.entitlements.get`.
+     * - `IMAGE_EDITOR_PROVIDER_FAILED`: The image model failed or returned unusable output. Recovery:
+     *   `operations.discovery.get`.
+     *
+     * @example Split an ad into layers
+     * ```ts
+     * await moreflow.mediaImagesLayersGenerate({
+     *   mediaAssetId: "30000000-0000-4000-8000-000000000001",
+     *   maxLayers: 3,
+     *   layerLabels: [
+     *     "person",
+     *     "logo",
+     *     "headline"
+     *   ],
+     *   includeSvg: false
+     * });
+     * ```
+     *
+     * @example Split an image into background and foreground layers
+     * ```ts
+     * await moreflow.mediaImagesLayersGenerate({
+     *   mediaAssetId: "30000000-0000-4000-8000-000000000010",
+     *   maxLayers: 3,
+     *   layerLabels: [
+     *     "subject",
+     *     "logo",
+     *     "headline"
+     *   ],
+     *   includeSvg: false
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    mediaImagesLayersGenerate(input?: MediaContractMap["media.images.layers.generate"]['input'], options?: RequestOptions): Promise<MediaContractMap["media.images.layers.generate"]['output']>;
+    /**
      * Cancel media job.
      *
      * Cancel a queued or running media job.
@@ -1546,9 +2110,6 @@ export interface MediaFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Cancel a queued or running media job.
      * ```ts
@@ -1586,10 +2147,6 @@ export interface MediaFlatMethods {
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      *
-     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
-     *
      * @example Reconcile a durable media job after reconnect or worker restart.
      * ```ts
      * await moreflow.mediaJobsReconcile({
@@ -1606,7 +2163,7 @@ export interface MediaFlatMethods {
      * Start an idempotent transcription job from an account-owned media asset using a fresh quote;
      * read completion and text through the transcript handle.
      *
-     * Operation `media.transcriptions.create` (job, beta, contract v1).
+     * Operation `media.transcriptions.create` (job, beta, contract v2).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -1616,9 +2173,6 @@ export interface MediaFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `WORKER_FFMPEG_UNAVAILABLE`: Video transcription requires the managed FFmpeg worker. Recovery:
      *   `operations.discovery.get`.
      * - `TRANSCRIPTION_SOURCE_TOO_LARGE`: The source media exceeds the supported size limit. Recovery:
@@ -1753,8 +2307,6 @@ export interface MediaFlatMethods {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `MEDIA_UPLOAD_SESSION_NOT_FOUND`: The resumable upload session is unavailable to this account.
      *   Recovery: `operations.discovery.get`.
      *
@@ -1780,8 +2332,6 @@ export interface MediaFlatMethods {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `MEDIA_UPLOAD_COMPLETE_FAILED`: Managed storage could not finish the resumable upload. Recovery:
      *   `operations.discovery.get`.
      * - `MEDIA_UPLOAD_CONTRACT_INVALID`: The managed storage adapter returned an invalid resumable
@@ -1817,8 +2367,6 @@ export interface MediaFlatMethods {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `MEDIA_UPLOAD_PART_INVALID`: A part number or size is outside the declared upload contract.
      *   Recovery: `media.uploadSessions.status.get`.
      * - `MEDIA_UPLOAD_SESSION_CLOSED`: The upload has expired or its lifecycle no longer accepts this
@@ -1853,8 +2401,6 @@ export interface MediaFlatMethods {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `MEDIA_UPLOAD_PART_INVALID`: A part number or size is outside the declared upload contract.
      *   Recovery: `media.uploadSessions.status.get`.
      * - `MEDIA_UPLOAD_PRESIGN_FAILED`: Managed storage could not sign the requested upload part URLs.
@@ -1893,8 +2439,6 @@ export interface MediaFlatMethods {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `MEDIA_UPLOAD_BEGIN_FAILED`: Managed storage could not start the resumable upload. Recovery:
      *   `operations.discovery.get`.
      * - `MEDIA_UPLOAD_CONTRACT_INVALID`: The managed storage adapter returned an invalid resumable

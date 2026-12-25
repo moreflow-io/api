@@ -2,569 +2,569 @@
 // scripts/generate-public-api-client.ts. Do not hand-edit this file.
 
 import type { ApiUserId, ApiJsonValue, ApiClientId, OperationInvoker, PublicApiOperationMetadata, RequestOptions } from '../client-core.js';
-import { declaredErrors } from '../error-templates.generated.js';
-import type { ApiOperationError, AnalyticsAcquisitionBreakdownGetOutputMetrics, AnalyticsAcquisitionBreakdownGetOutputWindow, AnalyticsAcquisitionSummaryGetOutputCurrent, AnalyticsDashboardsGetOutputInsight, AnalyticsDashboardsGetOutputQuery, AnalyticsDashboardsGetOutputQuery2, AnalyticsDashboardsGetOutputQuery3, AnalyticsDashboardsGetOutputQuery4, AnalyticsDeploymentsListOutputWebVitals, AnalyticsEventsTrendsGetOutputSeries, AnalyticsExperimentsAllocationUpdateOutputConfig, AnalyticsExperimentsAllocationUpdateOutputProposal, AnalyticsExperimentsCreateInputConfig, AnalyticsExperimentsCreateInputTargeting, AnalyticsExperimentsListOutputItems, AnalyticsExperimentsWinnersPublishOutput, AnalyticsGoalsCreateOutput, AnalyticsInsightsAlertsCreateOutput, AnalyticsInsightsRunOutputResult, AnalyticsInsightsRunOutputResult2, AnalyticsInsightsSubscriptionsCreateOutput, AnalyticsPropertiesCreateOutput, AnalyticsReportResultsGetOutputDefinition, AnalyticsReportsCreateInputDefinition, AnalyticsReportsScheduleGetOutputSchedule, AnalyticsSegmentsCreateInputFilters, AnalyticsSegmentsCreateOutputFilters, AnalyticsVideosSummaryGetOutputCurrent, AnalyticsWebVitalsAlertsCreateOutput } from '../shared-types.generated.js';
+
+import type { ApiOperationError, StandardApiErrorCode, AnalyticsAcquisitionBreakdownGetOutputMetrics, AnalyticsAcquisitionBreakdownGetOutputWindow, AnalyticsAcquisitionSummaryGetOutputCurrent, AnalyticsDashboardsGetOutputInsight, AnalyticsDashboardsGetOutputQuery, AnalyticsDashboardsGetOutputQuery2, AnalyticsDashboardsGetOutputQuery3, AnalyticsDashboardsGetOutputQuery4, AnalyticsDeploymentsListOutputWebVitals, AnalyticsEventsTrendsGetOutputSeries, AnalyticsExperimentsAllocationUpdateOutputConfig, AnalyticsExperimentsAllocationUpdateOutputProposal, AnalyticsExperimentsCreateInputConfig, AnalyticsExperimentsCreateInputTargeting, AnalyticsExperimentsListOutputItems, AnalyticsExperimentsWinnersPublishOutput, AnalyticsGoalsCreateOutput, AnalyticsInsightsAlertsCreateOutput, AnalyticsInsightsRunOutputResult, AnalyticsInsightsRunOutputResult2, AnalyticsInsightsSubscriptionsCreateOutput, AnalyticsPropertiesCreateOutput, AnalyticsReportResultsGetOutputDefinition, AnalyticsReportsCreateInputDefinition, AnalyticsReportsScheduleGetOutputSchedule, AnalyticsSegmentsCreateInputFilters, AnalyticsSegmentsCreateOutputFilters, AnalyticsVideosSummaryGetOutputCurrent, AnalyticsWebVitalsAlertsCreateOutput } from '../shared-types.generated.js';
 
 export type AnalyticsContractMap = {
   "analytics.acquisition.breakdown.get": {
     input: { preset?: ("this_month") | ("last_30_days") | ("last_quarter") | ("year_to_date") | undefined; startDate?: string | undefined; endDate?: string | undefined; groupBy?: ("channel") | ("location") | ("webinar") | ("landing_page") | undefined; channel?: string | undefined; campaign?: string | undefined; state?: string | undefined; city?: string | undefined; webinar?: string | undefined; };
     output: { id: "breakdown"; currency: string; window: AnalyticsAcquisitionBreakdownGetOutputWindow; groupBy: ("channel") | ("location") | ("webinar") | ("landing_page"); rows: Array<{ key: string; label: (string) | (null); metrics: AnalyticsAcquisitionBreakdownGetOutputMetrics; website: ({ currency: string; visitors: number; sessions: number; landingConversionRate: (number) | (null); costPerVisitorCents: (number) | (null); }) | (null); kind: ("paid_channel") | ("channel") | ("state") | ("webinar") | ("landing_page"); subRows: Array<{ key: string; label: (string) | (null); metrics: AnalyticsAcquisitionBreakdownGetOutputMetrics; website: ({ currency: string; visitors: number; sessions: number; landingConversionRate: (number) | (null); costPerVisitorCents: (number) | (null); }) | (null); kind: ("campaign") | ("city"); }>; }>; totals: AnalyticsAcquisitionBreakdownGetOutputMetrics; funnel: { steps: Array<{ stage: ("lead") | ("appointment_scheduled") | ("appointment_attended") | ("contract_sent") | ("contract_signed") | ("paid"); count: number; conversionFromPreviousPercent: (number) | (null); overallConversionPercent: (number) | (null); dropOffCount: number; }>; weakestStage: (("lead") | ("appointment_scheduled") | ("appointment_attended") | ("contract_sent") | ("contract_signed") | ("paid")) | (null); }; previousTotals: AnalyticsAcquisitionBreakdownGetOutputMetrics; spendAttributed: boolean; websiteTotals: ({ currency: string; visitors: number; sessions: number; landingConversionRate: (number) | (null); costPerVisitorCents: (number) | (null); }) | (null); anomalies: Array<{ metric: ("cost_per_lead") | ("no_show_rate"); scope: { kind: ("channel") | ("campaign"); channel: string; campaign: (string) | (null); label: (string) | (null); }; current: number; previous: number; changePercent: number; thresholdPercent: number; direction: ("increase") | ("decrease"); }>; excludedAdSpend: Array<{ provider: ("google_ads") | ("meta_ads") | ("tiktok_ads") | ("openai_ads"); currency: (string) | (null); spendCents: number; }>; adDataUnavailable: boolean; capabilities: { canListClients: boolean; }; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode>;
   };
   "analytics.acquisition.summary.get": {
     input: { preset?: ("this_month") | ("last_30_days") | ("last_quarter") | ("year_to_date") | undefined; startDate?: string | undefined; endDate?: string | undefined; };
-    output: { id: "summary"; currency: string; window: AnalyticsAcquisitionBreakdownGetOutputWindow; kpis: { current: AnalyticsAcquisitionSummaryGetOutputCurrent; previous: AnalyticsAcquisitionSummaryGetOutputCurrent; }; trend: Array<{ entryDate: string; currency: string; collectedRevenueCents: number; trackedRevenueCents: number; signedRevenueCents: number; adSpendCents: number; leads: number; customers: number; roas: (number) | (null); costPerLeadCents: (number) | (null); costPerCustomerCents: (number) | (null); }>; connections: { google: boolean; meta: boolean; tiktok: boolean; openai: boolean; }; excludedAdSpend: Array<{ provider: ("google_ads") | ("meta_ads") | ("tiktok_ads") | ("openai_ads"); currency: (string) | (null); spendCents: number; }>; adDataUnavailable: boolean; capabilities: { canListClients: boolean; }; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    output: { id: "summary"; currency: string; window: AnalyticsAcquisitionBreakdownGetOutputWindow; kpis: { current: AnalyticsAcquisitionSummaryGetOutputCurrent; previous: AnalyticsAcquisitionSummaryGetOutputCurrent; }; totalsByCurrency: { current: Array<{ currency: ("EUR") | ("USD"); collectedRevenueCents: number; signedRevenueCents: number; adSpendCents: number; roas: (number) | (null); roasBasis: ("attributed") | ("blended"); }>; previous: Array<{ currency: ("EUR") | ("USD"); collectedRevenueCents: number; signedRevenueCents: number; adSpendCents: number; roas: (number) | (null); roasBasis: ("attributed") | ("blended"); }>; }; trend: Array<{ entryDate: string; currency: string; collectedRevenueCents: number; trackedRevenueCents: number; signedRevenueCents: number; adSpendCents: number; leads: number; customers: number; roas: (number) | (null); costPerLeadCents: (number) | (null); costPerCustomerCents: (number) | (null); }>; connections: { google: boolean; meta: boolean; tiktok: boolean; openai: boolean; }; excludedAdSpend: Array<{ provider: ("google_ads") | ("meta_ads") | ("tiktok_ads") | ("openai_ads"); currency: (string) | (null); spendCents: number; }>; adDataUnavailable: boolean; capabilities: { canListClients: boolean; }; };
+    error: ApiOperationError<StandardApiErrorCode>;
   };
   "analytics.benchmarks.get": {
     input: { niche?: string | undefined; stages?: Array<("landing_conversion") | ("booking_rate") | ("show_rate") | ("close_rate") | ("payment_rate")> | undefined; };
     output: ({ id: "benchmarks"; available: true; niche: string; period: string; cells: Array<{ kind: ("stage") | ("experiment"); stage: (("landing_conversion") | ("booking_rate") | ("show_rate") | ("close_rate") | ("payment_rate")) | (null); surface: (("website") | ("form") | ("meeting") | ("checkout") | ("contract") | ("chatbot")) | (null); changeType: (string) | (null); metric: ("stage_rate") | ("experiment_win_rate"); medianPercent: number; p25Percent: number; p75Percent: number; nAccounts: number; }>; }) | ({ id: "benchmarks"; available: false; reason: ("pooling_disabled") | ("niche_unknown") | ("no_published_cells"); });
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode>;
   };
   "analytics.capabilities.get": {
     input: { propertyId?: string | undefined; };
     output: { id: "capabilities"; canManage: boolean; experimentsIncluded: boolean; canRunExperiments: boolean; replay: ({ siteEnabled: boolean; platformEnabled: boolean; reason: (("site_disabled") | ("platform_disabled")) | (null); }) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_PROPERTY_NOT_FOUND")>;
+    error: ApiOperationError<StandardApiErrorCode | "ANALYTICS_PROPERTY_NOT_FOUND">;
   };
   "analytics.cohorts.clients.list": {
     input: { startAt: string; endAt: string; source?: string | undefined; createdByUserId?: string | undefined; channel?: string | undefined; campaign?: string | undefined; state?: string | undefined; city?: string | undefined; webinar?: string | undefined; granularity?: ("week") | ("month") | undefined; grouping?: ("creation_month") | ("source") | undefined; cohortKey: string; limit?: number | undefined; cursor?: string | undefined; };
-    output: { items: Array<{ id: string; displayName: string; }>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+    output: { items: Array<{ id: ApiClientId; displayName: string; }>; nextCursor: (string) | (null); };
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
   };
   "analytics.cohorts.get": {
     input: { startAt: string; endAt: string; source?: string | undefined; createdByUserId?: string | undefined; channel?: string | undefined; campaign?: string | undefined; state?: string | undefined; city?: string | undefined; webinar?: string | undefined; granularity?: ("week") | ("month") | undefined; grouping?: ("creation_month") | ("source") | undefined; };
-    output: { id: string; granularity: ("week") | ("month"); grouping: ("creation_month") | ("source"); periods: Array<{ key: string; }>; cohorts: Array<{ key: string; size: number; cells: Array<{ periodKey: string; clientCount: number; paidClientCount: number; conversionPercent: number; revenueCents: number; currency: string; stageCounts: Record<"lead" | "contact_attempt" | "appointment_scheduled" | "appointment_attended" | "contract_sent" | "contract_viewed" | "contract_signed" | "paid", number>; }>; }>; capabilities: { canView: boolean; }; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    output: { id: string; granularity: ("week") | ("month"); grouping: ("creation_month") | ("source"); periods: Array<{ key: string; }>; cohorts: Array<{ key: string; size: number; cells: Array<{ periodKey: string; clientCount: number; paidClientCount: number; conversionPercent: number; revenueCents: number; currency: ("EUR") | ("USD"); totalsByCurrency: Array<{ currency: ("EUR") | ("USD"); revenueCents: number; }>; stageCounts: Record<"lead" | "contact_attempt" | "appointment_scheduled" | "appointment_attended" | "contract_sent" | "contract_viewed" | "contract_signed" | "paid", number>; }>; }>; capabilities: { canView: boolean; }; };
+    error: ApiOperationError<StandardApiErrorCode>;
   };
   "analytics.crawlers.list": {
     input: { preset?: ("this_month") | ("last_30_days") | ("last_quarter") | ("year_to_date") | undefined; startDate?: string | undefined; endDate?: string | undefined; propertyId: string; limit?: number | undefined; cursor?: string | undefined; path?: string | undefined; };
     output: { items: Array<{ path: string; fetches: number; lastFetchAt: string; families: Array<{ family: string; fetches: number; verifiedFetches: number; lastFetchAt: string; lastStatusCode: number; }>; }>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_PROPERTY_NOT_FOUND") | ("ANALYTICS_EVENT_STORE_NOT_CONFIGURED") | ("ANALYTICS_EVENT_STORE_UNAVAILABLE") | ("INVALID_CURSOR")>;
+    error: ApiOperationError<StandardApiErrorCode | "ANALYTICS_PROPERTY_NOT_FOUND" | "ANALYTICS_EVENT_STORE_NOT_CONFIGURED" | "ANALYTICS_EVENT_STORE_UNAVAILABLE" | "INVALID_CURSOR">;
   };
   "analytics.crm.influencedRevenue.get": {
     input: { startAt?: string | undefined; endAt?: string | undefined; lookbackDays?: number | undefined; };
-    output: { id: string; currency: string; reps: Array<{ userId: ApiUserId; displayName: (string) | (null); influencedRevenueCents: number; currency: string; paymentsTouchedCount: number; touchCounts: { calls: number; messages: number; followUps: number; meetings: number; manual: number; }; }>; unattributed: { revenueCents: number; currency: string; paymentCount: number; }; totalRecognizedRevenueCents: number; lookbackDays: number; capabilities: { canView: boolean; }; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    output: { id: string; currency: ("EUR") | ("USD"); totalsByCurrency: Array<{ currency: ("EUR") | ("USD"); totalRecognizedRevenueCents: number; unattributed: { revenueCents: number; currency: ("EUR") | ("USD"); paymentCount: number; }; }>; reps: Array<{ userId: ApiUserId; displayName: (string) | (null); influencedRevenueCents: number; currency: ("EUR") | ("USD"); totalsByCurrency: Array<{ currency: ("EUR") | ("USD"); influencedRevenueCents: number; }>; paymentsTouchedCount: number; touchCounts: { calls: number; messages: number; followUps: number; meetings: number; manual: number; }; }>; unattributed: { revenueCents: number; currency: ("EUR") | ("USD"); paymentCount: number; }; totalRecognizedRevenueCents: number; lookbackDays: number; capabilities: { canView: boolean; }; };
+    error: ApiOperationError<StandardApiErrorCode>;
   };
   "analytics.crm.influencedRevenue.payments.list": {
-    input: { startAt?: string | undefined; endAt?: string | undefined; lookbackDays?: number | undefined; userId: ApiUserId; limit?: number | undefined; cursor?: string | undefined; };
-    output: { items: Array<{ paymentId: string; clientId: (ApiClientId) | (null); clientDisplayName: (string) | (null); occurredAt: string; grossCents: number; repShareCents: number; currency: string; touches: Array<{ type: ("call") | ("message") | ("follow_up") | ("meeting") | ("manual"); occurredAt: string; sourceId: string; manualLogged: boolean; }>; }>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+    input: { startAt?: string | undefined; endAt?: string | undefined; lookbackDays?: number | undefined; userId: string; limit?: number | undefined; cursor?: string | undefined; };
+    output: { items: Array<{ paymentId: string; clientId: (string) | (null); clientDisplayName: (string) | (null); occurredAt: string; grossCents: number; repShareCents: number; currency: ("EUR") | ("USD"); touches: Array<{ type: ("call") | ("message") | ("follow_up") | ("meeting") | ("manual"); occurredAt: string; sourceId: string; manualLogged: boolean; }>; }>; nextCursor: (string) | (null); };
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
   };
   "analytics.crm.userActivity.get": {
     input: { startAt?: string | undefined; endAt?: string | undefined; };
     output: { id: string; users: Array<{ userId: ApiUserId; firstName: (string) | (null); lastName: (string) | (null); email: (string) | (null); role: ("owner") | ("admin") | ("sales") | ("billing"); stats: { createdClients: number; notes: number; followUps: number; meetings: number; contracts: number; calls: number; files: number; }; }>; capabilities: { canView: boolean; }; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode>;
   };
   "analytics.dashboards.create": {
     input: { propertyId: string; name: string; description?: string | undefined; items?: Array<{ insightId: string; size?: ("small") | ("medium") | ("large") | undefined; }> | undefined; } & { confirm?: true | undefined; };
     output: { id: string; propertyId: string; name: string; description: string; items: Array<{ insightId: string; position: number; size: ("small") | ("medium") | ("large"); }>; createdAt: string; updatedAt: string; archivedAt: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_PROPERTY_NOT_FOUND") | ("ANALYTICS_DASHBOARD_DEFINITION_INVALID") | ("ANALYTICS_INSIGHT_NOT_FOUND") | ("ANALYTICS_INSIGHT_ARCHIVED")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "ANALYTICS_PROPERTY_NOT_FOUND" | "ANALYTICS_DASHBOARD_DEFINITION_INVALID" | "ANALYTICS_INSIGHT_NOT_FOUND" | "ANALYTICS_INSIGHT_ARCHIVED">;
   };
   "analytics.dashboards.delete": {
     input: { dashboardId: string; } & { confirm?: true | undefined; };
     output: { id: string; propertyId: string; name: string; description: string; items: Array<{ insightId: string; position: number; size: ("small") | ("medium") | ("large"); }>; createdAt: string; updatedAt: string; archivedAt: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_DASHBOARD_NOT_FOUND")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "ANALYTICS_DASHBOARD_NOT_FOUND">;
   };
   "analytics.dashboards.get": {
     input: { dashboardId: string; };
     output: { id: string; propertyId: string; name: string; description: string; createdAt: string; updatedAt: string; archivedAt: (string) | (null); capabilities: { canManage: boolean; }; items: Array<{ position: number; size: ("small") | ("medium") | ("large"); insight: AnalyticsDashboardsGetOutputInsight; }>; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_DASHBOARD_NOT_FOUND")>;
+    error: ApiOperationError<StandardApiErrorCode | "ANALYTICS_DASHBOARD_NOT_FOUND">;
   };
   "analytics.dashboards.list": {
-    input: { propertyId: string; includeArchived?: boolean | undefined; limit?: number | undefined; cursor?: string | undefined; };
-    output: { items: Array<{ id: string; propertyId: string; name: string; description: string; items: Array<{ insightId: string; position: number; size: ("small") | ("medium") | ("large"); }>; createdAt: string; updatedAt: string; archivedAt: (string) | (null); }>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_PROPERTY_NOT_FOUND") | ("INVALID_CURSOR")>;
+    input: { include?: Array<("items") | ("description")> | undefined; propertyId: string; includeArchived?: boolean | undefined; limit?: number | undefined; cursor?: string | undefined; };
+    output: { items: Array<{ id: string; propertyId: string; name: string; description: (string) | (null); items: Array<{ insightId: string; position: number; size: ("small") | ("medium") | ("large"); }>; createdAt: string; updatedAt: string; archivedAt: (string) | (null); }>; nextCursor: (string) | (null); };
+    error: ApiOperationError<StandardApiErrorCode | "ANALYTICS_PROPERTY_NOT_FOUND" | "INVALID_CURSOR">;
   };
   "analytics.dashboards.update": {
     input: { dashboardId: string; name?: string | undefined; description?: string | undefined; items?: Array<{ insightId: string; size?: ("small") | ("medium") | ("large") | undefined; }> | undefined; } & { confirm?: true | undefined; };
     output: { id: string; propertyId: string; name: string; description: string; items: Array<{ insightId: string; position: number; size: ("small") | ("medium") | ("large"); }>; createdAt: string; updatedAt: string; archivedAt: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_DASHBOARD_NOT_FOUND") | ("ANALYTICS_DASHBOARD_ARCHIVED") | ("ANALYTICS_DASHBOARD_DEFINITION_INVALID") | ("ANALYTICS_INSIGHT_NOT_FOUND") | ("ANALYTICS_INSIGHT_ARCHIVED")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "ANALYTICS_DASHBOARD_NOT_FOUND" | "ANALYTICS_DASHBOARD_ARCHIVED" | "ANALYTICS_DASHBOARD_DEFINITION_INVALID" | "ANALYTICS_INSIGHT_NOT_FOUND" | "ANALYTICS_INSIGHT_ARCHIVED">;
   };
   "analytics.data.delete": {
     input: { scope: ({ kind: "visitor"; visitorId: string; propertyId?: string | undefined; }) | ({ kind: "contact"; contactId: string; propertyId?: string | undefined; }) | ({ kind: "site"; propertyId: string; }) | ({ kind: "account"; }); } & { confirm?: true | undefined; };
     output: Record<string, never>;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_PROPERTY_NOT_FOUND") | ("ANALYTICS_EVENT_STORE_NOT_CONFIGURED") | ("ANALYTICS_EVENT_STORE_UNAVAILABLE")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "ANALYTICS_PROPERTY_NOT_FOUND" | "ANALYTICS_EVENT_STORE_NOT_CONFIGURED" | "ANALYTICS_EVENT_STORE_UNAVAILABLE">;
   };
   "analytics.data.export": {
     input: { propertyId?: string | undefined; contactId?: string | undefined; startAt?: string | undefined; endAt?: string | undefined; cursor?: string | undefined; limit?: number | undefined; };
     output: { events: Array<{ propertyId: string; occurredAt: string; name: string; path: string; route: string; referrerHost: string; visitorId: string; visitVisitorId: string; sessionId: string; experimentKey: string; variant: string; contactId: (string) | (null); valueCents: (number) | (null); currency: string; eventId: string; deploymentId: string; utmSource: string; utmMedium: string; utmCampaign: string; utmTerm: string; utmContent: string; clickId: string; clickIdKind: string; deviceClass: string; country: string; browser: string; os: string; properties: Record<string, string>; }>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_PROPERTY_NOT_FOUND") | ("INVALID_CURSOR") | ("ANALYTICS_EXPORT_CURSOR_INVALID") | ("ANALYTICS_EVENT_STORE_NOT_CONFIGURED") | ("ANALYTICS_EVENT_STORE_UNAVAILABLE")>;
+    error: ApiOperationError<StandardApiErrorCode | "ANALYTICS_PROPERTY_NOT_FOUND" | "INVALID_CURSOR" | "ANALYTICS_EXPORT_CURSOR_INVALID" | "ANALYTICS_EVENT_STORE_NOT_CONFIGURED" | "ANALYTICS_EVENT_STORE_UNAVAILABLE">;
   };
   "analytics.deployments.list": {
-    input: { preset?: ("this_month") | ("last_30_days") | ("last_quarter") | ("year_to_date") | undefined; startDate?: string | undefined; endDate?: string | undefined; propertyId: string; goalId?: string | undefined; limit?: number | undefined; cursor?: string | undefined; };
-    output: { items: Array<{ id: string; commitSha: string; commitMessage: (string) | (null); branch: string; deployedAt: string; before: { startAt: string; endAt: string; visitors: number; converters: (number) | (null); conversionRate: (number) | (null); webVitals: AnalyticsDeploymentsListOutputWebVitals; }; after: ({ startAt: string; endAt: string; visitors: number; converters: (number) | (null); conversionRate: (number) | (null); webVitals: AnalyticsDeploymentsListOutputWebVitals; }) | (null); }>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_PROPERTY_NOT_FOUND") | ("NOT_FOUND") | ("ANALYTICS_EVENT_STORE_NOT_CONFIGURED") | ("ANALYTICS_EVENT_STORE_UNAVAILABLE") | ("INVALID_CURSOR")>;
+    input: { preset?: ("this_month") | ("last_30_days") | ("last_quarter") | ("year_to_date") | undefined; startDate?: string | undefined; endDate?: string | undefined; include?: Array<("commitMessage") | ("before") | ("after")> | undefined; propertyId: string; goalId?: string | undefined; limit?: number | undefined; cursor?: string | undefined; };
+    output: { items: Array<{ id: string; commitSha: string; commitMessage: (string) | (null); branch: string; deployedAt: string; before: ({ startAt: string; endAt: string; visitors: number; converters: (number) | (null); conversionRate: (number) | (null); webVitals: AnalyticsDeploymentsListOutputWebVitals; }) | (null); after: ({ startAt: string; endAt: string; visitors: number; converters: (number) | (null); conversionRate: (number) | (null); webVitals: AnalyticsDeploymentsListOutputWebVitals; }) | (null); }>; nextCursor: (string) | (null); };
+    error: ApiOperationError<StandardApiErrorCode | "ANALYTICS_PROPERTY_NOT_FOUND" | "ANALYTICS_EVENT_STORE_NOT_CONFIGURED" | "ANALYTICS_EVENT_STORE_UNAVAILABLE" | "INVALID_CURSOR">;
   };
   "analytics.events.definitions.list": {
     input: { preset?: ("this_month") | ("last_30_days") | ("last_quarter") | ("year_to_date") | undefined; startDate?: string | undefined; endDate?: string | undefined; propertyId: string; limit?: number | undefined; cursor?: string | undefined; };
     output: { items: Array<{ name: string; events: number; firstSeenAt: string; lastSeenAt: string; properties: Array<{ key: string; events: number; examples: Array<string>; }>; }>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_PROPERTY_NOT_FOUND") | ("ANALYTICS_EVENT_STORE_NOT_CONFIGURED") | ("ANALYTICS_EVENT_STORE_UNAVAILABLE") | ("INVALID_CURSOR")>;
+    error: ApiOperationError<StandardApiErrorCode | "ANALYTICS_PROPERTY_NOT_FOUND" | "ANALYTICS_EVENT_STORE_NOT_CONFIGURED" | "ANALYTICS_EVENT_STORE_UNAVAILABLE" | "INVALID_CURSOR">;
   };
   "analytics.events.list": {
-    input: { preset?: ("this_month") | ("last_30_days") | ("last_quarter") | ("year_to_date") | undefined; startDate?: string | undefined; endDate?: string | undefined; propertyId: string; name?: string | undefined; filters?: Array<{ field: string; operator: ("equals") | ("not_equals") | ("contains"); value: string; }> | undefined; cursor?: string | undefined; limit?: number | undefined; };
+    input: { preset?: ("this_month") | ("last_30_days") | ("last_quarter") | ("year_to_date") | undefined; startDate?: string | undefined; endDate?: string | undefined; include?: Array<"properties"> | undefined; propertyId: string; name?: string | undefined; filters?: Array<{ field: string; operator: ("equals") | ("not_equals") | ("contains"); value: string; }> | undefined; cursor?: string | undefined; limit?: number | undefined; };
     output: { items: Array<{ occurredAt: string; eventId: string; name: string; path: string; referrerHost: string; visitorId: string; sessionId: string; utmSource: string; utmMedium: string; utmCampaign: string; deviceClass: string; browser: string; os: string; country: string; properties: Record<string, string>; }>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_PROPERTY_NOT_FOUND") | ("ANALYTICS_EVENT_STORE_NOT_CONFIGURED") | ("ANALYTICS_EVENT_STORE_UNAVAILABLE") | ("INVALID_CURSOR")>;
+    error: ApiOperationError<StandardApiErrorCode | "ANALYTICS_PROPERTY_NOT_FOUND" | "ANALYTICS_EVENT_STORE_NOT_CONFIGURED" | "ANALYTICS_EVENT_STORE_UNAVAILABLE" | "INVALID_CURSOR">;
   };
   "analytics.events.trends.get": {
     input: { preset?: ("this_month") | ("last_30_days") | ("last_quarter") | ("year_to_date") | undefined; startDate?: string | undefined; endDate?: string | undefined; interval?: ("hour") | ("day") | ("week") | ("month") | undefined; series: Array<{ event: string; math?: ("total") | ("unique_visitors") | ("sum_value_cents") | undefined; filters?: Array<{ property: string; operator: ("eq") | ("neq") | ("contains"); value: string; }> | undefined; }>; breakdown?: string | undefined; segmentId?: string | undefined; propertyId: string; path?: string | undefined; route?: string | undefined; referrerHost?: string | undefined; utmSource?: string | undefined; utmCampaign?: string | undefined; country?: string | undefined; deviceClass?: string | undefined; browser?: string | undefined; os?: string | undefined; };
     output: { id: string; site: { id: string; domain: string; }; window: { timeZone: string; preset: (string) | (null); startDate: string; endDate: string; startAt: string; endAt: string; }; interval: ("hour") | ("day") | ("week") | ("month"); series: Array<AnalyticsEventsTrendsGetOutputSeries>; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_PROPERTY_NOT_FOUND") | ("NOT_FOUND") | ("VALIDATION_ERROR") | ("ANALYTICS_EVENT_INTERVAL_INVALID") | ("ANALYTICS_EVENT_STORE_NOT_CONFIGURED") | ("ANALYTICS_EVENT_STORE_UNAVAILABLE")>;
+    error: ApiOperationError<StandardApiErrorCode | "ANALYTICS_PROPERTY_NOT_FOUND" | "ANALYTICS_EVENT_INTERVAL_INVALID" | "ANALYTICS_EVENT_STORE_NOT_CONFIGURED" | "ANALYTICS_EVENT_STORE_UNAVAILABLE">;
   };
   "analytics.experiments.allocation.update": {
     input: { experimentId: string; } & { confirm?: true | undefined; };
     output: { id: string; propertyId: string; surface: ("website") | ("form") | ("meeting") | ("checkout") | ("contract") | ("chatbot"); surfaceTargetId: (string) | (null); key: string; hypothesis: string; variants: Array<{ key: string; weight: number; content: (Record<string, string>) | (null); config: (AnalyticsExperimentsAllocationUpdateOutputConfig) | (null); deploymentId: (string) | (null); productBindings: Array<{ group: string; productId: string; }>; }>; goalId: string; measureRevenue: boolean; trafficPercent: number; minSamplePerVariant: number; status: ("draft") | ("running") | ("stopped") | ("completed"); startedAt: (string) | (null); stoppedAt: (string) | (null); completedAt: (string) | (null); winnerVariant: (string) | (null); siteId: (string) | (null); variantChangeId: (string) | (null); cleanupChangeId: (string) | (null); allocationMode: ("fixed") | ("optimize"); lastAllocatedAt: (string) | (null); guardrails: Array<{ goalId: string; maxRelativeDrop: number; }>; stopReason: ({ code: "guardrail_breach"; goalId: string; variant: string; probabilityWorse: number; maxRelativeDrop: number; }) | (null); productStopReason: ({ code: "product_unavailable"; productId: string; group: string; unavailability: ("deleted") | ("not_active") | ("no_checkout_link"); detectedAt: string; variant: string; }) | (null); targeting: ({ utmSource: (Array<string>) | (null); utmMedium: (Array<string>) | (null); utmCampaign: (Array<string>) | (null); utmContent: (Array<string>) | (null); clickIdKinds: (Array<("gclid") | ("gbraid") | ("wbraid") | ("fbclid") | ("ttclid") | ("oppref")>) | (null); paidOnly: (boolean) | (null); }) | (null); proposal: (AnalyticsExperimentsAllocationUpdateOutputProposal) | (null); createdBy: (string) | (null); createdAt: string; updatedAt: string; cleanupProposal: ({ operation: string; args: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>; requiredFields: Array<string>; }) | (null); personalizationGoLive: ({ operation: "analytics.experiments.winners.publish"; args: { experimentId: string; winnerVariant: string; rolloutPercent: number; }; requiredFields: Array<string>; }) | (null); capabilities: { canManage: boolean; }; outcome: ("rebalanced") | ("not_due") | ("stopped") | ("unchanged"); nextAllocationAt: (string) | (null); next: { operation: string; args: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>; }; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("UPGRADE_REQUIRED") | ("ANALYTICS_EXPERIMENT_NOT_FOUND") | ("ANALYTICS_GOAL_NOT_FOUND") | ("ANALYTICS_EVENT_STORE_NOT_CONFIGURED") | ("ANALYTICS_EVENT_STORE_UNAVAILABLE") | ("ANALYTICS_EXPERIMENT_PUBLISH_FAILED")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "ANALYTICS_EXPERIMENT_NOT_FOUND" | "ANALYTICS_GOAL_NOT_FOUND" | "ANALYTICS_EVENT_STORE_NOT_CONFIGURED" | "ANALYTICS_EVENT_STORE_UNAVAILABLE" | "ANALYTICS_EXPERIMENT_PUBLISH_FAILED">;
   };
   "analytics.experiments.complete": {
     input: { experimentId: string; winnerVariant: (string) | (null); cleanupChangeId?: string | undefined; } & { confirm?: true | undefined; };
     output: { id: string; propertyId: string; surface: ("website") | ("form") | ("meeting") | ("checkout") | ("contract") | ("chatbot"); surfaceTargetId: (string) | (null); key: string; hypothesis: string; variants: Array<{ key: string; weight: number; content: (Record<string, string>) | (null); config: (AnalyticsExperimentsAllocationUpdateOutputConfig) | (null); deploymentId: (string) | (null); productBindings: Array<{ group: string; productId: string; }>; }>; goalId: string; measureRevenue: boolean; trafficPercent: number; minSamplePerVariant: number; status: ("draft") | ("running") | ("stopped") | ("completed"); startedAt: (string) | (null); stoppedAt: (string) | (null); completedAt: (string) | (null); winnerVariant: (string) | (null); siteId: (string) | (null); variantChangeId: (string) | (null); cleanupChangeId: (string) | (null); allocationMode: ("fixed") | ("optimize"); lastAllocatedAt: (string) | (null); guardrails: Array<{ goalId: string; maxRelativeDrop: number; }>; stopReason: ({ code: "guardrail_breach"; goalId: string; variant: string; probabilityWorse: number; maxRelativeDrop: number; }) | (null); productStopReason: ({ code: "product_unavailable"; productId: string; group: string; unavailability: ("deleted") | ("not_active") | ("no_checkout_link"); detectedAt: string; variant: string; }) | (null); targeting: ({ utmSource: (Array<string>) | (null); utmMedium: (Array<string>) | (null); utmCampaign: (Array<string>) | (null); utmContent: (Array<string>) | (null); clickIdKinds: (Array<("gclid") | ("gbraid") | ("wbraid") | ("fbclid") | ("ttclid") | ("oppref")>) | (null); paidOnly: (boolean) | (null); }) | (null); proposal: (AnalyticsExperimentsAllocationUpdateOutputProposal) | (null); createdBy: (string) | (null); createdAt: string; updatedAt: string; cleanupProposal: ({ operation: string; args: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>; requiredFields: Array<string>; }) | (null); personalizationGoLive: ({ operation: "analytics.experiments.winners.publish"; args: { experimentId: string; winnerVariant: string; rolloutPercent: number; }; requiredFields: Array<string>; }) | (null); capabilities: { canManage: boolean; }; next: ({ operation: string; args: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>; requiredFields: Array<string>; }) | (null); mergeFollowUp: ({ operation: "sites.deployments.merge"; args: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>; requiredFields: Array<string>; }) | (null); adsFollowUp: ({ operation: "marketing.ads.finalUrlProposal.get"; args: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>; requiredFields: Array<string>; }) | (null); personalizationFollowUp: ({ operation: "analytics.experiments.winners.publish"; args: { experimentId: string; winnerVariant: string; rolloutPercent: number; }; requiredFields: Array<string>; }) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_EXPERIMENT_NOT_FOUND") | ("ANALYTICS_EXPERIMENT_STATUS_CONFLICT") | ("ANALYTICS_EXPERIMENT_PUBLISH_FAILED") | ("ANALYTICS_EXPERIMENT_DEFINITION_INVALID")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "ANALYTICS_EXPERIMENT_NOT_FOUND" | "ANALYTICS_EXPERIMENT_STATUS_CONFLICT" | "ANALYTICS_EXPERIMENT_PUBLISH_FAILED" | "ANALYTICS_EXPERIMENT_DEFINITION_INVALID">;
   };
   "analytics.experiments.create": {
     input: { propertyId: string; surface?: ("website") | ("form") | ("meeting") | ("checkout") | ("contract") | ("chatbot") | undefined; surfaceTargetId?: (string) | (null) | undefined; key: string; hypothesis: string; variants: Array<{ key: string; weight: number; content?: Record<string, string> | undefined; config?: AnalyticsExperimentsCreateInputConfig | undefined; deploymentId?: string | undefined; productBindings?: Array<{ group: string; productId: string; }> | undefined; }>; goalId?: string | undefined; measureRevenue?: boolean | undefined; allocationMode?: ("fixed") | ("optimize") | undefined; guardrails?: Array<{ goalId: string; maxRelativeDrop: number; }> | undefined; trafficPercent?: number | undefined; minSamplePerVariant?: number | undefined; minimumDetectableLift?: number | undefined; maxRunDays?: number | undefined; acknowledgeUnderpowered?: boolean | undefined; targeting?: (AnalyticsExperimentsCreateInputTargeting) | (null) | undefined; siteId?: string | undefined; variantChangeId?: string | undefined; } & { confirm?: true | undefined; };
     output: { id: string; propertyId: string; surface: ("website") | ("form") | ("meeting") | ("checkout") | ("contract") | ("chatbot"); surfaceTargetId: (string) | (null); key: string; hypothesis: string; variants: Array<{ key: string; weight: number; content: (Record<string, string>) | (null); config: (AnalyticsExperimentsAllocationUpdateOutputConfig) | (null); deploymentId: (string) | (null); productBindings: Array<{ group: string; productId: string; }>; }>; goalId: string; measureRevenue: boolean; trafficPercent: number; minSamplePerVariant: number; status: ("draft") | ("running") | ("stopped") | ("completed"); startedAt: (string) | (null); stoppedAt: (string) | (null); completedAt: (string) | (null); winnerVariant: (string) | (null); siteId: (string) | (null); variantChangeId: (string) | (null); cleanupChangeId: (string) | (null); allocationMode: ("fixed") | ("optimize"); lastAllocatedAt: (string) | (null); guardrails: Array<{ goalId: string; maxRelativeDrop: number; }>; stopReason: ({ code: "guardrail_breach"; goalId: string; variant: string; probabilityWorse: number; maxRelativeDrop: number; }) | (null); productStopReason: ({ code: "product_unavailable"; productId: string; group: string; unavailability: ("deleted") | ("not_active") | ("no_checkout_link"); detectedAt: string; variant: string; }) | (null); targeting: ({ utmSource: (Array<string>) | (null); utmMedium: (Array<string>) | (null); utmCampaign: (Array<string>) | (null); utmContent: (Array<string>) | (null); clickIdKinds: (Array<("gclid") | ("gbraid") | ("wbraid") | ("fbclid") | ("ttclid") | ("oppref")>) | (null); paidOnly: (boolean) | (null); }) | (null); proposal: (AnalyticsExperimentsAllocationUpdateOutputProposal) | (null); createdBy: (string) | (null); createdAt: string; updatedAt: string; cleanupProposal: ({ operation: string; args: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>; requiredFields: Array<string>; }) | (null); personalizationGoLive: ({ operation: "analytics.experiments.winners.publish"; args: { experimentId: string; winnerVariant: string; rolloutPercent: number; }; requiredFields: Array<string>; }) | (null); capabilities: { canManage: boolean; }; planning: ({ lookbackDays: number; baselineConversionRate: (number) | (null); dailyVisitors: number; dailyExperimentVisitors: number; requiredVisitorsPerVariant: (number) | (null); targetVisitorsPerVariant: number; expectedRunDays: (number) | (null); underpowered: boolean; reason: ("ok") | ("run_too_long") | ("no_traffic") | ("no_baseline"); }) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("UPGRADE_REQUIRED") | ("ANALYTICS_PROPERTY_NOT_FOUND") | ("ANALYTICS_GOAL_NOT_FOUND") | ("ANALYTICS_EXPERIMENT_KEY_TAKEN") | ("ANALYTICS_EXPERIMENT_DEFINITION_INVALID") | ("ANALYTICS_EXPERIMENT_UNDERPOWERED") | ("ANALYTICS_EVENT_STORE_NOT_CONFIGURED") | ("ANALYTICS_EVENT_STORE_UNAVAILABLE")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "ANALYTICS_PROPERTY_NOT_FOUND" | "ANALYTICS_GOAL_NOT_FOUND" | "ANALYTICS_EXPERIMENT_KEY_TAKEN" | "ANALYTICS_EXPERIMENT_DEFINITION_INVALID" | "ANALYTICS_EXPERIMENT_UNDERPOWERED" | "ANALYTICS_EVENT_STORE_NOT_CONFIGURED" | "ANALYTICS_EVENT_STORE_UNAVAILABLE">;
   };
   "analytics.experiments.get": {
     input: { experimentId: string; };
     output: { id: string; propertyId: string; surface: ("website") | ("form") | ("meeting") | ("checkout") | ("contract") | ("chatbot"); surfaceTargetId: (string) | (null); key: string; hypothesis: string; variants: Array<{ key: string; weight: number; content: (Record<string, string>) | (null); config: (AnalyticsExperimentsAllocationUpdateOutputConfig) | (null); deploymentId: (string) | (null); productBindings: Array<{ group: string; productId: string; }>; }>; goalId: string; measureRevenue: boolean; trafficPercent: number; minSamplePerVariant: number; status: ("draft") | ("running") | ("stopped") | ("completed"); startedAt: (string) | (null); stoppedAt: (string) | (null); completedAt: (string) | (null); winnerVariant: (string) | (null); siteId: (string) | (null); variantChangeId: (string) | (null); cleanupChangeId: (string) | (null); allocationMode: ("fixed") | ("optimize"); lastAllocatedAt: (string) | (null); guardrails: Array<{ goalId: string; maxRelativeDrop: number; }>; stopReason: ({ code: "guardrail_breach"; goalId: string; variant: string; probabilityWorse: number; maxRelativeDrop: number; }) | (null); productStopReason: ({ code: "product_unavailable"; productId: string; group: string; unavailability: ("deleted") | ("not_active") | ("no_checkout_link"); detectedAt: string; variant: string; }) | (null); targeting: ({ utmSource: (Array<string>) | (null); utmMedium: (Array<string>) | (null); utmCampaign: (Array<string>) | (null); utmContent: (Array<string>) | (null); clickIdKinds: (Array<("gclid") | ("gbraid") | ("wbraid") | ("fbclid") | ("ttclid") | ("oppref")>) | (null); paidOnly: (boolean) | (null); }) | (null); proposal: (AnalyticsExperimentsAllocationUpdateOutputProposal) | (null); createdBy: (string) | (null); createdAt: string; updatedAt: string; cleanupProposal: ({ operation: string; args: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>; requiredFields: Array<string>; }) | (null); personalizationGoLive: ({ operation: "analytics.experiments.winners.publish"; args: { experimentId: string; winnerVariant: string; rolloutPercent: number; }; requiredFields: Array<string>; }) | (null); capabilities: { canManage: boolean; }; next: ({ operation: string; args: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>; requiredFields: Array<string>; }) | (null); mergeFollowUp: ({ operation: "sites.deployments.merge"; args: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>; requiredFields: Array<string>; }) | (null); adsFollowUp: ({ operation: "marketing.ads.finalUrlProposal.get"; args: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>; requiredFields: Array<string>; }) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_EXPERIMENT_NOT_FOUND")>;
+    error: ApiOperationError<StandardApiErrorCode | "ANALYTICS_EXPERIMENT_NOT_FOUND">;
   };
   "analytics.experiments.ledger.list": {
     input: { status?: ("draft") | ("running") | ("finished") | undefined; stage?: ("ads") | ("landing") | ("form") | ("booking") | ("checkout") | ("contract") | ("chatbot") | undefined; limit?: number | undefined; cursor?: string | undefined; };
     output: { items: Array<{ kind: ("site_experiment") | ("ad_experiment"); id: string; propertyId: (string) | (null); title: string; stage: ("ads") | ("landing") | ("form") | ("booking") | ("checkout") | ("contract") | ("chatbot"); hypothesis: string; status: ("draft") | ("running") | ("finished"); createdAt: string; startedAt: (string) | (null); finishedAt: (string) | (null); expectedUpside: ({ metric: string; value: number; }) | (null); outcome: { result: ("won") | ("lost") | ("no_effect") | ("pending"); winner: (string) | (null); summary: string; }; detail: { operation: ("analytics.experiments.get") | ("marketing.experiments.get"); args: { experimentId: string; }; }; }>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
   };
   "analytics.experiments.list": {
-    input: { propertyId?: string | undefined; status?: ("draft") | ("running") | ("stopped") | ("completed") | undefined; limit?: number | undefined; cursor?: string | undefined; };
+    input: { propertyId?: string | undefined; status?: ("draft") | ("running") | ("stopped") | ("completed") | undefined; limit?: number | undefined; cursor?: string | undefined; include?: Array<("cleanupProposal") | ("proposal") | ("targeting") | ("variants") | ("guardrails") | ("stopReason") | ("productStopReason") | ("personalizationGoLive") | ("createdBy") | ("lastAllocatedAt") | ("variantChangeId") | ("cleanupChangeId") | ("startedAt") | ("stoppedAt") | ("completedAt") | ("siteId") | ("surfaceTargetId")> | undefined; };
     output: { items: Array<AnalyticsExperimentsListOutputItems>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_PROPERTY_NOT_FOUND") | ("INVALID_CURSOR")>;
+    error: ApiOperationError<StandardApiErrorCode | "ANALYTICS_PROPERTY_NOT_FOUND" | "INVALID_CURSOR">;
   };
   "analytics.experiments.results.get": {
     input: { experimentId: string; path?: string | undefined; route?: string | undefined; referrerHost?: string | undefined; utmSource?: string | undefined; utmCampaign?: string | undefined; country?: string | undefined; deviceClass?: string | undefined; browser?: string | undefined; os?: string | undefined; segmentId?: string | undefined; };
     output: { id: string; experiment: AnalyticsExperimentsListOutputItems; window: { startAt: string; endAt: string; }; goal: { id: string; key: string; eventName: string; }; primaryMetric: ("conversion_rate") | ("revenue_per_visitor"); variants: Array<{ variant: string; control: boolean; weight: number; visitors: number; conversions: number; conversionRate: number; currency: (string) | (null); revenueCents: number; revenuePerVisitorMicroCents: number; winsorizedRevenuePerVisitorMicroCents: number; probabilityToBeatControl: (number) | (null); expectedLoss: (number) | (null); relativeExpectedLoss: (number) | (null); relativeLift: (number) | (null); conversion: { probabilityToBeatControl: (number) | (null); expectedLoss: (number) | (null); }; revenue: ({ probabilityToBeatControl: (number) | (null); expectedLossMicroCents: (number) | (null); currency: (string) | (null); }) | (null); }>; revenueCurrency: { currency: (string) | (null); excluded: { events: number; currencies: Array<string>; }; }; sampleRatio: { pValue: (number) | (null); mismatch: boolean; expectedShares: Record<string, number>; }; progress: { minSamplePerVariant: number; smallestVariantVisitors: number; ratio: number; reached: boolean; }; recommendation: ("keep_running") | ("ship_variant") | ("stop_no_effect"); winnerVariant: (string) | (null); reasons: Array<({ code: string; }) & (Record<string, (string) | (number)>)>; thresholds: Record<string, number>; bySource: Array<{ utmSource: string; utmCampaign: string; variants: Array<{ variant: string; visitors: number; conversions: number; conversionRate: number; }>; }>; guardrails: Array<{ goal: { id: string; key: string; eventName: string; }; maxRelativeDrop: number; breached: boolean; variants: Array<{ variant: string; control: boolean; visitors: number; conversions: number; conversionRate: number; relativeChange: (number) | (null); probabilityWorse: (number) | (null); breach: boolean; }>; }>; method: { conversion: string; revenue: string; revenueCapCents: (number) | (null); currency: (string) | (null); draws: number; seed: number; prior: ({ alpha: number; beta: number; medianPercent: number; effectiveSampleSize: number; source: "pooled_benchmark"; }) | (null); }; allocation: { mode: ("fixed") | ("optimize"); weights: Array<{ variant: string; weight: number; }>; lastAllocatedAt: (string) | (null); nextAllocationAt: (string) | (null); explanation: { code: ("fixed_split") | ("thompson_optimize"); target: (("conversion_rate") | ("revenue_per_visitor")) | (null); text: string; minShare: (number) | (null); }; }; next: { operation: string; args: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>; }; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_EXPERIMENT_NOT_FOUND") | ("NOT_FOUND") | ("VALIDATION_ERROR") | ("ANALYTICS_EXPERIMENT_NOT_STARTED") | ("ANALYTICS_GOAL_NOT_FOUND") | ("ANALYTICS_EVENT_STORE_NOT_CONFIGURED") | ("ANALYTICS_EVENT_STORE_UNAVAILABLE")>;
+    error: ApiOperationError<StandardApiErrorCode | "ANALYTICS_EXPERIMENT_NOT_FOUND" | "ANALYTICS_EXPERIMENT_NOT_STARTED" | "ANALYTICS_GOAL_NOT_FOUND" | "ANALYTICS_EVENT_STORE_NOT_CONFIGURED" | "ANALYTICS_EVENT_STORE_UNAVAILABLE">;
   };
   "analytics.experiments.start": {
     input: { experimentId: string; } & { confirm?: true | undefined; };
     output: AnalyticsExperimentsListOutputItems;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("UPGRADE_REQUIRED") | ("ANALYTICS_EXPERIMENT_NOT_FOUND") | ("ANALYTICS_EXPERIMENT_STATUS_CONFLICT") | ("ANALYTICS_EXPERIMENT_PUBLISH_FAILED") | ("ANALYTICS_EXPERIMENT_DEFINITION_INVALID")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "ANALYTICS_EXPERIMENT_NOT_FOUND" | "ANALYTICS_EXPERIMENT_STATUS_CONFLICT" | "ANALYTICS_EXPERIMENT_PUBLISH_FAILED" | "ANALYTICS_EXPERIMENT_DEFINITION_INVALID">;
   };
   "analytics.experiments.stop": {
     input: { experimentId: string; } & { confirm?: true | undefined; };
     output: AnalyticsExperimentsListOutputItems;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_EXPERIMENT_NOT_FOUND") | ("ANALYTICS_EXPERIMENT_STATUS_CONFLICT") | ("ANALYTICS_EXPERIMENT_PUBLISH_FAILED")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "ANALYTICS_EXPERIMENT_NOT_FOUND" | "ANALYTICS_EXPERIMENT_STATUS_CONFLICT" | "ANALYTICS_EXPERIMENT_PUBLISH_FAILED">;
   };
   "analytics.experiments.update": {
     input: { experimentId: string; hypothesis?: string | undefined; minSamplePerVariant?: number | undefined; variants?: Array<{ key: string; weight: number; content?: Record<string, string> | undefined; config?: AnalyticsExperimentsCreateInputConfig | undefined; deploymentId?: string | undefined; productBindings?: Array<{ group: string; productId: string; }> | undefined; }> | undefined; trafficPercent?: number | undefined; allocationMode?: ("fixed") | ("optimize") | undefined; guardrails?: Array<{ goalId: string; maxRelativeDrop: number; }> | undefined; targeting?: (AnalyticsExperimentsCreateInputTargeting) | (null) | undefined; siteId?: (string) | (null) | undefined; variantChangeId?: (string) | (null) | undefined; cleanupChangeId?: (string) | (null) | undefined; } & { confirm?: true | undefined; };
     output: AnalyticsExperimentsListOutputItems;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("UPGRADE_REQUIRED") | ("ANALYTICS_EXPERIMENT_NOT_FOUND") | ("ANALYTICS_EXPERIMENT_STATUS_CONFLICT") | ("VALIDATION_ERROR") | ("ANALYTICS_EXPERIMENT_DEFINITION_INVALID") | ("ANALYTICS_GOAL_NOT_FOUND")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "ANALYTICS_EXPERIMENT_NOT_FOUND" | "ANALYTICS_EXPERIMENT_STATUS_CONFLICT" | "ANALYTICS_EXPERIMENT_DEFINITION_INVALID" | "ANALYTICS_GOAL_NOT_FOUND">;
   };
   "analytics.experiments.variants.approve": {
     input: { experimentId: string; proposalId: string; variantKeys?: Array<string> | undefined; weights?: Record<string, number> | undefined; } & { confirm?: true | undefined; };
     output: AnalyticsExperimentsListOutputItems;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("UPGRADE_REQUIRED") | ("ANALYTICS_EXPERIMENT_NOT_FOUND") | ("ANALYTICS_EXPERIMENT_PROPOSAL_NOT_FOUND") | ("ANALYTICS_EXPERIMENT_PROPOSAL_NOT_PENDING") | ("ANALYTICS_EXPERIMENT_STATUS_CONFLICT") | ("ANALYTICS_EXPERIMENT_DEFINITION_INVALID")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "ANALYTICS_EXPERIMENT_NOT_FOUND" | "ANALYTICS_EXPERIMENT_PROPOSAL_NOT_FOUND" | "ANALYTICS_EXPERIMENT_PROPOSAL_NOT_PENDING" | "ANALYTICS_EXPERIMENT_STATUS_CONFLICT" | "ANALYTICS_EXPERIMENT_DEFINITION_INVALID">;
   };
   "analytics.experiments.variants.propose": {
     input: { experimentId: string; count?: number | undefined; instructions?: string | undefined; campaignId?: string | undefined; adReference?: { provider: ("google_ads") | ("meta_ads") | ("tiktok_ads"); adId: string; adGroupId?: string | undefined; } | undefined; };
     output: { experimentId: string; proposal: AnalyticsExperimentsAllocationUpdateOutputProposal; dropped: Array<{ key: string; description: string; }>; sources: { businessContext: boolean; funnel: boolean; adCopy: boolean; adCreative: boolean; }; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("UPGRADE_REQUIRED") | ("ANALYTICS_EXPERIMENT_NOT_FOUND") | ("ANALYTICS_EXPERIMENT_STATUS_CONFLICT") | ("ANALYTICS_EXPERIMENT_PROPOSAL_UNSUPPORTED") | ("ANALYTICS_EXPERIMENT_PROPOSAL_EMPTY") | ("AI_QUOTA_EXCEEDED") | ("AI_UNAVAILABLE")>;
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "ANALYTICS_EXPERIMENT_NOT_FOUND" | "ANALYTICS_EXPERIMENT_STATUS_CONFLICT" | "ANALYTICS_EXPERIMENT_PROPOSAL_UNSUPPORTED" | "ANALYTICS_EXPERIMENT_PROPOSAL_EMPTY" | "AI_QUOTA_EXCEEDED" | "AI_UNAVAILABLE">;
   };
   "analytics.experiments.variants.reject": {
     input: { experimentId: string; proposalId: string; };
     output: AnalyticsExperimentsListOutputItems;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("UPGRADE_REQUIRED") | ("ANALYTICS_EXPERIMENT_NOT_FOUND") | ("ANALYTICS_EXPERIMENT_PROPOSAL_NOT_FOUND") | ("ANALYTICS_EXPERIMENT_PROPOSAL_NOT_PENDING") | ("ANALYTICS_EXPERIMENT_STATUS_CONFLICT")>;
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "ANALYTICS_EXPERIMENT_NOT_FOUND" | "ANALYTICS_EXPERIMENT_PROPOSAL_NOT_FOUND" | "ANALYTICS_EXPERIMENT_PROPOSAL_NOT_PENDING" | "ANALYTICS_EXPERIMENT_STATUS_CONFLICT">;
   };
   "analytics.experiments.winners.publish": {
     input: { experimentId: string; winnerVariant: string; rolloutPercent?: number | undefined; } & { confirm?: true | undefined; };
     output: AnalyticsExperimentsWinnersPublishOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_EXPERIMENT_NOT_FOUND") | ("ANALYTICS_PERSONALIZATION_NOT_ELIGIBLE") | ("ANALYTICS_FLAG_KEY_TAKEN") | ("ANALYTICS_FLAG_DEFINITION_INVALID") | ("ANALYTICS_PROPERTY_NOT_FOUND") | ("ANALYTICS_FLAG_PUBLISH_FAILED")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "ANALYTICS_EXPERIMENT_NOT_FOUND" | "ANALYTICS_PERSONALIZATION_NOT_ELIGIBLE" | "ANALYTICS_FLAG_KEY_TAKEN" | "ANALYTICS_FLAG_DEFINITION_INVALID" | "ANALYTICS_PROPERTY_NOT_FOUND" | "ANALYTICS_FLAG_PUBLISH_FAILED">;
   };
   "analytics.flags.create": {
     input: { propertyId: string; key: string; description?: string | undefined; rolloutPercent?: number | undefined; rules?: Array<({ property: string; operator: ("eq") | ("neq") | ("contains"); value: string; }) | ({ property: string; operator: "in"; value: Array<string>; })> | undefined; contactIds?: Array<string> | undefined; payload?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined; content?: (Record<string, string>) | (null) | undefined; productBindings?: Array<{ group: string; productId: string; }> | undefined; } & { confirm?: true | undefined; };
     output: AnalyticsExperimentsWinnersPublishOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_PROPERTY_NOT_FOUND") | ("ANALYTICS_FLAG_KEY_TAKEN") | ("ANALYTICS_FLAG_DEFINITION_INVALID") | ("ANALYTICS_FLAG_PUBLISH_FAILED")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "ANALYTICS_PROPERTY_NOT_FOUND" | "ANALYTICS_FLAG_KEY_TAKEN" | "ANALYTICS_FLAG_DEFINITION_INVALID" | "ANALYTICS_FLAG_PUBLISH_FAILED">;
   };
   "analytics.flags.delete": {
     input: { flagId: string; } & { confirm?: true | undefined; };
     output: AnalyticsExperimentsWinnersPublishOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_FLAG_NOT_FOUND") | ("ANALYTICS_FLAG_PUBLISH_FAILED")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "ANALYTICS_FLAG_NOT_FOUND" | "ANALYTICS_FLAG_PUBLISH_FAILED">;
   };
   "analytics.flags.get": {
     input: { flagId: string; };
     output: { id: string; propertyId: string; key: string; description: string; status: ("active") | ("archived"); rolloutPercent: number; rules: Array<({ property: string; operator: ("eq") | ("neq") | ("contains"); value: string; }) | ({ property: string; operator: "in"; value: Array<string>; })>; contactIds: Array<string>; payload: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null); content: (Record<string, string>) | (null); productBindings: Array<{ group: string; productId: string; }>; archiveReason: ({ code: "product_unavailable"; productId: string; group: string; unavailability: ("deleted") | ("not_active") | ("no_checkout_link"); detectedAt: string; }) | (null); createdBy: (string) | (null); createdAt: string; updatedAt: string; archivedAt: (string) | (null); capabilities: { canManage: boolean; }; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_FLAG_NOT_FOUND")>;
+    error: ApiOperationError<StandardApiErrorCode | "ANALYTICS_FLAG_NOT_FOUND">;
   };
   "analytics.flags.list": {
-    input: { propertyId: string; includeArchived?: boolean | undefined; limit?: number | undefined; cursor?: string | undefined; };
+    input: { propertyId: string; includeArchived?: boolean | undefined; include?: Array<("description") | ("rules") | ("productBindings") | ("contactIds") | ("payload") | ("content")> | undefined; limit?: number | undefined; cursor?: string | undefined; };
     output: { items: Array<AnalyticsExperimentsWinnersPublishOutput>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_PROPERTY_NOT_FOUND") | ("INVALID_CURSOR")>;
+    error: ApiOperationError<StandardApiErrorCode | "ANALYTICS_PROPERTY_NOT_FOUND" | "INVALID_CURSOR">;
   };
   "analytics.flags.propose": {
     input: { propertyId: string; adReference: { provider: ("google_ads") | ("meta_ads") | ("tiktok_ads"); adId: string; adGroupId?: string | undefined; }; goalId?: string | undefined; productId?: string | undefined; group?: string | undefined; instructions?: string | undefined; };
     output: { propertyId: string; adReference: { provider: ("google_ads") | ("meta_ads") | ("tiktok_ads"); adId: string; adGroupId: (string) | (null); }; group: string; productBinding: { group: string; productId: string; }; product: { id: string; name: string; }; alternativeProducts: Array<{ id: string; name: string; }>; content: (Record<string, string>) | (null); rationale: (string) | (null); targeting: { utmSource: (Array<string>) | (null); utmMedium: (Array<string>) | (null); utmCampaign: (Array<string>) | (null); utmContent: (Array<string>) | (null); clickIdKinds: (Array<("gclid") | ("gbraid") | ("wbraid") | ("fbclid") | ("ttclid") | ("oppref")>) | (null); paidOnly: (boolean) | (null); }; flagRules: Array<({ property: string; operator: ("eq") | ("neq") | ("contains"); value: string; }) | ({ property: string; operator: "in"; value: Array<string>; })>; dropped: Array<{ slot: (string) | (null); description: string; }>; sources: { businessContext: boolean; adCreative: boolean; products: boolean; copy: boolean; }; next: { operation: "analytics.experiments.create"; args: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>; requiredFields: Array<string>; }; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("UPGRADE_REQUIRED") | ("ANALYTICS_PROPERTY_NOT_FOUND") | ("ANALYTICS_PERSONALIZATION_NOT_ELIGIBLE") | ("AI_QUOTA_EXCEEDED") | ("AI_UNAVAILABLE")>;
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "ANALYTICS_PROPERTY_NOT_FOUND" | "ANALYTICS_PERSONALIZATION_NOT_ELIGIBLE" | "AI_QUOTA_EXCEEDED" | "AI_UNAVAILABLE">;
   };
   "analytics.flags.results.get": {
     input: { flagId: string; goalId: string; startAt?: string | undefined; endAt?: string | undefined; };
     output: { id: string; flag: { id: string; key: string; rolloutPercent: number; recordsDecisions: boolean; }; goal: { id: string; key: string; eventName: string; }; window: { startAt: string; endAt: string; }; personalized: { visitors: number; conversions: number; conversionRate: number; currency: (string) | (null); revenueCents: number; revenuePerVisitorMicroCents: number; winsorizedRevenuePerVisitorMicroCents: number; }; holdout: { visitors: number; conversions: number; conversionRate: number; currency: (string) | (null); revenueCents: number; revenuePerVisitorMicroCents: number; winsorizedRevenuePerVisitorMicroCents: number; }; comparison: ({ conversion: { probabilityToBeatHoldout: number; expectedLoss: number; relativeLift: (number) | (null); }; revenue: { probabilityToBeatHoldout: number; expectedLossMicroCents: number; currency: (string) | (null); relativeLift: (number) | (null); }; }) | (null); sampleRatio: { pValue: (number) | (null); mismatch: boolean; expectedShares: { personalized: number; holdout: number; }; }; revenueCurrency: { currency: (string) | (null); excluded: { events: number; currencies: Array<string>; }; }; method: { conversion: string; revenue: string; revenueCapCents: (number) | (null); currency: (string) | (null); draws: number; seed: number; }; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_FLAG_NOT_FOUND") | ("ANALYTICS_GOAL_NOT_FOUND") | ("VALIDATION_ERROR") | ("ANALYTICS_EVENT_STORE_NOT_CONFIGURED") | ("ANALYTICS_EVENT_STORE_UNAVAILABLE")>;
+    error: ApiOperationError<StandardApiErrorCode | "ANALYTICS_FLAG_NOT_FOUND" | "ANALYTICS_GOAL_NOT_FOUND" | "ANALYTICS_EVENT_STORE_NOT_CONFIGURED" | "ANALYTICS_EVENT_STORE_UNAVAILABLE">;
   };
   "analytics.flags.retirement.get": {
     input: { flagId: string; goalId: string; measureRevenue?: boolean | undefined; };
     output: { id: string; flag: { id: string; key: string; rolloutPercent: number; recordsDecisions: boolean; }; retire: boolean; reason: ("insufficient_data") | ("sample_ratio_mismatch") | ("holdout_wins") | ("still_winning") | ("inconclusive"); metric: ("conversion_rate") | ("revenue_per_visitor"); probabilityToBeatHoldout: (number) | (null); evidence: { window: { startAt: string; endAt: string; }; personalized: { visitors: number; conversions: number; conversionRate: number; currency: (string) | (null); winsorizedRevenuePerVisitorMicroCents: number; }; holdout: { visitors: number; conversions: number; conversionRate: number; currency: (string) | (null); winsorizedRevenuePerVisitorMicroCents: number; }; sampleRatioMismatch: boolean; }; next: ({ operation: "analytics.flags.delete"; args: { flagId: string; }; requiredFields: Array<string>; }) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_FLAG_NOT_FOUND") | ("ANALYTICS_GOAL_NOT_FOUND") | ("ANALYTICS_EVENT_STORE_NOT_CONFIGURED") | ("ANALYTICS_EVENT_STORE_UNAVAILABLE")>;
+    error: ApiOperationError<StandardApiErrorCode | "ANALYTICS_FLAG_NOT_FOUND" | "ANALYTICS_GOAL_NOT_FOUND" | "ANALYTICS_EVENT_STORE_NOT_CONFIGURED" | "ANALYTICS_EVENT_STORE_UNAVAILABLE">;
   };
   "analytics.flags.update": {
     input: { flagId: string; description?: string | undefined; rolloutPercent?: number | undefined; rules?: Array<({ property: string; operator: ("eq") | ("neq") | ("contains"); value: string; }) | ({ property: string; operator: "in"; value: Array<string>; })> | undefined; contactIds?: Array<string> | undefined; payload?: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null) | undefined; content?: (Record<string, string>) | (null) | undefined; productBindings?: Array<{ group: string; productId: string; }> | undefined; } & { confirm?: true | undefined; };
     output: AnalyticsExperimentsWinnersPublishOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_FLAG_NOT_FOUND") | ("ANALYTICS_FLAG_ARCHIVED") | ("ANALYTICS_FLAG_DEFINITION_INVALID") | ("ANALYTICS_FLAG_PUBLISH_FAILED")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "ANALYTICS_FLAG_NOT_FOUND" | "ANALYTICS_FLAG_ARCHIVED" | "ANALYTICS_FLAG_DEFINITION_INVALID" | "ANALYTICS_FLAG_PUBLISH_FAILED">;
   };
   "analytics.funnel.bottleneck.get": {
     input: { preset?: ("this_month") | ("last_30_days") | ("last_quarter") | ("year_to_date") | undefined; startDate?: string | undefined; endDate?: string | undefined; channel?: string | undefined; campaign?: string | undefined; };
     output: { id: "funnel_bottleneck"; currency: string; window: AnalyticsAcquisitionBreakdownGetOutputWindow; baseline: { startDate: string; endDate: string; days: number; }; minSample: number; improvementPercent: number; stages: Array<{ stage: ("ad_ctr") | ("landing_conversion") | ("booking_rate") | ("show_rate") | ("close_rate") | ("payment_rate"); label: string; denominatorSource: (("impressions") | ("visitors") | ("clicks") | ("leads") | ("booked") | ("attended") | ("signed")) | (null); numerator: (number) | (null); sampleSize: (number) | (null); ratePercent: (number) | (null); baselineSampleSize: (number) | (null); baselineRatePercent: (number) | (null); targetRatePercent: (number) | (null); benchmark: ({ medianPercent: number; p25Percent: number; p75Percent: number; nAccounts: number; }) | (null); upsideCents: (number) | (null); currency: string; skipped: (("no_source_data") | ("insufficient_sample") | ("downstream_unknown") | ("no_revenue")) | (null); }>; bottleneck: ({ stage: ("ad_ctr") | ("landing_conversion") | ("booking_rate") | ("show_rate") | ("close_rate") | ("payment_rate"); upsideCents: number; currency: string; ratePercent: number; baselineRatePercent: (number) | (null); targetRatePercent: number; reason: string; }) | (null); revenuePerPaidCents: (number) | (null); revenuePerPaidBasis: (("current") | ("baseline")) | (null); unavailable: (("no_revenue") | ("no_stage_data") | ("no_upside")) | (null); next: { operation: string; args: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>; why: string; }; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode>;
   };
   "analytics.funnel.clients.list": {
     input: { startAt: string; endAt: string; source?: string | undefined; createdByUserId?: string | undefined; channel?: string | undefined; campaign?: string | undefined; state?: string | undefined; city?: string | undefined; webinar?: string | undefined; stage: ("lead") | ("contact_attempt") | ("appointment_scheduled") | ("appointment_attended") | ("contract_sent") | ("contract_viewed") | ("contract_signed") | ("paid"); limit?: number | undefined; cursor?: string | undefined; };
-    output: { items: Array<{ id: string; displayName: string; }>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+    output: { items: Array<{ id: ApiClientId; displayName: string; }>; nextCursor: (string) | (null); };
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
   };
   "analytics.funnel.get": {
     input: { startAt: string; endAt: string; source?: string | undefined; createdByUserId?: string | undefined; channel?: string | undefined; campaign?: string | undefined; state?: string | undefined; city?: string | undefined; webinar?: string | undefined; compareToPreviousPeriod?: boolean | undefined; };
-    output: { id: string; cohortSize: number; stages: Array<{ id: ("lead") | ("contact_attempt") | ("appointment_scheduled") | ("appointment_attended") | ("contract_sent") | ("contract_viewed") | ("contract_signed") | ("paid"); count: number; conversionFromPreviousPercent: (number) | (null); overallConversionPercent: number; dropOffCount: number; }>; summary: ({ cohortSize: number; paidConversionPercent: number; showUpRatePercent: (number) | (null); revenueCents: number; currency: string; averageDaysToPaid: (number) | (null); }) | (null); comparison: ({ startAt: string; endAt: string; summary: { cohortSize: number; paidConversionPercent: number; showUpRatePercent: (number) | (null); revenueCents: number; currency: string; averageDaysToPaid: (number) | (null); }; deltas: { cohortSize: { absolute: (number) | (null); percent: (number) | (null); }; paidConversionPercent: { absolute: (number) | (null); percent: (number) | (null); }; showUpRatePercent: { absolute: (number) | (null); percent: (number) | (null); }; revenueCents: { absolute: (number) | (null); percent: (number) | (null); }; currency: string; averageDaysToPaid: { absolute: (number) | (null); percent: (number) | (null); }; }; }) | (null); capabilities: { canView: boolean; }; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    output: { id: string; cohortSize: number; stages: Array<{ id: ("lead") | ("contact_attempt") | ("appointment_scheduled") | ("appointment_attended") | ("contract_sent") | ("contract_viewed") | ("contract_signed") | ("paid"); count: number; conversionFromPreviousPercent: (number) | (null); overallConversionPercent: number; dropOffCount: number; }>; summary: ({ cohortSize: number; paidConversionPercent: number; showUpRatePercent: (number) | (null); revenueCents: number; currency: ("EUR") | ("USD"); totalsByCurrency: Array<{ currency: ("EUR") | ("USD"); revenueCents: number; }>; averageDaysToPaid: (number) | (null); }) | (null); comparison: ({ startAt: string; endAt: string; summary: { cohortSize: number; paidConversionPercent: number; showUpRatePercent: (number) | (null); revenueCents: number; currency: ("EUR") | ("USD"); totalsByCurrency: Array<{ currency: ("EUR") | ("USD"); revenueCents: number; }>; averageDaysToPaid: (number) | (null); }; deltas: { cohortSize: { absolute: (number) | (null); percent: (number) | (null); }; paidConversionPercent: { absolute: (number) | (null); percent: (number) | (null); }; showUpRatePercent: { absolute: (number) | (null); percent: (number) | (null); }; revenueCents: { absolute: (number) | (null); percent: (number) | (null); }; currency: ("EUR") | ("USD"); averageDaysToPaid: { absolute: (number) | (null); percent: (number) | (null); }; }; }) | (null); capabilities: { canView: boolean; }; };
+    error: ApiOperationError<StandardApiErrorCode>;
   };
   "analytics.goals.create": {
     input: { propertyId: string; key: string; name: string; definition: { eventName: string; pathMatch?: ({ kind: ("exact") | ("prefix"); value: string; }) | (null) | undefined; route?: (string) | (null) | undefined; }; } & { confirm?: true | undefined; };
     output: AnalyticsGoalsCreateOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_PROPERTY_NOT_FOUND") | ("ANALYTICS_GOAL_KEY_TAKEN") | ("ANALYTICS_GOAL_DEFINITION_INVALID")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "ANALYTICS_PROPERTY_NOT_FOUND" | "ANALYTICS_GOAL_KEY_TAKEN" | "ANALYTICS_GOAL_DEFINITION_INVALID">;
   };
   "analytics.goals.delete": {
     input: { goalId: string; } & { confirm?: true | undefined; };
     output: AnalyticsGoalsCreateOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_GOAL_NOT_FOUND")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "ANALYTICS_GOAL_NOT_FOUND">;
   };
   "analytics.goals.list": {
     input: { propertyId: string; includeArchived?: boolean | undefined; limit?: number | undefined; cursor?: string | undefined; };
     output: { items: Array<AnalyticsGoalsCreateOutput>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_PROPERTY_NOT_FOUND") | ("INVALID_CURSOR")>;
+    error: ApiOperationError<StandardApiErrorCode | "ANALYTICS_PROPERTY_NOT_FOUND" | "INVALID_CURSOR">;
   };
   "analytics.growthLoop.get": {
     input: Record<string, never>;
     output: { id: "growth_loop"; canManage: boolean; settings: ({ propertyId: string; enabled: boolean; weekday: ("monday") | ("tuesday") | ("wednesday") | ("thursday") | ("friday") | ("saturday") | ("sunday"); lastRunWeek: (string) | (null); lastRunAt: (string) | (null); updatedAt: string; }) | (null); pendingApprovals: Array<{ experimentId: string; key: string; surface: string; hypothesis: string; variantCount: number; createdAt: (string) | (null); }>; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode>;
   };
   "analytics.growthLoop.update": {
     input: { propertyId: string; enabled: boolean; weekday: ("monday") | ("tuesday") | ("wednesday") | ("thursday") | ("friday") | ("saturday") | ("sunday"); } & { confirm?: true | undefined; };
     output: { id: "growth_loop"; canManage: true; settings: { propertyId: string; enabled: boolean; weekday: ("monday") | ("tuesday") | ("wednesday") | ("thursday") | ("friday") | ("saturday") | ("sunday"); lastRunWeek: (string) | (null); lastRunAt: (string) | (null); updatedAt: string; }; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_PROPERTY_NOT_FOUND")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "ANALYTICS_PROPERTY_NOT_FOUND">;
   };
   "analytics.heatmaps.get": {
     input: { propertyId: string; path: string; deviceClass?: ("desktop") | ("mobile") | ("tablet") | undefined; preset?: ("this_month") | ("last_30_days") | ("last_quarter") | ("year_to_date") | undefined; startDate?: string | undefined; endDate?: string | undefined; startAt?: string | undefined; endAt?: string | undefined; };
     output: { id: string; path: string; startAt: string; endAt: string; autocaptureSampleRate: number; pageViews: number; clicks: number; clicksWithoutPosition: number; cellPercent: 5; cells: Array<{ xPct: number; yPct: number; clicks: number; }>; elements: Array<{ tag: string; text: string; clicks: number; }>; scrollDepth: Array<{ percent: (25) | (50) | (75) | (100); pageViews: number; }>; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_PROPERTY_NOT_FOUND") | ("ANALYTICS_EVENT_STORE_NOT_CONFIGURED") | ("ANALYTICS_EVENT_STORE_UNAVAILABLE")>;
+    error: ApiOperationError<StandardApiErrorCode | "ANALYTICS_PROPERTY_NOT_FOUND" | "ANALYTICS_EVENT_STORE_NOT_CONFIGURED" | "ANALYTICS_EVENT_STORE_UNAVAILABLE">;
   };
   "analytics.heatmaps.snapshot.get": {
     input: { propertyId: string; path: string; viewport?: ("desktop") | ("mobile") | ("tablet") | undefined; forceRefresh?: boolean | undefined; };
-    output: { id: string; path: string; viewport: ("desktop") | ("mobile"); deviceClass: (("desktop") | ("mobile") | ("tablet")) | (null); imageUrl: string; expiresAt: string; width: number; height: number; capturedAt: string; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_PROPERTY_NOT_FOUND") | ("ANALYTICS_HEATMAP_SNAPSHOT_NOT_CONFIGURED") | ("ANALYTICS_HEATMAP_SNAPSHOT_UNAVAILABLE") | ("ANALYTICS_HEATMAP_SNAPSHOT_REJECTED")>;
+    output: { id: string; path: string; viewport: ("desktop") | ("mobile"); deviceClass: (("desktop") | ("mobile") | ("tablet")) | (null); imageUrl: string; expiresAt: string; width: number; height: number; documentHeight: (number) | (null); capturedAt: string; };
+    error: ApiOperationError<StandardApiErrorCode | "ANALYTICS_PROPERTY_NOT_FOUND" | "ANALYTICS_HEATMAP_SNAPSHOT_NOT_CONFIGURED" | "ANALYTICS_HEATMAP_SNAPSHOT_UNAVAILABLE" | "ANALYTICS_HEATMAP_SNAPSHOT_REJECTED">;
   };
   "analytics.insights.alerts.create": {
     input: { insightId: string; metric: ("trends_latest") | ("trends_total") | ("funnel_conversion") | ("funnel_completions"); seriesIndex?: number | undefined; comparator: ("above") | ("below"); threshold: number; } & { confirm?: true | undefined; };
     output: AnalyticsInsightsAlertsCreateOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_INSIGHT_NOT_FOUND") | ("ANALYTICS_INSIGHT_ARCHIVED") | ("ANALYTICS_ALERT_DEFINITION_INVALID") | ("ANALYTICS_NOTIFICATION_LIMIT")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "ANALYTICS_INSIGHT_NOT_FOUND" | "ANALYTICS_INSIGHT_ARCHIVED" | "ANALYTICS_ALERT_DEFINITION_INVALID" | "ANALYTICS_NOTIFICATION_LIMIT">;
   };
   "analytics.insights.alerts.delete": {
     input: { alertId: string; } & { confirm?: true | undefined; };
     output: Record<string, never>;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_ALERT_NOT_FOUND")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "ANALYTICS_ALERT_NOT_FOUND">;
   };
   "analytics.insights.alerts.list": {
     input: { propertyId?: string | undefined; limit?: number | undefined; cursor?: string | undefined; };
     output: { items: Array<AnalyticsInsightsAlertsCreateOutput>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
   };
   "analytics.insights.alerts.update": {
     input: { alertId: string; metric?: ("trends_latest") | ("trends_total") | ("funnel_conversion") | ("funnel_completions") | undefined; seriesIndex?: number | undefined; comparator?: ("above") | ("below") | undefined; threshold?: number | undefined; paused?: boolean | undefined; } & { confirm?: true | undefined; };
     output: AnalyticsInsightsAlertsCreateOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_ALERT_NOT_FOUND") | ("ANALYTICS_ALERT_DEFINITION_INVALID")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "ANALYTICS_ALERT_NOT_FOUND" | "ANALYTICS_ALERT_DEFINITION_INVALID">;
   };
   "analytics.insights.create": {
     input: ({ propertyId: string; name: string; description?: string | undefined; kind: "funnel"; query: { preset?: ("this_month") | ("last_30_days") | ("last_quarter") | ("year_to_date") | undefined; startDate?: string | undefined; endDate?: string | undefined; steps: Array<({ kind: "event"; name: string; path?: { match: ("exact") | ("prefix"); value: string; } | undefined; route?: string | undefined; }) | ({ kind: "goal"; goalId: string; })>; windowHours?: number | undefined; breakdown?: ("utm_source") | ("utm_campaign") | ("device_class") | ("browser") | ("country") | ("variant") | undefined; experimentKey?: string | undefined; segmentId?: string | undefined; }; }) | ({ propertyId: string; name: string; description?: string | undefined; kind: "trends"; query: { preset?: ("this_month") | ("last_30_days") | ("last_quarter") | ("year_to_date") | undefined; startDate?: string | undefined; endDate?: string | undefined; interval?: ("hour") | ("day") | ("week") | ("month") | undefined; series: Array<{ event: string; math?: ("total") | ("unique_visitors") | ("sum_value_cents") | undefined; filters?: Array<{ property: string; operator: ("eq") | ("neq") | ("contains"); value: string; }> | undefined; }>; breakdown?: string | undefined; segmentId?: string | undefined; }; }) | ({ propertyId: string; name: string; description?: string | undefined; kind: "paths"; query: ({ preset?: ("this_month") | ("last_30_days") | ("last_quarter") | ("year_to_date") | undefined; startDate?: string | undefined; endDate?: string | undefined; path?: string | undefined; route?: string | undefined; referrerHost?: string | undefined; utmSource?: string | undefined; utmCampaign?: string | undefined; country?: string | undefined; deviceClass?: string | undefined; browser?: string | undefined; os?: string | undefined; channel?: ("paid") | ("organic_search") | ("social") | ("email") | ("ai_assistant") | ("referral") | ("direct") | undefined; segmentId?: string | undefined; pageKey?: ("path") | ("route") | undefined; direction: "next"; startPath: string; }) | ({ preset?: ("this_month") | ("last_30_days") | ("last_quarter") | ("year_to_date") | undefined; startDate?: string | undefined; endDate?: string | undefined; path?: string | undefined; route?: string | undefined; referrerHost?: string | undefined; utmSource?: string | undefined; utmCampaign?: string | undefined; country?: string | undefined; deviceClass?: string | undefined; browser?: string | undefined; os?: string | undefined; channel?: ("paid") | ("organic_search") | ("social") | ("email") | ("ai_assistant") | ("referral") | ("direct") | undefined; segmentId?: string | undefined; pageKey?: ("path") | ("route") | undefined; direction: "previous"; goalId: string; }); }) & { confirm?: true | undefined; };
     output: AnalyticsDashboardsGetOutputInsight;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_PROPERTY_NOT_FOUND") | ("ANALYTICS_INSIGHT_DEFINITION_INVALID")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "ANALYTICS_PROPERTY_NOT_FOUND" | "ANALYTICS_INSIGHT_DEFINITION_INVALID">;
   };
   "analytics.insights.delete": {
     input: { insightId: string; } & { confirm?: true | undefined; };
     output: AnalyticsDashboardsGetOutputInsight;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_INSIGHT_NOT_FOUND")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "ANALYTICS_INSIGHT_NOT_FOUND">;
   };
   "analytics.insights.get": {
     input: { insightId: string; };
     output: { id: string; propertyId: string; name: string; description: string; query: (AnalyticsDashboardsGetOutputQuery) | (AnalyticsDashboardsGetOutputQuery2) | ((AnalyticsDashboardsGetOutputQuery3) | (AnalyticsDashboardsGetOutputQuery4)); createdAt: string; updatedAt: string; archivedAt: (string) | (null); kind: ("funnel") | ("trends") | ("paths"); capabilities: { canManage: boolean; }; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_INSIGHT_NOT_FOUND")>;
+    error: ApiOperationError<StandardApiErrorCode | "ANALYTICS_INSIGHT_NOT_FOUND">;
   };
   "analytics.insights.list": {
-    input: { propertyId: string; kind?: ("funnel") | ("trends") | ("paths") | undefined; includeArchived?: boolean | undefined; limit?: number | undefined; cursor?: string | undefined; };
-    output: { items: Array<AnalyticsDashboardsGetOutputInsight>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_PROPERTY_NOT_FOUND") | ("INVALID_CURSOR")>;
+    input: { include?: Array<"description"> | undefined; propertyId: string; kind?: ("funnel") | ("trends") | ("paths") | undefined; includeArchived?: boolean | undefined; limit?: number | undefined; cursor?: string | undefined; };
+    output: { items: Array<{ id: string; propertyId: string; name: string; description: (string) | (null); query: (AnalyticsDashboardsGetOutputQuery) | (AnalyticsDashboardsGetOutputQuery2) | ((AnalyticsDashboardsGetOutputQuery3) | (AnalyticsDashboardsGetOutputQuery4)); createdAt: string; updatedAt: string; archivedAt: (string) | (null); kind: ("funnel") | ("trends") | ("paths"); }>; nextCursor: (string) | (null); };
+    error: ApiOperationError<StandardApiErrorCode | "ANALYTICS_PROPERTY_NOT_FOUND" | "INVALID_CURSOR">;
   };
   "analytics.insights.run": {
     input: { insightId: string; };
     output: ({ kind: "funnel"; insight: { id: string; name: string; }; result: AnalyticsInsightsRunOutputResult2; }) | ({ kind: "trends"; insight: { id: string; name: string; }; result: { id: string; site: { id: string; domain: string; }; window: { timeZone: string; preset: (string) | (null); startDate: string; endDate: string; startAt: string; endAt: string; }; interval: ("hour") | ("day") | ("week") | ("month"); series: Array<AnalyticsEventsTrendsGetOutputSeries>; }; }) | ({ kind: "paths"; insight: { id: string; name: string; }; result: AnalyticsInsightsRunOutputResult; });
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_INSIGHT_NOT_FOUND") | ("ANALYTICS_INSIGHT_ARCHIVED") | ("ANALYTICS_INSIGHT_DEFINITION_INVALID") | ("ANALYTICS_PROPERTY_NOT_FOUND") | ("ANALYTICS_GOAL_NOT_FOUND") | ("ANALYTICS_FUNNEL_DEFINITION_INVALID") | ("NOT_FOUND") | ("VALIDATION_ERROR") | ("ANALYTICS_EVENT_STORE_NOT_CONFIGURED") | ("ANALYTICS_EVENT_STORE_UNAVAILABLE") | ("ANALYTICS_EVENT_INTERVAL_INVALID")>;
+    error: ApiOperationError<StandardApiErrorCode | "ANALYTICS_INSIGHT_NOT_FOUND" | "ANALYTICS_INSIGHT_ARCHIVED" | "ANALYTICS_INSIGHT_DEFINITION_INVALID" | "ANALYTICS_PROPERTY_NOT_FOUND" | "ANALYTICS_GOAL_NOT_FOUND" | "ANALYTICS_FUNNEL_DEFINITION_INVALID" | "ANALYTICS_EVENT_STORE_NOT_CONFIGURED" | "ANALYTICS_EVENT_STORE_UNAVAILABLE" | "ANALYTICS_EVENT_INTERVAL_INVALID">;
   };
   "analytics.insights.subscriptions.create": {
     input: { target: ({ kind: "insight"; insightId: string; }) | ({ kind: "dashboard"; dashboardId: string; }); cadence: ({ kind: "daily"; }) | ({ kind: "weekly"; weekday: ("monday") | ("tuesday") | ("wednesday") | ("thursday") | ("friday") | ("saturday") | ("sunday"); }) | ({ kind: "monthly"; dayOfMonth: number; }); timeOfDay: string; } & { confirm?: true | undefined; };
     output: AnalyticsInsightsSubscriptionsCreateOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_INSIGHT_NOT_FOUND") | ("ANALYTICS_INSIGHT_ARCHIVED") | ("ANALYTICS_DASHBOARD_NOT_FOUND") | ("ANALYTICS_DASHBOARD_ARCHIVED") | ("ANALYTICS_NOTIFICATION_LIMIT")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "ANALYTICS_INSIGHT_NOT_FOUND" | "ANALYTICS_INSIGHT_ARCHIVED" | "ANALYTICS_DASHBOARD_NOT_FOUND" | "ANALYTICS_DASHBOARD_ARCHIVED" | "ANALYTICS_NOTIFICATION_LIMIT">;
   };
   "analytics.insights.subscriptions.delete": {
     input: { subscriptionId: string; } & { confirm?: true | undefined; };
     output: Record<string, never>;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_SUBSCRIPTION_NOT_FOUND")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "ANALYTICS_SUBSCRIPTION_NOT_FOUND">;
   };
   "analytics.insights.subscriptions.list": {
     input: { propertyId?: string | undefined; limit?: number | undefined; cursor?: string | undefined; };
     output: { items: Array<AnalyticsInsightsSubscriptionsCreateOutput>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
   };
   "analytics.insights.subscriptions.update": {
     input: { subscriptionId: string; cadence?: ({ kind: "daily"; }) | ({ kind: "weekly"; weekday: ("monday") | ("tuesday") | ("wednesday") | ("thursday") | ("friday") | ("saturday") | ("sunday"); }) | ({ kind: "monthly"; dayOfMonth: number; }) | undefined; timeOfDay?: string | undefined; paused?: boolean | undefined; } & { confirm?: true | undefined; };
     output: AnalyticsInsightsSubscriptionsCreateOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_SUBSCRIPTION_NOT_FOUND")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "ANALYTICS_SUBSCRIPTION_NOT_FOUND">;
   };
   "analytics.insights.update": {
     input: { insightId: string; name?: string | undefined; description?: string | undefined; query?: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)> | undefined; } & { confirm?: true | undefined; };
     output: AnalyticsDashboardsGetOutputInsight;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_INSIGHT_NOT_FOUND") | ("ANALYTICS_INSIGHT_ARCHIVED") | ("ANALYTICS_INSIGHT_DEFINITION_INVALID")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "ANALYTICS_INSIGHT_NOT_FOUND" | "ANALYTICS_INSIGHT_ARCHIVED" | "ANALYTICS_INSIGHT_DEFINITION_INVALID">;
   };
   "analytics.metricResults.get": {
     input: { metric: ("recognized_revenue") | ("successful_payment_count") | ("new_client_count") | ("signed_contract_count") | ("completed_meeting_count") | ("booked_meeting_count") | ("won_deal_count") | ("won_deal_value") | ("won_deal_revenue"); dimension?: ("none") | ("product") | ("payment_provider") | ("lead_source") | ("client_status") | ("meeting_location") | ("utm_source") | ("utm_medium") | ("utm_campaign") | ("channel") | ("campaign") | undefined; startAt: string; endAt: string; comparison?: ("none") | ("previous_period") | undefined; currency?: string | undefined; limit?: number | undefined; };
-    output: { id: "metric_results"; metric: ("recognized_revenue") | ("successful_payment_count") | ("new_client_count") | ("signed_contract_count") | ("completed_meeting_count") | ("booked_meeting_count") | ("won_deal_count") | ("won_deal_value") | ("won_deal_revenue"); dimension: ("none") | ("product") | ("payment_provider") | ("lead_source") | ("client_status") | ("meeting_location") | ("utm_source") | ("utm_medium") | ("utm_campaign") | ("channel") | ("campaign"); currency: (string) | (null); window: { current: { startAt: string; endAt: string; }; comparison: ({ startAt: string; endAt: string; }) | (null); }; definition: { id: ("recognized_revenue") | ("successful_payment_count") | ("new_client_count") | ("signed_contract_count") | ("completed_meeting_count") | ("booked_meeting_count") | ("won_deal_count") | ("won_deal_value") | ("won_deal_revenue"); version: "1"; label: string; unit: ("currency_major") | ("count"); description: string; formula: string; sourceFields: Array<string>; dateField: string; citation: string; }; rows: Array<{ key: string; label: string; value: number; comparisonValue: number; absoluteChange: number; percentChange: (number) | (null); }>; drivers: Array<{ key: string; label: string; absoluteChange: number; percentChange: (number) | (null); }>; truncated: boolean; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    output: { id: "metric_results"; metric: ("recognized_revenue") | ("successful_payment_count") | ("new_client_count") | ("signed_contract_count") | ("completed_meeting_count") | ("booked_meeting_count") | ("won_deal_count") | ("won_deal_value") | ("won_deal_revenue"); dimension: ("none") | ("product") | ("payment_provider") | ("lead_source") | ("client_status") | ("meeting_location") | ("utm_source") | ("utm_medium") | ("utm_campaign") | ("channel") | ("campaign"); currency: (string) | (null); currencies: Array<("EUR") | ("USD")>; window: { current: { startAt: string; endAt: string; }; comparison: ({ startAt: string; endAt: string; }) | (null); }; definition: { id: ("recognized_revenue") | ("successful_payment_count") | ("new_client_count") | ("signed_contract_count") | ("completed_meeting_count") | ("booked_meeting_count") | ("won_deal_count") | ("won_deal_value") | ("won_deal_revenue"); version: "1"; label: string; unit: ("currency_major") | ("count"); description: string; formula: string; sourceFields: Array<string>; dateField: string; citation: string; }; rows: Array<{ key: string; label: string; value: number; comparisonValue: number; absoluteChange: number; percentChange: (number) | (null); }>; drivers: Array<{ key: string; label: string; absoluteChange: number; percentChange: (number) | (null); }>; truncated: boolean; };
+    error: ApiOperationError<StandardApiErrorCode>;
   };
   "analytics.notFound.list": {
     input: { preset?: ("this_month") | ("last_30_days") | ("last_quarter") | ("year_to_date") | undefined; startDate?: string | undefined; endDate?: string | undefined; propertyId: string; path?: string | undefined; route?: string | undefined; referrerHost?: string | undefined; utmSource?: string | undefined; utmCampaign?: string | undefined; country?: string | undefined; deviceClass?: string | undefined; browser?: string | undefined; os?: string | undefined; channel?: ("paid") | ("organic_search") | ("social") | ("email") | ("ai_assistant") | ("referral") | ("direct") | undefined; segmentId?: string | undefined; limit?: number | undefined; cursor?: string | undefined; };
     output: { items: Array<{ path: string; hits: number; visitors: number; searchHits: number; searchShare: number; }>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_PROPERTY_NOT_FOUND") | ("ANALYTICS_EVENT_STORE_NOT_CONFIGURED") | ("ANALYTICS_EVENT_STORE_UNAVAILABLE") | ("NOT_FOUND") | ("VALIDATION_ERROR") | ("INVALID_CURSOR")>;
+    error: ApiOperationError<StandardApiErrorCode | "ANALYTICS_PROPERTY_NOT_FOUND" | "ANALYTICS_EVENT_STORE_NOT_CONFIGURED" | "ANALYTICS_EVENT_STORE_UNAVAILABLE" | "INVALID_CURSOR">;
   };
   "analytics.paths.get": {
     input: ({ preset?: ("this_month") | ("last_30_days") | ("last_quarter") | ("year_to_date") | undefined; startDate?: string | undefined; endDate?: string | undefined; path?: string | undefined; route?: string | undefined; referrerHost?: string | undefined; utmSource?: string | undefined; utmCampaign?: string | undefined; country?: string | undefined; deviceClass?: string | undefined; browser?: string | undefined; os?: string | undefined; channel?: ("paid") | ("organic_search") | ("social") | ("email") | ("ai_assistant") | ("referral") | ("direct") | undefined; segmentId?: string | undefined; pageKey?: ("path") | ("route") | undefined; propertyId: string; direction: "next"; startPath: string; }) | ({ preset?: ("this_month") | ("last_30_days") | ("last_quarter") | ("year_to_date") | undefined; startDate?: string | undefined; endDate?: string | undefined; path?: string | undefined; route?: string | undefined; referrerHost?: string | undefined; utmSource?: string | undefined; utmCampaign?: string | undefined; country?: string | undefined; deviceClass?: string | undefined; browser?: string | undefined; os?: string | undefined; channel?: ("paid") | ("organic_search") | ("social") | ("email") | ("ai_assistant") | ("referral") | ("direct") | undefined; segmentId?: string | undefined; pageKey?: ("path") | ("route") | undefined; propertyId: string; direction: "previous"; goalId: string; });
     output: AnalyticsInsightsRunOutputResult;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_PROPERTY_NOT_FOUND") | ("ANALYTICS_GOAL_NOT_FOUND") | ("NOT_FOUND") | ("VALIDATION_ERROR") | ("ANALYTICS_EVENT_STORE_NOT_CONFIGURED") | ("ANALYTICS_EVENT_STORE_UNAVAILABLE")>;
+    error: ApiOperationError<StandardApiErrorCode | "ANALYTICS_PROPERTY_NOT_FOUND" | "ANALYTICS_GOAL_NOT_FOUND" | "ANALYTICS_EVENT_STORE_NOT_CONFIGURED" | "ANALYTICS_EVENT_STORE_UNAVAILABLE">;
   };
   "analytics.properties.create": {
     input: { domain: string; displayName?: string | undefined; } & { confirm?: true | undefined; };
     output: AnalyticsPropertiesCreateOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_PROPERTY_DOMAIN_INVALID") | ("ANALYTICS_PROPERTY_DOMAIN_TAKEN")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "ANALYTICS_PROPERTY_DOMAIN_INVALID" | "ANALYTICS_PROPERTY_DOMAIN_TAKEN">;
   };
   "analytics.properties.delete": {
     input: { propertyId: string; } & { confirm?: true | undefined; };
     output: AnalyticsPropertiesCreateOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_PROPERTY_NOT_FOUND") | ("ANALYTICS_PROPERTY_IN_USE")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "ANALYTICS_PROPERTY_NOT_FOUND" | "ANALYTICS_PROPERTY_IN_USE">;
   };
   "analytics.properties.get": {
     input: { propertyId: string; };
     output: { id: string; site: AnalyticsPropertiesCreateOutput; liveness: ({ lastEventAt: (string) | (null); eventsLast24h: number; integrations: Array<{ source: string; version: string; events: number; lastEventAt: string; }>; }) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_PROPERTY_NOT_FOUND") | ("ANALYTICS_EVENT_STORE_UNAVAILABLE")>;
+    error: ApiOperationError<StandardApiErrorCode | "ANALYTICS_PROPERTY_NOT_FOUND" | "ANALYTICS_EVENT_STORE_UNAVAILABLE">;
   };
   "analytics.properties.keys.rotate": {
     input: { propertyId: string; } & { confirm?: true | undefined; };
     output: { id: string; domain: string; displayName: string; siteKey: string; status: ("active") | ("archived"); trackerScriptUrl: (string) | (null); replayEnabled: boolean; replaySampleRate: number; replayMaskTextSelector: (string) | (null); replayBlockSelector: (string) | (null); autocaptureSampleRate: number; softNavigationVitalsEnabled: boolean; excludedIpRanges: Array<string>; excludedPaths: Array<string>; keyRotatedAt: (string) | (null); createdBy: (string) | (null); createdAt: string; updatedAt: string; archivedAt: (string) | (null); capabilities: { canManage: boolean; }; routingWarning: ({ code: "ANALYTICS_PROPERTY_KEY_ROUTING_NOT_UPDATED"; message: string; siteId: (string) | (null); recovery: { operation: string; args: Record<string, string>; }; }) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_PROPERTY_NOT_FOUND") | ("ANALYTICS_PROPERTY_ARCHIVED")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "ANALYTICS_PROPERTY_NOT_FOUND" | "ANALYTICS_PROPERTY_ARCHIVED">;
   };
   "analytics.properties.list": {
-    input: { includeArchived?: boolean | undefined; limit?: number | undefined; cursor?: string | undefined; };
+    input: { includeArchived?: boolean | undefined; include?: Array<("replayMaskTextSelector") | ("replayBlockSelector")> | undefined; limit?: number | undefined; cursor?: string | undefined; };
     output: { items: Array<AnalyticsPropertiesCreateOutput>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
   };
   "analytics.properties.update": {
     input: { propertyId: string; replayEnabled?: boolean | undefined; replaySampleRate?: number | undefined; replayMaskTextSelector?: (string) | (null) | undefined; replayBlockSelector?: (string) | (null) | undefined; autocaptureSampleRate?: number | undefined; softNavigationVitalsEnabled?: boolean | undefined; excludedIpRanges?: Array<string> | undefined; excludedPaths?: Array<string> | undefined; } & { confirm?: true | undefined; };
     output: AnalyticsPropertiesCreateOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_PROPERTY_NOT_FOUND") | ("ANALYTICS_PROPERTY_ARCHIVED")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "ANALYTICS_PROPERTY_NOT_FOUND" | "ANALYTICS_PROPERTY_ARCHIVED">;
   };
   "analytics.realtime.get": {
     input: { propertyId: string; minutes?: number | undefined; limit?: number | undefined; };
     output: { id: string; site: { id: string; domain: string; }; window: { minutes: number; startAt: string; endAt: string; }; visitors: number; pageviews: number; topPages: Array<{ path: string; visitors: number; }>; topSources: Array<{ kind: ("utm") | ("referrer") | ("direct"); source: string; visitors: number; }>; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_PROPERTY_NOT_FOUND") | ("ANALYTICS_EVENT_STORE_NOT_CONFIGURED") | ("ANALYTICS_EVENT_STORE_UNAVAILABLE")>;
+    error: ApiOperationError<StandardApiErrorCode | "ANALYTICS_PROPERTY_NOT_FOUND" | "ANALYTICS_EVENT_STORE_NOT_CONFIGURED" | "ANALYTICS_EVENT_STORE_UNAVAILABLE">;
   };
   "analytics.recordings.delete": {
     input: { recordingId: string; } & { confirm?: true | undefined; };
     output: Record<string, never>;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_RECORDING_NOT_FOUND") | ("ANALYTICS_REPLAY_UNAVAILABLE")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "ANALYTICS_RECORDING_NOT_FOUND" | "ANALYTICS_REPLAY_UNAVAILABLE">;
   };
   "analytics.recordings.get": {
     input: { recordingId: string; };
     output: { id: string; recording: { id: string; propertyId: string; visitorId: string; sessionId: string; startedAt: string; endedAt: string; pageCount: number; durationMs: number; sizeBytes: number; chunkCount: number; entryPath: string; expiresAt: string; deviceClass: (("desktop") | ("mobile") | ("tablet")) | (null); }; chunks: Array<{ seq: number; url: string; expiresAt: string; }>; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_RECORDING_NOT_FOUND") | ("ANALYTICS_REPLAY_UNAVAILABLE")>;
+    error: ApiOperationError<StandardApiErrorCode | "ANALYTICS_RECORDING_NOT_FOUND" | "ANALYTICS_REPLAY_UNAVAILABLE">;
   };
   "analytics.recordings.goals.list": {
     input: { recordingId: string; limit?: number | undefined; cursor?: string | undefined; };
     output: { items: Array<{ goalId: string; goalKey: string; goalName: string; eventName: string; path: string; occurredAt: string; }>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_RECORDING_NOT_FOUND") | ("ANALYTICS_REPLAY_UNAVAILABLE") | ("ANALYTICS_EVENT_STORE_NOT_CONFIGURED") | ("ANALYTICS_EVENT_STORE_UNAVAILABLE") | ("INVALID_CURSOR")>;
+    error: ApiOperationError<StandardApiErrorCode | "ANALYTICS_RECORDING_NOT_FOUND" | "ANALYTICS_REPLAY_UNAVAILABLE" | "ANALYTICS_EVENT_STORE_NOT_CONFIGURED" | "ANALYTICS_EVENT_STORE_UNAVAILABLE" | "INVALID_CURSOR">;
   };
   "analytics.recordings.list": {
     input: { propertyId: string; startAt?: string | undefined; endAt?: string | undefined; entryPath?: string | undefined; deviceClass?: ("desktop") | ("mobile") | ("tablet") | undefined; visitorId?: string | undefined; sessionId?: string | undefined; minDurationMs?: number | undefined; maxDurationMs?: number | undefined; minPageCount?: number | undefined; limit?: number | undefined; cursor?: string | undefined; };
     output: { items: Array<{ id: string; propertyId: string; visitorId: string; sessionId: string; startedAt: string; endedAt: string; pageCount: number; durationMs: number; sizeBytes: number; chunkCount: number; entryPath: string; expiresAt: string; deviceClass: (("desktop") | ("mobile") | ("tablet")) | (null); }>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_PROPERTY_NOT_FOUND") | ("ANALYTICS_REPLAY_UNAVAILABLE") | ("INVALID_CURSOR")>;
+    error: ApiOperationError<StandardApiErrorCode | "ANALYTICS_PROPERTY_NOT_FOUND" | "ANALYTICS_REPLAY_UNAVAILABLE" | "INVALID_CURSOR">;
   };
   "analytics.reportCsvExports.get": {
     input: { startAt: string; endAt: string; reportId: string; };
     output: { id: string; filename: string; contentType: "text/csv;charset=utf-8"; content: string; rowCount: number; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode>;
   };
   "analytics.reportResults.get": {
     input: { startAt: string; endAt: string; reportId: string; };
     output: { id: string; report: { id: string; createdByUserId: string; name: string; description: (string) | (null); visibility: ("personal") | ("shared"); definition: AnalyticsReportResultsGetOutputDefinition; createdAt: string; updatedAt: string; capabilities: { canEdit: boolean; canDelete: boolean; }; }; result: { unit: ("count") | ("currency_major") | ("mixed"); definition: AnalyticsReportResultsGetOutputDefinition; rows: Array<{ key: string; value: number; previousValue: (number) | (null); unit: (("count") | ("currency_major") | ("ratio")) | (null); }>; truncated: boolean; anomalies: Array<{ metric: ("cost_per_lead") | ("no_show_rate"); scope: { kind: ("channel") | ("campaign"); channel: string; campaign: (string) | (null); label: (string) | (null); }; current: number; previous: number; changePercent: number; thresholdPercent: number; direction: ("increase") | ("decrease"); }>; }; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode>;
   };
   "analytics.reports.create": {
     input: { name: string; description?: string | undefined; visibility?: ("personal") | ("shared") | undefined; definition: AnalyticsReportsCreateInputDefinition; } & { confirm?: true | undefined; };
     output: { id: string; createdByUserId: string; name: string; description: (string) | (null); visibility: ("personal") | ("shared"); definition: AnalyticsReportResultsGetOutputDefinition; createdAt: string; updatedAt: string; capabilities: { canEdit: boolean; canDelete: boolean; }; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
   };
   "analytics.reports.delete": {
     input: { reportId: string; } & { confirm?: true | undefined; };
     output: Record<string, never>;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
   };
   "analytics.reports.get": {
     input: { reportId: string; };
     output: { id: string; createdByUserId: string; name: string; description: (string) | (null); visibility: ("personal") | ("shared"); definition: AnalyticsReportResultsGetOutputDefinition; createdAt: string; updatedAt: string; capabilities: { canEdit: boolean; canDelete: boolean; }; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode>;
   };
   "analytics.reports.list": {
-    input: { limit?: number | undefined; cursor?: string | undefined; };
+    input: { limit?: number | undefined; include?: Array<"description"> | undefined; cursor?: string | undefined; };
     output: { items: Array<{ id: string; createdByUserId: string; name: string; description: (string) | (null); visibility: ("personal") | ("shared"); definition: AnalyticsReportResultsGetOutputDefinition; createdAt: string; updatedAt: string; capabilities: { canEdit: boolean; canDelete: boolean; }; }>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
   };
   "analytics.reports.schedule.delete": {
     input: { reportId: string; } & { confirm?: true | undefined; };
     output: Record<string, never>;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
   };
   "analytics.reports.schedule.get": {
     input: { reportId: string; };
     output: { id: string; schedule: (AnalyticsReportsScheduleGetOutputSchedule) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode>;
   };
   "analytics.reports.schedule.pause": {
     input: { reportId: string; } & { confirm?: true | undefined; };
     output: AnalyticsReportsScheduleGetOutputSchedule;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
   };
   "analytics.reports.schedule.resume": {
     input: { reportId: string; } & { confirm?: true | undefined; };
     output: AnalyticsReportsScheduleGetOutputSchedule;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
   };
   "analytics.reports.schedule.update": {
     input: { reportId: string; cadence: ({ kind: "daily"; }) | ({ kind: "weekly"; weekday: ("monday") | ("tuesday") | ("wednesday") | ("thursday") | ("friday") | ("saturday") | ("sunday"); }) | ({ kind: "monthly"; dayOfMonth: number; }); timeOfDay: string; recipientUserIds: Array<string>; paused?: boolean | undefined; } & { confirm?: true | undefined; };
     output: AnalyticsReportsScheduleGetOutputSchedule;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_REPORT_RECIPIENT_NOT_MEMBER") | ("ANALYTICS_REPORT_RECIPIENT_CANNOT_VIEW")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "ANALYTICS_REPORT_RECIPIENT_NOT_MEMBER" | "ANALYTICS_REPORT_RECIPIENT_CANNOT_VIEW">;
   };
   "analytics.reports.update": {
     input: { reportId: string; name?: string | undefined; description?: string | undefined; visibility?: ("personal") | ("shared") | undefined; definition?: AnalyticsReportsCreateInputDefinition | undefined; } & { confirm?: true | undefined; };
     output: { id: string; createdByUserId: string; name: string; description: (string) | (null); visibility: ("personal") | ("shared"); definition: AnalyticsReportResultsGetOutputDefinition; createdAt: string; updatedAt: string; capabilities: { canEdit: boolean; canDelete: boolean; }; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
   };
   "analytics.retention.get": {
     input: { preset?: ("this_month") | ("last_30_days") | ("last_quarter") | ("year_to_date") | undefined; startDate?: string | undefined; endDate?: string | undefined; propertyId: string; path?: string | undefined; route?: string | undefined; referrerHost?: string | undefined; utmSource?: string | undefined; utmCampaign?: string | undefined; country?: string | undefined; deviceClass?: string | undefined; browser?: string | undefined; os?: string | undefined; channel?: ("paid") | ("organic_search") | ("social") | ("email") | ("ai_assistant") | ("referral") | ("direct") | undefined; segmentId?: string | undefined; weeks?: number | undefined; };
     output: { id: string; site: { id: string; domain: string; }; window: { timeZone: string; preset: (string) | (null); startDate: string; endDate: string; startAt: string; endAt: string; }; weeks: number; visitorCounting: { kind: ("single_day") | ("daily_visitors_summed"); consentedShare: (number) | (null); }; consentedVisitors: number; cohorts: Array<{ weekStartDate: string; newVisitors: number; returning: Array<{ weeksAfter: number; visitors: (number) | (null); share: (number) | (null); }>; }>; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_PROPERTY_NOT_FOUND") | ("ANALYTICS_EVENT_STORE_NOT_CONFIGURED") | ("ANALYTICS_EVENT_STORE_UNAVAILABLE") | ("NOT_FOUND") | ("VALIDATION_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode | "ANALYTICS_PROPERTY_NOT_FOUND" | "ANALYTICS_EVENT_STORE_NOT_CONFIGURED" | "ANALYTICS_EVENT_STORE_UNAVAILABLE">;
   };
   "analytics.searchConsole.landingPages.list": {
     input: { propertyId: string; preset?: ("this_month") | ("last_30_days") | ("last_quarter") | ("year_to_date") | undefined; startDate?: string | undefined; endDate?: string | undefined; orderBy?: ("clicks desc") | ("impressions desc") | undefined; queriesPerPage?: number | undefined; limit?: number | undefined; cursor?: string | undefined; };
     output: { items: Array<{ clicks: number; impressions: number; ctr: number; position: number; page: string; queries: Array<{ clicks: number; impressions: number; ctr: number; position: number; query: string; }>; }>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_PROPERTY_NOT_FOUND") | ("ANALYTICS_SEARCH_CONSOLE_PROPERTY_NOT_LINKED") | ("SEARCH_CONSOLE_CONNECTION_REQUIRED") | ("SEARCH_CONSOLE_REAUTHENTICATION_REQUIRED") | ("INVALID_CURSOR")>;
+    error: ApiOperationError<StandardApiErrorCode | "ANALYTICS_PROPERTY_NOT_FOUND" | "ANALYTICS_SEARCH_CONSOLE_PROPERTY_NOT_LINKED" | "SEARCH_CONSOLE_CONNECTION_REQUIRED" | "SEARCH_CONSOLE_REAUTHENTICATION_REQUIRED" | "INVALID_CURSOR">;
   };
   "analytics.searchConsole.summary.get": {
     input: { propertyId: string; preset?: ("this_month") | ("last_30_days") | ("last_quarter") | ("year_to_date") | undefined; startDate?: string | undefined; endDate?: string | undefined; };
     output: { property: string; startDate: string; endDate: string; totals: { clicks: number; impressions: number; ctr: number; position: number; }; id: "summary"; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_PROPERTY_NOT_FOUND") | ("ANALYTICS_SEARCH_CONSOLE_PROPERTY_NOT_LINKED") | ("SEARCH_CONSOLE_CONNECTION_REQUIRED") | ("SEARCH_CONSOLE_REAUTHENTICATION_REQUIRED")>;
+    error: ApiOperationError<StandardApiErrorCode | "ANALYTICS_PROPERTY_NOT_FOUND" | "ANALYTICS_SEARCH_CONSOLE_PROPERTY_NOT_LINKED" | "SEARCH_CONSOLE_CONNECTION_REQUIRED" | "SEARCH_CONSOLE_REAUTHENTICATION_REQUIRED">;
   };
   "analytics.segments.create": {
     input: { propertyId: string; name: string; filters: AnalyticsSegmentsCreateInputFilters; } & { confirm?: true | undefined; };
     output: { id: string; propertyId: string; name: string; filters: AnalyticsSegmentsCreateOutputFilters; status: ("active") | ("archived"); createdBy: (string) | (null); createdAt: string; updatedAt: string; archivedAt: (string) | (null); capabilities: { canManage: boolean; }; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_PROPERTY_NOT_FOUND") | ("ANALYTICS_SEGMENT_DEFINITION_INVALID")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "ANALYTICS_PROPERTY_NOT_FOUND" | "ANALYTICS_SEGMENT_DEFINITION_INVALID">;
   };
   "analytics.segments.delete": {
     input: { segmentId: string; } & { confirm?: true | undefined; };
     output: { id: string; propertyId: string; name: string; filters: AnalyticsSegmentsCreateOutputFilters; status: ("active") | ("archived"); createdBy: (string) | (null); createdAt: string; updatedAt: string; archivedAt: (string) | (null); capabilities: { canManage: boolean; }; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_SEGMENT_NOT_FOUND")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "ANALYTICS_SEGMENT_NOT_FOUND">;
   };
   "analytics.segments.list": {
     input: { propertyId: string; includeArchived?: boolean | undefined; limit?: number | undefined; cursor?: string | undefined; };
     output: { items: Array<{ id: string; propertyId: string; name: string; filters: AnalyticsSegmentsCreateOutputFilters; status: ("active") | ("archived"); createdBy: (string) | (null); createdAt: string; updatedAt: string; archivedAt: (string) | (null); capabilities: { canManage: boolean; }; }>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_PROPERTY_NOT_FOUND") | ("INVALID_CURSOR")>;
+    error: ApiOperationError<StandardApiErrorCode | "ANALYTICS_PROPERTY_NOT_FOUND" | "INVALID_CURSOR">;
   };
   "analytics.segments.update": {
     input: { segmentId: string; name?: string | undefined; filters?: AnalyticsSegmentsCreateInputFilters | undefined; } & { confirm?: true | undefined; };
     output: { id: string; propertyId: string; name: string; filters: AnalyticsSegmentsCreateOutputFilters; status: ("active") | ("archived"); createdBy: (string) | (null); createdAt: string; updatedAt: string; archivedAt: (string) | (null); capabilities: { canManage: boolean; }; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_SEGMENT_NOT_FOUND") | ("ANALYTICS_SEGMENT_ARCHIVED") | ("ANALYTICS_SEGMENT_DEFINITION_INVALID")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "ANALYTICS_SEGMENT_NOT_FOUND" | "ANALYTICS_SEGMENT_ARCHIVED" | "ANALYTICS_SEGMENT_DEFINITION_INVALID">;
   };
   "analytics.serverEvents.create": {
     input: { propertyId: string; eventId: string; name: string; valueCents?: (number) | (null) | undefined; currency?: (string) | (null) | undefined; occurredAt?: (string) | (null) | undefined; contactId?: (string) | (null) | undefined; } & { confirm?: true | undefined; };
     output: { id: string; propertyId: string; eventId: string; name: string; occurredAt: string; delivery: ("delivered") | ("queued"); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_PROPERTY_NOT_FOUND") | ("ANALYTICS_SERVER_EVENT_INVALID") | ("ANALYTICS_EVENT_NAME_RESERVED") | ("ANALYTICS_CONTACT_NOT_FOUND") | ("ANALYTICS_EVENT_ID_CONFLICT") | ("ANALYTICS_EVENT_NOT_STORED") | ("ANALYTICS_SERVER_EVENT_REJECTED") | ("ANALYTICS_SERVER_EVENTS_NOT_CONFIGURED")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "ANALYTICS_PROPERTY_NOT_FOUND" | "ANALYTICS_SERVER_EVENT_INVALID" | "ANALYTICS_EVENT_NAME_RESERVED" | "ANALYTICS_CONTACT_NOT_FOUND" | "ANALYTICS_EVENT_ID_CONFLICT" | "ANALYTICS_EVENT_NOT_STORED" | "ANALYTICS_SERVER_EVENT_REJECTED" | "ANALYTICS_SERVER_EVENTS_NOT_CONFIGURED">;
   };
   "analytics.traffic.conversionSteps.get": {
     input: { preset?: ("this_month") | ("last_30_days") | ("last_quarter") | ("year_to_date") | undefined; startDate?: string | undefined; endDate?: string | undefined; steps: Array<({ kind: "event"; name: string; path?: { match: ("exact") | ("prefix"); value: string; } | undefined; route?: string | undefined; }) | ({ kind: "goal"; goalId: string; })>; windowHours?: number | undefined; breakdown?: ("utm_source") | ("utm_campaign") | ("device_class") | ("browser") | ("country") | ("variant") | undefined; experimentKey?: string | undefined; segmentId?: string | undefined; propertyId: string; path?: string | undefined; route?: string | undefined; referrerHost?: string | undefined; utmSource?: string | undefined; utmCampaign?: string | undefined; country?: string | undefined; deviceClass?: string | undefined; browser?: string | undefined; os?: string | undefined; };
     output: AnalyticsInsightsRunOutputResult2;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_PROPERTY_NOT_FOUND") | ("ANALYTICS_GOAL_NOT_FOUND") | ("ANALYTICS_FUNNEL_DEFINITION_INVALID") | ("NOT_FOUND") | ("VALIDATION_ERROR") | ("ANALYTICS_EVENT_STORE_NOT_CONFIGURED") | ("ANALYTICS_EVENT_STORE_UNAVAILABLE")>;
+    error: ApiOperationError<StandardApiErrorCode | "ANALYTICS_PROPERTY_NOT_FOUND" | "ANALYTICS_GOAL_NOT_FOUND" | "ANALYTICS_FUNNEL_DEFINITION_INVALID" | "ANALYTICS_EVENT_STORE_NOT_CONFIGURED" | "ANALYTICS_EVENT_STORE_UNAVAILABLE">;
   };
   "analytics.traffic.overview.get": {
     input: { preset?: ("this_month") | ("last_30_days") | ("last_quarter") | ("year_to_date") | undefined; startDate?: string | undefined; endDate?: string | undefined; propertyId: string; path?: string | undefined; route?: string | undefined; referrerHost?: string | undefined; utmSource?: string | undefined; utmCampaign?: string | undefined; country?: string | undefined; deviceClass?: string | undefined; browser?: string | undefined; os?: string | undefined; channel?: ("paid") | ("organic_search") | ("social") | ("email") | ("ai_assistant") | ("referral") | ("direct") | undefined; segmentId?: string | undefined; goalId?: string | undefined; limit?: number | undefined; };
     output: { id: string; site: { id: string; domain: string; }; window: { timeZone: string; preset: (string) | (null); startDate: string; endDate: string; startAt: string; endAt: string; }; totals: { visitors: number; pageviews: number; sessions: number; conversions: (number) | (null); conversionRate: (number) | (null); revenueCents: (number) | (null); currency: (string) | (null); }; visitorCounting: { kind: ("single_day") | ("daily_visitors_summed"); consentedShare: (number) | (null); }; visitorMix: { consentedVisitors: number; newVisitors: number; returningVisitors: number; }; goal: ({ id: string; name: string; revenueCurrency: (string) | (null); excludedRevenue: { events: number; currencies: Array<string>; }; }) | (null); days: Array<{ calendarDate: string; visitors: number; pageviews: number; sessions: number; }>; topPages: Array<{ path: string; pageviews: number; visitors: number; conversions: (number) | (null); conversionRate: (number) | (null); revenueCents: (number) | (null); currency: (string) | (null); }>; topRoutes: Array<{ route: string; pageviews: number; visitors: number; conversions: (number) | (null); conversionRate: (number) | (null); revenueCents: (number) | (null); currency: (string) | (null); }>; topReferrerHosts: Array<{ referrerHost: string; pageviews: number; visitors: number; conversions: (number) | (null); conversionRate: (number) | (null); revenueCents: (number) | (null); currency: (string) | (null); }>; topUtmSources: Array<{ utmSource: string; pageviews: number; visitors: number; conversions: (number) | (null); conversionRate: (number) | (null); revenueCents: (number) | (null); currency: (string) | (null); }>; topUtmCampaigns: Array<{ utmCampaign: string; pageviews: number; visitors: number; conversions: (number) | (null); conversionRate: (number) | (null); revenueCents: (number) | (null); currency: (string) | (null); }>; channels: Array<{ channel: ("paid") | ("organic_search") | ("social") | ("email") | ("ai_assistant") | ("referral") | ("direct"); pageviews: number; visitors: number; conversions: (number) | (null); conversionRate: (number) | (null); revenueCents: (number) | (null); currency: (string) | (null); }>; engagement: { bounceRate: (number) | (null); avgSessionDurationSeconds: (number) | (null); }; entryPages: Array<{ path: string; sessions: number; visitors: number; conversions: (number) | (null); conversionRate: (number) | (null); revenueCents: (number) | (null); currency: (string) | (null); }>; exitPages: Array<{ path: string; sessions: number; visitors: number; conversions: (number) | (null); conversionRate: (number) | (null); revenueCents: (number) | (null); currency: (string) | (null); }>; entryRoutes: Array<{ route: string; sessions: number; visitors: number; conversions: (number) | (null); conversionRate: (number) | (null); revenueCents: (number) | (null); currency: (string) | (null); }>; exitRoutes: Array<{ route: string; sessions: number; visitors: number; conversions: (number) | (null); conversionRate: (number) | (null); revenueCents: (number) | (null); currency: (string) | (null); }>; countries: Array<{ country: string; pageviews: number; visitors: number; conversions: (number) | (null); conversionRate: (number) | (null); revenueCents: (number) | (null); currency: (string) | (null); }>; devices: Array<{ deviceClass: string; pageviews: number; visitors: number; conversions: (number) | (null); conversionRate: (number) | (null); revenueCents: (number) | (null); currency: (string) | (null); }>; browsers: Array<{ browser: string; pageviews: number; visitors: number; conversions: (number) | (null); conversionRate: (number) | (null); revenueCents: (number) | (null); currency: (string) | (null); }>; operatingSystems: Array<{ os: string; pageviews: number; visitors: number; conversions: (number) | (null); conversionRate: (number) | (null); revenueCents: (number) | (null); currency: (string) | (null); }>; previous: { startDate: string; endDate: string; totals: { visitors: number; pageviews: number; sessions: number; }; engagement: { bounceRate: (number) | (null); avgSessionDurationSeconds: (number) | (null); }; }; changes: { visitors: (number) | (null); pageviews: (number) | (null); sessions: (number) | (null); bounceRate: (number) | (null); avgSessionDurationSeconds: (number) | (null); }; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_PROPERTY_NOT_FOUND") | ("NOT_FOUND") | ("VALIDATION_ERROR") | ("ANALYTICS_EVENT_STORE_NOT_CONFIGURED") | ("ANALYTICS_EVENT_STORE_UNAVAILABLE")>;
+    error: ApiOperationError<StandardApiErrorCode | "ANALYTICS_PROPERTY_NOT_FOUND" | "ANALYTICS_EVENT_STORE_NOT_CONFIGURED" | "ANALYTICS_EVENT_STORE_UNAVAILABLE">;
   };
   "analytics.usage.get": {
     input: { fromMonth: string; toMonth: string; propertyId?: string | undefined; };
     output: { id: "usage"; fromMonth: string; toMonth: string; rows: Array<{ propertyId: string; domain: (string) | (null); month: string; events: number; storageBytes: number; }>; totals: { events: number; storageBytes: number; }; months: Array<{ month: string; events: number; storageBytes: number; }>; dailyCap: { calendarDate: string; cap: number; sites: Array<{ propertyId: string; events: number; billedEvents: number; state: ("normal") | ("near_cap") | ("capped"); }>; }; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_USAGE_RANGE_INVALID") | ("ANALYTICS_PROPERTY_NOT_FOUND") | ("ANALYTICS_EVENT_STORE_NOT_CONFIGURED") | ("ANALYTICS_EVENT_STORE_UNAVAILABLE")>;
+    error: ApiOperationError<StandardApiErrorCode | "ANALYTICS_USAGE_RANGE_INVALID" | "ANALYTICS_PROPERTY_NOT_FOUND" | "ANALYTICS_EVENT_STORE_NOT_CONFIGURED" | "ANALYTICS_EVENT_STORE_UNAVAILABLE">;
   };
   "analytics.videos.byPage.get": {
     input: { preset?: ("this_month") | ("last_30_days") | ("last_quarter") | ("year_to_date") | undefined; startDate?: string | undefined; endDate?: string | undefined; propertyId: string; videoId?: string | undefined; limit?: number | undefined; includeExperimentVariants?: boolean | undefined; };
     output: { id: string; site: { id: string; domain: string; }; videoId: (string) | (null); window: { timeZone: string; preset: (string) | (null); startDate: string; endDate: string; startAt: string; endAt: string; }; dailyTrend: Array<{ date: string; impressions: number; plays: number; watchSeconds: number; avgEngagementPercent: number; conversions: number; }>; pages: Array<{ path: string; impressions: number; plays: number; playRate: (number) | (null); watchSeconds: number; avgEngagementPercent: number; conversions: number; experimentVariants: Array<{ experimentKey: string; variant: string; impressions: number; plays: number; playRate: (number) | (null); watchSeconds: number; avgEngagementPercent: number; conversions: number; }>; }>; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_PROPERTY_NOT_FOUND") | ("ANALYTICS_EVENT_STORE_NOT_CONFIGURED") | ("ANALYTICS_EVENT_STORE_UNAVAILABLE")>;
+    error: ApiOperationError<StandardApiErrorCode | "ANALYTICS_PROPERTY_NOT_FOUND" | "ANALYTICS_EVENT_STORE_NOT_CONFIGURED" | "ANALYTICS_EVENT_STORE_UNAVAILABLE">;
   };
   "analytics.videos.retention.get": {
     input: { preset?: ("this_month") | ("last_30_days") | ("last_quarter") | ("year_to_date") | undefined; startDate?: string | undefined; endDate?: string | undefined; propertyId: string; videoId: string; };
     output: { id: string; site: { id: string; domain: string; }; videoId: string; window: { timeZone: string; preset: (string) | (null); startDate: string; endDate: string; startAt: string; endAt: string; }; totalViews: number; buckets: Array<{ bucketIndex: number; startPercent: number; endPercent: number; viewers: number; retentionPercent: number; }>; milestones: { p25: { viewers: number; rate: (number) | (null); }; p50: { viewers: number; rate: (number) | (null); }; p75: { viewers: number; rate: (number) | (null); }; p100: { viewers: number; rate: (number) | (null); }; }; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_PROPERTY_NOT_FOUND") | ("ANALYTICS_EVENT_STORE_NOT_CONFIGURED") | ("ANALYTICS_EVENT_STORE_UNAVAILABLE")>;
+    error: ApiOperationError<StandardApiErrorCode | "ANALYTICS_PROPERTY_NOT_FOUND" | "ANALYTICS_EVENT_STORE_NOT_CONFIGURED" | "ANALYTICS_EVENT_STORE_UNAVAILABLE">;
   };
   "analytics.videos.summary.get": {
     input: { preset?: ("this_month") | ("last_30_days") | ("last_quarter") | ("year_to_date") | undefined; startDate?: string | undefined; endDate?: string | undefined; propertyId: string; videoId?: string | undefined; };
     output: { id: string; site: { id: string; domain: string; }; videoId: (string) | (null); window: AnalyticsAcquisitionBreakdownGetOutputWindow; current: AnalyticsVideosSummaryGetOutputCurrent; previous: AnalyticsVideosSummaryGetOutputCurrent; deltas: { embedLoads: { current: (number) | (null); previous: (number) | (null); absoluteDelta: (number) | (null); relativeDelta: (number) | (null); }; uniqueInViewportImpressions: { current: (number) | (null); previous: (number) | (null); absoluteDelta: (number) | (null); relativeDelta: (number) | (null); }; plays: { current: (number) | (null); previous: (number) | (null); absoluteDelta: (number) | (null); relativeDelta: (number) | (null); }; playRate: { current: (number) | (null); previous: (number) | (null); absoluteDelta: (number) | (null); relativeDelta: (number) | (null); }; totalWatchSeconds: { current: (number) | (null); previous: (number) | (null); absoluteDelta: (number) | (null); relativeDelta: (number) | (null); }; avgEngagementPercent: { current: (number) | (null); previous: (number) | (null); absoluteDelta: (number) | (null); relativeDelta: (number) | (null); }; ctaClicks: { current: (number) | (null); previous: (number) | (null); absoluteDelta: (number) | (null); relativeDelta: (number) | (null); }; totalAttributedConversions: { current: (number) | (null); previous: (number) | (null); absoluteDelta: (number) | (null); relativeDelta: (number) | (null); }; }; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_PROPERTY_NOT_FOUND") | ("ANALYTICS_EVENT_STORE_NOT_CONFIGURED") | ("ANALYTICS_EVENT_STORE_UNAVAILABLE")>;
+    error: ApiOperationError<StandardApiErrorCode | "ANALYTICS_PROPERTY_NOT_FOUND" | "ANALYTICS_EVENT_STORE_NOT_CONFIGURED" | "ANALYTICS_EVENT_STORE_UNAVAILABLE">;
   };
   "analytics.webVitals.alerts.create": {
     input: { propertyId: string; metric: ("lcp") | ("inp") | ("cls") | ("fcp") | ("ttfb"); threshold: number; path?: string | undefined; deviceClass?: ("desktop") | ("mobile") | ("tablet") | undefined; windowDays?: number | undefined; } & { confirm?: true | undefined; };
     output: AnalyticsWebVitalsAlertsCreateOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_PROPERTY_NOT_FOUND") | ("ANALYTICS_NOTIFICATION_LIMIT")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "ANALYTICS_PROPERTY_NOT_FOUND" | "ANALYTICS_NOTIFICATION_LIMIT">;
   };
   "analytics.webVitals.alerts.delete": {
     input: { alertId: string; } & { confirm?: true | undefined; };
     output: Record<string, never>;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_WEB_VITALS_ALERT_NOT_FOUND")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "ANALYTICS_WEB_VITALS_ALERT_NOT_FOUND">;
   };
   "analytics.webVitals.alerts.list": {
     input: { propertyId?: string | undefined; limit?: number | undefined; cursor?: string | undefined; };
     output: { items: Array<AnalyticsWebVitalsAlertsCreateOutput>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
   };
   "analytics.webVitals.alerts.update": {
     input: { alertId: string; metric?: ("lcp") | ("inp") | ("cls") | ("fcp") | ("ttfb") | undefined; threshold?: number | undefined; path?: (string) | (null) | undefined; deviceClass?: (("desktop") | ("mobile") | ("tablet")) | (null) | undefined; windowDays?: number | undefined; paused?: boolean | undefined; } & { confirm?: true | undefined; };
     output: AnalyticsWebVitalsAlertsCreateOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_WEB_VITALS_ALERT_NOT_FOUND")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "ANALYTICS_WEB_VITALS_ALERT_NOT_FOUND">;
   };
   "analytics.webVitals.get": {
     input: { preset?: ("this_month") | ("last_30_days") | ("last_quarter") | ("year_to_date") | undefined; startDate?: string | undefined; endDate?: string | undefined; propertyId: string; navigationType?: ("hard") | ("soft") | undefined; pageKey?: ("path") | ("route") | undefined; country?: string | undefined; browser?: string | undefined; os?: string | undefined; deploymentId?: string | undefined; };
     output: { id: string; site: { id: string; domain: string; }; autocaptureSampleRate: number; navigationType: ("hard") | ("soft"); pageKey: ("path") | ("route"); window: { timeZone: string; preset: (string) | (null); startDate: string; endDate: string; startAt: string; endAt: string; }; thresholds: { lcp: { good: number; poor: number; }; fcp: { good: number; poor: number; }; ttfb: { good: number; poor: number; }; inp: { good: number; poor: number; }; cls: { good: number; poor: number; }; }; overall: { pageLoads: number; lcp: { samples: number; p50: (number) | (null); p75: (number) | (null); p95: (number) | (null); shares: { good: (number) | (null); needsImprovement: (number) | (null); poor: (number) | (null); }; rating: (("good") | ("needs_improvement") | ("poor")) | (null); }; fcp: { samples: number; p50: (number) | (null); p75: (number) | (null); p95: (number) | (null); shares: { good: (number) | (null); needsImprovement: (number) | (null); poor: (number) | (null); }; rating: (("good") | ("needs_improvement") | ("poor")) | (null); }; ttfb: { samples: number; p50: (number) | (null); p75: (number) | (null); p95: (number) | (null); shares: { good: (number) | (null); needsImprovement: (number) | (null); poor: (number) | (null); }; rating: (("good") | ("needs_improvement") | ("poor")) | (null); }; inp: { samples: number; p50: (number) | (null); p75: (number) | (null); p95: (number) | (null); shares: { good: (number) | (null); needsImprovement: (number) | (null); poor: (number) | (null); }; rating: (("good") | ("needs_improvement") | ("poor")) | (null); }; cls: { samples: number; p50: (number) | (null); p75: (number) | (null); p95: (number) | (null); shares: { good: (number) | (null); needsImprovement: (number) | (null); poor: (number) | (null); }; rating: (("good") | ("needs_improvement") | ("poor")) | (null); }; }; pages: Array<{ path: string; pageLoads: number; lcp: { samples: number; p50: (number) | (null); p75: (number) | (null); p95: (number) | (null); shares: { good: (number) | (null); needsImprovement: (number) | (null); poor: (number) | (null); }; rating: (("good") | ("needs_improvement") | ("poor")) | (null); }; fcp: { samples: number; p50: (number) | (null); p75: (number) | (null); p95: (number) | (null); shares: { good: (number) | (null); needsImprovement: (number) | (null); poor: (number) | (null); }; rating: (("good") | ("needs_improvement") | ("poor")) | (null); }; ttfb: { samples: number; p50: (number) | (null); p75: (number) | (null); p95: (number) | (null); shares: { good: (number) | (null); needsImprovement: (number) | (null); poor: (number) | (null); }; rating: (("good") | ("needs_improvement") | ("poor")) | (null); }; inp: { samples: number; p50: (number) | (null); p75: (number) | (null); p95: (number) | (null); shares: { good: (number) | (null); needsImprovement: (number) | (null); poor: (number) | (null); }; rating: (("good") | ("needs_improvement") | ("poor")) | (null); }; cls: { samples: number; p50: (number) | (null); p75: (number) | (null); p95: (number) | (null); shares: { good: (number) | (null); needsImprovement: (number) | (null); poor: (number) | (null); }; rating: (("good") | ("needs_improvement") | ("poor")) | (null); }; }>; devices: Array<{ deviceClass: string; pageLoads: number; lcp: { samples: number; p50: (number) | (null); p75: (number) | (null); p95: (number) | (null); shares: { good: (number) | (null); needsImprovement: (number) | (null); poor: (number) | (null); }; rating: (("good") | ("needs_improvement") | ("poor")) | (null); }; fcp: { samples: number; p50: (number) | (null); p75: (number) | (null); p95: (number) | (null); shares: { good: (number) | (null); needsImprovement: (number) | (null); poor: (number) | (null); }; rating: (("good") | ("needs_improvement") | ("poor")) | (null); }; ttfb: { samples: number; p50: (number) | (null); p75: (number) | (null); p95: (number) | (null); shares: { good: (number) | (null); needsImprovement: (number) | (null); poor: (number) | (null); }; rating: (("good") | ("needs_improvement") | ("poor")) | (null); }; inp: { samples: number; p50: (number) | (null); p75: (number) | (null); p95: (number) | (null); shares: { good: (number) | (null); needsImprovement: (number) | (null); poor: (number) | (null); }; rating: (("good") | ("needs_improvement") | ("poor")) | (null); }; cls: { samples: number; p50: (number) | (null); p75: (number) | (null); p95: (number) | (null); shares: { good: (number) | (null); needsImprovement: (number) | (null); poor: (number) | (null); }; rating: (("good") | ("needs_improvement") | ("poor")) | (null); }; }>; countries: Array<{ country: string; pageLoads: number; lcp: { samples: number; p50: (number) | (null); p75: (number) | (null); p95: (number) | (null); shares: { good: (number) | (null); needsImprovement: (number) | (null); poor: (number) | (null); }; rating: (("good") | ("needs_improvement") | ("poor")) | (null); }; fcp: { samples: number; p50: (number) | (null); p75: (number) | (null); p95: (number) | (null); shares: { good: (number) | (null); needsImprovement: (number) | (null); poor: (number) | (null); }; rating: (("good") | ("needs_improvement") | ("poor")) | (null); }; ttfb: { samples: number; p50: (number) | (null); p75: (number) | (null); p95: (number) | (null); shares: { good: (number) | (null); needsImprovement: (number) | (null); poor: (number) | (null); }; rating: (("good") | ("needs_improvement") | ("poor")) | (null); }; inp: { samples: number; p50: (number) | (null); p75: (number) | (null); p95: (number) | (null); shares: { good: (number) | (null); needsImprovement: (number) | (null); poor: (number) | (null); }; rating: (("good") | ("needs_improvement") | ("poor")) | (null); }; cls: { samples: number; p50: (number) | (null); p75: (number) | (null); p95: (number) | (null); shares: { good: (number) | (null); needsImprovement: (number) | (null); poor: (number) | (null); }; rating: (("good") | ("needs_improvement") | ("poor")) | (null); }; }>; browsers: Array<{ browser: string; pageLoads: number; lcp: { samples: number; p50: (number) | (null); p75: (number) | (null); p95: (number) | (null); shares: { good: (number) | (null); needsImprovement: (number) | (null); poor: (number) | (null); }; rating: (("good") | ("needs_improvement") | ("poor")) | (null); }; fcp: { samples: number; p50: (number) | (null); p75: (number) | (null); p95: (number) | (null); shares: { good: (number) | (null); needsImprovement: (number) | (null); poor: (number) | (null); }; rating: (("good") | ("needs_improvement") | ("poor")) | (null); }; ttfb: { samples: number; p50: (number) | (null); p75: (number) | (null); p95: (number) | (null); shares: { good: (number) | (null); needsImprovement: (number) | (null); poor: (number) | (null); }; rating: (("good") | ("needs_improvement") | ("poor")) | (null); }; inp: { samples: number; p50: (number) | (null); p75: (number) | (null); p95: (number) | (null); shares: { good: (number) | (null); needsImprovement: (number) | (null); poor: (number) | (null); }; rating: (("good") | ("needs_improvement") | ("poor")) | (null); }; cls: { samples: number; p50: (number) | (null); p75: (number) | (null); p95: (number) | (null); shares: { good: (number) | (null); needsImprovement: (number) | (null); poor: (number) | (null); }; rating: (("good") | ("needs_improvement") | ("poor")) | (null); }; }>; operatingSystems: Array<{ os: string; pageLoads: number; lcp: { samples: number; p50: (number) | (null); p75: (number) | (null); p95: (number) | (null); shares: { good: (number) | (null); needsImprovement: (number) | (null); poor: (number) | (null); }; rating: (("good") | ("needs_improvement") | ("poor")) | (null); }; fcp: { samples: number; p50: (number) | (null); p75: (number) | (null); p95: (number) | (null); shares: { good: (number) | (null); needsImprovement: (number) | (null); poor: (number) | (null); }; rating: (("good") | ("needs_improvement") | ("poor")) | (null); }; ttfb: { samples: number; p50: (number) | (null); p75: (number) | (null); p95: (number) | (null); shares: { good: (number) | (null); needsImprovement: (number) | (null); poor: (number) | (null); }; rating: (("good") | ("needs_improvement") | ("poor")) | (null); }; inp: { samples: number; p50: (number) | (null); p75: (number) | (null); p95: (number) | (null); shares: { good: (number) | (null); needsImprovement: (number) | (null); poor: (number) | (null); }; rating: (("good") | ("needs_improvement") | ("poor")) | (null); }; cls: { samples: number; p50: (number) | (null); p75: (number) | (null); p95: (number) | (null); shares: { good: (number) | (null); needsImprovement: (number) | (null); poor: (number) | (null); }; rating: (("good") | ("needs_improvement") | ("poor")) | (null); }; }>; deployments: Array<{ deploymentId: string; pageLoads: number; lcp: { samples: number; p50: (number) | (null); p75: (number) | (null); p95: (number) | (null); shares: { good: (number) | (null); needsImprovement: (number) | (null); poor: (number) | (null); }; rating: (("good") | ("needs_improvement") | ("poor")) | (null); }; fcp: { samples: number; p50: (number) | (null); p75: (number) | (null); p95: (number) | (null); shares: { good: (number) | (null); needsImprovement: (number) | (null); poor: (number) | (null); }; rating: (("good") | ("needs_improvement") | ("poor")) | (null); }; ttfb: { samples: number; p50: (number) | (null); p75: (number) | (null); p95: (number) | (null); shares: { good: (number) | (null); needsImprovement: (number) | (null); poor: (number) | (null); }; rating: (("good") | ("needs_improvement") | ("poor")) | (null); }; inp: { samples: number; p50: (number) | (null); p75: (number) | (null); p95: (number) | (null); shares: { good: (number) | (null); needsImprovement: (number) | (null); poor: (number) | (null); }; rating: (("good") | ("needs_improvement") | ("poor")) | (null); }; cls: { samples: number; p50: (number) | (null); p75: (number) | (null); p95: (number) | (null); shares: { good: (number) | (null); needsImprovement: (number) | (null); poor: (number) | (null); }; rating: (("good") | ("needs_improvement") | ("poor")) | (null); }; }>; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("ANALYTICS_PROPERTY_NOT_FOUND") | ("ANALYTICS_EVENT_STORE_NOT_CONFIGURED") | ("ANALYTICS_EVENT_STORE_UNAVAILABLE")>;
+    error: ApiOperationError<StandardApiErrorCode | "ANALYTICS_PROPERTY_NOT_FOUND" | "ANALYTICS_EVENT_STORE_NOT_CONFIGURED" | "ANALYTICS_EVENT_STORE_UNAVAILABLE">;
   };
 };
 
@@ -695,9 +695,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsAcquisitionBreakdownGet",
     contractUri: "moreflow://operations/analytics.acquisition.breakdown.get/contract",
     outputSchemaUri: "moreflow://operations/analytics.acquisition.breakdown.get/output-schema",
-    get errors() {
-      return declaredErrors("analytics.acquisition.breakdown.get", [22,25,16,0,2,3,4,7,8,9,10,11]);
-    }
   },
   "analytics.acquisition.summary.get": {
     kind: "query",
@@ -708,9 +705,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsAcquisitionSummaryGet",
     contractUri: "moreflow://operations/analytics.acquisition.summary.get/contract",
     outputSchemaUri: "moreflow://operations/analytics.acquisition.summary.get/output-schema",
-    get errors() {
-      return declaredErrors("analytics.acquisition.summary.get", [22,25,16,0,2,3,4,7,8,9,10,11]);
-    }
   },
   "analytics.benchmarks.get": {
     kind: "query",
@@ -721,9 +715,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsBenchmarksGet",
     contractUri: "moreflow://operations/analytics.benchmarks.get/contract",
     outputSchemaUri: "moreflow://operations/analytics.benchmarks.get/output-schema",
-    get errors() {
-      return declaredErrors("analytics.benchmarks.get", [22,25,16,0,2,3,4,7,8,9,10,11]);
-    }
   },
   "analytics.capabilities.get": {
     kind: "query",
@@ -734,9 +725,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsCapabilitiesGet",
     contractUri: "moreflow://operations/analytics.capabilities.get/contract",
     outputSchemaUri: "moreflow://operations/analytics.capabilities.get/output-schema",
-    get errors() {
-      return declaredErrors("analytics.capabilities.get", [22,25,16,0,2,3,4,7,8,9,10,11,36]);
-    }
   },
   "analytics.cohorts.clients.list": {
     kind: "query",
@@ -747,9 +735,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsCohortsClientsList",
     contractUri: "moreflow://operations/analytics.cohorts.clients.list/contract",
     outputSchemaUri: "moreflow://operations/analytics.cohorts.clients.list/output-schema",
-    get errors() {
-      return declaredErrors("analytics.cohorts.clients.list", [22,25,16,0,2,3,4,7,8,9,10,11,37]);
-    }
   },
   "analytics.cohorts.get": {
     kind: "query",
@@ -760,9 +745,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsCohortsGet",
     contractUri: "moreflow://operations/analytics.cohorts.get/contract",
     outputSchemaUri: "moreflow://operations/analytics.cohorts.get/output-schema",
-    get errors() {
-      return declaredErrors("analytics.cohorts.get", [22,25,16,0,2,3,4,7,8,9,10,11]);
-    }
   },
   "analytics.crawlers.list": {
     kind: "query",
@@ -773,9 +755,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsCrawlersList",
     contractUri: "moreflow://operations/analytics.crawlers.list/contract",
     outputSchemaUri: "moreflow://operations/analytics.crawlers.list/output-schema",
-    get errors() {
-      return declaredErrors("analytics.crawlers.list", [22,25,16,0,2,3,4,7,8,9,10,11,36,38,39,40]);
-    }
   },
   "analytics.crm.influencedRevenue.get": {
     kind: "query",
@@ -786,9 +765,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsCrmInfluencedRevenueGet",
     contractUri: "moreflow://operations/analytics.crm.influencedRevenue.get/contract",
     outputSchemaUri: "moreflow://operations/analytics.crm.influencedRevenue.get/output-schema",
-    get errors() {
-      return declaredErrors("analytics.crm.influencedRevenue.get", [22,25,16,0,2,3,4,7,8,9,10,11]);
-    }
   },
   "analytics.crm.influencedRevenue.payments.list": {
     kind: "query",
@@ -799,9 +775,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsCrmInfluencedRevenuePaymentsList",
     contractUri: "moreflow://operations/analytics.crm.influencedRevenue.payments.list/contract",
     outputSchemaUri: "moreflow://operations/analytics.crm.influencedRevenue.payments.list/output-schema",
-    get errors() {
-      return declaredErrors("analytics.crm.influencedRevenue.payments.list", [22,25,16,0,2,3,4,7,8,9,10,11,41]);
-    }
   },
   "analytics.crm.userActivity.get": {
     kind: "query",
@@ -812,9 +785,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsCrmUserActivityGet",
     contractUri: "moreflow://operations/analytics.crm.userActivity.get/contract",
     outputSchemaUri: "moreflow://operations/analytics.crm.userActivity.get/output-schema",
-    get errors() {
-      return declaredErrors("analytics.crm.userActivity.get", [22,25,16,0,2,3,4,7,8,9,10,11]);
-    }
   },
   "analytics.dashboards.create": {
     kind: "mutation",
@@ -825,9 +795,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsDashboardsCreate",
     contractUri: "moreflow://operations/analytics.dashboards.create/contract",
     outputSchemaUri: "moreflow://operations/analytics.dashboards.create/output-schema",
-    get errors() {
-      return declaredErrors("analytics.dashboards.create", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,36,42,43,44]);
-    }
   },
   "analytics.dashboards.delete": {
     kind: "mutation",
@@ -838,9 +805,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsDashboardsDelete",
     contractUri: "moreflow://operations/analytics.dashboards.delete/contract",
     outputSchemaUri: "moreflow://operations/analytics.dashboards.delete/output-schema",
-    get errors() {
-      return declaredErrors("analytics.dashboards.delete", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,45]);
-    }
   },
   "analytics.dashboards.get": {
     kind: "query",
@@ -851,9 +815,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsDashboardsGet",
     contractUri: "moreflow://operations/analytics.dashboards.get/contract",
     outputSchemaUri: "moreflow://operations/analytics.dashboards.get/output-schema",
-    get errors() {
-      return declaredErrors("analytics.dashboards.get", [22,25,16,0,2,3,4,7,8,9,10,11,45]);
-    }
   },
   "analytics.dashboards.list": {
     kind: "query",
@@ -864,9 +825,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsDashboardsList",
     contractUri: "moreflow://operations/analytics.dashboards.list/contract",
     outputSchemaUri: "moreflow://operations/analytics.dashboards.list/output-schema",
-    get errors() {
-      return declaredErrors("analytics.dashboards.list", [22,25,16,0,2,3,4,7,8,9,10,11,36,40]);
-    }
   },
   "analytics.dashboards.update": {
     kind: "mutation",
@@ -877,9 +835,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsDashboardsUpdate",
     contractUri: "moreflow://operations/analytics.dashboards.update/contract",
     outputSchemaUri: "moreflow://operations/analytics.dashboards.update/output-schema",
-    get errors() {
-      return declaredErrors("analytics.dashboards.update", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,45,46,47,48,44]);
-    }
   },
   "analytics.data.delete": {
     kind: "mutation",
@@ -890,9 +845,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsDataDelete",
     contractUri: "moreflow://operations/analytics.data.delete/contract",
     outputSchemaUri: "moreflow://operations/analytics.data.delete/output-schema",
-    get errors() {
-      return declaredErrors("analytics.data.delete", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,49,38,39]);
-    }
   },
   "analytics.data.export": {
     kind: "query",
@@ -903,9 +855,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsDataExport",
     contractUri: "moreflow://operations/analytics.data.export/contract",
     outputSchemaUri: "moreflow://operations/analytics.data.export/output-schema",
-    get errors() {
-      return declaredErrors("analytics.data.export", [22,25,16,0,2,3,4,7,8,9,10,11,36,17,50,38,39]);
-    }
   },
   "analytics.deployments.list": {
     kind: "query",
@@ -916,9 +865,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsDeploymentsList",
     contractUri: "moreflow://operations/analytics.deployments.list/contract",
     outputSchemaUri: "moreflow://operations/analytics.deployments.list/output-schema",
-    get errors() {
-      return declaredErrors("analytics.deployments.list", [22,25,16,2,3,4,7,8,9,10,11,36,51,52,53,40]);
-    }
   },
   "analytics.events.definitions.list": {
     kind: "query",
@@ -929,9 +875,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsEventsDefinitionsList",
     contractUri: "moreflow://operations/analytics.events.definitions.list/contract",
     outputSchemaUri: "moreflow://operations/analytics.events.definitions.list/output-schema",
-    get errors() {
-      return declaredErrors("analytics.events.definitions.list", [22,25,16,0,2,3,4,7,8,9,10,11,36,38,39,40]);
-    }
   },
   "analytics.events.list": {
     kind: "query",
@@ -942,9 +885,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsEventsList",
     contractUri: "moreflow://operations/analytics.events.list/contract",
     outputSchemaUri: "moreflow://operations/analytics.events.list/output-schema",
-    get errors() {
-      return declaredErrors("analytics.events.list", [22,25,16,0,2,3,4,7,8,9,10,11,36,38,39,40]);
-    }
   },
   "analytics.events.trends.get": {
     kind: "query",
@@ -955,9 +895,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsEventsTrendsGet",
     contractUri: "moreflow://operations/analytics.events.trends.get/contract",
     outputSchemaUri: "moreflow://operations/analytics.events.trends.get/output-schema",
-    get errors() {
-      return declaredErrors("analytics.events.trends.get", [22,25,2,3,4,7,8,9,10,11,36,54,55,56,38,39]);
-    }
   },
   "analytics.experiments.allocation.update": {
     kind: "mutation",
@@ -968,9 +905,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsExperimentsAllocationUpdate",
     contractUri: "moreflow://operations/analytics.experiments.allocation.update/contract",
     outputSchemaUri: "moreflow://operations/analytics.experiments.allocation.update/output-schema",
-    get errors() {
-      return declaredErrors("analytics.experiments.allocation.update", [22,25,16,0,1,2,3,4,5,6,8,9,10,11,57,58,59,60,61,62]);
-    }
   },
   "analytics.experiments.complete": {
     kind: "mutation",
@@ -981,9 +915,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsExperimentsComplete",
     contractUri: "moreflow://operations/analytics.experiments.complete/contract",
     outputSchemaUri: "moreflow://operations/analytics.experiments.complete/output-schema",
-    get errors() {
-      return declaredErrors("analytics.experiments.complete", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,58,63,64,65]);
-    }
   },
   "analytics.experiments.create": {
     kind: "mutation",
@@ -994,9 +925,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsExperimentsCreate",
     contractUri: "moreflow://operations/analytics.experiments.create/contract",
     outputSchemaUri: "moreflow://operations/analytics.experiments.create/output-schema",
-    get errors() {
-      return declaredErrors("analytics.experiments.create", [22,25,16,0,1,2,3,4,5,6,8,9,10,11,57,36,66,67,68,69,70,71]);
-    }
   },
   "analytics.experiments.get": {
     kind: "query",
@@ -1007,9 +935,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsExperimentsGet",
     contractUri: "moreflow://operations/analytics.experiments.get/contract",
     outputSchemaUri: "moreflow://operations/analytics.experiments.get/output-schema",
-    get errors() {
-      return declaredErrors("analytics.experiments.get", [22,25,16,0,2,3,4,7,8,9,10,11,58]);
-    }
   },
   "analytics.experiments.ledger.list": {
     kind: "query",
@@ -1020,9 +945,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsExperimentsLedgerList",
     contractUri: "moreflow://operations/analytics.experiments.ledger.list/contract",
     outputSchemaUri: "moreflow://operations/analytics.experiments.ledger.list/output-schema",
-    get errors() {
-      return declaredErrors("analytics.experiments.ledger.list", [22,25,16,0,2,3,4,7,8,9,10,11,17]);
-    }
   },
   "analytics.experiments.list": {
     kind: "query",
@@ -1033,9 +955,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsExperimentsList",
     contractUri: "moreflow://operations/analytics.experiments.list/contract",
     outputSchemaUri: "moreflow://operations/analytics.experiments.list/output-schema",
-    get errors() {
-      return declaredErrors("analytics.experiments.list", [22,25,16,0,2,3,4,7,8,9,10,11,36,17]);
-    }
   },
   "analytics.experiments.results.get": {
     kind: "query",
@@ -1046,9 +965,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsExperimentsResultsGet",
     contractUri: "moreflow://operations/analytics.experiments.results.get/contract",
     outputSchemaUri: "moreflow://operations/analytics.experiments.results.get/output-schema",
-    get errors() {
-      return declaredErrors("analytics.experiments.results.get", [22,25,2,3,4,7,8,9,10,11,58,54,55,72,73,74,61]);
-    }
   },
   "analytics.experiments.start": {
     kind: "mutation",
@@ -1059,9 +975,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsExperimentsStart",
     contractUri: "moreflow://operations/analytics.experiments.start/contract",
     outputSchemaUri: "moreflow://operations/analytics.experiments.start/output-schema",
-    get errors() {
-      return declaredErrors("analytics.experiments.start", [22,25,16,0,1,2,3,4,5,6,8,9,10,11,57,58,75,64,76]);
-    }
   },
   "analytics.experiments.stop": {
     kind: "mutation",
@@ -1072,9 +985,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsExperimentsStop",
     contractUri: "moreflow://operations/analytics.experiments.stop/contract",
     outputSchemaUri: "moreflow://operations/analytics.experiments.stop/output-schema",
-    get errors() {
-      return declaredErrors("analytics.experiments.stop", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,58,63,64]);
-    }
   },
   "analytics.experiments.update": {
     kind: "mutation",
@@ -1085,9 +995,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsExperimentsUpdate",
     contractUri: "moreflow://operations/analytics.experiments.update/contract",
     outputSchemaUri: "moreflow://operations/analytics.experiments.update/output-schema",
-    get errors() {
-      return declaredErrors("analytics.experiments.update", [22,25,0,1,2,3,4,5,6,8,9,10,11,57,58,77,78,76,79]);
-    }
   },
   "analytics.experiments.variants.approve": {
     kind: "mutation",
@@ -1098,9 +1005,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsExperimentsVariantsApprove",
     contractUri: "moreflow://operations/analytics.experiments.variants.approve/contract",
     outputSchemaUri: "moreflow://operations/analytics.experiments.variants.approve/output-schema",
-    get errors() {
-      return declaredErrors("analytics.experiments.variants.approve", [22,25,16,0,1,2,3,4,5,6,8,9,10,11,57,58,80,81,82,83]);
-    }
   },
   "analytics.experiments.variants.propose": {
     kind: "mutation",
@@ -1111,9 +1015,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsExperimentsVariantsPropose",
     contractUri: "moreflow://operations/analytics.experiments.variants.propose/contract",
     outputSchemaUri: "moreflow://operations/analytics.experiments.variants.propose/output-schema",
-    get errors() {
-      return declaredErrors("analytics.experiments.variants.propose", [22,25,16,0,2,3,4,5,6,8,9,10,11,57,58,84,85,86,87,88]);
-    }
   },
   "analytics.experiments.variants.reject": {
     kind: "mutation",
@@ -1124,9 +1025,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsExperimentsVariantsReject",
     contractUri: "moreflow://operations/analytics.experiments.variants.reject/contract",
     outputSchemaUri: "moreflow://operations/analytics.experiments.variants.reject/output-schema",
-    get errors() {
-      return declaredErrors("analytics.experiments.variants.reject", [22,25,16,0,2,3,4,5,6,8,9,10,11,57,58,80,81,89]);
-    }
   },
   "analytics.experiments.winners.publish": {
     kind: "mutation",
@@ -1137,9 +1035,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsExperimentsWinnersPublish",
     contractUri: "moreflow://operations/analytics.experiments.winners.publish/contract",
     outputSchemaUri: "moreflow://operations/analytics.experiments.winners.publish/output-schema",
-    get errors() {
-      return declaredErrors("analytics.experiments.winners.publish", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,58,90,91,92,93,94]);
-    }
   },
   "analytics.flags.create": {
     kind: "mutation",
@@ -1150,9 +1045,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsFlagsCreate",
     contractUri: "moreflow://operations/analytics.flags.create/contract",
     outputSchemaUri: "moreflow://operations/analytics.flags.create/output-schema",
-    get errors() {
-      return declaredErrors("analytics.flags.create", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,36,95,96,94]);
-    }
   },
   "analytics.flags.delete": {
     kind: "mutation",
@@ -1163,9 +1055,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsFlagsDelete",
     contractUri: "moreflow://operations/analytics.flags.delete/contract",
     outputSchemaUri: "moreflow://operations/analytics.flags.delete/output-schema",
-    get errors() {
-      return declaredErrors("analytics.flags.delete", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,97,98]);
-    }
   },
   "analytics.flags.get": {
     kind: "query",
@@ -1176,9 +1065,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsFlagsGet",
     contractUri: "moreflow://operations/analytics.flags.get/contract",
     outputSchemaUri: "moreflow://operations/analytics.flags.get/output-schema",
-    get errors() {
-      return declaredErrors("analytics.flags.get", [22,25,16,0,2,3,4,7,8,9,10,11,97]);
-    }
   },
   "analytics.flags.list": {
     kind: "query",
@@ -1189,9 +1075,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsFlagsList",
     contractUri: "moreflow://operations/analytics.flags.list/contract",
     outputSchemaUri: "moreflow://operations/analytics.flags.list/output-schema",
-    get errors() {
-      return declaredErrors("analytics.flags.list", [22,25,16,0,2,3,4,7,8,9,10,11,36,40]);
-    }
   },
   "analytics.flags.propose": {
     kind: "mutation",
@@ -1202,9 +1085,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsFlagsPropose",
     contractUri: "moreflow://operations/analytics.flags.propose/contract",
     outputSchemaUri: "moreflow://operations/analytics.flags.propose/output-schema",
-    get errors() {
-      return declaredErrors("analytics.flags.propose", [22,25,16,0,2,3,4,5,6,8,9,10,11,57,36,99,87,100]);
-    }
   },
   "analytics.flags.results.get": {
     kind: "query",
@@ -1215,9 +1095,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsFlagsResultsGet",
     contractUri: "moreflow://operations/analytics.flags.results.get/contract",
     outputSchemaUri: "moreflow://operations/analytics.flags.results.get/output-schema",
-    get errors() {
-      return declaredErrors("analytics.flags.results.get", [22,25,0,2,3,4,7,8,9,10,11,101,102,103,104,105]);
-    }
   },
   "analytics.flags.retirement.get": {
     kind: "query",
@@ -1228,9 +1105,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsFlagsRetirementGet",
     contractUri: "moreflow://operations/analytics.flags.retirement.get/contract",
     outputSchemaUri: "moreflow://operations/analytics.flags.retirement.get/output-schema",
-    get errors() {
-      return declaredErrors("analytics.flags.retirement.get", [22,25,16,0,2,3,4,7,8,9,10,11,101,102,104,105]);
-    }
   },
   "analytics.flags.update": {
     kind: "mutation",
@@ -1241,9 +1115,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsFlagsUpdate",
     contractUri: "moreflow://operations/analytics.flags.update/contract",
     outputSchemaUri: "moreflow://operations/analytics.flags.update/output-schema",
-    get errors() {
-      return declaredErrors("analytics.flags.update", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,97,106,107,108]);
-    }
   },
   "analytics.funnel.bottleneck.get": {
     kind: "query",
@@ -1254,9 +1125,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsFunnelBottleneckGet",
     contractUri: "moreflow://operations/analytics.funnel.bottleneck.get/contract",
     outputSchemaUri: "moreflow://operations/analytics.funnel.bottleneck.get/output-schema",
-    get errors() {
-      return declaredErrors("analytics.funnel.bottleneck.get", [22,25,16,0,2,3,4,7,8,9,10,11]);
-    }
   },
   "analytics.funnel.clients.list": {
     kind: "query",
@@ -1267,9 +1135,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsFunnelClientsList",
     contractUri: "moreflow://operations/analytics.funnel.clients.list/contract",
     outputSchemaUri: "moreflow://operations/analytics.funnel.clients.list/output-schema",
-    get errors() {
-      return declaredErrors("analytics.funnel.clients.list", [22,25,16,0,2,3,4,7,8,9,10,11,109]);
-    }
   },
   "analytics.funnel.get": {
     kind: "query",
@@ -1280,9 +1145,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsFunnelGet",
     contractUri: "moreflow://operations/analytics.funnel.get/contract",
     outputSchemaUri: "moreflow://operations/analytics.funnel.get/output-schema",
-    get errors() {
-      return declaredErrors("analytics.funnel.get", [22,25,16,0,2,3,4,7,8,9,10,11]);
-    }
   },
   "analytics.goals.create": {
     kind: "mutation",
@@ -1293,9 +1155,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsGoalsCreate",
     contractUri: "moreflow://operations/analytics.goals.create/contract",
     outputSchemaUri: "moreflow://operations/analytics.goals.create/output-schema",
-    get errors() {
-      return declaredErrors("analytics.goals.create", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,36,110,111]);
-    }
   },
   "analytics.goals.delete": {
     kind: "mutation",
@@ -1306,9 +1165,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsGoalsDelete",
     contractUri: "moreflow://operations/analytics.goals.delete/contract",
     outputSchemaUri: "moreflow://operations/analytics.goals.delete/output-schema",
-    get errors() {
-      return declaredErrors("analytics.goals.delete", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,112]);
-    }
   },
   "analytics.goals.list": {
     kind: "query",
@@ -1319,9 +1175,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsGoalsList",
     contractUri: "moreflow://operations/analytics.goals.list/contract",
     outputSchemaUri: "moreflow://operations/analytics.goals.list/output-schema",
-    get errors() {
-      return declaredErrors("analytics.goals.list", [22,25,16,0,2,3,4,7,8,9,10,11,36,40]);
-    }
   },
   "analytics.growthLoop.get": {
     kind: "query",
@@ -1332,9 +1185,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsGrowthLoopGet",
     contractUri: "moreflow://operations/analytics.growthLoop.get/contract",
     outputSchemaUri: "moreflow://operations/analytics.growthLoop.get/output-schema",
-    get errors() {
-      return declaredErrors("analytics.growthLoop.get", [22,25,16,0,2,3,4,7,8,9,10,11]);
-    }
   },
   "analytics.growthLoop.update": {
     kind: "mutation",
@@ -1345,9 +1195,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsGrowthLoopUpdate",
     contractUri: "moreflow://operations/analytics.growthLoop.update/contract",
     outputSchemaUri: "moreflow://operations/analytics.growthLoop.update/output-schema",
-    get errors() {
-      return declaredErrors("analytics.growthLoop.update", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,36]);
-    }
   },
   "analytics.heatmaps.get": {
     kind: "query",
@@ -1358,9 +1205,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsHeatmapsGet",
     contractUri: "moreflow://operations/analytics.heatmaps.get/contract",
     outputSchemaUri: "moreflow://operations/analytics.heatmaps.get/output-schema",
-    get errors() {
-      return declaredErrors("analytics.heatmaps.get", [22,25,16,0,2,3,4,7,8,9,10,11,36,52,113]);
-    }
   },
   "analytics.heatmaps.snapshot.get": {
     kind: "query",
@@ -1371,9 +1215,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsHeatmapsSnapshotGet",
     contractUri: "moreflow://operations/analytics.heatmaps.snapshot.get/contract",
     outputSchemaUri: "moreflow://operations/analytics.heatmaps.snapshot.get/output-schema",
-    get errors() {
-      return declaredErrors("analytics.heatmaps.snapshot.get", [22,25,16,0,2,3,4,7,8,9,10,11,36,114,115,116]);
-    }
   },
   "analytics.insights.alerts.create": {
     kind: "mutation",
@@ -1384,9 +1225,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsInsightsAlertsCreate",
     contractUri: "moreflow://operations/analytics.insights.alerts.create/contract",
     outputSchemaUri: "moreflow://operations/analytics.insights.alerts.create/output-schema",
-    get errors() {
-      return declaredErrors("analytics.insights.alerts.create", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,117,118,119,120]);
-    }
   },
   "analytics.insights.alerts.delete": {
     kind: "mutation",
@@ -1397,9 +1235,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsInsightsAlertsDelete",
     contractUri: "moreflow://operations/analytics.insights.alerts.delete/contract",
     outputSchemaUri: "moreflow://operations/analytics.insights.alerts.delete/output-schema",
-    get errors() {
-      return declaredErrors("analytics.insights.alerts.delete", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,121]);
-    }
   },
   "analytics.insights.alerts.list": {
     kind: "query",
@@ -1410,9 +1245,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsInsightsAlertsList",
     contractUri: "moreflow://operations/analytics.insights.alerts.list/contract",
     outputSchemaUri: "moreflow://operations/analytics.insights.alerts.list/output-schema",
-    get errors() {
-      return declaredErrors("analytics.insights.alerts.list", [22,25,16,0,2,3,4,7,8,9,10,11,17]);
-    }
   },
   "analytics.insights.alerts.update": {
     kind: "mutation",
@@ -1423,9 +1255,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsInsightsAlertsUpdate",
     contractUri: "moreflow://operations/analytics.insights.alerts.update/contract",
     outputSchemaUri: "moreflow://operations/analytics.insights.alerts.update/output-schema",
-    get errors() {
-      return declaredErrors("analytics.insights.alerts.update", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,121,119]);
-    }
   },
   "analytics.insights.create": {
     kind: "mutation",
@@ -1436,9 +1265,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsInsightsCreate",
     contractUri: "moreflow://operations/analytics.insights.create/contract",
     outputSchemaUri: "moreflow://operations/analytics.insights.create/output-schema",
-    get errors() {
-      return declaredErrors("analytics.insights.create", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,36,122]);
-    }
   },
   "analytics.insights.delete": {
     kind: "mutation",
@@ -1449,9 +1275,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsInsightsDelete",
     contractUri: "moreflow://operations/analytics.insights.delete/contract",
     outputSchemaUri: "moreflow://operations/analytics.insights.delete/output-schema",
-    get errors() {
-      return declaredErrors("analytics.insights.delete", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,123]);
-    }
   },
   "analytics.insights.get": {
     kind: "query",
@@ -1462,9 +1285,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsInsightsGet",
     contractUri: "moreflow://operations/analytics.insights.get/contract",
     outputSchemaUri: "moreflow://operations/analytics.insights.get/output-schema",
-    get errors() {
-      return declaredErrors("analytics.insights.get", [22,25,16,0,2,3,4,7,8,9,10,11,123]);
-    }
   },
   "analytics.insights.list": {
     kind: "query",
@@ -1475,9 +1295,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsInsightsList",
     contractUri: "moreflow://operations/analytics.insights.list/contract",
     outputSchemaUri: "moreflow://operations/analytics.insights.list/output-schema",
-    get errors() {
-      return declaredErrors("analytics.insights.list", [22,25,16,0,2,3,4,7,8,9,10,11,36,40]);
-    }
   },
   "analytics.insights.run": {
     kind: "query",
@@ -1488,9 +1305,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsInsightsRun",
     contractUri: "moreflow://operations/analytics.insights.run/contract",
     outputSchemaUri: "moreflow://operations/analytics.insights.run/output-schema",
-    get errors() {
-      return declaredErrors("analytics.insights.run", [22,25,2,3,4,7,8,9,10,11,123,124,125,36,126,127,54,55,38,39,128]);
-    }
   },
   "analytics.insights.subscriptions.create": {
     kind: "mutation",
@@ -1501,9 +1315,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsInsightsSubscriptionsCreate",
     contractUri: "moreflow://operations/analytics.insights.subscriptions.create/contract",
     outputSchemaUri: "moreflow://operations/analytics.insights.subscriptions.create/output-schema",
-    get errors() {
-      return declaredErrors("analytics.insights.subscriptions.create", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,117,118,129,130,131]);
-    }
   },
   "analytics.insights.subscriptions.delete": {
     kind: "mutation",
@@ -1514,9 +1325,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsInsightsSubscriptionsDelete",
     contractUri: "moreflow://operations/analytics.insights.subscriptions.delete/contract",
     outputSchemaUri: "moreflow://operations/analytics.insights.subscriptions.delete/output-schema",
-    get errors() {
-      return declaredErrors("analytics.insights.subscriptions.delete", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,132]);
-    }
   },
   "analytics.insights.subscriptions.list": {
     kind: "query",
@@ -1527,9 +1335,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsInsightsSubscriptionsList",
     contractUri: "moreflow://operations/analytics.insights.subscriptions.list/contract",
     outputSchemaUri: "moreflow://operations/analytics.insights.subscriptions.list/output-schema",
-    get errors() {
-      return declaredErrors("analytics.insights.subscriptions.list", [22,25,16,0,2,3,4,7,8,9,10,11,17]);
-    }
   },
   "analytics.insights.subscriptions.update": {
     kind: "mutation",
@@ -1540,9 +1345,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsInsightsSubscriptionsUpdate",
     contractUri: "moreflow://operations/analytics.insights.subscriptions.update/contract",
     outputSchemaUri: "moreflow://operations/analytics.insights.subscriptions.update/output-schema",
-    get errors() {
-      return declaredErrors("analytics.insights.subscriptions.update", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,132]);
-    }
   },
   "analytics.insights.update": {
     kind: "mutation",
@@ -1553,9 +1355,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsInsightsUpdate",
     contractUri: "moreflow://operations/analytics.insights.update/contract",
     outputSchemaUri: "moreflow://operations/analytics.insights.update/output-schema",
-    get errors() {
-      return declaredErrors("analytics.insights.update", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,123,124,133]);
-    }
   },
   "analytics.metricResults.get": {
     kind: "query",
@@ -1566,9 +1365,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsMetricResultsGet",
     contractUri: "moreflow://operations/analytics.metricResults.get/contract",
     outputSchemaUri: "moreflow://operations/analytics.metricResults.get/output-schema",
-    get errors() {
-      return declaredErrors("analytics.metricResults.get", [22,25,16,0,2,3,4,7,8,9,10,11]);
-    }
   },
   "analytics.notFound.list": {
     kind: "query",
@@ -1579,9 +1375,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsNotFoundList",
     contractUri: "moreflow://operations/analytics.notFound.list/contract",
     outputSchemaUri: "moreflow://operations/analytics.notFound.list/output-schema",
-    get errors() {
-      return declaredErrors("analytics.notFound.list", [22,25,2,3,4,7,8,9,10,11,36,38,39,54,134,40]);
-    }
   },
   "analytics.paths.get": {
     kind: "query",
@@ -1592,9 +1385,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsPathsGet",
     contractUri: "moreflow://operations/analytics.paths.get/contract",
     outputSchemaUri: "moreflow://operations/analytics.paths.get/output-schema",
-    get errors() {
-      return declaredErrors("analytics.paths.get", [22,25,2,3,4,7,8,9,10,11,36,135,54,55,38,39]);
-    }
   },
   "analytics.properties.create": {
     kind: "mutation",
@@ -1605,9 +1395,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsPropertiesCreate",
     contractUri: "moreflow://operations/analytics.properties.create/contract",
     outputSchemaUri: "moreflow://operations/analytics.properties.create/output-schema",
-    get errors() {
-      return declaredErrors("analytics.properties.create", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,136,137]);
-    }
   },
   "analytics.properties.delete": {
     kind: "mutation",
@@ -1618,9 +1405,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsPropertiesDelete",
     contractUri: "moreflow://operations/analytics.properties.delete/contract",
     outputSchemaUri: "moreflow://operations/analytics.properties.delete/output-schema",
-    get errors() {
-      return declaredErrors("analytics.properties.delete", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,36,138]);
-    }
   },
   "analytics.properties.get": {
     kind: "query",
@@ -1631,9 +1415,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsPropertiesGet",
     contractUri: "moreflow://operations/analytics.properties.get/contract",
     outputSchemaUri: "moreflow://operations/analytics.properties.get/output-schema",
-    get errors() {
-      return declaredErrors("analytics.properties.get", [22,25,16,0,2,3,4,7,8,9,10,11,36,53]);
-    }
   },
   "analytics.properties.keys.rotate": {
     kind: "mutation",
@@ -1644,9 +1425,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsPropertiesKeysRotate",
     contractUri: "moreflow://operations/analytics.properties.keys.rotate/contract",
     outputSchemaUri: "moreflow://operations/analytics.properties.keys.rotate/output-schema",
-    get errors() {
-      return declaredErrors("analytics.properties.keys.rotate", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,36,139]);
-    }
   },
   "analytics.properties.list": {
     kind: "query",
@@ -1657,9 +1435,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsPropertiesList",
     contractUri: "moreflow://operations/analytics.properties.list/contract",
     outputSchemaUri: "moreflow://operations/analytics.properties.list/output-schema",
-    get errors() {
-      return declaredErrors("analytics.properties.list", [22,25,16,0,2,3,4,7,8,9,10,11,17]);
-    }
   },
   "analytics.properties.update": {
     kind: "mutation",
@@ -1670,9 +1445,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsPropertiesUpdate",
     contractUri: "moreflow://operations/analytics.properties.update/contract",
     outputSchemaUri: "moreflow://operations/analytics.properties.update/output-schema",
-    get errors() {
-      return declaredErrors("analytics.properties.update", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,36,140]);
-    }
   },
   "analytics.realtime.get": {
     kind: "query",
@@ -1683,9 +1455,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsRealtimeGet",
     contractUri: "moreflow://operations/analytics.realtime.get/contract",
     outputSchemaUri: "moreflow://operations/analytics.realtime.get/output-schema",
-    get errors() {
-      return declaredErrors("analytics.realtime.get", [22,25,16,0,2,3,4,7,8,9,10,11,36,52,53]);
-    }
   },
   "analytics.recordings.delete": {
     kind: "mutation",
@@ -1696,9 +1465,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsRecordingsDelete",
     contractUri: "moreflow://operations/analytics.recordings.delete/contract",
     outputSchemaUri: "moreflow://operations/analytics.recordings.delete/output-schema",
-    get errors() {
-      return declaredErrors("analytics.recordings.delete", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,141,142]);
-    }
   },
   "analytics.recordings.get": {
     kind: "query",
@@ -1709,9 +1475,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsRecordingsGet",
     contractUri: "moreflow://operations/analytics.recordings.get/contract",
     outputSchemaUri: "moreflow://operations/analytics.recordings.get/output-schema",
-    get errors() {
-      return declaredErrors("analytics.recordings.get", [22,25,16,0,2,3,4,7,8,9,10,11,141,143]);
-    }
   },
   "analytics.recordings.goals.list": {
     kind: "query",
@@ -1722,9 +1485,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsRecordingsGoalsList",
     contractUri: "moreflow://operations/analytics.recordings.goals.list/contract",
     outputSchemaUri: "moreflow://operations/analytics.recordings.goals.list/output-schema",
-    get errors() {
-      return declaredErrors("analytics.recordings.goals.list", [22,25,16,0,2,3,4,7,8,9,10,11,141,144,38,145,146]);
-    }
   },
   "analytics.recordings.list": {
     kind: "query",
@@ -1735,9 +1495,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsRecordingsList",
     contractUri: "moreflow://operations/analytics.recordings.list/contract",
     outputSchemaUri: "moreflow://operations/analytics.recordings.list/output-schema",
-    get errors() {
-      return declaredErrors("analytics.recordings.list", [22,25,16,0,2,3,4,7,8,9,10,11,36,143,40]);
-    }
   },
   "analytics.reportCsvExports.get": {
     kind: "query",
@@ -1748,9 +1505,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsReportCsvExportsGet",
     contractUri: "moreflow://operations/analytics.reportCsvExports.get/contract",
     outputSchemaUri: "moreflow://operations/analytics.reportCsvExports.get/output-schema",
-    get errors() {
-      return declaredErrors("analytics.reportCsvExports.get", [22,25,16,0,2,3,4,7,8,9,10,11]);
-    }
   },
   "analytics.reportResults.get": {
     kind: "query",
@@ -1761,22 +1515,16 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsReportResultsGet",
     contractUri: "moreflow://operations/analytics.reportResults.get/contract",
     outputSchemaUri: "moreflow://operations/analytics.reportResults.get/output-schema",
-    get errors() {
-      return declaredErrors("analytics.reportResults.get", [22,25,16,0,2,3,4,7,8,9,10,11]);
-    }
   },
   "analytics.reports.create": {
     kind: "mutation",
     stability: "beta",
-    contractVersion: 2,
+    contractVersion: 3,
     idempotencyRequired: true,
     cursor: false,
     method: "analyticsReportsCreate",
     contractUri: "moreflow://operations/analytics.reports.create/contract",
     outputSchemaUri: "moreflow://operations/analytics.reports.create/output-schema",
-    get errors() {
-      return declaredErrors("analytics.reports.create", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11]);
-    }
   },
   "analytics.reports.delete": {
     kind: "mutation",
@@ -1787,9 +1535,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsReportsDelete",
     contractUri: "moreflow://operations/analytics.reports.delete/contract",
     outputSchemaUri: "moreflow://operations/analytics.reports.delete/output-schema",
-    get errors() {
-      return declaredErrors("analytics.reports.delete", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11]);
-    }
   },
   "analytics.reports.get": {
     kind: "query",
@@ -1800,9 +1545,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsReportsGet",
     contractUri: "moreflow://operations/analytics.reports.get/contract",
     outputSchemaUri: "moreflow://operations/analytics.reports.get/output-schema",
-    get errors() {
-      return declaredErrors("analytics.reports.get", [22,25,16,0,2,3,4,7,8,9,10,11]);
-    }
   },
   "analytics.reports.list": {
     kind: "query",
@@ -1813,9 +1555,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsReportsList",
     contractUri: "moreflow://operations/analytics.reports.list/contract",
     outputSchemaUri: "moreflow://operations/analytics.reports.list/output-schema",
-    get errors() {
-      return declaredErrors("analytics.reports.list", [22,25,16,0,2,3,4,7,8,9,10,11,17]);
-    }
   },
   "analytics.reports.schedule.delete": {
     kind: "mutation",
@@ -1826,9 +1565,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsReportsScheduleDelete",
     contractUri: "moreflow://operations/analytics.reports.schedule.delete/contract",
     outputSchemaUri: "moreflow://operations/analytics.reports.schedule.delete/output-schema",
-    get errors() {
-      return declaredErrors("analytics.reports.schedule.delete", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11]);
-    }
   },
   "analytics.reports.schedule.get": {
     kind: "query",
@@ -1839,9 +1575,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsReportsScheduleGet",
     contractUri: "moreflow://operations/analytics.reports.schedule.get/contract",
     outputSchemaUri: "moreflow://operations/analytics.reports.schedule.get/output-schema",
-    get errors() {
-      return declaredErrors("analytics.reports.schedule.get", [22,25,16,0,2,3,4,7,8,9,10,11]);
-    }
   },
   "analytics.reports.schedule.pause": {
     kind: "mutation",
@@ -1852,9 +1585,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsReportsSchedulePause",
     contractUri: "moreflow://operations/analytics.reports.schedule.pause/contract",
     outputSchemaUri: "moreflow://operations/analytics.reports.schedule.pause/output-schema",
-    get errors() {
-      return declaredErrors("analytics.reports.schedule.pause", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11]);
-    }
   },
   "analytics.reports.schedule.resume": {
     kind: "mutation",
@@ -1865,35 +1595,26 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsReportsScheduleResume",
     contractUri: "moreflow://operations/analytics.reports.schedule.resume/contract",
     outputSchemaUri: "moreflow://operations/analytics.reports.schedule.resume/output-schema",
-    get errors() {
-      return declaredErrors("analytics.reports.schedule.resume", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11]);
-    }
   },
   "analytics.reports.schedule.update": {
     kind: "mutation",
     stability: "beta",
-    contractVersion: 2,
+    contractVersion: 3,
     idempotencyRequired: true,
     cursor: false,
     method: "analyticsReportsScheduleUpdate",
     contractUri: "moreflow://operations/analytics.reports.schedule.update/contract",
     outputSchemaUri: "moreflow://operations/analytics.reports.schedule.update/output-schema",
-    get errors() {
-      return declaredErrors("analytics.reports.schedule.update", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,147,148]);
-    }
   },
   "analytics.reports.update": {
     kind: "mutation",
     stability: "beta",
-    contractVersion: 2,
+    contractVersion: 3,
     idempotencyRequired: true,
     cursor: false,
     method: "analyticsReportsUpdate",
     contractUri: "moreflow://operations/analytics.reports.update/contract",
     outputSchemaUri: "moreflow://operations/analytics.reports.update/output-schema",
-    get errors() {
-      return declaredErrors("analytics.reports.update", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11]);
-    }
   },
   "analytics.retention.get": {
     kind: "query",
@@ -1904,9 +1625,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsRetentionGet",
     contractUri: "moreflow://operations/analytics.retention.get/contract",
     outputSchemaUri: "moreflow://operations/analytics.retention.get/output-schema",
-    get errors() {
-      return declaredErrors("analytics.retention.get", [22,25,2,3,4,7,8,9,10,11,36,38,53,54,134]);
-    }
   },
   "analytics.searchConsole.landingPages.list": {
     kind: "query",
@@ -1917,9 +1635,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsSearchConsoleLandingPagesList",
     contractUri: "moreflow://operations/analytics.searchConsole.landingPages.list/contract",
     outputSchemaUri: "moreflow://operations/analytics.searchConsole.landingPages.list/output-schema",
-    get errors() {
-      return declaredErrors("analytics.searchConsole.landingPages.list", [22,25,16,0,2,3,4,7,8,9,10,11,36,149,150,151,40]);
-    }
   },
   "analytics.searchConsole.summary.get": {
     kind: "query",
@@ -1930,9 +1645,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsSearchConsoleSummaryGet",
     contractUri: "moreflow://operations/analytics.searchConsole.summary.get/contract",
     outputSchemaUri: "moreflow://operations/analytics.searchConsole.summary.get/output-schema",
-    get errors() {
-      return declaredErrors("analytics.searchConsole.summary.get", [22,25,16,0,2,3,4,7,8,9,10,11,36,149,150,151]);
-    }
   },
   "analytics.segments.create": {
     kind: "mutation",
@@ -1943,9 +1655,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsSegmentsCreate",
     contractUri: "moreflow://operations/analytics.segments.create/contract",
     outputSchemaUri: "moreflow://operations/analytics.segments.create/output-schema",
-    get errors() {
-      return declaredErrors("analytics.segments.create", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,36,152]);
-    }
   },
   "analytics.segments.delete": {
     kind: "mutation",
@@ -1956,9 +1665,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsSegmentsDelete",
     contractUri: "moreflow://operations/analytics.segments.delete/contract",
     outputSchemaUri: "moreflow://operations/analytics.segments.delete/output-schema",
-    get errors() {
-      return declaredErrors("analytics.segments.delete", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,153]);
-    }
   },
   "analytics.segments.list": {
     kind: "query",
@@ -1969,9 +1675,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsSegmentsList",
     contractUri: "moreflow://operations/analytics.segments.list/contract",
     outputSchemaUri: "moreflow://operations/analytics.segments.list/output-schema",
-    get errors() {
-      return declaredErrors("analytics.segments.list", [22,25,16,0,2,3,4,7,8,9,10,11,36,40]);
-    }
   },
   "analytics.segments.update": {
     kind: "mutation",
@@ -1982,9 +1685,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsSegmentsUpdate",
     contractUri: "moreflow://operations/analytics.segments.update/contract",
     outputSchemaUri: "moreflow://operations/analytics.segments.update/output-schema",
-    get errors() {
-      return declaredErrors("analytics.segments.update", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,153,154,155]);
-    }
   },
   "analytics.serverEvents.create": {
     kind: "mutation",
@@ -1995,9 +1695,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsServerEventsCreate",
     contractUri: "moreflow://operations/analytics.serverEvents.create/contract",
     outputSchemaUri: "moreflow://operations/analytics.serverEvents.create/output-schema",
-    get errors() {
-      return declaredErrors("analytics.serverEvents.create", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,156,157,158,159,160,161,162,163]);
-    }
   },
   "analytics.traffic.conversionSteps.get": {
     kind: "query",
@@ -2008,9 +1705,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsTrafficConversionStepsGet",
     contractUri: "moreflow://operations/analytics.traffic.conversionSteps.get/contract",
     outputSchemaUri: "moreflow://operations/analytics.traffic.conversionSteps.get/output-schema",
-    get errors() {
-      return declaredErrors("analytics.traffic.conversionSteps.get", [22,25,2,3,4,7,8,9,10,11,36,126,164,54,55,38,39]);
-    }
   },
   "analytics.traffic.overview.get": {
     kind: "query",
@@ -2021,9 +1715,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsTrafficOverviewGet",
     contractUri: "moreflow://operations/analytics.traffic.overview.get/contract",
     outputSchemaUri: "moreflow://operations/analytics.traffic.overview.get/output-schema",
-    get errors() {
-      return declaredErrors("analytics.traffic.overview.get", [22,25,2,3,4,7,8,9,10,11,36,165,134,38,39]);
-    }
   },
   "analytics.usage.get": {
     kind: "query",
@@ -2034,9 +1725,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsUsageGet",
     contractUri: "moreflow://operations/analytics.usage.get/contract",
     outputSchemaUri: "moreflow://operations/analytics.usage.get/output-schema",
-    get errors() {
-      return declaredErrors("analytics.usage.get", [22,25,16,0,2,3,4,7,8,9,10,11,166,36,38,39]);
-    }
   },
   "analytics.videos.byPage.get": {
     kind: "query",
@@ -2047,9 +1735,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsVideosByPageGet",
     contractUri: "moreflow://operations/analytics.videos.byPage.get/contract",
     outputSchemaUri: "moreflow://operations/analytics.videos.byPage.get/output-schema",
-    get errors() {
-      return declaredErrors("analytics.videos.byPage.get", [22,25,16,0,2,3,4,7,8,9,10,11,36,38,39]);
-    }
   },
   "analytics.videos.retention.get": {
     kind: "query",
@@ -2060,9 +1745,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsVideosRetentionGet",
     contractUri: "moreflow://operations/analytics.videos.retention.get/contract",
     outputSchemaUri: "moreflow://operations/analytics.videos.retention.get/output-schema",
-    get errors() {
-      return declaredErrors("analytics.videos.retention.get", [22,25,16,0,2,3,4,7,8,9,10,11,36,38,39]);
-    }
   },
   "analytics.videos.summary.get": {
     kind: "query",
@@ -2073,9 +1755,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsVideosSummaryGet",
     contractUri: "moreflow://operations/analytics.videos.summary.get/contract",
     outputSchemaUri: "moreflow://operations/analytics.videos.summary.get/output-schema",
-    get errors() {
-      return declaredErrors("analytics.videos.summary.get", [22,25,16,0,2,3,4,7,8,9,10,11,36,38,39]);
-    }
   },
   "analytics.webVitals.alerts.create": {
     kind: "mutation",
@@ -2086,9 +1765,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsWebVitalsAlertsCreate",
     contractUri: "moreflow://operations/analytics.webVitals.alerts.create/contract",
     outputSchemaUri: "moreflow://operations/analytics.webVitals.alerts.create/output-schema",
-    get errors() {
-      return declaredErrors("analytics.webVitals.alerts.create", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,36,167]);
-    }
   },
   "analytics.webVitals.alerts.delete": {
     kind: "mutation",
@@ -2099,9 +1775,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsWebVitalsAlertsDelete",
     contractUri: "moreflow://operations/analytics.webVitals.alerts.delete/contract",
     outputSchemaUri: "moreflow://operations/analytics.webVitals.alerts.delete/output-schema",
-    get errors() {
-      return declaredErrors("analytics.webVitals.alerts.delete", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,168]);
-    }
   },
   "analytics.webVitals.alerts.list": {
     kind: "query",
@@ -2112,9 +1785,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsWebVitalsAlertsList",
     contractUri: "moreflow://operations/analytics.webVitals.alerts.list/contract",
     outputSchemaUri: "moreflow://operations/analytics.webVitals.alerts.list/output-schema",
-    get errors() {
-      return declaredErrors("analytics.webVitals.alerts.list", [22,25,16,0,2,3,4,7,8,9,10,11,17]);
-    }
   },
   "analytics.webVitals.alerts.update": {
     kind: "mutation",
@@ -2125,9 +1795,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsWebVitalsAlertsUpdate",
     contractUri: "moreflow://operations/analytics.webVitals.alerts.update/contract",
     outputSchemaUri: "moreflow://operations/analytics.webVitals.alerts.update/output-schema",
-    get errors() {
-      return declaredErrors("analytics.webVitals.alerts.update", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,168]);
-    }
   },
   "analytics.webVitals.get": {
     kind: "query",
@@ -2138,9 +1805,6 @@ export const analyticsOperationMetadata: Readonly<Record<AnalyticsOperationId, P
     method: "analyticsWebVitalsGet",
     contractUri: "moreflow://operations/analytics.webVitals.get/contract",
     outputSchemaUri: "moreflow://operations/analytics.webVitals.get/output-schema",
-    get errors() {
-      return declaredErrors("analytics.webVitals.get", [22,25,16,0,2,3,4,7,8,9,10,11,36,52,53]);
-    }
   },
 };
 
@@ -2162,13 +1826,14 @@ export interface AnalyticsModuleClient {
    * (account time zone), a stage counts when the client reached that status by the window end, and
    * revenue is the cohort’s succeeded payments by the window end, gross minus refunds. Ad spend
    * comes from the persisted Google, Meta and TikTok history (scheduled sync, never a live provider
-   * call) in the reporting currency. Campaign spend is matched by provider campaign ID
-   * (utm_campaignid, else a utm_campaign that equals the ID); spend no campaign explains sits on the
-   * channel's 'none' campaign row, so campaigns sum to their channel and channel spend sums to
-   * totals.adSpendCents. Row keys are valid channel/campaign/state/city/webinar filters here and in
-   * the client drill-down in the moreflow app (using window.current.dateFrom/dateTo). Anomalies flag
-   * a change of at least ±30 % against the previous period in cost per lead per paid channel and
-   * no-show rate per campaign, where the row had at least 10 leads or 100.00 spend in either period.
+   * call). Money is in currency, the main currency of the account; other currencies are never added
+   * or converted. Campaign spend is matched by provider campaign ID (utm_campaignid, else a
+   * utm_campaign that equals the ID); spend no campaign explains sits on the channel's 'none'
+   * campaign row, so campaigns sum to their channel and channel spend sums to totals.adSpendCents.
+   * Row keys are valid channel/campaign/state/city/webinar filters here and in the client drill-down
+   * in the moreflow app (using window.current.dateFrom/dateTo). Anomalies flag a change of at least
+   * ±30 % against the previous period in cost per lead per paid channel and no-show rate per
+   * campaign, where the row had at least 10 leads or 100.00 spend in either period.
    *
    * Operation `analytics.acquisition.breakdown.get` (query, beta, contract v2).
    *
@@ -2195,9 +1860,10 @@ export interface AnalyticsModuleClient {
    * the cohort is every client created in the window (account time zone), a stage counts when the
    * client reached that status by the window end, and revenue is the cohort’s succeeded payments by
    * the window end, gross minus refunds. Ad spend comes from the persisted Google, Meta and TikTok
-   * history (scheduled sync, never a live provider call) in the reporting currency. ROAS is
-   * attributed (paid-channel cohort revenue ÷ spend) when any lead of the window came from Google,
-   * Meta, TikTok or ChatGPT Ads, else blended (collected revenue ÷ spend), as roasBasis states.
+   * history (scheduled sync, never a live provider call). Money is in currency, the main currency of
+   * the account; other currencies are never added or converted. ROAS is attributed (paid-channel
+   * cohort revenue ÷ spend) when any lead of the window came from Google, Meta, TikTok or ChatGPT
+   * Ads, else blended (collected revenue ÷ spend), as roasBasis states.
    *
    * Operation `analytics.acquisition.summary.get` (query, beta, contract v2).
    *
@@ -2556,9 +2222,6 @@ export interface AnalyticsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `ANALYTICS_PROPERTY_NOT_FOUND`: propertyId does not name a site of this account. Recovery:
    *   `analytics.properties.list`.
    * - `ANALYTICS_DASHBOARD_DEFINITION_INVALID`: The name, description or items break a limit (at most
@@ -2606,9 +2269,6 @@ export interface AnalyticsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `ANALYTICS_DASHBOARD_NOT_FOUND`: dashboardId does not name a dashboard of this account.
    *   Recovery: `analytics.dashboards.list`.
    *
@@ -2655,8 +2315,9 @@ export interface AnalyticsModuleClient {
   /**
    * List dashboards.
    *
-   * Returns the active dashboards of the site, oldest first, with their items; archived ones with
-   * includeArchived.
+   * Returns the active dashboards of the site, oldest first; archived ones with includeArchived.
+   * include: ["items"] adds the dashboard items and include: ["description"] the description (null
+   * otherwise). Read one with analytics.dashboards.get.
    *
    * Operation `analytics.dashboards.list` (query, stable, contract v1).
    * Cursor-paginated: `iterate("analytics.dashboards.list", input)` walks every page.
@@ -2697,9 +2358,6 @@ export interface AnalyticsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `ANALYTICS_DASHBOARD_NOT_FOUND`: dashboardId does not name a dashboard of this account.
    *   Recovery: `analytics.dashboards.list`.
    * - `ANALYTICS_DASHBOARD_ARCHIVED`: The dashboard is archived; archived dashboards cannot change.
@@ -2749,9 +2407,6 @@ export interface AnalyticsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `ANALYTICS_PROPERTY_NOT_FOUND`: The propertyId of the scope does not name a site of this
    *   account. Recovery: `analytics.properties.list`.
    * - `ANALYTICS_EVENT_STORE_NOT_CONFIGURED`: This deployment has no ClickHouse event store
@@ -2837,10 +2492,12 @@ export interface AnalyticsModuleClient {
    * Lists the production deployments (sites.deployments.list, kind production) of the hosted website
    * linked to the analytics site that went live in the range, by when they last went live. For each,
    * "before" covers up to 7 days before it went live (never earlier than the previous deployment)
-   * and "after" up to 7 days from then (never past the next deployment or now). Each side has
-   * distinct visitors, with goalId the converters and conversion rate (goal baseline rule: browser
-   * goal events by visitor, server goal events by contact), and the LCP, INP and CLS percentiles. A
-   * deployment rolled back to later counts at its latest go-live. Unformatted numbers.
+   * and optional "after" up to 7 days from then (never past the next deployment or now). Each side
+   * has distinct visitors, with goalId the converters and conversion rate (goal baseline rule:
+   * browser goal events by visitor, server goal events by contact), and the LCP, INP and CLS
+   * percentiles. A deployment rolled back to later counts at its latest go-live. Unformatted
+   * numbers. Without include only the deploy markers return; include: ["before", "after",
+   * "commitMessage"] adds the metrics windows and the commit message.
    *
    * Operation `analytics.deployments.list` (query, stable, contract v1).
    * Cursor-paginated: `iterate("analytics.deployments.list", input)` walks every page.
@@ -2931,7 +2588,7 @@ export interface AnalyticsModuleClient {
    * back as cursor until it is null. Name and filters narrow the list with the same rules as the
    * trends. Browser events carry a visitor and session id; server events carry an event id and no
    * visitor id. Contact ids are never returned: use analytics.data.export (owners and
-   * administrators) for a contact’s events.
+   * administrators) for a contact’s events. Use include for properties.
    *
    * Operation `analytics.events.list` (query, stable, contract v1).
    * Cursor-paginated: `iterate("analytics.events.list", input)` walks every page.
@@ -3054,9 +2711,6 @@ export interface AnalyticsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `ANALYTICS_EXPERIMENT_NOT_FOUND`: experimentId does not name an experiment of this account.
    *   Recovery: `analytics.experiments.list`.
    * - `ANALYTICS_GOAL_NOT_FOUND`: The experiment’s goal or a guardrail goal no longer exists.
@@ -3105,9 +2759,6 @@ export interface AnalyticsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `ANALYTICS_EXPERIMENT_NOT_FOUND`: experimentId does not name an experiment of this account.
    *   Recovery: `analytics.experiments.list`.
    * - `ANALYTICS_EXPERIMENT_STATUS_CONFLICT`: The experiment’s status does not allow this step.
@@ -3152,9 +2803,6 @@ export interface AnalyticsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `ANALYTICS_PROPERTY_NOT_FOUND`: propertyId does not name a site of this account. Recovery:
    *   `analytics.properties.list`.
    * - `ANALYTICS_GOAL_NOT_FOUND`: goalId or a guardrail goal does not name an active goal of the site,
@@ -3275,7 +2923,8 @@ export interface AnalyticsModuleClient {
    * List experiments.
    *
    * Returns the experiments of the account, optionally of one site or one status. Read results with
-   * analytics.experiments.results.get.
+   * analytics.experiments.results.get. Use include for variants or targeting. Read one with
+   * analytics.experiments.get.
    *
    * Operation `analytics.experiments.list` (query, stable, contract v1).
    * Cursor-paginated: `iterate("analytics.experiments.list", input)` walks every page.
@@ -3362,9 +3011,6 @@ export interface AnalyticsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `ANALYTICS_EXPERIMENT_NOT_FOUND`: experimentId does not name an experiment of this account.
    *   Recovery: `analytics.experiments.list`.
    * - `ANALYTICS_EXPERIMENT_STATUS_CONFLICT`: The experiment’s status does not allow this step, or a
@@ -3411,9 +3057,6 @@ export interface AnalyticsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `ANALYTICS_EXPERIMENT_NOT_FOUND`: experimentId does not name an experiment of this account.
    *   Recovery: `analytics.experiments.list`.
    * - `ANALYTICS_EXPERIMENT_STATUS_CONFLICT`: The experiment’s status does not allow this step.
@@ -3453,9 +3096,6 @@ export interface AnalyticsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `ANALYTICS_EXPERIMENT_NOT_FOUND`: experimentId does not name an experiment of this account.
    *   Recovery: `analytics.experiments.list`.
    * - `ANALYTICS_EXPERIMENT_STATUS_CONFLICT`: variants, targeting, trafficPercent or siteId changed
@@ -3500,9 +3140,6 @@ export interface AnalyticsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `ANALYTICS_EXPERIMENT_NOT_FOUND`: experimentId does not name an experiment of this account.
    *   Recovery: `analytics.experiments.list`.
    * - `ANALYTICS_EXPERIMENT_PROPOSAL_NOT_FOUND`: The experiment has no proposal with this id (a newer
@@ -3561,8 +3198,6 @@ export interface AnalyticsModuleClient {
    * set, and its retries reuse that key.
    *
    * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `ANALYTICS_EXPERIMENT_NOT_FOUND`: experimentId does not name an experiment of this account.
    *   Recovery: `analytics.experiments.list`.
    * - `ANALYTICS_EXPERIMENT_STATUS_CONFLICT`: The experiment is not a draft: proposals are drafted
@@ -3605,8 +3240,6 @@ export interface AnalyticsModuleClient {
    * set, and its retries reuse that key.
    *
    * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `ANALYTICS_EXPERIMENT_NOT_FOUND`: experimentId does not name an experiment of this account.
    *   Recovery: `analytics.experiments.list`.
    * - `ANALYTICS_EXPERIMENT_PROPOSAL_NOT_FOUND`: The experiment has no proposal with this id (a newer
@@ -3654,9 +3287,6 @@ export interface AnalyticsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `ANALYTICS_EXPERIMENT_NOT_FOUND`: experimentId does not name an experiment of this account.
    *   Recovery: `analytics.experiments.list`.
    * - `ANALYTICS_PERSONALIZATION_NOT_ELIGIBLE`: reason NOT_COMPLETED (complete the experiment first),
@@ -3723,9 +3353,6 @@ export interface AnalyticsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `ANALYTICS_PROPERTY_NOT_FOUND`: propertyId does not name a site of this account. Recovery:
    *   `analytics.properties.list`.
    * - `ANALYTICS_FLAG_KEY_TAKEN`: An active flag of the site already has this key. Recovery:
@@ -3789,9 +3416,6 @@ export interface AnalyticsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `ANALYTICS_FLAG_NOT_FOUND`: flagId does not name a flag of this account. Recovery:
    *   `analytics.properties.list`.
    * - `ANALYTICS_FLAG_PUBLISH_FAILED`: The flag is archived but the site platform did not accept the
@@ -3839,8 +3463,9 @@ export interface AnalyticsModuleClient {
   /**
    * List feature flags.
    *
-   * Returns the active flags of the site (archived ones with includeArchived), oldest first, with
-   * rollout, rules, contacts and payload.
+   * Returns the active flags of the site (archived ones with includeArchived), oldest first with
+   * rollout. Request rules, contactIds, description, payload, content and productBindings via
+   * include. Read one with analytics.flags.get.
    *
    * Operation `analytics.flags.list` (query, stable, contract v1).
    * Cursor-paginated: `iterate("analytics.flags.list", input)` walks every page.
@@ -3882,8 +3507,6 @@ export interface AnalyticsModuleClient {
    * set, and its retries reuse that key.
    *
    * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `ANALYTICS_PROPERTY_NOT_FOUND`: propertyId does not name a site of this account. Recovery:
    *   `analytics.properties.list`.
    * - `ANALYTICS_PERSONALIZATION_NOT_ELIGIBLE`: reason SLOT_MANIFEST_MISSING (moreflow hosts no site
@@ -3960,7 +3583,8 @@ export interface AnalyticsModuleClient {
    * retire when, with at least 200 visitors in both groups and no sample ratio mismatch,
    * P(personalized beats holdout) on the metric is below 0.2 (the holdout is better with 80 % or
    * more). next is then analytics.flags.delete; archiving stays a separate, reversible step. List
-   * personalization flags with analytics.flags.list (flags with content or productBindings).
+   * personalization flags with analytics.flags.list using include: ["content", "productBindings"]
+   * and keep flags with either field populated.
    *
    * Operation `analytics.flags.retirement.get` (query, stable, contract v1).
    *
@@ -4007,9 +3631,6 @@ export interface AnalyticsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `ANALYTICS_FLAG_NOT_FOUND`: flagId does not name a flag of this account. Recovery:
    *   `analytics.properties.list`.
    * - `ANALYTICS_FLAG_ARCHIVED`: The flag is archived; archived flags cannot change. Recovery:
@@ -4202,9 +3823,6 @@ export interface AnalyticsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `ANALYTICS_PROPERTY_NOT_FOUND`: propertyId does not name a site of this account. Recovery:
    *   `analytics.properties.list`.
    * - `ANALYTICS_GOAL_KEY_TAKEN`: An active goal of the site already has this key. Recovery:
@@ -4252,9 +3870,6 @@ export interface AnalyticsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `ANALYTICS_GOAL_NOT_FOUND`: goalId does not name a goal of this account. Recovery:
    *   `analytics.goals.list`.
    *
@@ -4337,9 +3952,6 @@ export interface AnalyticsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `ANALYTICS_PROPERTY_NOT_FOUND`: propertyId does not name a site of this account. Recovery:
    *   `analytics.properties.list`.
    *
@@ -4410,11 +4022,13 @@ export interface AnalyticsModuleClient {
    * Get a heatmap page snapshot.
    *
    * Screenshots the whole page of https://<site domain><path> at a viewport width (desktop 1440×900,
-   * mobile 390×844, tablet 820×1180), cut at 6000 px, and caches it per site, path and viewport for
-   * 7 days, until the site's next production go-live. Returns a short-lived signed image URL with
-   * the image size. The click cells of analytics.heatmaps.get are percentages of the visitor's
-   * document: place a cell at xPct % of the width and yPct % of the height. A page taller than the
-   * cap has no snapshot. forceRefresh recaptures. The screenshot shows the public page only.
+   * mobile 390×844, tablet 820×1180), cut at 6000 px (higher up when the image would be too large),
+   * and caches it per site, path and viewport for 7 days, until the site's next production go-live.
+   * Returns a short-lived signed image URL with the image size. The click cells of
+   * analytics.heatmaps.get are percentages of the visitor's document: place a cell at xPct % of
+   * width and yPct % of documentHeight (of height when documentHeight has no value). When
+   * documentHeight is more than height, the page was cut and cells below height are not on the
+   * image. forceRefresh recaptures. The screenshot shows the public page only.
    *
    * Operation `analytics.heatmaps.snapshot.get` (query, stable, contract v1).
    *
@@ -4428,8 +4042,8 @@ export interface AnalyticsModuleClient {
    * - `ANALYTICS_HEATMAP_SNAPSHOT_REJECTED`: The page could not be captured: path is not a concrete
    *   page path of the site (a scheme, a leading //, backslashes, @, control characters, another host,
    *   or a dynamic route placeholder such as [id]; refused before any capture), or the page is not
-   *   reachable over HTTPS, answers an error status, is taller than the snapshot height cap, or is
-   *   blocked by the browser policy. Recovery: `analytics.heatmaps.get`.
+   *   reachable over HTTPS, answers an error status, has a screenshot that is too large, or is blocked
+   *   by the browser policy. Recovery: `analytics.heatmaps.get`.
    *
    * @example Desktop snapshot of the services page
    * ```ts
@@ -4463,9 +4077,6 @@ export interface AnalyticsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `ANALYTICS_INSIGHT_NOT_FOUND`: The insight does not exist in this account. Recovery:
    *   `analytics.insights.list`.
    * - `ANALYTICS_INSIGHT_ARCHIVED`: The insight is archived. Recovery: `analytics.insights.list`.
@@ -4507,9 +4118,6 @@ export interface AnalyticsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `ANALYTICS_ALERT_NOT_FOUND`: alertId does not name one of your alerts in this account. Recovery:
    *   `analytics.insights.alerts.list`.
    *
@@ -4566,9 +4174,6 @@ export interface AnalyticsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `ANALYTICS_ALERT_NOT_FOUND`: alertId does not name one of your alerts in this account. Recovery:
    *   `analytics.insights.alerts.list`.
    * - `ANALYTICS_ALERT_DEFINITION_INVALID`: The metric does not fit the insight kind, or the series
@@ -4607,9 +4212,6 @@ export interface AnalyticsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `ANALYTICS_PROPERTY_NOT_FOUND`: propertyId does not name a site of this account. Recovery:
    *   `analytics.properties.list`.
    * - `ANALYTICS_INSIGHT_DEFINITION_INVALID`: The name, description or query breaks a limit or the
@@ -4679,9 +4281,6 @@ export interface AnalyticsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `ANALYTICS_INSIGHT_NOT_FOUND`: insightId does not name an insight of this account. Recovery:
    *   `analytics.insights.list`.
    *
@@ -4728,7 +4327,7 @@ export interface AnalyticsModuleClient {
    * List saved insights.
    *
    * Returns the active insights of the site, oldest first, optionally of one kind, archived ones
-   * with includeArchived.
+   * with includeArchived. include: ["description"] adds each description (null otherwise).
    *
    * Operation `analytics.insights.list` (query, stable, contract v1).
    * Cursor-paginated: `iterate("analytics.insights.list", input)` walks every page.
@@ -4815,9 +4414,6 @@ export interface AnalyticsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `ANALYTICS_INSIGHT_NOT_FOUND`: The insight does not exist in this account. Recovery:
    *   `analytics.insights.list`.
    * - `ANALYTICS_INSIGHT_ARCHIVED`: The insight is archived. Recovery: `analytics.insights.list`.
@@ -4865,9 +4461,6 @@ export interface AnalyticsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `ANALYTICS_SUBSCRIPTION_NOT_FOUND`: subscriptionId does not name one of your subscriptions in
    *   this account. Recovery: `analytics.insights.subscriptions.list`.
    *
@@ -4925,9 +4518,6 @@ export interface AnalyticsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `ANALYTICS_SUBSCRIPTION_NOT_FOUND`: subscriptionId does not name one of your subscriptions in
    *   this account. Recovery: `analytics.insights.subscriptions.list`.
    *
@@ -4962,9 +4552,6 @@ export interface AnalyticsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `ANALYTICS_INSIGHT_NOT_FOUND`: insightId does not name an insight of this account. Recovery:
    *   `analytics.insights.list`.
    * - `ANALYTICS_INSIGHT_ARCHIVED`: The insight is archived; archived insights cannot change or run.
@@ -5001,8 +4588,10 @@ export interface AnalyticsModuleClient {
    * the previous period of equal length. won_deal_value sums the won deals’ amounts;
    * won_deal_revenue sums the money collected to date on their linked contracts and offers. Returns
    * totals, per-dimension rows limited by limit, and the comparison deltas. Money metrics
-   * (recognized_revenue, won_deal_value, won_deal_revenue) require currency (ISO 4217, for example
-   * EUR); for per-campaign spend and ROAS use deals.sourceReport.get.
+   * (recognized_revenue, won_deal_value, won_deal_revenue) count one currency: currency (ISO 4217,
+   * for example EUR), or the main currency of the account when omitted. currencies lists every
+   * currency the account has money in; query each on its own and never add them; for per-campaign
+   * spend and ROAS use deals.sourceReport.get.
    *
    * Operation `analytics.metricResults.get` (query, beta, contract v2).
    *
@@ -5130,9 +4719,6 @@ export interface AnalyticsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `ANALYTICS_PROPERTY_DOMAIN_INVALID`: domain is not a public hostname with a top-level domain (an
    *   IP address, localhost or an empty value). Recovery: `analytics.properties.create`.
    * - `ANALYTICS_PROPERTY_DOMAIN_TAKEN`: An active site of the account already tracks this domain.
@@ -5175,9 +4761,6 @@ export interface AnalyticsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `ANALYTICS_PROPERTY_NOT_FOUND`: propertyId does not name a site of this account. Recovery:
    *   `analytics.properties.list`.
    * - `ANALYTICS_PROPERTY_IN_USE`: A hosted website still adds the site’s tracker to its pages (turn
@@ -5249,9 +4832,6 @@ export interface AnalyticsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `ANALYTICS_PROPERTY_NOT_FOUND`: propertyId does not name a site of this account. Recovery:
    *   `analytics.properties.list`.
    * - `ANALYTICS_PROPERTY_ARCHIVED`: The site is archived and accepts no events. Recovery:
@@ -5276,6 +4856,7 @@ export interface AnalyticsModuleClient {
    *
    * Returns every active site of the account (archived ones with includeArchived), oldest first. Use
    * analytics.properties.get for tracker liveness and analytics.traffic.overview.get for traffic.
+   * Use include for replayMaskTextSelector or replayBlockSelector.
    *
    * Operation `analytics.properties.list` (query, stable, contract v1).
    * Cursor-paginated: `iterate("analytics.properties.list", input)` walks every page.
@@ -5324,9 +4905,6 @@ export interface AnalyticsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `ANALYTICS_PROPERTY_NOT_FOUND`: propertyId does not name a site of this account. Recovery:
    *   `analytics.properties.list`.
    * - `ANALYTICS_PROPERTY_ARCHIVED`: The site is archived and cannot change. Recovery:
@@ -5424,9 +5002,6 @@ export interface AnalyticsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `ANALYTICS_RECORDING_NOT_FOUND`: recordingId does not name a recording of this account.
    *   Recovery: `analytics.recordings.list`.
    * - `ANALYTICS_REPLAY_UNAVAILABLE`: Session replay storage is not configured on this deployment, so
@@ -5624,7 +5199,7 @@ export interface AnalyticsModuleClient {
    * owners and admins can create shared reports. It runs nothing; use analytics.reportResults.get
    * for the figures.
    *
-   * Operation `analytics.reports.create` (mutation, beta, contract v2).
+   * Operation `analytics.reports.create` (mutation, beta, contract v3).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
    * set, and its retries reuse that key.
    * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -5634,9 +5209,6 @@ export interface AnalyticsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    *
    * @example Save a report of new clients by source
    * ```ts
@@ -5687,9 +5259,6 @@ export interface AnalyticsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    *
    * @example Delete a report that is no longer used
    * ```ts
@@ -5748,7 +5317,8 @@ export interface AnalyticsModuleClient {
    *
    * Returns saved report definitions the caller can access: their own reports and shared ones, or
    * all account reports for owners and admins, each with canEdit and canDelete capabilities. Run one
-   * with analytics.reportResults.get or create one with analytics.reports.create.
+   * with analytics.reportResults.get or create one with analytics.reports.create. Use include for
+   * description. Read one with analytics.reports.get.
    *
    * Operation `analytics.reports.list` (query, beta, contract v2).
    * Cursor-paginated: `iterate("analytics.reports.list", input)` walks every page.
@@ -5793,9 +5363,6 @@ export interface AnalyticsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    *
    * @example minimal request
    * ```ts
@@ -5851,9 +5418,6 @@ export interface AnalyticsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    *
    * @example minimal request
    * ```ts
@@ -5885,9 +5449,6 @@ export interface AnalyticsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    *
    * @example minimal request
    * ```ts
@@ -5911,7 +5472,7 @@ export interface AnalyticsModuleClient {
    * members. A new schedule starts active; omit paused to keep the current pause state of an
    * existing one.
    *
-   * Operation `analytics.reports.schedule.update` (mutation, beta, contract v2).
+   * Operation `analytics.reports.schedule.update` (mutation, beta, contract v3).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
    * set, and its retries reuse that key.
    * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -5921,9 +5482,6 @@ export interface AnalyticsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `ANALYTICS_REPORT_RECIPIENT_NOT_MEMBER`: One or more recipient user IDs are not active members
    *   of the account. Recovery: `users.memberships.list`.
    * - `ANALYTICS_REPORT_RECIPIENT_CANNOT_VIEW`: A recipient cannot view the report because it is
@@ -5958,7 +5516,7 @@ export interface AnalyticsModuleClient {
    * change; a definition replaces the whole previous definition. Only the report owner or an account
    * admin can edit, and only owners and admins can make a report shared.
    *
-   * Operation `analytics.reports.update` (mutation, beta, contract v2).
+   * Operation `analytics.reports.update` (mutation, beta, contract v3).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
    * set, and its retries reuse that key.
    * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -5968,9 +5526,6 @@ export interface AnalyticsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    *
    * @example Switch a saved report to monthly grouping
    * ```ts
@@ -6143,9 +5698,6 @@ export interface AnalyticsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `ANALYTICS_PROPERTY_NOT_FOUND`: propertyId does not name a site of this account. Recovery:
    *   `analytics.properties.list`.
    * - `ANALYTICS_SEGMENT_DEFINITION_INVALID`: The name is empty or longer than 120 characters, or no
@@ -6187,9 +5739,6 @@ export interface AnalyticsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `ANALYTICS_SEGMENT_NOT_FOUND`: segmentId does not name a segment of this account (or it is not a
    *   segment of the site named). Recovery: `analytics.segments.list`.
    *
@@ -6252,9 +5801,6 @@ export interface AnalyticsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `ANALYTICS_SEGMENT_NOT_FOUND`: segmentId does not name a segment of this account (or it is not a
    *   segment of the site named). Recovery: `analytics.segments.list`.
    * - `ANALYTICS_SEGMENT_ARCHIVED`: The segment is archived and can no longer change. Recovery:
@@ -6295,9 +5841,6 @@ export interface AnalyticsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `ANALYTICS_PROPERTY_NOT_FOUND`: propertyId does not name an active site of this account.
    *   Recovery: `analytics.properties.list`.
    * - `ANALYTICS_SERVER_EVENT_INVALID`: eventId, name, valueCents, currency or occurredAt breaks its
@@ -6603,9 +6146,6 @@ export interface AnalyticsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `ANALYTICS_PROPERTY_NOT_FOUND`: propertyId does not name a site of this account. Recovery:
    *   `analytics.properties.list`.
    * - `ANALYTICS_NOTIFICATION_LIMIT`: You already have 50 Web Vitals alerts in this account. Recovery:
@@ -6644,9 +6184,6 @@ export interface AnalyticsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `ANALYTICS_WEB_VITALS_ALERT_NOT_FOUND`: alertId does not name one of your Web Vitals alerts in
    *   this account. Recovery: `analytics.webVitals.alerts.list`.
    *
@@ -6711,9 +6248,6 @@ export interface AnalyticsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `ANALYTICS_WEB_VITALS_ALERT_NOT_FOUND`: alertId does not name one of your Web Vitals alerts in
    *   this account. Recovery: `analytics.webVitals.alerts.list`.
    *
@@ -6801,13 +6335,14 @@ export interface AnalyticsFlatMethods {
    * (account time zone), a stage counts when the client reached that status by the window end, and
    * revenue is the cohort’s succeeded payments by the window end, gross minus refunds. Ad spend
    * comes from the persisted Google, Meta and TikTok history (scheduled sync, never a live provider
-   * call) in the reporting currency. Campaign spend is matched by provider campaign ID
-   * (utm_campaignid, else a utm_campaign that equals the ID); spend no campaign explains sits on the
-   * channel's 'none' campaign row, so campaigns sum to their channel and channel spend sums to
-   * totals.adSpendCents. Row keys are valid channel/campaign/state/city/webinar filters here and in
-   * the client drill-down in the moreflow app (using window.current.dateFrom/dateTo). Anomalies flag
-   * a change of at least ±30 % against the previous period in cost per lead per paid channel and
-   * no-show rate per campaign, where the row had at least 10 leads or 100.00 spend in either period.
+   * call). Money is in currency, the main currency of the account; other currencies are never added
+   * or converted. Campaign spend is matched by provider campaign ID (utm_campaignid, else a
+   * utm_campaign that equals the ID); spend no campaign explains sits on the channel's 'none'
+   * campaign row, so campaigns sum to their channel and channel spend sums to totals.adSpendCents.
+   * Row keys are valid channel/campaign/state/city/webinar filters here and in the client drill-down
+   * in the moreflow app (using window.current.dateFrom/dateTo). Anomalies flag a change of at least
+   * ±30 % against the previous period in cost per lead per paid channel and no-show rate per
+   * campaign, where the row had at least 10 leads or 100.00 spend in either period.
    *
    * Operation `analytics.acquisition.breakdown.get` (query, beta, contract v2).
    *
@@ -6834,9 +6369,10 @@ export interface AnalyticsFlatMethods {
    * the cohort is every client created in the window (account time zone), a stage counts when the
    * client reached that status by the window end, and revenue is the cohort’s succeeded payments by
    * the window end, gross minus refunds. Ad spend comes from the persisted Google, Meta and TikTok
-   * history (scheduled sync, never a live provider call) in the reporting currency. ROAS is
-   * attributed (paid-channel cohort revenue ÷ spend) when any lead of the window came from Google,
-   * Meta, TikTok or ChatGPT Ads, else blended (collected revenue ÷ spend), as roasBasis states.
+   * history (scheduled sync, never a live provider call). Money is in currency, the main currency of
+   * the account; other currencies are never added or converted. ROAS is attributed (paid-channel
+   * cohort revenue ÷ spend) when any lead of the window came from Google, Meta, TikTok or ChatGPT
+   * Ads, else blended (collected revenue ÷ spend), as roasBasis states.
    *
    * Operation `analytics.acquisition.summary.get` (query, beta, contract v2).
    *
@@ -7195,9 +6731,6 @@ export interface AnalyticsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `ANALYTICS_PROPERTY_NOT_FOUND`: propertyId does not name a site of this account. Recovery:
    *   `analytics.properties.list`.
    * - `ANALYTICS_DASHBOARD_DEFINITION_INVALID`: The name, description or items break a limit (at most
@@ -7245,9 +6778,6 @@ export interface AnalyticsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `ANALYTICS_DASHBOARD_NOT_FOUND`: dashboardId does not name a dashboard of this account.
    *   Recovery: `analytics.dashboards.list`.
    *
@@ -7294,8 +6824,9 @@ export interface AnalyticsFlatMethods {
   /**
    * List dashboards.
    *
-   * Returns the active dashboards of the site, oldest first, with their items; archived ones with
-   * includeArchived.
+   * Returns the active dashboards of the site, oldest first; archived ones with includeArchived.
+   * include: ["items"] adds the dashboard items and include: ["description"] the description (null
+   * otherwise). Read one with analytics.dashboards.get.
    *
    * Operation `analytics.dashboards.list` (query, stable, contract v1).
    * Cursor-paginated: `iterate("analytics.dashboards.list", input)` walks every page.
@@ -7336,9 +6867,6 @@ export interface AnalyticsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `ANALYTICS_DASHBOARD_NOT_FOUND`: dashboardId does not name a dashboard of this account.
    *   Recovery: `analytics.dashboards.list`.
    * - `ANALYTICS_DASHBOARD_ARCHIVED`: The dashboard is archived; archived dashboards cannot change.
@@ -7388,9 +6916,6 @@ export interface AnalyticsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `ANALYTICS_PROPERTY_NOT_FOUND`: The propertyId of the scope does not name a site of this
    *   account. Recovery: `analytics.properties.list`.
    * - `ANALYTICS_EVENT_STORE_NOT_CONFIGURED`: This deployment has no ClickHouse event store
@@ -7476,10 +7001,12 @@ export interface AnalyticsFlatMethods {
    * Lists the production deployments (sites.deployments.list, kind production) of the hosted website
    * linked to the analytics site that went live in the range, by when they last went live. For each,
    * "before" covers up to 7 days before it went live (never earlier than the previous deployment)
-   * and "after" up to 7 days from then (never past the next deployment or now). Each side has
-   * distinct visitors, with goalId the converters and conversion rate (goal baseline rule: browser
-   * goal events by visitor, server goal events by contact), and the LCP, INP and CLS percentiles. A
-   * deployment rolled back to later counts at its latest go-live. Unformatted numbers.
+   * and optional "after" up to 7 days from then (never past the next deployment or now). Each side
+   * has distinct visitors, with goalId the converters and conversion rate (goal baseline rule:
+   * browser goal events by visitor, server goal events by contact), and the LCP, INP and CLS
+   * percentiles. A deployment rolled back to later counts at its latest go-live. Unformatted
+   * numbers. Without include only the deploy markers return; include: ["before", "after",
+   * "commitMessage"] adds the metrics windows and the commit message.
    *
    * Operation `analytics.deployments.list` (query, stable, contract v1).
    * Cursor-paginated: `iterate("analytics.deployments.list", input)` walks every page.
@@ -7570,7 +7097,7 @@ export interface AnalyticsFlatMethods {
    * back as cursor until it is null. Name and filters narrow the list with the same rules as the
    * trends. Browser events carry a visitor and session id; server events carry an event id and no
    * visitor id. Contact ids are never returned: use analytics.data.export (owners and
-   * administrators) for a contact’s events.
+   * administrators) for a contact’s events. Use include for properties.
    *
    * Operation `analytics.events.list` (query, stable, contract v1).
    * Cursor-paginated: `iterate("analytics.events.list", input)` walks every page.
@@ -7693,9 +7220,6 @@ export interface AnalyticsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `ANALYTICS_EXPERIMENT_NOT_FOUND`: experimentId does not name an experiment of this account.
    *   Recovery: `analytics.experiments.list`.
    * - `ANALYTICS_GOAL_NOT_FOUND`: The experiment’s goal or a guardrail goal no longer exists.
@@ -7744,9 +7268,6 @@ export interface AnalyticsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `ANALYTICS_EXPERIMENT_NOT_FOUND`: experimentId does not name an experiment of this account.
    *   Recovery: `analytics.experiments.list`.
    * - `ANALYTICS_EXPERIMENT_STATUS_CONFLICT`: The experiment’s status does not allow this step.
@@ -7791,9 +7312,6 @@ export interface AnalyticsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `ANALYTICS_PROPERTY_NOT_FOUND`: propertyId does not name a site of this account. Recovery:
    *   `analytics.properties.list`.
    * - `ANALYTICS_GOAL_NOT_FOUND`: goalId or a guardrail goal does not name an active goal of the site,
@@ -7914,7 +7432,8 @@ export interface AnalyticsFlatMethods {
    * List experiments.
    *
    * Returns the experiments of the account, optionally of one site or one status. Read results with
-   * analytics.experiments.results.get.
+   * analytics.experiments.results.get. Use include for variants or targeting. Read one with
+   * analytics.experiments.get.
    *
    * Operation `analytics.experiments.list` (query, stable, contract v1).
    * Cursor-paginated: `iterate("analytics.experiments.list", input)` walks every page.
@@ -8001,9 +7520,6 @@ export interface AnalyticsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `ANALYTICS_EXPERIMENT_NOT_FOUND`: experimentId does not name an experiment of this account.
    *   Recovery: `analytics.experiments.list`.
    * - `ANALYTICS_EXPERIMENT_STATUS_CONFLICT`: The experiment’s status does not allow this step, or a
@@ -8050,9 +7566,6 @@ export interface AnalyticsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `ANALYTICS_EXPERIMENT_NOT_FOUND`: experimentId does not name an experiment of this account.
    *   Recovery: `analytics.experiments.list`.
    * - `ANALYTICS_EXPERIMENT_STATUS_CONFLICT`: The experiment’s status does not allow this step.
@@ -8092,9 +7605,6 @@ export interface AnalyticsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `ANALYTICS_EXPERIMENT_NOT_FOUND`: experimentId does not name an experiment of this account.
    *   Recovery: `analytics.experiments.list`.
    * - `ANALYTICS_EXPERIMENT_STATUS_CONFLICT`: variants, targeting, trafficPercent or siteId changed
@@ -8139,9 +7649,6 @@ export interface AnalyticsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `ANALYTICS_EXPERIMENT_NOT_FOUND`: experimentId does not name an experiment of this account.
    *   Recovery: `analytics.experiments.list`.
    * - `ANALYTICS_EXPERIMENT_PROPOSAL_NOT_FOUND`: The experiment has no proposal with this id (a newer
@@ -8200,8 +7707,6 @@ export interface AnalyticsFlatMethods {
    * set, and its retries reuse that key.
    *
    * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `ANALYTICS_EXPERIMENT_NOT_FOUND`: experimentId does not name an experiment of this account.
    *   Recovery: `analytics.experiments.list`.
    * - `ANALYTICS_EXPERIMENT_STATUS_CONFLICT`: The experiment is not a draft: proposals are drafted
@@ -8244,8 +7749,6 @@ export interface AnalyticsFlatMethods {
    * set, and its retries reuse that key.
    *
    * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `ANALYTICS_EXPERIMENT_NOT_FOUND`: experimentId does not name an experiment of this account.
    *   Recovery: `analytics.experiments.list`.
    * - `ANALYTICS_EXPERIMENT_PROPOSAL_NOT_FOUND`: The experiment has no proposal with this id (a newer
@@ -8293,9 +7796,6 @@ export interface AnalyticsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `ANALYTICS_EXPERIMENT_NOT_FOUND`: experimentId does not name an experiment of this account.
    *   Recovery: `analytics.experiments.list`.
    * - `ANALYTICS_PERSONALIZATION_NOT_ELIGIBLE`: reason NOT_COMPLETED (complete the experiment first),
@@ -8362,9 +7862,6 @@ export interface AnalyticsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `ANALYTICS_PROPERTY_NOT_FOUND`: propertyId does not name a site of this account. Recovery:
    *   `analytics.properties.list`.
    * - `ANALYTICS_FLAG_KEY_TAKEN`: An active flag of the site already has this key. Recovery:
@@ -8428,9 +7925,6 @@ export interface AnalyticsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `ANALYTICS_FLAG_NOT_FOUND`: flagId does not name a flag of this account. Recovery:
    *   `analytics.properties.list`.
    * - `ANALYTICS_FLAG_PUBLISH_FAILED`: The flag is archived but the site platform did not accept the
@@ -8478,8 +7972,9 @@ export interface AnalyticsFlatMethods {
   /**
    * List feature flags.
    *
-   * Returns the active flags of the site (archived ones with includeArchived), oldest first, with
-   * rollout, rules, contacts and payload.
+   * Returns the active flags of the site (archived ones with includeArchived), oldest first with
+   * rollout. Request rules, contactIds, description, payload, content and productBindings via
+   * include. Read one with analytics.flags.get.
    *
    * Operation `analytics.flags.list` (query, stable, contract v1).
    * Cursor-paginated: `iterate("analytics.flags.list", input)` walks every page.
@@ -8521,8 +8016,6 @@ export interface AnalyticsFlatMethods {
    * set, and its retries reuse that key.
    *
    * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `ANALYTICS_PROPERTY_NOT_FOUND`: propertyId does not name a site of this account. Recovery:
    *   `analytics.properties.list`.
    * - `ANALYTICS_PERSONALIZATION_NOT_ELIGIBLE`: reason SLOT_MANIFEST_MISSING (moreflow hosts no site
@@ -8599,7 +8092,8 @@ export interface AnalyticsFlatMethods {
    * retire when, with at least 200 visitors in both groups and no sample ratio mismatch,
    * P(personalized beats holdout) on the metric is below 0.2 (the holdout is better with 80 % or
    * more). next is then analytics.flags.delete; archiving stays a separate, reversible step. List
-   * personalization flags with analytics.flags.list (flags with content or productBindings).
+   * personalization flags with analytics.flags.list using include: ["content", "productBindings"]
+   * and keep flags with either field populated.
    *
    * Operation `analytics.flags.retirement.get` (query, stable, contract v1).
    *
@@ -8646,9 +8140,6 @@ export interface AnalyticsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `ANALYTICS_FLAG_NOT_FOUND`: flagId does not name a flag of this account. Recovery:
    *   `analytics.properties.list`.
    * - `ANALYTICS_FLAG_ARCHIVED`: The flag is archived; archived flags cannot change. Recovery:
@@ -8841,9 +8332,6 @@ export interface AnalyticsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `ANALYTICS_PROPERTY_NOT_FOUND`: propertyId does not name a site of this account. Recovery:
    *   `analytics.properties.list`.
    * - `ANALYTICS_GOAL_KEY_TAKEN`: An active goal of the site already has this key. Recovery:
@@ -8891,9 +8379,6 @@ export interface AnalyticsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `ANALYTICS_GOAL_NOT_FOUND`: goalId does not name a goal of this account. Recovery:
    *   `analytics.goals.list`.
    *
@@ -8976,9 +8461,6 @@ export interface AnalyticsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `ANALYTICS_PROPERTY_NOT_FOUND`: propertyId does not name a site of this account. Recovery:
    *   `analytics.properties.list`.
    *
@@ -9049,11 +8531,13 @@ export interface AnalyticsFlatMethods {
    * Get a heatmap page snapshot.
    *
    * Screenshots the whole page of https://<site domain><path> at a viewport width (desktop 1440×900,
-   * mobile 390×844, tablet 820×1180), cut at 6000 px, and caches it per site, path and viewport for
-   * 7 days, until the site's next production go-live. Returns a short-lived signed image URL with
-   * the image size. The click cells of analytics.heatmaps.get are percentages of the visitor's
-   * document: place a cell at xPct % of the width and yPct % of the height. A page taller than the
-   * cap has no snapshot. forceRefresh recaptures. The screenshot shows the public page only.
+   * mobile 390×844, tablet 820×1180), cut at 6000 px (higher up when the image would be too large),
+   * and caches it per site, path and viewport for 7 days, until the site's next production go-live.
+   * Returns a short-lived signed image URL with the image size. The click cells of
+   * analytics.heatmaps.get are percentages of the visitor's document: place a cell at xPct % of
+   * width and yPct % of documentHeight (of height when documentHeight has no value). When
+   * documentHeight is more than height, the page was cut and cells below height are not on the
+   * image. forceRefresh recaptures. The screenshot shows the public page only.
    *
    * Operation `analytics.heatmaps.snapshot.get` (query, stable, contract v1).
    *
@@ -9067,8 +8551,8 @@ export interface AnalyticsFlatMethods {
    * - `ANALYTICS_HEATMAP_SNAPSHOT_REJECTED`: The page could not be captured: path is not a concrete
    *   page path of the site (a scheme, a leading //, backslashes, @, control characters, another host,
    *   or a dynamic route placeholder such as [id]; refused before any capture), or the page is not
-   *   reachable over HTTPS, answers an error status, is taller than the snapshot height cap, or is
-   *   blocked by the browser policy. Recovery: `analytics.heatmaps.get`.
+   *   reachable over HTTPS, answers an error status, has a screenshot that is too large, or is blocked
+   *   by the browser policy. Recovery: `analytics.heatmaps.get`.
    *
    * @example Desktop snapshot of the services page
    * ```ts
@@ -9102,9 +8586,6 @@ export interface AnalyticsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `ANALYTICS_INSIGHT_NOT_FOUND`: The insight does not exist in this account. Recovery:
    *   `analytics.insights.list`.
    * - `ANALYTICS_INSIGHT_ARCHIVED`: The insight is archived. Recovery: `analytics.insights.list`.
@@ -9146,9 +8627,6 @@ export interface AnalyticsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `ANALYTICS_ALERT_NOT_FOUND`: alertId does not name one of your alerts in this account. Recovery:
    *   `analytics.insights.alerts.list`.
    *
@@ -9205,9 +8683,6 @@ export interface AnalyticsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `ANALYTICS_ALERT_NOT_FOUND`: alertId does not name one of your alerts in this account. Recovery:
    *   `analytics.insights.alerts.list`.
    * - `ANALYTICS_ALERT_DEFINITION_INVALID`: The metric does not fit the insight kind, or the series
@@ -9246,9 +8721,6 @@ export interface AnalyticsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `ANALYTICS_PROPERTY_NOT_FOUND`: propertyId does not name a site of this account. Recovery:
    *   `analytics.properties.list`.
    * - `ANALYTICS_INSIGHT_DEFINITION_INVALID`: The name, description or query breaks a limit or the
@@ -9318,9 +8790,6 @@ export interface AnalyticsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `ANALYTICS_INSIGHT_NOT_FOUND`: insightId does not name an insight of this account. Recovery:
    *   `analytics.insights.list`.
    *
@@ -9367,7 +8836,7 @@ export interface AnalyticsFlatMethods {
    * List saved insights.
    *
    * Returns the active insights of the site, oldest first, optionally of one kind, archived ones
-   * with includeArchived.
+   * with includeArchived. include: ["description"] adds each description (null otherwise).
    *
    * Operation `analytics.insights.list` (query, stable, contract v1).
    * Cursor-paginated: `iterate("analytics.insights.list", input)` walks every page.
@@ -9454,9 +8923,6 @@ export interface AnalyticsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `ANALYTICS_INSIGHT_NOT_FOUND`: The insight does not exist in this account. Recovery:
    *   `analytics.insights.list`.
    * - `ANALYTICS_INSIGHT_ARCHIVED`: The insight is archived. Recovery: `analytics.insights.list`.
@@ -9504,9 +8970,6 @@ export interface AnalyticsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `ANALYTICS_SUBSCRIPTION_NOT_FOUND`: subscriptionId does not name one of your subscriptions in
    *   this account. Recovery: `analytics.insights.subscriptions.list`.
    *
@@ -9564,9 +9027,6 @@ export interface AnalyticsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `ANALYTICS_SUBSCRIPTION_NOT_FOUND`: subscriptionId does not name one of your subscriptions in
    *   this account. Recovery: `analytics.insights.subscriptions.list`.
    *
@@ -9601,9 +9061,6 @@ export interface AnalyticsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `ANALYTICS_INSIGHT_NOT_FOUND`: insightId does not name an insight of this account. Recovery:
    *   `analytics.insights.list`.
    * - `ANALYTICS_INSIGHT_ARCHIVED`: The insight is archived; archived insights cannot change or run.
@@ -9640,8 +9097,10 @@ export interface AnalyticsFlatMethods {
    * the previous period of equal length. won_deal_value sums the won deals’ amounts;
    * won_deal_revenue sums the money collected to date on their linked contracts and offers. Returns
    * totals, per-dimension rows limited by limit, and the comparison deltas. Money metrics
-   * (recognized_revenue, won_deal_value, won_deal_revenue) require currency (ISO 4217, for example
-   * EUR); for per-campaign spend and ROAS use deals.sourceReport.get.
+   * (recognized_revenue, won_deal_value, won_deal_revenue) count one currency: currency (ISO 4217,
+   * for example EUR), or the main currency of the account when omitted. currencies lists every
+   * currency the account has money in; query each on its own and never add them; for per-campaign
+   * spend and ROAS use deals.sourceReport.get.
    *
    * Operation `analytics.metricResults.get` (query, beta, contract v2).
    *
@@ -9769,9 +9228,6 @@ export interface AnalyticsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `ANALYTICS_PROPERTY_DOMAIN_INVALID`: domain is not a public hostname with a top-level domain (an
    *   IP address, localhost or an empty value). Recovery: `analytics.properties.create`.
    * - `ANALYTICS_PROPERTY_DOMAIN_TAKEN`: An active site of the account already tracks this domain.
@@ -9814,9 +9270,6 @@ export interface AnalyticsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `ANALYTICS_PROPERTY_NOT_FOUND`: propertyId does not name a site of this account. Recovery:
    *   `analytics.properties.list`.
    * - `ANALYTICS_PROPERTY_IN_USE`: A hosted website still adds the site’s tracker to its pages (turn
@@ -9888,9 +9341,6 @@ export interface AnalyticsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `ANALYTICS_PROPERTY_NOT_FOUND`: propertyId does not name a site of this account. Recovery:
    *   `analytics.properties.list`.
    * - `ANALYTICS_PROPERTY_ARCHIVED`: The site is archived and accepts no events. Recovery:
@@ -9915,6 +9365,7 @@ export interface AnalyticsFlatMethods {
    *
    * Returns every active site of the account (archived ones with includeArchived), oldest first. Use
    * analytics.properties.get for tracker liveness and analytics.traffic.overview.get for traffic.
+   * Use include for replayMaskTextSelector or replayBlockSelector.
    *
    * Operation `analytics.properties.list` (query, stable, contract v1).
    * Cursor-paginated: `iterate("analytics.properties.list", input)` walks every page.
@@ -9963,9 +9414,6 @@ export interface AnalyticsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `ANALYTICS_PROPERTY_NOT_FOUND`: propertyId does not name a site of this account. Recovery:
    *   `analytics.properties.list`.
    * - `ANALYTICS_PROPERTY_ARCHIVED`: The site is archived and cannot change. Recovery:
@@ -10063,9 +9511,6 @@ export interface AnalyticsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `ANALYTICS_RECORDING_NOT_FOUND`: recordingId does not name a recording of this account.
    *   Recovery: `analytics.recordings.list`.
    * - `ANALYTICS_REPLAY_UNAVAILABLE`: Session replay storage is not configured on this deployment, so
@@ -10263,7 +9708,7 @@ export interface AnalyticsFlatMethods {
    * owners and admins can create shared reports. It runs nothing; use analytics.reportResults.get
    * for the figures.
    *
-   * Operation `analytics.reports.create` (mutation, beta, contract v2).
+   * Operation `analytics.reports.create` (mutation, beta, contract v3).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
    * set, and its retries reuse that key.
    * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -10273,9 +9718,6 @@ export interface AnalyticsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    *
    * @example Save a report of new clients by source
    * ```ts
@@ -10326,9 +9768,6 @@ export interface AnalyticsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    *
    * @example Delete a report that is no longer used
    * ```ts
@@ -10387,7 +9826,8 @@ export interface AnalyticsFlatMethods {
    *
    * Returns saved report definitions the caller can access: their own reports and shared ones, or
    * all account reports for owners and admins, each with canEdit and canDelete capabilities. Run one
-   * with analytics.reportResults.get or create one with analytics.reports.create.
+   * with analytics.reportResults.get or create one with analytics.reports.create. Use include for
+   * description. Read one with analytics.reports.get.
    *
    * Operation `analytics.reports.list` (query, beta, contract v2).
    * Cursor-paginated: `iterate("analytics.reports.list", input)` walks every page.
@@ -10432,9 +9872,6 @@ export interface AnalyticsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    *
    * @example minimal request
    * ```ts
@@ -10490,9 +9927,6 @@ export interface AnalyticsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    *
    * @example minimal request
    * ```ts
@@ -10524,9 +9958,6 @@ export interface AnalyticsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    *
    * @example minimal request
    * ```ts
@@ -10550,7 +9981,7 @@ export interface AnalyticsFlatMethods {
    * members. A new schedule starts active; omit paused to keep the current pause state of an
    * existing one.
    *
-   * Operation `analytics.reports.schedule.update` (mutation, beta, contract v2).
+   * Operation `analytics.reports.schedule.update` (mutation, beta, contract v3).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
    * set, and its retries reuse that key.
    * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -10560,9 +9991,6 @@ export interface AnalyticsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `ANALYTICS_REPORT_RECIPIENT_NOT_MEMBER`: One or more recipient user IDs are not active members
    *   of the account. Recovery: `users.memberships.list`.
    * - `ANALYTICS_REPORT_RECIPIENT_CANNOT_VIEW`: A recipient cannot view the report because it is
@@ -10597,7 +10025,7 @@ export interface AnalyticsFlatMethods {
    * change; a definition replaces the whole previous definition. Only the report owner or an account
    * admin can edit, and only owners and admins can make a report shared.
    *
-   * Operation `analytics.reports.update` (mutation, beta, contract v2).
+   * Operation `analytics.reports.update` (mutation, beta, contract v3).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
    * set, and its retries reuse that key.
    * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -10607,9 +10035,6 @@ export interface AnalyticsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    *
    * @example Switch a saved report to monthly grouping
    * ```ts
@@ -10782,9 +10207,6 @@ export interface AnalyticsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `ANALYTICS_PROPERTY_NOT_FOUND`: propertyId does not name a site of this account. Recovery:
    *   `analytics.properties.list`.
    * - `ANALYTICS_SEGMENT_DEFINITION_INVALID`: The name is empty or longer than 120 characters, or no
@@ -10826,9 +10248,6 @@ export interface AnalyticsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `ANALYTICS_SEGMENT_NOT_FOUND`: segmentId does not name a segment of this account (or it is not a
    *   segment of the site named). Recovery: `analytics.segments.list`.
    *
@@ -10891,9 +10310,6 @@ export interface AnalyticsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `ANALYTICS_SEGMENT_NOT_FOUND`: segmentId does not name a segment of this account (or it is not a
    *   segment of the site named). Recovery: `analytics.segments.list`.
    * - `ANALYTICS_SEGMENT_ARCHIVED`: The segment is archived and can no longer change. Recovery:
@@ -10934,9 +10350,6 @@ export interface AnalyticsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `ANALYTICS_PROPERTY_NOT_FOUND`: propertyId does not name an active site of this account.
    *   Recovery: `analytics.properties.list`.
    * - `ANALYTICS_SERVER_EVENT_INVALID`: eventId, name, valueCents, currency or occurredAt breaks its
@@ -11242,9 +10655,6 @@ export interface AnalyticsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `ANALYTICS_PROPERTY_NOT_FOUND`: propertyId does not name a site of this account. Recovery:
    *   `analytics.properties.list`.
    * - `ANALYTICS_NOTIFICATION_LIMIT`: You already have 50 Web Vitals alerts in this account. Recovery:
@@ -11283,9 +10693,6 @@ export interface AnalyticsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `ANALYTICS_WEB_VITALS_ALERT_NOT_FOUND`: alertId does not name one of your Web Vitals alerts in
    *   this account. Recovery: `analytics.webVitals.alerts.list`.
    *
@@ -11350,9 +10757,6 @@ export interface AnalyticsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `ANALYTICS_WEB_VITALS_ALERT_NOT_FOUND`: alertId does not name one of your Web Vitals alerts in
    *   this account. Recovery: `analytics.webVitals.alerts.list`.
    *

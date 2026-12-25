@@ -1,10 +1,10 @@
+import { isMoreflowError, MoreflowSdkError, operationErrorInit } from '@moreflow/sdk-internal/errors';
+import { retryAfterSecondsFrom } from '@moreflow/sdk-internal/retry';
+import { createRandomId, isRecord } from '@moreflow/sdk-internal/values';
 import { type ApiFieldViolation, fieldViolationsOf } from './field-violations.js';
-import { isMoreflowError, MoreflowSdkError, operationErrorInit } from './internal/errors.js';
-import { retryAfterSecondsFrom } from './internal/retry.js';
-import { createRandomId, isRecord } from './internal/values.js';
 import { type ApiNextAction, isNextAction } from './next-action.js';
 import { type CursorPaginationFailure, followCursorPages, type OperationCursorPage } from './pagination.js';
-import { type OperationCallResponse, parseResponseMetadata } from './response-metadata.js';
+import { type ApiWireId, type OperationCallResponse, parseResponseMetadata } from './response-metadata.js';
 
 export type { ApiNextAction } from './next-action.js';
 export type { OperationCursorPage } from './pagination.js';
@@ -12,8 +12,9 @@ export type { OperationCursorPage } from './pagination.js';
 export {
   type ApiRateLimitMetadata,
   type ApiResponseMetadata,
+  type ApiWireId,
   type OperationCallResponse,
-  parseResponseMetadata
+  parseResponseMetadata,
 } from './response-metadata.js';
 
 export type ApiJsonPrimitive = string | number | boolean | null;
@@ -30,7 +31,7 @@ export const apiErrorCategories = [
   'ABORTED',
   'RESOURCE_EXHAUSTED',
   'UNAVAILABLE',
-  'INTERNAL'
+  'INTERNAL',
 ] as const;
 
 export type ApiErrorCategory = (typeof apiErrorCategories)[number];
@@ -39,15 +40,6 @@ export type ApiRecovery = {
   operation: string;
   args?: ApiJsonObject | undefined;
   requiredFields?: string[] | undefined;
-};
-
-/** One error a public operation declares at design time, with its recovery or next action. */
-export type PublicApiDeclaredError = {
-  category: ApiErrorCategory;
-  code: string;
-  when: string;
-  recovery?: ApiRecovery;
-  nextAction?: ApiNextAction;
 };
 
 /** The header that names the client account a partner credential acts in. */
@@ -98,7 +90,7 @@ export const agentApprovalHeader = 'x-moreflow-agent-approval';
  */
 export interface AgentApprovalDetails {
   approvalToken: string;
-  approvalId: string | undefined;
+  approvalId: ApiWireId<'FlowApprovalId'> | undefined;
   idempotencyKey: string | undefined;
   /** `pending` until the person approves, `approved` while it waits for its retry. */
   state: string | undefined;
@@ -138,7 +130,7 @@ export interface MoreflowApiClientOptions {
    * the API answers before running the operation. Defaults to 2; 0 disables.
    */
   maxRetries?: number | undefined;
-  /** Timeout per attempt in milliseconds. Defaults to no timeout. */
+  /** Integer milliseconds per attempt (0–2147483647). Zero schedules immediate expiry. Defaults to no timeout. */
   timeoutMs?: number | undefined;
 }
 
@@ -176,11 +168,6 @@ export type OperationCallPolicy = {
    * write the server deduplicates by its idempotency key.
    */
   replaySafe: boolean;
-  /**
-   * The errors the operation declares, for `declaredRecovery`. Read only when
-   * a call fails, so a getter may parse them lazily.
-   */
-  readonly declaredErrors: readonly PublicApiDeclaredError[];
 };
 
 /** A v4 UUID idempotency key from Web Crypto; throws when Web Crypto is unavailable. */
@@ -220,20 +207,16 @@ function clientError(code: ApiClientErrorCode, message: string, status?: number)
       : code === 'INVALID_RESPONSE'
         ? 'INTERNAL'
         : code === 'UNSAFE_BASE_URL' || code === 'NOT_PAGINATED'
-        ? 'INVALID_ARGUMENT'
-        : code === 'NETWORK_ERROR' || code === 'REQUEST_TIMEOUT'
-        ? 'UNAVAILABLE'
-        : statusCategory(status ?? 500);
+          ? 'INVALID_ARGUMENT'
+          : code === 'NETWORK_ERROR' || code === 'REQUEST_TIMEOUT'
+            ? 'UNAVAILABLE'
+            : statusCategory(status ?? 500);
   return { category, code, message, recovery: null, details: status === undefined ? {} : { statusCode: status } };
 }
 
 function errorFromBody(value: unknown, status: number): Record<string, unknown> | ApiClientError {
   if (isRecord(value) && isRecord(value.error)) return value.error;
-  return clientError(
-    'REQUEST_FAILED',
-    'The Moreflow API returned an error without a structured error body.',
-    status
-  );
+  return clientError('REQUEST_FAILED', 'The Moreflow API returned an error without a structured error body.', status);
 }
 
 /** A response body: its JSON value when it parsed, else its raw text (`undefined` when empty). */
@@ -262,7 +245,7 @@ export type MoreflowApiErrorShape = {
 /** What a failed call knows when it builds its error. */
 export type MoreflowApiErrorInput<
   Id extends string = string,
-  ErrorBody extends MoreflowApiErrorShape = MoreflowApiErrorShape
+  ErrorBody extends MoreflowApiErrorShape = MoreflowApiErrorShape,
 > = {
   operationId: Id;
   status?: number | undefined;
@@ -270,48 +253,37 @@ export type MoreflowApiErrorInput<
   response?: Response;
   responseBody?: unknown;
   cause?: unknown;
-  declaredErrors?: readonly PublicApiDeclaredError[];
 };
 
 export class MoreflowApiErrorBase<
   Id extends string = string,
   ErrorBody extends MoreflowApiErrorShape = MoreflowApiErrorShape,
-  ErrorCode extends string = ErrorBody['code']
+  ErrorCode extends string = ErrorBody['code'],
 > extends MoreflowSdkError<ErrorCode> {
   override readonly code: ErrorCode;
-  override readonly recovery: ApiRecovery | undefined;
+  declare readonly recovery: ApiRecovery | undefined;
   readonly operationId: Id;
   readonly error: ErrorBody;
   readonly response: Response | undefined;
-  private readonly declaredErrorsForOperation: readonly PublicApiDeclaredError[];
 
   constructor(input: MoreflowApiErrorInput<Id, ErrorBody>) {
     const init = operationErrorInit({
-      responseBody: { error: input.error },
+      responseBody: { ...(isRecord(input.responseBody) ? input.responseBody : {}), error: input.error },
       status: input.status,
       fallbackMessage: 'The Moreflow API request failed',
-      cause: input.cause
+      cause: input.cause,
     });
     super({
       ...init,
       responseBody: input.responseBody,
       retryable: input.error.code === 'REQUEST_TIMEOUT' || init.retryable,
-      requestId: init.requestId ?? input.response?.headers.get('x-request-id') ?? undefined
+      requestId: init.requestId ?? input.response?.headers.get('x-request-id') ?? undefined,
     });
     this.code = input.error.code as ErrorCode;
-    const recovery = input.error.recovery;
-    this.recovery = recovery
-      ? {
-          operation: recovery.operation,
-          ...(recovery.args !== undefined ? { args: recovery.args } : {}),
-          ...(recovery.requiredFields !== undefined ? { requiredFields: recovery.requiredFields } : {})
-        }
-      : undefined;
     this.name = 'MoreflowApiError';
     this.operationId = input.operationId;
     this.error = input.error;
     this.response = input.response;
-    this.declaredErrorsForOperation = input.declaredErrors ?? [];
   }
 
   get category(): ApiErrorCategory {
@@ -319,25 +291,9 @@ export class MoreflowApiErrorBase<
     return isApiErrorCategory(category) ? category : 'INTERNAL';
   }
 
-  /**
-   * The recovery to follow: the runtime error's own recovery when the server
-   * sent one, otherwise the recovery the operation contract declares for this
-   * error code, so a caller always has a navigational next step.
-   */
-  get declaredRecovery(): ApiRecovery | undefined {
-    if (this.recovery) return this.recovery;
-    return this.declaredErrorsForOperation.find((declared) => declared.code === this.code)?.recovery;
-  }
-
-  /**
-   * The next step for an error no operation recovers (`recovery` is then
-   * absent): the runtime error's own `nextAction`, otherwise the one the
-   * operation contract declares for this error code.
-   */
   get nextAction(): ApiNextAction | undefined {
     const runtime: unknown = this.error.nextAction;
-    if (isNextAction(runtime)) return runtime;
-    return this.declaredErrorsForOperation.find((declared) => declared.code === this.code)?.nextAction;
+    return isNextAction(runtime) ? runtime : undefined;
   }
 
   /**
@@ -369,7 +325,7 @@ export class MoreflowApiErrorBase<
       state: text('state'),
       expiresAt: text('expiresAt'),
       reviewUrl: text('reviewUrl'),
-      reviewPath: text('reviewPath')
+      reviewPath: text('reviewPath'),
     };
   }
 
@@ -377,7 +333,6 @@ export class MoreflowApiErrorBase<
   get retryAfterSeconds(): number | undefined {
     return retryAfterSecondsFrom(this.response?.headers.get('retry-after'), this.details);
   }
-
 }
 
 /**
@@ -402,7 +357,9 @@ export function normalizeBaseUrl(baseUrl: string): string {
 }
 
 function isLoopbackHost(hostname: string): boolean {
-  return hostname === 'localhost' || hostname === '127.0.0.1' || hostname === '[::1]' || hostname.endsWith('.localhost');
+  return (
+    hostname === 'localhost' || hostname === '127.0.0.1' || hostname === '[::1]' || hostname.endsWith('.localhost')
+  );
 }
 
 /**
@@ -465,6 +422,13 @@ function nonEmptyKey(value: unknown): string | undefined {
   return typeof value === 'string' && value.trim().length > 0 ? value.trim() : undefined;
 }
 
+function attemptTimeout(value: number | undefined): number | undefined {
+  if (value !== undefined && (!Number.isInteger(value) || value < 0 || value > 2_147_483_647)) {
+    throw new RangeError('timeoutMs must be an integer from 0 to 2147483647.');
+  }
+  return value;
+}
+
 function retryCount(value: number | undefined): number {
   if (value === undefined) return defaultMaxRetries;
   if (!Number.isInteger(value) || value < 0) throw new Error('maxRetries must be a non-negative integer.');
@@ -512,11 +476,7 @@ function combineSignals(signals: ReadonlyArray<AbortSignal | undefined>): AbortS
  * the caller. A write is replayed only when the server deduplicates it by its
  * idempotency key; a 429 is answered before the operation runs.
  */
-function retryDelayMs(
-  error: MoreflowApiErrorBase,
-  attempt: number,
-  replaySafe: boolean
-): number | undefined {
+function retryDelayMs(error: MoreflowApiErrorBase, attempt: number, replaySafe: boolean): number | undefined {
   const transient = error.retryable;
   if (error.status !== 429 && !(transient && replaySafe)) return undefined;
   const retryAfterSeconds = error.retryAfterSeconds;
@@ -584,7 +544,7 @@ export class MoreflowOperationTransport {
     if (!fetchImpl) throw new Error('The Moreflow API client requires fetchImpl or a global fetch.');
     this.fetchImpl = fetchImpl.bind(globalThis);
     this.maxRetries = retryCount(options.maxRetries);
-    this.timeoutMs = options.timeoutMs;
+    this.timeoutMs = attemptTimeout(options.timeoutMs);
   }
 
   /** Builds the error a failed call throws; the generated client narrows it to its typed error. */
@@ -631,7 +591,7 @@ export class MoreflowOperationTransport {
     const url = `${this.baseUrl}/operations/${encodeURIComponent(operationId)}`;
     const serializedBody = JSON.stringify(body);
     const maxRetries = options.maxRetries === undefined ? this.maxRetries : retryCount(options.maxRetries);
-    const timeoutMs = options.timeoutMs ?? this.timeoutMs;
+    const timeoutMs = attemptTimeout(options.timeoutMs) ?? this.timeoutMs;
 
     for (let attempt = 0; ; attempt += 1) {
       // Resolved per attempt, outside the retry catch: a provider's own error propagates as thrown.
@@ -643,19 +603,17 @@ export class MoreflowOperationTransport {
         throw this.createError({
           operationId,
           error: clientError('UNSAFE_BASE_URL', refusal),
-          declaredErrors: policy.declaredErrors
         });
       }
       if (options.signal?.aborted) {
         throw this.createError({
           operationId,
           error: clientError('ABORTED', 'The request was aborted by the caller.'),
-          declaredErrors: policy.declaredErrors
         });
       }
       const request: PreparedRequest = { url, headers: attemptHeaders, body: serializedBody };
       try {
-        return await this.send(operationId, policy, request, options.signal, timeoutMs);
+        return await this.send(operationId, request, options.signal, timeoutMs);
       } catch (error) {
         if (!(error instanceof MoreflowApiErrorBase) || attempt >= maxRetries) throw error;
         const delay = retryDelayMs(error, attempt, policy.replaySafe);
@@ -665,7 +623,6 @@ export class MoreflowOperationTransport {
             operationId,
             error: clientError('ABORTED', 'The request was aborted before its retry.'),
             cause: error,
-            declaredErrors: policy.declaredErrors
           });
         }
       }
@@ -694,7 +651,6 @@ export class MoreflowOperationTransport {
           status: failure.status,
           error: clientError(failure.code, failure.message, failure.status),
           responseBody: failure.body,
-          declaredErrors: policy.declaredErrors
         })
     );
   }
@@ -740,7 +696,6 @@ export class MoreflowOperationTransport {
 
   private async send(
     operationId: string,
-    policy: OperationCallPolicy,
     request: PreparedRequest,
     callerSignal: AbortSignal | undefined,
     timeoutMs: number | undefined
@@ -754,7 +709,7 @@ export class MoreflowOperationTransport {
         method: 'POST',
         headers: request.headers,
         body: request.body,
-        ...(signal ? { signal } : {})
+        ...(signal ? { signal } : {}),
       });
       read = await readJson(response);
     } catch (cause) {
@@ -766,7 +721,7 @@ export class MoreflowOperationTransport {
               'NETWORK_ERROR',
               cause instanceof Error ? cause.message : 'The Moreflow API request failed before a response was received.'
             );
-      throw this.createError({ operationId, error, cause, declaredErrors: policy.declaredErrors });
+      throw this.createError({ operationId, error, cause });
     }
 
     if (response.ok && !read.parsed) {
@@ -780,7 +735,6 @@ export class MoreflowOperationTransport {
         ),
         response,
         responseBody: read.text,
-        declaredErrors: policy.declaredErrors
       });
     }
     const body = read.parsed ? read.value : undefined;
@@ -791,7 +745,6 @@ export class MoreflowOperationTransport {
         error: errorFromBody(body, response.status) as MoreflowApiErrorShape,
         response,
         responseBody: body,
-        declaredErrors: policy.declaredErrors
       });
     }
     return { body, metadata: parseResponseMetadata(response.status, response.headers) };

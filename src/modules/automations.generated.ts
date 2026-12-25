@@ -1,185 +1,195 @@
 // Generated from the public operation registry and committed contract snapshots by
 // scripts/generate-public-api-client.ts. Do not hand-edit this file.
 
-import type { ApiJsonValue, ApiClientId, OperationInvoker, PublicApiOperationMetadata, RequestOptions } from '../client-core.js';
-import { declaredErrors } from '../error-templates.generated.js';
-import type { ApiOperationError, AutomationsCreateOutput, AutomationsDraftsGetOutput, AutomationsDraftsGetOutputEdges, AutomationsDraftsGetOutputNodes, AutomationsDraftsUpdateInputEdges, AutomationsDraftsUpdateInputNodes, AutomationsDraftsUpdateOutputIssues, AutomationsRunsActionExecutionsListOutputItems, AutomationsRunsCancelOutput, AutomationsRunsExternalOperationsListOutputItems, AutomationsRunsGetOutputWaits, AutomationsSimulationsCreateOutput } from '../shared-types.generated.js';
+import type { ApiJsonValue, OperationInvoker, PublicApiOperationMetadata, RequestOptions } from '../client-core.js';
+
+import type { ApiOperationError, StandardApiErrorCode, AutomationsCreateOutput, AutomationsDraftsGetOutput, AutomationsDraftsGetOutputEdges, AutomationsDraftsGetOutputNodes, AutomationsDraftsUpdateInputEdges, AutomationsDraftsUpdateInputNodes, AutomationsDraftsUpdateOutputIssues, AutomationsRunsActionExecutionsListOutputItems, AutomationsRunsCancelOutput, AutomationsRunsExternalOperationsListOutputItems, AutomationsRunsGetOutputWaits, AutomationsSimulationsCreateOutput } from '../shared-types.generated.js';
 
 export type AutomationsContractMap = {
   "automations.create": {
     input: { name: string; description?: (string) | (null) | undefined; folderId?: (string) | (null) | undefined; triggerEvent?: string | undefined; authoringRunId?: string | undefined; } & { confirm?: true | undefined; };
     output: AutomationsCreateOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
   };
   "automations.deadLetters.list": {
-    input: { runId?: string | undefined; status?: ("open") | ("retrying") | ("resolved") | ("ignored") | ("expired") | undefined; cursor?: string | undefined; orderBy?: ("createdAt asc") | ("createdAt desc") | undefined; limit?: number | undefined; };
-    output: { items: Array<{ id: string; runId: string; nodeId: (string) | (null); status: ("open") | ("retrying") | ("resolved") | ("ignored") | ("expired"); reason: string; error: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>; recovery: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null); resolvedByUserId: (string) | (null); resolvedAt: (string) | (null); createdAt: string; updatedAt: string; ageMs: number; run: ({ id: string; automationId: string; liveVersionId: string; mode: ("live") | ("simulation"); status: ("queued") | ("running") | ("waiting") | ("succeeded") | ("failed") | ("cancelled") | ("dead_lettered") | ("skipped"); triggerEvent: string; sourceEventId: (string) | (null); attemptNumber: number; parentRunId: (string) | (null); workflowId: (string) | (null); }) | (null); }>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+    input: { include?: Array<("run") | ("recovery")> | undefined; runId?: string | undefined; status?: ("open") | ("retrying") | ("resolved") | ("ignored") | ("expired") | undefined; cursor?: string | undefined; orderBy?: ("createdAt asc") | ("createdAt desc") | undefined; limit?: number | undefined; };
+    output: { items: Array<{ id: string; runId: string; nodeId: (string) | (null); status: ("open") | ("retrying") | ("resolved") | ("ignored") | ("expired"); reason: string; error: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>; recovery: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null); resolvedByUserId: (string) | (null); resolvedAt: (string) | (null); createdAt: string; updatedAt: string; ageMs: number; run: ({ id: string; automationId: string; liveVersionId: (string) | (null); mode: ("live") | ("simulation"); status: ("queued") | ("running") | ("waiting") | ("succeeded") | ("failed") | ("cancelled") | ("dead_lettered") | ("skipped"); triggerEvent: string; sourceEventId: (string) | (null); attemptNumber: number; parentRunId: (string) | (null); workflowId: (string) | (null); }) | (null); }>; nextCursor: (string) | (null); };
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
   };
   "automations.definitions.list": {
-    input: { kind?: ("trigger") | ("action") | ("filter") | ("wait") | ("join") | ("path") | undefined; category?: string | undefined; query?: string | undefined; includeUnavailable?: boolean | undefined; cursor?: string | undefined; limit?: number | undefined; };
+    input: { include?: Array<("description") | ("configSchema") | ("defaultConfig") | ("sampleConfig") | ("outputs")> | undefined; kind?: ("trigger") | ("action") | ("filter") | ("wait") | ("join") | ("path") | undefined; category?: string | undefined; query?: string | undefined; includeUnavailable?: boolean | undefined; cursor?: string | undefined; limit?: number | undefined; };
     output: { items: Array<{ id: string; kind: ("trigger") | ("action") | ("filter") | ("wait") | ("join") | ("path"); category: string; family: (string) | (null); availability: ("available") | ("unavailable") | ("deprecated"); label: string; description: string; configVersion: number; configSchema: (string) | (number) | (boolean) | (null) | (Array<(string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>); defaultConfig: (string) | (number) | (boolean) | (null) | (Array<(string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>); sampleConfig: (string) | (number) | (boolean) | (null) | (Array<(string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>); outputs: Array<{ key: string; label: string; dataType: ("string") | ("email") | ("number") | ("date") | ("phone") | ("boolean") | ("url") | ("unknown"); enumValues: (Array<string>) | (null); }>; supportsExistingSimulationData: boolean; }>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
   };
   "automations.delete": {
     input: { automationId: string; } & { confirm?: true | undefined; };
     output: AutomationsCreateOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_STATE_TRANSITION")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "INVALID_STATE_TRANSITION">;
   };
   "automations.drafts.get": {
     input: { automationId: string; };
     output: AutomationsDraftsGetOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode>;
   };
   "automations.drafts.update": {
-    input: { automationId: string; graph: { nodes: Array<AutomationsDraftsUpdateInputNodes>; edges?: Array<AutomationsDraftsUpdateInputEdges> | undefined; }; expectedDraftUpdatedAt?: string | undefined; } & { confirm?: true | undefined; };
-    output: { id: string; automationId: string; graph: { nodes: Array<AutomationsDraftsGetOutputNodes>; edges: Array<AutomationsDraftsGetOutputEdges>; }; compiledArtifact: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>; status: ("draft") | ("published") | ("retired"); updatedByUserId: (string) | (null); createdAt: string; updatedAt: string; validation: { valid: boolean; issues: Array<AutomationsDraftsUpdateOutputIssues>; validatedAt: string; }; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("CONFLICT") | ("GRAPH_LEGACY_ALIAS")>;
+    input: { automationId: string; graph: { nodes: Array<AutomationsDraftsUpdateInputNodes>; edges?: Array<AutomationsDraftsUpdateInputEdges> | undefined; clientRules?: { entry?: ("every_time") | ("once_per_client") | ("not_while_active") | undefined; exitEvents?: Array<string> | undefined; } | undefined; }; expectedDraftUpdatedAt?: string | undefined; } & { confirm?: true | undefined; };
+    output: { id: string; automationId: string; graph: { nodes: Array<AutomationsDraftsGetOutputNodes>; edges: Array<AutomationsDraftsGetOutputEdges>; clientRules: ({ entry: ("every_time") | ("once_per_client") | ("not_while_active"); exitEvents: Array<string>; }) | (null); }; compiledArtifact: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>; status: ("draft") | ("published") | ("retired"); updatedByUserId: (string) | (null); createdAt: string; updatedAt: string; validation: { valid: boolean; issues: Array<AutomationsDraftsUpdateOutputIssues>; validatedAt: string; }; };
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "CONFLICT" | "GRAPH_LEGACY_ALIAS">;
   };
   "automations.editor.update": {
-    input: { automationId: string; name?: string | undefined; graph: { nodes: Array<AutomationsDraftsUpdateInputNodes>; edges?: Array<AutomationsDraftsUpdateInputEdges> | undefined; }; expectedDraftUpdatedAt?: string | undefined; } & { confirm?: true | undefined; };
-    output: { id: string; automation: AutomationsCreateOutput; draftVersion: AutomationsDraftsGetOutput; graph: { nodes: Array<AutomationsDraftsGetOutputNodes>; edges: Array<AutomationsDraftsGetOutputEdges>; }; validation: { valid: boolean; issues: Array<AutomationsDraftsUpdateOutputIssues>; validatedAt: string; }; capabilities: { canPublish: boolean; canEdit: boolean; canArchive: boolean; canSimulate: boolean; publishBlockers: Array<{ code: string; message: string; }>; }; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("CONFLICT") | ("GRAPH_LEGACY_ALIAS")>;
+    input: { automationId: string; name?: string | undefined; graph: { nodes: Array<AutomationsDraftsUpdateInputNodes>; edges?: Array<AutomationsDraftsUpdateInputEdges> | undefined; clientRules?: { entry?: ("every_time") | ("once_per_client") | ("not_while_active") | undefined; exitEvents?: Array<string> | undefined; } | undefined; }; expectedDraftUpdatedAt?: string | undefined; } & { confirm?: true | undefined; };
+    output: { id: string; automation: AutomationsCreateOutput; draftVersion: AutomationsDraftsGetOutput; graph: { nodes: Array<AutomationsDraftsGetOutputNodes>; edges: Array<AutomationsDraftsGetOutputEdges>; clientRules: ({ entry: ("every_time") | ("once_per_client") | ("not_while_active"); exitEvents: Array<string>; }) | (null); }; validation: { valid: boolean; issues: Array<AutomationsDraftsUpdateOutputIssues>; validatedAt: string; }; capabilities: { canPublish: boolean; canEdit: boolean; canArchive: boolean; canSimulate: boolean; publishBlockers: Array<{ code: string; message: string; }>; }; };
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "CONFLICT" | "GRAPH_LEGACY_ALIAS">;
   };
   "automations.emailTemplateUsage.get": {
     input: { templateId: string; limit?: number | undefined; };
     output: { id: string; inUse: boolean; automations: Array<{ id: string; name: string; status: ("draft") | ("active") | ("paused") | ("archived"); published: boolean; }>; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode>;
   };
   "automations.failedRuns.acknowledgement.update": {
     input: { runId: string; acknowledged: boolean; };
     output: { id: string; runId: string; automationId: string; acknowledged: boolean; previouslyAcknowledged: boolean; acknowledgedAt: (string) | (null); acknowledgedByUserId: (string) | (null); changedRunCount: number; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
   };
   "automations.failedRuns.list": {
     input: { automationId?: string | undefined; cursor?: string | undefined; limit?: number | undefined; includeAcknowledged?: boolean | undefined; failedStartAt?: string | undefined; };
     output: { items: Array<{ runId: string; automationId: string; automationName: string; status: string; failedAt: string; failedStep: { nodeId: (string) | (null); }; error: { code: string; category: string; recoverability: ("caller_action") | ("retryable") | ("operator_action") | ("not_recoverable"); retryable: boolean; message: (string) | (null); recovery: ({ operation: string; }) | (null); }; occurrenceCount: number; firstFailedAt: string; acknowledgedAt: (string) | (null); acknowledgedByUserId: (string) | (null); canManage: boolean; }>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
   };
   "automations.get": {
     input: { automationId: string; };
     output: AutomationsCreateOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode>;
   };
   "automations.graphDiagnostics.get": {
-    input: { graph: { nodes: Array<AutomationsDraftsUpdateInputNodes>; edges?: Array<AutomationsDraftsUpdateInputEdges> | undefined; }; };
-    output: { id: string; valid: boolean; graphRevision: string; graph: { nodes: Array<AutomationsDraftsGetOutputNodes>; edges: Array<AutomationsDraftsGetOutputEdges>; }; diagnostics: Array<{ code: ("DUPLICATE_NODE_ID") | ("INVALID_EDGE") | ("CYCLE_DETECTED") | ("INVALID_TRIGGER_COUNT") | ("UNREACHABLE_NODE") | ("PLACEHOLDER_NODE") | ("UNKNOWN_NODE_DEFINITION") | ("UNAVAILABLE_ACTION_DEFINITION") | ("UNSUPPORTED_ACTION_RUNTIME") | ("INVALID_NODE_CONFIG") | ("INVALID_BRANCH_TARGET") | ("UNKNOWN_VARIABLE_REFERENCE") | ("UNREACHABLE_VARIABLE_REFERENCE") | ("VARIABLE_TYPE_MISMATCH") | ("GRAPH_NODE_LIMIT_EXCEEDED") | ("WAIT_DURATION_LIMIT_EXCEEDED") | ("AGGREGATE_WAIT_DURATION_LIMIT_EXCEEDED"); message: string; nodeId: (string) | (null); edgeId: (string) | (null); targetNodeId: (string) | (null); path: Array<string>; variableId: (string) | (null); definitionId: (string) | (null); configIssue: (string) | (null); configIssueCode: (string) | (null); configField: (string) | (null); configPath: Array<string>; expectedDataType: (("string") | ("email") | ("number") | ("date") | ("phone") | ("boolean") | ("url") | ("unknown")) | (null); actualDataType: (("string") | ("email") | ("number") | ("date") | ("phone") | ("boolean") | ("url") | ("unknown")) | (null); severity: ("error") | ("warning"); scope: ("graph") | ("node") | ("edge"); blocksSave: boolean; blocksSimulation: boolean; blocksPublish: boolean; category: string; recoverability: string; recovery: { code: string; operation: (string) | (null); nodeId: (string) | (null); edgeId: (string) | (null); targetNodeId: (string) | (null); fieldKey: (string) | (null); }; }>; summary: { errorCount: number; warningCount: number; nodeIds: Array<string>; edgeIds: Array<string>; }; validatedAt: string; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    input: { graph: { nodes: Array<AutomationsDraftsUpdateInputNodes>; edges?: Array<AutomationsDraftsUpdateInputEdges> | undefined; clientRules?: { entry?: ("every_time") | ("once_per_client") | ("not_while_active") | undefined; exitEvents?: Array<string> | undefined; } | undefined; }; };
+    output: { id: string; valid: boolean; graphRevision: string; graph: { nodes: Array<AutomationsDraftsGetOutputNodes>; edges: Array<AutomationsDraftsGetOutputEdges>; clientRules: ({ entry: ("every_time") | ("once_per_client") | ("not_while_active"); exitEvents: Array<string>; }) | (null); }; diagnostics: Array<{ code: ("DUPLICATE_NODE_ID") | ("INVALID_EDGE") | ("CYCLE_DETECTED") | ("INVALID_TRIGGER_COUNT") | ("UNREACHABLE_NODE") | ("PLACEHOLDER_NODE") | ("UNKNOWN_NODE_DEFINITION") | ("UNAVAILABLE_ACTION_DEFINITION") | ("UNSUPPORTED_ACTION_RUNTIME") | ("INVALID_NODE_CONFIG") | ("INVALID_BRANCH_TARGET") | ("UNKNOWN_VARIABLE_REFERENCE") | ("UNREACHABLE_VARIABLE_REFERENCE") | ("VARIABLE_TYPE_MISMATCH") | ("GRAPH_NODE_LIMIT_EXCEEDED") | ("WAIT_DURATION_LIMIT_EXCEEDED") | ("AGGREGATE_WAIT_DURATION_LIMIT_EXCEEDED"); message: string; nodeId: (string) | (null); edgeId: (string) | (null); targetNodeId: (string) | (null); path: Array<string>; variableId: (string) | (null); definitionId: (string) | (null); configIssue: (string) | (null); configIssueCode: (string) | (null); configField: (string) | (null); configPath: Array<string>; expectedDataType: (("string") | ("email") | ("number") | ("date") | ("phone") | ("boolean") | ("url") | ("unknown")) | (null); actualDataType: (("string") | ("email") | ("number") | ("date") | ("phone") | ("boolean") | ("url") | ("unknown")) | (null); severity: ("error") | ("warning"); scope: ("graph") | ("node") | ("edge"); blocksSave: boolean; blocksSimulation: boolean; blocksPublish: boolean; category: string; recoverability: string; recovery: { code: string; operation: (string) | (null); nodeId: (string) | (null); edgeId: (string) | (null); targetNodeId: (string) | (null); fieldKey: (string) | (null); }; }>; summary: { errorCount: number; warningCount: number; nodeIds: Array<string>; edgeIds: Array<string>; }; validatedAt: string; };
+    error: ApiOperationError<StandardApiErrorCode>;
   };
   "automations.graphValidation.get": {
-    input: { graph: { nodes: Array<AutomationsDraftsUpdateInputNodes>; edges?: Array<AutomationsDraftsUpdateInputEdges> | undefined; }; };
-    output: { valid: boolean; issues: Array<AutomationsDraftsUpdateOutputIssues>; validatedAt: string; id: string; graph: { nodes: Array<AutomationsDraftsGetOutputNodes>; edges: Array<AutomationsDraftsGetOutputEdges>; }; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    input: { graph: { nodes: Array<AutomationsDraftsUpdateInputNodes>; edges?: Array<AutomationsDraftsUpdateInputEdges> | undefined; clientRules?: { entry?: ("every_time") | ("once_per_client") | ("not_while_active") | undefined; exitEvents?: Array<string> | undefined; } | undefined; }; };
+    output: { valid: boolean; issues: Array<AutomationsDraftsUpdateOutputIssues>; validatedAt: string; id: string; graph: { nodes: Array<AutomationsDraftsGetOutputNodes>; edges: Array<AutomationsDraftsGetOutputEdges>; clientRules: ({ entry: ("every_time") | ("once_per_client") | ("not_while_active"); exitEvents: Array<string>; }) | (null); }; };
+    error: ApiOperationError<StandardApiErrorCode>;
   };
   "automations.list": {
-    input: { folderId?: string | undefined; status?: ("draft") | ("active") | ("paused") | ("archived") | undefined; triggerEvent?: string | undefined; cursor?: string | undefined; limit?: number | undefined; };
+    input: { include?: Array<"description"> | undefined; folderId?: string | undefined; status?: ("draft") | ("active") | ("paused") | ("archived") | undefined; triggerEvent?: string | undefined; cursor?: string | undefined; limit?: number | undefined; };
     output: { items: Array<{ id: string; folderId: (string) | (null); name: string; description: (string) | (null); triggerEvent: (string) | (null); status: ("draft") | ("active") | ("paused") | ("archived"); statusReason: (string) | (null); createdByUserId: (string) | (null); authoringRunId: (string) | (null); approvedByUserId: (string) | (null); archivedAt: (string) | (null); createdAt: string; updatedAt: string; canManage: boolean; }>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
   };
   "automations.pause": {
     input: { automationId: string; } & { confirm?: true | undefined; };
     output: AutomationsCreateOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_STATE_TRANSITION")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "INVALID_STATE_TRANSITION">;
   };
   "automations.publications.create": {
     input: { automationId: string; expectedDraftUpdatedAt: string; triggerEvent?: string | undefined; } & { confirm?: true | undefined; };
-    output: { id: string; automationId: string; graph: { nodes: Array<AutomationsDraftsGetOutputNodes>; edges: Array<AutomationsDraftsGetOutputEdges>; }; compiledArtifact: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>; status: ("draft") | ("published") | ("retired"); updatedByUserId: (string) | (null); createdAt: string; updatedAt: string; versionNumber: number; triggerEvent: string; publishedByUserId: (string) | (null); publishedAt: string; retiredAt: (string) | (null); automationStatus: ("draft") | ("active") | ("paused") | ("archived"); activation: { activated: boolean; state: ("draft") | ("active") | ("paused") | ("archived"); }; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("CONFLICT")>;
+    output: { id: string; automationId: string; graph: { nodes: Array<AutomationsDraftsGetOutputNodes>; edges: Array<AutomationsDraftsGetOutputEdges>; clientRules: ({ entry: ("every_time") | ("once_per_client") | ("not_while_active"); exitEvents: Array<string>; }) | (null); }; compiledArtifact: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>; status: ("draft") | ("published") | ("retired"); updatedByUserId: (string) | (null); createdAt: string; updatedAt: string; versionNumber: number; triggerEvent: string; publishedByUserId: (string) | (null); publishedAt: string; retiredAt: (string) | (null); automationStatus: ("draft") | ("active") | ("paused") | ("archived"); activation: { activated: boolean; state: ("draft") | ("active") | ("paused") | ("archived"); }; };
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "CONFLICT">;
   };
   "automations.publishedLiveVersion.get": {
     input: { automationId: string; triggerEvent?: string | undefined; };
-    output: { id: string; automationId: string; graph: { nodes: Array<AutomationsDraftsGetOutputNodes>; edges: Array<AutomationsDraftsGetOutputEdges>; }; compiledArtifact: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>; status: ("draft") | ("published") | ("retired"); updatedByUserId: (string) | (null); createdAt: string; updatedAt: string; versionNumber: number; triggerEvent: string; publishedByUserId: (string) | (null); publishedAt: string; retiredAt: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    output: { id: string; automationId: string; graph: { nodes: Array<AutomationsDraftsGetOutputNodes>; edges: Array<AutomationsDraftsGetOutputEdges>; clientRules: ({ entry: ("every_time") | ("once_per_client") | ("not_while_active"); exitEvents: Array<string>; }) | (null); }; compiledArtifact: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>; status: ("draft") | ("published") | ("retired"); updatedByUserId: (string) | (null); createdAt: string; updatedAt: string; versionNumber: number; triggerEvent: string; publishedByUserId: (string) | (null); publishedAt: string; retiredAt: (string) | (null); };
+    error: ApiOperationError<StandardApiErrorCode>;
   };
   "automations.publishReview.get": {
     input: { automationId: string; };
-    output: { id: string; draftUpdatedAt: string; publishedVersionPresent: boolean; actionSummary: Array<string>; trigger: { before: (string) | (null); after: (string) | (null); }; topology: { addedNodes: Array<{ nodeId: string; kind: string; type: string; configKeys: Array<string>; }>; removedNodes: Array<{ nodeId: string; kind: string; type: string; configKeys: Array<string>; }>; changedNodes: Array<{ nodeId: string; kind: string; type: string; configKeys: Array<string>; changedConfigKeys: Array<string>; moved: boolean; }>; movedNodes: Array<{ nodeId: string; kind: string; type: string; configKeys: Array<string>; changedConfigKeys: Array<string>; moved: boolean; }>; addedEdges: Array<{ edgeId: (string) | (null); source: string; target: string; sourceHandle: (string) | (null); }>; removedEdges: Array<{ edgeId: (string) | (null); source: string; target: string; sourceHandle: (string) | (null); }>; }; runtimePolicyChanges: Array<{ nodeId: string; actionType: string; before: ((string) | (number) | (boolean) | (null)) | (Array<((string) | (number) | (boolean) | (null)) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (Record<string, ((string) | (number) | (boolean) | (null)) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>); after: ((string) | (number) | (boolean) | (null)) | (Array<((string) | (number) | (boolean) | (null)) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (Record<string, ((string) | (number) | (boolean) | (null)) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>); }>; activationImpact: { willActivate: boolean; currentState: string; nextState: string; }; secretHandling: { redacted: boolean; comparedByKeysOnly: boolean; }; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    output: { id: string; draftUpdatedAt: string; publishedVersionPresent: boolean; actionSummary: Array<string>; trigger: { before: (string) | (null); after: (string) | (null); }; clientRules: ({ before: { entry: ("every_time") | ("once_per_client") | ("not_while_active"); exitEvents: Array<string>; }; after: { entry: ("every_time") | ("once_per_client") | ("not_while_active"); exitEvents: Array<string>; }; }) | (null); topology: { addedNodes: Array<{ nodeId: string; kind: string; type: string; configKeys: Array<string>; }>; removedNodes: Array<{ nodeId: string; kind: string; type: string; configKeys: Array<string>; }>; changedNodes: Array<{ nodeId: string; kind: string; type: string; configKeys: Array<string>; changedConfigKeys: Array<string>; moved: boolean; }>; movedNodes: Array<{ nodeId: string; kind: string; type: string; configKeys: Array<string>; changedConfigKeys: Array<string>; moved: boolean; }>; addedEdges: Array<{ edgeId: (string) | (null); source: string; target: string; sourceHandle: (string) | (null); }>; removedEdges: Array<{ edgeId: (string) | (null); source: string; target: string; sourceHandle: (string) | (null); }>; }; runtimePolicyChanges: Array<{ nodeId: string; actionType: string; before: ((string) | (number) | (boolean) | (null)) | (Array<((string) | (number) | (boolean) | (null)) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (Record<string, ((string) | (number) | (boolean) | (null)) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>); after: ((string) | (number) | (boolean) | (null)) | (Array<((string) | (number) | (boolean) | (null)) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (Record<string, ((string) | (number) | (boolean) | (null)) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>); }>; activationImpact: { willActivate: boolean; currentState: string; nextState: string; }; secretHandling: { redacted: boolean; comparedByKeysOnly: boolean; }; };
+    error: ApiOperationError<StandardApiErrorCode>;
   };
   "automations.recoveryInspection.get": {
     input: { runId: string; };
     output: { runId: string; status: string; retryable: boolean; replayable: boolean; deadLetters: Array<{ id: string; nodeId: (string) | (null); reason: string; recovery: (Record<string, ((string) | (number) | (boolean) | (null)) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null); }>; blockers: Array<({ code: "RUN_STATUS_NOT_RETRYABLE"; status: ("queued") | ("running") | ("waiting") | ("succeeded") | ("failed") | ("cancelled") | ("dead_lettered") | ("skipped"); category: string; recoverability: string; }) | ({ code: "UNSAFE_PROVIDER_OPERATION"; externalOperationId: string; provider: string; status: string; category: string; recoverability: string; })>; events: Array<{ id: string; type: ("trigger_received") | ("node_execution") | ("node_started") | ("node_completed") | ("wait") | ("wait_scheduled") | ("wait_completed") | ("provider_operation") | ("dead_letter") | ("run_state") | ("log"); status: string; occurredAt: (string) | (null); createdAt: (string) | (null); nodeId: (string) | (null); data: Record<string, ((string) | (number) | (boolean) | (null)) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>; step: ({ nodeId: string; definitionId: (string) | (null); kind: (string) | (null); labelKey: (string) | (null); label: (string) | (null); }) | (null); summary: (Record<string, ((string) | (number) | (boolean) | (null)) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null); failure: ({ code: string; category: string; recoverability: string; actionType: (string) | (null); message: (string) | (null); context: (Record<string, ((string) | (number) | (boolean) | (null)) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null); recovery: ({ operation: (string) | (null); args: (Record<string, ((string) | (number) | (boolean) | (null)) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null); requiredFields: Array<string>; }) | (null); }) | (null); }>; audit: { operation: string; requiresOperator: boolean; }; id: string; capabilities: { canReconcile: boolean; canResolveDeadLetters: boolean; }; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode>;
+  };
+  "automations.results.list": {
+    input: { automationIds: Array<string>; days?: number | undefined; limit?: number | undefined; cursor?: string | undefined; };
+    output: { items: Array<{ automationId: string; days: number; startAt: string; windowDays: number; meetingsBooked: number; dealsWon: number; revenue: (Array<{ currency: string; amountCents: number; paymentCount: number; }>) | (null); }>; nextCursor: (string) | (null); };
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
+  };
+  "automations.results.outcomes.list": {
+    input: { automationId: string; kind: ("meeting") | ("deal") | ("payment"); days?: number | undefined; limit?: number | undefined; cursor?: string | undefined; };
+    output: { items: Array<{ id: string; kind: ("meeting") | ("deal") | ("payment"); clientId: string; clientName: (string) | (null); title: (string) | (null); occurredAt: string; lastStepAt: string; currency: (string) | (null); amountCents: (number) | (null); }>; nextCursor: (string) | (null); };
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
   };
   "automations.resume": {
     input: { automationId: string; } & { confirm?: true | undefined; };
     output: AutomationsCreateOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_STATE_TRANSITION")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "INVALID_STATE_TRANSITION">;
   };
   "automations.runs.actionExecutions.list": {
-    input: { runId: string; limit?: number | undefined; cursor?: string | undefined; orderBy?: ("createdAt asc") | ("createdAt desc") | undefined; };
+    input: { runId: string; limit?: number | undefined; cursor?: string | undefined; orderBy?: ("createdAt asc") | ("createdAt desc") | undefined; include?: Array<("input") | ("output") | ("error")> | undefined; };
     output: { items: Array<AutomationsRunsActionExecutionsListOutputItems>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
   };
   "automations.runs.cancel": {
     input: { runId: string; reason?: string | undefined; } & { confirm?: true | undefined; };
     output: AutomationsRunsCancelOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("TEMPORAL_CANCEL_FAILED")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "TEMPORAL_CANCEL_FAILED">;
   };
   "automations.runs.externalOperations.list": {
-    input: { runId: string; limit?: number | undefined; cursor?: string | undefined; orderBy?: ("createdAt asc") | ("createdAt desc") | undefined; };
+    input: { runId: string; limit?: number | undefined; cursor?: string | undefined; orderBy?: ("createdAt asc") | ("createdAt desc") | undefined; include?: Array<("request") | ("response") | ("reconciliation") | ("error")> | undefined; };
     output: { items: Array<AutomationsRunsExternalOperationsListOutputItems>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
   };
   "automations.runs.get": {
     input: { runId: string; collectionLimit?: number | undefined; };
-    output: { id: string; automationId: string; liveVersionId: (string) | (null); draftVersionId: (string) | (null); status: ("queued") | ("running") | ("waiting") | ("succeeded") | ("failed") | ("cancelled") | ("dead_lettered") | ("skipped"); mode: ("live") | ("simulation"); triggerEvent: string; sourceEventId: (string) | (null); workflowId: (string) | (null); parentRunId: (string) | (null); attemptNumber: number; retryReason: (string) | (null); retryActorId: (string) | (null); triggerPayload: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>; variables: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>; error: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null); queuedAt: string; startedAt: (string) | (null); finishedAt: (string) | (null); createdAt: string; updatedAt: string; affectedClient: (({ status: "authorized"; clientId: ApiClientId; offerId: (string) | (null); contractId: (string) | (null); }) | ({ status: ("restricted") | ("missing") | ("legacy_unlinked") | ("unavailable"); clientId: (ApiClientId) | (null); offerId: (string) | (null); contractId: (string) | (null); })) | (null); logs: Array<{ id: string; runId: string; nodeId: (string) | (null); level: ("debug") | ("info") | ("warn") | ("error"); message: string; data: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>; createdAt: string; }>; waits: Array<AutomationsRunsGetOutputWaits>; actionExecutions: Array<AutomationsRunsActionExecutionsListOutputItems>; deadLetters: Array<{ id: string; runId: string; nodeId: (string) | (null); status: ("open") | ("retrying") | ("resolved") | ("ignored") | ("expired"); reason: string; error: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>; recovery: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null); resolvedByUserId: (string) | (null); resolvedAt: (string) | (null); createdAt: string; updatedAt: string; }>; externalOperations: Array<AutomationsRunsExternalOperationsListOutputItems>; executionArtifact: ({ id: string; runId: string; compiledArtifact: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>; graphHash: (string) | (null); createdAt: string; }) | (null); collections: { logs: { count: number; truncated: boolean; nextCursor: (string) | (null); }; waits: { count: number; truncated: boolean; nextCursor: (string) | (null); }; actionExecutions: { count: number; truncated: boolean; nextCursor: (string) | (null); }; deadLetters: { count: number; truncated: boolean; nextCursor: (string) | (null); }; externalOperations: { count: number; truncated: boolean; nextCursor: (string) | (null); }; }; capabilities: { canCancel: boolean; canRetry: boolean; canReplay: boolean; }; partial: boolean; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    output: { id: string; automationId: string; liveVersionId: (string) | (null); draftVersionId: (string) | (null); status: ("queued") | ("running") | ("waiting") | ("succeeded") | ("failed") | ("cancelled") | ("dead_lettered") | ("skipped"); mode: ("live") | ("simulation"); triggerEvent: string; sourceEventId: (string) | (null); workflowId: (string) | (null); parentRunId: (string) | (null); attemptNumber: number; retryReason: (string) | (null); retryActorId: (string) | (null); triggerPayload: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>; variables: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>; payloadRestricted: (boolean) | (null); error: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null); queuedAt: string; startedAt: (string) | (null); finishedAt: (string) | (null); createdAt: string; updatedAt: string; affectedClient: (({ status: "authorized"; clientId: string; offerId: (string) | (null); contractId: (string) | (null); }) | ({ status: ("restricted") | ("missing") | ("legacy_unlinked") | ("unavailable"); clientId: (string) | (null); offerId: (string) | (null); contractId: (string) | (null); })) | (null); logs: Array<{ id: string; runId: string; nodeId: (string) | (null); level: ("debug") | ("info") | ("warn") | ("error"); message: string; data: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>; createdAt: string; }>; waits: Array<AutomationsRunsGetOutputWaits>; actionExecutions: Array<AutomationsRunsActionExecutionsListOutputItems>; deadLetters: Array<{ id: string; runId: string; nodeId: (string) | (null); status: ("open") | ("retrying") | ("resolved") | ("ignored") | ("expired"); reason: string; error: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>; recovery: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null); resolvedByUserId: (string) | (null); resolvedAt: (string) | (null); createdAt: string; updatedAt: string; }>; externalOperations: Array<AutomationsRunsExternalOperationsListOutputItems>; executionArtifact: ({ id: string; runId: string; compiledArtifact: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>; graphHash: (string) | (null); createdAt: string; }) | (null); collections: { logs: { count: number; truncated: boolean; nextCursor: (string) | (null); }; waits: { count: number; truncated: boolean; nextCursor: (string) | (null); }; actionExecutions: { count: number; truncated: boolean; nextCursor: (string) | (null); }; deadLetters: { count: number; truncated: boolean; nextCursor: (string) | (null); }; externalOperations: { count: number; truncated: boolean; nextCursor: (string) | (null); }; }; capabilities: { canCancel: boolean; canRetry: boolean; canReplay: boolean; }; partial: boolean; };
+    error: ApiOperationError<StandardApiErrorCode>;
   };
   "automations.runs.list": {
-    input: { automationId?: string | undefined; status?: ("queued") | ("running") | ("waiting") | ("succeeded") | ("failed") | ("cancelled") | ("dead_lettered") | ("skipped") | undefined; mode?: ("live") | ("simulation") | undefined; cursor?: string | undefined; orderBy?: ("createdAt asc") | ("createdAt desc") | undefined; limit?: number | undefined; };
-    output: { items: Array<{ id: string; automationId: string; liveVersionId: (string) | (null); draftVersionId: (string) | (null); status: ("queued") | ("running") | ("waiting") | ("succeeded") | ("failed") | ("cancelled") | ("dead_lettered") | ("skipped"); mode: ("live") | ("simulation"); triggerEvent: string; sourceEventId: (string) | (null); workflowId: (string) | (null); parentRunId: (string) | (null); attemptNumber: number; retryReason: (string) | (null); retryActorId: (string) | (null); triggerPayload: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>; variables: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>; error: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null); queuedAt: string; startedAt: (string) | (null); finishedAt: (string) | (null); createdAt: string; updatedAt: string; subject: (({ status: "authorized"; clientId: ApiClientId; displayName: string; }) | ({ status: ("restricted") | ("missing") | ("unavailable"); })) | (null); stoppedStep: ({ reason: ("failed") | ("waiting"); nodeId: string; definitionId: (string) | (null); kind: (string) | (null); labelKey: (string) | (null); label: (string) | (null); }) | (null); }>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+    input: { include?: Array<("triggerPayload") | ("variables") | ("error") | ("retryReason") | ("stoppedStep")> | undefined; automationId?: string | undefined; status?: ("queued") | ("running") | ("waiting") | ("succeeded") | ("failed") | ("cancelled") | ("dead_lettered") | ("skipped") | undefined; clientId?: string | undefined; mode?: ("live") | ("simulation") | undefined; cursor?: string | undefined; orderBy?: ("createdAt asc") | ("createdAt desc") | undefined; limit?: number | undefined; };
+    output: { items: Array<{ id: string; automationId: string; liveVersionId: (string) | (null); draftVersionId: (string) | (null); status: ("queued") | ("running") | ("waiting") | ("succeeded") | ("failed") | ("cancelled") | ("dead_lettered") | ("skipped"); mode: ("live") | ("simulation"); triggerEvent: string; sourceEventId: (string) | (null); workflowId: (string) | (null); parentRunId: (string) | (null); attemptNumber: number; retryReason: (string) | (null); retryActorId: (string) | (null); triggerPayload: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>; variables: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>; payloadRestricted: (boolean) | (null); error: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null); queuedAt: string; startedAt: (string) | (null); finishedAt: (string) | (null); createdAt: string; updatedAt: string; subject: (({ status: "authorized"; clientId: string; displayName: string; }) | ({ status: ("restricted") | ("missing") | ("unavailable"); })) | (null); stoppedStep: ({ reason: ("failed") | ("waiting"); nodeId: string; definitionId: (string) | (null); kind: (string) | (null); labelKey: (string) | (null); label: (string) | (null); }) | (null); }>; nextCursor: (string) | (null); };
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
   };
   "automations.runs.logs.list": {
     input: { runId: string; limit?: number | undefined; cursor?: string | undefined; orderBy?: ("createdAt asc") | ("createdAt desc") | undefined; };
     output: { items: Array<{ id: string; runId: string; nodeId: (string) | (null); level: ("debug") | ("info") | ("warn") | ("error"); message: string; data: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>; createdAt: string; }>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
   };
   "automations.runs.retry": {
     input: { runId: string; } & { confirm?: true | undefined; };
     output: AutomationsRunsCancelOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("TEMPORAL_START_FAILED")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "TEMPORAL_START_FAILED">;
   };
   "automations.runs.summary.get": {
     input: { automationId: string; days?: number | undefined; };
     output: { id: string; automationId: string; days: number; since: string; total: number; succeeded: number; failed: number; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode>;
   };
   "automations.runs.waits.list": {
     input: { runId: string; limit?: number | undefined; cursor?: string | undefined; orderBy?: ("createdAt asc") | ("createdAt desc") | undefined; };
     output: { items: Array<AutomationsRunsGetOutputWaits>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
   };
   "automations.simulations.create": {
     input: { automationId: string; triggerEvent?: string | undefined; payload?: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)> | undefined; sourceEventId?: string | undefined; scenarioName?: string | undefined; providerMocks?: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)> | undefined; } & { confirm?: true | undefined; };
     output: AutomationsSimulationsCreateOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_TRIGGER_PAYLOAD")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "INVALID_TRIGGER_PAYLOAD">;
   };
   "automations.simulations.status.get": {
     input: { runId: string; };
     output: AutomationsSimulationsCreateOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode>;
   };
   "automations.templates.create": {
-    input: { templateId: ("new_lead_follow_up") | ("payment_failed_reminder") | ("video_share_milestone_follow_up") | ("video_share_milestone_power_dialer") | ("interactive_lead_magnet_routing") | ("webinar_replay_published_email") | ("webinar_replay_offer_follow_up") | ("webinar_replay_watch_reminder"); parameters?: { leadSource?: ("form") | ("booking") | undefined; formId?: string | undefined; } | undefined; folderId?: string | undefined; name?: string | undefined; } & { confirm?: true | undefined; };
+    input: { templateId: ("new_lead_follow_up") | ("payment_failed_reminder") | ("video_share_milestone_follow_up") | ("video_share_milestone_power_dialer") | ("interactive_lead_magnet_routing") | ("webinar_replay_published_email") | ("webinar_replay_offer_follow_up") | ("webinar_replay_watch_reminder") | ("form_lead_qualification") | ("inbound_lead_qualification") | ("no_show_rebooking") | ("offer_viewed_follow_up") | ("contract_signed_onboarding") | ("program_end_renewal") | ("inactive_client_check_in") | ("review_request"); parameters?: { leadSource?: ("form") | ("booking") | undefined; cadenceId?: string | undefined; formId?: string | undefined; meetingTypeId?: string | undefined; reviewUrl?: string | undefined; } | undefined; folderId?: string | undefined; name?: string | undefined; } & { confirm?: true | undefined; };
     output: AutomationsCreateOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("TEMPLATE_PARAMETER_INVALID") | ("ACCOUNT_OWNER_MISSING") | ("FORM_LOOKUP_UNAVAILABLE") | ("GRAPH_LEGACY_ALIAS")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "TEMPLATE_PARAMETER_INVALID" | "ACCOUNT_OWNER_MISSING" | "FORM_LOOKUP_UNAVAILABLE" | "GRAPH_LEGACY_ALIAS">;
   };
   "automations.templates.list": {
-    input: { limit?: number | undefined; cursor?: string | undefined; };
-    output: { items: Array<{ id: ("new_lead_follow_up") | ("payment_failed_reminder") | ("video_share_milestone_follow_up") | ("video_share_milestone_power_dialer") | ("interactive_lead_magnet_routing") | ("webinar_replay_published_email") | ("webinar_replay_offer_follow_up") | ("webinar_replay_watch_reminder"); category: ("leads") | ("payments"); title: string; description: string; titleKey: string; descriptionKey: string; triggerEvents: Array<string>; parameters: Array<{ field: ("leadSource") | ("formId"); kind: ("enum") | ("form"); required: boolean; values: Array<("form") | ("booking")>; requiredWhen: ({ key: string; equals: string; }) | (null); }>; requiredSetup: Array<"provider.email">; }>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+    input: { include?: Array<("description") | ("parameters")> | undefined; limit?: number | undefined; cursor?: string | undefined; };
+    output: { items: Array<{ id: ("new_lead_follow_up") | ("payment_failed_reminder") | ("video_share_milestone_follow_up") | ("video_share_milestone_power_dialer") | ("interactive_lead_magnet_routing") | ("webinar_replay_published_email") | ("webinar_replay_offer_follow_up") | ("webinar_replay_watch_reminder") | ("form_lead_qualification") | ("inbound_lead_qualification") | ("no_show_rebooking") | ("offer_viewed_follow_up") | ("contract_signed_onboarding") | ("program_end_renewal") | ("inactive_client_check_in") | ("review_request"); category: ("leads") | ("sales") | ("clients") | ("payments"); title: string; description: string; titleKey: string; descriptionKey: string; triggerEvents: Array<string>; parameters: Array<{ field: ("leadSource") | ("formId") | ("cadenceId") | ("meetingTypeId") | ("reviewUrl"); kind: ("enum") | ("form") | ("cadence") | ("meeting_type") | ("url"); required: boolean; values: Array<("form") | ("booking")>; requiredWhen: ({ key: string; equals: string; }) | (null); }>; requiredSetup: Array<"provider.email">; }>; nextCursor: (string) | (null); };
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
   };
   "automations.update": {
     input: { automationId: string; folderId?: (string) | (null) | undefined; name?: string | undefined; description?: (string) | (null) | undefined; triggerEvent?: string | undefined; authoringRunId?: string | undefined; } & { confirm?: true | undefined; };
     output: AutomationsCreateOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
   };
   "automations.versions.get": {
     input: { draftVersionId: string; };
     output: AutomationsDraftsGetOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode>;
   };
 };
 
@@ -205,6 +215,8 @@ export const automationsOperationIds = [
   "automations.publishedLiveVersion.get",
   "automations.publishReview.get",
   "automations.recoveryInspection.get",
+  "automations.results.list",
+  "automations.results.outcomes.list",
   "automations.resume",
   "automations.runs.actionExecutions.list",
   "automations.runs.cancel",
@@ -233,22 +245,16 @@ export const automationsOperationMetadata: Readonly<Record<AutomationsOperationI
     method: "automationsCreate",
     contractUri: "moreflow://operations/automations.create/contract",
     outputSchemaUri: "moreflow://operations/automations.create/output-schema",
-    get errors() {
-      return declaredErrors("automations.create", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11]);
-    }
   },
   "automations.deadLetters.list": {
     kind: "query",
     stability: "beta",
-    contractVersion: 2,
+    contractVersion: 3,
     idempotencyRequired: false,
     cursor: true,
     method: "automationsDeadLettersList",
     contractUri: "moreflow://operations/automations.deadLetters.list/contract",
     outputSchemaUri: "moreflow://operations/automations.deadLetters.list/output-schema",
-    get errors() {
-      return declaredErrors("automations.deadLetters.list", [22,25,16,0,2,3,4,7,8,9,10,11,17]);
-    }
   },
   "automations.definitions.list": {
     kind: "query",
@@ -259,9 +265,6 @@ export const automationsOperationMetadata: Readonly<Record<AutomationsOperationI
     method: "automationsDefinitionsList",
     contractUri: "moreflow://operations/automations.definitions.list/contract",
     outputSchemaUri: "moreflow://operations/automations.definitions.list/output-schema",
-    get errors() {
-      return declaredErrors("automations.definitions.list", [22,25,16,0,2,3,4,7,8,9,10,11,17]);
-    }
   },
   "automations.delete": {
     kind: "mutation",
@@ -272,9 +275,6 @@ export const automationsOperationMetadata: Readonly<Record<AutomationsOperationI
     method: "automationsDelete",
     contractUri: "moreflow://operations/automations.delete/contract",
     outputSchemaUri: "moreflow://operations/automations.delete/output-schema",
-    get errors() {
-      return declaredErrors("automations.delete", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,170]);
-    }
   },
   "automations.drafts.get": {
     kind: "query",
@@ -285,35 +285,26 @@ export const automationsOperationMetadata: Readonly<Record<AutomationsOperationI
     method: "automationsDraftsGet",
     contractUri: "moreflow://operations/automations.drafts.get/contract",
     outputSchemaUri: "moreflow://operations/automations.drafts.get/output-schema",
-    get errors() {
-      return declaredErrors("automations.drafts.get", [22,25,16,0,2,3,4,7,8,9,10,11]);
-    }
   },
   "automations.drafts.update": {
     kind: "mutation",
     stability: "beta",
-    contractVersion: 2,
+    contractVersion: 3,
     idempotencyRequired: true,
     cursor: false,
     method: "automationsDraftsUpdate",
     contractUri: "moreflow://operations/automations.drafts.update/contract",
     outputSchemaUri: "moreflow://operations/automations.drafts.update/output-schema",
-    get errors() {
-      return declaredErrors("automations.drafts.update", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,171,172]);
-    }
   },
   "automations.editor.update": {
     kind: "mutation",
     stability: "beta",
-    contractVersion: 2,
+    contractVersion: 3,
     idempotencyRequired: true,
     cursor: false,
     method: "automationsEditorUpdate",
     contractUri: "moreflow://operations/automations.editor.update/contract",
     outputSchemaUri: "moreflow://operations/automations.editor.update/output-schema",
-    get errors() {
-      return declaredErrors("automations.editor.update", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,171,172]);
-    }
   },
   "automations.emailTemplateUsage.get": {
     kind: "query",
@@ -324,9 +315,6 @@ export const automationsOperationMetadata: Readonly<Record<AutomationsOperationI
     method: "automationsEmailTemplateUsageGet",
     contractUri: "moreflow://operations/automations.emailTemplateUsage.get/contract",
     outputSchemaUri: "moreflow://operations/automations.emailTemplateUsage.get/output-schema",
-    get errors() {
-      return declaredErrors("automations.emailTemplateUsage.get", [22,25,16,0,2,3,4,7,8,9,10,11]);
-    }
   },
   "automations.failedRuns.acknowledgement.update": {
     kind: "mutation",
@@ -337,9 +325,6 @@ export const automationsOperationMetadata: Readonly<Record<AutomationsOperationI
     method: "automationsFailedRunsAcknowledgementUpdate",
     contractUri: "moreflow://operations/automations.failedRuns.acknowledgement.update/contract",
     outputSchemaUri: "moreflow://operations/automations.failedRuns.acknowledgement.update/output-schema",
-    get errors() {
-      return declaredErrors("automations.failedRuns.acknowledgement.update", [22,25,16,0,2,3,4,5,6,7,8,9,10,11]);
-    }
   },
   "automations.failedRuns.list": {
     kind: "query",
@@ -350,9 +335,6 @@ export const automationsOperationMetadata: Readonly<Record<AutomationsOperationI
     method: "automationsFailedRunsList",
     contractUri: "moreflow://operations/automations.failedRuns.list/contract",
     outputSchemaUri: "moreflow://operations/automations.failedRuns.list/output-schema",
-    get errors() {
-      return declaredErrors("automations.failedRuns.list", [22,25,16,0,2,3,4,7,8,9,10,11,17]);
-    }
   },
   "automations.get": {
     kind: "query",
@@ -363,35 +345,26 @@ export const automationsOperationMetadata: Readonly<Record<AutomationsOperationI
     method: "automationsGet",
     contractUri: "moreflow://operations/automations.get/contract",
     outputSchemaUri: "moreflow://operations/automations.get/output-schema",
-    get errors() {
-      return declaredErrors("automations.get", [22,25,16,0,2,3,4,7,8,9,10,11]);
-    }
   },
   "automations.graphDiagnostics.get": {
     kind: "query",
     stability: "beta",
-    contractVersion: 2,
+    contractVersion: 3,
     idempotencyRequired: false,
     cursor: false,
     method: "automationsGraphDiagnosticsGet",
     contractUri: "moreflow://operations/automations.graphDiagnostics.get/contract",
     outputSchemaUri: "moreflow://operations/automations.graphDiagnostics.get/output-schema",
-    get errors() {
-      return declaredErrors("automations.graphDiagnostics.get", [22,25,16,0,2,3,4,7,8,9,10,11]);
-    }
   },
   "automations.graphValidation.get": {
     kind: "query",
     stability: "beta",
-    contractVersion: 2,
+    contractVersion: 3,
     idempotencyRequired: false,
     cursor: false,
     method: "automationsGraphValidationGet",
     contractUri: "moreflow://operations/automations.graphValidation.get/contract",
     outputSchemaUri: "moreflow://operations/automations.graphValidation.get/output-schema",
-    get errors() {
-      return declaredErrors("automations.graphValidation.get", [22,25,16,0,2,3,4,7,8,9,10,11]);
-    }
   },
   "automations.list": {
     kind: "query",
@@ -402,9 +375,6 @@ export const automationsOperationMetadata: Readonly<Record<AutomationsOperationI
     method: "automationsList",
     contractUri: "moreflow://operations/automations.list/contract",
     outputSchemaUri: "moreflow://operations/automations.list/output-schema",
-    get errors() {
-      return declaredErrors("automations.list", [22,25,16,0,2,3,4,7,8,9,10,11,17]);
-    }
   },
   "automations.pause": {
     kind: "mutation",
@@ -415,9 +385,6 @@ export const automationsOperationMetadata: Readonly<Record<AutomationsOperationI
     method: "automationsPause",
     contractUri: "moreflow://operations/automations.pause/contract",
     outputSchemaUri: "moreflow://operations/automations.pause/output-schema",
-    get errors() {
-      return declaredErrors("automations.pause", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,173]);
-    }
   },
   "automations.publications.create": {
     kind: "mutation",
@@ -428,9 +395,6 @@ export const automationsOperationMetadata: Readonly<Record<AutomationsOperationI
     method: "automationsPublicationsCreate",
     contractUri: "moreflow://operations/automations.publications.create/contract",
     outputSchemaUri: "moreflow://operations/automations.publications.create/output-schema",
-    get errors() {
-      return declaredErrors("automations.publications.create", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,174]);
-    }
   },
   "automations.publishedLiveVersion.get": {
     kind: "query",
@@ -441,9 +405,6 @@ export const automationsOperationMetadata: Readonly<Record<AutomationsOperationI
     method: "automationsPublishedLiveVersionGet",
     contractUri: "moreflow://operations/automations.publishedLiveVersion.get/contract",
     outputSchemaUri: "moreflow://operations/automations.publishedLiveVersion.get/output-schema",
-    get errors() {
-      return declaredErrors("automations.publishedLiveVersion.get", [22,25,16,0,2,3,4,7,8,9,10,11]);
-    }
   },
   "automations.publishReview.get": {
     kind: "query",
@@ -454,9 +415,6 @@ export const automationsOperationMetadata: Readonly<Record<AutomationsOperationI
     method: "automationsPublishReviewGet",
     contractUri: "moreflow://operations/automations.publishReview.get/contract",
     outputSchemaUri: "moreflow://operations/automations.publishReview.get/output-schema",
-    get errors() {
-      return declaredErrors("automations.publishReview.get", [22,25,16,0,2,3,4,7,8,9,10,11]);
-    }
   },
   "automations.recoveryInspection.get": {
     kind: "query",
@@ -467,9 +425,26 @@ export const automationsOperationMetadata: Readonly<Record<AutomationsOperationI
     method: "automationsRecoveryInspectionGet",
     contractUri: "moreflow://operations/automations.recoveryInspection.get/contract",
     outputSchemaUri: "moreflow://operations/automations.recoveryInspection.get/output-schema",
-    get errors() {
-      return declaredErrors("automations.recoveryInspection.get", [22,25,16,0,2,3,4,7,8,9,10,11]);
-    }
+  },
+  "automations.results.list": {
+    kind: "query",
+    stability: "beta",
+    contractVersion: 1,
+    idempotencyRequired: false,
+    cursor: true,
+    method: "automationsResultsList",
+    contractUri: "moreflow://operations/automations.results.list/contract",
+    outputSchemaUri: "moreflow://operations/automations.results.list/output-schema",
+  },
+  "automations.results.outcomes.list": {
+    kind: "query",
+    stability: "beta",
+    contractVersion: 1,
+    idempotencyRequired: false,
+    cursor: true,
+    method: "automationsResultsOutcomesList",
+    contractUri: "moreflow://operations/automations.results.outcomes.list/contract",
+    outputSchemaUri: "moreflow://operations/automations.results.outcomes.list/output-schema",
   },
   "automations.resume": {
     kind: "mutation",
@@ -480,9 +455,6 @@ export const automationsOperationMetadata: Readonly<Record<AutomationsOperationI
     method: "automationsResume",
     contractUri: "moreflow://operations/automations.resume/contract",
     outputSchemaUri: "moreflow://operations/automations.resume/output-schema",
-    get errors() {
-      return declaredErrors("automations.resume", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,175]);
-    }
   },
   "automations.runs.actionExecutions.list": {
     kind: "query",
@@ -493,9 +465,6 @@ export const automationsOperationMetadata: Readonly<Record<AutomationsOperationI
     method: "automationsRunsActionExecutionsList",
     contractUri: "moreflow://operations/automations.runs.actionExecutions.list/contract",
     outputSchemaUri: "moreflow://operations/automations.runs.actionExecutions.list/output-schema",
-    get errors() {
-      return declaredErrors("automations.runs.actionExecutions.list", [22,25,16,0,2,3,4,7,8,9,10,11,176]);
-    }
   },
   "automations.runs.cancel": {
     kind: "mutation",
@@ -506,9 +475,6 @@ export const automationsOperationMetadata: Readonly<Record<AutomationsOperationI
     method: "automationsRunsCancel",
     contractUri: "moreflow://operations/automations.runs.cancel/contract",
     outputSchemaUri: "moreflow://operations/automations.runs.cancel/output-schema",
-    get errors() {
-      return declaredErrors("automations.runs.cancel", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,177]);
-    }
   },
   "automations.runs.externalOperations.list": {
     kind: "query",
@@ -519,9 +485,6 @@ export const automationsOperationMetadata: Readonly<Record<AutomationsOperationI
     method: "automationsRunsExternalOperationsList",
     contractUri: "moreflow://operations/automations.runs.externalOperations.list/contract",
     outputSchemaUri: "moreflow://operations/automations.runs.externalOperations.list/output-schema",
-    get errors() {
-      return declaredErrors("automations.runs.externalOperations.list", [22,25,16,0,2,3,4,7,8,9,10,11,176]);
-    }
   },
   "automations.runs.get": {
     kind: "query",
@@ -532,9 +495,6 @@ export const automationsOperationMetadata: Readonly<Record<AutomationsOperationI
     method: "automationsRunsGet",
     contractUri: "moreflow://operations/automations.runs.get/contract",
     outputSchemaUri: "moreflow://operations/automations.runs.get/output-schema",
-    get errors() {
-      return declaredErrors("automations.runs.get", [22,25,16,0,2,3,4,7,8,9,10,11]);
-    }
   },
   "automations.runs.list": {
     kind: "query",
@@ -545,9 +505,6 @@ export const automationsOperationMetadata: Readonly<Record<AutomationsOperationI
     method: "automationsRunsList",
     contractUri: "moreflow://operations/automations.runs.list/contract",
     outputSchemaUri: "moreflow://operations/automations.runs.list/output-schema",
-    get errors() {
-      return declaredErrors("automations.runs.list", [22,25,16,0,2,3,4,7,8,9,10,11,17]);
-    }
   },
   "automations.runs.logs.list": {
     kind: "query",
@@ -558,9 +515,6 @@ export const automationsOperationMetadata: Readonly<Record<AutomationsOperationI
     method: "automationsRunsLogsList",
     contractUri: "moreflow://operations/automations.runs.logs.list/contract",
     outputSchemaUri: "moreflow://operations/automations.runs.logs.list/output-schema",
-    get errors() {
-      return declaredErrors("automations.runs.logs.list", [22,25,16,0,2,3,4,7,8,9,10,11,176]);
-    }
   },
   "automations.runs.retry": {
     kind: "mutation",
@@ -571,9 +525,6 @@ export const automationsOperationMetadata: Readonly<Record<AutomationsOperationI
     method: "automationsRunsRetry",
     contractUri: "moreflow://operations/automations.runs.retry/contract",
     outputSchemaUri: "moreflow://operations/automations.runs.retry/output-schema",
-    get errors() {
-      return declaredErrors("automations.runs.retry", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,178]);
-    }
   },
   "automations.runs.summary.get": {
     kind: "query",
@@ -584,9 +535,6 @@ export const automationsOperationMetadata: Readonly<Record<AutomationsOperationI
     method: "automationsRunsSummaryGet",
     contractUri: "moreflow://operations/automations.runs.summary.get/contract",
     outputSchemaUri: "moreflow://operations/automations.runs.summary.get/output-schema",
-    get errors() {
-      return declaredErrors("automations.runs.summary.get", [22,25,16,0,2,3,4,7,8,9,10,11]);
-    }
   },
   "automations.runs.waits.list": {
     kind: "query",
@@ -597,9 +545,6 @@ export const automationsOperationMetadata: Readonly<Record<AutomationsOperationI
     method: "automationsRunsWaitsList",
     contractUri: "moreflow://operations/automations.runs.waits.list/contract",
     outputSchemaUri: "moreflow://operations/automations.runs.waits.list/output-schema",
-    get errors() {
-      return declaredErrors("automations.runs.waits.list", [22,25,16,0,2,3,4,7,8,9,10,11,176]);
-    }
   },
   "automations.simulations.create": {
     kind: "job",
@@ -610,9 +555,6 @@ export const automationsOperationMetadata: Readonly<Record<AutomationsOperationI
     method: "automationsSimulationsCreate",
     contractUri: "moreflow://operations/automations.simulations.create/contract",
     outputSchemaUri: "moreflow://operations/automations.simulations.create/output-schema",
-    get errors() {
-      return declaredErrors("automations.simulations.create", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,179]);
-    }
   },
   "automations.simulations.status.get": {
     kind: "query",
@@ -623,35 +565,26 @@ export const automationsOperationMetadata: Readonly<Record<AutomationsOperationI
     method: "automationsSimulationsStatusGet",
     contractUri: "moreflow://operations/automations.simulations.status.get/contract",
     outputSchemaUri: "moreflow://operations/automations.simulations.status.get/output-schema",
-    get errors() {
-      return declaredErrors("automations.simulations.status.get", [22,25,16,0,2,3,4,7,8,9,10,11]);
-    }
   },
   "automations.templates.create": {
     kind: "mutation",
     stability: "beta",
-    contractVersion: 3,
+    contractVersion: 5,
     idempotencyRequired: true,
     cursor: false,
     method: "automationsTemplatesCreate",
     contractUri: "moreflow://operations/automations.templates.create/contract",
     outputSchemaUri: "moreflow://operations/automations.templates.create/output-schema",
-    get errors() {
-      return declaredErrors("automations.templates.create", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,180,181,182,183]);
-    }
   },
   "automations.templates.list": {
     kind: "query",
     stability: "beta",
-    contractVersion: 5,
+    contractVersion: 7,
     idempotencyRequired: false,
     cursor: true,
     method: "automationsTemplatesList",
     contractUri: "moreflow://operations/automations.templates.list/contract",
     outputSchemaUri: "moreflow://operations/automations.templates.list/output-schema",
-    get errors() {
-      return declaredErrors("automations.templates.list", [22,25,16,0,2,3,4,7,8,9,10,11,17]);
-    }
   },
   "automations.update": {
     kind: "mutation",
@@ -662,9 +595,6 @@ export const automationsOperationMetadata: Readonly<Record<AutomationsOperationI
     method: "automationsUpdate",
     contractUri: "moreflow://operations/automations.update/contract",
     outputSchemaUri: "moreflow://operations/automations.update/output-schema",
-    get errors() {
-      return declaredErrors("automations.update", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11]);
-    }
   },
   "automations.versions.get": {
     kind: "query",
@@ -675,9 +605,6 @@ export const automationsOperationMetadata: Readonly<Record<AutomationsOperationI
     method: "automationsVersionsGet",
     contractUri: "moreflow://operations/automations.versions.get/contract",
     outputSchemaUri: "moreflow://operations/automations.versions.get/output-schema",
-    get errors() {
-      return declaredErrors("automations.versions.get", [22,25,16,0,2,3,4,7,8,9,10,11]);
-    }
   },
 };
 
@@ -701,9 +628,6 @@ export interface AutomationsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    *
    * @example Create a welcome automation
    * ```ts
@@ -725,12 +649,12 @@ export interface AutomationsModuleClient {
   /**
    * List automations dead letters.
    *
-   * Returns automation steps that exhausted their retries and landed in the dead-letter queue, each
-   * joined with its run and automation context so the failure can be triaged. Filter by runId or
-   * status (open, retrying, resolved, ignored, expired); results are cursor-paginated, newest first
-   * by default, up to 100 per page.
+   * Returns automation steps that exhausted their retries and landed in the dead-letter queue,
+   * optionally joined with its run and automation context so the failure can be triaged. Filter by
+   * runId or status (open, retrying, resolved, ignored, expired); results are cursor-paginated,
+   * newest first by default, up to 100 per page. Use include for run or recovery.
    *
-   * Operation `automations.deadLetters.list` (query, beta, contract v2).
+   * Operation `automations.deadLetters.list` (query, beta, contract v3).
    * Cursor-paginated: `iterate("automations.deadLetters.list", input)` walks every page.
    *
    * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
@@ -756,10 +680,10 @@ export interface AutomationsModuleClient {
    * List automations definitions.
    *
    * Returns the canonical catalog of automation triggers, actions, and logic nodes (filter, path,
-   * wait, join), each with its definition id, kind, category, configSchema (JSON Schema for
-   * node.config), defaultConfig, sampleConfig, and typed outputs. Use it before authoring or editing
-   * an automation graph so every node uses valid definitionId and config keys. Filter by kind,
-   * category, or query; results are cursor-paginated.
+   * wait, join), each with its definition id, kind and category. Request description, configSchema
+   * (JSON Schema for node.config), defaultConfig, sampleConfig and typed outputs via include. Use it
+   * before authoring or editing an automation graph so every node uses valid definitionId and config
+   * keys. Filter by kind, category, or query; results are cursor-paginated.
    *
    * Operation `automations.definitions.list` (query, beta, contract v2).
    * Cursor-paginated: `iterate("automations.definitions.list", input)` walks every page.
@@ -813,9 +737,6 @@ export interface AutomationsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `INVALID_STATE_TRANSITION`: The automation is already archived. Recovery: `automations.get`.
    *
    * @example Delete an automation
@@ -864,7 +785,7 @@ export interface AutomationsModuleClient {
    * published version is unaffected until the draft is published. Returns the draft version record
    * with the normalized graph and validation result.
    *
-   * Operation `automations.drafts.update` (mutation, beta, contract v2).
+   * Operation `automations.drafts.update` (mutation, beta, contract v3).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
    * set, and its retries reuse that key.
    * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -874,9 +795,6 @@ export interface AutomationsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: expectedDraftUpdatedAt does not match the current draft updatedAt. Recovery:
    *   `automations.drafts.get`.
    * - `GRAPH_LEGACY_ALIAS`: The submitted graph uses noncanonical field aliases. Recovery:
@@ -936,7 +854,7 @@ export interface AutomationsModuleClient {
    * published version keeps running until the draft is published. Returns the new draft version, the
    * normalized graph, and validation issues.
    *
-   * Operation `automations.editor.update` (mutation, beta, contract v2).
+   * Operation `automations.editor.update` (mutation, beta, contract v3).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
    * set, and its retries reuse that key.
    * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -946,9 +864,6 @@ export interface AutomationsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: expectedDraftUpdatedAt does not match the current draft updatedAt. Recovery:
    *   `automations.drafts.get`.
    * - `GRAPH_LEGACY_ALIAS`: The submitted graph uses noncanonical field aliases. Recovery:
@@ -1043,10 +958,6 @@ export interface AutomationsModuleClient {
    * Operation `automations.failedRuns.acknowledgement.update` (mutation, beta, contract v2).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
    * set, and its retries reuse that key.
-   *
-   * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    *
    * @example Acknowledge a broken step from the failure list
    * ```ts
@@ -1156,7 +1067,7 @@ export interface AutomationsModuleClient {
    * automations.graphValidation.get to explain problems to a user or to drive
    * automations.graph.editor.apply. Read-only.
    *
-   * Operation `automations.graphDiagnostics.get` (query, beta, contract v2).
+   * Operation `automations.graphDiagnostics.get` (query, beta, contract v3).
    *
    * @example Diagnose a draft with an action lacking its template config
    * ```ts
@@ -1213,7 +1124,7 @@ export interface AutomationsModuleClient {
    * dangling edges, unknown definition ids) so a client can fix the draft before calling the save
    * operation. Read-only; nothing is persisted.
    *
-   * Operation `automations.graphValidation.get` (query, beta, contract v2).
+   * Operation `automations.graphValidation.get` (query, beta, contract v3).
    *
    * @example Validate a two-node trigger-to-action draft
    * ```ts
@@ -1276,7 +1187,7 @@ export interface AutomationsModuleClient {
    * the caller may pause, resume, or archive it (automations.pause, automations.resume,
    * automations.delete). Graphs are not included: use automations.get for one record or view its
    * graph in the moreflow web app editor. The account comes from the credential; a caller outside
-   * the account gets FORBIDDEN. Read-only.
+   * the account gets FORBIDDEN. Read-only. Use include for description.
    *
    * Operation `automations.list` (query, stable, contract v1).
    * Cursor-paginated: `iterate("automations.list", input)` walks every page.
@@ -1322,9 +1233,6 @@ export interface AutomationsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `INVALID_STATE_TRANSITION`: The automation is archived; only a draft or active automation can be
    *   paused. Recovery: `automations.get`.
    *
@@ -1361,9 +1269,6 @@ export interface AutomationsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: expectedDraftUpdatedAt does not match the current draft updatedAt. Recovery:
    *   `automations.publishReview.get`.
    *
@@ -1457,6 +1362,84 @@ export interface AutomationsModuleClient {
   ): Promise<AutomationsContractMap["automations.recoveryInspection.get"]['output']>;
 
   /**
+   * List automations results.
+   *
+   * Returns one item per automation in automationIds (1 to 100) for the last `days` days (default
+   * 30, max 60): meetingsBooked, dealsWon and revenue per currency. An outcome counts when a live
+   * run of the automation completed a step for the same client before it and at most windowDays (30)
+   * days earlier; test runs, skipped steps and pure lookups do not count, and a run never claims the
+   * outcome that started it. This says the outcome came after the automation, not that the
+   * automation caused it, and the same outcome can count for several automations, so never add up
+   * results of different automations. Each outcome counts once per automation. Cancelled meetings do
+   * not count and a rescheduled meeting stays one. Revenue is money received including tax minus
+   * refunds, by receipt date; every instalment and subscription payment counts on its own once it
+   * arrives, and currencies are never converted. revenue is null when the credential may not read
+   * payments. Automations that are not in the account are left out. A page holds up to limit
+   * automations (default and maximum 100), so nextCursor is null unless a smaller limit is passed.
+   * List the clients behind a number with automations.results.outcomes.list. The account comes from
+   * the credential. Requires account membership. Read-only.
+   *
+   * Operation `automations.results.list` (query, beta, contract v1).
+   * Cursor-paginated: `iterate("automations.results.list", input)` walks every page.
+   *
+   * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+   * - `INVALID_CURSOR`: The cursor is malformed, expired, or was issued for a different query.
+   *   Recovery: `automations.results.list`.
+   *
+   * @example What happened after these automations in the last 30 days?
+   * ```ts
+   * await moreflow.automations.resultsList({
+   *   automationIds: [
+   *     "e2b7c9d4-5a1f-4e8b-9c3d-7f6a2b1e0d59"
+   *   ],
+   *   days: 30
+   * });
+   * ```
+   *
+   * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+   */
+  resultsList(
+    input: AutomationsContractMap["automations.results.list"]['input'],
+    options?: RequestOptions
+  ): Promise<AutomationsContractMap["automations.results.list"]['output']>;
+
+  /**
+   * List automations results outcomes.
+   *
+   * Returns the outcomes automations.results.list counts for one automation, newest first: kind
+   * meeting (booked meetings), deal (won deals) or payment (received payments), each with its
+   * client, when it happened, the last step the automation completed for that client before it, and
+   * for payments the currency and the amount received minus refunds. Same days period and rules.
+   * limit sets the page size (default 25); pass nextCursor back as cursor with the same kind until
+   * it is null. Fails with NOT_FOUND when the automation is not in the account (recover with
+   * automations.list) and with FORBIDDEN when the credential may not read clients or that kind of
+   * record. The account comes from the credential. Requires account membership. Read-only.
+   *
+   * Operation `automations.results.outcomes.list` (query, beta, contract v1).
+   * Cursor-paginated: `iterate("automations.results.outcomes.list", input)` walks every page.
+   *
+   * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+   * - `INVALID_CURSOR`: The cursor is malformed, expired, or was issued for a different query.
+   *   Recovery: `automations.results.outcomes.list`.
+   *
+   * @example Which clients paid after this automation?
+   * ```ts
+   * await moreflow.automations.resultsOutcomesList({
+   *   automationId: "e2b7c9d4-5a1f-4e8b-9c3d-7f6a2b1e0d59",
+   *   kind: "payment",
+   *   days: 30,
+   *   limit: 25
+   * });
+   * ```
+   *
+   * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+   */
+  resultsOutcomesList(
+    input: AutomationsContractMap["automations.results.outcomes.list"]['input'],
+    options?: RequestOptions
+  ): Promise<AutomationsContractMap["automations.results.outcomes.list"]['output']>;
+
+  /**
    * Resume automation.
    *
    * Resumes a paused (or activates a draft) automation so new runs start again. The automation must
@@ -1478,9 +1461,6 @@ export interface AutomationsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `INVALID_STATE_TRANSITION`: The automation is archived; only a draft or paused automation can be
    *   activated. Recovery: `automations.get`.
    *
@@ -1502,8 +1482,8 @@ export interface AutomationsModuleClient {
    * List automations runs action executions.
    *
    * Returns a page of action execution records for the run identified by runId, each with node id,
-   * action definition, attempt number, status, duration, and error summary. Ascending by default;
-   * pass cursor to continue. Read-only.
+   * action definition, attempt number, status, duration, and optional error summary. Ascending by
+   * default; pass cursor to continue. Read-only. Use include for input, output or error.
    *
    * Operation `automations.runs.actionExecutions.list` (query, beta, contract v2).
    * Cursor-paginated: `iterate("automations.runs.actionExecutions.list", input)` walks every page.
@@ -1546,9 +1526,6 @@ export interface AutomationsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `TEMPORAL_CANCEL_FAILED`: The Temporal workflow cancellation request fails. Recovery:
    *   `automations.runs.list`.
    *
@@ -1581,7 +1558,7 @@ export interface AutomationsModuleClient {
    * Returns a page of external operation records (provider, operation id, idempotency key, outcome,
    * ambiguity flag) that the run identified by runId triggered against third-party systems. Use it
    * to judge replay safety before retrying with automations.runs.retry. Ascending by default; pass
-   * cursor to continue. Read-only.
+   * cursor to continue. Read-only. Use include for request, response or reconciliation.
    *
    * Operation `automations.runs.externalOperations.list` (query, beta, contract v2).
    * Cursor-paginated: `iterate("automations.runs.externalOperations.list", input)` walks every page.
@@ -1639,15 +1616,16 @@ export interface AutomationsModuleClient {
    *
    * Returns a keyset-paginated page of automation runs of the account, newest first by default
    * (orderBy createdAt desc or createdAt asc), as { items, nextCursor }. Each item is a run record
-   * (status, mode, attemptNumber, timestamps, error, triggerPayload, variables) without its logs,
-   * waits, or action executions; fetch those with automations.runs.get. Each item also carries
-   * subject, the client the run is about (clientId and displayName when the caller may see it, else
-   * a restricted, missing, or unavailable status; null when the trigger names no client), and
-   * stoppedStep, the step a failed or waiting run stopped at (reason, nodeId, step type, and name;
-   * null otherwise). Filter by automationId, status (queued, running, waiting, succeeded, failed,
-   * cancelled, dead_lettered, skipped), and mode (live or simulation, the editor test runs). limit
-   * sets the page size (default 50, max 100). nextCursor is null on the last page; otherwise pass it
-   * back as cursor. The account comes from the credential. Requires account membership. Read-only.
+   * (status, mode, attemptNumber, timestamps) without its logs, waits, or action executions; fetch
+   * those with automations.runs.get. Request triggerPayload, variables, error, retryReason and
+   * stoppedStep via include. Each item also carries subject, the client the run is about (clientId
+   * and displayName when the caller may see it, else a restricted, missing, or unavailable status;
+   * null when the trigger names no client), and optionally stoppedStep, the step a failed or waiting
+   * run stopped at (reason, nodeId, step type, and name; null otherwise). Filter by automationId,
+   * status (queued, running, waiting, succeeded, failed, cancelled, dead_lettered, skipped), and
+   * mode (live or simulation, the editor test runs). limit sets the page size (default 50, max 100).
+   * nextCursor is null on the last page; otherwise pass it back as cursor. The account comes from
+   * the credential. Requires account membership. Read-only.
    *
    * Operation `automations.runs.list` (query, stable, contract v1).
    * Cursor-paginated: `iterate("automations.runs.list", input)` walks every page.
@@ -1729,9 +1707,6 @@ export interface AutomationsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `TEMPORAL_START_FAILED`: The Temporal workflow fails to start for the retry attempt. Recovery:
    *   `automations.recoveryInspection.get`.
    *
@@ -1831,9 +1806,6 @@ export interface AutomationsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `INVALID_TRIGGER_PAYLOAD`: The simulation payload does not match the automation trigger
    *   definition. Recovery: `automations.simulations.create`.
    *
@@ -1885,7 +1857,7 @@ export interface AutomationsModuleClient {
    * Create automations template.
    *
    * Creates an automation in draft status from a starter template id returned by
-   * automations.templates.list, with the template parameters it lists as required.
+   * automations.templates.list with include: ["parameters"]. Supply the required parameters.
    * new_lead_follow_up needs parameters.leadSource: "form" (a public form submission, which also
    * needs parameters.formId of one of the account forms from forms.list) or "booking" (a booked
    * meeting); it creates a follow-up task for the new lead and sends the lead a welcome email.
@@ -1894,13 +1866,19 @@ export interface AutomationsModuleClient {
    * interactive_lead_magnet_routing needs parameters.formId of a scorecard or calculator form whose
    * hidden computed fields use the keys score, result_tier, and result_summary; it emails the lead
    * their result (trigger.form_field.*), queues result_tier "high" leads in the Power Dialer, and
-   * sends every other lead a nurture email after two days. The template sets the trigger and saves
+   * sends every other lead a nurture email after two days. Both lead qualification templates need
+   * parameters.cadenceId of one of the account sales cadences and form_lead_qualification also needs
+   * parameters.formId. no_show_rebooking, contract_signed_onboarding and program_end_renewal email
+   * the client a booking link and need parameters.meetingTypeId of a published meeting type from
+   * meetings.types.list; review_request needs parameters.reviewUrl, the web address where clients
+   * leave a review; offer_viewed_follow_up and inactive_client_check_in need no parameters. These
+   * six write their client emails in the account language. The template sets the trigger and saves
    * its canonical graph as the draft, so the automation can be simulated and published without extra
    * graph work. The name defaults to the template title. Nothing is activated; use
    * automations.resume or publish to activate it. Archive the automation with automations.delete to
    * undo.
    *
-   * Operation `automations.templates.create` (mutation, beta, contract v3).
+   * Operation `automations.templates.create` (mutation, beta, contract v5).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
    * set, and its retries reuse that key.
    * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -1910,9 +1888,6 @@ export interface AutomationsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `TEMPLATE_PARAMETER_INVALID`: The starter template parameters are incomplete or invalid.
    *   Recovery: `automations.templates.list`.
    * - `ACCOUNT_OWNER_MISSING`: The template requires an account owner to notify, but the account has
@@ -1944,12 +1919,12 @@ export interface AutomationsModuleClient {
   /**
    * List automations templates.
    *
-   * Returns the starter automation templates the account can create: a stable id, a localized title
-   * and description, the category, the trigger event the automation will react to, and the
-   * requiredSetup readiness each template needs before its actions can run. Pass one id to
-   * automations.templates.create. Read-only and account-scoped.
+   * Returns the starter automation templates the account can create: a stable id, a localized title,
+   * the category, the trigger event the automation will react to, and the requiredSetup readiness
+   * each template needs before its actions can run. Request description and parameters via include
+   * before passing an id to automations.templates.create. Read-only and account-scoped.
    *
-   * Operation `automations.templates.list` (query, beta, contract v5).
+   * Operation `automations.templates.list` (query, beta, contract v7).
    * Cursor-paginated: `iterate("automations.templates.list", input)` walks every page.
    *
    * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
@@ -1986,9 +1961,6 @@ export interface AutomationsModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    *
    * @example Rename an automation
    * ```ts
@@ -2049,9 +2021,6 @@ export interface AutomationsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    *
    * @example Create a welcome automation
    * ```ts
@@ -2073,12 +2042,12 @@ export interface AutomationsFlatMethods {
   /**
    * List automations dead letters.
    *
-   * Returns automation steps that exhausted their retries and landed in the dead-letter queue, each
-   * joined with its run and automation context so the failure can be triaged. Filter by runId or
-   * status (open, retrying, resolved, ignored, expired); results are cursor-paginated, newest first
-   * by default, up to 100 per page.
+   * Returns automation steps that exhausted their retries and landed in the dead-letter queue,
+   * optionally joined with its run and automation context so the failure can be triaged. Filter by
+   * runId or status (open, retrying, resolved, ignored, expired); results are cursor-paginated,
+   * newest first by default, up to 100 per page. Use include for run or recovery.
    *
-   * Operation `automations.deadLetters.list` (query, beta, contract v2).
+   * Operation `automations.deadLetters.list` (query, beta, contract v3).
    * Cursor-paginated: `iterate("automations.deadLetters.list", input)` walks every page.
    *
    * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
@@ -2104,10 +2073,10 @@ export interface AutomationsFlatMethods {
    * List automations definitions.
    *
    * Returns the canonical catalog of automation triggers, actions, and logic nodes (filter, path,
-   * wait, join), each with its definition id, kind, category, configSchema (JSON Schema for
-   * node.config), defaultConfig, sampleConfig, and typed outputs. Use it before authoring or editing
-   * an automation graph so every node uses valid definitionId and config keys. Filter by kind,
-   * category, or query; results are cursor-paginated.
+   * wait, join), each with its definition id, kind and category. Request description, configSchema
+   * (JSON Schema for node.config), defaultConfig, sampleConfig and typed outputs via include. Use it
+   * before authoring or editing an automation graph so every node uses valid definitionId and config
+   * keys. Filter by kind, category, or query; results are cursor-paginated.
    *
    * Operation `automations.definitions.list` (query, beta, contract v2).
    * Cursor-paginated: `iterate("automations.definitions.list", input)` walks every page.
@@ -2161,9 +2130,6 @@ export interface AutomationsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `INVALID_STATE_TRANSITION`: The automation is already archived. Recovery: `automations.get`.
    *
    * @example Delete an automation
@@ -2212,7 +2178,7 @@ export interface AutomationsFlatMethods {
    * published version is unaffected until the draft is published. Returns the draft version record
    * with the normalized graph and validation result.
    *
-   * Operation `automations.drafts.update` (mutation, beta, contract v2).
+   * Operation `automations.drafts.update` (mutation, beta, contract v3).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
    * set, and its retries reuse that key.
    * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -2222,9 +2188,6 @@ export interface AutomationsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: expectedDraftUpdatedAt does not match the current draft updatedAt. Recovery:
    *   `automations.drafts.get`.
    * - `GRAPH_LEGACY_ALIAS`: The submitted graph uses noncanonical field aliases. Recovery:
@@ -2284,7 +2247,7 @@ export interface AutomationsFlatMethods {
    * published version keeps running until the draft is published. Returns the new draft version, the
    * normalized graph, and validation issues.
    *
-   * Operation `automations.editor.update` (mutation, beta, contract v2).
+   * Operation `automations.editor.update` (mutation, beta, contract v3).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
    * set, and its retries reuse that key.
    * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -2294,9 +2257,6 @@ export interface AutomationsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: expectedDraftUpdatedAt does not match the current draft updatedAt. Recovery:
    *   `automations.drafts.get`.
    * - `GRAPH_LEGACY_ALIAS`: The submitted graph uses noncanonical field aliases. Recovery:
@@ -2391,10 +2351,6 @@ export interface AutomationsFlatMethods {
    * Operation `automations.failedRuns.acknowledgement.update` (mutation, beta, contract v2).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
    * set, and its retries reuse that key.
-   *
-   * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    *
    * @example Acknowledge a broken step from the failure list
    * ```ts
@@ -2504,7 +2460,7 @@ export interface AutomationsFlatMethods {
    * automations.graphValidation.get to explain problems to a user or to drive
    * automations.graph.editor.apply. Read-only.
    *
-   * Operation `automations.graphDiagnostics.get` (query, beta, contract v2).
+   * Operation `automations.graphDiagnostics.get` (query, beta, contract v3).
    *
    * @example Diagnose a draft with an action lacking its template config
    * ```ts
@@ -2561,7 +2517,7 @@ export interface AutomationsFlatMethods {
    * dangling edges, unknown definition ids) so a client can fix the draft before calling the save
    * operation. Read-only; nothing is persisted.
    *
-   * Operation `automations.graphValidation.get` (query, beta, contract v2).
+   * Operation `automations.graphValidation.get` (query, beta, contract v3).
    *
    * @example Validate a two-node trigger-to-action draft
    * ```ts
@@ -2624,7 +2580,7 @@ export interface AutomationsFlatMethods {
    * the caller may pause, resume, or archive it (automations.pause, automations.resume,
    * automations.delete). Graphs are not included: use automations.get for one record or view its
    * graph in the moreflow web app editor. The account comes from the credential; a caller outside
-   * the account gets FORBIDDEN. Read-only.
+   * the account gets FORBIDDEN. Read-only. Use include for description.
    *
    * Operation `automations.list` (query, stable, contract v1).
    * Cursor-paginated: `iterate("automations.list", input)` walks every page.
@@ -2670,9 +2626,6 @@ export interface AutomationsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `INVALID_STATE_TRANSITION`: The automation is archived; only a draft or active automation can be
    *   paused. Recovery: `automations.get`.
    *
@@ -2709,9 +2662,6 @@ export interface AutomationsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: expectedDraftUpdatedAt does not match the current draft updatedAt. Recovery:
    *   `automations.publishReview.get`.
    *
@@ -2805,6 +2755,84 @@ export interface AutomationsFlatMethods {
   ): Promise<AutomationsContractMap["automations.recoveryInspection.get"]['output']>;
 
   /**
+   * List automations results.
+   *
+   * Returns one item per automation in automationIds (1 to 100) for the last `days` days (default
+   * 30, max 60): meetingsBooked, dealsWon and revenue per currency. An outcome counts when a live
+   * run of the automation completed a step for the same client before it and at most windowDays (30)
+   * days earlier; test runs, skipped steps and pure lookups do not count, and a run never claims the
+   * outcome that started it. This says the outcome came after the automation, not that the
+   * automation caused it, and the same outcome can count for several automations, so never add up
+   * results of different automations. Each outcome counts once per automation. Cancelled meetings do
+   * not count and a rescheduled meeting stays one. Revenue is money received including tax minus
+   * refunds, by receipt date; every instalment and subscription payment counts on its own once it
+   * arrives, and currencies are never converted. revenue is null when the credential may not read
+   * payments. Automations that are not in the account are left out. A page holds up to limit
+   * automations (default and maximum 100), so nextCursor is null unless a smaller limit is passed.
+   * List the clients behind a number with automations.results.outcomes.list. The account comes from
+   * the credential. Requires account membership. Read-only.
+   *
+   * Operation `automations.results.list` (query, beta, contract v1).
+   * Cursor-paginated: `iterate("automations.results.list", input)` walks every page.
+   *
+   * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+   * - `INVALID_CURSOR`: The cursor is malformed, expired, or was issued for a different query.
+   *   Recovery: `automations.results.list`.
+   *
+   * @example What happened after these automations in the last 30 days?
+   * ```ts
+   * await moreflow.automationsResultsList({
+   *   automationIds: [
+   *     "e2b7c9d4-5a1f-4e8b-9c3d-7f6a2b1e0d59"
+   *   ],
+   *   days: 30
+   * });
+   * ```
+   *
+   * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+   */
+  automationsResultsList(
+    input: AutomationsContractMap["automations.results.list"]['input'],
+    options?: RequestOptions
+  ): Promise<AutomationsContractMap["automations.results.list"]['output']>;
+
+  /**
+   * List automations results outcomes.
+   *
+   * Returns the outcomes automations.results.list counts for one automation, newest first: kind
+   * meeting (booked meetings), deal (won deals) or payment (received payments), each with its
+   * client, when it happened, the last step the automation completed for that client before it, and
+   * for payments the currency and the amount received minus refunds. Same days period and rules.
+   * limit sets the page size (default 25); pass nextCursor back as cursor with the same kind until
+   * it is null. Fails with NOT_FOUND when the automation is not in the account (recover with
+   * automations.list) and with FORBIDDEN when the credential may not read clients or that kind of
+   * record. The account comes from the credential. Requires account membership. Read-only.
+   *
+   * Operation `automations.results.outcomes.list` (query, beta, contract v1).
+   * Cursor-paginated: `iterate("automations.results.outcomes.list", input)` walks every page.
+   *
+   * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+   * - `INVALID_CURSOR`: The cursor is malformed, expired, or was issued for a different query.
+   *   Recovery: `automations.results.outcomes.list`.
+   *
+   * @example Which clients paid after this automation?
+   * ```ts
+   * await moreflow.automationsResultsOutcomesList({
+   *   automationId: "e2b7c9d4-5a1f-4e8b-9c3d-7f6a2b1e0d59",
+   *   kind: "payment",
+   *   days: 30,
+   *   limit: 25
+   * });
+   * ```
+   *
+   * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+   */
+  automationsResultsOutcomesList(
+    input: AutomationsContractMap["automations.results.outcomes.list"]['input'],
+    options?: RequestOptions
+  ): Promise<AutomationsContractMap["automations.results.outcomes.list"]['output']>;
+
+  /**
    * Resume automation.
    *
    * Resumes a paused (or activates a draft) automation so new runs start again. The automation must
@@ -2826,9 +2854,6 @@ export interface AutomationsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `INVALID_STATE_TRANSITION`: The automation is archived; only a draft or paused automation can be
    *   activated. Recovery: `automations.get`.
    *
@@ -2850,8 +2875,8 @@ export interface AutomationsFlatMethods {
    * List automations runs action executions.
    *
    * Returns a page of action execution records for the run identified by runId, each with node id,
-   * action definition, attempt number, status, duration, and error summary. Ascending by default;
-   * pass cursor to continue. Read-only.
+   * action definition, attempt number, status, duration, and optional error summary. Ascending by
+   * default; pass cursor to continue. Read-only. Use include for input, output or error.
    *
    * Operation `automations.runs.actionExecutions.list` (query, beta, contract v2).
    * Cursor-paginated: `iterate("automations.runs.actionExecutions.list", input)` walks every page.
@@ -2894,9 +2919,6 @@ export interface AutomationsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `TEMPORAL_CANCEL_FAILED`: The Temporal workflow cancellation request fails. Recovery:
    *   `automations.runs.list`.
    *
@@ -2929,7 +2951,7 @@ export interface AutomationsFlatMethods {
    * Returns a page of external operation records (provider, operation id, idempotency key, outcome,
    * ambiguity flag) that the run identified by runId triggered against third-party systems. Use it
    * to judge replay safety before retrying with automations.runs.retry. Ascending by default; pass
-   * cursor to continue. Read-only.
+   * cursor to continue. Read-only. Use include for request, response or reconciliation.
    *
    * Operation `automations.runs.externalOperations.list` (query, beta, contract v2).
    * Cursor-paginated: `iterate("automations.runs.externalOperations.list", input)` walks every page.
@@ -2987,15 +3009,16 @@ export interface AutomationsFlatMethods {
    *
    * Returns a keyset-paginated page of automation runs of the account, newest first by default
    * (orderBy createdAt desc or createdAt asc), as { items, nextCursor }. Each item is a run record
-   * (status, mode, attemptNumber, timestamps, error, triggerPayload, variables) without its logs,
-   * waits, or action executions; fetch those with automations.runs.get. Each item also carries
-   * subject, the client the run is about (clientId and displayName when the caller may see it, else
-   * a restricted, missing, or unavailable status; null when the trigger names no client), and
-   * stoppedStep, the step a failed or waiting run stopped at (reason, nodeId, step type, and name;
-   * null otherwise). Filter by automationId, status (queued, running, waiting, succeeded, failed,
-   * cancelled, dead_lettered, skipped), and mode (live or simulation, the editor test runs). limit
-   * sets the page size (default 50, max 100). nextCursor is null on the last page; otherwise pass it
-   * back as cursor. The account comes from the credential. Requires account membership. Read-only.
+   * (status, mode, attemptNumber, timestamps) without its logs, waits, or action executions; fetch
+   * those with automations.runs.get. Request triggerPayload, variables, error, retryReason and
+   * stoppedStep via include. Each item also carries subject, the client the run is about (clientId
+   * and displayName when the caller may see it, else a restricted, missing, or unavailable status;
+   * null when the trigger names no client), and optionally stoppedStep, the step a failed or waiting
+   * run stopped at (reason, nodeId, step type, and name; null otherwise). Filter by automationId,
+   * status (queued, running, waiting, succeeded, failed, cancelled, dead_lettered, skipped), and
+   * mode (live or simulation, the editor test runs). limit sets the page size (default 50, max 100).
+   * nextCursor is null on the last page; otherwise pass it back as cursor. The account comes from
+   * the credential. Requires account membership. Read-only.
    *
    * Operation `automations.runs.list` (query, stable, contract v1).
    * Cursor-paginated: `iterate("automations.runs.list", input)` walks every page.
@@ -3077,9 +3100,6 @@ export interface AutomationsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `TEMPORAL_START_FAILED`: The Temporal workflow fails to start for the retry attempt. Recovery:
    *   `automations.recoveryInspection.get`.
    *
@@ -3179,9 +3199,6 @@ export interface AutomationsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `INVALID_TRIGGER_PAYLOAD`: The simulation payload does not match the automation trigger
    *   definition. Recovery: `automations.simulations.create`.
    *
@@ -3233,7 +3250,7 @@ export interface AutomationsFlatMethods {
    * Create automations template.
    *
    * Creates an automation in draft status from a starter template id returned by
-   * automations.templates.list, with the template parameters it lists as required.
+   * automations.templates.list with include: ["parameters"]. Supply the required parameters.
    * new_lead_follow_up needs parameters.leadSource: "form" (a public form submission, which also
    * needs parameters.formId of one of the account forms from forms.list) or "booking" (a booked
    * meeting); it creates a follow-up task for the new lead and sends the lead a welcome email.
@@ -3242,13 +3259,19 @@ export interface AutomationsFlatMethods {
    * interactive_lead_magnet_routing needs parameters.formId of a scorecard or calculator form whose
    * hidden computed fields use the keys score, result_tier, and result_summary; it emails the lead
    * their result (trigger.form_field.*), queues result_tier "high" leads in the Power Dialer, and
-   * sends every other lead a nurture email after two days. The template sets the trigger and saves
+   * sends every other lead a nurture email after two days. Both lead qualification templates need
+   * parameters.cadenceId of one of the account sales cadences and form_lead_qualification also needs
+   * parameters.formId. no_show_rebooking, contract_signed_onboarding and program_end_renewal email
+   * the client a booking link and need parameters.meetingTypeId of a published meeting type from
+   * meetings.types.list; review_request needs parameters.reviewUrl, the web address where clients
+   * leave a review; offer_viewed_follow_up and inactive_client_check_in need no parameters. These
+   * six write their client emails in the account language. The template sets the trigger and saves
    * its canonical graph as the draft, so the automation can be simulated and published without extra
    * graph work. The name defaults to the template title. Nothing is activated; use
    * automations.resume or publish to activate it. Archive the automation with automations.delete to
    * undo.
    *
-   * Operation `automations.templates.create` (mutation, beta, contract v3).
+   * Operation `automations.templates.create` (mutation, beta, contract v5).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
    * set, and its retries reuse that key.
    * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -3258,9 +3281,6 @@ export interface AutomationsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `TEMPLATE_PARAMETER_INVALID`: The starter template parameters are incomplete or invalid.
    *   Recovery: `automations.templates.list`.
    * - `ACCOUNT_OWNER_MISSING`: The template requires an account owner to notify, but the account has
@@ -3292,12 +3312,12 @@ export interface AutomationsFlatMethods {
   /**
    * List automations templates.
    *
-   * Returns the starter automation templates the account can create: a stable id, a localized title
-   * and description, the category, the trigger event the automation will react to, and the
-   * requiredSetup readiness each template needs before its actions can run. Pass one id to
-   * automations.templates.create. Read-only and account-scoped.
+   * Returns the starter automation templates the account can create: a stable id, a localized title,
+   * the category, the trigger event the automation will react to, and the requiredSetup readiness
+   * each template needs before its actions can run. Request description and parameters via include
+   * before passing an id to automations.templates.create. Read-only and account-scoped.
    *
-   * Operation `automations.templates.list` (query, beta, contract v5).
+   * Operation `automations.templates.list` (query, beta, contract v7).
    * Cursor-paginated: `iterate("automations.templates.list", input)` walks every page.
    *
    * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
@@ -3334,9 +3354,6 @@ export interface AutomationsFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    *
    * @example Rename an automation
    * ```ts
@@ -3397,6 +3414,8 @@ export const automationsMethodEntries: ReadonlyArray<readonly [method: string, o
   ["automationsPublishedLiveVersionGet", "automations.publishedLiveVersion.get"],
   ["automationsPublishReviewGet", "automations.publishReview.get"],
   ["automationsRecoveryInspectionGet", "automations.recoveryInspection.get"],
+  ["automationsResultsList", "automations.results.list"],
+  ["automationsResultsOutcomesList", "automations.results.outcomes.list"],
   ["automationsResume", "automations.resume"],
   ["automationsRunsActionExecutionsList", "automations.runs.actionExecutions.list"],
   ["automationsRunsCancel", "automations.runs.cancel"],
@@ -3473,6 +3492,12 @@ export function createAutomationsModuleClient(invoker: OperationInvoker): Automa
     },
     recoveryInspectionGet(input, options) {
       return invoker.invokeOperation("automations.recoveryInspection.get", input, options) as Promise<AutomationsContractMap["automations.recoveryInspection.get"]['output']>;
+    },
+    resultsList(input, options) {
+      return invoker.invokeOperation("automations.results.list", input, options) as Promise<AutomationsContractMap["automations.results.list"]['output']>;
+    },
+    resultsOutcomesList(input, options) {
+      return invoker.invokeOperation("automations.results.outcomes.list", input, options) as Promise<AutomationsContractMap["automations.results.outcomes.list"]['output']>;
     },
     resume(input, options) {
       return invoker.invokeOperation("automations.resume", input, options) as Promise<AutomationsContractMap["automations.resume"]['output']>;

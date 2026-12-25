@@ -1,40 +1,40 @@
 // Generated from the public operation registry and committed contract snapshots by
 // scripts/generate-public-api-client.ts. Do not hand-edit this file.
 
-import type { ApiUserId, ApiJsonValue, OperationInvoker, PublicApiOperationMetadata, RequestOptions } from '../client-core.js';
-import { declaredErrors } from '../error-templates.generated.js';
-import type { ApiOperationError, NotificationsReminderPreferencesUpdateOutputAccountReminderSettings, NotificationsUserListOutputItems } from '../shared-types.generated.js';
+import type { ApiJsonValue, OperationInvoker, PublicApiOperationMetadata, RequestOptions } from '../client-core.js';
+
+import type { ApiOperationError, StandardApiErrorCode, NotificationsReminderPreferencesUpdateOutputAccountReminderSettings, NotificationsUserListOutputItems } from '../shared-types.generated.js';
 
 export type NotificationsContractMap = {
   "notifications.preferences.update": {
-    input: { userId: ApiUserId; deliveryPreferences: { channels: Record<"in_app" | "push" | "email", boolean>; events: Partial<Record<"note_mention" | "usage_limit_warning" | "client_created" | "form_submission_received" | "phone_call_incoming" | "phone_call_missed" | "phone_voicemail_received" | "phone_call_summary_ready" | "payment_received" | "payment_failed" | "payment_upcoming" | "invoice_overdue" | "offer_viewed" | "offer_accepted" | "offer_declined" | "contract_viewed" | "contract_signed" | "meeting_booked" | "meeting_rescheduled" | "meeting_cancelled" | "inbound_message_received" | "flow_decision_required" | "ai_credit_auto_top_up_succeeded" | "ai_credit_auto_top_up_requires_action" | "ai_credit_auto_top_up_failed" | "ai_credit_auto_top_up_cap_reached" | "ai_credit_auto_top_up_disabled" | "automation_notification" | "seo_weekly_digest" | "payment_refunded" | "integration_requires_attention" | "client_import_finished" | "subscription_payment_failed" | "team_invite_accepted" | "automation_run_failed" | "client_file_uploaded" | "client_data_export_ready" | "follow_up_assigned" | "follow_up_reminder" | "follow_up_expired" | "conversation_assigned" | "chatbot_suggestions_available" | "client_assigned" | "conversation_snooze_ended" | "scheduled_message_failed" | "whatsapp_call_incoming" | "waitlist_promoted" | "waitlist_offer_expired" | "video_campaign_watched" | "video_campaign_booked" | "sending_domain_dmarc_enforcement" | "site_requires_attention" | "agent_action_approval_required" | "partner_client_requires_attention" | "meeting_participant_added" | "meeting_participant_removed" | "partner_access_requested" | "partner_access_updated" | "partner_access_expiring" | "partner_payout_succeeded" | "partner_payout_failed" | "partner_referral_converted" | "partner_terms_updated" | "meeting_payment_unbooked" | "studio_video_ready" | "studio_video_failed", Record<"in_app" | "push" | "email", boolean>>>; }; installmentSellerEmailMode?: ("off") | ("immediate") | ("daily_digest") | undefined; };
-    output: { id: string; preferences: { id: string; userId: ApiUserId; channelPreferences: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>; mentionNotifications: boolean; usageNotifications: boolean; createdAt: string; updatedAt: string; }; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    input: { userId: string; deliveryPreferences: { channels: Record<"in_app" | "push" | "email", boolean>; events: Partial<Record<"note_mention" | "usage_limit_warning" | "client_created" | "form_submission_received" | "phone_call_incoming" | "phone_call_missed" | "phone_voicemail_received" | "phone_call_summary_ready" | "payment_received" | "payment_failed" | "payment_upcoming" | "invoice_overdue" | "offer_viewed" | "offer_accepted" | "offer_declined" | "contract_viewed" | "contract_signed" | "meeting_booked" | "meeting_rescheduled" | "meeting_cancelled" | "inbound_message_received" | "flow_decision_required" | "ai_credit_auto_top_up_succeeded" | "ai_credit_auto_top_up_requires_action" | "ai_credit_auto_top_up_failed" | "ai_credit_auto_top_up_cap_reached" | "ai_credit_auto_top_up_disabled" | "automation_notification" | "seo_weekly_digest" | "payment_refunded" | "integration_requires_attention" | "client_import_finished" | "subscription_payment_failed" | "team_invite_accepted" | "automation_run_failed" | "client_file_uploaded" | "client_data_export_ready" | "follow_up_assigned" | "follow_up_reminder" | "follow_up_expired" | "conversation_assigned" | "chatbot_suggestions_available" | "client_assigned" | "conversation_snooze_ended" | "scheduled_message_failed" | "whatsapp_call_incoming" | "waitlist_promoted" | "waitlist_offer_expired" | "video_campaign_watched" | "video_campaign_booked" | "sending_domain_dmarc_enforcement" | "site_requires_attention" | "agent_action_approval_required" | "partner_client_requires_attention" | "meeting_participant_added" | "meeting_participant_removed" | "partner_access_requested" | "partner_access_updated" | "partner_access_expiring" | "partner_payout_succeeded" | "partner_payout_failed" | "partner_referral_converted" | "partner_terms_updated" | "meeting_payment_unbooked" | "studio_video_ready" | "studio_video_failed" | "meeting_guest_waiting" | "payment_disputed", Record<"in_app" | "push" | "email", boolean>>>; }; installmentSellerEmailMode?: ("off") | ("immediate") | ("daily_digest") | undefined; };
+    output: { id: string; preferences: { id: string; userId: string; channelPreferences: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>; mentionNotifications: boolean; usageNotifications: boolean; createdAt: string; updatedAt: string; }; };
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
   };
   "notifications.reminderPreferences.update": {
     input: { reminderSettings: { paymentReminderEnabled?: boolean | undefined; warningEnabled?: boolean | undefined; warningDays?: (3) | (5) | (7) | (14) | (30) | undefined; contractReminderEnabled?: boolean | undefined; paymentReminderIntervals?: string | undefined; contractReminderIntervals?: string | undefined; meetingReminderEnabled?: boolean | undefined; meetingReminderIntervals?: string | undefined; meetingReminderEmailEnabled?: boolean | undefined; meetingReminderSmsEnabled?: boolean | undefined; meetingReminderWhatsappEnabled?: boolean | undefined; offerReminderEnabled?: boolean | undefined; offerReminderIntervals?: string | undefined; offerReminderSmsEnabled?: boolean | undefined; contractReminderSmsEnabled?: boolean | undefined; paymentReminderSmsEnabled?: boolean | undefined; }; };
     output: { id: string; accountReminderSettings: NotificationsReminderPreferencesUpdateOutputAccountReminderSettings; meetingReminderWhatsAppTemplate: ({ status: ("missing") | ("pending") | ("approved") | ("rejected") | ("paused") | ("disabled") | ("not_utility"); language: ("de") | ("en"); templateId: (string) | (null); rejectionReason: (string) | (null); }) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("PROVIDER_NOT_CONNECTED")>;
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "PROVIDER_NOT_CONNECTED">;
   };
   "notifications.settings.get": {
-    input: { userId: ApiUserId; };
-    output: { id: string; preferences: ({ id: string; userId: ApiUserId; channelPreferences: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>; mentionNotifications: boolean; usageNotifications: boolean; createdAt: string; updatedAt: string; }) | (null); deliveryPreferences: { channels: Record<"in_app" | "push" | "email", boolean>; events: Record<"note_mention" | "usage_limit_warning" | "client_created" | "form_submission_received" | "phone_call_incoming" | "phone_call_missed" | "phone_voicemail_received" | "phone_call_summary_ready" | "payment_received" | "payment_failed" | "payment_upcoming" | "invoice_overdue" | "offer_viewed" | "offer_accepted" | "offer_declined" | "contract_viewed" | "contract_signed" | "meeting_booked" | "meeting_rescheduled" | "meeting_cancelled" | "inbound_message_received" | "flow_decision_required" | "ai_credit_auto_top_up_succeeded" | "ai_credit_auto_top_up_requires_action" | "ai_credit_auto_top_up_failed" | "ai_credit_auto_top_up_cap_reached" | "ai_credit_auto_top_up_disabled" | "automation_notification" | "seo_weekly_digest" | "payment_refunded" | "integration_requires_attention" | "client_import_finished" | "subscription_payment_failed" | "team_invite_accepted" | "automation_run_failed" | "client_file_uploaded" | "client_data_export_ready" | "follow_up_assigned" | "follow_up_reminder" | "follow_up_expired" | "conversation_assigned" | "chatbot_suggestions_available" | "client_assigned" | "conversation_snooze_ended" | "scheduled_message_failed" | "whatsapp_call_incoming" | "waitlist_promoted" | "waitlist_offer_expired" | "video_campaign_watched" | "video_campaign_booked" | "sending_domain_dmarc_enforcement" | "site_requires_attention" | "agent_action_approval_required" | "partner_client_requires_attention" | "meeting_participant_added" | "meeting_participant_removed" | "partner_access_requested" | "partner_access_updated" | "partner_access_expiring" | "partner_payout_succeeded" | "partner_payout_failed" | "partner_referral_converted" | "partner_terms_updated" | "meeting_payment_unbooked" | "studio_video_ready" | "studio_video_failed", Record<"in_app" | "push" | "email", boolean>>; }; installmentSellerEmailMode: ("off") | ("immediate") | ("daily_digest"); accountReminderSettings: NotificationsReminderPreferencesUpdateOutputAccountReminderSettings; eventTypes: Array<("note_mention") | ("usage_limit_warning") | ("client_created") | ("form_submission_received") | ("phone_call_incoming") | ("phone_call_missed") | ("phone_voicemail_received") | ("phone_call_summary_ready") | ("payment_received") | ("payment_failed") | ("payment_upcoming") | ("invoice_overdue") | ("offer_viewed") | ("offer_accepted") | ("offer_declined") | ("contract_viewed") | ("contract_signed") | ("meeting_booked") | ("meeting_rescheduled") | ("meeting_cancelled") | ("inbound_message_received") | ("flow_decision_required") | ("ai_credit_auto_top_up_succeeded") | ("ai_credit_auto_top_up_requires_action") | ("ai_credit_auto_top_up_failed") | ("ai_credit_auto_top_up_cap_reached") | ("ai_credit_auto_top_up_disabled") | ("automation_notification") | ("seo_weekly_digest") | ("payment_refunded") | ("integration_requires_attention") | ("client_import_finished") | ("subscription_payment_failed") | ("team_invite_accepted") | ("automation_run_failed") | ("client_file_uploaded") | ("client_data_export_ready") | ("follow_up_assigned") | ("follow_up_reminder") | ("follow_up_expired") | ("conversation_assigned") | ("chatbot_suggestions_available") | ("client_assigned") | ("conversation_snooze_ended") | ("scheduled_message_failed") | ("whatsapp_call_incoming") | ("waitlist_promoted") | ("waitlist_offer_expired") | ("video_campaign_watched") | ("video_campaign_booked") | ("sending_domain_dmarc_enforcement") | ("site_requires_attention") | ("agent_action_approval_required") | ("partner_client_requires_attention") | ("meeting_participant_added") | ("meeting_participant_removed") | ("partner_access_requested") | ("partner_access_updated") | ("partner_access_expiring") | ("partner_payout_succeeded") | ("partner_payout_failed") | ("partner_referral_converted") | ("partner_terms_updated") | ("meeting_payment_unbooked") | ("studio_video_ready") | ("studio_video_failed")>; eventCatalog: Array<{ id: ("inbox") | ("clients") | ("follow_ups") | ("sales") | ("payments") | ("appointments") | ("automations") | ("content") | ("account"); rows: Array<{ id: string; eventTypes: Array<("note_mention") | ("usage_limit_warning") | ("client_created") | ("form_submission_received") | ("phone_call_incoming") | ("phone_call_missed") | ("phone_voicemail_received") | ("phone_call_summary_ready") | ("payment_received") | ("payment_failed") | ("payment_upcoming") | ("invoice_overdue") | ("offer_viewed") | ("offer_accepted") | ("offer_declined") | ("contract_viewed") | ("contract_signed") | ("meeting_booked") | ("meeting_rescheduled") | ("meeting_cancelled") | ("inbound_message_received") | ("flow_decision_required") | ("ai_credit_auto_top_up_succeeded") | ("ai_credit_auto_top_up_requires_action") | ("ai_credit_auto_top_up_failed") | ("ai_credit_auto_top_up_cap_reached") | ("ai_credit_auto_top_up_disabled") | ("automation_notification") | ("seo_weekly_digest") | ("payment_refunded") | ("integration_requires_attention") | ("client_import_finished") | ("subscription_payment_failed") | ("team_invite_accepted") | ("automation_run_failed") | ("client_file_uploaded") | ("client_data_export_ready") | ("follow_up_assigned") | ("follow_up_reminder") | ("follow_up_expired") | ("conversation_assigned") | ("chatbot_suggestions_available") | ("client_assigned") | ("conversation_snooze_ended") | ("scheduled_message_failed") | ("whatsapp_call_incoming") | ("waitlist_promoted") | ("waitlist_offer_expired") | ("video_campaign_watched") | ("video_campaign_booked") | ("sending_domain_dmarc_enforcement") | ("site_requires_attention") | ("agent_action_approval_required") | ("partner_client_requires_attention") | ("meeting_participant_added") | ("meeting_participant_removed") | ("partner_access_requested") | ("partner_access_updated") | ("partner_access_expiring") | ("partner_payout_succeeded") | ("partner_payout_failed") | ("partner_referral_converted") | ("partner_terms_updated") | ("meeting_payment_unbooked") | ("studio_video_ready") | ("studio_video_failed")>; }>; }>; channels: Array<("in_app") | ("push") | ("email")>; canManage: boolean; canManageAccountReminders: boolean; meetingReminderChannels: { email: { available: boolean; unavailableReason: (("sms_sender_missing") | ("whatsapp_not_connected")) | (null); }; sms: { available: boolean; unavailableReason: (("sms_sender_missing") | ("whatsapp_not_connected")) | (null); }; whatsapp: { available: boolean; unavailableReason: (("sms_sender_missing") | ("whatsapp_not_connected")) | (null); template: ({ status: ("missing") | ("pending") | ("approved") | ("rejected") | ("paused") | ("disabled") | ("not_utility"); language: ("de") | ("en"); templateId: (string) | (null); rejectionReason: (string) | (null); }) | (null); }; }; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    input: { userId: string; };
+    output: { id: string; preferences: ({ id: string; userId: string; channelPreferences: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>; mentionNotifications: boolean; usageNotifications: boolean; createdAt: string; updatedAt: string; }) | (null); deliveryPreferences: { channels: Record<"in_app" | "push" | "email", boolean>; events: Record<"note_mention" | "usage_limit_warning" | "client_created" | "form_submission_received" | "phone_call_incoming" | "phone_call_missed" | "phone_voicemail_received" | "phone_call_summary_ready" | "payment_received" | "payment_failed" | "payment_upcoming" | "invoice_overdue" | "offer_viewed" | "offer_accepted" | "offer_declined" | "contract_viewed" | "contract_signed" | "meeting_booked" | "meeting_rescheduled" | "meeting_cancelled" | "inbound_message_received" | "flow_decision_required" | "ai_credit_auto_top_up_succeeded" | "ai_credit_auto_top_up_requires_action" | "ai_credit_auto_top_up_failed" | "ai_credit_auto_top_up_cap_reached" | "ai_credit_auto_top_up_disabled" | "automation_notification" | "seo_weekly_digest" | "payment_refunded" | "integration_requires_attention" | "client_import_finished" | "subscription_payment_failed" | "team_invite_accepted" | "automation_run_failed" | "client_file_uploaded" | "client_data_export_ready" | "follow_up_assigned" | "follow_up_reminder" | "follow_up_expired" | "conversation_assigned" | "chatbot_suggestions_available" | "client_assigned" | "conversation_snooze_ended" | "scheduled_message_failed" | "whatsapp_call_incoming" | "waitlist_promoted" | "waitlist_offer_expired" | "video_campaign_watched" | "video_campaign_booked" | "sending_domain_dmarc_enforcement" | "site_requires_attention" | "agent_action_approval_required" | "partner_client_requires_attention" | "meeting_participant_added" | "meeting_participant_removed" | "partner_access_requested" | "partner_access_updated" | "partner_access_expiring" | "partner_payout_succeeded" | "partner_payout_failed" | "partner_referral_converted" | "partner_terms_updated" | "meeting_payment_unbooked" | "studio_video_ready" | "studio_video_failed" | "meeting_guest_waiting" | "payment_disputed", Record<"in_app" | "push" | "email", boolean>>; }; installmentSellerEmailMode: ("off") | ("immediate") | ("daily_digest"); accountReminderSettings: NotificationsReminderPreferencesUpdateOutputAccountReminderSettings; eventTypes: Array<("note_mention") | ("usage_limit_warning") | ("client_created") | ("form_submission_received") | ("phone_call_incoming") | ("phone_call_missed") | ("phone_voicemail_received") | ("phone_call_summary_ready") | ("payment_received") | ("payment_failed") | ("payment_upcoming") | ("invoice_overdue") | ("offer_viewed") | ("offer_accepted") | ("offer_declined") | ("contract_viewed") | ("contract_signed") | ("meeting_booked") | ("meeting_rescheduled") | ("meeting_cancelled") | ("inbound_message_received") | ("flow_decision_required") | ("ai_credit_auto_top_up_succeeded") | ("ai_credit_auto_top_up_requires_action") | ("ai_credit_auto_top_up_failed") | ("ai_credit_auto_top_up_cap_reached") | ("ai_credit_auto_top_up_disabled") | ("automation_notification") | ("seo_weekly_digest") | ("payment_refunded") | ("integration_requires_attention") | ("client_import_finished") | ("subscription_payment_failed") | ("team_invite_accepted") | ("automation_run_failed") | ("client_file_uploaded") | ("client_data_export_ready") | ("follow_up_assigned") | ("follow_up_reminder") | ("follow_up_expired") | ("conversation_assigned") | ("chatbot_suggestions_available") | ("client_assigned") | ("conversation_snooze_ended") | ("scheduled_message_failed") | ("whatsapp_call_incoming") | ("waitlist_promoted") | ("waitlist_offer_expired") | ("video_campaign_watched") | ("video_campaign_booked") | ("sending_domain_dmarc_enforcement") | ("site_requires_attention") | ("agent_action_approval_required") | ("partner_client_requires_attention") | ("meeting_participant_added") | ("meeting_participant_removed") | ("partner_access_requested") | ("partner_access_updated") | ("partner_access_expiring") | ("partner_payout_succeeded") | ("partner_payout_failed") | ("partner_referral_converted") | ("partner_terms_updated") | ("meeting_payment_unbooked") | ("studio_video_ready") | ("studio_video_failed") | ("meeting_guest_waiting") | ("payment_disputed")>; eventCatalog: Array<{ id: ("inbox") | ("clients") | ("follow_ups") | ("sales") | ("payments") | ("appointments") | ("automations") | ("content") | ("account"); rows: Array<{ id: string; eventTypes: Array<("note_mention") | ("usage_limit_warning") | ("client_created") | ("form_submission_received") | ("phone_call_incoming") | ("phone_call_missed") | ("phone_voicemail_received") | ("phone_call_summary_ready") | ("payment_received") | ("payment_failed") | ("payment_upcoming") | ("invoice_overdue") | ("offer_viewed") | ("offer_accepted") | ("offer_declined") | ("contract_viewed") | ("contract_signed") | ("meeting_booked") | ("meeting_rescheduled") | ("meeting_cancelled") | ("inbound_message_received") | ("flow_decision_required") | ("ai_credit_auto_top_up_succeeded") | ("ai_credit_auto_top_up_requires_action") | ("ai_credit_auto_top_up_failed") | ("ai_credit_auto_top_up_cap_reached") | ("ai_credit_auto_top_up_disabled") | ("automation_notification") | ("seo_weekly_digest") | ("payment_refunded") | ("integration_requires_attention") | ("client_import_finished") | ("subscription_payment_failed") | ("team_invite_accepted") | ("automation_run_failed") | ("client_file_uploaded") | ("client_data_export_ready") | ("follow_up_assigned") | ("follow_up_reminder") | ("follow_up_expired") | ("conversation_assigned") | ("chatbot_suggestions_available") | ("client_assigned") | ("conversation_snooze_ended") | ("scheduled_message_failed") | ("whatsapp_call_incoming") | ("waitlist_promoted") | ("waitlist_offer_expired") | ("video_campaign_watched") | ("video_campaign_booked") | ("sending_domain_dmarc_enforcement") | ("site_requires_attention") | ("agent_action_approval_required") | ("partner_client_requires_attention") | ("meeting_participant_added") | ("meeting_participant_removed") | ("partner_access_requested") | ("partner_access_updated") | ("partner_access_expiring") | ("partner_payout_succeeded") | ("partner_payout_failed") | ("partner_referral_converted") | ("partner_terms_updated") | ("meeting_payment_unbooked") | ("studio_video_ready") | ("studio_video_failed") | ("meeting_guest_waiting") | ("payment_disputed")>; }>; }>; channels: Array<("in_app") | ("push") | ("email")>; canManage: boolean; canManageAccountReminders: boolean; meetingReminderChannels: { email: { available: boolean; unavailableReason: (("sms_sender_missing") | ("whatsapp_not_connected")) | (null); }; sms: { available: boolean; unavailableReason: (("sms_sender_missing") | ("whatsapp_not_connected")) | (null); }; whatsapp: { available: boolean; unavailableReason: (("sms_sender_missing") | ("whatsapp_not_connected")) | (null); template: ({ status: ("missing") | ("pending") | ("approved") | ("rejected") | ("paused") | ("disabled") | ("not_utility"); language: ("de") | ("en"); templateId: (string) | (null); rejectionReason: (string) | (null); }) | (null); }; }; };
+    error: ApiOperationError<StandardApiErrorCode>;
   };
   "notifications.user.list": {
-    input: { userId: ApiUserId; limit?: number | undefined; status?: ("unseen") | ("seen") | ("archived") | undefined; cursor?: string | undefined; };
+    input: { userId: string; limit?: number | undefined; status?: ("unseen") | ("seen") | ("archived") | undefined; cursor?: string | undefined; include?: Array<("bodyPreview") | ("ctaHash")> | undefined; };
     output: { items: Array<NotificationsUserListOutputItems>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
   };
   "notifications.user.read.update": {
-    input: { id: string; userId?: ApiUserId | undefined; };
+    input: { id: string; userId?: string | undefined; };
     output: { id: string; notification: (NotificationsUserListOutputItems) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
   };
   "notifications.user.unseen.get": {
-    input: { userId: ApiUserId; limit?: number | undefined; };
+    input: { userId: string; limit?: number | undefined; };
     output: { id: string; items: Array<NotificationsUserListOutputItems>; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode>;
   };
 };
 
@@ -59,9 +59,6 @@ export const notificationsOperationMetadata: Readonly<Record<NotificationsOperat
     method: "notificationsPreferencesUpdate",
     contractUri: "moreflow://operations/notifications.preferences.update/contract",
     outputSchemaUri: "moreflow://operations/notifications.preferences.update/output-schema",
-    get errors() {
-      return declaredErrors("notifications.preferences.update", [22,25,16,0,2,3,4,5,6,7,8,9,10,11]);
-    }
   },
   "notifications.reminderPreferences.update": {
     kind: "mutation",
@@ -72,22 +69,16 @@ export const notificationsOperationMetadata: Readonly<Record<NotificationsOperat
     method: "notificationsReminderPreferencesUpdate",
     contractUri: "moreflow://operations/notifications.reminderPreferences.update/contract",
     outputSchemaUri: "moreflow://operations/notifications.reminderPreferences.update/output-schema",
-    get errors() {
-      return declaredErrors("notifications.reminderPreferences.update", [22,25,16,0,2,3,4,5,6,7,8,9,10,11,1252]);
-    }
   },
   "notifications.settings.get": {
     kind: "query",
     stability: "beta",
-    contractVersion: 4,
+    contractVersion: 6,
     idempotencyRequired: false,
     cursor: false,
     method: "notificationsSettingsGet",
     contractUri: "moreflow://operations/notifications.settings.get/contract",
     outputSchemaUri: "moreflow://operations/notifications.settings.get/output-schema",
-    get errors() {
-      return declaredErrors("notifications.settings.get", [22,25,16,0,2,3,4,7,8,9,10,11]);
-    }
   },
   "notifications.user.list": {
     kind: "query",
@@ -98,9 +89,6 @@ export const notificationsOperationMetadata: Readonly<Record<NotificationsOperat
     method: "notificationsUserList",
     contractUri: "moreflow://operations/notifications.user.list/contract",
     outputSchemaUri: "moreflow://operations/notifications.user.list/output-schema",
-    get errors() {
-      return declaredErrors("notifications.user.list", [22,25,16,0,2,3,4,7,8,9,10,11,41]);
-    }
   },
   "notifications.user.read.update": {
     kind: "mutation",
@@ -111,9 +99,6 @@ export const notificationsOperationMetadata: Readonly<Record<NotificationsOperat
     method: "notificationsUserReadUpdate",
     contractUri: "moreflow://operations/notifications.user.read.update/contract",
     outputSchemaUri: "moreflow://operations/notifications.user.read.update/output-schema",
-    get errors() {
-      return declaredErrors("notifications.user.read.update", [22,25,16,0,2,3,4,5,6,7,8,9,10,11]);
-    }
   },
   "notifications.user.unseen.get": {
     kind: "query",
@@ -124,9 +109,6 @@ export const notificationsOperationMetadata: Readonly<Record<NotificationsOperat
     method: "notificationsUserUnseenGet",
     contractUri: "moreflow://operations/notifications.user.unseen.get/contract",
     outputSchemaUri: "moreflow://operations/notifications.user.unseen.get/output-schema",
-    get errors() {
-      return declaredErrors("notifications.user.unseen.get", [22,25,16,0,2,3,4,7,8,9,10,11]);
-    }
   },
 };
 
@@ -140,10 +122,6 @@ export interface NotificationsModuleClient {
    * Operation `notifications.preferences.update` (mutation, beta, contract v3).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
    * set, and its retries reuse that key.
-   *
-   * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    *
    * @example Update notification preferences
    * ```ts
@@ -485,6 +463,16 @@ export interface NotificationsModuleClient {
    *         in_app: true,
    *         push: true,
    *         email: true
+   *       },
+   *       meeting_guest_waiting: {
+   *         in_app: true,
+   *         push: true,
+   *         email: false
+   *       },
+   *       payment_disputed: {
+   *         in_app: true,
+   *         push: true,
+   *         email: true
    *       }
    *     }
    *   },
@@ -510,8 +498,6 @@ export interface NotificationsModuleClient {
    * set, and its retries reuse that key.
    *
    * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `PROVIDER_NOT_CONNECTED`: The requested SMS or WhatsApp reminder channel is not connected.
    *   Recovery: `operations.discovery.get`.
    *
@@ -549,7 +535,7 @@ export interface NotificationsModuleClient {
    * setting, plus eventCatalog: the ordered groups and rows clients use to present those events.
    * Read-only; change preferences with notifications.preferences.update.
    *
-   * Operation `notifications.settings.get` (query, beta, contract v4).
+   * Operation `notifications.settings.get` (query, beta, contract v6).
    *
    * @example Open the notification settings page
    * ```ts
@@ -569,10 +555,11 @@ export interface NotificationsModuleClient {
    * List notifications user.
    *
    * Returns { items, nextCursor }: the newest in-app notifications addressed to userId in the
-   * account (type, title, body, linked record, seen/archived state), optionally limited to unseen,
-   * seen, or archived items. Pass nextCursor back as cursor to read the next page; nextCursor is
-   * null on the last page. Users may only read their own notifications unless they administer the
-   * account. Read-only; use notifications.user.read.update to change state.
+   * account (type, title, optional body preview, linked record, seen/archived state), optionally
+   * limited to unseen, seen, or archived items. Pass nextCursor back as cursor to read the next
+   * page; nextCursor is null on the last page. Users may only read their own notifications unless
+   * they administer the account. Read-only; use notifications.user.read.update to change state. Use
+   * include for bodyPreview or ctaHash.
    *
    * Operation `notifications.user.list` (query, beta, contract v2).
    * Cursor-paginated: `iterate("notifications.user.list", input)` walks every page.
@@ -605,10 +592,6 @@ export interface NotificationsModuleClient {
    * Operation `notifications.user.read.update` (mutation, beta, contract v2).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
    * set, and its retries reuse that key.
-   *
-   * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    *
    * @example Mark notification seen
    * ```ts
@@ -659,10 +642,6 @@ export interface NotificationsFlatMethods {
    * Operation `notifications.preferences.update` (mutation, beta, contract v3).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
    * set, and its retries reuse that key.
-   *
-   * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    *
    * @example Update notification preferences
    * ```ts
@@ -1004,6 +983,16 @@ export interface NotificationsFlatMethods {
    *         in_app: true,
    *         push: true,
    *         email: true
+   *       },
+   *       meeting_guest_waiting: {
+   *         in_app: true,
+   *         push: true,
+   *         email: false
+   *       },
+   *       payment_disputed: {
+   *         in_app: true,
+   *         push: true,
+   *         email: true
    *       }
    *     }
    *   },
@@ -1029,8 +1018,6 @@ export interface NotificationsFlatMethods {
    * set, and its retries reuse that key.
    *
    * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `PROVIDER_NOT_CONNECTED`: The requested SMS or WhatsApp reminder channel is not connected.
    *   Recovery: `operations.discovery.get`.
    *
@@ -1068,7 +1055,7 @@ export interface NotificationsFlatMethods {
    * setting, plus eventCatalog: the ordered groups and rows clients use to present those events.
    * Read-only; change preferences with notifications.preferences.update.
    *
-   * Operation `notifications.settings.get` (query, beta, contract v4).
+   * Operation `notifications.settings.get` (query, beta, contract v6).
    *
    * @example Open the notification settings page
    * ```ts
@@ -1088,10 +1075,11 @@ export interface NotificationsFlatMethods {
    * List notifications user.
    *
    * Returns { items, nextCursor }: the newest in-app notifications addressed to userId in the
-   * account (type, title, body, linked record, seen/archived state), optionally limited to unseen,
-   * seen, or archived items. Pass nextCursor back as cursor to read the next page; nextCursor is
-   * null on the last page. Users may only read their own notifications unless they administer the
-   * account. Read-only; use notifications.user.read.update to change state.
+   * account (type, title, optional body preview, linked record, seen/archived state), optionally
+   * limited to unseen, seen, or archived items. Pass nextCursor back as cursor to read the next
+   * page; nextCursor is null on the last page. Users may only read their own notifications unless
+   * they administer the account. Read-only; use notifications.user.read.update to change state. Use
+   * include for bodyPreview or ctaHash.
    *
    * Operation `notifications.user.list` (query, beta, contract v2).
    * Cursor-paginated: `iterate("notifications.user.list", input)` walks every page.
@@ -1124,10 +1112,6 @@ export interface NotificationsFlatMethods {
    * Operation `notifications.user.read.update` (mutation, beta, contract v2).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
    * set, and its retries reuse that key.
-   *
-   * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    *
    * @example Mark notification seen
    * ```ts

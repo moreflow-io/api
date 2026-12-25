@@ -1,7 +1,7 @@
 # `@moreflow/api`
 
 The generated, typed ESM client for moreflow's public operations API. The
-client includes every canonical public operation, including the credential
+client covers selected developer modules, including the credential
 management operations selected by the admin scope. It derives input, output,
 stability, idempotency, pagination, and error types from the reviewed contract
 snapshots, and each method's editor documentation comes from the operation's
@@ -75,7 +75,7 @@ const transport = new MoreflowOperationTransport({ token: process.env.MOREFLOW_A
 const page = await transport.callOperation(
   'clients.list',
   { limit: 25 },
-  { idempotencyRequired: false, replaySafe: true, declaredErrors: [] }
+  { idempotencyRequired: false, replaySafe: true }
 );
 ```
 
@@ -91,8 +91,8 @@ review its operation picker, and create the token. A token stores the bundle
 ids it was granted (or an exact operation id for a narrower scope), never
 prefixes or wildcards. Each request expands a stored bundle against the live
 operation catalog, so an operation added to a bundle later becomes callable by
-every existing token and OAuth grant that holds the bundle. Discover what a token may call with `operationsList()` and
-`operationsDescribe({ id })`.
+every existing token and OAuth grant that holds the bundle. Use the transport to call
+`operations.discovery.list` and `operations.discovery.get` to discover what a token may call.
 
 The token selects the account: no method accepts `accountId`. To act in
 another account the credential's user is an authorized member of, pass
@@ -153,22 +153,26 @@ try {
   error.category;         // ApiErrorCategory, e.g. 'ABORTED'
   error.code;             // the operation's declared codes, e.g. 'VERSION_CONFLICT'
   error.requestId;        // quote it when contacting support
-  error.declaredRecovery; // { operation: 'deals.get', args } — the next call to make
+  error.recovery;         // { operation: 'deals.get', args } — the next call to make
   error.retryable;        // whether the same request may succeed later
 }
 ```
 
 `error.error` is the typed error body of that operation:
 `{ category, code, message, recovery, details, requestId }`. `recovery` names
-the operation (and arguments) that resolves the failure; `declaredRecovery`
-falls back to the recovery the contract declares for the code when the server
-sent none. Every operation's declared errors are in
-`publicApiOperationMetadata[operationId].errors`.
+the operation and arguments the server suggests for resolving the failure.
+When the server supplies instructions instead, read `error.nextAction`.
+Both fields are optional.
 
 `isOperationError(error, operationId)` narrows a caught value to the error of
 one operation, so `error.code` and `error.error.details` keep that operation's
 types. `error.fieldViolations` lists the fields a `VALIDATION_ERROR` names
-(`{ field, code, description }`), and is empty for every other error:
+(`field`, `code`, `description`). A violation can include a specific `reason`,
+`correction`, expected shape or constraint (`expected`), `validFields`, `allowedValues`,
+an `optionalSuggestion` and a JSON-encoded field `example`. Review suggestions
+against your intent before editing the original request. The server returns up
+to ten violations and eight names or choices per list. Use
+`operations.discovery.get` with the operation ID for the full contract.
 
 ```ts
 import { isOperationError } from '@moreflow/api';
@@ -181,7 +185,7 @@ try {
 }
 ```
 
-`isMoreflowError(error)`, exported by this package, recognizes the shared `Symbol.for('moreflow.error')` brand across separately bundled `@moreflow/forms`, `@moreflow/chatbots`, `@moreflow/meetings` and `@moreflow/api`. It narrows a caught value to the common error shape below. Use `instanceof MoreflowApiError` when you also need API-specific fields such as `operationId`, `category`, `error`, `response`, `declaredRecovery` or `retryAfterSeconds`.
+`isMoreflowError(error)`, exported by this package, recognizes the shared `Symbol.for('moreflow.error')` brand across separately bundled `@moreflow/forms`, `@moreflow/chatbots`, `@moreflow/meetings` and `@moreflow/api`. It narrows a caught value to the common error shape below. Use `instanceof MoreflowApiError` when you also need API-specific fields such as `operationId`, `category`, `error`, `response`, `nextAction` or `retryAfterSeconds`.
 
 | Field | Type | Meaning |
 | --- | --- | --- |
@@ -235,7 +239,10 @@ the same key, so the API replays a completed write instead of running it again. 
 required key are retried only after a 429, which the API answers before running
 the operation.
 
-`timeoutMs` bounds each attempt; there is no default timeout. A `signal` you
+`timeoutMs` bounds each attempt. Omit it for no client timeout. Both the client
+and per-call options accept integer milliseconds from 0 through 2,147,483,647.
+Invalid values raise a `RangeError` before any request. Zero schedules an
+immediate timeout and does not disable the timer. A `signal` you
 pass cancels the request and any pending retry delay. All three can be set on
 the client and overridden per call:
 
@@ -262,6 +269,11 @@ await moreflow.dealsUpdate(
 Reusing a key with a different request returns `IDEMPOTENCY_CONFLICT`. The key
 is sent only as a header; it stays in the JSON body only when the operation's
 input schema declares an `idempotencyKey` field.
+
+A secret that is shown only once, such as a new API token or a webhook signing
+secret, is never stored for replay. Repeating such a call with the same key
+creates nothing and returns `IDEMPOTENCY_CONFLICT`; `recovery.operation` names
+the operation that issues a new secret.
 
 ## Pagination
 
@@ -306,6 +318,33 @@ try {
   await moreflow.clientsCreate(input, { idempotencyKey, approvalToken: approval.approvalToken });
 }
 ```
+
+## Webhooks
+
+`verifyWebhook` checks that a delivery really came from moreflow and is not a replay.
+Pass the raw request body, before any JSON parsing, and the endpoint's signing secret:
+
+```ts
+import { verifyWebhook } from '@moreflow/api';
+
+export async function POST(request: Request) {
+  const payload = await request.text();
+  const secret = process.env.MOREFLOW_WEBHOOK_SECRET ?? '';
+  if (!(await verifyWebhook({ payload, headers: request.headers, secret }))) {
+    return new Response('Invalid signature', { status: 401 });
+  }
+  const event = JSON.parse(payload);
+  // `webhook-id` is the same on every retry: skip the ids you already handled.
+  console.log(request.headers.get('webhook-id'), event.type);
+  return new Response(null, { status: 204 });
+}
+```
+
+This is a complete Next.js route handler, and the same function runs in Node.js, Deno, Bun
+and edge runtimes. While you rotate a secret, pass both: `secret: [current, previous]`.
+Create endpoints with `webhooksEndpointsCreate`; see the
+[webhooks guide](https://docs.moreflow.io/api/webhooks) for events and retries. A plain
+Node.js server is in [`examples/webhook-receiver.mjs`](examples/webhook-receiver.mjs).
 
 ## Issues and contributing
 

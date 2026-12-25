@@ -1,3 +1,6 @@
+export type ApiWireId<Name extends string> = string & {
+    readonly __domainId?: Name | undefined;
+};
 /**
  * What a successful operation response says besides its body: correlation
  * ids, the contract revision, idempotent replay, lifecycle and rate limit.
@@ -18,10 +21,25 @@ export type ApiRateLimitMetadata = {
     /** Window length in seconds (`w`). */
     windowSeconds?: number | undefined;
 };
+/** An exact status read in the same account as the original operation. */
+export type JobFollowUp = {
+    operationId: ApiWireId<'OperationName'>;
+    input: Record<string, unknown>;
+    targetAccountId?: ApiWireId<'AccountId'>;
+    status: string;
+    terminalStatuses: string[];
+    pollAfterMs: number;
+};
 /** The metadata of one operation response, parsed from its headers. */
 export type ApiResponseMetadata = {
+    jobFollowUp?: JobFollowUp | undefined;
     /** The HTTP status of the response. */
     status: number;
+    accountMode?: string;
+    sandbox?: boolean;
+    simulated?: boolean;
+    simulatedEffectId?: ApiWireId<'SimulatedEffectId'>;
+    webUrl?: string;
     /** `X-Request-Id`: include it when reporting a response to Moreflow support. */
     requestId: string | undefined;
     /** `X-Trace-Id`: the distributed trace of the request. */

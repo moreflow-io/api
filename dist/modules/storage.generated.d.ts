@@ -1,5 +1,5 @@
-import type { ApiJsonValue, ApiClientId, OperationInvoker, PublicApiOperationMetadata, RequestOptions } from '../client-core.js';
-import type { ApiOperationError, StorageInlineUploadsCreateOutputObject, StorageUploadsCompleteOutputObject } from '../shared-types.generated.js';
+import type { ApiJsonValue, OperationInvoker, PublicApiOperationMetadata, RequestOptions } from '../client-core.js';
+import type { ApiOperationError, StandardApiErrorCode, StorageInlineUploadsCreateOutputObject, StorageUploadsCompleteOutputObject } from '../shared-types.generated.js';
 export type StorageContractMap = {
     "storage.downloadUrl.batchGet": {
         input: {
@@ -20,7 +20,7 @@ export type StorageContractMap = {
                 }) | (null);
             }>;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("FORBIDDEN") | ("INVALID_STATE") | ("VALIDATION_ERROR") | ("PROVIDER_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "PROVIDER_ERROR">;
     };
     "storage.downloadUrl.get": {
         input: {
@@ -38,7 +38,7 @@ export type StorageContractMap = {
                 expiresAt: string;
             };
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("FORBIDDEN") | ("INVALID_STATE") | ("VALIDATION_ERROR") | ("PROVIDER_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "PROVIDER_ERROR">;
     };
     "storage.inlineUploads.create": {
         input: {
@@ -49,7 +49,7 @@ export type StorageContractMap = {
             purpose: string;
             resourceType?: string | undefined;
             resourceId?: string | undefined;
-            clientId?: ApiClientId | undefined;
+            clientId?: string | undefined;
             metadata?: Record<string, (string) | (number) | (boolean) | (null)> | undefined;
         };
         output: {
@@ -61,7 +61,7 @@ export type StorageContractMap = {
             object: StorageInlineUploadsCreateOutputObject;
             id: string;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("VALIDATION_ERROR") | ("CONFLICT") | ("PROVIDER_UNAVAILABLE") | ("PROVIDER_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "CONFLICT" | "PROVIDER_UNAVAILABLE" | "PROVIDER_ERROR">;
     };
     "storage.objects.get": {
         input: {
@@ -81,14 +81,14 @@ export type StorageContractMap = {
             purpose: (string) | (null);
             resourceType: (string) | (null);
             resourceId: (string) | (null);
-            clientId: (ApiClientId) | (null);
+            clientId: (string) | (null);
             metadata: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>;
             uploadedAt: (string) | (null);
             deletedAt: (string) | (null);
             createdAt: string;
             updatedAt: string;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "storage.objects.import": {
         input: {
@@ -99,7 +99,7 @@ export type StorageContractMap = {
             purpose: string;
             resourceType?: string | undefined;
             resourceId?: string | undefined;
-            clientId?: ApiClientId | undefined;
+            clientId?: string | undefined;
             metadata?: Record<string, (string) | (number) | (boolean) | (null)> | undefined;
         };
         output: {
@@ -110,7 +110,7 @@ export type StorageContractMap = {
             };
             object: StorageInlineUploadsCreateOutputObject;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("VALIDATION_ERROR") | ("CONFLICT") | ("PROVIDER_UNAVAILABLE") | ("PROVIDER_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "CONFLICT" | "PROVIDER_UNAVAILABLE" | "PROVIDER_ERROR">;
     };
     "storage.uploads.cancel": {
         input: {
@@ -143,7 +143,7 @@ export type StorageContractMap = {
             status: ("aborted") | ("already_aborted") | ("already_finalized");
             cleanedUp: boolean;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("CONFLICT") | ("PROVIDER_ERROR") | ("STORAGE_CLEANUP_FAILED")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "CONFLICT" | "PROVIDER_ERROR" | "STORAGE_CLEANUP_FAILED">;
     };
     "storage.uploads.complete": {
         input: {
@@ -174,7 +174,7 @@ export type StorageContractMap = {
             };
             object: StorageUploadsCompleteOutputObject;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("CONFLICT") | ("INVALID_STATE") | ("PROVIDER_UNAVAILABLE") | ("PROVIDER_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode | "IDEMPOTENCY_KEY_REQUIRED" | "CONFLICT" | "INVALID_STATE" | "PROVIDER_UNAVAILABLE" | "PROVIDER_ERROR">;
     };
     "storage.uploads.start": {
         input: {
@@ -187,7 +187,7 @@ export type StorageContractMap = {
             purpose: string;
             resourceType?: string | undefined;
             resourceId?: string | undefined;
-            clientId?: ApiClientId | undefined;
+            clientId?: string | undefined;
             metadata?: Record<string, (string) | (number) | (boolean) | (null)> | undefined;
             publicScope?: ({
                 kind: "client_upload_link";
@@ -220,7 +220,7 @@ export type StorageContractMap = {
                 expiresAt: string;
             };
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("CONFLICT") | ("PROVIDER_UNAVAILABLE") | ("PROVIDER_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "CONFLICT" | "PROVIDER_UNAVAILABLE" | "PROVIDER_ERROR">;
     };
 };
 export type StorageOperationId = keyof StorageContractMap;
@@ -293,8 +293,6 @@ export interface StorageModuleClient {
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: Uploads are paused while account erasure is in progress. Recovery:
      *   `storage.inlineUploads.create`.
      * - `PROVIDER_UNAVAILABLE`: The account erasure state could not be verified, so the upload step did
@@ -349,8 +347,6 @@ export interface StorageModuleClient {
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: Uploads are paused while account erasure is in progress. Recovery:
      *   `storage.objects.import`.
      * - `PROVIDER_UNAVAILABLE`: Outbound URL import is not configured or the account erasure state could
@@ -385,8 +381,6 @@ export interface StorageModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: An anonymous upload link has reached its file limit. Recovery:
      *   `operations.discovery.get`.
      * - `PROVIDER_ERROR`: The storage provider failed while removing the uploaded object. Recovery:
@@ -425,11 +419,9 @@ export interface StorageModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
-     * - `CONFLICT`: The size or checksum does not match what start declared, or uploads are paused while
-     *   account erasure is in progress. Upload the file again with start. Recovery:
-     *   `storage.uploads.start`.
+     * - `CONFLICT`: The upload is no longer pending, the size or checksum does not match what start
+     *   declared, or uploads are paused while account erasure is in progress. Upload the file again with
+     *   start. Recovery: `storage.uploads.start`.
      * - `PROVIDER_UNAVAILABLE`: The account erasure state could not be verified, so the upload step did
      *   not run; retry it. Recovery: `storage.uploads.complete`.
      * - `PROVIDER_ERROR`: The storage provider could not read the uploaded object. Recovery:
@@ -463,8 +455,6 @@ export interface StorageModuleClient {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: Uploads are paused while account erasure is in progress, or an anonymous upload link
      *   has reached its file limit. Recovery: `storage.uploads.start`.
      * - `PROVIDER_UNAVAILABLE`: The account erasure state could not be verified, so the upload step did
@@ -553,8 +543,6 @@ export interface StorageFlatMethods {
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: Uploads are paused while account erasure is in progress. Recovery:
      *   `storage.inlineUploads.create`.
      * - `PROVIDER_UNAVAILABLE`: The account erasure state could not be verified, so the upload step did
@@ -609,8 +597,6 @@ export interface StorageFlatMethods {
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: Uploads are paused while account erasure is in progress. Recovery:
      *   `storage.objects.import`.
      * - `PROVIDER_UNAVAILABLE`: Outbound URL import is not configured or the account erasure state could
@@ -645,8 +631,6 @@ export interface StorageFlatMethods {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: An anonymous upload link has reached its file limit. Recovery:
      *   `operations.discovery.get`.
      * - `PROVIDER_ERROR`: The storage provider failed while removing the uploaded object. Recovery:
@@ -685,11 +669,9 @@ export interface StorageFlatMethods {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
-     * - `CONFLICT`: The size or checksum does not match what start declared, or uploads are paused while
-     *   account erasure is in progress. Upload the file again with start. Recovery:
-     *   `storage.uploads.start`.
+     * - `CONFLICT`: The upload is no longer pending, the size or checksum does not match what start
+     *   declared, or uploads are paused while account erasure is in progress. Upload the file again with
+     *   start. Recovery: `storage.uploads.start`.
      * - `PROVIDER_UNAVAILABLE`: The account erasure state could not be verified, so the upload step did
      *   not run; retry it. Recovery: `storage.uploads.complete`.
      * - `PROVIDER_ERROR`: The storage provider could not read the uploaded object. Recovery:
@@ -723,8 +705,6 @@ export interface StorageFlatMethods {
      * `CONFIRMATION_REQUIRED`.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: Uploads are paused while account erasure is in progress, or an anonymous upload link
      *   has reached its file limit. Recovery: `storage.uploads.start`.
      * - `PROVIDER_UNAVAILABLE`: The account erasure state could not be verified, so the upload step did

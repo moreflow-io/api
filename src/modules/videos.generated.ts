@@ -2,119 +2,129 @@
 // scripts/generate-public-api-client.ts. Do not hand-edit this file.
 
 import type { ApiClientId, OperationInvoker, PublicApiOperationMetadata, RequestOptions } from '../client-core.js';
-import { declaredErrors } from '../error-templates.generated.js';
-import type { ApiOperationError, VideosCaptionsGetOutputTracks, VideosDeleteOutput, VideosImportsCreateInputPlayerConfig, VideosSharesCreateInputPitch, VideosSharesCreateOutput, VideosSharesGetOutput } from '../shared-types.generated.js';
+
+import type { ApiOperationError, StandardApiErrorCode, EmailCampaignsCreateInputPitch, EmailCampaignsCreateOutputPitch, VideosCaptionsGetOutputTracks, VideosDeleteOutput, VideosImportsCreateInputPlayerConfig, VideosSharesCreateOutput, VideosSharesCreateOutputViews, VideosSharesGetOutput, VideosSharesListInput } from '../shared-types.generated.js';
 
 export type VideosContractMap = {
   "videos.captions.get": {
     input: { hostedVideoId: string; language?: string | undefined; };
     output: { id: string; hostedVideoId: string; tracks: Array<VideosCaptionsGetOutputTracks>; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND")>;
+    error: ApiOperationError<StandardApiErrorCode>;
   };
   "videos.captions.regenerations.create": {
     input: { hostedVideoId: string; language?: string | undefined; };
     output: VideosCaptionsGetOutputTracks;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("INVALID_STATE") | ("VIDEO_HOSTING_NOT_CONFIGURED") | ("VIDEO_PROVIDER_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode | "IDEMPOTENCY_KEY_REQUIRED" | "INVALID_STATE" | "VIDEO_HOSTING_NOT_CONFIGURED" | "VIDEO_PROVIDER_ERROR">;
   };
   "videos.captions.update": {
     input: { hostedVideoId: string; language: string; label?: string | undefined; cues: Array<{ start: number; end: number; text: string; }>; };
     output: VideosCaptionsGetOutputTracks;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("INVALID_INPUT")>;
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "INVALID_INPUT">;
   };
   "videos.delete": {
     input: { hostedVideoId: string; } & { confirm?: true | undefined; };
     output: VideosDeleteOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("VIDEO_HOSTING_NOT_CONFIGURED") | ("VIDEO_PROVIDER_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "VIDEO_HOSTING_NOT_CONFIGURED" | "VIDEO_PROVIDER_ERROR">;
   };
   "videos.get": {
     input: { hostedVideoId: string; };
     output: VideosDeleteOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND")>;
+    error: ApiOperationError<StandardApiErrorCode>;
   };
   "videos.imports.create": {
     input: { storageObjectId: string; title?: string | undefined; provider?: "r2_hls" | undefined; accessMode?: ("signed") | ("public") | undefined; playerConfig?: VideosImportsCreateInputPlayerConfig | undefined; chapters?: Array<{ title: string; startSeconds: number; }> | undefined; posterSeconds?: number | undefined; previewStartSeconds?: number | undefined; allowedOrigins?: Array<string> | undefined; };
     output: VideosDeleteOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("STORAGE_OBJECT_NOT_VIDEO") | ("STORAGE_OBJECT_NOT_UPLOADED") | ("VIDEO_HOSTING_NOT_CONFIGURED") | ("VIDEO_PROVIDER_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "STORAGE_OBJECT_NOT_VIDEO" | "STORAGE_OBJECT_NOT_UPLOADED" | "VIDEO_HOSTING_NOT_CONFIGURED" | "VIDEO_PROVIDER_ERROR">;
   };
   "videos.list": {
-    input: { status?: ("processing") | ("ready") | ("errored") | ("deleted") | undefined; hostedVideoIds?: Array<string> | undefined; limit?: number | undefined; cursor?: string | undefined; };
+    input: { include?: Array<("playerConfig") | ("chapters") | ("errorMessage")> | undefined; status?: ("processing") | ("ready") | ("errored") | ("deleted") | undefined; hostedVideoIds?: Array<string> | undefined; limit?: number | undefined; cursor?: string | undefined; };
     output: { items: Array<VideosDeleteOutput>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
   };
   "videos.outreachQueue.list": {
-    input: { source: ("crm") | ("lead_radar"); tagId?: string | undefined; query?: string | undefined; discoveryId?: string | undefined; jobId?: string | undefined; minScore?: number | undefined; salesCadenceId?: string | undefined; includeRecorded?: boolean | undefined; limit?: number | undefined; cursor?: string | undefined; };
+    input: { include?: Array<("notes") | ("detectedTechnologies")> | undefined; source: ("crm") | ("lead_radar"); tagId?: string | undefined; query?: string | undefined; discoveryId?: string | undefined; jobId?: string | undefined; minScore?: number | undefined; salesCadenceId?: string | undefined; includeRecorded?: boolean | undefined; limit?: number | undefined; cursor?: string | undefined; };
     output: { items: Array<{ source: ("crm") | ("lead_radar"); clientId: (ApiClientId) | (null); candidateId: (string) | (null); jobId: (string) | (null); displayName: string; company: (string) | (null); email: (string) | (null); phone: (string) | (null); websiteUrl: (string) | (null); sourceUrl: (string) | (null); notes: (string) | (null); icpScore: (number) | (null); detectedTechnologies: Array<string>; legalNoticeOwner: (string) | (null); legalNoticePhone: (string) | (null); outreachHook: (string) | (null); detectedPainPoint: (string) | (null); suggestedSubjectLine: (string) | (null); activeVideoShare: boolean; cadenceEnrollmentStatus: ("none") | ("active") | ("paused_missing_video") | ("paused") | ("completed") | ("stopped"); cadenceEnrollmentId: (string) | (null); }>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("LEAD_DISCOVERY_NOT_FOUND") | ("LEAD_CRAWL_NOT_FOUND") | ("INVALID_CURSOR")>;
+    error: ApiOperationError<StandardApiErrorCode | "LEAD_DISCOVERY_NOT_FOUND" | "LEAD_CRAWL_NOT_FOUND" | "INVALID_CURSOR">;
   };
   "videos.shares.create": {
-    input: { hostedVideoId: string; clientId?: ApiClientId | undefined; emailCampaignId?: string | undefined; salesCadenceId?: string | undefined; meetingTypeId?: string | undefined; personalMessage?: string | undefined; headline?: string | undefined; mergeFields?: Record<string, string> | undefined; actionLink?: { label: string; url: string; } | undefined; showSender?: boolean | undefined; notifyOnEngagement?: boolean | undefined; pitch?: VideosSharesCreateInputPitch | undefined; } & { confirm?: true | undefined; };
+    input: { hostedVideoId: string; sourceVideoShareId?: string | undefined; clientId?: ApiClientId | undefined; emailCampaignId?: string | undefined; salesCadenceId?: string | undefined; meetingTypeId?: string | undefined; personalMessage?: string | undefined; headline?: string | undefined; mergeFields?: Record<string, string> | undefined; actionLink?: { label: string; url: string; } | undefined; showSender?: boolean | undefined; notifyOnEngagement?: boolean | undefined; pitch?: EmailCampaignsCreateInputPitch | undefined; } & { confirm?: true | undefined; };
     output: VideosSharesCreateOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("HOSTED_VIDEO_NOT_PLAYABLE") | ("CONFLICT")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "HOSTED_VIDEO_NOT_PLAYABLE" | "CONFLICT">;
   };
   "videos.shares.get": {
     input: { videoShareId: string; };
     output: VideosSharesGetOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("VIDEO_SHARE_NOT_FOUND")>;
+    error: ApiOperationError<StandardApiErrorCode | "VIDEO_SHARE_NOT_FOUND">;
   };
   "videos.shares.leadMatchProposals.get": {
     input: { fileNames: Array<string>; };
     output: { id: string; proposals: Array<{ fileName: string; status: ("matched") | ("ambiguous") | ("unmatched"); clientId: (ApiClientId) | (null); candidates: Array<{ clientId: ApiClientId; name: string; email: (string) | (null); }>; matchedBy: (("email") | ("name")) | (null); }>; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode>;
   };
   "videos.shares.links.create": {
     input: { videoShareId: string; } & { confirm?: true | undefined; };
     output: VideosSharesCreateOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("VIDEO_SHARE_NOT_FOUND") | ("VIDEO_SHARE_REVOKED")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "VIDEO_SHARE_NOT_FOUND" | "VIDEO_SHARE_REVOKED">;
   };
   "videos.shares.list": {
-    input: { hostedVideoId?: string | undefined; clientId?: ApiClientId | undefined; emailCampaignId?: string | undefined; salesCadenceId?: string | undefined; status?: ("active") | ("revoked") | undefined; limit?: number | undefined; cursor?: string | undefined; };
-    output: { items: Array<VideosSharesGetOutput>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+    input: VideosSharesListInput;
+    output: { items: Array<{ id: string; hostedVideoId: string; clientId: (ApiClientId) | (null); emailCampaignId: (string) | (null); salesCadenceId: (string) | (null); meetingTypeId: (string) | (null); personalMessage: (string) | (null); headline: (string) | (null); mergeFields: (Record<string, string>) | (null); actionLink: ({ label: string; url: string; }) | (null); showSender: boolean; notifyOnEngagement: boolean; pitch: (EmailCampaignsCreateOutputPitch) | (null); status: ("active") | ("revoked"); createdAt: string; updatedAt: string; revokedAt: (string) | (null); views: VideosSharesCreateOutputViews; watchAnalytics: ({ estimatedViewers: number; measuredPlays: number; watchedMs: number; recentViewers: Array<{ plays: number; watchedMs: number; lastPlayedAt: string; }>; }) | (null); reusable: boolean; }>; nextCursor: (string) | (null); };
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
+  };
+  "videos.shares.preview": {
+    input: { videoShareId?: string | undefined; hostedVideoId?: string | undefined; page?: { headline: (string) | (null); message: (string) | (null); action: ("book") | ("link") | ("none"); meetingTypeId: (string) | (null); linkLabel: (string) | (null); linkUrl: (string) | (null); pitch?: (EmailCampaignsCreateInputPitch) | (null) | undefined; showSender: boolean; } | undefined; senderName?: string | undefined; sampleFirstName?: string | undefined; };
+    output: { videoShareId: (string) | (null); title: (string) | (null); personalMessage: (string) | (null); senderName: (string) | (null); senderAvatarUrl: (string) | (null); actionLink: ({ label: string; url: string; }) | (null); pitch: (EmailCampaignsCreateOutputPitch) | (null); durationSeconds: (number) | (null); videoStatus: ("ready") | ("processing"); playback: ({ playbackId: string; token: string; playbackUrl: (string) | (null); posterUrl: (string) | (null); tokenExpiresAt: string; }) | (null); branding: ({ displayName: string; sellerName: (string) | (null); logoUrl: (string) | (null); logoDarkUrl: (string) | (null); imprintLines: Array<string>; legalLinks: Array<{ kind: ("imprint") | ("privacy") | ("terms"); url: string; }>; taxName: (("vat") | ("sales_tax") | ("tax")) | (null); legalTexts: (("eu") | ("us")) | (null); }) | (null); booking: ({ accountSlug: string; meetingTypeSlug: string; meetingTypeId: string; prefill: { name: (string) | (null); email: (string) | (null); }; }) | (null); readinessProblem: ({ code: string; message: string; retryable: boolean; }) | (null); };
+    error: ApiOperationError<StandardApiErrorCode | "VIDEO_SHARE_NOT_FOUND" | "HOSTED_VIDEO_NOT_PLAYABLE">;
   };
   "videos.shares.revoke": {
     input: { videoShareId: string; } & { confirm?: true | undefined; };
     output: VideosSharesGetOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("VIDEO_SHARE_NOT_FOUND")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "VIDEO_SHARE_NOT_FOUND">;
   };
   "videos.shares.update": {
-    input: { videoShareId: string; personalMessage?: (string) | (null) | undefined; meetingTypeId?: (string) | (null) | undefined; headline?: (string) | (null) | undefined; mergeFields?: (Record<string, string>) | (null) | undefined; actionLink?: ({ label: string; url: string; }) | (null) | undefined; showSender?: boolean | undefined; notifyOnEngagement?: boolean | undefined; pitch?: (VideosSharesCreateInputPitch) | (null) | undefined; } & { confirm?: true | undefined; };
+    input: { videoShareId: string; personalMessage?: (string) | (null) | undefined; meetingTypeId?: (string) | (null) | undefined; headline?: (string) | (null) | undefined; mergeFields?: (Record<string, string>) | (null) | undefined; actionLink?: ({ label: string; url: string; }) | (null) | undefined; showSender?: boolean | undefined; notifyOnEngagement?: boolean | undefined; pitch?: (EmailCampaignsCreateInputPitch) | (null) | undefined; } & { confirm?: true | undefined; };
     output: VideosSharesGetOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("VIDEO_SHARE_NOT_FOUND") | ("VIDEO_SHARE_REVOKED") | ("NOT_FOUND")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "VIDEO_SHARE_NOT_FOUND" | "VIDEO_SHARE_REVOKED">;
+  };
+  "videos.shareSummaries.list": {
+    input: VideosSharesListInput;
+    output: { items: Array<{ id: string; hostedVideoId: string; clientId: (ApiClientId) | (null); emailCampaignId: (string) | (null); salesCadenceId: (string) | (null); meetingTypeId: (string) | (null); personalMessage: (string) | (null); headline: (string) | (null); mergeFields: (Record<string, string>) | (null); actionLink: ({ label: string; url: string; }) | (null); showSender: boolean; notifyOnEngagement: boolean; pitch: (EmailCampaignsCreateOutputPitch) | (null); status: ("active") | ("revoked"); createdAt: string; updatedAt: string; revokedAt: (string) | (null); views: (VideosSharesCreateOutputViews) | (null); watchAnalytics: ({ estimatedViewers: number; measuredPlays: number; watchedMs: number; recentViewers: Array<{ plays: number; watchedMs: number; lastPlayedAt: string; }>; }) | (null); reusable: boolean; }>; nextCursor: (string) | (null); };
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
   };
   "videos.transcript.get": {
     input: { hostedVideoId: string; language?: string | undefined; };
     output: { id: string; hostedVideoId: string; language: string; fullText: string; segments: Array<{ start: number; end: number; text: string; }>; updatedAt: string; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND")>;
+    error: ApiOperationError<StandardApiErrorCode>;
   };
   "videos.update": {
     input: { hostedVideoId: string; title?: (string) | (null) | undefined; posterSeconds?: (number) | (null) | undefined; customPosterStorageObjectId?: (string) | (null) | undefined; previewStartSeconds?: (number) | (null) | undefined; chapters?: (Array<{ title: string; startSeconds: number; }>) | (null) | undefined; playerConfig?: (VideosImportsCreateInputPlayerConfig) | (null) | undefined; accessMode?: ("signed") | ("public") | undefined; allowedOrigins?: (Array<string>) | (null) | undefined; };
     output: VideosDeleteOutput;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("VALIDATION_ERROR") | ("STORAGE_OBJECT_NOT_UPLOADED") | ("VIDEO_HOSTING_NOT_CONFIGURED") | ("VIDEO_PROVIDER_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "STORAGE_OBJECT_NOT_UPLOADED" | "VIDEO_HOSTING_NOT_CONFIGURED" | "VIDEO_PROVIDER_ERROR">;
   };
   "videos.uploads.cancel": {
     input: { uploadSessionId: string; reason?: string | undefined; };
     output: { uploadSessionId: string; storageObjectId: string; status: ("aborted") | ("already_aborted") | ("already_completed"); cleanedUp: boolean; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("VALIDATION_ERROR") | ("INVALID_STATE") | ("CONFLICT") | ("PROVIDER_UNAVAILABLE") | ("PROVIDER_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode | "IDEMPOTENCY_KEY_REQUIRED" | "INVALID_STATE" | "CONFLICT" | "PROVIDER_UNAVAILABLE" | "PROVIDER_ERROR">;
   };
   "videos.uploads.complete": {
     input: { uploadSessionId: string; parts: Array<{ partNumber: number; etag: string; byteSize: number; checksumSha256Base64?: string | undefined; }>; sha256?: string | undefined; };
     output: { uploadSessionId: string; storageObjectId: string; kind: ("video") | ("poster"); status: "uploaded"; byteSize: (number) | (null); contentType: string; originalName: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("VALIDATION_ERROR") | ("INVALID_STATE") | ("CONFLICT") | ("PROVIDER_UNAVAILABLE") | ("PROVIDER_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode | "IDEMPOTENCY_KEY_REQUIRED" | "INVALID_STATE" | "CONFLICT" | "PROVIDER_UNAVAILABLE" | "PROVIDER_ERROR">;
   };
   "videos.uploads.partUrls.create": {
     input: { uploadSessionId: string; partNumbers: Array<number>; };
     output: { id: string; uploadSessionId: string; storageObjectId: string; parts: Array<{ partNumber: number; byteSize: number; method: "PUT"; url: string; headers: Record<string, string>; expiresAt: string; }>; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("VALIDATION_ERROR") | ("INVALID_STATE") | ("CONFLICT") | ("PROVIDER_UNAVAILABLE") | ("PROVIDER_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode | "IDEMPOTENCY_KEY_REQUIRED" | "INVALID_STATE" | "CONFLICT" | "PROVIDER_UNAVAILABLE" | "PROVIDER_ERROR">;
   };
   "videos.uploads.start": {
     input: { fileName: string; contentType: string; byteSize: number; kind?: ("video") | ("poster") | undefined; partSize?: number | undefined; sha256?: string | undefined; fingerprint?: string | undefined; uploadSessionId?: string | undefined; forceNew?: boolean | undefined; };
     output: { uploadSessionId: string; storageObjectId: string; kind: ("video") | ("poster"); status: ("pending") | ("uploading") | ("completed") | ("failed") | ("aborted") | ("expired"); resumed: boolean; byteSize: number; partSize: number; expectedPartCount: number; expiresAt: string; completedParts: Array<{ partNumber: number; etag: string; byteSize: number; uploadedAt: string; }>; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("VALIDATION_ERROR") | ("CONFLICT") | ("PROVIDER_UNAVAILABLE") | ("PROVIDER_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "CONFLICT" | "PROVIDER_UNAVAILABLE" | "PROVIDER_ERROR">;
   };
   "videos.uploads.status.get": {
     input: { uploadSessionId: string; };
     output: { id: string; uploadSessionId: string; storageObjectId: string; kind: ("video") | ("poster"); status: ("pending") | ("uploading") | ("completed") | ("failed") | ("aborted") | ("expired"); byteSize: number; partSize: number; expectedPartCount: number; expiresAt: string; completedParts: Array<{ partNumber: number; etag: string; byteSize: number; uploadedAt: string; }>; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND")>;
+    error: ApiOperationError<StandardApiErrorCode>;
   };
 };
 
@@ -134,8 +144,10 @@ export const videosOperationIds = [
   "videos.shares.leadMatchProposals.get",
   "videos.shares.links.create",
   "videos.shares.list",
+  "videos.shares.preview",
   "videos.shares.revoke",
   "videos.shares.update",
+  "videos.shareSummaries.list",
   "videos.transcript.get",
   "videos.update",
   "videos.uploads.cancel",
@@ -155,9 +167,6 @@ export const videosOperationMetadata: Readonly<Record<VideosOperationId, PublicA
     method: "videosCaptionsGet",
     contractUri: "moreflow://operations/videos.captions.get/contract",
     outputSchemaUri: "moreflow://operations/videos.captions.get/output-schema",
-    get errors() {
-      return declaredErrors("videos.captions.get", [22,25,16,2,3,4,7,8,9,10,11,2100]);
-    }
   },
   "videos.captions.regenerations.create": {
     kind: "mutation",
@@ -168,22 +177,16 @@ export const videosOperationMetadata: Readonly<Record<VideosOperationId, PublicA
     method: "videosCaptionsRegenerationsCreate",
     contractUri: "moreflow://operations/videos.captions.regenerations.create/contract",
     outputSchemaUri: "moreflow://operations/videos.captions.regenerations.create/output-schema",
-    get errors() {
-      return declaredErrors("videos.captions.regenerations.create", [22,25,16,2,3,4,6,7,8,9,10,11,2101,2102,2103,2104]);
-    }
   },
   "videos.captions.update": {
     kind: "mutation",
     stability: "beta",
-    contractVersion: 2,
+    contractVersion: 3,
     idempotencyRequired: true,
     cursor: false,
     method: "videosCaptionsUpdate",
     contractUri: "moreflow://operations/videos.captions.update/contract",
     outputSchemaUri: "moreflow://operations/videos.captions.update/output-schema",
-    get errors() {
-      return declaredErrors("videos.captions.update", [22,25,16,2,3,4,5,6,7,8,9,10,11,2101,2105]);
-    }
   },
   "videos.delete": {
     kind: "mutation",
@@ -194,9 +197,6 @@ export const videosOperationMetadata: Readonly<Record<VideosOperationId, PublicA
     method: "videosDelete",
     contractUri: "moreflow://operations/videos.delete/contract",
     outputSchemaUri: "moreflow://operations/videos.delete/output-schema",
-    get errors() {
-      return declaredErrors("videos.delete", [22,25,16,1,2,3,4,5,6,7,8,9,10,11,2101,2106,2107]);
-    }
   },
   "videos.get": {
     kind: "query",
@@ -207,22 +207,16 @@ export const videosOperationMetadata: Readonly<Record<VideosOperationId, PublicA
     method: "videosGet",
     contractUri: "moreflow://operations/videos.get/contract",
     outputSchemaUri: "moreflow://operations/videos.get/output-schema",
-    get errors() {
-      return declaredErrors("videos.get", [22,25,16,2,3,4,7,8,9,10,11,2100]);
-    }
   },
   "videos.imports.create": {
     kind: "mutation",
     stability: "beta",
-    contractVersion: 2,
+    contractVersion: 3,
     idempotencyRequired: true,
     cursor: false,
     method: "videosImportsCreate",
     contractUri: "moreflow://operations/videos.imports.create/contract",
     outputSchemaUri: "moreflow://operations/videos.imports.create/output-schema",
-    get errors() {
-      return declaredErrors("videos.imports.create", [22,25,16,2,3,4,5,6,7,8,9,10,11,2108,2109,2110,2111,2112]);
-    }
   },
   "videos.list": {
     kind: "query",
@@ -233,9 +227,6 @@ export const videosOperationMetadata: Readonly<Record<VideosOperationId, PublicA
     method: "videosList",
     contractUri: "moreflow://operations/videos.list/contract",
     outputSchemaUri: "moreflow://operations/videos.list/output-schema",
-    get errors() {
-      return declaredErrors("videos.list", [22,25,16,0,2,3,4,7,8,9,10,11,17]);
-    }
   },
   "videos.outreachQueue.list": {
     kind: "query",
@@ -246,22 +237,16 @@ export const videosOperationMetadata: Readonly<Record<VideosOperationId, PublicA
     method: "videosOutreachQueueList",
     contractUri: "moreflow://operations/videos.outreachQueue.list/contract",
     outputSchemaUri: "moreflow://operations/videos.outreachQueue.list/output-schema",
-    get errors() {
-      return declaredErrors("videos.outreachQueue.list", [22,25,16,0,2,3,4,7,8,9,10,11,2113,2114,2115]);
-    }
   },
   "videos.shares.create": {
     kind: "mutation",
     stability: "beta",
-    contractVersion: 2,
+    contractVersion: 3,
     idempotencyRequired: true,
     cursor: false,
     method: "videosSharesCreate",
     contractUri: "moreflow://operations/videos.shares.create/contract",
     outputSchemaUri: "moreflow://operations/videos.shares.create/output-schema",
-    get errors() {
-      return declaredErrors("videos.shares.create", [22,25,16,1,2,3,4,5,6,7,8,9,10,11,2116,2117,2118]);
-    }
   },
   "videos.shares.get": {
     kind: "query",
@@ -272,9 +257,6 @@ export const videosOperationMetadata: Readonly<Record<VideosOperationId, PublicA
     method: "videosSharesGet",
     contractUri: "moreflow://operations/videos.shares.get/contract",
     outputSchemaUri: "moreflow://operations/videos.shares.get/output-schema",
-    get errors() {
-      return declaredErrors("videos.shares.get", [22,25,16,0,2,3,4,7,8,9,10,11,2119]);
-    }
   },
   "videos.shares.leadMatchProposals.get": {
     kind: "query",
@@ -285,9 +267,6 @@ export const videosOperationMetadata: Readonly<Record<VideosOperationId, PublicA
     method: "videosSharesLeadMatchProposalsGet",
     contractUri: "moreflow://operations/videos.shares.leadMatchProposals.get/contract",
     outputSchemaUri: "moreflow://operations/videos.shares.leadMatchProposals.get/output-schema",
-    get errors() {
-      return declaredErrors("videos.shares.leadMatchProposals.get", [22,25,16,0,2,3,4,7,8,9,10,11]);
-    }
   },
   "videos.shares.links.create": {
     kind: "mutation",
@@ -298,9 +277,6 @@ export const videosOperationMetadata: Readonly<Record<VideosOperationId, PublicA
     method: "videosSharesLinksCreate",
     contractUri: "moreflow://operations/videos.shares.links.create/contract",
     outputSchemaUri: "moreflow://operations/videos.shares.links.create/output-schema",
-    get errors() {
-      return declaredErrors("videos.shares.links.create", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,2119,2120]);
-    }
   },
   "videos.shares.list": {
     kind: "query",
@@ -311,9 +287,16 @@ export const videosOperationMetadata: Readonly<Record<VideosOperationId, PublicA
     method: "videosSharesList",
     contractUri: "moreflow://operations/videos.shares.list/contract",
     outputSchemaUri: "moreflow://operations/videos.shares.list/output-schema",
-    get errors() {
-      return declaredErrors("videos.shares.list", [22,25,16,0,2,3,4,7,8,9,10,11,17]);
-    }
+  },
+  "videos.shares.preview": {
+    kind: "query",
+    stability: "beta",
+    contractVersion: 2,
+    idempotencyRequired: false,
+    cursor: false,
+    method: "videosSharesPreview",
+    contractUri: "moreflow://operations/videos.shares.preview/contract",
+    outputSchemaUri: "moreflow://operations/videos.shares.preview/output-schema",
   },
   "videos.shares.revoke": {
     kind: "mutation",
@@ -324,22 +307,26 @@ export const videosOperationMetadata: Readonly<Record<VideosOperationId, PublicA
     method: "videosSharesRevoke",
     contractUri: "moreflow://operations/videos.shares.revoke/contract",
     outputSchemaUri: "moreflow://operations/videos.shares.revoke/output-schema",
-    get errors() {
-      return declaredErrors("videos.shares.revoke", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,2119]);
-    }
   },
   "videos.shares.update": {
     kind: "mutation",
     stability: "beta",
-    contractVersion: 2,
+    contractVersion: 3,
     idempotencyRequired: true,
     cursor: false,
     method: "videosSharesUpdate",
     contractUri: "moreflow://operations/videos.shares.update/contract",
     outputSchemaUri: "moreflow://operations/videos.shares.update/output-schema",
-    get errors() {
-      return declaredErrors("videos.shares.update", [22,25,16,1,2,3,4,5,6,7,8,9,10,11,2119,2121,2122]);
-    }
+  },
+  "videos.shareSummaries.list": {
+    kind: "query",
+    stability: "beta",
+    contractVersion: 1,
+    idempotencyRequired: false,
+    cursor: true,
+    method: "videosShareSummariesList",
+    contractUri: "moreflow://operations/videos.shareSummaries.list/contract",
+    outputSchemaUri: "moreflow://operations/videos.shareSummaries.list/output-schema",
   },
   "videos.transcript.get": {
     kind: "query",
@@ -350,22 +337,16 @@ export const videosOperationMetadata: Readonly<Record<VideosOperationId, PublicA
     method: "videosTranscriptGet",
     contractUri: "moreflow://operations/videos.transcript.get/contract",
     outputSchemaUri: "moreflow://operations/videos.transcript.get/output-schema",
-    get errors() {
-      return declaredErrors("videos.transcript.get", [22,25,16,2,3,4,7,8,9,10,11,2123]);
-    }
   },
   "videos.update": {
     kind: "mutation",
     stability: "beta",
-    contractVersion: 2,
+    contractVersion: 3,
     idempotencyRequired: true,
     cursor: false,
     method: "videosUpdate",
     contractUri: "moreflow://operations/videos.update/contract",
     outputSchemaUri: "moreflow://operations/videos.update/output-schema",
-    get errors() {
-      return declaredErrors("videos.update", [22,25,2,3,4,5,6,7,8,9,10,11,2124,2125,2126,2111,2127]);
-    }
   },
   "videos.uploads.cancel": {
     kind: "mutation",
@@ -376,9 +357,6 @@ export const videosOperationMetadata: Readonly<Record<VideosOperationId, PublicA
     method: "videosUploadsCancel",
     contractUri: "moreflow://operations/videos.uploads.cancel/contract",
     outputSchemaUri: "moreflow://operations/videos.uploads.cancel/output-schema",
-    get errors() {
-      return declaredErrors("videos.uploads.cancel", [22,25,2,3,4,6,7,8,9,10,11,2128,2129,2130,2131,2132,2133]);
-    }
   },
   "videos.uploads.complete": {
     kind: "mutation",
@@ -389,9 +367,6 @@ export const videosOperationMetadata: Readonly<Record<VideosOperationId, PublicA
     method: "videosUploadsComplete",
     contractUri: "moreflow://operations/videos.uploads.complete/contract",
     outputSchemaUri: "moreflow://operations/videos.uploads.complete/output-schema",
-    get errors() {
-      return declaredErrors("videos.uploads.complete", [22,25,2,3,4,6,7,8,9,10,11,2128,2129,2130,2131,2132,2133]);
-    }
   },
   "videos.uploads.partUrls.create": {
     kind: "mutation",
@@ -402,9 +377,6 @@ export const videosOperationMetadata: Readonly<Record<VideosOperationId, PublicA
     method: "videosUploadsPartUrlsCreate",
     contractUri: "moreflow://operations/videos.uploads.partUrls.create/contract",
     outputSchemaUri: "moreflow://operations/videos.uploads.partUrls.create/output-schema",
-    get errors() {
-      return declaredErrors("videos.uploads.partUrls.create", [22,25,2,3,4,6,7,8,9,10,11,2128,2129,2130,2131,2132,2133]);
-    }
   },
   "videos.uploads.start": {
     kind: "mutation",
@@ -415,9 +387,6 @@ export const videosOperationMetadata: Readonly<Record<VideosOperationId, PublicA
     method: "videosUploadsStart",
     contractUri: "moreflow://operations/videos.uploads.start/contract",
     outputSchemaUri: "moreflow://operations/videos.uploads.start/output-schema",
-    get errors() {
-      return declaredErrors("videos.uploads.start", [22,25,0,2,3,4,5,6,7,8,9,10,11,2134,2135,2136,2137]);
-    }
   },
   "videos.uploads.status.get": {
     kind: "query",
@@ -428,9 +397,6 @@ export const videosOperationMetadata: Readonly<Record<VideosOperationId, PublicA
     method: "videosUploadsStatusGet",
     contractUri: "moreflow://operations/videos.uploads.status.get/contract",
     outputSchemaUri: "moreflow://operations/videos.uploads.status.get/output-schema",
-    get errors() {
-      return declaredErrors("videos.uploads.status.get", [22,25,16,2,3,4,7,8,9,10,11,2128]);
-    }
   },
 };
 
@@ -470,8 +436,6 @@ export interface VideosModuleClient {
    * set, and its retries reuse that key.
    *
    * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `VIDEO_HOSTING_NOT_CONFIGURED`: Video transcription workflow is not configured for this
    *   environment. Recovery: `operations.discovery.get`.
    * - `VIDEO_PROVIDER_ERROR`: The video transcription workflow could not be started. Recovery:
@@ -499,13 +463,11 @@ export interface VideosModuleClient {
    * transcript.json at a new immutable revision, uploads to public R2 when public, bumps
    * manifestRevision, and republishes manifest.json.
    *
-   * Operation `videos.captions.update` (mutation, beta, contract v2).
+   * Operation `videos.captions.update` (mutation, beta, contract v3).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
    * set, and its retries reuse that key.
    *
    * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `INVALID_INPUT`: One or more caption cues have invalid or non-monotonic timestamps. Recovery:
    *   `operations.discovery.get`.
    *
@@ -549,9 +511,6 @@ export interface VideosModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `VIDEO_HOSTING_NOT_CONFIGURED`: Video hosting storage is not configured for this environment.
    *   Recovery: `operations.discovery.get`.
    * - `VIDEO_PROVIDER_ERROR`: The video host could not delete the transcoded assets. Recovery:
@@ -604,13 +563,11 @@ export interface VideosModuleClient {
    * publicKey, posterUrl, and durationSeconds) once encoding finishes; poll videos.get or
    * videos.list. The uploaded original in R2 is kept.
    *
-   * Operation `videos.imports.create` (mutation, beta, contract v2).
+   * Operation `videos.imports.create` (mutation, beta, contract v3).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
    * set, and its retries reuse that key.
    *
    * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `STORAGE_OBJECT_NOT_VIDEO`: The referenced storage object is not a video file. Recovery:
    *   `videos.uploads.start`.
    * - `STORAGE_OBJECT_NOT_UPLOADED`: The storage object upload has not been completed yet. Recovery:
@@ -722,6 +679,7 @@ export interface VideosModuleClient {
   /**
    * Create videos share.
    *
+   * Use sourceVideoShareId to inherit an active personal assignment for the same client and video.
    * Creates a share of one hosted video for one lead, optionally tied to a campaign or a sales
    * cadence, and to a meeting type to book into. The lead page can carry its own headline, note,
    * button (actionLink), sender line (showSender) and merge fields; {{tokens}} in the headline, note
@@ -729,13 +687,13 @@ export interface VideosModuleClient {
    * {{custom.fieldId}}), then the standard fields such as {{firstName}} and {{company}}. Share
    * settings win over the campaign page. The response carries the token and path (/v/<token>) to
    * send; it is shown only here, since only its hash is stored. To share the link again, call
-   * videos.shares.links.create. A lead has at most one active share per campaign and per sales
-   * cadence: a second one is refused with CONFLICT and the existing share id. Refused with NOT_FOUND
-   * (video, lead, campaign, cadence or meeting type not in this account), HOSTED_VIDEO_NOT_PLAYABLE
-   * for an errored video, or CONFLICT. Send emailCampaignId or salesCadenceId, not both
-   * (VALIDATION_ERROR).
+   * videos.shares.links.create. A lead has at most one active share per campaign and one active
+   * personal recording per sales cadence: a second one is refused with CONFLICT and the existing
+   * share id. Refused with NOT_FOUND (video, lead, campaign, cadence or meeting type not in this
+   * account), HOSTED_VIDEO_NOT_PLAYABLE for an errored video, or CONFLICT. Send emailCampaignId or
+   * salesCadenceId, not both (VALIDATION_ERROR).
    *
-   * Operation `videos.shares.create` (mutation, beta, contract v2).
+   * Operation `videos.shares.create` (mutation, beta, contract v3).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
    * set, and its retries reuse that key.
    * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -745,9 +703,6 @@ export interface VideosModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `HOSTED_VIDEO_NOT_PLAYABLE`: The hosted video failed to encode and cannot be shared. Recovery:
    *   `videos.get`.
    * - `CONFLICT`: This lead already has an active video share for this campaign or sales cadence.
@@ -842,7 +797,8 @@ export interface VideosModuleClient {
    * Mints a new token for an active share and returns it with its path (/v/<token>), shown only in
    * this response. Links are stored only as a hash, so this is how a link is shared again: every
    * earlier link of the share then answers not found. The note, meeting type and view history stay.
-   * Refused with VIDEO_SHARE_NOT_FOUND or VIDEO_SHARE_REVOKED.
+   * Delivered snapshots cannot be rotated (CONFLICT). Refused with VIDEO_SHARE_NOT_FOUND or
+   * VIDEO_SHARE_REVOKED.
    *
    * Operation `videos.shares.links.create` (mutation, beta, contract v2).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
@@ -854,11 +810,8 @@ export interface VideosModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
-   * - `VIDEO_SHARE_NOT_FOUND`: The requested video share was not found in this account. Recovery:
-   *   `videos.shares.list`.
+   * - `VIDEO_SHARE_NOT_FOUND`: No editable assignment was found. Delivered snapshots can only be
+   *   revoked. Recovery: `videos.shares.list`.
    * - `VIDEO_SHARE_REVOKED`: The video share has already been revoked and cannot mint a new link.
    *   Recovery: `videos.shares.create`.
    *
@@ -880,8 +833,8 @@ export interface VideosModuleClient {
    * List videos shares.
    *
    * Returns video shares newest first. Filter by hostedVideoId, clientId, emailCampaignId,
-   * salesCadenceId or status (active or revoked). Each share carries its views; links are not
-   * returned (videos.shares.links.create mints a new one).
+   * salesCadenceId or status (active or revoked). Each share carries its views and a reusable flag
+   * for videos.shares.create; links are not returned (videos.shares.links.create mints a new one).
    *
    * Operation `videos.shares.list` (query, beta, contract v2).
    * Cursor-paginated: `iterate("videos.shares.list", input)` walks every page.
@@ -906,11 +859,39 @@ export interface VideosModuleClient {
    * ```
    *
    * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+   * @deprecated Use `videos.shareSummaries.list`; this operation may be removed after 2027-01-21T00:00:00.000Z.
    */
   sharesList(
     input?: VideosContractMap["videos.shares.list"]['input'],
     options?: RequestOptions
   ): Promise<VideosContractMap["videos.shares.list"]['output']>;
+
+  /**
+   * Preview videos share.
+   *
+   * Returns the personalized page, branding, playback and booking details without issuing a share
+   * link or recording engagement.
+   *
+   * Operation `videos.shares.preview` (query, beta, contract v2).
+   *
+   * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+   * - `VIDEO_SHARE_NOT_FOUND`: The requested video share was not found in this account. Recovery:
+   *   `videos.shares.list`.
+   * - `HOSTED_VIDEO_NOT_PLAYABLE`: The recording cannot play. Recovery: `operations.discovery.get`.
+   *
+   * @example Preview a processing recording
+   * ```ts
+   * await moreflow.videos.sharesPreview({
+   *   videoShareId: "5b1f0c2e-8d4a-4f6b-9c3e-2a7d1e8f4b60"
+   * });
+   * ```
+   *
+   * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+   */
+  sharesPreview(
+    input?: VideosContractMap["videos.shares.preview"]['input'],
+    options?: RequestOptions
+  ): Promise<VideosContractMap["videos.shares.preview"]['output']>;
 
   /**
    * Revoke videos share.
@@ -929,9 +910,6 @@ export interface VideosModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `VIDEO_SHARE_NOT_FOUND`: The requested video share was not found in this account. Recovery:
    *   `videos.shares.list`.
    *
@@ -955,10 +933,11 @@ export interface VideosModuleClient {
    * Updates the personal message and headline (null or empty clears them), the merge fields
    * (replaced as a whole; null clears them), the button (null removes it), whether the sender is
    * shown, and the meeting type the page books into (null removes the booking step). Omitted fields
-   * keep their value. The link and the video do not change. Refused with VIDEO_SHARE_NOT_FOUND,
-   * VIDEO_SHARE_REVOKED, or NOT_FOUND for a meeting type outside this account.
+   * keep their value. The link and the video do not change. Delivered snapshots cannot be edited
+   * (CONFLICT). Refused with VIDEO_SHARE_NOT_FOUND, VIDEO_SHARE_REVOKED, or NOT_FOUND for a meeting
+   * type outside this account.
    *
-   * Operation `videos.shares.update` (mutation, beta, contract v2).
+   * Operation `videos.shares.update` (mutation, beta, contract v3).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
    * set, and its retries reuse that key.
    * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -968,11 +947,8 @@ export interface VideosModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
-   * - `VIDEO_SHARE_NOT_FOUND`: The requested video share was not found in this account. Recovery:
-   *   `videos.shares.list`.
+   * - `VIDEO_SHARE_NOT_FOUND`: No editable assignment was found. Delivered snapshots can only be
+   *   revoked. Recovery: `videos.shares.list`.
    * - `VIDEO_SHARE_REVOKED`: The video share has already been revoked and cannot be updated. Recovery:
    *   `videos.shares.create`.
    *
@@ -998,6 +974,43 @@ export interface VideosModuleClient {
     input: VideosContractMap["videos.shares.update"]['input'],
     options?: RequestOptions
   ): Promise<VideosContractMap["videos.shares.update"]['output']>;
+
+  /**
+   * List videos share summaries.
+   *
+   * Returns video shares newest first. Filter by hostedVideoId, clientId, emailCampaignId,
+   * salesCadenceId or status (active or revoked). Include views for milestones and watchAnalytics
+   * for standalone playback. Each share carries a reusable flag for videos.shares.create; links are
+   * not returned (videos.shares.links.create mints a new one).
+   *
+   * Operation `videos.shareSummaries.list` (query, beta, contract v1).
+   * Cursor-paginated: `iterate("videos.shareSummaries.list", input)` walks every page.
+   *
+   * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+   * - `INVALID_CURSOR`: The cursor is malformed, expired, or was issued for a different query.
+   *   Recovery: `videos.shareSummaries.list`.
+   *
+   * @example Active links of a campaign
+   * ```ts
+   * await moreflow.videos.shareSummariesList({
+   *   emailCampaignId: "2d6f8b1a-4e9c-4b3d-8a7f-0c5e1d9b3a42",
+   *   status: "active"
+   * });
+   * ```
+   *
+   * @example Links of one lead
+   * ```ts
+   * await moreflow.videos.shareSummariesList({
+   *   clientId: "e3a9c5f1-6b2d-4d7e-9f08-1c4b7a2e5d96"
+   * });
+   * ```
+   *
+   * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+   */
+  shareSummariesList(
+    input?: VideosContractMap["videos.shareSummaries.list"]['input'],
+    options?: RequestOptions
+  ): Promise<VideosContractMap["videos.shareSummaries.list"]['output']>;
 
   /**
    * Get videos transcript.
@@ -1028,13 +1041,11 @@ export interface VideosModuleClient {
    * video. Switching an r2_hls video from public to signed purges its public R2 objects while
    * keeping the private original. Updating poster or preview triggers background regeneration.
    *
-   * Operation `videos.update` (mutation, beta, contract v2).
+   * Operation `videos.update` (mutation, beta, contract v3).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
    * set, and its retries reuse that key.
    *
    * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `STORAGE_OBJECT_NOT_UPLOADED`: The custom poster storage object upload is not finished yet.
    *   Recovery: `videos.uploads.status.get`.
    * - `VIDEO_HOSTING_NOT_CONFIGURED`: Video hosting transcoding is not configured for this
@@ -1072,8 +1083,6 @@ export interface VideosModuleClient {
    * set, and its retries reuse that key.
    *
    * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: Uploads are paused while account erasure is in progress, or the uploaded size does
    *   not match. Recovery: `videos.uploads.status.get`.
    * - `PROVIDER_UNAVAILABLE`: The account erasure state could not be verified. Recovery:
@@ -1109,8 +1118,6 @@ export interface VideosModuleClient {
    * set, and its retries reuse that key.
    *
    * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: Uploads are paused while account erasure is in progress, or the uploaded size does
    *   not match. Recovery: `videos.uploads.status.get`.
    * - `PROVIDER_UNAVAILABLE`: The account erasure state could not be verified. Recovery:
@@ -1156,8 +1163,6 @@ export interface VideosModuleClient {
    * set, and its retries reuse that key.
    *
    * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: Uploads are paused while account erasure is in progress, or the uploaded size does
    *   not match. Recovery: `videos.uploads.status.get`.
    * - `PROVIDER_UNAVAILABLE`: The account erasure state could not be verified. Recovery:
@@ -1199,8 +1204,6 @@ export interface VideosModuleClient {
    * set, and its retries reuse that key.
    *
    * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: Uploads are paused while account erasure is in progress, or the storage quota was
    *   exceeded. Recovery: `videos.uploads.start`.
    * - `PROVIDER_UNAVAILABLE`: The account erasure state could not be verified, so no upload was
@@ -1284,8 +1287,6 @@ export interface VideosFlatMethods {
    * set, and its retries reuse that key.
    *
    * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `VIDEO_HOSTING_NOT_CONFIGURED`: Video transcription workflow is not configured for this
    *   environment. Recovery: `operations.discovery.get`.
    * - `VIDEO_PROVIDER_ERROR`: The video transcription workflow could not be started. Recovery:
@@ -1313,13 +1314,11 @@ export interface VideosFlatMethods {
    * transcript.json at a new immutable revision, uploads to public R2 when public, bumps
    * manifestRevision, and republishes manifest.json.
    *
-   * Operation `videos.captions.update` (mutation, beta, contract v2).
+   * Operation `videos.captions.update` (mutation, beta, contract v3).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
    * set, and its retries reuse that key.
    *
    * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `INVALID_INPUT`: One or more caption cues have invalid or non-monotonic timestamps. Recovery:
    *   `operations.discovery.get`.
    *
@@ -1363,9 +1362,6 @@ export interface VideosFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `VIDEO_HOSTING_NOT_CONFIGURED`: Video hosting storage is not configured for this environment.
    *   Recovery: `operations.discovery.get`.
    * - `VIDEO_PROVIDER_ERROR`: The video host could not delete the transcoded assets. Recovery:
@@ -1418,13 +1414,11 @@ export interface VideosFlatMethods {
    * publicKey, posterUrl, and durationSeconds) once encoding finishes; poll videos.get or
    * videos.list. The uploaded original in R2 is kept.
    *
-   * Operation `videos.imports.create` (mutation, beta, contract v2).
+   * Operation `videos.imports.create` (mutation, beta, contract v3).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
    * set, and its retries reuse that key.
    *
    * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `STORAGE_OBJECT_NOT_VIDEO`: The referenced storage object is not a video file. Recovery:
    *   `videos.uploads.start`.
    * - `STORAGE_OBJECT_NOT_UPLOADED`: The storage object upload has not been completed yet. Recovery:
@@ -1536,6 +1530,7 @@ export interface VideosFlatMethods {
   /**
    * Create videos share.
    *
+   * Use sourceVideoShareId to inherit an active personal assignment for the same client and video.
    * Creates a share of one hosted video for one lead, optionally tied to a campaign or a sales
    * cadence, and to a meeting type to book into. The lead page can carry its own headline, note,
    * button (actionLink), sender line (showSender) and merge fields; {{tokens}} in the headline, note
@@ -1543,13 +1538,13 @@ export interface VideosFlatMethods {
    * {{custom.fieldId}}), then the standard fields such as {{firstName}} and {{company}}. Share
    * settings win over the campaign page. The response carries the token and path (/v/<token>) to
    * send; it is shown only here, since only its hash is stored. To share the link again, call
-   * videos.shares.links.create. A lead has at most one active share per campaign and per sales
-   * cadence: a second one is refused with CONFLICT and the existing share id. Refused with NOT_FOUND
-   * (video, lead, campaign, cadence or meeting type not in this account), HOSTED_VIDEO_NOT_PLAYABLE
-   * for an errored video, or CONFLICT. Send emailCampaignId or salesCadenceId, not both
-   * (VALIDATION_ERROR).
+   * videos.shares.links.create. A lead has at most one active share per campaign and one active
+   * personal recording per sales cadence: a second one is refused with CONFLICT and the existing
+   * share id. Refused with NOT_FOUND (video, lead, campaign, cadence or meeting type not in this
+   * account), HOSTED_VIDEO_NOT_PLAYABLE for an errored video, or CONFLICT. Send emailCampaignId or
+   * salesCadenceId, not both (VALIDATION_ERROR).
    *
-   * Operation `videos.shares.create` (mutation, beta, contract v2).
+   * Operation `videos.shares.create` (mutation, beta, contract v3).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
    * set, and its retries reuse that key.
    * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -1559,9 +1554,6 @@ export interface VideosFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `HOSTED_VIDEO_NOT_PLAYABLE`: The hosted video failed to encode and cannot be shared. Recovery:
    *   `videos.get`.
    * - `CONFLICT`: This lead already has an active video share for this campaign or sales cadence.
@@ -1656,7 +1648,8 @@ export interface VideosFlatMethods {
    * Mints a new token for an active share and returns it with its path (/v/<token>), shown only in
    * this response. Links are stored only as a hash, so this is how a link is shared again: every
    * earlier link of the share then answers not found. The note, meeting type and view history stay.
-   * Refused with VIDEO_SHARE_NOT_FOUND or VIDEO_SHARE_REVOKED.
+   * Delivered snapshots cannot be rotated (CONFLICT). Refused with VIDEO_SHARE_NOT_FOUND or
+   * VIDEO_SHARE_REVOKED.
    *
    * Operation `videos.shares.links.create` (mutation, beta, contract v2).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
@@ -1668,11 +1661,8 @@ export interface VideosFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
-   * - `VIDEO_SHARE_NOT_FOUND`: The requested video share was not found in this account. Recovery:
-   *   `videos.shares.list`.
+   * - `VIDEO_SHARE_NOT_FOUND`: No editable assignment was found. Delivered snapshots can only be
+   *   revoked. Recovery: `videos.shares.list`.
    * - `VIDEO_SHARE_REVOKED`: The video share has already been revoked and cannot mint a new link.
    *   Recovery: `videos.shares.create`.
    *
@@ -1694,8 +1684,8 @@ export interface VideosFlatMethods {
    * List videos shares.
    *
    * Returns video shares newest first. Filter by hostedVideoId, clientId, emailCampaignId,
-   * salesCadenceId or status (active or revoked). Each share carries its views; links are not
-   * returned (videos.shares.links.create mints a new one).
+   * salesCadenceId or status (active or revoked). Each share carries its views and a reusable flag
+   * for videos.shares.create; links are not returned (videos.shares.links.create mints a new one).
    *
    * Operation `videos.shares.list` (query, beta, contract v2).
    * Cursor-paginated: `iterate("videos.shares.list", input)` walks every page.
@@ -1720,11 +1710,39 @@ export interface VideosFlatMethods {
    * ```
    *
    * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+   * @deprecated Use `videos.shareSummaries.list`; this operation may be removed after 2027-01-21T00:00:00.000Z.
    */
   videosSharesList(
     input?: VideosContractMap["videos.shares.list"]['input'],
     options?: RequestOptions
   ): Promise<VideosContractMap["videos.shares.list"]['output']>;
+
+  /**
+   * Preview videos share.
+   *
+   * Returns the personalized page, branding, playback and booking details without issuing a share
+   * link or recording engagement.
+   *
+   * Operation `videos.shares.preview` (query, beta, contract v2).
+   *
+   * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+   * - `VIDEO_SHARE_NOT_FOUND`: The requested video share was not found in this account. Recovery:
+   *   `videos.shares.list`.
+   * - `HOSTED_VIDEO_NOT_PLAYABLE`: The recording cannot play. Recovery: `operations.discovery.get`.
+   *
+   * @example Preview a processing recording
+   * ```ts
+   * await moreflow.videosSharesPreview({
+   *   videoShareId: "5b1f0c2e-8d4a-4f6b-9c3e-2a7d1e8f4b60"
+   * });
+   * ```
+   *
+   * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+   */
+  videosSharesPreview(
+    input?: VideosContractMap["videos.shares.preview"]['input'],
+    options?: RequestOptions
+  ): Promise<VideosContractMap["videos.shares.preview"]['output']>;
 
   /**
    * Revoke videos share.
@@ -1743,9 +1761,6 @@ export interface VideosFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `VIDEO_SHARE_NOT_FOUND`: The requested video share was not found in this account. Recovery:
    *   `videos.shares.list`.
    *
@@ -1769,10 +1784,11 @@ export interface VideosFlatMethods {
    * Updates the personal message and headline (null or empty clears them), the merge fields
    * (replaced as a whole; null clears them), the button (null removes it), whether the sender is
    * shown, and the meeting type the page books into (null removes the booking step). Omitted fields
-   * keep their value. The link and the video do not change. Refused with VIDEO_SHARE_NOT_FOUND,
-   * VIDEO_SHARE_REVOKED, or NOT_FOUND for a meeting type outside this account.
+   * keep their value. The link and the video do not change. Delivered snapshots cannot be edited
+   * (CONFLICT). Refused with VIDEO_SHARE_NOT_FOUND, VIDEO_SHARE_REVOKED, or NOT_FOUND for a meeting
+   * type outside this account.
    *
-   * Operation `videos.shares.update` (mutation, beta, contract v2).
+   * Operation `videos.shares.update` (mutation, beta, contract v3).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
    * set, and its retries reuse that key.
    * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -1782,11 +1798,8 @@ export interface VideosFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
-   * - `VIDEO_SHARE_NOT_FOUND`: The requested video share was not found in this account. Recovery:
-   *   `videos.shares.list`.
+   * - `VIDEO_SHARE_NOT_FOUND`: No editable assignment was found. Delivered snapshots can only be
+   *   revoked. Recovery: `videos.shares.list`.
    * - `VIDEO_SHARE_REVOKED`: The video share has already been revoked and cannot be updated. Recovery:
    *   `videos.shares.create`.
    *
@@ -1812,6 +1825,43 @@ export interface VideosFlatMethods {
     input: VideosContractMap["videos.shares.update"]['input'],
     options?: RequestOptions
   ): Promise<VideosContractMap["videos.shares.update"]['output']>;
+
+  /**
+   * List videos share summaries.
+   *
+   * Returns video shares newest first. Filter by hostedVideoId, clientId, emailCampaignId,
+   * salesCadenceId or status (active or revoked). Include views for milestones and watchAnalytics
+   * for standalone playback. Each share carries a reusable flag for videos.shares.create; links are
+   * not returned (videos.shares.links.create mints a new one).
+   *
+   * Operation `videos.shareSummaries.list` (query, beta, contract v1).
+   * Cursor-paginated: `iterate("videos.shareSummaries.list", input)` walks every page.
+   *
+   * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+   * - `INVALID_CURSOR`: The cursor is malformed, expired, or was issued for a different query.
+   *   Recovery: `videos.shareSummaries.list`.
+   *
+   * @example Active links of a campaign
+   * ```ts
+   * await moreflow.videosShareSummariesList({
+   *   emailCampaignId: "2d6f8b1a-4e9c-4b3d-8a7f-0c5e1d9b3a42",
+   *   status: "active"
+   * });
+   * ```
+   *
+   * @example Links of one lead
+   * ```ts
+   * await moreflow.videosShareSummariesList({
+   *   clientId: "e3a9c5f1-6b2d-4d7e-9f08-1c4b7a2e5d96"
+   * });
+   * ```
+   *
+   * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+   */
+  videosShareSummariesList(
+    input?: VideosContractMap["videos.shareSummaries.list"]['input'],
+    options?: RequestOptions
+  ): Promise<VideosContractMap["videos.shareSummaries.list"]['output']>;
 
   /**
    * Get videos transcript.
@@ -1842,13 +1892,11 @@ export interface VideosFlatMethods {
    * video. Switching an r2_hls video from public to signed purges its public R2 objects while
    * keeping the private original. Updating poster or preview triggers background regeneration.
    *
-   * Operation `videos.update` (mutation, beta, contract v2).
+   * Operation `videos.update` (mutation, beta, contract v3).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
    * set, and its retries reuse that key.
    *
    * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `STORAGE_OBJECT_NOT_UPLOADED`: The custom poster storage object upload is not finished yet.
    *   Recovery: `videos.uploads.status.get`.
    * - `VIDEO_HOSTING_NOT_CONFIGURED`: Video hosting transcoding is not configured for this
@@ -1886,8 +1934,6 @@ export interface VideosFlatMethods {
    * set, and its retries reuse that key.
    *
    * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: Uploads are paused while account erasure is in progress, or the uploaded size does
    *   not match. Recovery: `videos.uploads.status.get`.
    * - `PROVIDER_UNAVAILABLE`: The account erasure state could not be verified. Recovery:
@@ -1923,8 +1969,6 @@ export interface VideosFlatMethods {
    * set, and its retries reuse that key.
    *
    * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: Uploads are paused while account erasure is in progress, or the uploaded size does
    *   not match. Recovery: `videos.uploads.status.get`.
    * - `PROVIDER_UNAVAILABLE`: The account erasure state could not be verified. Recovery:
@@ -1970,8 +2014,6 @@ export interface VideosFlatMethods {
    * set, and its retries reuse that key.
    *
    * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: Uploads are paused while account erasure is in progress, or the uploaded size does
    *   not match. Recovery: `videos.uploads.status.get`.
    * - `PROVIDER_UNAVAILABLE`: The account erasure state could not be verified. Recovery:
@@ -2013,8 +2055,6 @@ export interface VideosFlatMethods {
    * set, and its retries reuse that key.
    *
    * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CONFLICT`: Uploads are paused while account erasure is in progress, or the storage quota was
    *   exceeded. Recovery: `videos.uploads.start`.
    * - `PROVIDER_UNAVAILABLE`: The account erasure state could not be verified, so no upload was
@@ -2076,8 +2116,10 @@ export const videosMethodEntries: ReadonlyArray<readonly [method: string, operat
   ["videosSharesLeadMatchProposalsGet", "videos.shares.leadMatchProposals.get"],
   ["videosSharesLinksCreate", "videos.shares.links.create"],
   ["videosSharesList", "videos.shares.list"],
+  ["videosSharesPreview", "videos.shares.preview"],
   ["videosSharesRevoke", "videos.shares.revoke"],
   ["videosSharesUpdate", "videos.shares.update"],
+  ["videosShareSummariesList", "videos.shareSummaries.list"],
   ["videosTranscriptGet", "videos.transcript.get"],
   ["videosUpdate", "videos.update"],
   ["videosUploadsCancel", "videos.uploads.cancel"],
@@ -2128,11 +2170,17 @@ export function createVideosModuleClient(invoker: OperationInvoker): VideosModul
     sharesList(input = {}, options) {
       return invoker.invokeOperation("videos.shares.list", input, options) as Promise<VideosContractMap["videos.shares.list"]['output']>;
     },
+    sharesPreview(input = {}, options) {
+      return invoker.invokeOperation("videos.shares.preview", input, options) as Promise<VideosContractMap["videos.shares.preview"]['output']>;
+    },
     sharesRevoke(input, options) {
       return invoker.invokeOperation("videos.shares.revoke", input, options) as Promise<VideosContractMap["videos.shares.revoke"]['output']>;
     },
     sharesUpdate(input, options) {
       return invoker.invokeOperation("videos.shares.update", input, options) as Promise<VideosContractMap["videos.shares.update"]['output']>;
+    },
+    shareSummariesList(input = {}, options) {
+      return invoker.invokeOperation("videos.shareSummaries.list", input, options) as Promise<VideosContractMap["videos.shareSummaries.list"]['output']>;
     },
     transcriptGet(input, options) {
       return invoker.invokeOperation("videos.transcript.get", input, options) as Promise<VideosContractMap["videos.transcript.get"]['output']>;

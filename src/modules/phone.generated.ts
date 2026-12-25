@@ -2,144 +2,144 @@
 // scripts/generate-public-api-client.ts. Do not hand-edit this file.
 
 import type { ApiUserId, ApiJsonValue, ApiClientId, OperationInvoker, PublicApiOperationMetadata, RequestOptions } from '../client-core.js';
-import { declaredErrors } from '../error-templates.generated.js';
-import type { ApiOperationError, PhoneCallHangUpsCreateOutputCall, PhoneCallHangUpsCreateOutputCallControl, PhoneCallHangUpsCreateOutputDialFailure, PhoneCallHangUpsCreateOutputNetworkQuality, PhoneCallHangUpsCreateOutputProviderNetworkQuality, PhoneCallHangUpsCreateOutputWrapUp, PhoneCallsGetOutputFlowIntake, PhoneCallsQualityRollupGetOutputBadAudio, PhoneCallsSummaryCreateOutputSummary, PhoneNumbersCallTrackingGetOutputAssignment, PhoneNumbersGetOutputRoutingSchedule, PhoneNumbersGetOutputWeeklyHours } from '../shared-types.generated.js';
+
+import type { ApiOperationError, StandardApiErrorCode, PhoneCallHangUpsCreateOutputCall, PhoneCallHangUpsCreateOutputCallControl, PhoneCallHangUpsCreateOutputDialFailure, PhoneCallHangUpsCreateOutputNetworkQuality, PhoneCallHangUpsCreateOutputProviderNetworkQuality, PhoneCallHangUpsCreateOutputWrapUp, PhoneCallsGetOutputFlowIntake, PhoneCallsQualityRollupGetOutputBadAudio, PhoneCallsSummaryCreateOutputSummary, PhoneNumbersCallTrackingGetOutputAssignment, PhoneNumbersGetOutputRoutingSchedule, PhoneNumbersGetOutputWeeklyHours } from '../shared-types.generated.js';
 
 export type PhoneContractMap = {
   "phone.callHangUps.create": {
     input: { legId: string; } & { confirm?: true | undefined; };
     output: { id: string; status: string; call: PhoneCallHangUpsCreateOutputCall; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("AUTOMATION_TRIGGER_DISPATCHER_UNAVAILABLE") | ("PROVIDER_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "AUTOMATION_TRIGGER_DISPATCHER_UNAVAILABLE" | "PROVIDER_ERROR">;
   };
   "phone.calls.get": {
     input: { callId?: string | undefined; callAttemptId?: string | undefined; providerCallId?: string | undefined; };
-    output: { id: string; sessionKey: string; phoneNumberId: (string) | (null); clientId: (ApiClientId) | (null); dealId: (string) | (null); status: ("queued") | ("initiated") | ("ringing") | ("in_progress") | ("answered") | ("completed") | ("busy") | ("failed") | ("missed") | ("no_answer") | ("canceled"); direction: ("inbound") | ("outbound"); fromNumber: string; toNumber: string; providerCallId: (string) | (null); callAttemptId: (string) | (null); powerDialerSessionId: (string) | (null); powerDialerItemId: (string) | (null); parentProviderCallId: (string) | (null); providerEventId: (string) | (null); userId: (ApiUserId) | (null); answeredByUserId: (string) | (null); assignedUserId: (string) | (null); normalizedRemoteNumber: (string) | (null); clientResolution: ("unique") | ("unknown") | ("ambiguous") | ("invalid"); clientDisplayName: (string) | (null); clientLink: (string) | (null); phoneCallRecordingId: (string) | (null); voicemailId: (string) | (null); routingContext: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null); sessionBranch: (string) | (null); activeBranch: (string) | (null); invitedUserIds: Array<string>; participantStates: Array<Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>>; sessionTimers: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null); recordingState: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null); startedAt: (string) | (null); answeredAt: (string) | (null); endedAt: (string) | (null); lastTwilioEventAt: (string) | (null); lastActivityAt: (string) | (null); networkQuality: (PhoneCallHangUpsCreateOutputNetworkQuality) | (null); providerNetworkQuality: (PhoneCallHangUpsCreateOutputProviderNetworkQuality) | (null); timeToAnswerMs: (number) | (null); wrapUp: (PhoneCallHangUpsCreateOutputWrapUp) | (null); callControl: (PhoneCallHangUpsCreateOutputCallControl) | (null); dialFailure: (PhoneCallHangUpsCreateOutputDialFailure) | (null); answeredBy: (("human") | ("machine_start") | ("machine_end_beep") | ("machine_end_silence") | ("machine_end_other") | ("fax") | ("unknown")) | (null); metadata: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>; capabilities: ({ canEditWrapUp: boolean; }) | (null); createdAt: string; updatedAt: string; durationSeconds: (number) | (null); flowIntake: (PhoneCallsGetOutputFlowIntake) | (null); suggestedDisposition: ({ status: ("connected") | ("interested") | ("not_interested") | ("no_answer") | ("voicemail") | ("busy") | ("wrong_number") | ("callback_requested") | ("callback_later") | ("converted"); probability: number; }) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    output: { id: string; sessionKey: string; phoneNumberId: (string) | (null); clientId: (ApiClientId) | (null); dealId: (string) | (null); status: ("queued") | ("initiated") | ("ringing") | ("in_progress") | ("answered") | ("completed") | ("busy") | ("failed") | ("missed") | ("no_answer") | ("canceled"); direction: ("inbound") | ("outbound"); fromNumber: string; toNumber: string; providerCallId: (string) | (null); callAttemptId: (string) | (null); powerDialerSessionId: (string) | (null); powerDialerItemId: (string) | (null); parentProviderCallId: (string) | (null); providerEventId: (string) | (null); userId: (string) | (null); answeredByUserId: (ApiUserId) | (null); assignedUserId: (string) | (null); normalizedRemoteNumber: (string) | (null); clientResolution: ("unique") | ("unknown") | ("ambiguous") | ("invalid"); clientDisplayName: (string) | (null); clientLink: (string) | (null); phoneCallRecordingId: (string) | (null); voicemailId: (string) | (null); routingContext: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null); sessionBranch: (string) | (null); activeBranch: (string) | (null); invitedUserIds: Array<string>; participantStates: Array<Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>>; sessionTimers: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null); recordingState: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null); startedAt: (string) | (null); answeredAt: (string) | (null); endedAt: (string) | (null); lastTwilioEventAt: (string) | (null); lastActivityAt: (string) | (null); networkQuality: (PhoneCallHangUpsCreateOutputNetworkQuality) | (null); providerNetworkQuality: (PhoneCallHangUpsCreateOutputProviderNetworkQuality) | (null); timeToAnswerMs: (number) | (null); wrapUp: (PhoneCallHangUpsCreateOutputWrapUp) | (null); callControl: (PhoneCallHangUpsCreateOutputCallControl) | (null); dialFailure: (PhoneCallHangUpsCreateOutputDialFailure) | (null); answeredBy: (("human") | ("machine_start") | ("machine_end_beep") | ("machine_end_silence") | ("machine_end_other") | ("fax") | ("unknown")) | (null); metadata: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>; capabilities: ({ canEditWrapUp: boolean; }) | (null); createdAt: string; updatedAt: string; durationSeconds: (number) | (null); flowIntake: (PhoneCallsGetOutputFlowIntake) | (null); audioIntelligence: ({ sentiment: (("hostile") | ("frustrated") | ("neutral") | ("positive") | ("enthusiastic")) | (null); escalationRisk: boolean; }) | (null); suggestedDisposition: ({ status: ("connected") | ("interested") | ("not_interested") | ("no_answer") | ("voicemail") | ("busy") | ("wrong_number") | ("callback_requested") | ("callback_later") | ("converted"); probability: number; }) | (null); };
+    error: ApiOperationError<StandardApiErrorCode>;
   };
   "phone.calls.list": {
-    input: { query?: string | undefined; filters?: Array<{ field: ("status") | ("direction") | ("created_at") | ("duration") | ("client_name") | ("user_name") | ("outcome") | ("deal") | ("voicemail") | ("recording") | ("transcript"); operator: ("equals") | ("not_equals") | ("greater_than") | ("less_than") | ("after") | ("before") | ("empty") | ("not_empty"); value?: (string) | (Array<string>) | undefined; values?: Array<string> | undefined; logicalOperator?: ("and") | ("or") | undefined; }> | undefined; userId?: ApiUserId | undefined; clientId?: ApiClientId | undefined; startAt?: string | undefined; endAt?: string | undefined; status?: ("queued") | ("initiated") | ("ringing") | ("in_progress") | ("answered") | ("completed") | ("busy") | ("failed") | ("missed") | ("no_answer") | ("canceled") | undefined; direction?: ("inbound") | ("outbound") | undefined; voicemailAttached?: boolean | undefined; recorded?: boolean | undefined; transcribed?: boolean | undefined; include?: Array<("call_control") | ("flow_intake") | ("metadata") | ("network_quality") | ("participant_states") | ("provider_network_quality") | ("recording_state") | ("routing_context") | ("session_timers")> | undefined; cursor?: string | undefined; limit?: number | undefined; };
-    output: { items: Array<{ id: string; sessionKey: string; phoneNumberId: (string) | (null); clientId: (ApiClientId) | (null); dealId: (string) | (null); status: ("queued") | ("initiated") | ("ringing") | ("in_progress") | ("answered") | ("completed") | ("busy") | ("failed") | ("missed") | ("no_answer") | ("canceled"); direction: ("inbound") | ("outbound"); fromNumber: string; toNumber: string; providerCallId: (string) | (null); callAttemptId: (string) | (null); powerDialerSessionId: (string) | (null); powerDialerItemId: (string) | (null); parentProviderCallId: (string) | (null); providerEventId: (string) | (null); userId: (ApiUserId) | (null); answeredByUserId: (string) | (null); assignedUserId: (string) | (null); normalizedRemoteNumber: (string) | (null); clientResolution: ("unique") | ("unknown") | ("ambiguous") | ("invalid"); clientDisplayName: (string) | (null); clientLink: (string) | (null); phoneCallRecordingId: (string) | (null); voicemailId: (string) | (null); routingContext: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null); sessionBranch: (string) | (null); activeBranch: (string) | (null); invitedUserIds: Array<string>; participantStates: Array<Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>>; sessionTimers: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null); recordingState: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null); startedAt: (string) | (null); answeredAt: (string) | (null); endedAt: (string) | (null); lastTwilioEventAt: (string) | (null); lastActivityAt: (string) | (null); networkQuality: (PhoneCallHangUpsCreateOutputNetworkQuality) | (null); providerNetworkQuality: (PhoneCallHangUpsCreateOutputProviderNetworkQuality) | (null); timeToAnswerMs: (number) | (null); wrapUp: (PhoneCallHangUpsCreateOutputWrapUp) | (null); callControl: (PhoneCallHangUpsCreateOutputCallControl) | (null); dialFailure: (PhoneCallHangUpsCreateOutputDialFailure) | (null); answeredBy: (("human") | ("machine_start") | ("machine_end_beep") | ("machine_end_silence") | ("machine_end_other") | ("fax") | ("unknown")) | (null); metadata: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>; capabilities: ({ canEditWrapUp: boolean; }) | (null); createdAt: string; updatedAt: string; durationSeconds: (number) | (null); flowIntake: (PhoneCallsGetOutputFlowIntake) | (null); missedCallFollowUp: ({ followUpId: string; status: ("open") | ("completed") | ("deleted"); completedByPhoneCallId: (string) | (null); }) | (null); client: ({ id: string; firstName: (string) | (null); lastName: (string) | (null); company: (string) | (null); email: (string) | (null); }) | (null); user: ({ id: string; firstName: (string) | (null); lastName: (string) | (null); email: (string) | (null); }) | (null); answeredByUser: ({ id: string; firstName: (string) | (null); lastName: (string) | (null); email: (string) | (null); }) | (null); assignedUser: ({ id: string; firstName: (string) | (null); lastName: (string) | (null); email: (string) | (null); }) | (null); }>; totalCount: number; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+    input: { query?: string | undefined; filters?: Array<{ field: ("status") | ("direction") | ("created_at") | ("duration") | ("client_name") | ("user_name") | ("outcome") | ("deal") | ("voicemail") | ("recording") | ("transcript"); operator: ("equals") | ("not_equals") | ("greater_than") | ("less_than") | ("after") | ("before") | ("empty") | ("not_empty"); value?: (string) | (Array<string>) | undefined; values?: Array<string> | undefined; logicalOperator?: ("and") | ("or") | undefined; }> | undefined; userId?: string | undefined; clientId?: string | undefined; startAt?: string | undefined; endAt?: string | undefined; status?: ("queued") | ("initiated") | ("ringing") | ("in_progress") | ("answered") | ("completed") | ("busy") | ("failed") | ("missed") | ("no_answer") | ("canceled") | undefined; direction?: ("inbound") | ("outbound") | undefined; voicemailAttached?: boolean | undefined; recorded?: boolean | undefined; transcribed?: boolean | undefined; include?: Array<("answered_by_user") | ("assigned_user") | ("call_control") | ("client") | ("dial_failure") | ("flow_intake") | ("invited_user_ids") | ("metadata") | ("missed_call_follow_up") | ("network_quality") | ("participant_states") | ("provider_network_quality") | ("recording_state") | ("routing_context") | ("session_timers") | ("user") | ("wrap_up")> | undefined; cursor?: string | undefined; limit?: number | undefined; };
+    output: { items: Array<{ id: string; sessionKey: string; phoneNumberId: (string) | (null); clientId: (ApiClientId) | (null); dealId: (string) | (null); status: ("queued") | ("initiated") | ("ringing") | ("in_progress") | ("answered") | ("completed") | ("busy") | ("failed") | ("missed") | ("no_answer") | ("canceled"); direction: ("inbound") | ("outbound"); fromNumber: string; toNumber: string; providerCallId: (string) | (null); callAttemptId: (string) | (null); powerDialerSessionId: (string) | (null); powerDialerItemId: (string) | (null); parentProviderCallId: (string) | (null); providerEventId: (string) | (null); userId: (string) | (null); answeredByUserId: (ApiUserId) | (null); assignedUserId: (string) | (null); normalizedRemoteNumber: (string) | (null); clientResolution: ("unique") | ("unknown") | ("ambiguous") | ("invalid"); clientDisplayName: (string) | (null); clientLink: (string) | (null); phoneCallRecordingId: (string) | (null); voicemailId: (string) | (null); routingContext: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null); sessionBranch: (string) | (null); activeBranch: (string) | (null); invitedUserIds: Array<string>; participantStates: Array<Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>>; sessionTimers: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null); recordingState: (Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>) | (null); startedAt: (string) | (null); answeredAt: (string) | (null); endedAt: (string) | (null); lastTwilioEventAt: (string) | (null); lastActivityAt: (string) | (null); networkQuality: (PhoneCallHangUpsCreateOutputNetworkQuality) | (null); providerNetworkQuality: (PhoneCallHangUpsCreateOutputProviderNetworkQuality) | (null); timeToAnswerMs: (number) | (null); wrapUp: (PhoneCallHangUpsCreateOutputWrapUp) | (null); callControl: (PhoneCallHangUpsCreateOutputCallControl) | (null); dialFailure: (PhoneCallHangUpsCreateOutputDialFailure) | (null); answeredBy: (("human") | ("machine_start") | ("machine_end_beep") | ("machine_end_silence") | ("machine_end_other") | ("fax") | ("unknown")) | (null); metadata: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>; capabilities: ({ canEditWrapUp: boolean; }) | (null); createdAt: string; updatedAt: string; durationSeconds: (number) | (null); flowIntake: (PhoneCallsGetOutputFlowIntake) | (null); missedCallFollowUp: ({ followUpId: string; status: ("open") | ("completed") | ("deleted"); completedByPhoneCallId: (string) | (null); }) | (null); client: ({ id: ApiClientId; firstName: (string) | (null); lastName: (string) | (null); company: (string) | (null); email: (string) | (null); }) | (null); user: ({ id: ApiUserId; firstName: (string) | (null); lastName: (string) | (null); email: (string) | (null); }) | (null); answeredByUser: ({ id: ApiUserId; firstName: (string) | (null); lastName: (string) | (null); email: (string) | (null); }) | (null); assignedUser: ({ id: ApiUserId; firstName: (string) | (null); lastName: (string) | (null); email: (string) | (null); }) | (null); }>; totalCount: number; nextCursor: (string) | (null); };
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
   };
   "phone.calls.qualityRollup.get": {
-    input: { startAt?: string | undefined; endAt?: string | undefined; userId?: ApiUserId | undefined; };
-    output: { id: "quality_rollup"; agents: Array<{ totalCalls: number; answeredCalls: number; unansweredCalls: number; missedCalls: number; activeCalls: number; eligibleCalls: number; measuredCalls: number; timeMeasuredCalls: number; reportedCalls: number; warningCalls: number; preAnswerOnlyReports: number; mosAvg: (number) | (null); mosMin: (number) | (null); rttAvgMs: (number) | (null); rttCallAvgP95Ms: (number) | (null); jitterAvgMs: (number) | (null); packetLossAvgPct: (number) | (null); badAudio: (PhoneCallsQualityRollupGetOutputBadAudio) | (null); segments: Array<{ direction: ("inbound") | ("outbound") | ("unknown"); source: ("web") | ("mobile") | ("client") | ("provider") | ("none"); totalCalls: number; eligibleCalls: number; measuredCalls: number; unansweredCalls: number; }>; userId: (ApiUserId) | (null); }>; overall: { totalCalls: number; answeredCalls: number; unansweredCalls: number; missedCalls: number; activeCalls: number; eligibleCalls: number; measuredCalls: number; timeMeasuredCalls: number; reportedCalls: number; warningCalls: number; preAnswerOnlyReports: number; mosAvg: (number) | (null); mosMin: (number) | (null); rttAvgMs: (number) | (null); rttCallAvgP95Ms: (number) | (null); jitterAvgMs: (number) | (null); packetLossAvgPct: (number) | (null); badAudio: (PhoneCallsQualityRollupGetOutputBadAudio) | (null); segments: Array<{ direction: ("inbound") | ("outbound") | ("unknown"); source: ("web") | ("mobile") | ("client") | ("provider") | ("none"); totalCalls: number; eligibleCalls: number; measuredCalls: number; unansweredCalls: number; }>; }; users: Array<{ id: string; firstName: (string) | (null); lastName: (string) | (null); email: (string) | (null); }>; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    input: { startAt?: string | undefined; endAt?: string | undefined; userId?: string | undefined; };
+    output: { id: "quality_rollup"; agents: Array<{ totalCalls: number; answeredCalls: number; unansweredCalls: number; missedCalls: number; activeCalls: number; eligibleCalls: number; measuredCalls: number; timeMeasuredCalls: number; reportedCalls: number; warningCalls: number; preAnswerOnlyReports: number; mosAvg: (number) | (null); mosMin: (number) | (null); rttAvgMs: (number) | (null); rttCallAvgP95Ms: (number) | (null); jitterAvgMs: (number) | (null); packetLossAvgPct: (number) | (null); badAudio: (PhoneCallsQualityRollupGetOutputBadAudio) | (null); segments: Array<{ direction: ("inbound") | ("outbound") | ("unknown"); source: ("web") | ("mobile") | ("client") | ("provider") | ("none"); totalCalls: number; eligibleCalls: number; measuredCalls: number; unansweredCalls: number; }>; userId: (string) | (null); }>; overall: { totalCalls: number; answeredCalls: number; unansweredCalls: number; missedCalls: number; activeCalls: number; eligibleCalls: number; measuredCalls: number; timeMeasuredCalls: number; reportedCalls: number; warningCalls: number; preAnswerOnlyReports: number; mosAvg: (number) | (null); mosMin: (number) | (null); rttAvgMs: (number) | (null); rttCallAvgP95Ms: (number) | (null); jitterAvgMs: (number) | (null); packetLossAvgPct: (number) | (null); badAudio: (PhoneCallsQualityRollupGetOutputBadAudio) | (null); segments: Array<{ direction: ("inbound") | ("outbound") | ("unknown"); source: ("web") | ("mobile") | ("client") | ("provider") | ("none"); totalCalls: number; eligibleCalls: number; measuredCalls: number; unansweredCalls: number; }>; }; users: Array<{ id: ApiUserId; firstName: (string) | (null); lastName: (string) | (null); email: (string) | (null); }>; };
+    error: ApiOperationError<StandardApiErrorCode>;
   };
   "phone.calls.summary.create": {
     input: { transcriptionId?: string | undefined; callId?: string | undefined; force?: boolean | undefined; } & { confirm?: true | undefined; };
     output: { id: string; summary: PhoneCallsSummaryCreateOutputSummary; generated: boolean; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("PROVIDER_ERROR") | ("RATE_LIMITED") | ("TRANSCRIPT_NOT_AVAILABLE")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "PROVIDER_ERROR" | "RATE_LIMITED" | "TRANSCRIPT_NOT_AVAILABLE">;
   };
   "phone.calls.summary.get": {
     input: { callId: string; };
     output: { id: string; summary: (PhoneCallsSummaryCreateOutputSummary) | (null); transcription: ({ id: string; status: ("pending") | ("processing") | ("completed") | ("failed"); }) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode>;
   };
   "phone.calls.voicemailDrops.create": {
     input: { callId: string; } & { confirm?: true | undefined; };
     output: { id: string; call: PhoneCallHangUpsCreateOutputCall; voicemailDrop: { droppedAt: string; messageId: string; }; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("CALLEE_LEG_UNKNOWN") | ("VOICEMAIL_ALREADY_DROPPED") | ("VOICEMAIL_DROP_FAILED") | ("VOICEMAIL_DROP_UNAVAILABLE") | ("VOICEMAIL_DROP_USER_LEG_NOT_ENDED")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "CALLEE_LEG_UNKNOWN" | "VOICEMAIL_ALREADY_DROPPED" | "VOICEMAIL_DROP_FAILED" | "VOICEMAIL_DROP_UNAVAILABLE" | "VOICEMAIL_DROP_USER_LEG_NOT_ENDED">;
   };
   "phone.calls.wrapUp.update": {
     input: { callId: string; outcome: ("connected") | ("interested") | ("not_interested") | ("no_answer") | ("voicemail") | ("busy") | ("wrong_number") | ("callback_requested") | ("callback_later") | ("converted"); note?: string | undefined; callbackAt?: string | undefined; dealId?: string | undefined; } & { confirm?: true | undefined; };
     output: PhoneCallHangUpsCreateOutputCall;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("CALLBACK_TIME_REQUIRED") | ("CALL_NOT_ENDED")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "CALLBACK_TIME_REQUIRED" | "CALL_NOT_ENDED">;
   };
   "phone.capabilities.get": {
     input: Record<string, never>;
     output: { id: "capabilities"; canStartVerification: boolean; canPurchaseNumber: boolean; canPlaceCalls: boolean; blockedReason: (("trial") | ("no_paid_subscription") | ("payment_overdue") | ("wallet_empty")) | (null); trialEndDate: (string) | (null); canManageCallingSettings: boolean; recovery: ({ operation: ("billing.subscriptionTrialEnds.create") | ("billing.subscription.changePlan") | ("billing.subscription.createSetupIntent") | ("billing.wallet.topUp"); args: Record<string, never>; }) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode>;
   };
   "phone.missedCalls.callbackReport.get": {
     input: { period: { startAt: string; endAt: string; }; };
-    output: { id: "callback_report"; period: { startAt: string; endAt: string; }; missedCalls: number; followUpsOpened: number; closedByCall: number; closedManually: number; stillOpen: number; skipped: { total: number; byReason: { anonymousNumber: number; invalidNumber: number; noClient: number; ambiguousClient: number; settingDisabled: number; answeredViaFallback: number; }; }; timeToCallback: { medianSeconds: (number) | (null); p90Seconds: (number) | (null); sampleSize: number; }; firstAttempt: { medianSeconds: (number) | (null); p90Seconds: (number) | (null); sampleSize: number; }; reachedWithin24hRate: (number) | (null); attemptedWithin24hRate: (number) | (null); attemptedWithin2hRate: (number) | (null); byAssignee: Array<{ userId: ApiUserId; opened: number; closedByCall: number; closedManually: number; stillOpen: number; medianTimeToCallbackSeconds: (number) | (null); }>; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_MISSED_CALL_REPORT_PERIOD")>;
+    output: { id: "callback_report"; period: { startAt: string; endAt: string; }; missedCalls: number; followUpsOpened: number; closedByCall: number; closedManually: number; stillOpen: number; skipped: { total: number; byReason: { anonymousNumber: number; invalidNumber: number; noClient: number; ambiguousClient: number; settingDisabled: number; answeredViaFallback: number; }; }; timeToCallback: { medianSeconds: (number) | (null); p90Seconds: (number) | (null); sampleSize: number; }; firstAttempt: { medianSeconds: (number) | (null); p90Seconds: (number) | (null); sampleSize: number; }; reachedWithin24hRate: (number) | (null); attemptedWithin24hRate: (number) | (null); attemptedWithin2hRate: (number) | (null); byAssignee: Array<{ userId: string; opened: number; closedByCall: number; closedManually: number; stillOpen: number; medianTimeToCallbackSeconds: (number) | (null); }>; };
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_MISSED_CALL_REPORT_PERIOD">;
   };
   "phone.numbers.callTracking.delete": {
     input: { phoneNumberId: string; };
     output: Record<string, never>;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
   };
   "phone.numbers.callTracking.get": {
     input: { phoneNumberId: string; };
     output: { id: string; phoneNumberId: string; assignment: (PhoneNumbersCallTrackingGetOutputAssignment) | (null); canManage: boolean; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode>;
   };
   "phone.numbers.callTracking.list": {
     input: { limit?: number | undefined; cursor?: string | undefined; };
     output: { items: Array<PhoneNumbersCallTrackingGetOutputAssignment>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
   };
   "phone.numbers.callTracking.update": {
     input: { phoneNumberId: string; channel: ("google") | ("meta") | ("tiktok") | ("openai") | ("other"); utmSource?: (string) | (null) | undefined; utmMedium?: (string) | (null) | undefined; utmCampaign?: (string) | (null) | undefined; campaignId?: (string) | (null) | undefined; campaignName?: (string) | (null) | undefined; adAccountId?: (string) | (null) | undefined; adGroupId?: (string) | (null) | undefined; adId?: (string) | (null) | undefined; };
     output: PhoneNumbersCallTrackingGetOutputAssignment;
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("CALL_TRACKING_AD_IDS_REQUIRE_PAID_CHANNEL") | ("CALL_TRACKING_SOURCE_CONFLICT") | ("PHONE_NUMBER_NOT_CALLABLE") | ("PHONE_NUMBER_RELEASED")>;
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "CALL_TRACKING_AD_IDS_REQUIRE_PAID_CHANNEL" | "CALL_TRACKING_SOURCE_CONFLICT" | "PHONE_NUMBER_NOT_CALLABLE" | "PHONE_NUMBER_RELEASED">;
   };
   "phone.numbers.get": {
     input: { phoneNumberId?: string | undefined; };
-    output: { id: string; phoneNumber: string; provider: ("smtp") | ("google_email") | ("microsoft_email") | ("resend") | ("amazon_ses") | ("twilio") | ("meta_whatsapp"); status: ("pending") | ("active") | ("suspended") | ("released"); capabilities: { numberType: (string) | (null); billing: ({ monthlyCostCents: (number) | (null); currency: (string) | (null); }) | (null); }; assignment: ({ mode: "unassigned"; }) | ({ mode: "global"; }) | ({ mode: "specific"; userIds: Array<string>; }); routing: ({ type: "unconfigured"; }) | ({ type: "specific_person"; targetUserId: (string) | (null); userIds: Array<string>; ringTimeoutSeconds: (number) | (null); }) | ({ type: "external_number"; phoneNumber: string; ringTimeoutSeconds: (number) | (null); }) | ({ type: "voicemail"; voicemailId: (string) | (null); status: (("active") | ("disabled")) | (null); ringTimeoutSeconds: (number) | (null); }) | ({ type: "flow_intake"; knowledgeChatbotId: (string) | (null); meetingTypeId: (string) | (null); ringTimeoutSeconds: (number) | (null); }); routingSchedule: (PhoneNumbersGetOutputRoutingSchedule) | (null); regulatoryBundleRef: (string) | (null); purchasedAt: (string) | (null); releasedAt: (string) | (null); archivedAt: (string) | (null); createdAt: string; updatedAt: string; canManage: boolean; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    output: { id: string; phoneNumber: string; provider: ("smtp") | ("google_email") | ("microsoft_email") | ("resend") | ("amazon_ses") | ("twilio") | ("meta_whatsapp"); status: ("pending") | ("active") | ("suspended") | ("released"); capabilities: { numberType: (string) | (null); billing: ({ monthlyCostCents: (number) | (null); currency: (string) | (null); }) | (null); }; assignment: ({ mode: "unassigned"; }) | ({ mode: "global"; }) | ({ mode: "specific"; userIds: Array<ApiUserId>; }); routing: ({ type: "unconfigured"; }) | ({ type: "specific_person"; targetUserId: (ApiUserId) | (null); userIds: Array<ApiUserId>; ringTimeoutSeconds: (number) | (null); }) | ({ type: "external_number"; phoneNumber: string; ringTimeoutSeconds: (number) | (null); }) | ({ type: "voicemail"; voicemailId: (string) | (null); status: (("active") | ("disabled")) | (null); ringTimeoutSeconds: (number) | (null); }) | ({ type: "flow_intake"; knowledgeChatbotId: (string) | (null); meetingTypeId: (string) | (null); ringTimeoutSeconds: (number) | (null); }); routingSchedule: (PhoneNumbersGetOutputRoutingSchedule) | (null); regulatoryBundleRef: (string) | (null); purchasedAt: (string) | (null); releasedAt: (string) | (null); archivedAt: (string) | (null); createdAt: string; updatedAt: string; canManage: boolean; };
+    error: ApiOperationError<StandardApiErrorCode>;
   };
   "phone.numbers.list": {
-    input: { includeArchived?: boolean | undefined; limit?: number | undefined; cursor?: string | undefined; };
-    output: { items: Array<{ id: string; phoneNumber: string; provider: ("smtp") | ("google_email") | ("microsoft_email") | ("resend") | ("amazon_ses") | ("twilio") | ("meta_whatsapp"); status: ("pending") | ("active") | ("suspended") | ("released"); capabilities: { numberType: (string) | (null); billing: ({ monthlyCostCents: (number) | (null); currency: (string) | (null); }) | (null); }; assignment: ({ mode: "unassigned"; }) | ({ mode: "global"; }) | ({ mode: "specific"; userIds: Array<string>; }); routing: ({ type: "unconfigured"; }) | ({ type: "specific_person"; targetUserId: (string) | (null); userIds: Array<string>; ringTimeoutSeconds: (number) | (null); }) | ({ type: "external_number"; phoneNumber: string; ringTimeoutSeconds: (number) | (null); }) | ({ type: "voicemail"; voicemailId: (string) | (null); status: (("active") | ("disabled")) | (null); ringTimeoutSeconds: (number) | (null); }) | ({ type: "flow_intake"; knowledgeChatbotId: (string) | (null); meetingTypeId: (string) | (null); ringTimeoutSeconds: (number) | (null); }); routingSchedule: (PhoneNumbersGetOutputRoutingSchedule) | (null); regulatoryBundleRef: (string) | (null); purchasedAt: (string) | (null); releasedAt: (string) | (null); archivedAt: (string) | (null); createdAt: string; updatedAt: string; canRecover: boolean; }>; nextCursor: (string) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+    input: { includeArchived?: boolean | undefined; include?: Array<"routingSchedule"> | undefined; limit?: number | undefined; cursor?: string | undefined; };
+    output: { items: Array<{ id: string; phoneNumber: string; provider: ("smtp") | ("google_email") | ("microsoft_email") | ("resend") | ("amazon_ses") | ("twilio") | ("meta_whatsapp"); status: ("pending") | ("active") | ("suspended") | ("released"); capabilities: { numberType: (string) | (null); billing: ({ monthlyCostCents: (number) | (null); currency: (string) | (null); }) | (null); }; assignment: ({ mode: "unassigned"; }) | ({ mode: "global"; }) | ({ mode: "specific"; userIds: Array<ApiUserId>; }); routing: ({ type: "unconfigured"; }) | ({ type: "specific_person"; targetUserId: (ApiUserId) | (null); userIds: Array<ApiUserId>; ringTimeoutSeconds: (number) | (null); }) | ({ type: "external_number"; phoneNumber: string; ringTimeoutSeconds: (number) | (null); }) | ({ type: "voicemail"; voicemailId: (string) | (null); status: (("active") | ("disabled")) | (null); ringTimeoutSeconds: (number) | (null); }) | ({ type: "flow_intake"; knowledgeChatbotId: (string) | (null); meetingTypeId: (string) | (null); ringTimeoutSeconds: (number) | (null); }); routingSchedule: (PhoneNumbersGetOutputRoutingSchedule) | (null); regulatoryBundleRef: (string) | (null); purchasedAt: (string) | (null); releasedAt: (string) | (null); archivedAt: (string) | (null); createdAt: string; updatedAt: string; canRecover: boolean; }>; nextCursor: (string) | (null); };
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
   };
   "phone.numbers.pricing.get": {
     input: Record<string, never>;
-    output: { id: "pricing"; currency: "EUR"; localMonthlyPriceCents: (number) | (null); mobileMonthlyPriceCents: (number) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    output: { id: "pricing"; currency: "EUR"; localMonthlyPriceCents: (number) | (null); mobileMonthlyPriceCents: (number) | (null); upcomingPriceIncreases: Array<{ numberType: ("local") | ("mobile"); monthlyPriceCents: number; currency: "EUR"; effectiveAt: string; }>; market: { countryCode: string; numberTypes: Array<("local") | ("mobile")>; needsCompanyDocuments: boolean; stateSearch: boolean; }; };
+    error: ApiOperationError<StandardApiErrorCode>;
   };
   "phone.numbers.routingStatus.get": {
     input: { phoneNumberId?: string | undefined; };
-    output: { id: string; phoneNumberId: string; timeZone: string; open: boolean; reason: ("no_schedule") | ("opening_hours") | ("outside_hours") | ("closure"); closure: ({ startDate: string; endDate: string; label: (string) | (null); }) | (null); ringUserIds: Array<string>; action: ({ type: "ring"; userIds: Array<string>; fallback: ({ type: "user"; userId: ApiUserId; }) | ({ type: "external_number"; phoneNumber: string; }) | ({ type: "voicemail"; }) | ({ type: "flow_intake"; }) | ({ type: "none"; }); }) | ({ type: "after_hours"; afterHours: ({ type: "voicemail"; }) | ({ type: "user"; userId: ApiUserId; }) | ({ type: "external_number"; phoneNumber: string; }) | ({ type: "hangup"; }) | ({ type: "flow_intake"; knowledgeChatbotId: (string) | (null); meetingTypeId: (string) | (null); }); greetingConfigured: boolean; }); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    output: { id: string; phoneNumberId: string; timeZone: string; open: boolean; reason: ("no_schedule") | ("opening_hours") | ("outside_hours") | ("closure"); closure: ({ startDate: string; endDate: string; label: (string) | (null); }) | (null); ringUserIds: Array<ApiUserId>; action: ({ type: "ring"; userIds: Array<ApiUserId>; fallback: ({ type: "user"; userId: ApiUserId; }) | ({ type: "external_number"; phoneNumber: string; }) | ({ type: "voicemail"; }) | ({ type: "flow_intake"; }) | ({ type: "none"; }); }) | ({ type: "after_hours"; afterHours: ({ type: "voicemail"; }) | ({ type: "user"; userId: ApiUserId; }) | ({ type: "external_number"; phoneNumber: string; }) | ({ type: "hangup"; }) | ({ type: "flow_intake"; knowledgeChatbotId: (string) | (null); meetingTypeId: (string) | (null); }); greetingConfigured: boolean; }); };
+    error: ApiOperationError<StandardApiErrorCode>;
   };
   "phone.numbers.update": {
-    input: { phoneNumberId: string; assignment?: ({ mode: "unassigned"; }) | ({ mode: "global"; }) | ({ mode: "specific"; userIds: Array<string>; }) | undefined; routing?: (({ type: "none"; }) | ({ type: "unconfigured"; }) | ({ type: "specific_person"; targetUserId?: string | undefined; userIds?: Array<string> | undefined; ringTimeoutSeconds?: number | undefined; }) | ({ type: "external_number"; phoneNumber: string; ringTimeoutSeconds?: number | undefined; }) | ({ type: "voicemail"; voicemailId?: string | undefined; status?: ("active") | ("disabled") | undefined; ringTimeoutSeconds?: number | undefined; }) | ({ type: "flow_intake"; knowledgeChatbotId?: string | undefined; meetingTypeId?: string | undefined; ringTimeoutSeconds?: number | undefined; })) | (null) | undefined; routingSchedule?: ({ weeklyHours: PhoneNumbersGetOutputWeeklyHours; closures: Array<{ startDate: string; endDate: string; label?: string | undefined; }>; afterHours: ({ type: "voicemail"; }) | ({ type: "user"; userId: ApiUserId; }) | ({ type: "external_number"; phoneNumber: string; }) | ({ type: "hangup"; }) | ({ type: "flow_intake"; knowledgeChatbotId?: string | undefined; meetingTypeId?: string | undefined; }); greeting?: ({ type: "text"; text: string; language: ("de-DE") | ("en-US") | ("en-GB"); }) | ({ type: "audio"; storageObjectId: string; }) | undefined; }) | (null) | undefined; };
-    output: { id: string; phoneNumber: string; provider: ("smtp") | ("google_email") | ("microsoft_email") | ("resend") | ("amazon_ses") | ("twilio") | ("meta_whatsapp"); status: ("pending") | ("active") | ("suspended") | ("released"); capabilities: { numberType: (string) | (null); billing: ({ monthlyCostCents: (number) | (null); currency: (string) | (null); }) | (null); }; assignment: ({ mode: "unassigned"; }) | ({ mode: "global"; }) | ({ mode: "specific"; userIds: Array<string>; }); routing: ({ type: "unconfigured"; }) | ({ type: "specific_person"; targetUserId: (string) | (null); userIds: Array<string>; ringTimeoutSeconds: (number) | (null); }) | ({ type: "external_number"; phoneNumber: string; ringTimeoutSeconds: (number) | (null); }) | ({ type: "voicemail"; voicemailId: (string) | (null); status: (("active") | ("disabled")) | (null); ringTimeoutSeconds: (number) | (null); }) | ({ type: "flow_intake"; knowledgeChatbotId: (string) | (null); meetingTypeId: (string) | (null); ringTimeoutSeconds: (number) | (null); }); routingSchedule: (PhoneNumbersGetOutputRoutingSchedule) | (null); regulatoryBundleRef: (string) | (null); purchasedAt: (string) | (null); releasedAt: (string) | (null); archivedAt: (string) | (null); createdAt: string; updatedAt: string; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    input: { phoneNumberId: string; assignment?: ({ mode: "unassigned"; }) | ({ mode: "global"; }) | ({ mode: "specific"; userIds: Array<ApiUserId>; }) | undefined; routing?: (({ type: "none"; }) | ({ type: "unconfigured"; }) | ({ type: "specific_person"; targetUserId?: string | undefined; userIds?: Array<string> | undefined; ringTimeoutSeconds?: number | undefined; }) | ({ type: "external_number"; phoneNumber: string; ringTimeoutSeconds?: number | undefined; }) | ({ type: "voicemail"; voicemailId?: string | undefined; status?: ("active") | ("disabled") | undefined; ringTimeoutSeconds?: number | undefined; }) | ({ type: "flow_intake"; knowledgeChatbotId?: string | undefined; meetingTypeId?: string | undefined; ringTimeoutSeconds?: number | undefined; })) | (null) | undefined; routingSchedule?: ({ weeklyHours: PhoneNumbersGetOutputWeeklyHours; closures: Array<{ startDate: string; endDate: string; label?: string | undefined; }>; afterHours: ({ type: "voicemail"; }) | ({ type: "user"; userId: string; }) | ({ type: "external_number"; phoneNumber: string; }) | ({ type: "hangup"; }) | ({ type: "flow_intake"; knowledgeChatbotId?: string | undefined; meetingTypeId?: string | undefined; }); greeting?: ({ type: "text"; text: string; language: ("de-DE") | ("en-US") | ("en-GB"); }) | ({ type: "audio"; storageObjectId: string; }) | undefined; }) | (null) | undefined; };
+    output: { id: string; phoneNumber: string; provider: ("smtp") | ("google_email") | ("microsoft_email") | ("resend") | ("amazon_ses") | ("twilio") | ("meta_whatsapp"); status: ("pending") | ("active") | ("suspended") | ("released"); capabilities: { numberType: (string) | (null); billing: ({ monthlyCostCents: (number) | (null); currency: (string) | (null); }) | (null); }; assignment: ({ mode: "unassigned"; }) | ({ mode: "global"; }) | ({ mode: "specific"; userIds: Array<ApiUserId>; }); routing: ({ type: "unconfigured"; }) | ({ type: "specific_person"; targetUserId: (ApiUserId) | (null); userIds: Array<ApiUserId>; ringTimeoutSeconds: (number) | (null); }) | ({ type: "external_number"; phoneNumber: string; ringTimeoutSeconds: (number) | (null); }) | ({ type: "voicemail"; voicemailId: (string) | (null); status: (("active") | ("disabled")) | (null); ringTimeoutSeconds: (number) | (null); }) | ({ type: "flow_intake"; knowledgeChatbotId: (string) | (null); meetingTypeId: (string) | (null); ringTimeoutSeconds: (number) | (null); }); routingSchedule: (PhoneNumbersGetOutputRoutingSchedule) | (null); regulatoryBundleRef: (string) | (null); purchasedAt: (string) | (null); releasedAt: (string) | (null); archivedAt: (string) | (null); createdAt: string; updatedAt: string; };
+    error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
   };
   "phone.numbers.voicemail.get": {
     input: { phoneNumberId?: string | undefined; };
     output: { id: string; kind: string; status: string; subjectId: (string) | (null); dedupeKey: (string) | (null); data: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>; createdAt: string; updatedAt: string; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode>;
   };
   "phone.outboundCallEligibility.get": {
-    input: { userId?: ApiUserId | undefined; };
+    input: { userId?: string | undefined; };
     output: { id: "outbound_call_eligibility"; canStart: boolean; blockReason: (("calling_not_activated") | ("no_assigned_number") | ("trial") | ("no_paid_subscription") | ("payment_overdue") | ("wallet_empty")) | (null); canManageCallingSettings: boolean; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode>;
   };
   "phone.outboundCalls.create": {
     input: { toNumber?: string | undefined; fromNumber?: string | undefined; clientId?: ApiClientId | undefined; dealId?: string | undefined; callAttemptId?: string | undefined; recordingEnabled?: boolean | undefined; } & { confirm?: true | undefined; };
     output: { id: string; call: PhoneCallHangUpsCreateOutputCall; fromNumber: string; recordingEnabled: boolean; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("AUTOMATION_TRIGGER_DISPATCHER_UNAVAILABLE") | ("CLIENT_BLOCKED") | ("INVALID_PHONE_NUMBER") | ("OUTBOUND_GOVERNOR_BLOCKED") | ("PHONE_NUMBER_NOT_ASSIGNED") | ("PHONE_SYSTEM_NOT_CONFIGURED") | ("PROVIDER_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "AUTOMATION_TRIGGER_DISPATCHER_UNAVAILABLE" | "CLIENT_BLOCKED" | "INVALID_PHONE_NUMBER" | "OUTBOUND_GOVERNOR_BLOCKED" | "PHONE_NUMBER_NOT_ASSIGNED" | "PHONE_SYSTEM_NOT_CONFIGURED" | "PROVIDER_ERROR">;
   };
   "phone.recordings.playbackUrl.get": {
     input: { recordingId: string; };
     output: ({ id: string; source: "storage"; url: (string) | (null); expiresAt: (string) | (null); storageId: string; mimeType: (string) | (null); }) | ({ id: string; source: "none"; url: null; });
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("RECORDING_NOT_INGESTED")>;
+    error: ApiOperationError<StandardApiErrorCode | "RECORDING_NOT_INGESTED">;
   };
   "phone.recordings.transcription.create": {
     input: { recordingId: string; language?: string | undefined; } & { confirm?: true | undefined; };
     output: { id: string; recordingId: string; status: ("queued") | ("running") | ("succeeded") | ("failed") | ("cancelled"); createdAt: string; startedAt: (string) | (null); completedAt: (string) | (null); progress: ({ completed: number; total: (number) | (null); }) | (null); error: ({ code: string; message: string; }) | (null); result: ({ operation: string; args: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>; }) | (null); transcriptionStatus: ("pending") | ("processing") | ("completed") | ("failed"); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("TRANSCRIPTION_DISABLED")>;
+    error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "TRANSCRIPTION_DISABLED">;
   };
   "phone.recordings.transcription.get": {
     input: { recordingId: string; };
     output: { id: string; transcription: ({ id: string; recordingId: string; status: ("pending") | ("processing") | ("completed") | ("failed"); errorMessage: (string) | (null); transcriptionText: (string) | (null); summaryText: (string) | (null); summaryGeneratedAt: (string) | (null); language: (string) | (null); createdAt: string; updatedAt: string; }) | (null); };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode>;
   };
   "phone.settings.get": {
     input: { kind?: string | undefined; status?: string | undefined; subjectId?: string | undefined; limit?: number | undefined; };
     output: { id: "settings"; items: Array<{ id: string; kind: string; status: string; subjectId: (string) | (null); dedupeKey: (string) | (null); data: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>; createdAt: string; updatedAt: string; }>; recordingPolicy: { recordingEnabled: boolean; transcriptionEnabled: boolean; consentAnnouncement: boolean; callRecordingDefault: boolean; language: ("de") | ("en"); canManage: boolean; }; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode>;
   };
   "phone.voicemails.get": {
     input: { voicemailId?: string | undefined; };
     output: { id: string; kind: string; status: string; subjectId: (string) | (null); dedupeKey: (string) | (null); data: Record<string, (string) | (number) | (boolean) | (null) | (Array<ApiJsonValue>) | (Record<string, ApiJsonValue>)>; createdAt: string; updatedAt: string; };
-    error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+    error: ApiOperationError<StandardApiErrorCode>;
   };
 };
 
@@ -185,9 +185,6 @@ export const phoneOperationMetadata: Readonly<Record<PhoneOperationId, PublicApi
     method: "phoneCallHangUpsCreate",
     contractUri: "moreflow://operations/phone.callHangUps.create/contract",
     outputSchemaUri: "moreflow://operations/phone.callHangUps.create/output-schema",
-    get errors() {
-      return declaredErrors("phone.callHangUps.create", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,1345,1346]);
-    }
   },
   "phone.calls.get": {
     kind: "query",
@@ -198,22 +195,16 @@ export const phoneOperationMetadata: Readonly<Record<PhoneOperationId, PublicApi
     method: "phoneCallsGet",
     contractUri: "moreflow://operations/phone.calls.get/contract",
     outputSchemaUri: "moreflow://operations/phone.calls.get/output-schema",
-    get errors() {
-      return declaredErrors("phone.calls.get", [22,25,16,0,2,3,4,7,8,9,10,11]);
-    }
   },
   "phone.calls.list": {
     kind: "query",
     stability: "beta",
-    contractVersion: 3,
+    contractVersion: 5,
     idempotencyRequired: false,
     cursor: true,
     method: "phoneCallsList",
     contractUri: "moreflow://operations/phone.calls.list/contract",
     outputSchemaUri: "moreflow://operations/phone.calls.list/output-schema",
-    get errors() {
-      return declaredErrors("phone.calls.list", [22,25,16,0,2,3,4,7,8,9,10,11,17]);
-    }
   },
   "phone.calls.qualityRollup.get": {
     kind: "query",
@@ -224,9 +215,6 @@ export const phoneOperationMetadata: Readonly<Record<PhoneOperationId, PublicApi
     method: "phoneCallsQualityRollupGet",
     contractUri: "moreflow://operations/phone.calls.qualityRollup.get/contract",
     outputSchemaUri: "moreflow://operations/phone.calls.qualityRollup.get/output-schema",
-    get errors() {
-      return declaredErrors("phone.calls.qualityRollup.get", [22,25,16,0,2,3,4,7,8,9,10,11]);
-    }
   },
   "phone.calls.summary.create": {
     kind: "mutation",
@@ -237,9 +225,6 @@ export const phoneOperationMetadata: Readonly<Record<PhoneOperationId, PublicApi
     method: "phoneCallsSummaryCreate",
     contractUri: "moreflow://operations/phone.calls.summary.create/contract",
     outputSchemaUri: "moreflow://operations/phone.calls.summary.create/output-schema",
-    get errors() {
-      return declaredErrors("phone.calls.summary.create", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,1347,1348,1349]);
-    }
   },
   "phone.calls.summary.get": {
     kind: "query",
@@ -250,9 +235,6 @@ export const phoneOperationMetadata: Readonly<Record<PhoneOperationId, PublicApi
     method: "phoneCallsSummaryGet",
     contractUri: "moreflow://operations/phone.calls.summary.get/contract",
     outputSchemaUri: "moreflow://operations/phone.calls.summary.get/output-schema",
-    get errors() {
-      return declaredErrors("phone.calls.summary.get", [22,25,16,0,2,3,4,7,8,9,10,11]);
-    }
   },
   "phone.calls.voicemailDrops.create": {
     kind: "mutation",
@@ -263,9 +245,6 @@ export const phoneOperationMetadata: Readonly<Record<PhoneOperationId, PublicApi
     method: "phoneCallsVoicemailDropsCreate",
     contractUri: "moreflow://operations/phone.calls.voicemailDrops.create/contract",
     outputSchemaUri: "moreflow://operations/phone.calls.voicemailDrops.create/output-schema",
-    get errors() {
-      return declaredErrors("phone.calls.voicemailDrops.create", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,1350,1351,1352,1353,1354]);
-    }
   },
   "phone.calls.wrapUp.update": {
     kind: "mutation",
@@ -276,9 +255,6 @@ export const phoneOperationMetadata: Readonly<Record<PhoneOperationId, PublicApi
     method: "phoneCallsWrapUpUpdate",
     contractUri: "moreflow://operations/phone.calls.wrapUp.update/contract",
     outputSchemaUri: "moreflow://operations/phone.calls.wrapUp.update/output-schema",
-    get errors() {
-      return declaredErrors("phone.calls.wrapUp.update", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,1355,1356]);
-    }
   },
   "phone.capabilities.get": {
     kind: "query",
@@ -289,22 +265,16 @@ export const phoneOperationMetadata: Readonly<Record<PhoneOperationId, PublicApi
     method: "phoneCapabilitiesGet",
     contractUri: "moreflow://operations/phone.capabilities.get/contract",
     outputSchemaUri: "moreflow://operations/phone.capabilities.get/output-schema",
-    get errors() {
-      return declaredErrors("phone.capabilities.get", [22,25,16,0,2,3,4,7,8,9,10,11]);
-    }
   },
   "phone.missedCalls.callbackReport.get": {
     kind: "query",
     stability: "beta",
-    contractVersion: 2,
+    contractVersion: 3,
     idempotencyRequired: false,
     cursor: false,
     method: "phoneMissedCallsCallbackReportGet",
     contractUri: "moreflow://operations/phone.missedCalls.callbackReport.get/contract",
     outputSchemaUri: "moreflow://operations/phone.missedCalls.callbackReport.get/output-schema",
-    get errors() {
-      return declaredErrors("phone.missedCalls.callbackReport.get", [22,25,16,0,2,3,4,7,8,9,10,11,1357]);
-    }
   },
   "phone.numbers.callTracking.delete": {
     kind: "mutation",
@@ -315,9 +285,6 @@ export const phoneOperationMetadata: Readonly<Record<PhoneOperationId, PublicApi
     method: "phoneNumbersCallTrackingDelete",
     contractUri: "moreflow://operations/phone.numbers.callTracking.delete/contract",
     outputSchemaUri: "moreflow://operations/phone.numbers.callTracking.delete/output-schema",
-    get errors() {
-      return declaredErrors("phone.numbers.callTracking.delete", [22,25,16,0,2,3,4,5,6,7,8,9,10,11]);
-    }
   },
   "phone.numbers.callTracking.get": {
     kind: "query",
@@ -328,9 +295,6 @@ export const phoneOperationMetadata: Readonly<Record<PhoneOperationId, PublicApi
     method: "phoneNumbersCallTrackingGet",
     contractUri: "moreflow://operations/phone.numbers.callTracking.get/contract",
     outputSchemaUri: "moreflow://operations/phone.numbers.callTracking.get/output-schema",
-    get errors() {
-      return declaredErrors("phone.numbers.callTracking.get", [22,25,16,0,2,3,4,7,8,9,10,11]);
-    }
   },
   "phone.numbers.callTracking.list": {
     kind: "query",
@@ -341,9 +305,6 @@ export const phoneOperationMetadata: Readonly<Record<PhoneOperationId, PublicApi
     method: "phoneNumbersCallTrackingList",
     contractUri: "moreflow://operations/phone.numbers.callTracking.list/contract",
     outputSchemaUri: "moreflow://operations/phone.numbers.callTracking.list/output-schema",
-    get errors() {
-      return declaredErrors("phone.numbers.callTracking.list", [22,25,16,0,2,3,4,7,8,9,10,11,17]);
-    }
   },
   "phone.numbers.callTracking.update": {
     kind: "mutation",
@@ -354,9 +315,6 @@ export const phoneOperationMetadata: Readonly<Record<PhoneOperationId, PublicApi
     method: "phoneNumbersCallTrackingUpdate",
     contractUri: "moreflow://operations/phone.numbers.callTracking.update/contract",
     outputSchemaUri: "moreflow://operations/phone.numbers.callTracking.update/output-schema",
-    get errors() {
-      return declaredErrors("phone.numbers.callTracking.update", [22,25,16,0,2,3,4,5,6,7,8,9,10,11,1358,1359,1360,1361]);
-    }
   },
   "phone.numbers.get": {
     kind: "query",
@@ -367,9 +325,6 @@ export const phoneOperationMetadata: Readonly<Record<PhoneOperationId, PublicApi
     method: "phoneNumbersGet",
     contractUri: "moreflow://operations/phone.numbers.get/contract",
     outputSchemaUri: "moreflow://operations/phone.numbers.get/output-schema",
-    get errors() {
-      return declaredErrors("phone.numbers.get", [22,25,16,0,2,3,4,7,8,9,10,11]);
-    }
   },
   "phone.numbers.list": {
     kind: "query",
@@ -380,9 +335,6 @@ export const phoneOperationMetadata: Readonly<Record<PhoneOperationId, PublicApi
     method: "phoneNumbersList",
     contractUri: "moreflow://operations/phone.numbers.list/contract",
     outputSchemaUri: "moreflow://operations/phone.numbers.list/output-schema",
-    get errors() {
-      return declaredErrors("phone.numbers.list", [22,25,16,0,2,3,4,7,8,9,10,11,17]);
-    }
   },
   "phone.numbers.pricing.get": {
     kind: "query",
@@ -393,9 +345,6 @@ export const phoneOperationMetadata: Readonly<Record<PhoneOperationId, PublicApi
     method: "phoneNumbersPricingGet",
     contractUri: "moreflow://operations/phone.numbers.pricing.get/contract",
     outputSchemaUri: "moreflow://operations/phone.numbers.pricing.get/output-schema",
-    get errors() {
-      return declaredErrors("phone.numbers.pricing.get", [22,25,16,0,2,3,4,7,8,9,10,11]);
-    }
   },
   "phone.numbers.routingStatus.get": {
     kind: "query",
@@ -406,22 +355,16 @@ export const phoneOperationMetadata: Readonly<Record<PhoneOperationId, PublicApi
     method: "phoneNumbersRoutingStatusGet",
     contractUri: "moreflow://operations/phone.numbers.routingStatus.get/contract",
     outputSchemaUri: "moreflow://operations/phone.numbers.routingStatus.get/output-schema",
-    get errors() {
-      return declaredErrors("phone.numbers.routingStatus.get", [22,25,16,0,2,3,4,7,8,9,10,11]);
-    }
   },
   "phone.numbers.update": {
     kind: "mutation",
     stability: "beta",
-    contractVersion: 2,
+    contractVersion: 3,
     idempotencyRequired: true,
     cursor: false,
     method: "phoneNumbersUpdate",
     contractUri: "moreflow://operations/phone.numbers.update/contract",
     outputSchemaUri: "moreflow://operations/phone.numbers.update/output-schema",
-    get errors() {
-      return declaredErrors("phone.numbers.update", [22,25,16,0,2,3,4,5,6,7,8,9,10,11]);
-    }
   },
   "phone.numbers.voicemail.get": {
     kind: "query",
@@ -432,9 +375,6 @@ export const phoneOperationMetadata: Readonly<Record<PhoneOperationId, PublicApi
     method: "phoneNumbersVoicemailGet",
     contractUri: "moreflow://operations/phone.numbers.voicemail.get/contract",
     outputSchemaUri: "moreflow://operations/phone.numbers.voicemail.get/output-schema",
-    get errors() {
-      return declaredErrors("phone.numbers.voicemail.get", [22,25,16,0,2,3,4,7,8,9,10,11]);
-    }
   },
   "phone.outboundCallEligibility.get": {
     kind: "query",
@@ -445,9 +385,6 @@ export const phoneOperationMetadata: Readonly<Record<PhoneOperationId, PublicApi
     method: "phoneOutboundCallEligibilityGet",
     contractUri: "moreflow://operations/phone.outboundCallEligibility.get/contract",
     outputSchemaUri: "moreflow://operations/phone.outboundCallEligibility.get/output-schema",
-    get errors() {
-      return declaredErrors("phone.outboundCallEligibility.get", [22,25,16,0,2,3,4,7,8,9,10,11]);
-    }
   },
   "phone.outboundCalls.create": {
     kind: "mutation",
@@ -458,9 +395,6 @@ export const phoneOperationMetadata: Readonly<Record<PhoneOperationId, PublicApi
     method: "phoneOutboundCallsCreate",
     contractUri: "moreflow://operations/phone.outboundCalls.create/contract",
     outputSchemaUri: "moreflow://operations/phone.outboundCalls.create/output-schema",
-    get errors() {
-      return declaredErrors("phone.outboundCalls.create", [22,25,16,0,1,2,3,4,5,6,7,8,9,10,11,1362,1363,1364,1365,1366,1367,1368]);
-    }
   },
   "phone.recordings.playbackUrl.get": {
     kind: "query",
@@ -471,9 +405,6 @@ export const phoneOperationMetadata: Readonly<Record<PhoneOperationId, PublicApi
     method: "phoneRecordingsPlaybackUrlGet",
     contractUri: "moreflow://operations/phone.recordings.playbackUrl.get/contract",
     outputSchemaUri: "moreflow://operations/phone.recordings.playbackUrl.get/output-schema",
-    get errors() {
-      return declaredErrors("phone.recordings.playbackUrl.get", [22,25,16,0,2,3,4,7,8,9,10,11,1369]);
-    }
   },
   "phone.recordings.transcription.create": {
     kind: "job",
@@ -484,9 +415,6 @@ export const phoneOperationMetadata: Readonly<Record<PhoneOperationId, PublicApi
     method: "phoneRecordingsTranscriptionCreate",
     contractUri: "moreflow://operations/phone.recordings.transcription.create/contract",
     outputSchemaUri: "moreflow://operations/phone.recordings.transcription.create/output-schema",
-    get errors() {
-      return declaredErrors("phone.recordings.transcription.create", [22,25,16,1,2,3,4,5,6,7,8,9,10,11,1370,1371]);
-    }
   },
   "phone.recordings.transcription.get": {
     kind: "query",
@@ -497,9 +425,6 @@ export const phoneOperationMetadata: Readonly<Record<PhoneOperationId, PublicApi
     method: "phoneRecordingsTranscriptionGet",
     contractUri: "moreflow://operations/phone.recordings.transcription.get/contract",
     outputSchemaUri: "moreflow://operations/phone.recordings.transcription.get/output-schema",
-    get errors() {
-      return declaredErrors("phone.recordings.transcription.get", [22,25,16,0,2,3,4,7,8,9,10,11]);
-    }
   },
   "phone.settings.get": {
     kind: "query",
@@ -510,9 +435,6 @@ export const phoneOperationMetadata: Readonly<Record<PhoneOperationId, PublicApi
     method: "phoneSettingsGet",
     contractUri: "moreflow://operations/phone.settings.get/contract",
     outputSchemaUri: "moreflow://operations/phone.settings.get/output-schema",
-    get errors() {
-      return declaredErrors("phone.settings.get", [22,25,16,0,2,3,4,7,8,9,10,11]);
-    }
   },
   "phone.voicemails.get": {
     kind: "query",
@@ -523,9 +445,6 @@ export const phoneOperationMetadata: Readonly<Record<PhoneOperationId, PublicApi
     method: "phoneVoicemailsGet",
     contractUri: "moreflow://operations/phone.voicemails.get/contract",
     outputSchemaUri: "moreflow://operations/phone.voicemails.get/output-schema",
-    get errors() {
-      return declaredErrors("phone.voicemails.get", [22,25,16,0,2,3,4,7,8,9,10,11]);
-    }
   },
 };
 
@@ -548,9 +467,6 @@ export interface PhoneModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `AUTOMATION_TRIGGER_DISPATCHER_UNAVAILABLE`: The automation trigger dispatcher is unavailable
    *   while finalizing the call hang-up. Recovery: `phone.calls.list`.
    * - `PROVIDER_ERROR`: The telephony provider or downstream dispatcher fails to process the hang-up
@@ -612,15 +528,20 @@ export interface PhoneModuleClient {
    * List phone calls.
    *
    * Returns a page of calls, newest first, (direction, status, durationSeconds, recording,
-   * timestamps, and attached client/user summaries) with totalCount and an opaque nextCursor (pass
-   * it back as cursor for the next page; null on the last page; calls added or removed meanwhile are
-   * neither repeated nor skipped). Narrow with status, direction, clientId, userId, a startAt/endAt
-   * window, free-text query (phone numbers, provider call id, and transcript or AI summary text),
-   * voicemailAttached, recorded, transcribed, or structured filters (for a deal’s calls, one filter
-   * with field `deal` and the deal id as value); filters combine with AND/OR connectors where AND
-   * binds tighter.
+   * timestamps, clientDisplayName and participant ids) with totalCount and an opaque nextCursor
+   * (pass it back as cursor for the next page; null on the last page; calls added or removed
+   * meanwhile are neither repeated nor skipped). Narrow with status, direction, clientId, userId, a
+   * startAt/endAt window, free-text query (phone numbers, provider call id, and transcript or AI
+   * summary text), voicemailAttached, recorded, transcribed, or structured filters (for a deal’s
+   * calls, one filter with field `deal` and the deal id as value); filters combine with AND/OR
+   * connectors where AND binds tighter. Rows stay compact by default: pass include with client,
+   * user, answered_by_user or assigned_user for the client and team-member summaries, wrap_up,
+   * dial_failure, missed_call_follow_up or invited_user_ids for those details (unrequested objects
+   * are null or absent, unrequested lists empty), and call_control, flow_intake, metadata,
+   * network_quality, participant_states, provider_network_quality, recording_state, routing_context
+   * or session_timers for telemetry.
    *
-   * Operation `phone.calls.list` (query, beta, contract v3).
+   * Operation `phone.calls.list` (query, beta, contract v5).
    * Cursor-paginated: `iterate("phone.calls.list", input)` walks every page.
    *
    * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
@@ -709,9 +630,6 @@ export interface PhoneModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `PROVIDER_ERROR`: The AI provider failed or returned an invalid summary payload. Recovery:
    *   `phone.calls.summary.create`.
    * - `RATE_LIMITED`: The account or AI provider rate limit was reached while generating the summary.
@@ -790,9 +708,6 @@ export interface PhoneModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CALLEE_LEG_UNKNOWN`: The dialled callee leg is not known yet for this live call. Recovery:
    *   `phone.calls.get`.
    * - `VOICEMAIL_ALREADY_DROPPED`: A voicemail drop has already been claimed or left on this call.
@@ -848,9 +763,6 @@ export interface PhoneModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CALLBACK_TIME_REQUIRED`: outcome is callback_later without a future callbackAt timestamp.
    *   Recovery: `phone.calls.wrapUp.update`.
    * - `CALL_NOT_ENDED`: The phone call is still live; its outcome can only be recorded after it ends.
@@ -932,7 +844,7 @@ export interface PhoneModuleClient {
    * calls are counted by reason (anonymous_number, invalid_number, no_client, ambiguous_client,
    * setting_disabled, answered_via_fallback). Requires owner or admin role.
    *
-   * Operation `phone.missedCalls.callbackReport.get` (query, beta, contract v2).
+   * Operation `phone.missedCalls.callbackReport.get` (query, beta, contract v3).
    *
    * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
    * - `INVALID_MISSED_CALL_REPORT_PERIOD`: The report period ends before it starts or spans more than
@@ -976,10 +888,6 @@ export interface PhoneModuleClient {
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
    * set, and its retries reuse that key.
    *
-   * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
-   *
    * @example The campaign ended
    * ```ts
    * await moreflow.phone.numbersCallTrackingDelete({
@@ -1007,8 +915,9 @@ export interface PhoneModuleClient {
    * Returns the call tracking assignment of one account phone number (channel google, meta, tiktok,
    * openai or other, UTM values, campaign and ad ids) or null when the number is not tracked, plus
    * canManage for the caller. Inbound calls to an assigned number from a known client add a
-   * phone_call touchpoint with these values (clients.touchpoints.list). NOT_FOUND when the number is
-   * not the account’s. Read-only.
+   * phone_call touchpoint with these values (clients.touchpoints.list with include: ["utm.source",
+   * "utm.medium", "utm.campaign", "ad.campaignId", "ad.adId"]). NOT_FOUND when the number is not the
+   * account’s. Read-only.
    *
    * Operation `phone.numbers.callTracking.get` (query, beta, contract v2).
    *
@@ -1084,8 +993,6 @@ export interface PhoneModuleClient {
    * set, and its retries reuse that key.
    *
    * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CALL_TRACKING_AD_IDS_REQUIRE_PAID_CHANNEL`: Ad platform ids (adAccountId, adGroupId, adId) are
    *   provided for channel other instead of a paid ad channel. Recovery:
    *   `phone.numbers.callTracking.update`.
@@ -1165,7 +1072,8 @@ export interface PhoneModuleClient {
    *
    * Returns the account's calling phone numbers with their assigned member, routing and status.
    * Messaging-only numbers such as WhatsApp business numbers are left out, and released numbers only
-   * appear when includeArchived is set. Change one number with phone.numbers.update.
+   * appear when includeArchived is set. Change one number with phone.numbers.update. Use include for
+   * routingSchedule. Read one with phone.numbers.get.
    *
    * Operation `phone.numbers.list` (query, beta, contract v2).
    * Cursor-paginated: `iterate("phone.numbers.list", input)` walks every page.
@@ -1189,9 +1097,13 @@ export interface PhoneModuleClient {
   /**
    * Get phone numbers pricing.
    *
-   * Resolves the account pricing plan and returns localMonthlyPriceCents and mobileMonthlyPriceCents
-   * in EUR for one purchased phone number of each type. Either price is null when the plan cannot be
-   * resolved; clients must render null as unknown, never as free. Read-only.
+   * Returns localMonthlyPriceCents and mobileMonthlyPriceCents in EUR, net of VAT: what the
+   * subscription bills each month for one purchased phone number of each type, on every plan. Either
+   * price is null when this account cannot buy that type or its price is not known; clients must
+   * render null as unknown, never as free. upcomingPriceIncreases names every approved higher price
+   * with the date it takes effect; show it before a number is bought. market says which country the
+   * numbers this account can buy are from, which types there are, whether company documents must be
+   * approved first, and whether numbers can be searched by US state. Read-only.
    *
    * Operation `phone.numbers.pricing.get` (query, beta, contract v1).
    *
@@ -1249,13 +1161,9 @@ export interface PhoneModuleClient {
    * and its business hours. Fields left out stay unchanged, and another call restores the previous
    * settings. Find the number with phone.numbers.list.
    *
-   * Operation `phone.numbers.update` (mutation, beta, contract v2).
+   * Operation `phone.numbers.update` (mutation, beta, contract v3).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
    * set, and its retries reuse that key.
-   *
-   * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    *
    * @example minimal request
    * ```ts
@@ -1349,9 +1257,6 @@ export interface PhoneModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `AUTOMATION_TRIGGER_DISPATCHER_UNAVAILABLE`: The automation trigger dispatcher is unavailable
    *   while recording the outbound call. Recovery: `phone.calls.list`.
    * - `CLIENT_BLOCKED`: The target client is blocked from outbound communication. Recovery:
@@ -1445,9 +1350,6 @@ export interface PhoneModuleClient {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `TRANSCRIPTION_DISABLED`: Call transcription is turned off for this account; an account owner
    *   enables it in the phone settings. Recovery: `phone.settings.get`.
    *
@@ -1572,9 +1474,6 @@ export interface PhoneFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `AUTOMATION_TRIGGER_DISPATCHER_UNAVAILABLE`: The automation trigger dispatcher is unavailable
    *   while finalizing the call hang-up. Recovery: `phone.calls.list`.
    * - `PROVIDER_ERROR`: The telephony provider or downstream dispatcher fails to process the hang-up
@@ -1636,15 +1535,20 @@ export interface PhoneFlatMethods {
    * List phone calls.
    *
    * Returns a page of calls, newest first, (direction, status, durationSeconds, recording,
-   * timestamps, and attached client/user summaries) with totalCount and an opaque nextCursor (pass
-   * it back as cursor for the next page; null on the last page; calls added or removed meanwhile are
-   * neither repeated nor skipped). Narrow with status, direction, clientId, userId, a startAt/endAt
-   * window, free-text query (phone numbers, provider call id, and transcript or AI summary text),
-   * voicemailAttached, recorded, transcribed, or structured filters (for a deal’s calls, one filter
-   * with field `deal` and the deal id as value); filters combine with AND/OR connectors where AND
-   * binds tighter.
+   * timestamps, clientDisplayName and participant ids) with totalCount and an opaque nextCursor
+   * (pass it back as cursor for the next page; null on the last page; calls added or removed
+   * meanwhile are neither repeated nor skipped). Narrow with status, direction, clientId, userId, a
+   * startAt/endAt window, free-text query (phone numbers, provider call id, and transcript or AI
+   * summary text), voicemailAttached, recorded, transcribed, or structured filters (for a deal’s
+   * calls, one filter with field `deal` and the deal id as value); filters combine with AND/OR
+   * connectors where AND binds tighter. Rows stay compact by default: pass include with client,
+   * user, answered_by_user or assigned_user for the client and team-member summaries, wrap_up,
+   * dial_failure, missed_call_follow_up or invited_user_ids for those details (unrequested objects
+   * are null or absent, unrequested lists empty), and call_control, flow_intake, metadata,
+   * network_quality, participant_states, provider_network_quality, recording_state, routing_context
+   * or session_timers for telemetry.
    *
-   * Operation `phone.calls.list` (query, beta, contract v3).
+   * Operation `phone.calls.list` (query, beta, contract v5).
    * Cursor-paginated: `iterate("phone.calls.list", input)` walks every page.
    *
    * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
@@ -1733,9 +1637,6 @@ export interface PhoneFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `PROVIDER_ERROR`: The AI provider failed or returned an invalid summary payload. Recovery:
    *   `phone.calls.summary.create`.
    * - `RATE_LIMITED`: The account or AI provider rate limit was reached while generating the summary.
@@ -1814,9 +1715,6 @@ export interface PhoneFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CALLEE_LEG_UNKNOWN`: The dialled callee leg is not known yet for this live call. Recovery:
    *   `phone.calls.get`.
    * - `VOICEMAIL_ALREADY_DROPPED`: A voicemail drop has already been claimed or left on this call.
@@ -1872,9 +1770,6 @@ export interface PhoneFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CALLBACK_TIME_REQUIRED`: outcome is callback_later without a future callbackAt timestamp.
    *   Recovery: `phone.calls.wrapUp.update`.
    * - `CALL_NOT_ENDED`: The phone call is still live; its outcome can only be recorded after it ends.
@@ -1956,7 +1851,7 @@ export interface PhoneFlatMethods {
    * calls are counted by reason (anonymous_number, invalid_number, no_client, ambiguous_client,
    * setting_disabled, answered_via_fallback). Requires owner or admin role.
    *
-   * Operation `phone.missedCalls.callbackReport.get` (query, beta, contract v2).
+   * Operation `phone.missedCalls.callbackReport.get` (query, beta, contract v3).
    *
    * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
    * - `INVALID_MISSED_CALL_REPORT_PERIOD`: The report period ends before it starts or spans more than
@@ -2000,10 +1895,6 @@ export interface PhoneFlatMethods {
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
    * set, and its retries reuse that key.
    *
-   * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
-   *
    * @example The campaign ended
    * ```ts
    * await moreflow.phoneNumbersCallTrackingDelete({
@@ -2031,8 +1922,9 @@ export interface PhoneFlatMethods {
    * Returns the call tracking assignment of one account phone number (channel google, meta, tiktok,
    * openai or other, UTM values, campaign and ad ids) or null when the number is not tracked, plus
    * canManage for the caller. Inbound calls to an assigned number from a known client add a
-   * phone_call touchpoint with these values (clients.touchpoints.list). NOT_FOUND when the number is
-   * not the account’s. Read-only.
+   * phone_call touchpoint with these values (clients.touchpoints.list with include: ["utm.source",
+   * "utm.medium", "utm.campaign", "ad.campaignId", "ad.adId"]). NOT_FOUND when the number is not the
+   * account’s. Read-only.
    *
    * Operation `phone.numbers.callTracking.get` (query, beta, contract v2).
    *
@@ -2108,8 +2000,6 @@ export interface PhoneFlatMethods {
    * set, and its retries reuse that key.
    *
    * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `CALL_TRACKING_AD_IDS_REQUIRE_PAID_CHANNEL`: Ad platform ids (adAccountId, adGroupId, adId) are
    *   provided for channel other instead of a paid ad channel. Recovery:
    *   `phone.numbers.callTracking.update`.
@@ -2189,7 +2079,8 @@ export interface PhoneFlatMethods {
    *
    * Returns the account's calling phone numbers with their assigned member, routing and status.
    * Messaging-only numbers such as WhatsApp business numbers are left out, and released numbers only
-   * appear when includeArchived is set. Change one number with phone.numbers.update.
+   * appear when includeArchived is set. Change one number with phone.numbers.update. Use include for
+   * routingSchedule. Read one with phone.numbers.get.
    *
    * Operation `phone.numbers.list` (query, beta, contract v2).
    * Cursor-paginated: `iterate("phone.numbers.list", input)` walks every page.
@@ -2213,9 +2104,13 @@ export interface PhoneFlatMethods {
   /**
    * Get phone numbers pricing.
    *
-   * Resolves the account pricing plan and returns localMonthlyPriceCents and mobileMonthlyPriceCents
-   * in EUR for one purchased phone number of each type. Either price is null when the plan cannot be
-   * resolved; clients must render null as unknown, never as free. Read-only.
+   * Returns localMonthlyPriceCents and mobileMonthlyPriceCents in EUR, net of VAT: what the
+   * subscription bills each month for one purchased phone number of each type, on every plan. Either
+   * price is null when this account cannot buy that type or its price is not known; clients must
+   * render null as unknown, never as free. upcomingPriceIncreases names every approved higher price
+   * with the date it takes effect; show it before a number is bought. market says which country the
+   * numbers this account can buy are from, which types there are, whether company documents must be
+   * approved first, and whether numbers can be searched by US state. Read-only.
    *
    * Operation `phone.numbers.pricing.get` (query, beta, contract v1).
    *
@@ -2273,13 +2168,9 @@ export interface PhoneFlatMethods {
    * and its business hours. Fields left out stay unchanged, and another call restores the previous
    * settings. Find the number with phone.numbers.list.
    *
-   * Operation `phone.numbers.update` (mutation, beta, contract v2).
+   * Operation `phone.numbers.update` (mutation, beta, contract v3).
    * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
    * set, and its retries reuse that key.
-   *
-   * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    *
    * @example minimal request
    * ```ts
@@ -2373,9 +2264,6 @@ export interface PhoneFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `AUTOMATION_TRIGGER_DISPATCHER_UNAVAILABLE`: The automation trigger dispatcher is unavailable
    *   while recording the outbound call. Recovery: `phone.calls.list`.
    * - `CLIENT_BLOCKED`: The target client is blocked from outbound communication. Recovery:
@@ -2469,9 +2357,6 @@ export interface PhoneFlatMethods {
    * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
    *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
    *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-   *   Recovery: `operations.discovery.get`.
-   * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-   *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
    * - `TRANSCRIPTION_DISABLED`: Call transcription is turned off for this account; an account owner
    *   enables it in the phone settings. Recovery: `phone.settings.get`.
    *

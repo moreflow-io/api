@@ -1,5 +1,5 @@
-import type { ApiJsonValue, ApiClientId, OperationInvoker, PublicApiOperationMetadata, RequestOptions } from '../client-core.js';
-import type { ApiOperationError, ClientsBatchDeleteOutputCustomFields, ClientsCreateInputCustomFields, ClientsFollowUpsCompleteOutput, ClientsListInputFilters, DealsArchiveOutput, DealsArchiveOutputTouch, DealsCohortCloseRateExportOutputTotals, DealsFileLinksCreateOutputFile, DealsPipelinesCreateOutputStages, DealsPipelinesListOutputStages, DealsPipelinesWonHandoffGetOutput, DealsWonHandoffsCreateOutputConfig } from '../shared-types.generated.js';
+import type { ApiUserId, ApiJsonValue, ApiClientId, OperationInvoker, PublicApiOperationMetadata, RequestOptions } from '../client-core.js';
+import type { ApiOperationError, StandardApiErrorCode, ClientsBatchDeleteOutputCustomFields, ClientsCreateInputCustomFields, ClientsFollowUpsCompleteOutput, ClientsListInputFilters, DealsArchiveOutput, DealsArchiveOutputTouch, DealsCohortCloseRateExportOutputTotals, DealsFileLinksCreateOutputFile, DealsPipelinesCreateOutputStages, DealsPipelinesListOutputStages, DealsPipelinesWonHandoffGetOutput, DealsWonHandoffsCreateOutputConfig } from '../shared-types.generated.js';
 export type DealsContractMap = {
     "deals.archive": {
         input: {
@@ -9,7 +9,7 @@ export type DealsContractMap = {
             confirm?: true | undefined;
         };
         output: DealsArchiveOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("DEAL_NOT_FOUND") | ("VERSION_CONFLICT")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "DEAL_NOT_FOUND" | "VERSION_CONFLICT">;
     };
     "deals.batchUpdate": {
         input: ({
@@ -81,7 +81,7 @@ export type DealsContractMap = {
                 };
             })>;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("DEAL_NOT_FOUND") | ("VERSION_CONFLICT") | ("DEAL_ARCHIVED") | ("DEAL_NOT_OPEN") | ("STAGE_NOT_IN_PIPELINE") | ("OWNER_NOT_MEMBER") | ("DEAL_ALREADY_OPEN") | ("DEAL_OUTCOME_UNCHANGED") | ("LOST_REASON_REQUIRED") | ("LOST_REASON_TEXT_TOO_LONG") | ("INVALID_STATE") | ("FORBIDDEN")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "IDEMPOTENCY_KEY_REQUIRED" | "DEAL_NOT_FOUND" | "VERSION_CONFLICT" | "DEAL_ARCHIVED" | "DEAL_NOT_OPEN" | "STAGE_NOT_IN_PIPELINE" | "OWNER_NOT_MEMBER" | "DEAL_ALREADY_OPEN" | "DEAL_OUTCOME_UNCHANGED" | "LOST_REASON_REQUIRED" | "LOST_REASON_TEXT_TOO_LONG" | "INVALID_STATE">;
     };
     "deals.cohortCloseRate.export": {
         input: {
@@ -108,7 +108,7 @@ export type DealsContractMap = {
                 contentBase64: string;
             };
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("VALIDATION_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "deals.cohortCloseRate.get": {
         input: {
@@ -139,7 +139,7 @@ export type DealsContractMap = {
             }>;
             totals: DealsCohortCloseRateExportOutputTotals;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("VALIDATION_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "deals.comments.create": {
         input: {
@@ -164,7 +164,7 @@ export type DealsContractMap = {
                 canDelete: boolean;
             };
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("DEAL_NOT_FOUND") | ("MENTION_NOT_MEMBER")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "DEAL_NOT_FOUND" | "MENTION_NOT_MEMBER">;
     };
     "deals.comments.delete": {
         input: {
@@ -176,10 +176,11 @@ export type DealsContractMap = {
             id: string;
             dealId: string;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("DEAL_COMMENT_NOT_FOUND") | ("FORBIDDEN")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "DEAL_COMMENT_NOT_FOUND">;
     };
     "deals.comments.list": {
         input: {
+            include?: Array<("author") | ("mentionedUserIds") | ("body")> | undefined;
             dealId: string;
             limit?: number | undefined;
             cursor?: string | undefined;
@@ -188,7 +189,7 @@ export type DealsContractMap = {
             items: Array<{
                 id: string;
                 dealId: string;
-                body: string;
+                body: (string) | (null);
                 mentionedUserIds: Array<string>;
                 author: ({
                     id: string;
@@ -201,10 +202,11 @@ export type DealsContractMap = {
                     canEdit: boolean;
                     canDelete: boolean;
                 };
+                bodyPreview: string;
             }>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("DEAL_NOT_FOUND") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "DEAL_NOT_FOUND" | "INVALID_CURSOR">;
     };
     "deals.comments.update": {
         input: {
@@ -229,7 +231,7 @@ export type DealsContractMap = {
                 canDelete: boolean;
             };
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("DEAL_COMMENT_NOT_FOUND") | ("MENTION_NOT_MEMBER") | ("FORBIDDEN")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "DEAL_COMMENT_NOT_FOUND" | "MENTION_NOT_MEMBER">;
     };
     "deals.conversationLinks.create": {
         input: {
@@ -243,7 +245,7 @@ export type DealsContractMap = {
             linkedAt: string;
             created: boolean;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("DEAL_NOT_FOUND") | ("FORBIDDEN") | ("DEAL_HAS_NO_CLIENT") | ("DEAL_CONVERSATION_NOT_FOUND") | ("DEAL_CONVERSATION_CLIENT_MISMATCH")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "DEAL_NOT_FOUND" | "DEAL_HAS_NO_CLIENT" | "DEAL_CONVERSATION_NOT_FOUND" | "DEAL_CONVERSATION_CLIENT_MISMATCH">;
     };
     "deals.conversationLinks.delete": {
         input: {
@@ -251,7 +253,7 @@ export type DealsContractMap = {
             conversationId: string;
         };
         output: Record<string, never>;
-        error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("DEAL_NOT_FOUND") | ("FORBIDDEN") | ("DEAL_CONVERSATION_NOT_LINKED")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "DEAL_NOT_FOUND" | "DEAL_CONVERSATION_NOT_LINKED">;
     };
     "deals.conversationLinks.list": {
         input: {
@@ -264,7 +266,7 @@ export type DealsContractMap = {
                 id: string;
                 dealId: string;
                 conversationId: string;
-                clientId: (ApiClientId) | (null);
+                clientId: (string) | (null);
                 channel: ("email") | ("sms") | ("whatsapp") | ("phone") | ("in_app");
                 subject: (string) | (null);
                 lastMessagePreview: (string) | (null);
@@ -273,12 +275,12 @@ export type DealsContractMap = {
             }>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("DEAL_NOT_FOUND") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "DEAL_NOT_FOUND" | "INVALID_CURSOR">;
     };
     "deals.create": {
         input: {
             title: string;
-            clientId: ApiClientId;
+            clientId: string;
             pipelineId?: string | undefined;
             stageId?: string | undefined;
             description?: string | undefined;
@@ -290,7 +292,7 @@ export type DealsContractMap = {
             sourceTouchpointId?: string | undefined;
         };
         output: DealsArchiveOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("OWNER_NOT_MEMBER") | ("PIPELINE_NOT_FOUND") | ("STAGE_NOT_IN_PIPELINE") | ("CLIENT_NOT_FOUND") | ("INVALID_STATE")>;
+        error: ApiOperationError<StandardApiErrorCode | "IDEMPOTENCY_KEY_REQUIRED" | "OWNER_NOT_MEMBER" | "PIPELINE_NOT_FOUND" | "STAGE_NOT_IN_PIPELINE" | "CLIENT_NOT_FOUND" | "INVALID_STATE">;
     };
     "deals.fileLinks.create": {
         input: {
@@ -304,7 +306,7 @@ export type DealsContractMap = {
             attachedAt: string;
             created: boolean;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("DEAL_NOT_FOUND") | ("FORBIDDEN") | ("DEAL_HAS_NO_CLIENT") | ("DEAL_FILE_NOT_FOUND") | ("DEAL_FILE_IS_FOLDER") | ("DEAL_FILE_CLIENT_MISMATCH")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "DEAL_NOT_FOUND" | "DEAL_HAS_NO_CLIENT" | "DEAL_FILE_NOT_FOUND" | "DEAL_FILE_IS_FOLDER" | "DEAL_FILE_CLIENT_MISMATCH">;
     };
     "deals.fileLinks.delete": {
         input: {
@@ -312,13 +314,14 @@ export type DealsContractMap = {
             fileId: string;
         };
         output: Record<string, never>;
-        error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("DEAL_NOT_FOUND") | ("FORBIDDEN") | ("DEAL_FILE_NOT_ATTACHED")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "DEAL_NOT_FOUND" | "DEAL_FILE_NOT_ATTACHED">;
     };
     "deals.fileLinks.list": {
         input: {
             dealId: string;
             limit?: number | undefined;
             cursor?: string | undefined;
+            include?: Array<("file.metadata") | ("file.createdByActorId") | ("file.userId")> | undefined;
         };
         output: {
             items: Array<{
@@ -329,7 +332,7 @@ export type DealsContractMap = {
             }>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("DEAL_NOT_FOUND") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "DEAL_NOT_FOUND" | "INVALID_CURSOR">;
     };
     "deals.forecast.get": {
         input: {
@@ -365,7 +368,7 @@ export type DealsContractMap = {
                 rate: (number) | (null);
             };
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("VALIDATION_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "deals.get": {
         input: {
@@ -386,7 +389,7 @@ export type DealsContractMap = {
             version: number;
             pipelineId: string;
             stageId: string;
-            clientId: (ApiClientId) | (null);
+            clientId: (string) | (null);
             ownerUserId: (string) | (null);
             stage: {
                 id: string;
@@ -394,11 +397,11 @@ export type DealsContractMap = {
                 probability: number;
             };
             client: ({
-                id: string;
+                id: ApiClientId;
                 displayName: string;
             }) | (null);
             owner: ({
-                id: string;
+                id: ApiUserId;
                 displayName: string;
             }) | (null);
             ownerName: (string) | (null);
@@ -440,7 +443,7 @@ export type DealsContractMap = {
                 touch: DealsArchiveOutputTouch;
             }) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("DEAL_NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode | "DEAL_NOT_FOUND">;
     };
     "deals.list": {
         input: {
@@ -448,7 +451,7 @@ export type DealsContractMap = {
             stageIds?: Array<string> | undefined;
             statuses?: Array<("open") | ("won") | ("lost")> | undefined;
             owner?: ("me") | ("unassigned") | (Array<string>) | undefined;
-            clientId?: ApiClientId | undefined;
+            clientId?: string | undefined;
             filters?: Array<ClientsListInputFilters> | undefined;
             expectedCloseStartDate?: string | undefined;
             expectedCloseEndDate?: string | undefined;
@@ -458,14 +461,79 @@ export type DealsContractMap = {
             query?: string | undefined;
             includeArchived?: boolean | undefined;
             orderBy?: (("updatedAt asc") | ("updatedAt desc") | ("createdAt asc") | ("createdAt desc") | ("expectedCloseDate asc") | ("expectedCloseDate desc") | ("amountCents asc") | ("amountCents desc") | ("title asc") | ("title desc")) | (string) | undefined;
+            include?: Array<("stage") | ("client") | ("owner") | ("ownerName") | ("description") | ("lostReasonText") | ("closedAt") | ("archivedAt") | ("nextStep") | ("workCounts") | ("attention") | ("customFields") | ("source") | ("capabilities")> | undefined;
             limit?: number | undefined;
             cursor?: string | undefined;
         };
         output: {
-            items: Array<DealsArchiveOutput>;
+            items: Array<{
+                id: string;
+                title: string;
+                description: (string) | (null);
+                status: ("open") | ("won") | ("lost");
+                lostReasonCode: (("no_budget") | ("no_need") | ("bad_timing") | ("went_with_competitor") | ("unresponsive") | ("not_decision_maker") | ("price") | ("other")) | (null);
+                lostReasonText: (string) | (null);
+                amountCents: (number) | (null);
+                currency: string;
+                expectedCloseDate: (string) | (null);
+                closedAt: (string) | (null);
+                stageEnteredAt: string;
+                version: number;
+                pipelineId: string;
+                stageId: string;
+                clientId: (string) | (null);
+                ownerUserId: (string) | (null);
+                stage: ({
+                    id: string;
+                    name: string;
+                    probability: number;
+                }) | (null);
+                client: ({
+                    id: ApiClientId;
+                    displayName: string;
+                }) | (null);
+                owner: ({
+                    id: ApiUserId;
+                    displayName: string;
+                }) | (null);
+                ownerName: (string) | (null);
+                archivedAt: (string) | (null);
+                createdAt: string;
+                updatedAt: string;
+                nextStep: ({
+                    followUpId: string;
+                    dueAt: string;
+                    title: string;
+                }) | (null);
+                workCounts: ({
+                    notes: number;
+                    openFollowUps: number;
+                    comments: number;
+                }) | (null);
+                attention: ({
+                    pastExpectedClose: boolean;
+                    stale: boolean;
+                    needsAttention: boolean;
+                    daysInStage: number;
+                }) | (null);
+                customFields: Array<ClientsBatchDeleteOutputCustomFields>;
+                source: ({
+                    status: ("credited") | ("untracked") | ("manual");
+                    touchpointId: (string) | (null);
+                    touch: (DealsArchiveOutputTouch) | (null);
+                }) | (null);
+                capabilities: ({
+                    canEdit: boolean;
+                    canMove: boolean;
+                    canChangeOutcome: boolean;
+                    canChangeOwner: boolean;
+                    canArchive: boolean;
+                    canComment: boolean;
+                }) | (null);
+            }>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR") | ("VALIDATION_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
     };
     "deals.outcome.update": {
         input: {
@@ -476,7 +544,7 @@ export type DealsContractMap = {
             lostReasonText?: (string) | (null) | undefined;
         };
         output: DealsArchiveOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("DEAL_NOT_FOUND") | ("VERSION_CONFLICT") | ("DEAL_ARCHIVED") | ("LOST_REASON_REQUIRED") | ("LOST_REASON_TEXT_TOO_LONG") | ("DEAL_ALREADY_OPEN") | ("DEAL_OUTCOME_UNCHANGED")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "DEAL_NOT_FOUND" | "VERSION_CONFLICT" | "DEAL_ARCHIVED" | "LOST_REASON_REQUIRED" | "LOST_REASON_TEXT_TOO_LONG" | "DEAL_ALREADY_OPEN" | "DEAL_OUTCOME_UNCHANGED">;
     };
     "deals.pipelines.create": {
         input: {
@@ -498,7 +566,7 @@ export type DealsContractMap = {
             };
             stages: Array<DealsPipelinesCreateOutputStages>;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("PIPELINE_NAME_TAKEN") | ("STAGE_NAME_TAKEN")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "PIPELINE_NAME_TAKEN" | "STAGE_NAME_TAKEN">;
     };
     "deals.pipelines.delete": {
         input: {
@@ -508,7 +576,7 @@ export type DealsContractMap = {
             confirm?: true | undefined;
         };
         output: Record<string, never>;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("PIPELINE_NOT_FOUND") | ("PIPELINE_IS_DEFAULT") | ("PIPELINE_HAS_DEALS") | ("REPLACEMENT_STAGE_INVALID")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "PIPELINE_NOT_FOUND" | "PIPELINE_IS_DEFAULT" | "PIPELINE_HAS_DEALS" | "REPLACEMENT_STAGE_INVALID">;
     };
     "deals.pipelines.get": {
         input: {
@@ -526,10 +594,11 @@ export type DealsContractMap = {
             };
             stages: Array<DealsPipelinesCreateOutputStages>;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("PIPELINE_NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode | "PIPELINE_NOT_FOUND">;
     };
     "deals.pipelines.list": {
         input: {
+            include?: Array<"stages"> | undefined;
             limit?: number | undefined;
             cursor?: string | undefined;
         };
@@ -548,7 +617,7 @@ export type DealsContractMap = {
             }>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
     };
     "deals.pipelines.stages.create": {
         input: {
@@ -565,7 +634,7 @@ export type DealsContractMap = {
             })> | undefined;
         };
         output: DealsPipelinesListOutputStages;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("PIPELINE_NOT_FOUND") | ("STAGE_NAME_TAKEN") | ("STAGE_ORDER_MISMATCH")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "PIPELINE_NOT_FOUND" | "STAGE_NAME_TAKEN" | "STAGE_ORDER_MISMATCH">;
     };
     "deals.pipelines.stages.delete": {
         input: {
@@ -576,7 +645,7 @@ export type DealsContractMap = {
             confirm?: true | undefined;
         };
         output: Record<string, never>;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("STAGE_NOT_FOUND") | ("LAST_OPEN_STAGE") | ("STAGE_HAS_DEALS") | ("REPLACEMENT_STAGE_INVALID")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "STAGE_NOT_FOUND" | "LAST_OPEN_STAGE" | "STAGE_HAS_DEALS" | "REPLACEMENT_STAGE_INVALID">;
     };
     "deals.pipelines.stages.update": {
         input: {
@@ -593,7 +662,7 @@ export type DealsContractMap = {
             })> | undefined;
         };
         output: DealsPipelinesListOutputStages;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("STAGE_NOT_FOUND") | ("STAGE_NAME_TAKEN")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "STAGE_NOT_FOUND" | "STAGE_NAME_TAKEN">;
     };
     "deals.pipelines.update": {
         input: {
@@ -614,14 +683,14 @@ export type DealsContractMap = {
             };
             stages: Array<DealsPipelinesCreateOutputStages>;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("PIPELINE_NOT_FOUND") | ("PIPELINE_NAME_TAKEN") | ("STAGE_ORDER_MISMATCH")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "PIPELINE_NOT_FOUND" | "PIPELINE_NAME_TAKEN" | "STAGE_ORDER_MISMATCH">;
     };
     "deals.pipelines.wonHandoff.get": {
         input: {
             pipelineId: string;
         };
         output: DealsPipelinesWonHandoffGetOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("PIPELINE_NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode | "PIPELINE_NOT_FOUND">;
     };
     "deals.pipelines.wonHandoff.update": {
         input: {
@@ -637,7 +706,7 @@ export type DealsContractMap = {
             pipelineId: string;
         };
         output: DealsPipelinesWonHandoffGetOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("PIPELINE_NOT_FOUND") | ("FORBIDDEN")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "PIPELINE_NOT_FOUND">;
     };
     "deals.revenue.get": {
         input: {
@@ -648,7 +717,7 @@ export type DealsContractMap = {
             id: string;
             dealId: string;
             totals: Array<{
-                currency: string;
+                currency: ("EUR") | ("USD");
                 signedNetCents: number;
                 signedGrossCents: number;
                 signedRecordCount: number;
@@ -661,7 +730,7 @@ export type DealsContractMap = {
                     id: string;
                     title: string;
                     status: ("draft") | ("sent") | ("delivered") | ("delivery_delayed") | ("complained") | ("bounced") | ("opened") | ("clicked") | ("viewed") | ("signed") | ("withdrawn") | ("declined") | ("paid") | ("email_delivery_failed") | ("sms_delivery_failed") | ("cancelled") | ("warning_sent") | ("debt_collection_in_progress") | ("debt_collection_completed") | ("external_payment") | ("expired");
-                    currency: string;
+                    currency: ("EUR") | ("USD");
                     totalNetCents: number;
                     totalGrossCents: number;
                     signedAt: (string) | (null);
@@ -674,7 +743,7 @@ export type DealsContractMap = {
                     id: string;
                     title: string;
                     status: ("draft") | ("sent") | ("viewed") | ("accepted") | ("declined") | ("expired") | ("cancelled");
-                    currency: string;
+                    currency: ("EUR") | ("USD");
                     totalNetCents: number;
                     totalGrossCents: number;
                     acceptedAt: (string) | (null);
@@ -684,7 +753,7 @@ export type DealsContractMap = {
                 truncated: boolean;
             };
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("DEAL_NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode | "DEAL_NOT_FOUND">;
     };
     "deals.settings.get": {
         input: Record<string, never>;
@@ -699,7 +768,7 @@ export type DealsContractMap = {
                 canManageAllDeals: boolean;
             };
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "deals.sourceReport.get": {
         input: {
@@ -775,7 +844,7 @@ export type DealsContractMap = {
                 items: Array<{
                     dealId: string;
                     title: string;
-                    clientId: (ApiClientId) | (null);
+                    clientId: (string) | (null);
                     status: ("open") | ("won") | ("lost");
                     amountCents: (number) | (null);
                     currency: string;
@@ -795,7 +864,7 @@ export type DealsContractMap = {
                 truncated: boolean;
             }) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("VALIDATION_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "deals.stage.update": {
         input: {
@@ -805,7 +874,7 @@ export type DealsContractMap = {
             pipelineId?: string | undefined;
         };
         output: DealsArchiveOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("DEAL_NOT_FOUND") | ("VERSION_CONFLICT") | ("DEAL_ARCHIVED") | ("STAGE_NOT_IN_PIPELINE") | ("DEAL_NOT_OPEN") | ("INVALID_STATE")>;
+        error: ApiOperationError<StandardApiErrorCode | "IDEMPOTENCY_KEY_REQUIRED" | "DEAL_NOT_FOUND" | "VERSION_CONFLICT" | "DEAL_ARCHIVED" | "STAGE_NOT_IN_PIPELINE" | "DEAL_NOT_OPEN" | "INVALID_STATE">;
     };
     "deals.summary.get": {
         input: {
@@ -842,7 +911,7 @@ export type DealsContractMap = {
             staleCount: number;
             overdueCount: number;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("VALIDATION_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "deals.unarchive": {
         input: {
@@ -852,7 +921,7 @@ export type DealsContractMap = {
             confirm?: true | undefined;
         };
         output: DealsArchiveOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("DEAL_NOT_FOUND") | ("VERSION_CONFLICT")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "DEAL_NOT_FOUND" | "VERSION_CONFLICT">;
     };
     "deals.update": {
         input: {
@@ -863,13 +932,13 @@ export type DealsContractMap = {
             amountCents?: (number) | (null) | undefined;
             currency?: string | undefined;
             expectedCloseDate?: (string) | (null) | undefined;
-            clientId?: ApiClientId | undefined;
+            clientId?: string | undefined;
             customFields?: Array<ClientsCreateInputCustomFields> | undefined;
-            ownerUserId?: (string) | (null) | undefined;
+            ownerUserId?: (ApiUserId) | (null) | undefined;
             sourceTouchpointId?: (string) | (null) | undefined;
         };
         output: DealsArchiveOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("DEAL_NOT_FOUND") | ("VERSION_CONFLICT") | ("DEAL_ARCHIVED") | ("CLIENT_NOT_FOUND") | ("OWNER_NOT_MEMBER") | ("DEAL_HAS_NO_CLIENT") | ("FORBIDDEN")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "DEAL_NOT_FOUND" | "VERSION_CONFLICT" | "DEAL_ARCHIVED" | "CLIENT_NOT_FOUND" | "OWNER_NOT_MEMBER" | "DEAL_HAS_NO_CLIENT">;
     };
     "deals.wonHandoffs.create": {
         input: {
@@ -879,7 +948,7 @@ export type DealsContractMap = {
             id: string;
             dealId: string;
             pipelineId: string;
-            clientId: (ApiClientId) | (null);
+            clientId: (string) | (null);
             status: ("running") | ("completed") | ("completed_with_errors");
             config: DealsWonHandoffsCreateOutputConfig;
             items: Array<{
@@ -896,7 +965,7 @@ export type DealsContractMap = {
             completedAt: (string) | (null);
             executed: boolean;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("DEAL_NOT_FOUND") | ("FORBIDDEN") | ("DEAL_NOT_WON") | ("DEAL_HAS_NO_CLIENT")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "DEAL_NOT_FOUND" | "DEAL_NOT_WON" | "DEAL_HAS_NO_CLIENT">;
     };
     "deals.wonHandoffs.get": {
         input: {
@@ -906,7 +975,7 @@ export type DealsContractMap = {
             id: string;
             dealId: string;
             pipelineId: string;
-            clientId: (ApiClientId) | (null);
+            clientId: (string) | (null);
             status: ("running") | ("completed") | ("completed_with_errors");
             config: DealsWonHandoffsCreateOutputConfig;
             items: Array<{
@@ -922,7 +991,7 @@ export type DealsContractMap = {
             startedAt: string;
             completedAt: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("DEAL_NOT_FOUND") | ("DEAL_WON_HANDOFF_NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode | "DEAL_NOT_FOUND" | "DEAL_WON_HANDOFF_NOT_FOUND">;
     };
     "deals.workItems.get": {
         input: {
@@ -946,7 +1015,7 @@ export type DealsContractMap = {
                     noteType: string;
                     pinnedAt: (string) | (null);
                     mentionedUserIds: Array<string>;
-                    editedByUserIds: Array<string>;
+                    editedByUserIds: Array<ApiUserId>;
                     createdAt: string;
                     updatedAt: string;
                     deletedAt: (string) | (null);
@@ -958,7 +1027,7 @@ export type DealsContractMap = {
                 truncated: boolean;
             };
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("DEAL_NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode | "DEAL_NOT_FOUND">;
     };
 };
 export type DealsOperationId = keyof DealsContractMap;
@@ -983,9 +1052,6 @@ export interface DealsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `DEAL_NOT_FOUND`: The deal does not exist in the credential account. Recovery: `deals.list`.
      * - `VERSION_CONFLICT`: expectedVersion no longer matches the stored deal version. Recovery:
      *   `deals.get`.
@@ -1026,9 +1092,6 @@ export interface DealsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `DEAL_NOT_FOUND`: The deal does not exist in this account. Recovery: `deals.list`.
      * - `VERSION_CONFLICT`: The deal changed since it was read; reload it and retry with the current
      *   version. Recovery: `deals.get`.
@@ -1199,8 +1262,6 @@ export interface DealsModuleClient {
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `DEAL_NOT_FOUND`: The deal does not exist in this account. Recovery: `deals.list`.
      * - `MENTION_NOT_MEMBER`: A mentioned user is not an active member of the account. Recovery:
      *   `users.memberships.list`.
@@ -1235,9 +1296,6 @@ export interface DealsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `DEAL_COMMENT_NOT_FOUND`: The comment does not exist in this account or was deleted. Recovery:
      *   `deals.comments.list`.
      *
@@ -1254,10 +1312,11 @@ export interface DealsModuleClient {
     /**
      * List deal comments.
      *
-     * Returns the comments of one deal newest first with their author, mentioned user ids and the
-     * caller capabilities per comment (canEdit, canDelete); whether the caller may comment is
-     * capabilities.canComment of deals.get. Pass nextCursor as cursor for older comments.
-     * DEAL_NOT_FOUND when the deal does not exist in this account.
+     * Returns the comments of one deal newest first with a bodyPreview (the first 280 characters,
+     * ending in … when cut), the full body, author and mentioned user ids via include (body, author,
+     * mentionedUserIds), and the caller capabilities per comment (canEdit, canDelete); whether the
+     * caller may comment is capabilities.canComment of deals.get. Pass nextCursor as cursor for older
+     * comments. DEAL_NOT_FOUND when the deal does not exist in this account.
      *
      * Operation `deals.comments.list` (query, stable, contract v1).
      * Cursor-paginated: `iterate("deals.comments.list", input)` walks every page.
@@ -1290,8 +1349,6 @@ export interface DealsModuleClient {
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `DEAL_COMMENT_NOT_FOUND`: The comment does not exist in this account or was deleted. Recovery:
      *   `deals.comments.list`.
      * - `MENTION_NOT_MEMBER`: A mentioned user is not an active member of the account. Recovery:
@@ -1323,8 +1380,6 @@ export interface DealsModuleClient {
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `DEAL_NOT_FOUND`: The deal does not exist in this account. Recovery: `deals.list`.
      * - `DEAL_HAS_NO_CLIENT`: The deal has no client; files and threads attach through the deal client.
      *   Recovery: `deals.update`.
@@ -1356,8 +1411,6 @@ export interface DealsModuleClient {
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `DEAL_NOT_FOUND`: The deal does not exist in this account. Recovery: `deals.list`.
      * - `DEAL_CONVERSATION_NOT_LINKED`: The conversation is not linked to the deal. Recovery:
      *   `deals.conversationLinks.list`.
@@ -1378,9 +1431,9 @@ export interface DealsModuleClient {
      *
      * Returns the inbox conversations linked to one deal, up to limit per page (default 100; follow
      * nextCursor for more), each with its link id, channel, subject, last message preview and time,
-     * most recent activity first. Read a thread with communications.messages.list and its
-     * conversationId. Conversations in the inbox bin are left out until restored. DEAL_NOT_FOUND when
-     * the deal does not exist in this account.
+     * most recent activity first. Read a thread with communications.messages.list using its
+     * conversationId and include: ["bodyText"]. Conversations in the inbox bin are left out until
+     * restored. DEAL_NOT_FOUND when the deal does not exist in this account.
      *
      * Operation `deals.conversationLinks.list` (query, beta, contract v3).
      * Cursor-paginated: `iterate("deals.conversationLinks.list", input)` walks every page.
@@ -1402,24 +1455,23 @@ export interface DealsModuleClient {
     /**
      * Create deal.
      *
-     * Creates an open deal linked to an existing client of the account. The deal is credited to the
-     * client’s latest touchpoint at or before its creation (source.status credited), or is untracked
-     * without one; sourceTouchpointId names the touch explicitly (source.status manual) and must be a
-     * touchpoint of the same client (otherwise NOT_FOUND or INVALID_ARGUMENT with context.reason
-     * touchpoint_not_found or touchpoint_client_mismatch, pointing to clients.touchpoints.list).
-     * pipelineId defaults to the default pipeline (else the first one) and stageId to its first open
-     * stage. ownerUserId defaults to the owner of the client when the caller may assign it (an active
-     * member), otherwise to the calling user for user actors and to unassigned for service actors.
-     * Sales members may create deals only for themselves or unassigned. Retrying with the same
-     * idempotency key returns the same deal without creating a duplicate. Returns the new deal.
+     * Creates an open deal linked to an existing client of the account. currency defaults to the
+     * default currency of the account. The deal is credited to the client’s latest touchpoint at or
+     * before its creation (source.status credited), or is untracked without one; sourceTouchpointId
+     * names the touch explicitly (source.status manual) and must be a touchpoint of the same client
+     * (otherwise NOT_FOUND or INVALID_ARGUMENT with context.reason touchpoint_not_found or
+     * touchpoint_client_mismatch, pointing to clients.touchpoints.list). pipelineId defaults to the
+     * default pipeline (else the first one) and stageId to its first open stage. ownerUserId defaults
+     * to the owner of the client when the caller may assign it (an active member), otherwise to the
+     * calling user for user actors and to unassigned for service actors. Sales members may create
+     * deals only for themselves or unassigned. Retrying with the same idempotency key returns the same
+     * deal without creating a duplicate. Returns the new deal.
      *
      * Operation `deals.create` (mutation, stable, contract v1).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `OWNER_NOT_MEMBER`: The requested owner is not an active member of the account. Recovery:
      *   `users.memberships.list`.
      * - `PIPELINE_NOT_FOUND`: The selected pipeline does not exist, or the account has no pipeline.
@@ -1456,8 +1508,6 @@ export interface DealsModuleClient {
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `DEAL_NOT_FOUND`: The deal does not exist in this account. Recovery: `deals.list`.
      * - `DEAL_HAS_NO_CLIENT`: The deal has no client; files and threads attach through the deal client.
      *   Recovery: `deals.update`.
@@ -1490,8 +1540,6 @@ export interface DealsModuleClient {
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `DEAL_NOT_FOUND`: The deal does not exist in this account. Recovery: `deals.list`.
      * - `DEAL_FILE_NOT_ATTACHED`: The file is not attached to the deal. Recovery:
      *   `deals.fileLinks.list`.
@@ -1514,7 +1562,8 @@ export interface DealsModuleClient {
      * 100; follow nextCursor for more), each with its link id, the full file record (download it
      * through its storageObjectId with storage.downloadUrl.batchGet) and attachedAt. Attached files
      * are files of the deal client; files in the bin are left out until restored. DEAL_NOT_FOUND when
-     * the deal does not exist in this account.
+     * the deal does not exist in this account. Use include for file.metadata, file.createdByActorId or
+     * file.userId.
      *
      * Operation `deals.fileLinks.list` (query, beta, contract v3).
      * Cursor-paginated: `iterate("deals.fileLinks.list", input)` walks every page.
@@ -1589,15 +1638,19 @@ export interface DealsModuleClient {
     /**
      * List deals.
      *
-     * Returns deals of the authenticated account, each with its stage, client and owner summaries and
-     * the caller capabilities (canEdit, canMove, canChangeOutcome, canChangeOwner, canArchive). Filter
-     * by pipeline, stage, status, owner (me, unassigned, or user ids), client, expected close date
-     * range, attention (overdue_close, stale_stage, needs_attention = overdue_close or stale_stage,
-     * unassigned), withoutNextStep (open deals with no open follow-up linked to the deal that the
-     * caller can see), inactiveForDays (open deals with no stage change, note, follow-up, message or
-     * call on the deal or its client for N days, 1 to 365), or title search. Archived deals are
-     * excluded unless includeArchived is true. Pass nextCursor back as cursor with the same filters
-     * and sort to get the next page; a cursor from a different query fails with INVALID_CURSOR.
+     * Returns deals of the authenticated account with ids, title, status, amount, expected close date
+     * and version. Pass include to add the stage, client and owner summaries (stage, client, owner,
+     * ownerName), the caller capabilities (capabilities: canEdit, canMove, canChangeOutcome,
+     * canChangeOwner, canArchive, canComment), attention, nextStep, workCounts, description,
+     * lostReasonText, closedAt, archivedAt, customFields or source; unselected fields are null, [] or
+     * absent. Filter by pipeline, stage, status, owner (me, unassigned, or user ids), client, expected
+     * close date range, attention (overdue_close, stale_stage, needs_attention = overdue_close or
+     * stale_stage, unassigned), withoutNextStep (open deals with no open follow-up linked to the deal
+     * that the caller can see), inactiveForDays (open deals with no stage change, note, follow-up,
+     * message or call on the deal or its client for N days, 1 to 365), or title search. Archived deals
+     * are excluded unless includeArchived is true. Pass nextCursor back as cursor with the same
+     * filters and sort to get the next page; a cursor from a different query fails with
+     * INVALID_CURSOR.
      *
      * Operation `deals.list` (query, stable, contract v1).
      * Cursor-paginated: `iterate("deals.list", input)` walks every page.
@@ -1609,6 +1662,17 @@ export interface DealsModuleClient {
      * @example My open deals closing this month
      * ```ts
      * await moreflow.deals.list({
+     *   include: [
+     *     "stage",
+     *     "client",
+     *     "owner",
+     *     "ownerName",
+     *     "description",
+     *     "nextStep",
+     *     "workCounts",
+     *     "source",
+     *     "capabilities"
+     *   ],
      *   owner: "me",
      *   statuses: [
      *     "open"
@@ -1652,8 +1716,6 @@ export interface DealsModuleClient {
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `DEAL_NOT_FOUND`: The deal does not exist in the credential account. Recovery: `deals.list`.
      * - `VERSION_CONFLICT`: expectedVersion no longer matches the stored deal version. Recovery:
      *   `deals.get`.
@@ -1692,8 +1754,6 @@ export interface DealsModuleClient {
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `PIPELINE_NAME_TAKEN`: A pipeline with the submitted name already exists. Recovery:
      *   `deals.pipelines.list`.
      * - `STAGE_NAME_TAKEN`: Initial stage names repeat within the request. Recovery:
@@ -1742,9 +1802,6 @@ export interface DealsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `PIPELINE_NOT_FOUND`: The selected pipeline does not exist, or the account has no pipeline.
      *   Recovery: `deals.pipelines.list`.
      * - `PIPELINE_IS_DEFAULT`: The default pipeline must first be replaced. Recovery:
@@ -1791,10 +1848,10 @@ export interface DealsModuleClient {
     /**
      * List deal pipelines.
      *
-     * Returns every pipeline of the account ordered by position, each with its ordered stages (id,
-     * name, position, probability, won, lost) and capabilities.canManage. The default pipeline has
-     * default=true. Use the ids for deal operations; deals.pipelines.get adds per-stage deal counts.
-     * Use nextCursor and limit to page through the ordered pipelines.
+     * Returns every pipeline of the account ordered by position, each with its ordered stages when
+     * requested via include (id, name, position, probability, won, lost) and capabilities.canManage.
+     * The default pipeline has default=true. Use the ids for deal operations; deals.pipelines.get adds
+     * per-stage deal counts. Use nextCursor and limit to page through the ordered pipelines.
      *
      * Operation `deals.pipelines.list` (query, stable, contract v1).
      * Cursor-paginated: `iterate("deals.pipelines.list", input)` walks every page.
@@ -1823,8 +1880,6 @@ export interface DealsModuleClient {
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `PIPELINE_NOT_FOUND`: The selected pipeline does not exist, or the account has no pipeline.
      *   Recovery: `deals.pipelines.list`.
      * - `STAGE_NAME_TAKEN`: A stage with that name already exists in the pipeline. Recovery:
@@ -1863,9 +1918,6 @@ export interface DealsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `STAGE_NOT_FOUND`: The stage does not exist. Recovery: `deals.pipelines.list`.
      * - `LAST_OPEN_STAGE`: Deleting the last open stage would prevent open deals. Recovery:
      *   `deals.pipelines.stages.create`.
@@ -1901,8 +1953,6 @@ export interface DealsModuleClient {
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `STAGE_NOT_FOUND`: The stage does not exist in the account. Recovery: `deals.pipelines.list`.
      * - `STAGE_NAME_TAKEN`: Another stage in the pipeline uses the name. Recovery:
      *   `deals.pipelines.get`.
@@ -1932,8 +1982,6 @@ export interface DealsModuleClient {
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `PIPELINE_NOT_FOUND`: The selected pipeline does not exist, or the account has no pipeline.
      *   Recovery: `deals.pipelines.list`.
      * - `PIPELINE_NAME_TAKEN`: Another pipeline uses the submitted name. Recovery:
@@ -1989,13 +2037,11 @@ export interface DealsModuleClient {
      * deals.pipelines.wonHandoff.get and send it back changed. Deals already won keep the handoff they
      * ran. Requires the canManagePipelines capability.
      *
-     * Operation `deals.pipelines.wonHandoff.update` (mutation, beta, contract v1).
+     * Operation `deals.pipelines.wonHandoff.update` (mutation, beta, contract v2).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `PIPELINE_NOT_FOUND`: The pipeline does not exist in this account. Recovery:
      *   `deals.pipelines.list`.
      *
@@ -2084,11 +2130,11 @@ export interface DealsModuleClient {
      * the window’s calendar days in the account time zone, matched by channel and campaign id),
      * costPerWonDealCents and roas (collected revenue / spend) plus wonValueRoas. Deals without a
      * touch form the untracked row (key null); coverage gives the credited share. The rows add up to
-     * totals. Money counts only the report currency (default EUR); other currencies are listed in
-     * otherCurrencies. Pass drillDown.key (a row key, or null for untracked) to also list that row’s
-     * deals.
+     * totals. Money counts only the report currency (default: the main currency of the account); other
+     * currencies are listed in otherCurrencies. Pass drillDown.key (a row key, or null for untracked)
+     * to also list that row’s deals.
      *
-     * Operation `deals.sourceReport.get` (query, beta, contract v2).
+     * Operation `deals.sourceReport.get` (query, beta, contract v3).
      *
      * @example Won deals by channel this quarter
      * ```ts
@@ -2131,8 +2177,6 @@ export interface DealsModuleClient {
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `DEAL_NOT_FOUND`: The deal does not exist in the credential account. Recovery: `deals.list`.
      * - `VERSION_CONFLICT`: expectedVersion no longer matches the stored deal version. Recovery:
      *   `deals.get`.
@@ -2198,9 +2242,6 @@ export interface DealsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `DEAL_NOT_FOUND`: The deal does not exist in the credential account. Recovery: `deals.list`.
      * - `VERSION_CONFLICT`: expectedVersion no longer matches the stored deal version. Recovery:
      *   `deals.get`.
@@ -2238,8 +2279,6 @@ export interface DealsModuleClient {
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `DEAL_NOT_FOUND`: The deal does not exist in the credential account. Recovery: `deals.list`.
      * - `VERSION_CONFLICT`: expectedVersion no longer matches the stored deal version. Recovery:
      *   `deals.get`.
@@ -2296,8 +2335,6 @@ export interface DealsModuleClient {
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `DEAL_NOT_FOUND`: The deal does not exist in this account. Recovery: `deals.list`.
      * - `DEAL_NOT_WON`: The deal is not won. Recovery: `deals.outcome.update`.
      * - `DEAL_HAS_NO_CLIENT`: The deal has no client to onboard. Recovery: `deals.update`.
@@ -2383,9 +2420,6 @@ export interface DealsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `DEAL_NOT_FOUND`: The deal does not exist in the credential account. Recovery: `deals.list`.
      * - `VERSION_CONFLICT`: expectedVersion no longer matches the stored deal version. Recovery:
      *   `deals.get`.
@@ -2426,9 +2460,6 @@ export interface DealsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `DEAL_NOT_FOUND`: The deal does not exist in this account. Recovery: `deals.list`.
      * - `VERSION_CONFLICT`: The deal changed since it was read; reload it and retry with the current
      *   version. Recovery: `deals.get`.
@@ -2599,8 +2630,6 @@ export interface DealsFlatMethods {
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `DEAL_NOT_FOUND`: The deal does not exist in this account. Recovery: `deals.list`.
      * - `MENTION_NOT_MEMBER`: A mentioned user is not an active member of the account. Recovery:
      *   `users.memberships.list`.
@@ -2635,9 +2664,6 @@ export interface DealsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `DEAL_COMMENT_NOT_FOUND`: The comment does not exist in this account or was deleted. Recovery:
      *   `deals.comments.list`.
      *
@@ -2654,10 +2680,11 @@ export interface DealsFlatMethods {
     /**
      * List deal comments.
      *
-     * Returns the comments of one deal newest first with their author, mentioned user ids and the
-     * caller capabilities per comment (canEdit, canDelete); whether the caller may comment is
-     * capabilities.canComment of deals.get. Pass nextCursor as cursor for older comments.
-     * DEAL_NOT_FOUND when the deal does not exist in this account.
+     * Returns the comments of one deal newest first with a bodyPreview (the first 280 characters,
+     * ending in … when cut), the full body, author and mentioned user ids via include (body, author,
+     * mentionedUserIds), and the caller capabilities per comment (canEdit, canDelete); whether the
+     * caller may comment is capabilities.canComment of deals.get. Pass nextCursor as cursor for older
+     * comments. DEAL_NOT_FOUND when the deal does not exist in this account.
      *
      * Operation `deals.comments.list` (query, stable, contract v1).
      * Cursor-paginated: `iterate("deals.comments.list", input)` walks every page.
@@ -2690,8 +2717,6 @@ export interface DealsFlatMethods {
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `DEAL_COMMENT_NOT_FOUND`: The comment does not exist in this account or was deleted. Recovery:
      *   `deals.comments.list`.
      * - `MENTION_NOT_MEMBER`: A mentioned user is not an active member of the account. Recovery:
@@ -2723,8 +2748,6 @@ export interface DealsFlatMethods {
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `DEAL_NOT_FOUND`: The deal does not exist in this account. Recovery: `deals.list`.
      * - `DEAL_HAS_NO_CLIENT`: The deal has no client; files and threads attach through the deal client.
      *   Recovery: `deals.update`.
@@ -2756,8 +2779,6 @@ export interface DealsFlatMethods {
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `DEAL_NOT_FOUND`: The deal does not exist in this account. Recovery: `deals.list`.
      * - `DEAL_CONVERSATION_NOT_LINKED`: The conversation is not linked to the deal. Recovery:
      *   `deals.conversationLinks.list`.
@@ -2778,9 +2799,9 @@ export interface DealsFlatMethods {
      *
      * Returns the inbox conversations linked to one deal, up to limit per page (default 100; follow
      * nextCursor for more), each with its link id, channel, subject, last message preview and time,
-     * most recent activity first. Read a thread with communications.messages.list and its
-     * conversationId. Conversations in the inbox bin are left out until restored. DEAL_NOT_FOUND when
-     * the deal does not exist in this account.
+     * most recent activity first. Read a thread with communications.messages.list using its
+     * conversationId and include: ["bodyText"]. Conversations in the inbox bin are left out until
+     * restored. DEAL_NOT_FOUND when the deal does not exist in this account.
      *
      * Operation `deals.conversationLinks.list` (query, beta, contract v3).
      * Cursor-paginated: `iterate("deals.conversationLinks.list", input)` walks every page.
@@ -2802,24 +2823,23 @@ export interface DealsFlatMethods {
     /**
      * Create deal.
      *
-     * Creates an open deal linked to an existing client of the account. The deal is credited to the
-     * client’s latest touchpoint at or before its creation (source.status credited), or is untracked
-     * without one; sourceTouchpointId names the touch explicitly (source.status manual) and must be a
-     * touchpoint of the same client (otherwise NOT_FOUND or INVALID_ARGUMENT with context.reason
-     * touchpoint_not_found or touchpoint_client_mismatch, pointing to clients.touchpoints.list).
-     * pipelineId defaults to the default pipeline (else the first one) and stageId to its first open
-     * stage. ownerUserId defaults to the owner of the client when the caller may assign it (an active
-     * member), otherwise to the calling user for user actors and to unassigned for service actors.
-     * Sales members may create deals only for themselves or unassigned. Retrying with the same
-     * idempotency key returns the same deal without creating a duplicate. Returns the new deal.
+     * Creates an open deal linked to an existing client of the account. currency defaults to the
+     * default currency of the account. The deal is credited to the client’s latest touchpoint at or
+     * before its creation (source.status credited), or is untracked without one; sourceTouchpointId
+     * names the touch explicitly (source.status manual) and must be a touchpoint of the same client
+     * (otherwise NOT_FOUND or INVALID_ARGUMENT with context.reason touchpoint_not_found or
+     * touchpoint_client_mismatch, pointing to clients.touchpoints.list). pipelineId defaults to the
+     * default pipeline (else the first one) and stageId to its first open stage. ownerUserId defaults
+     * to the owner of the client when the caller may assign it (an active member), otherwise to the
+     * calling user for user actors and to unassigned for service actors. Sales members may create
+     * deals only for themselves or unassigned. Retrying with the same idempotency key returns the same
+     * deal without creating a duplicate. Returns the new deal.
      *
      * Operation `deals.create` (mutation, stable, contract v1).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `OWNER_NOT_MEMBER`: The requested owner is not an active member of the account. Recovery:
      *   `users.memberships.list`.
      * - `PIPELINE_NOT_FOUND`: The selected pipeline does not exist, or the account has no pipeline.
@@ -2856,8 +2876,6 @@ export interface DealsFlatMethods {
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `DEAL_NOT_FOUND`: The deal does not exist in this account. Recovery: `deals.list`.
      * - `DEAL_HAS_NO_CLIENT`: The deal has no client; files and threads attach through the deal client.
      *   Recovery: `deals.update`.
@@ -2890,8 +2908,6 @@ export interface DealsFlatMethods {
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `DEAL_NOT_FOUND`: The deal does not exist in this account. Recovery: `deals.list`.
      * - `DEAL_FILE_NOT_ATTACHED`: The file is not attached to the deal. Recovery:
      *   `deals.fileLinks.list`.
@@ -2914,7 +2930,8 @@ export interface DealsFlatMethods {
      * 100; follow nextCursor for more), each with its link id, the full file record (download it
      * through its storageObjectId with storage.downloadUrl.batchGet) and attachedAt. Attached files
      * are files of the deal client; files in the bin are left out until restored. DEAL_NOT_FOUND when
-     * the deal does not exist in this account.
+     * the deal does not exist in this account. Use include for file.metadata, file.createdByActorId or
+     * file.userId.
      *
      * Operation `deals.fileLinks.list` (query, beta, contract v3).
      * Cursor-paginated: `iterate("deals.fileLinks.list", input)` walks every page.
@@ -2989,15 +3006,19 @@ export interface DealsFlatMethods {
     /**
      * List deals.
      *
-     * Returns deals of the authenticated account, each with its stage, client and owner summaries and
-     * the caller capabilities (canEdit, canMove, canChangeOutcome, canChangeOwner, canArchive). Filter
-     * by pipeline, stage, status, owner (me, unassigned, or user ids), client, expected close date
-     * range, attention (overdue_close, stale_stage, needs_attention = overdue_close or stale_stage,
-     * unassigned), withoutNextStep (open deals with no open follow-up linked to the deal that the
-     * caller can see), inactiveForDays (open deals with no stage change, note, follow-up, message or
-     * call on the deal or its client for N days, 1 to 365), or title search. Archived deals are
-     * excluded unless includeArchived is true. Pass nextCursor back as cursor with the same filters
-     * and sort to get the next page; a cursor from a different query fails with INVALID_CURSOR.
+     * Returns deals of the authenticated account with ids, title, status, amount, expected close date
+     * and version. Pass include to add the stage, client and owner summaries (stage, client, owner,
+     * ownerName), the caller capabilities (capabilities: canEdit, canMove, canChangeOutcome,
+     * canChangeOwner, canArchive, canComment), attention, nextStep, workCounts, description,
+     * lostReasonText, closedAt, archivedAt, customFields or source; unselected fields are null, [] or
+     * absent. Filter by pipeline, stage, status, owner (me, unassigned, or user ids), client, expected
+     * close date range, attention (overdue_close, stale_stage, needs_attention = overdue_close or
+     * stale_stage, unassigned), withoutNextStep (open deals with no open follow-up linked to the deal
+     * that the caller can see), inactiveForDays (open deals with no stage change, note, follow-up,
+     * message or call on the deal or its client for N days, 1 to 365), or title search. Archived deals
+     * are excluded unless includeArchived is true. Pass nextCursor back as cursor with the same
+     * filters and sort to get the next page; a cursor from a different query fails with
+     * INVALID_CURSOR.
      *
      * Operation `deals.list` (query, stable, contract v1).
      * Cursor-paginated: `iterate("deals.list", input)` walks every page.
@@ -3009,6 +3030,17 @@ export interface DealsFlatMethods {
      * @example My open deals closing this month
      * ```ts
      * await moreflow.dealsList({
+     *   include: [
+     *     "stage",
+     *     "client",
+     *     "owner",
+     *     "ownerName",
+     *     "description",
+     *     "nextStep",
+     *     "workCounts",
+     *     "source",
+     *     "capabilities"
+     *   ],
      *   owner: "me",
      *   statuses: [
      *     "open"
@@ -3052,8 +3084,6 @@ export interface DealsFlatMethods {
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `DEAL_NOT_FOUND`: The deal does not exist in the credential account. Recovery: `deals.list`.
      * - `VERSION_CONFLICT`: expectedVersion no longer matches the stored deal version. Recovery:
      *   `deals.get`.
@@ -3092,8 +3122,6 @@ export interface DealsFlatMethods {
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `PIPELINE_NAME_TAKEN`: A pipeline with the submitted name already exists. Recovery:
      *   `deals.pipelines.list`.
      * - `STAGE_NAME_TAKEN`: Initial stage names repeat within the request. Recovery:
@@ -3142,9 +3170,6 @@ export interface DealsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `PIPELINE_NOT_FOUND`: The selected pipeline does not exist, or the account has no pipeline.
      *   Recovery: `deals.pipelines.list`.
      * - `PIPELINE_IS_DEFAULT`: The default pipeline must first be replaced. Recovery:
@@ -3191,10 +3216,10 @@ export interface DealsFlatMethods {
     /**
      * List deal pipelines.
      *
-     * Returns every pipeline of the account ordered by position, each with its ordered stages (id,
-     * name, position, probability, won, lost) and capabilities.canManage. The default pipeline has
-     * default=true. Use the ids for deal operations; deals.pipelines.get adds per-stage deal counts.
-     * Use nextCursor and limit to page through the ordered pipelines.
+     * Returns every pipeline of the account ordered by position, each with its ordered stages when
+     * requested via include (id, name, position, probability, won, lost) and capabilities.canManage.
+     * The default pipeline has default=true. Use the ids for deal operations; deals.pipelines.get adds
+     * per-stage deal counts. Use nextCursor and limit to page through the ordered pipelines.
      *
      * Operation `deals.pipelines.list` (query, stable, contract v1).
      * Cursor-paginated: `iterate("deals.pipelines.list", input)` walks every page.
@@ -3223,8 +3248,6 @@ export interface DealsFlatMethods {
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `PIPELINE_NOT_FOUND`: The selected pipeline does not exist, or the account has no pipeline.
      *   Recovery: `deals.pipelines.list`.
      * - `STAGE_NAME_TAKEN`: A stage with that name already exists in the pipeline. Recovery:
@@ -3263,9 +3286,6 @@ export interface DealsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `STAGE_NOT_FOUND`: The stage does not exist. Recovery: `deals.pipelines.list`.
      * - `LAST_OPEN_STAGE`: Deleting the last open stage would prevent open deals. Recovery:
      *   `deals.pipelines.stages.create`.
@@ -3301,8 +3321,6 @@ export interface DealsFlatMethods {
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `STAGE_NOT_FOUND`: The stage does not exist in the account. Recovery: `deals.pipelines.list`.
      * - `STAGE_NAME_TAKEN`: Another stage in the pipeline uses the name. Recovery:
      *   `deals.pipelines.get`.
@@ -3332,8 +3350,6 @@ export interface DealsFlatMethods {
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `PIPELINE_NOT_FOUND`: The selected pipeline does not exist, or the account has no pipeline.
      *   Recovery: `deals.pipelines.list`.
      * - `PIPELINE_NAME_TAKEN`: Another pipeline uses the submitted name. Recovery:
@@ -3389,13 +3405,11 @@ export interface DealsFlatMethods {
      * deals.pipelines.wonHandoff.get and send it back changed. Deals already won keep the handoff they
      * ran. Requires the canManagePipelines capability.
      *
-     * Operation `deals.pipelines.wonHandoff.update` (mutation, beta, contract v1).
+     * Operation `deals.pipelines.wonHandoff.update` (mutation, beta, contract v2).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `PIPELINE_NOT_FOUND`: The pipeline does not exist in this account. Recovery:
      *   `deals.pipelines.list`.
      *
@@ -3484,11 +3498,11 @@ export interface DealsFlatMethods {
      * the window’s calendar days in the account time zone, matched by channel and campaign id),
      * costPerWonDealCents and roas (collected revenue / spend) plus wonValueRoas. Deals without a
      * touch form the untracked row (key null); coverage gives the credited share. The rows add up to
-     * totals. Money counts only the report currency (default EUR); other currencies are listed in
-     * otherCurrencies. Pass drillDown.key (a row key, or null for untracked) to also list that row’s
-     * deals.
+     * totals. Money counts only the report currency (default: the main currency of the account); other
+     * currencies are listed in otherCurrencies. Pass drillDown.key (a row key, or null for untracked)
+     * to also list that row’s deals.
      *
-     * Operation `deals.sourceReport.get` (query, beta, contract v2).
+     * Operation `deals.sourceReport.get` (query, beta, contract v3).
      *
      * @example Won deals by channel this quarter
      * ```ts
@@ -3531,8 +3545,6 @@ export interface DealsFlatMethods {
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `DEAL_NOT_FOUND`: The deal does not exist in the credential account. Recovery: `deals.list`.
      * - `VERSION_CONFLICT`: expectedVersion no longer matches the stored deal version. Recovery:
      *   `deals.get`.
@@ -3598,9 +3610,6 @@ export interface DealsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `DEAL_NOT_FOUND`: The deal does not exist in the credential account. Recovery: `deals.list`.
      * - `VERSION_CONFLICT`: expectedVersion no longer matches the stored deal version. Recovery:
      *   `deals.get`.
@@ -3638,8 +3647,6 @@ export interface DealsFlatMethods {
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `DEAL_NOT_FOUND`: The deal does not exist in the credential account. Recovery: `deals.list`.
      * - `VERSION_CONFLICT`: expectedVersion no longer matches the stored deal version. Recovery:
      *   `deals.get`.
@@ -3696,8 +3703,6 @@ export interface DealsFlatMethods {
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `DEAL_NOT_FOUND`: The deal does not exist in this account. Recovery: `deals.list`.
      * - `DEAL_NOT_WON`: The deal is not won. Recovery: `deals.outcome.update`.
      * - `DEAL_HAS_NO_CLIENT`: The deal has no client to onboard. Recovery: `deals.update`.

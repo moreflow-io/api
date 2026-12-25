@@ -1,12 +1,12 @@
-import type { ApiJsonValue, ApiClientId, OperationInvoker, PublicApiOperationMetadata, RequestOptions } from '../client-core.js';
-import type { ApiOperationError, EmailCampaignsAudiencesCreateInput, EmailCampaignsAudiencesCreateInputFilters, EmailCampaignsAudiencesCreateOutput, EmailCampaignsCreateInputVideo, EmailCampaignsCreateOutput, EmailCampaignsDomainVerifiedSendsCreateInputUpdates, EmailCampaignsSequencesCreateInputSteps, EmailCampaignsSequencesCreateOutput, EmailCampaignsSequencesMetricsGetOutput, EmailCampaignsTemplatesCreateOutput } from '../shared-types.generated.js';
+import type { ApiJsonValue, OperationInvoker, PublicApiOperationMetadata, RequestOptions } from '../client-core.js';
+import type { ApiOperationError, StandardApiErrorCode, EmailCampaignsAudiencesCreateInput, EmailCampaignsAudiencesCreateInputFilters, EmailCampaignsAudiencesCreateOutput, EmailCampaignsAudiencesPreviewCountGetOutputWarmup, EmailCampaignsCreateInputVideo, EmailCampaignsCreateOutput, EmailCampaignsDomainVerifiedSendsCreateInputUpdates, EmailCampaignsListOutputItems, EmailCampaignsSequencesCreateInputSteps, EmailCampaignsSequencesCreateOutput, EmailCampaignsSequencesMetricsGetOutput, EmailCampaignsSequencesMetricsGetOutputOutreach, EmailCampaignsTemplatesCreateOutput } from '../shared-types.generated.js';
 export type EmailCampaignsContractMap = {
     "emailCampaigns.audiences.create": {
         input: EmailCampaignsAudiencesCreateInput & {
             confirm?: true | undefined;
         };
         output: EmailCampaignsAudiencesCreateOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("EMAIL_CAMPAIGN_ID_IN_USE")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "EMAIL_CAMPAIGN_ID_IN_USE">;
     };
     "emailCampaigns.audiences.delete": {
         input: {
@@ -15,17 +15,18 @@ export type EmailCampaignsContractMap = {
             confirm?: true | undefined;
         };
         output: Record<string, never>;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
     };
     "emailCampaigns.audiences.get": {
         input: {
             id: string;
         };
         output: EmailCampaignsAudiencesCreateOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "emailCampaigns.audiences.list": {
         input: {
+            include?: Array<("filters") | ("description") | ("includeTagIds") | ("excludeTagIds")> | undefined;
             limit?: number | undefined;
             cursor?: string | undefined;
         };
@@ -33,7 +34,7 @@ export type EmailCampaignsContractMap = {
             items: Array<EmailCampaignsAudiencesCreateOutput>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
     };
     "emailCampaigns.audiences.previewCount.get": {
         input: {
@@ -62,15 +63,16 @@ export type EmailCampaignsContractMap = {
                 netPriceMicros: number;
                 includedRemaining: (number) | (null);
             }) | (null);
+            warmup: (EmailCampaignsAudiencesPreviewCountGetOutputWarmup) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "emailCampaigns.audiences.update": {
         input: EmailCampaignsAudiencesCreateInput & {
             confirm?: true | undefined;
         };
         output: EmailCampaignsAudiencesCreateOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("EMAIL_CAMPAIGN_ID_IN_USE")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "EMAIL_CAMPAIGN_ID_IN_USE">;
     };
     "emailCampaigns.create": {
         input: {
@@ -102,7 +104,7 @@ export type EmailCampaignsContractMap = {
             confirm?: true | undefined;
         };
         output: EmailCampaignsCreateOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("CAMPAIGN_AB_TEST_INVALID") | ("EMAIL_CAMPAIGN_DELETE_BLOCKED") | ("EMAIL_CAMPAIGN_ID_IN_USE")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "CAMPAIGN_AB_TEST_INVALID" | "EMAIL_CAMPAIGN_DELETE_BLOCKED" | "EMAIL_CAMPAIGN_ID_IN_USE">;
     };
     "emailCampaigns.delete": {
         input: {
@@ -111,7 +113,7 @@ export type EmailCampaignsContractMap = {
             confirm?: true | undefined;
         };
         output: EmailCampaignsCreateOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("INVALID_STATE")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "IDEMPOTENCY_KEY_REQUIRED" | "INVALID_STATE">;
     };
     "emailCampaigns.deliveryFailures.list": {
         input: {
@@ -123,7 +125,7 @@ export type EmailCampaignsContractMap = {
             items: Array<{
                 recipientId: string;
                 email: string;
-                clientId: (ApiClientId) | (null);
+                clientId: (string) | (null);
                 status: string;
                 failure: {
                     kind: ("permanent") | ("transient") | ("undetermined") | ("rejected") | ("rendering_failure");
@@ -137,7 +139,7 @@ export type EmailCampaignsContractMap = {
             }>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
     };
     "emailCampaigns.domainVerifiedSends.create": {
         input: {
@@ -153,7 +155,7 @@ export type EmailCampaignsContractMap = {
             recipientCount: number;
             scheduledJobId: string;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("CAMPAIGN_TOPIC_SEQUENCE_STEP") | ("EMAIL_CAMPAIGN_DELETE_BLOCKED") | ("EMAIL_CAMPAIGN_SENDING_DOMAIN_ALREADY_VERIFIED") | ("EMAIL_CAMPAIGN_STATE_CONFLICT") | ("RECIPIENT_COUNT_CHANGED")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "CAMPAIGN_TOPIC_SEQUENCE_STEP" | "EMAIL_CAMPAIGN_DELETE_BLOCKED" | "EMAIL_CAMPAIGN_SENDING_DOMAIN_ALREADY_VERIFIED" | "EMAIL_CAMPAIGN_STATE_CONFLICT" | "RECIPIENT_COUNT_CHANGED">;
     };
     "emailCampaigns.doubleOptInSettings.get": {
         input: Record<string, never>;
@@ -164,7 +166,7 @@ export type EmailCampaignsContractMap = {
                 canManage: boolean;
             };
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "emailCampaigns.doubleOptInSettings.update": {
         input: {
@@ -177,7 +179,7 @@ export type EmailCampaignsContractMap = {
                 canManage: boolean;
             };
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
     };
     "emailCampaigns.duplicate": {
         input: {
@@ -187,14 +189,14 @@ export type EmailCampaignsContractMap = {
             confirm?: true | undefined;
         };
         output: EmailCampaignsCreateOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("EMAIL_CAMPAIGN_DELETE_BLOCKED")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "EMAIL_CAMPAIGN_DELETE_BLOCKED">;
     };
     "emailCampaigns.get": {
         input: {
             id: string;
         };
         output: EmailCampaignsCreateOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "emailCampaigns.linkClickMetrics.get": {
         input: {
@@ -215,7 +217,7 @@ export type EmailCampaignsContractMap = {
             }>;
             untrackedClicks: number;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "emailCampaigns.list": {
         input: {
@@ -225,13 +227,13 @@ export type EmailCampaignsContractMap = {
             sentAfterAt?: string | undefined;
             sentBeforeAt?: string | undefined;
             includeSequenceSteps?: boolean | undefined;
-            include?: Array<("ab_test") | ("audience") | ("error") | ("metadata") | ("metrics") | ("revenue") | ("send_blockers") | ("send_warnings") | ("video")> | undefined;
+            include?: Array<("ab_test") | ("abTest") | ("audience") | ("error") | ("metadata") | ("metrics") | ("revenue") | ("send_blockers") | ("sendBlockers") | ("send_warnings") | ("sendWarnings") | ("video") | ("previewText")> | undefined;
         };
         output: {
-            items: Array<EmailCampaignsCreateOutput>;
+            items: Array<EmailCampaignsListOutputItems>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
     };
     "emailCampaigns.pause": {
         input: {
@@ -240,7 +242,7 @@ export type EmailCampaignsContractMap = {
             confirm?: true | undefined;
         };
         output: EmailCampaignsCreateOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("INVALID_STATE")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "IDEMPOTENCY_KEY_REQUIRED" | "INVALID_STATE">;
     };
     "emailCampaigns.reEngagementSequences.create": {
         input: {
@@ -259,7 +261,7 @@ export type EmailCampaignsContractMap = {
             status: ("active") | ("paused");
             created: boolean;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
     };
     "emailCampaigns.reEngagementSequences.get": {
         input: Record<string, never>;
@@ -290,7 +292,7 @@ export type EmailCampaignsContractMap = {
                 canEnroll: boolean;
             };
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "emailCampaigns.reEngagementSettings.get": {
         input: Record<string, never>;
@@ -301,7 +303,7 @@ export type EmailCampaignsContractMap = {
                 canManage: boolean;
             };
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "emailCampaigns.reEngagementSettings.update": {
         input: {
@@ -316,7 +318,7 @@ export type EmailCampaignsContractMap = {
                 canManage: boolean;
             };
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
     };
     "emailCampaigns.resume": {
         input: {
@@ -325,7 +327,7 @@ export type EmailCampaignsContractMap = {
             confirm?: true | undefined;
         };
         output: EmailCampaignsCreateOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("INVALID_STATE")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "IDEMPOTENCY_KEY_REQUIRED" | "INVALID_STATE">;
     };
     "emailCampaigns.revenue.get": {
         input: {
@@ -355,7 +357,7 @@ export type EmailCampaignsContractMap = {
                 conversionRate: (number) | (null);
             };
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "emailCampaigns.revenue.payments.list": {
         input: {
@@ -367,7 +369,7 @@ export type EmailCampaignsContractMap = {
         output: {
             items: Array<{
                 paymentId: string;
-                clientId: ApiClientId;
+                clientId: string;
                 clientName: (string) | (null);
                 clientEmail: (string) | (null);
                 currency: string;
@@ -381,7 +383,7 @@ export type EmailCampaignsContractMap = {
             }>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
     };
     "emailCampaigns.schedule": {
         input: {
@@ -396,7 +398,7 @@ export type EmailCampaignsContractMap = {
             scheduledFor: string;
             scheduledJobId: string;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("CAMPAIGN_TOPIC_SEQUENCE_STEP") | ("EMAIL_CAMPAIGN_DELETE_BLOCKED") | ("EMAIL_CAMPAIGN_SCHEDULE_IN_PAST") | ("EMAIL_CAMPAIGN_STATE_CONFLICT") | ("RECIPIENT_COUNT_CHANGED")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "CAMPAIGN_TOPIC_SEQUENCE_STEP" | "EMAIL_CAMPAIGN_DELETE_BLOCKED" | "EMAIL_CAMPAIGN_SCHEDULE_IN_PAST" | "EMAIL_CAMPAIGN_STATE_CONFLICT" | "RECIPIENT_COUNT_CHANGED">;
     };
     "emailCampaigns.schedules.delete": {
         input: {
@@ -405,7 +407,7 @@ export type EmailCampaignsContractMap = {
             confirm?: true | undefined;
         };
         output: EmailCampaignsCreateOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("INVALID_STATE")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "IDEMPOTENCY_KEY_REQUIRED" | "INVALID_STATE">;
     };
     "emailCampaigns.send": {
         input: {
@@ -427,7 +429,7 @@ export type EmailCampaignsContractMap = {
                 netPriceMicros: number;
             }) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("CAMPAIGN_TOPIC_SEQUENCE_STEP") | ("EMAIL_CAMPAIGN_DELETE_BLOCKED") | ("EMAIL_CAMPAIGN_STATE_CONFLICT") | ("RECIPIENT_COUNT_CHANGED")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "CAMPAIGN_TOPIC_SEQUENCE_STEP" | "EMAIL_CAMPAIGN_AUTO_STOPPED" | "EMAIL_CAMPAIGN_DELETE_BLOCKED" | "EMAIL_CAMPAIGN_SENDING_HELD" | "EMAIL_CAMPAIGN_STATE_CONFLICT" | "EMAIL_SENDING_PAUSED" | "RECIPIENT_COUNT_CHANGED">;
     };
     "emailCampaigns.sequencePauses.create": {
         input: {
@@ -446,7 +448,7 @@ export type EmailCampaignsContractMap = {
             purpose: ("re_engagement") | (null);
             stepCount: number;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("EMAIL_SEQUENCE_NOT_FOUND") | ("EMAIL_SEQUENCE_CONFLICT")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "EMAIL_SEQUENCE_NOT_FOUND" | "EMAIL_SEQUENCE_CONFLICT">;
     };
     "emailCampaigns.sequences.create": {
         input: {
@@ -460,12 +462,12 @@ export type EmailCampaignsContractMap = {
             confirm?: true | undefined;
         };
         output: EmailCampaignsSequencesCreateOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("EMAIL_SEQUENCE_TEMPLATE_NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "EMAIL_SEQUENCE_TEMPLATE_NOT_FOUND">;
     };
     "emailCampaigns.sequences.enroll": {
         input: {
             sequenceId: string;
-            clientId?: ApiClientId | undefined;
+            clientId?: string | undefined;
             audienceId?: string | undefined;
         } & {
             confirm?: true | undefined;
@@ -478,14 +480,14 @@ export type EmailCampaignsContractMap = {
             skippedUnsubscribed: number;
             skippedIneligible: number;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("EMAIL_SEQUENCE_NOT_FOUND") | ("EMAIL_SEQUENCE_PAUSED") | ("EMAIL_SEQUENCE_CLIENT_INELIGIBLE") | ("EMAIL_SEQUENCE_CONSENT_MISSING") | ("EMAIL_SEQUENCE_DOUBLE_OPT_IN_MISSING") | ("EMAIL_ADDRESS_SUPPRESSED") | ("EMAIL_SEQUENCE_AUDIENCE_REQUIRED") | ("EMAIL_SEQUENCE_AUDIENCE_NOT_FOUND") | ("DEPENDENCY_UNAVAILABLE") | ("EMAIL_SEQUENCE_REPLY_TO_REQUIRED")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "EMAIL_SEQUENCE_NOT_FOUND" | "EMAIL_SEQUENCE_PAUSED" | "EMAIL_SEQUENCE_CLIENT_INELIGIBLE" | "EMAIL_SEQUENCE_CONSENT_MISSING" | "EMAIL_SEQUENCE_DOUBLE_OPT_IN_MISSING" | "EMAIL_ADDRESS_SUPPRESSED" | "EMAIL_SEQUENCE_AUDIENCE_REQUIRED" | "EMAIL_SEQUENCE_AUDIENCE_NOT_FOUND" | "DEPENDENCY_UNAVAILABLE" | "EMAIL_SEQUENCE_REPLY_TO_REQUIRED">;
     };
     "emailCampaigns.sequences.get": {
         input: {
             sequenceId: string;
         };
         output: EmailCampaignsSequencesCreateOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("EMAIL_SEQUENCE_NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode | "EMAIL_SEQUENCE_NOT_FOUND">;
     };
     "emailCampaigns.sequences.list": {
         input: {
@@ -506,14 +508,14 @@ export type EmailCampaignsContractMap = {
             }>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
     };
     "emailCampaigns.sequences.metrics.get": {
         input: {
             sequenceId: string;
         };
         output: EmailCampaignsSequencesMetricsGetOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("EMAIL_SEQUENCE_NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode | "EMAIL_SEQUENCE_NOT_FOUND">;
     };
     "emailCampaigns.sequences.pause": {
         input: {
@@ -532,29 +534,29 @@ export type EmailCampaignsContractMap = {
             purpose: ("re_engagement") | (null);
             stepCount: number;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("EMAIL_SEQUENCE_NOT_FOUND") | ("EMAIL_SEQUENCE_CONFLICT")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "EMAIL_SEQUENCE_NOT_FOUND" | "EMAIL_SEQUENCE_CONFLICT">;
     };
     "emailCampaigns.sequences.summary.get": {
         input: {
             sequenceId: string;
         };
         output: EmailCampaignsSequencesMetricsGetOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("EMAIL_SEQUENCE_NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode | "EMAIL_SEQUENCE_NOT_FOUND">;
     };
     "emailCampaigns.sequences.unenroll": {
         input: {
-            clientId: ApiClientId;
+            clientId: string;
             sequenceId?: string | undefined;
         } & {
             confirm?: true | undefined;
         };
         output: {
-            clientId: ApiClientId;
+            clientId: string;
             sequenceId: (string) | (null);
             stopped: number;
             enrollmentIds: Array<string>;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("EMAIL_SEQUENCE_NOT_FOUND") | ("EMAIL_SEQUENCE_ENROLLMENT_CONFLICT")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "EMAIL_SEQUENCE_NOT_FOUND" | "EMAIL_SEQUENCE_ENROLLMENT_CONFLICT">;
     };
     "emailCampaigns.sequences.update": {
         input: {
@@ -571,7 +573,7 @@ export type EmailCampaignsContractMap = {
             confirm?: true | undefined;
         };
         output: EmailCampaignsSequencesCreateOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("EMAIL_SEQUENCE_NOT_FOUND") | ("EMAIL_SEQUENCE_REVISION_CONFLICT") | ("EMAIL_SEQUENCE_TEMPLATE_NOT_FOUND") | ("DEPENDENCY_UNAVAILABLE") | ("EMAIL_SEQUENCE_REPLY_TO_REQUIRED")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "EMAIL_SEQUENCE_NOT_FOUND" | "EMAIL_SEQUENCE_REVISION_CONFLICT" | "EMAIL_SEQUENCE_TEMPLATE_NOT_FOUND" | "DEPENDENCY_UNAVAILABLE" | "EMAIL_SEQUENCE_REPLY_TO_REQUIRED">;
     };
     "emailCampaigns.templateCampaigns.list": {
         input: {
@@ -579,12 +581,13 @@ export type EmailCampaignsContractMap = {
             limit?: number | undefined;
             cursor?: string | undefined;
             includeSequenceSteps?: boolean | undefined;
+            include?: Array<("ab_test") | ("abTest") | ("audience") | ("error") | ("metadata") | ("metrics") | ("revenue") | ("send_blockers") | ("sendBlockers") | ("send_warnings") | ("sendWarnings") | ("video") | ("previewText")> | undefined;
         };
         output: {
-            items: Array<EmailCampaignsCreateOutput>;
+            items: Array<EmailCampaignsListOutputItems>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
     };
     "emailCampaigns.templates.create": {
         input: {
@@ -601,7 +604,7 @@ export type EmailCampaignsContractMap = {
             confirm?: true | undefined;
         };
         output: EmailCampaignsTemplatesCreateOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
     };
     "emailCampaigns.templates.delete": {
         input: {
@@ -610,17 +613,18 @@ export type EmailCampaignsContractMap = {
             confirm?: true | undefined;
         };
         output: Record<string, never>;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("CONFLICT")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "CONFLICT">;
     };
     "emailCampaigns.templates.get": {
         input: {
             templateId: string;
         };
         output: EmailCampaignsTemplatesCreateOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "emailCampaigns.templates.list": {
         input: {
+            include?: Array<("components") | ("description")> | undefined;
             limit?: number | undefined;
             cursor?: string | undefined;
         };
@@ -628,7 +632,7 @@ export type EmailCampaignsContractMap = {
             items: Array<EmailCampaignsTemplatesCreateOutput>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
     };
     "emailCampaigns.templates.update": {
         input: {
@@ -646,7 +650,7 @@ export type EmailCampaignsContractMap = {
             confirm?: true | undefined;
         };
         output: EmailCampaignsTemplatesCreateOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
     };
     "emailCampaigns.testSends.create": {
         input: {
@@ -658,7 +662,7 @@ export type EmailCampaignsContractMap = {
         output: {
             id: string;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("EMAIL_CAMPAIGN_DELETE_BLOCKED") | ("PROVIDER_ERROR") | ("RECIPIENT_SUPPRESSED")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "EMAIL_CAMPAIGN_DELETE_BLOCKED" | "PROVIDER_ERROR" | "RECIPIENT_SUPPRESSED">;
     };
     "emailCampaigns.update": {
         input: {
@@ -690,7 +694,7 @@ export type EmailCampaignsContractMap = {
             confirm?: true | undefined;
         };
         output: EmailCampaignsCreateOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("CAMPAIGN_AB_TEST_INVALID") | ("CAMPAIGN_TOPIC_SEQUENCE_STEP") | ("EMAIL_CAMPAIGN_DELETE_BLOCKED") | ("EMAIL_CAMPAIGN_STATE_CONFLICT")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "CAMPAIGN_AB_TEST_INVALID" | "CAMPAIGN_TOPIC_SEQUENCE_STEP" | "EMAIL_CAMPAIGN_DELETE_BLOCKED" | "EMAIL_CAMPAIGN_STATE_CONFLICT">;
     };
     "emailCampaigns.verificationRecords.list": {
         input: {
@@ -708,7 +712,7 @@ export type EmailCampaignsContractMap = {
             }>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
     };
     "emailCampaigns.videoFunnel.get": {
         input: {
@@ -718,6 +722,7 @@ export type EmailCampaignsContractMap = {
             id: string;
             campaignId: string;
             usesVideoLink: boolean;
+            outreach: (EmailCampaignsSequencesMetricsGetOutputOutreach) | (null);
             signals: {
                 opens: "unreliable";
             };
@@ -737,7 +742,8 @@ export type EmailCampaignsContractMap = {
                 booked: number;
             };
             rows: Array<{
-                clientId: (ApiClientId) | (null);
+                videoVisible: (boolean) | (null);
+                clientId: (string) | (null);
                 email: (string) | (null);
                 name: (string) | (null);
                 recipientStatus: (("pending") | ("queued") | ("sent") | ("delivered") | ("opened") | ("clicked") | ("bounced") | ("failed") | ("unsubscribed") | ("skipped")) | (null);
@@ -767,7 +773,7 @@ export type EmailCampaignsContractMap = {
                 stage: ("not_sent") | ("sent") | ("failed") | ("delivered") | ("opened") | ("clicked") | ("page_opened") | ("played") | ("watched_50") | ("watched_100") | ("booked");
             }>;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
 };
 export type EmailCampaignsOperationId = keyof EmailCampaignsContractMap;
@@ -784,7 +790,7 @@ export interface EmailCampaignsModuleClient {
      * definition and sends nothing, and it can be edited with emailCampaigns.audiences.update or
      * deleted later.
      *
-     * Operation `emailCampaigns.audiences.create` (mutation, beta, contract v2).
+     * Operation `emailCampaigns.audiences.create` (mutation, beta, contract v3).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -794,9 +800,6 @@ export interface EmailCampaignsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `EMAIL_CAMPAIGN_ID_IN_USE`: The caller-supplied audience id is already used by an existing
      *   audience. Recovery: `operations.discovery.get`.
      *
@@ -840,9 +843,6 @@ export interface EmailCampaignsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example minimal request
      * ```ts
@@ -883,10 +883,10 @@ export interface EmailCampaignsModuleClient {
     /**
      * List email campaigns audiences.
      *
-     * Returns the account email audiences, each with its name, description, client filters,
-     * include/exclude tag rules, and last estimated recipient count. Only clients with marketing
-     * consent are ever sent to. Use the audience id as audienceId when creating or updating a
-     * campaign; limit caps the result at 500.
+     * Returns the account email audiences, each with its name and last estimated recipient count.
+     * Request description, filters and tag ids via include. Only clients with marketing consent are
+     * ever sent to. Use the audience id as audienceId when creating or updating a campaign; limit caps
+     * the result at 500. Read one with emailCampaigns.audiences.get.
      *
      * Operation `emailCampaigns.audiences.list` (query, beta, contract v2).
      * Cursor-paginated: `iterate("emailCampaigns.audiences.list", input)` walks every page.
@@ -920,7 +920,7 @@ export interface EmailCampaignsModuleClient {
      * recipients are at a role address (info@, noreply@, ...); excludeRoleAddresses counts them as
      * skipped (role_address) the way a campaign with that option sends.
      *
-     * Operation `emailCampaigns.audiences.previewCount.get` (query, beta, contract v2).
+     * Operation `emailCampaigns.audiences.previewCount.get` (query, beta, contract v3).
      *
      * @example How many consenting newsletter subscribers are there
      * ```ts
@@ -951,7 +951,7 @@ export interface EmailCampaignsModuleClient {
      * audience resolve recipients from the new rules at send time; re-run the update with the previous
      * values to revert.
      *
-     * Operation `emailCampaigns.audiences.update` (mutation, beta, contract v2).
+     * Operation `emailCampaigns.audiences.update` (mutation, beta, contract v3).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -961,9 +961,6 @@ export interface EmailCampaignsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `EMAIL_CAMPAIGN_ID_IN_USE`: The caller-supplied audience id is already used by an existing
      *   audience. Recovery: `operations.discovery.get`.
      *
@@ -1006,7 +1003,7 @@ export interface EmailCampaignsModuleClient {
      * created campaign. No email is sent; use emailCampaigns.send or emailCampaigns.schedule
      * afterwards, and edit or delete the draft freely until then.
      *
-     * Operation `emailCampaigns.create` (mutation, beta, contract v2).
+     * Operation `emailCampaigns.create` (mutation, beta, contract v3).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -1016,9 +1013,6 @@ export interface EmailCampaignsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CAMPAIGN_AB_TEST_INVALID`: The provided abTest configuration is invalid (for example, missing
      *   variants, invalid split percentage, or unsupported winner metric). Recovery:
      *   `emailCampaigns.create`.
@@ -1068,9 +1062,6 @@ export interface EmailCampaignsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Delete an old draft campaign
      * ```ts
@@ -1123,7 +1114,7 @@ export interface EmailCampaignsModuleClient {
      * the campaign moves to failed with that error and its recovery. Cancel with
      * emailCampaigns.schedules.delete until the send starts.
      *
-     * Operation `emailCampaigns.domainVerifiedSends.create` (mutation, beta, contract v2).
+     * Operation `emailCampaigns.domainVerifiedSends.create` (mutation, beta, contract v3).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -1133,9 +1124,6 @@ export interface EmailCampaignsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CAMPAIGN_TOPIC_SEQUENCE_STEP`: The update attempts to change the preference topic on a sequence
      *   step campaign. Recovery: `operations.discovery.get`.
      * - `EMAIL_CAMPAIGN_DELETE_BLOCKED`: The campaign is in a state that blocks deletion or the
@@ -1198,9 +1186,6 @@ export interface EmailCampaignsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example minimal request
      * ```ts
@@ -1229,9 +1214,6 @@ export interface EmailCampaignsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `EMAIL_CAMPAIGN_DELETE_BLOCKED`: A campaign transition check encounters a campaign that cannot
      *   be deleted in its current state. Recovery: `emailCampaigns.get`.
      *
@@ -1305,13 +1287,18 @@ export interface EmailCampaignsModuleClient {
     /**
      * List email campaigns.
      *
-     * Returns the account campaigns with name, subject, audience, status (draft, scheduled, sending,
-     * paused, sent, failed, cancelled, deleted), schedule, and aggregated metrics such as recipients,
-     * opens, and clicks. Filter by status or by sentAfterAt/sentBeforeAt timestamps; limit caps the
-     * result. include revenue adds the last-click attributed revenue per currency (30-day lookback).
-     * Per-step campaigns that email sequences create are left out unless includeSequenceSteps is true.
+     * Returns the account campaigns with name, subject, optional audience, status (draft, scheduled,
+     * sending, paused, sent, failed, cancelled, deleted), scheduledFor, and optional aggregated
+     * metrics such as recipients, opens, and clicks. Filter by status or by sentAfterAt/sentBeforeAt
+     * timestamps. Campaigns come most recently updated first; limit is the page size, and nextCursor
+     * passed back as cursor reads the next page. include revenue adds the last-click attributed
+     * revenue per currency (30-day lookback). Per-step campaigns that email sequences create are left
+     * out unless includeSequenceSteps is true. Use include for metrics, audience, previewText, error,
+     * video, abTest, sendBlockers, sendWarnings or metadata; unrequested values are null (metadata
+     * {}). schedule, warmup, effectiveSender, audienceCounts and recipientsByStatus are always null on
+     * list rows: read one campaign with emailCampaigns.get for them.
      *
-     * Operation `emailCampaigns.list` (query, beta, contract v5).
+     * Operation `emailCampaigns.list` (query, beta, contract v6).
      * Cursor-paginated: `iterate("emailCampaigns.list", input)` walks every page.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
@@ -1353,9 +1340,6 @@ export interface EmailCampaignsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Pause the newsletter while the send is running
      * ```ts
@@ -1400,9 +1384,6 @@ export interface EmailCampaignsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Set up re-engagement for inactive newsletter contacts
      * ```ts
@@ -1494,9 +1475,6 @@ export interface EmailCampaignsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Turn on automatic re-engagement
      * ```ts
@@ -1539,9 +1517,6 @@ export interface EmailCampaignsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Resume the paused newsletter send
      * ```ts
@@ -1617,7 +1592,7 @@ export interface EmailCampaignsModuleClient {
      * scheduled time and job id. The schedule can be cancelled with emailCampaigns.schedules.delete
      * until sending starts; after that the delivery is irreversible.
      *
-     * Operation `emailCampaigns.schedule` (mutation, beta, contract v2).
+     * Operation `emailCampaigns.schedule` (mutation, beta, contract v3).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -1627,9 +1602,6 @@ export interface EmailCampaignsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CAMPAIGN_TOPIC_SEQUENCE_STEP`: The update attempts to change the preference topic on a sequence
      *   step campaign. Recovery: `operations.discovery.get`.
      * - `EMAIL_CAMPAIGN_DELETE_BLOCKED`: The campaign is in a state that blocks deletion or the
@@ -1680,9 +1652,6 @@ export interface EmailCampaignsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Cancel the Monday newsletter schedule
      * ```ts
@@ -1711,7 +1680,7 @@ export interface EmailCampaignsModuleClient {
      * recipient count. Delivery cannot be recalled once queued, so it always requires explicit
      * confirmation.
      *
-     * Operation `emailCampaigns.send` (mutation, beta, contract v2).
+     * Operation `emailCampaigns.send` (mutation, beta, contract v4).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -1721,15 +1690,18 @@ export interface EmailCampaignsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CAMPAIGN_TOPIC_SEQUENCE_STEP`: The update attempts to change the preference topic on a sequence
      *   step campaign. Recovery: `emailCampaigns.get`.
+     * - `EMAIL_CAMPAIGN_AUTO_STOPPED`: The campaign was stopped automatically for excessive bounces or
+     *   complaints and cannot be restarted. Recovery: `emailCampaigns.duplicate`.
      * - `EMAIL_CAMPAIGN_DELETE_BLOCKED`: The campaign is in a state that blocks deletion or the
      *   requested transition. Recovery: `emailCampaigns.get`.
+     * - `EMAIL_CAMPAIGN_SENDING_HELD`: Bulk campaign sending is currently held for this account by a
+     *   platform operator. Recovery: `emailCampaigns.get`.
      * - `EMAIL_CAMPAIGN_STATE_CONFLICT`: Another request changed the campaign status before sending
      *   started. Recovery: `emailCampaigns.get`.
+     * - `EMAIL_SENDING_PAUSED`: Sending from this account is currently paused by the email provider.
+     *   Recovery: `emailCampaigns.get`.
      * - `RECIPIENT_COUNT_CHANGED`: The eligible recipient count changed after approval and no longer
      *   matches recipientCount. Recovery: `emailCampaigns.audiences.previewCount.get`.
      *
@@ -1770,9 +1742,6 @@ export interface EmailCampaignsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `EMAIL_SEQUENCE_NOT_FOUND`: The requested sequence does not exist. Recovery:
      *   `emailCampaigns.sequences.list`.
      * - `EMAIL_SEQUENCE_CONFLICT`: The email sequence changed while it was being paused. Recovery:
@@ -1810,9 +1779,6 @@ export interface EmailCampaignsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `EMAIL_SEQUENCE_TEMPLATE_NOT_FOUND`: One or more sequence templates were not found. Recovery:
      *   `emailCampaigns.sequences.list`.
      *
@@ -1870,9 +1836,6 @@ export interface EmailCampaignsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `EMAIL_SEQUENCE_NOT_FOUND`: The requested sequence does not exist. Recovery:
      *   `emailCampaigns.sequences.list`.
      * - `EMAIL_SEQUENCE_PAUSED`: The sequence is paused. Recovery: `emailCampaigns.sequences.update`.
@@ -2001,9 +1964,6 @@ export interface EmailCampaignsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `EMAIL_SEQUENCE_NOT_FOUND`: The requested sequence does not exist. Recovery:
      *   `emailCampaigns.sequences.list`.
      * - `EMAIL_SEQUENCE_CONFLICT`: The email sequence changed while it was being paused. Recovery:
@@ -2073,9 +2033,6 @@ export interface EmailCampaignsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `EMAIL_SEQUENCE_NOT_FOUND`: The sequenceId does not name a sequence of the account. Recovery:
      *   `emailCampaigns.sequences.list`.
      * - `EMAIL_SEQUENCE_ENROLLMENT_CONFLICT`: An enrollment was mid-send or changed during the stop;
@@ -2116,9 +2073,6 @@ export interface EmailCampaignsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `EMAIL_SEQUENCE_NOT_FOUND`: The requested sequence does not exist. Recovery:
      *   `emailCampaigns.sequences.list`.
      * - `EMAIL_SEQUENCE_REVISION_CONFLICT`: The email sequence was changed by another request. Recovery:
@@ -2164,9 +2118,12 @@ export interface EmailCampaignsModuleClient {
      * Returns the campaigns of the account whose content is built from the given communication
      * template id, with their status and summary metrics, so a template change can be checked against
      * the campaigns that depend on it. limit caps the result at 200. Per-step campaigns that email
-     * sequences create are left out unless includeSequenceSteps is true.
+     * sequences create are left out unless includeSequenceSteps is true. Use include for metrics,
+     * audience, previewText or other heavy fields; unrequested values are null. schedule, warmup,
+     * effectiveSender, audienceCounts and recipientsByStatus are always null on list rows: read one
+     * campaign with emailCampaigns.get for them.
      *
-     * Operation `emailCampaigns.templateCampaigns.list` (query, beta, contract v3).
+     * Operation `emailCampaigns.templateCampaigns.list` (query, beta, contract v4).
      * Cursor-paginated: `iterate("emailCampaigns.templateCampaigns.list", input)` walks every page.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
@@ -2198,7 +2155,7 @@ export interface EmailCampaignsModuleClient {
      * text, description, and content components, and returns the saved template. This stores template
      * content and sends nothing; edit it later with emailCampaigns.templates.update.
      *
-     * Operation `emailCampaigns.templates.create` (mutation, beta, contract v2).
+     * Operation `emailCampaigns.templates.create` (mutation, beta, contract v3).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -2208,9 +2165,6 @@ export interface EmailCampaignsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Create a newsletter template
      * ```ts
@@ -2260,9 +2214,6 @@ export interface EmailCampaignsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: The email template is still used by a scheduled or sending campaign or by a
      *   published automation. Recovery: `emailCampaigns.templateCampaigns.list`.
      *
@@ -2313,9 +2264,9 @@ export interface EmailCampaignsModuleClient {
      * List email campaigns templates.
      *
      * Returns the non-archived email templates of the authenticated account with their name, subject,
-     * preview text, description, and content components. Use the template id as templateId when
-     * creating or editing a campaign or a send-email step. Returns at most 200 templates; nextCursor
-     * is always null.
+     * preview text, and optional description and content components via include. Use the template id
+     * as templateId when creating or editing a campaign or a send-email step. Returns at most 200
+     * templates; nextCursor is always null. Read one with emailCampaigns.templates.get.
      *
      * Operation `emailCampaigns.templates.list` (query, beta, contract v2).
      * Cursor-paginated: `iterate("emailCampaigns.templates.list", input)` walks every page.
@@ -2345,7 +2296,7 @@ export interface EmailCampaignsModuleClient {
      * the template does not exist or is archived. This changes stored template content and sends
      * nothing.
      *
-     * Operation `emailCampaigns.templates.update` (mutation, beta, contract v2).
+     * Operation `emailCampaigns.templates.update` (mutation, beta, contract v3).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -2355,9 +2306,6 @@ export interface EmailCampaignsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Rename a template and change its subject
      * ```ts
@@ -2410,9 +2358,6 @@ export interface EmailCampaignsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `EMAIL_CAMPAIGN_DELETE_BLOCKED`: The campaign is in a state that blocks deletion or the
      *   requested transition. Recovery: `emailCampaigns.get`.
      * - `PROVIDER_ERROR`: The email provider failed to deliver the test copy. Recovery:
@@ -2453,7 +2398,7 @@ export interface EmailCampaignsModuleClient {
      * and scheduled campaigns before they go out; changes are local and can be reverted with another
      * update.
      *
-     * Operation `emailCampaigns.update` (mutation, beta, contract v2).
+     * Operation `emailCampaigns.update` (mutation, beta, contract v3).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -2463,9 +2408,6 @@ export interface EmailCampaignsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CAMPAIGN_AB_TEST_INVALID`: The provided abTest configuration is invalid (for example, missing
      *   variants, invalid split percentage, or unsupported winner metric). Recovery:
      *   `emailCampaigns.update`.
@@ -2565,7 +2507,7 @@ export interface EmailCampaignsFlatMethods {
      * definition and sends nothing, and it can be edited with emailCampaigns.audiences.update or
      * deleted later.
      *
-     * Operation `emailCampaigns.audiences.create` (mutation, beta, contract v2).
+     * Operation `emailCampaigns.audiences.create` (mutation, beta, contract v3).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -2575,9 +2517,6 @@ export interface EmailCampaignsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `EMAIL_CAMPAIGN_ID_IN_USE`: The caller-supplied audience id is already used by an existing
      *   audience. Recovery: `operations.discovery.get`.
      *
@@ -2621,9 +2560,6 @@ export interface EmailCampaignsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example minimal request
      * ```ts
@@ -2664,10 +2600,10 @@ export interface EmailCampaignsFlatMethods {
     /**
      * List email campaigns audiences.
      *
-     * Returns the account email audiences, each with its name, description, client filters,
-     * include/exclude tag rules, and last estimated recipient count. Only clients with marketing
-     * consent are ever sent to. Use the audience id as audienceId when creating or updating a
-     * campaign; limit caps the result at 500.
+     * Returns the account email audiences, each with its name and last estimated recipient count.
+     * Request description, filters and tag ids via include. Only clients with marketing consent are
+     * ever sent to. Use the audience id as audienceId when creating or updating a campaign; limit caps
+     * the result at 500. Read one with emailCampaigns.audiences.get.
      *
      * Operation `emailCampaigns.audiences.list` (query, beta, contract v2).
      * Cursor-paginated: `iterate("emailCampaigns.audiences.list", input)` walks every page.
@@ -2701,7 +2637,7 @@ export interface EmailCampaignsFlatMethods {
      * recipients are at a role address (info@, noreply@, ...); excludeRoleAddresses counts them as
      * skipped (role_address) the way a campaign with that option sends.
      *
-     * Operation `emailCampaigns.audiences.previewCount.get` (query, beta, contract v2).
+     * Operation `emailCampaigns.audiences.previewCount.get` (query, beta, contract v3).
      *
      * @example How many consenting newsletter subscribers are there
      * ```ts
@@ -2732,7 +2668,7 @@ export interface EmailCampaignsFlatMethods {
      * audience resolve recipients from the new rules at send time; re-run the update with the previous
      * values to revert.
      *
-     * Operation `emailCampaigns.audiences.update` (mutation, beta, contract v2).
+     * Operation `emailCampaigns.audiences.update` (mutation, beta, contract v3).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -2742,9 +2678,6 @@ export interface EmailCampaignsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `EMAIL_CAMPAIGN_ID_IN_USE`: The caller-supplied audience id is already used by an existing
      *   audience. Recovery: `operations.discovery.get`.
      *
@@ -2787,7 +2720,7 @@ export interface EmailCampaignsFlatMethods {
      * created campaign. No email is sent; use emailCampaigns.send or emailCampaigns.schedule
      * afterwards, and edit or delete the draft freely until then.
      *
-     * Operation `emailCampaigns.create` (mutation, beta, contract v2).
+     * Operation `emailCampaigns.create` (mutation, beta, contract v3).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -2797,9 +2730,6 @@ export interface EmailCampaignsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CAMPAIGN_AB_TEST_INVALID`: The provided abTest configuration is invalid (for example, missing
      *   variants, invalid split percentage, or unsupported winner metric). Recovery:
      *   `emailCampaigns.create`.
@@ -2849,9 +2779,6 @@ export interface EmailCampaignsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Delete an old draft campaign
      * ```ts
@@ -2904,7 +2831,7 @@ export interface EmailCampaignsFlatMethods {
      * the campaign moves to failed with that error and its recovery. Cancel with
      * emailCampaigns.schedules.delete until the send starts.
      *
-     * Operation `emailCampaigns.domainVerifiedSends.create` (mutation, beta, contract v2).
+     * Operation `emailCampaigns.domainVerifiedSends.create` (mutation, beta, contract v3).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -2914,9 +2841,6 @@ export interface EmailCampaignsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CAMPAIGN_TOPIC_SEQUENCE_STEP`: The update attempts to change the preference topic on a sequence
      *   step campaign. Recovery: `operations.discovery.get`.
      * - `EMAIL_CAMPAIGN_DELETE_BLOCKED`: The campaign is in a state that blocks deletion or the
@@ -2979,9 +2903,6 @@ export interface EmailCampaignsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example minimal request
      * ```ts
@@ -3010,9 +2931,6 @@ export interface EmailCampaignsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `EMAIL_CAMPAIGN_DELETE_BLOCKED`: A campaign transition check encounters a campaign that cannot
      *   be deleted in its current state. Recovery: `emailCampaigns.get`.
      *
@@ -3086,13 +3004,18 @@ export interface EmailCampaignsFlatMethods {
     /**
      * List email campaigns.
      *
-     * Returns the account campaigns with name, subject, audience, status (draft, scheduled, sending,
-     * paused, sent, failed, cancelled, deleted), schedule, and aggregated metrics such as recipients,
-     * opens, and clicks. Filter by status or by sentAfterAt/sentBeforeAt timestamps; limit caps the
-     * result. include revenue adds the last-click attributed revenue per currency (30-day lookback).
-     * Per-step campaigns that email sequences create are left out unless includeSequenceSteps is true.
+     * Returns the account campaigns with name, subject, optional audience, status (draft, scheduled,
+     * sending, paused, sent, failed, cancelled, deleted), scheduledFor, and optional aggregated
+     * metrics such as recipients, opens, and clicks. Filter by status or by sentAfterAt/sentBeforeAt
+     * timestamps. Campaigns come most recently updated first; limit is the page size, and nextCursor
+     * passed back as cursor reads the next page. include revenue adds the last-click attributed
+     * revenue per currency (30-day lookback). Per-step campaigns that email sequences create are left
+     * out unless includeSequenceSteps is true. Use include for metrics, audience, previewText, error,
+     * video, abTest, sendBlockers, sendWarnings or metadata; unrequested values are null (metadata
+     * {}). schedule, warmup, effectiveSender, audienceCounts and recipientsByStatus are always null on
+     * list rows: read one campaign with emailCampaigns.get for them.
      *
-     * Operation `emailCampaigns.list` (query, beta, contract v5).
+     * Operation `emailCampaigns.list` (query, beta, contract v6).
      * Cursor-paginated: `iterate("emailCampaigns.list", input)` walks every page.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
@@ -3134,9 +3057,6 @@ export interface EmailCampaignsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Pause the newsletter while the send is running
      * ```ts
@@ -3181,9 +3101,6 @@ export interface EmailCampaignsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Set up re-engagement for inactive newsletter contacts
      * ```ts
@@ -3275,9 +3192,6 @@ export interface EmailCampaignsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Turn on automatic re-engagement
      * ```ts
@@ -3320,9 +3234,6 @@ export interface EmailCampaignsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Resume the paused newsletter send
      * ```ts
@@ -3398,7 +3309,7 @@ export interface EmailCampaignsFlatMethods {
      * scheduled time and job id. The schedule can be cancelled with emailCampaigns.schedules.delete
      * until sending starts; after that the delivery is irreversible.
      *
-     * Operation `emailCampaigns.schedule` (mutation, beta, contract v2).
+     * Operation `emailCampaigns.schedule` (mutation, beta, contract v3).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -3408,9 +3319,6 @@ export interface EmailCampaignsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CAMPAIGN_TOPIC_SEQUENCE_STEP`: The update attempts to change the preference topic on a sequence
      *   step campaign. Recovery: `operations.discovery.get`.
      * - `EMAIL_CAMPAIGN_DELETE_BLOCKED`: The campaign is in a state that blocks deletion or the
@@ -3461,9 +3369,6 @@ export interface EmailCampaignsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Cancel the Monday newsletter schedule
      * ```ts
@@ -3492,7 +3397,7 @@ export interface EmailCampaignsFlatMethods {
      * recipient count. Delivery cannot be recalled once queued, so it always requires explicit
      * confirmation.
      *
-     * Operation `emailCampaigns.send` (mutation, beta, contract v2).
+     * Operation `emailCampaigns.send` (mutation, beta, contract v4).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -3502,15 +3407,18 @@ export interface EmailCampaignsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CAMPAIGN_TOPIC_SEQUENCE_STEP`: The update attempts to change the preference topic on a sequence
      *   step campaign. Recovery: `emailCampaigns.get`.
+     * - `EMAIL_CAMPAIGN_AUTO_STOPPED`: The campaign was stopped automatically for excessive bounces or
+     *   complaints and cannot be restarted. Recovery: `emailCampaigns.duplicate`.
      * - `EMAIL_CAMPAIGN_DELETE_BLOCKED`: The campaign is in a state that blocks deletion or the
      *   requested transition. Recovery: `emailCampaigns.get`.
+     * - `EMAIL_CAMPAIGN_SENDING_HELD`: Bulk campaign sending is currently held for this account by a
+     *   platform operator. Recovery: `emailCampaigns.get`.
      * - `EMAIL_CAMPAIGN_STATE_CONFLICT`: Another request changed the campaign status before sending
      *   started. Recovery: `emailCampaigns.get`.
+     * - `EMAIL_SENDING_PAUSED`: Sending from this account is currently paused by the email provider.
+     *   Recovery: `emailCampaigns.get`.
      * - `RECIPIENT_COUNT_CHANGED`: The eligible recipient count changed after approval and no longer
      *   matches recipientCount. Recovery: `emailCampaigns.audiences.previewCount.get`.
      *
@@ -3551,9 +3459,6 @@ export interface EmailCampaignsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `EMAIL_SEQUENCE_NOT_FOUND`: The requested sequence does not exist. Recovery:
      *   `emailCampaigns.sequences.list`.
      * - `EMAIL_SEQUENCE_CONFLICT`: The email sequence changed while it was being paused. Recovery:
@@ -3591,9 +3496,6 @@ export interface EmailCampaignsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `EMAIL_SEQUENCE_TEMPLATE_NOT_FOUND`: One or more sequence templates were not found. Recovery:
      *   `emailCampaigns.sequences.list`.
      *
@@ -3651,9 +3553,6 @@ export interface EmailCampaignsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `EMAIL_SEQUENCE_NOT_FOUND`: The requested sequence does not exist. Recovery:
      *   `emailCampaigns.sequences.list`.
      * - `EMAIL_SEQUENCE_PAUSED`: The sequence is paused. Recovery: `emailCampaigns.sequences.update`.
@@ -3782,9 +3681,6 @@ export interface EmailCampaignsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `EMAIL_SEQUENCE_NOT_FOUND`: The requested sequence does not exist. Recovery:
      *   `emailCampaigns.sequences.list`.
      * - `EMAIL_SEQUENCE_CONFLICT`: The email sequence changed while it was being paused. Recovery:
@@ -3854,9 +3750,6 @@ export interface EmailCampaignsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `EMAIL_SEQUENCE_NOT_FOUND`: The sequenceId does not name a sequence of the account. Recovery:
      *   `emailCampaigns.sequences.list`.
      * - `EMAIL_SEQUENCE_ENROLLMENT_CONFLICT`: An enrollment was mid-send or changed during the stop;
@@ -3897,9 +3790,6 @@ export interface EmailCampaignsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `EMAIL_SEQUENCE_NOT_FOUND`: The requested sequence does not exist. Recovery:
      *   `emailCampaigns.sequences.list`.
      * - `EMAIL_SEQUENCE_REVISION_CONFLICT`: The email sequence was changed by another request. Recovery:
@@ -3945,9 +3835,12 @@ export interface EmailCampaignsFlatMethods {
      * Returns the campaigns of the account whose content is built from the given communication
      * template id, with their status and summary metrics, so a template change can be checked against
      * the campaigns that depend on it. limit caps the result at 200. Per-step campaigns that email
-     * sequences create are left out unless includeSequenceSteps is true.
+     * sequences create are left out unless includeSequenceSteps is true. Use include for metrics,
+     * audience, previewText or other heavy fields; unrequested values are null. schedule, warmup,
+     * effectiveSender, audienceCounts and recipientsByStatus are always null on list rows: read one
+     * campaign with emailCampaigns.get for them.
      *
-     * Operation `emailCampaigns.templateCampaigns.list` (query, beta, contract v3).
+     * Operation `emailCampaigns.templateCampaigns.list` (query, beta, contract v4).
      * Cursor-paginated: `iterate("emailCampaigns.templateCampaigns.list", input)` walks every page.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
@@ -3979,7 +3872,7 @@ export interface EmailCampaignsFlatMethods {
      * text, description, and content components, and returns the saved template. This stores template
      * content and sends nothing; edit it later with emailCampaigns.templates.update.
      *
-     * Operation `emailCampaigns.templates.create` (mutation, beta, contract v2).
+     * Operation `emailCampaigns.templates.create` (mutation, beta, contract v3).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -3989,9 +3882,6 @@ export interface EmailCampaignsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Create a newsletter template
      * ```ts
@@ -4041,9 +3931,6 @@ export interface EmailCampaignsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: The email template is still used by a scheduled or sending campaign or by a
      *   published automation. Recovery: `emailCampaigns.templateCampaigns.list`.
      *
@@ -4094,9 +3981,9 @@ export interface EmailCampaignsFlatMethods {
      * List email campaigns templates.
      *
      * Returns the non-archived email templates of the authenticated account with their name, subject,
-     * preview text, description, and content components. Use the template id as templateId when
-     * creating or editing a campaign or a send-email step. Returns at most 200 templates; nextCursor
-     * is always null.
+     * preview text, and optional description and content components via include. Use the template id
+     * as templateId when creating or editing a campaign or a send-email step. Returns at most 200
+     * templates; nextCursor is always null. Read one with emailCampaigns.templates.get.
      *
      * Operation `emailCampaigns.templates.list` (query, beta, contract v2).
      * Cursor-paginated: `iterate("emailCampaigns.templates.list", input)` walks every page.
@@ -4126,7 +4013,7 @@ export interface EmailCampaignsFlatMethods {
      * the template does not exist or is archived. This changes stored template content and sends
      * nothing.
      *
-     * Operation `emailCampaigns.templates.update` (mutation, beta, contract v2).
+     * Operation `emailCampaigns.templates.update` (mutation, beta, contract v3).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -4136,9 +4023,6 @@ export interface EmailCampaignsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Rename a template and change its subject
      * ```ts
@@ -4191,9 +4075,6 @@ export interface EmailCampaignsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `EMAIL_CAMPAIGN_DELETE_BLOCKED`: The campaign is in a state that blocks deletion or the
      *   requested transition. Recovery: `emailCampaigns.get`.
      * - `PROVIDER_ERROR`: The email provider failed to deliver the test copy. Recovery:
@@ -4234,7 +4115,7 @@ export interface EmailCampaignsFlatMethods {
      * and scheduled campaigns before they go out; changes are local and can be reverted with another
      * update.
      *
-     * Operation `emailCampaigns.update` (mutation, beta, contract v2).
+     * Operation `emailCampaigns.update` (mutation, beta, contract v3).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -4244,9 +4125,6 @@ export interface EmailCampaignsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CAMPAIGN_AB_TEST_INVALID`: The provided abTest configuration is invalid (for example, missing
      *   variants, invalid split percentage, or unsupported winner metric). Recovery:
      *   `emailCampaigns.update`.

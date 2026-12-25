@@ -5,7 +5,7 @@ import { createModuleClient, type MoreflowApiClientOptions } from '../client-cor
 import {
   type MeetingsModuleClient,
   meetingsOperationMetadata,
-  createMeetingsModuleClient
+  createMeetingsModuleClient,
 } from '../modules/meetings.generated.js';
 
 export * from '../modules/meetings.generated.js';
@@ -20,9 +20,8 @@ export {
   isOperationError,
   MoreflowApiErrorBase,
   type MoreflowApiClientOptions,
-  type PublicApiDeclaredError,
   type PublicApiOperationMetadata,
-  type RequestOptions
+  type RequestOptions,
 } from '../client-core.js';
 
 /**

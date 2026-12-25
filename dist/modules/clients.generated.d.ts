@@ -1,5 +1,5 @@
 import type { ApiUserId, ApiJsonValue, ApiClientId, OperationInvoker, PublicApiOperationMetadata, RequestOptions } from '../client-core.js';
-import type { ApiOperationError, ClientsBatchDeleteOutputClients, ClientsBatchDeleteOutputCustomFields, ClientsConsentEventBatchesCreateOutputEvents, ClientsConsentEventBatchesCreateOutputPurposes, ClientsContactPointsCreateOutput, ClientsCreateInputCustomFields, ClientsCreateOutput, ClientsCustomFieldsArchiveOutputDefinitions, ClientsDeleteOutput, ClientsFollowUpsCompleteOutput, ClientsFollowUpsCreateInputRepeatRule, ClientsFollowUpsListOutputItems, ClientsInboundAssignmentGetOutputSla, ClientsListInputFilters, ClientsNotesBatchGetOutputNotes, ClientsOwnerBatchUpdateInputFilter, ClientsOwnerBulkJobsCreateOutput, ClientsTagsBulkJobsCreateOutput, ClientsTouchpointsGetOutput } from '../shared-types.generated.js';
+import type { ApiOperationError, StandardApiErrorCode, ClientsBatchDeleteOutputClients, ClientsBatchDeleteOutputCustomFields, ClientsConsentEventBatchesCreateOutputEvents, ClientsConsentEventBatchesCreateOutputPurposes, ClientsContactPointsCreateOutput, ClientsCreateInputCustomFields, ClientsCreateOutput, ClientsCustomFieldsArchiveOutputDefinitions, ClientsDeleteOutput, ClientsFollowUpsCompleteOutput, ClientsFollowUpsCreateInputRepeatRule, ClientsFollowUpsListOutputItems, ClientsInboundAssignmentGetOutputSla, ClientsListInputFilters, ClientsNotesBatchGetOutputNotes, ClientsOwnerBatchUpdateInputFilter, ClientsOwnerBulkJobsCreateOutput, ClientsTagsBulkJobsCreateOutput, ClientsTouchpointsGetOutput } from '../shared-types.generated.js';
 export type ClientsContractMap = {
     "clients.batchDelete": {
         input: {
@@ -10,7 +10,7 @@ export type ClientsContractMap = {
         output: {
             clients: Array<ClientsBatchDeleteOutputClients>;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
     };
     "clients.capabilities.get": {
         input: Record<string, never>;
@@ -36,12 +36,12 @@ export type ClientsContractMap = {
             canManageCustomFields: boolean;
             canManageOtherUsersFollowUps: boolean;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "clients.consent.eventBatches.create": {
         input: {
             changes: Array<{
-                clientId: ApiClientId;
+                clientId: string;
                 purpose: ("marketing_email") | ("email_tracking") | ("marketing_sms") | ("marketing_whatsapp");
                 action: ("grant") | ("withdraw");
                 channel: "staff_manual";
@@ -55,25 +55,25 @@ export type ClientsContractMap = {
         output: {
             id: "consent_event_batch";
             results: Array<{
-                clientId: ApiClientId;
+                clientId: string;
                 purpose: ("marketing_email") | ("email_tracking") | ("marketing_sms") | ("marketing_whatsapp");
                 outcome: ("recorded") | ("unchanged");
             }>;
             events: Array<ClientsConsentEventBatchesCreateOutputEvents>;
             clients: Array<{
-                clientId: ApiClientId;
+                clientId: string;
                 purposes: ClientsConsentEventBatchesCreateOutputPurposes;
             }>;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("CLIENT_EDIT_NOT_OWNER") | ("CLIENT_CONSENT_EVIDENCE_ID_NOT_ALLOWED") | ("CLIENT_CONSENT_RECORDER_REQUIRED") | ("CLIENT_CONSENT_BULK_TRACKING_GRANT_FORBIDDEN") | ("CLIENT_CONSENT_BULK_TRACKING_GRANT_NOTE_REQUIRED") | ("CONFIGURATION_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "CLIENT_EDIT_NOT_OWNER" | "CLIENT_CONSENT_EVIDENCE_ID_NOT_ALLOWED" | "CLIENT_CONSENT_RECORDER_REQUIRED" | "CLIENT_CONSENT_BULK_TRACKING_GRANT_FORBIDDEN" | "CLIENT_CONSENT_BULK_TRACKING_GRANT_NOTE_REQUIRED" | "CONFIGURATION_ERROR">;
     };
     "clients.consent.get": {
         input: {
-            clientId: ApiClientId;
+            clientId: string;
             limit?: number | undefined;
         };
         output: {
-            clientId: ApiClientId;
+            clientId: string;
             purposes: ClientsConsentEventBatchesCreateOutputPurposes;
             id: string;
             history: Array<ClientsConsentEventBatchesCreateOutputEvents>;
@@ -81,11 +81,11 @@ export type ClientsContractMap = {
                 canRecord: boolean;
             };
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("CONFIGURATION_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIGURATION_ERROR">;
     };
     "clients.contactPoints.create": {
         input: {
-            clientId: ApiClientId;
+            clientId: string;
             expectedVersion?: number | undefined;
             kind: ("email") | ("phone");
             value: string;
@@ -95,11 +95,11 @@ export type ClientsContractMap = {
             confirm?: true | undefined;
         };
         output: ClientsContactPointsCreateOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("CONFLICT") | ("CONTACT_POINT_EMAIL_IN_USE") | ("CONTACT_POINT_INVALID_VALUE") | ("CONTACT_POINT_ALREADY_ON_CLIENT") | ("CONTACT_POINT_LIMIT_REACHED") | ("PROVIDER_ERROR") | ("AUTOMATION_TRIGGER_DISPATCHER_UNAVAILABLE")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "CONFLICT" | "CONTACT_POINT_EMAIL_IN_USE" | "CONTACT_POINT_INVALID_VALUE" | "CONTACT_POINT_ALREADY_ON_CLIENT" | "CONTACT_POINT_LIMIT_REACHED" | "PROVIDER_ERROR" | "AUTOMATION_TRIGGER_DISPATCHER_UNAVAILABLE">;
     };
     "clients.contactPoints.delete": {
         input: {
-            clientId: ApiClientId;
+            clientId: string;
             expectedVersion?: number | undefined;
             contactPointId: string;
             newPrimaryContactPointId?: string | undefined;
@@ -107,22 +107,22 @@ export type ClientsContractMap = {
             confirm?: true | undefined;
         };
         output: Record<string, never>;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("CONFLICT") | ("CONTACT_POINT_NOT_FOUND") | ("CONTACT_POINT_INVALID_NEW_PRIMARY") | ("PROVIDER_ERROR") | ("AUTOMATION_TRIGGER_DISPATCHER_UNAVAILABLE") | ("CONTACT_POINT_EMAIL_IN_USE")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "CONFLICT" | "CONTACT_POINT_NOT_FOUND" | "CONTACT_POINT_INVALID_NEW_PRIMARY" | "PROVIDER_ERROR" | "AUTOMATION_TRIGGER_DISPATCHER_UNAVAILABLE" | "CONTACT_POINT_EMAIL_IN_USE">;
     };
     "clients.contactPoints.primary.update": {
         input: {
-            clientId: ApiClientId;
+            clientId: string;
             expectedVersion?: number | undefined;
             contactPointId: string;
         } & {
             confirm?: true | undefined;
         };
         output: ClientsContactPointsCreateOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("CONFLICT") | ("CONTACT_POINT_NOT_FOUND") | ("CONTACT_POINT_INVALID_VALUE") | ("PROVIDER_ERROR") | ("AUTOMATION_TRIGGER_DISPATCHER_UNAVAILABLE") | ("CONTACT_POINT_EMAIL_IN_USE")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "CONFLICT" | "CONTACT_POINT_NOT_FOUND" | "CONTACT_POINT_INVALID_VALUE" | "PROVIDER_ERROR" | "AUTOMATION_TRIGGER_DISPATCHER_UNAVAILABLE" | "CONTACT_POINT_EMAIL_IN_USE">;
     };
     "clients.contactPoints.update": {
         input: {
-            clientId: ApiClientId;
+            clientId: string;
             expectedVersion?: number | undefined;
             contactPointId: string;
             value?: string | undefined;
@@ -131,14 +131,14 @@ export type ClientsContractMap = {
             confirm?: true | undefined;
         };
         output: ClientsContactPointsCreateOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("CONFLICT") | ("CONTACT_POINT_EMAIL_IN_USE") | ("CONTACT_POINT_INVALID_VALUE") | ("CONTACT_POINT_ALREADY_ON_CLIENT") | ("CONTACT_POINT_NOT_FOUND") | ("PROVIDER_ERROR") | ("AUTOMATION_TRIGGER_DISPATCHER_UNAVAILABLE")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "CONFLICT" | "CONTACT_POINT_EMAIL_IN_USE" | "CONTACT_POINT_INVALID_VALUE" | "CONTACT_POINT_ALREADY_ON_CLIENT" | "CONTACT_POINT_NOT_FOUND" | "PROVIDER_ERROR" | "AUTOMATION_TRIGGER_DISPATCHER_UNAVAILABLE">;
     };
     "clients.create": {
         input: {
             ownerUserId?: (string) | (null) | undefined;
             email?: string | undefined;
-            firstName: string;
-            lastName: string;
+            firstName?: string | undefined;
+            lastName?: string | undefined;
             phoneNumber?: string | undefined;
             emails?: Array<{
                 value: string;
@@ -181,7 +181,7 @@ export type ClientsContractMap = {
             confirm?: true | undefined;
         };
         output: ClientsCreateOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("CONFLICT") | ("VALIDATION_ERROR") | ("PROVIDER_ERROR") | ("CONTACT_POINT_EMAIL_IN_USE") | ("CLIENT_CONSENT_RECORDER_REQUIRED") | ("CLIENT_OWNER_NOT_MEMBER") | ("CONFIGURATION_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "CONFLICT" | "PROVIDER_ERROR" | "CONTACT_POINT_EMAIL_IN_USE" | "CLIENT_CONSENT_RECORDER_REQUIRED" | "CLIENT_OWNER_NOT_MEMBER" | "CONFIGURATION_ERROR">;
     };
     "clients.customFields.archive": {
         input: {
@@ -194,7 +194,23 @@ export type ClientsContractMap = {
             id: "custom_fields";
             definitions: Array<ClientsCustomFieldsArchiveOutputDefinitions>;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("FORBIDDEN")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
+    };
+    "clients.customFields.create": {
+        input: {
+            fieldId?: string | undefined;
+            name: string;
+            type?: ("text") | ("textarea") | ("number") | ("date") | ("datetime") | ("email") | ("phone_number") | ("address") | ("country") | ("dropdown") | ("select") | ("boolean") | ("currency") | ("url") | ("team_member") | undefined;
+            currency?: ("EUR") | ("USD") | undefined;
+            options?: Array<{
+                value: string;
+            }> | undefined;
+            target?: ("client") | ("deal") | undefined;
+        } & {
+            confirm?: true | undefined;
+        };
+        output: ClientsCustomFieldsArchiveOutputDefinitions;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "CONFLICT">;
     };
     "clients.customFields.list": {
         input: {
@@ -207,7 +223,7 @@ export type ClientsContractMap = {
             items: Array<ClientsCustomFieldsArchiveOutputDefinitions>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
     };
     "clients.customFields.unarchive": {
         input: {
@@ -220,7 +236,7 @@ export type ClientsContractMap = {
             id: "custom_fields";
             definitions: Array<ClientsCustomFieldsArchiveOutputDefinitions>;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("CONFLICT") | ("FORBIDDEN")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "CONFLICT">;
     };
     "clients.customFields.update": {
         input: {
@@ -229,7 +245,8 @@ export type ClientsContractMap = {
                 fieldId?: string | undefined;
                 name?: string | undefined;
                 label?: (string) | (null) | undefined;
-                type?: ("text") | ("textarea") | ("number") | ("date") | ("email") | ("phone_number") | ("address") | ("country") | ("dropdown") | ("select") | ("boolean") | ("currency") | ("url") | ("team_member") | undefined;
+                type?: ("text") | ("textarea") | ("number") | ("date") | ("datetime") | ("email") | ("phone_number") | ("address") | ("country") | ("dropdown") | ("select") | ("boolean") | ("currency") | ("url") | ("team_member") | undefined;
+                currency?: (("EUR") | ("USD")) | (null) | undefined;
                 options?: Array<{
                     id?: string | undefined;
                     value: string;
@@ -250,11 +267,35 @@ export type ClientsContractMap = {
             id: "custom_fields";
             definitions: Array<ClientsCustomFieldsArchiveOutputDefinitions>;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("VALIDATION_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
+    };
+    "clients.customFieldValues.batchUpdate": {
+        input: {
+            clientId: string;
+            items: Array<{
+                fieldId: string;
+                value?: (string) | (number) | (boolean) | (null) | undefined;
+                optionId?: string | undefined;
+            }>;
+            expectedVersion?: number | undefined;
+        } & {
+            confirm?: true | undefined;
+        };
+        output: {
+            items: Array<{
+                fieldId: string;
+                status: "succeeded";
+                changed: boolean;
+                value: (string) | (number) | (boolean) | (null);
+                optionId: (string) | (null);
+            }>;
+            client: ClientsBatchDeleteOutputClients;
+        };
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "CLIENT_EDIT_NOT_OWNER" | "CONFLICT" | "PROVIDER_ERROR" | "AUTOMATION_TRIGGER_DISPATCHER_UNAVAILABLE">;
     };
     "clients.customFieldValues.update": {
         input: {
-            clientId: ApiClientId;
+            clientId: string;
             fieldId: string;
             value?: (string) | (number) | (boolean) | (null) | undefined;
             optionId?: string | undefined;
@@ -263,19 +304,20 @@ export type ClientsContractMap = {
             confirm?: true | undefined;
         };
         output: ClientsBatchDeleteOutputClients;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("CLIENT_EDIT_NOT_OWNER") | ("CONFLICT") | ("VALIDATION_ERROR") | ("PROVIDER_ERROR") | ("AUTOMATION_TRIGGER_DISPATCHER_UNAVAILABLE")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "CLIENT_EDIT_NOT_OWNER" | "CONFLICT" | "PROVIDER_ERROR" | "AUTOMATION_TRIGGER_DISPATCHER_UNAVAILABLE">;
     };
     "clients.delete": {
         input: {
-            clientId: ApiClientId;
+            clientId: string;
             expectedVersion: number;
         };
         output: ClientsDeleteOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("CONFLICT") | ("PROVIDER_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "CONFLICT" | "PROVIDER_ERROR">;
     };
     "clients.detailSummary.get": {
         input: {
-            clientId: ApiClientId;
+            clientId: string;
+            projection?: ("full") | ("profile") | undefined;
         };
         output: {
             client: (ClientsBatchDeleteOutputClients) | (null);
@@ -304,32 +346,34 @@ export type ClientsContractMap = {
                 messages: number;
                 whatsapp: number;
             };
-            id: string;
+            id: ApiClientId;
             editCapabilities: {
                 canEdit: boolean;
                 canDelete: boolean;
                 canAssignOwner: boolean;
+                ownerAssignmentMode: (("none") | ("self") | ("any")) | (null);
             };
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "clients.duplicates.dismissals.create": {
         input: {
             clientId: ApiClientId;
-            otherClientId: string;
+            otherClientId: ApiClientId;
         } & {
             confirm?: true | undefined;
         };
         output: {
             id: string;
-            clientAId: string;
-            clientBId: string;
+            clientAId: ApiClientId;
+            clientBId: ApiClientId;
             created: boolean;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("CLIENT_DUPLICATE_SAME_CLIENT") | ("NOT_FOUND") | ("CLIENT_EDIT_NOT_OWNER") | ("CONFIGURATION_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "CLIENT_DUPLICATE_SAME_CLIENT" | "CLIENT_EDIT_NOT_OWNER" | "CONFIGURATION_ERROR">;
     };
     "clients.duplicates.list": {
         input: {
+            include?: Array<("clients.email") | ("clients.phoneNumber") | ("clients.company") | ("clients.createdAt")> | undefined;
             cursor?: string | undefined;
             limit?: number | undefined;
         };
@@ -338,18 +382,18 @@ export type ClientsContractMap = {
                 groupKey: string;
                 reason: ("email") | ("phone") | ("name_company");
                 clients: Array<{
-                    id: string;
+                    id: ApiClientId;
                     firstName: string;
                     lastName: string;
                     email: (string) | (null);
                     phoneNumber: (string) | (null);
                     company: (string) | (null);
-                    createdAt: string;
+                    createdAt: (string) | (null);
                 }>;
             }>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR") | ("CONFIGURATION_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR" | "CONFIGURATION_ERROR">;
     };
     "clients.duplicates.matches.list": {
         input: {
@@ -362,7 +406,7 @@ export type ClientsContractMap = {
         };
         output: {
             items: Array<{
-                id: string;
+                id: ApiClientId;
                 firstName: string;
                 lastName: string;
                 email: (string) | (null);
@@ -373,7 +417,7 @@ export type ClientsContractMap = {
             }>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
     };
     "clients.editPolicy.get": {
         input: Record<string, never>;
@@ -384,7 +428,7 @@ export type ClientsContractMap = {
                 canManage: boolean;
             };
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "clients.editPolicy.update": {
         input: {
@@ -399,30 +443,30 @@ export type ClientsContractMap = {
                 canManage: boolean;
             };
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORBIDDEN")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
     };
     "clients.followUps.complete": {
         input: {
             followUpId?: string | undefined;
             target?: {
-                clientId: ApiClientId;
+                clientId: string;
                 select: "newest_open";
             } | undefined;
         } & {
             confirm?: true | undefined;
         };
         output: ClientsFollowUpsCompleteOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("AUTOMATION_TRIGGER_DISPATCHER_UNAVAILABLE") | ("PROVIDER_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "AUTOMATION_TRIGGER_DISPATCHER_UNAVAILABLE" | "PROVIDER_ERROR">;
     };
     "clients.followUps.create": {
         input: {
-            clientId: ApiClientId;
+            clientId: string;
             followUpAt: string;
             note?: string | undefined;
             sourceNoteId?: string | undefined;
             dealId?: string | undefined;
             visibility?: ("private") | ("assigned") | ("global") | undefined;
-            assignedToUserIds?: Array<string> | undefined;
+            assignedToUserIds?: Array<ApiUserId> | undefined;
             type?: ("call") | ("email") | ("meeting") | ("task") | undefined;
             priority?: ("low") | ("normal") | ("high") | undefined;
             repeatRule?: (ClientsFollowUpsCreateInputRepeatRule) | (null) | undefined;
@@ -430,25 +474,26 @@ export type ClientsContractMap = {
             confirm?: true | undefined;
         };
         output: ClientsFollowUpsCompleteOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("SOURCE_NOTE_NOT_FOUND") | ("VALIDATION_ERROR") | ("DEAL_NOT_FOUND") | ("DEAL_CLIENT_MISMATCH") | ("REPEAT_END_BEFORE_START")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "SOURCE_NOTE_NOT_FOUND" | "DEAL_NOT_FOUND" | "DEAL_CLIENT_MISMATCH" | "REPEAT_END_BEFORE_START">;
     };
     "clients.followUps.delete": {
         input: {
             followUpId: string;
-            clientId: ApiClientId;
+            clientId: string;
         } & {
             confirm?: true | undefined;
         };
         output: ClientsFollowUpsCompleteOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
     };
     "clients.followUps.due.list": {
         input: {
+            include?: Array<("assignedToUsers") | ("client") | ("repeatRule") | ("createdByUser") | ("completedByUser") | ("deletedByUser") | ("missedCall") | ("assignedToUserIds") | ("deal") | ("note")> | undefined;
             bucket: ("overdue") | ("today") | ("tomorrow") | ("later");
             assignedToUserId?: string | undefined;
             types?: Array<("call") | ("email") | ("meeting") | ("task")> | undefined;
             priorities?: Array<("low") | ("normal") | ("high")> | undefined;
-            clientId?: ApiClientId | undefined;
+            clientId?: string | undefined;
             origin?: "missed_call" | undefined;
             orderBy?: ("due asc") | ("priority asc") | undefined;
             cursor?: string | undefined;
@@ -463,7 +508,7 @@ export type ClientsContractMap = {
                 visibility: ("private") | ("assigned") | ("global");
                 type: ("call") | ("email") | ("meeting") | ("task");
                 priority: ("low") | ("normal") | ("high");
-                assignedToUserIds: Array<string>;
+                assignedToUserIds: Array<ApiUserId>;
                 followUpAt: string;
                 note: (string) | (null);
                 sourceNoteId: (string) | (null);
@@ -493,28 +538,28 @@ export type ClientsContractMap = {
                 createdAt: string;
                 updatedAt: string;
                 createdByUser: ({
-                    id: string;
+                    id: ApiUserId;
                     name: (string) | (null);
                     email: string;
                     firstName: (string) | (null);
                     lastName: (string) | (null);
                 }) | (null);
                 completedByUser: ({
-                    id: string;
+                    id: ApiUserId;
                     name: (string) | (null);
                     email: string;
                     firstName: (string) | (null);
                     lastName: (string) | (null);
                 }) | (null);
                 deletedByUser: ({
-                    id: string;
+                    id: ApiUserId;
                     name: (string) | (null);
                     email: string;
                     firstName: (string) | (null);
                     lastName: (string) | (null);
                 }) | (null);
                 assignedToUsers: Array<{
-                    id: string;
+                    id: ApiUserId;
                     name: (string) | (null);
                     email: string;
                     firstName: (string) | (null);
@@ -525,7 +570,7 @@ export type ClientsContractMap = {
                 canDelete: boolean;
                 canRestore: boolean;
                 client: {
-                    id: string;
+                    id: ApiClientId;
                     email: (string) | (null);
                     firstName: string;
                     lastName: string;
@@ -539,7 +584,7 @@ export type ClientsContractMap = {
             }>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
     };
     "clients.followUps.import": {
         input: {
@@ -548,7 +593,7 @@ export type ClientsContractMap = {
             note?: string | undefined;
             sourceNoteId?: string | undefined;
             visibility?: ("private") | ("assigned") | ("global") | undefined;
-            assignedToUserIds?: Array<string> | undefined;
+            assignedToUserIds?: Array<ApiUserId> | undefined;
             type?: ("call") | ("email") | ("meeting") | ("task") | undefined;
             priority?: ("low") | ("normal") | ("high") | undefined;
             repeatRule?: (ClientsFollowUpsCreateInputRepeatRule) | (null) | undefined;
@@ -558,14 +603,14 @@ export type ClientsContractMap = {
         output: {
             id: string;
             outcomes: Array<{
-                clientId: ApiClientId;
+                clientId: string;
                 status: ("succeeded") | ("failed");
                 followUp: (ClientsFollowUpsCompleteOutput) | (null);
                 error: ({
                     code: string;
                     message: string;
                     context: ({
-                        clientId: ApiClientId;
+                        clientId: string;
                         sourceNoteId: (string) | (null);
                     }) | (null);
                 }) | (null);
@@ -576,14 +621,15 @@ export type ClientsContractMap = {
                 failed: number;
             };
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("VALIDATION_ERROR") | ("REPEAT_END_BEFORE_START")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "REPEAT_END_BEFORE_START">;
     };
     "clients.followUps.list": {
         input: {
-            clientId?: ApiClientId | undefined;
+            include?: Array<("assignedToUsers") | ("client") | ("repeatRule") | ("createdByUser") | ("completedByUser") | ("deletedByUser") | ("missedCall") | ("assignedToUserIds")> | undefined;
+            clientId?: string | undefined;
             dealId?: string | undefined;
             assignedToUserId?: string | undefined;
-            status?: ("open") | ("completed") | undefined;
+            status?: ("open") | ("completed") | ("deleted") | undefined;
             followUpStartAt?: string | undefined;
             followUpEndAt?: string | undefined;
             includeDeleted?: boolean | undefined;
@@ -594,7 +640,7 @@ export type ClientsContractMap = {
             items: Array<ClientsFollowUpsListOutputItems>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR") | ("VALIDATION_ERROR") | ("FORBIDDEN")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
     };
     "clients.followUps.manager.transferOwnership": {
         input: {
@@ -614,7 +660,7 @@ export type ClientsContractMap = {
             skippedCount: number;
             followUps: Array<ClientsFollowUpsListOutputItems>;
             outcomes: Array<{
-                clientId: ApiClientId;
+                clientId: string;
                 status: ("succeeded") | ("failed") | ("skipped");
                 error: ({
                     code: string;
@@ -623,7 +669,7 @@ export type ClientsContractMap = {
             }>;
             id: string;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("VALIDATION_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
     };
     "clients.followUps.occurrences.update": {
         input: {
@@ -633,7 +679,7 @@ export type ClientsContractMap = {
             confirm?: true | undefined;
         };
         output: ClientsFollowUpsCompleteOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("FOLLOW_UP_NOT_REPEATING") | ("FOLLOW_UP_ALREADY_COMPLETED") | ("AUTOMATION_TRIGGER_DISPATCHER_UNAVAILABLE") | ("PROVIDER_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "FOLLOW_UP_NOT_REPEATING" | "FOLLOW_UP_ALREADY_COMPLETED" | "AUTOMATION_TRIGGER_DISPATCHER_UNAVAILABLE" | "PROVIDER_ERROR">;
     };
     "clients.followUps.ownerCounts.list": {
         input: {
@@ -643,7 +689,7 @@ export type ClientsContractMap = {
         output: {
             items: Array<{
                 user: {
-                    id: string;
+                    id: ApiUserId;
                     name: (string) | (null);
                     email: string;
                     firstName: (string) | (null);
@@ -655,29 +701,29 @@ export type ClientsContractMap = {
             }>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
     };
     "clients.followUps.restore": {
         input: {
             followUpId: string;
-            clientId: ApiClientId;
+            clientId: string;
         } & {
             confirm?: true | undefined;
         };
         output: ClientsFollowUpsCompleteOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
     };
     "clients.followUps.update": {
         input: {
             followUpId?: string | undefined;
             target?: {
-                clientId: ApiClientId;
+                clientId: string;
                 select: "newest_open";
             } | undefined;
             followUpAt?: string | undefined;
             note?: string | undefined;
             visibility?: ("private") | ("assigned") | ("global") | undefined;
-            assignedToUserIds?: Array<string> | undefined;
+            assignedToUserIds?: Array<ApiUserId> | undefined;
             type?: ("call") | ("email") | ("meeting") | ("task") | undefined;
             priority?: ("low") | ("normal") | ("high") | undefined;
             dealId?: (string) | (null) | undefined;
@@ -688,15 +734,15 @@ export type ClientsContractMap = {
             confirm?: true | undefined;
         };
         output: ClientsFollowUpsCompleteOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("VALIDATION_ERROR") | ("RECURRING_FOLLOW_UP_REQUIRES_COMPLETE") | ("AUTOMATION_TRIGGER_DISPATCHER_UNAVAILABLE") | ("DEAL_NOT_FOUND") | ("DEAL_CLIENT_MISMATCH") | ("PROVIDER_ERROR") | ("REPEAT_END_BEFORE_START")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "RECURRING_FOLLOW_UP_REQUIRES_COMPLETE" | "AUTOMATION_TRIGGER_DISPATCHER_UNAVAILABLE" | "DEAL_NOT_FOUND" | "DEAL_CLIENT_MISMATCH" | "PROVIDER_ERROR" | "REPEAT_END_BEFORE_START">;
     };
     "clients.get": {
         input: {
-            clientId: ApiClientId;
+            clientId: string;
         };
         output: {
-            id: string;
-            ownerUserId: (string) | (null);
+            id: ApiClientId;
+            ownerUserId: (ApiUserId) | (null);
             email: (string) | (null);
             firstName: string;
             lastName: string;
@@ -760,9 +806,10 @@ export type ClientsContractMap = {
                 canEdit: boolean;
                 canDelete: boolean;
                 canAssignOwner: boolean;
+                ownerAssignmentMode: (("none") | ("self") | ("any")) | (null);
             };
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "clients.import.documentAttachments.create": {
         input: {
@@ -778,7 +825,7 @@ export type ClientsContractMap = {
             created: number;
             skipped: number;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FIELD_MISMATCH") | ("IMPORT_ALREADY_REVERTED") | ("IMPORT_DOCUMENTS_TOO_LARGE") | ("IMPORT_DOCUMENT_TOO_LARGE") | ("IMPORT_FILE_SOURCE_NOT_CONFIGURED") | ("IMPORT_JOB_NOT_FINISHED") | ("IMPORT_TOO_MANY_DOCUMENTS") | ("IMPORT_TOO_MANY_ROWS") | ("INVALID_IMPORT_FILE") | ("INVALID_INPUT") | ("INVALID_QUOTE") | ("UNSUPPORTED_OPERATION") | ("UNTERMINATED_QUOTE")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "FIELD_MISMATCH" | "IMPORT_ALREADY_REVERTED" | "IMPORT_DOCUMENTS_TOO_LARGE" | "IMPORT_DOCUMENT_TOO_LARGE" | "IMPORT_FILE_SOURCE_NOT_CONFIGURED" | "IMPORT_JOB_NOT_FINISHED" | "IMPORT_TOO_MANY_DOCUMENTS" | "IMPORT_TOO_MANY_ROWS" | "INVALID_IMPORT_FILE" | "INVALID_INPUT" | "INVALID_QUOTE" | "UNSUPPORTED_OPERATION" | "UNTERMINATED_QUOTE">;
     };
     "clients.import.jobs.get": {
         input: {
@@ -811,7 +858,7 @@ export type ClientsContractMap = {
             }>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "clients.import.reverts.create": {
         input: {
@@ -831,7 +878,7 @@ export type ClientsContractMap = {
             restored: number;
             alreadyRemoved: number;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("IMPORT_JOB_NOT_FINISHED") | ("IMPORT_NOTHING_TO_REVERT") | ("IMPORT_REVERT_BLOCKED") | ("IMPORT_REVERT_CONSENT_REFUSED") | ("IMPORT_REVERT_EMAIL_IN_USE") | ("IMPORT_REVERT_IN_PROGRESS") | ("IMPORT_REVERT_UNAVAILABLE")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "CLIENT_EDIT_NOT_OWNER" | "IMPORT_JOB_NOT_FINISHED" | "IMPORT_NOTHING_TO_REVERT" | "IMPORT_REVERT_BLOCKED" | "IMPORT_REVERT_CONSENT_REFUSED" | "IMPORT_REVERT_EMAIL_IN_USE" | "IMPORT_REVERT_IN_PROGRESS" | "IMPORT_REVERT_UNAVAILABLE">;
     };
     "clients.import.rowExports.get": {
         input: {
@@ -847,7 +894,7 @@ export type ClientsContractMap = {
             rowCount: number;
             truncated: boolean;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "clients.import.rows.get": {
         input: {
@@ -861,6 +908,9 @@ export type ClientsContractMap = {
             id: string;
             items: Array<{
                 row: number;
+                sourceRow: (number) | (null);
+                sourceInput: (string) | (null);
+                sourceInputIndex: (number) | (null);
                 entityType: ("client") | ("deal") | ("note") | ("document");
                 entityIndex: number;
                 outcome: ("created") | ("updated") | ("skipped") | ("invalid") | ("failed");
@@ -881,7 +931,7 @@ export type ClientsContractMap = {
             total: number;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_INPUT")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_INPUT">;
     };
     "clients.inboundAssignment.get": {
         input: Record<string, never>;
@@ -891,7 +941,7 @@ export type ClientsContractMap = {
             fixedUserId: (string) | (null);
             memberUserIds: Array<string>;
             candidates: Array<{
-                userId: ApiUserId;
+                userId: string;
                 displayName: string;
             }>;
             sla: ClientsInboundAssignmentGetOutputSla;
@@ -899,7 +949,7 @@ export type ClientsContractMap = {
                 canManage: boolean;
             };
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "clients.inboundAssignment.update": {
         input: {
@@ -928,7 +978,7 @@ export type ClientsContractMap = {
             fixedUserId: (string) | (null);
             memberUserIds: Array<string>;
             candidates: Array<{
-                userId: ApiUserId;
+                userId: string;
                 displayName: string;
             }>;
             sla: ClientsInboundAssignmentGetOutputSla;
@@ -936,28 +986,28 @@ export type ClientsContractMap = {
                 canManage: boolean;
             };
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("FORBIDDEN") | ("INBOUND_ASSIGNMENT_INVALID") | ("CLIENT_OWNER_NOT_MEMBER")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "INBOUND_ASSIGNMENT_INVALID" | "CLIENT_OWNER_NOT_MEMBER">;
     };
     "clients.lifecycle.blocks.create": {
         input: {
-            clientId: ApiClientId;
+            clientId: string;
             expectedVersion: number;
             reason: ("manual_review") | ("fraud_risk") | ("abuse") | ("spam") | ("payment_issue") | ("duplicate") | ("invalid_contact_data") | ("other");
         } & {
             confirm?: true | undefined;
         };
         output: ClientsDeleteOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("CLIENT_EDIT_NOT_OWNER") | ("CONFLICT") | ("INVALID_STATE") | ("AUTOMATION_TRIGGER_DISPATCHER_UNAVAILABLE")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "IDEMPOTENCY_KEY_REQUIRED" | "CLIENT_EDIT_NOT_OWNER" | "CONFLICT" | "INVALID_STATE" | "AUTOMATION_TRIGGER_DISPATCHER_UNAVAILABLE">;
     };
     "clients.lifecycle.blocks.delete": {
         input: {
-            clientId: ApiClientId;
+            clientId: string;
             expectedVersion: number;
         } & {
             confirm?: true | undefined;
         };
         output: ClientsDeleteOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("CONFLICT") | ("INVALID_STATE") | ("AUTOMATION_TRIGGER_DISPATCHER_UNAVAILABLE")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "IDEMPOTENCY_KEY_REQUIRED" | "CONFLICT" | "INVALID_STATE" | "AUTOMATION_TRIGGER_DISPATCHER_UNAVAILABLE">;
     };
     "clients.list": {
         input: {
@@ -985,12 +1035,12 @@ export type ClientsContractMap = {
             includeCustomFields?: boolean | undefined;
             includeTags?: boolean | undefined;
             limit?: number | undefined;
-            include?: Array<("attribution") | ("emails") | ("engagement") | ("leadScore") | ("match") | ("phones") | ("utm")> | undefined;
+            include?: Array<("address") | ("disqualificationReasonText") | ("billingCcEmails") | ("attribution") | ("emails") | ("engagement") | ("leadScore") | ("match") | ("phones") | ("utm") | ("owner") | ("editCapabilities") | ("vatId") | ("buyerReference") | ("recommender") | ("birthDate") | ("gadSource") | ("archivedAt") | ("permanentDeletionAt") | ("engagementStatus") | ("lastEngagedAt") | ("unengagedCampaignCount") | ("unengagedStartAt") | ("reEngagementSentAt")> | undefined;
         };
         output: {
             items: Array<{
-                id: string;
-                ownerUserId: (string) | (null);
+                id: ApiClientId;
+                ownerUserId: (ApiUserId) | (null);
                 email: (string) | (null);
                 firstName: string;
                 lastName: string;
@@ -1050,11 +1100,12 @@ export type ClientsContractMap = {
                     displayName: string;
                 }) | (null);
                 blocked: boolean;
-                editCapabilities: {
+                editCapabilities: ({
                     canEdit: boolean;
                     canDelete: boolean;
                     canAssignOwner: boolean;
-                };
+                    ownerAssignmentMode: (("none") | ("self") | ("any")) | (null);
+                }) | (null);
                 match: ({
                     score: number;
                     matchedFields: Array<{
@@ -1078,15 +1129,15 @@ export type ClientsContractMap = {
             }>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR") | ("VALIDATION_ERROR") | ("CLIENT_OWNER_FILTER_INVALID")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR" | "CLIENT_OWNER_FILTER_INVALID">;
     };
     "clients.mergePreviews.get": {
         input: {
-            keepClientId: string;
-            mergeClientIds: Array<string>;
+            keepClientId: ApiClientId;
+            mergeClientIds: Array<ApiClientId>;
         };
         output: {
-            id: string;
+            id: ApiClientId;
             clients: Array<{
                 clientId: ApiClientId;
                 kept: boolean;
@@ -1126,107 +1177,107 @@ export type ClientsContractMap = {
                 scalars: {
                     firstName: {
                         value: (string) | (null);
-                        sourceClientId: (string) | (null);
+                        sourceClientId: (ApiClientId) | (null);
                     };
                     lastName: {
                         value: (string) | (null);
-                        sourceClientId: (string) | (null);
+                        sourceClientId: (ApiClientId) | (null);
                     };
                     email: {
                         value: (string) | (null);
-                        sourceClientId: (string) | (null);
+                        sourceClientId: (ApiClientId) | (null);
                     };
                     phoneNumber: {
                         value: (string) | (null);
-                        sourceClientId: (string) | (null);
+                        sourceClientId: (ApiClientId) | (null);
                     };
                     company: {
                         value: (string) | (null);
-                        sourceClientId: (string) | (null);
+                        sourceClientId: (ApiClientId) | (null);
                     };
                     vatId: {
                         value: (string) | (null);
-                        sourceClientId: (string) | (null);
+                        sourceClientId: (ApiClientId) | (null);
                     };
                     buyerReference: {
                         value: (string) | (null);
-                        sourceClientId: (string) | (null);
+                        sourceClientId: (ApiClientId) | (null);
                     };
                     birthDateResolution: {
                         birthDate: (string) | (null);
-                        sourceClientId: (string) | (null);
+                        sourceClientId: (ApiClientId) | (null);
                     };
                     recommender: {
                         value: (string) | (null);
-                        sourceClientId: (string) | (null);
+                        sourceClientId: (ApiClientId) | (null);
                     };
                     addressStreet: {
                         value: (string) | (null);
-                        sourceClientId: (string) | (null);
+                        sourceClientId: (ApiClientId) | (null);
                     };
                     addressPostal: {
                         value: (string) | (null);
-                        sourceClientId: (string) | (null);
+                        sourceClientId: (ApiClientId) | (null);
                     };
                     addressCity: {
                         value: (string) | (null);
-                        sourceClientId: (string) | (null);
+                        sourceClientId: (ApiClientId) | (null);
                     };
                     addressState: {
                         value: (string) | (null);
-                        sourceClientId: (string) | (null);
+                        sourceClientId: (ApiClientId) | (null);
                     };
                     addressCountry: {
                         value: (string) | (null);
-                        sourceClientId: (string) | (null);
+                        sourceClientId: (ApiClientId) | (null);
                     };
                     source: {
                         value: (string) | (null);
-                        sourceClientId: (string) | (null);
+                        sourceClientId: (ApiClientId) | (null);
                     };
                 };
                 customFields: Array<{
                     fieldId: string;
-                    sourceClientId: string;
+                    sourceClientId: ApiClientId;
                     value: (string) | (number) | (boolean) | (null);
                 }>;
             };
             recordCounts: Record<string, number>;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("CLIENT_MERGE_SAME_CLIENT") | ("CLIENT_MERGE_DUPLICATE_CLIENT") | ("CLIENT_MERGE_CLIENT_ARCHIVED") | ("CONFIGURATION_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode | "CLIENT_MERGE_SAME_CLIENT" | "CLIENT_MERGE_DUPLICATE_CLIENT" | "CLIENT_MERGE_CLIENT_ARCHIVED" | "CONFIGURATION_ERROR">;
     };
     "clients.merges.create": {
         input: {
-            keepClientId: string;
-            mergeClientIds: Array<string>;
+            keepClientId: ApiClientId;
+            mergeClientIds: Array<ApiClientId>;
             fieldChoices?: {
-                firstName?: string | undefined;
-                lastName?: string | undefined;
-                email?: string | undefined;
-                phoneNumber?: string | undefined;
-                company?: string | undefined;
-                vatId?: string | undefined;
-                buyerReference?: string | undefined;
-                birthDateClientId?: string | undefined;
-                recommender?: string | undefined;
-                addressStreet?: string | undefined;
-                addressPostal?: string | undefined;
-                addressCity?: string | undefined;
-                addressState?: string | undefined;
-                addressCountry?: string | undefined;
-                source?: string | undefined;
+                firstName?: ApiClientId | undefined;
+                lastName?: ApiClientId | undefined;
+                email?: ApiClientId | undefined;
+                phoneNumber?: ApiClientId | undefined;
+                company?: ApiClientId | undefined;
+                vatId?: ApiClientId | undefined;
+                buyerReference?: ApiClientId | undefined;
+                birthDateClientId?: ApiClientId | undefined;
+                recommender?: ApiClientId | undefined;
+                addressStreet?: ApiClientId | undefined;
+                addressPostal?: ApiClientId | undefined;
+                addressCity?: ApiClientId | undefined;
+                addressState?: ApiClientId | undefined;
+                addressCountry?: ApiClientId | undefined;
+                source?: ApiClientId | undefined;
             } | undefined;
-            customFieldChoices?: Record<string, string> | undefined;
+            customFieldChoices?: Record<string, ApiClientId> | undefined;
         } & {
             confirm?: true | undefined;
         };
         output: {
-            id: string;
+            id: ApiClientId;
             client: ClientsBatchDeleteOutputClients;
-            mergedClientIds: Array<string>;
+            mergedClientIds: Array<ApiClientId>;
             movedCounts: Record<string, number>;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("CLIENT_EDIT_NOT_OWNER") | ("CLIENT_MERGE_SAME_CLIENT") | ("CLIENT_MERGE_DUPLICATE_CLIENT") | ("CLIENT_MERGE_CLIENT_ARCHIVED") | ("CLIENT_MERGE_FIELD_CHOICE_INVALID") | ("CONFIGURATION_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "CLIENT_EDIT_NOT_OWNER" | "CLIENT_MERGE_SAME_CLIENT" | "CLIENT_MERGE_DUPLICATE_CLIENT" | "CLIENT_MERGE_CLIENT_ARCHIVED" | "CLIENT_MERGE_FIELD_CHOICE_INVALID" | "CONFIGURATION_ERROR">;
     };
     "clients.notes.batchGet": {
         input: {
@@ -1235,17 +1286,17 @@ export type ClientsContractMap = {
         };
         output: {
             items: Array<{
-                clientId: ApiClientId;
+                clientId: string;
                 notes: Array<ClientsNotesBatchGetOutputNotes>;
                 totalCount: number;
                 truncated: boolean;
             }>;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "clients.notes.create": {
         input: {
-            clientId: ApiClientId;
+            clientId: string;
             dealId?: string | undefined;
             title?: string | undefined;
             content: string;
@@ -1256,7 +1307,7 @@ export type ClientsContractMap = {
             confirm?: true | undefined;
         };
         output: ClientsNotesBatchGetOutputNotes;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("AUTOMATION_TRIGGER_DISPATCHER_UNAVAILABLE") | ("DEAL_NOT_FOUND") | ("DEAL_CLIENT_MISMATCH") | ("PROVIDER_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "AUTOMATION_TRIGGER_DISPATCHER_UNAVAILABLE" | "DEAL_NOT_FOUND" | "DEAL_CLIENT_MISMATCH" | "PROVIDER_ERROR">;
     };
     "clients.notes.delete": {
         input: {
@@ -1265,12 +1316,12 @@ export type ClientsContractMap = {
             confirm?: true | undefined;
         };
         output: ClientsNotesBatchGetOutputNotes;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
     };
     "clients.notes.get": {
         input: {
             noteId: string;
-            clientId: ApiClientId;
+            clientId: string;
         };
         output: {
             id: string;
@@ -1284,7 +1335,7 @@ export type ClientsContractMap = {
             noteType: string;
             pinnedAt: (string) | (null);
             mentionedUserIds: Array<string>;
-            editedByUserIds: Array<string>;
+            editedByUserIds: Array<ApiUserId>;
             createdAt: string;
             updatedAt: string;
             deletedAt: (string) | (null);
@@ -1296,11 +1347,12 @@ export type ClientsContractMap = {
                 bodyOwner: ("operation") | ("collaboration");
             };
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "clients.notes.list": {
         input: {
-            clientId: ApiClientId;
+            clientId: string;
+            include?: Array<"contentPreview"> | undefined;
             dealId?: string | undefined;
             cursor?: string | undefined;
             limit?: number | undefined;
@@ -1319,7 +1371,7 @@ export type ClientsContractMap = {
                 noteType: string;
                 pinnedAt: (string) | (null);
                 mentionedUserIds: Array<string>;
-                editedByUserIds: Array<string>;
+                editedByUserIds: Array<ApiUserId>;
                 createdAt: string;
                 updatedAt: string;
                 deletedAt: (string) | (null);
@@ -1329,7 +1381,7 @@ export type ClientsContractMap = {
             }>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
     };
     "clients.notes.update": {
         input: {
@@ -1338,18 +1390,18 @@ export type ClientsContractMap = {
             content?: string | undefined;
             mentionedUserIds?: Array<string> | undefined;
             pinned?: boolean | undefined;
-            clientId: ApiClientId;
+            clientId: string;
             title?: (string) | (null) | undefined;
             contentPreview?: (string) | (null) | undefined;
         } & {
             confirm?: true | undefined;
         };
         output: ClientsNotesBatchGetOutputNotes;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("CONFLICT") | ("SNAPSHOT_NOT_CREATED") | ("COLLABORATION_PROJECTION_CONFLICT") | ("AUTOMATION_TRIGGER_DISPATCHER_UNAVAILABLE") | ("DEAL_NOT_FOUND") | ("DEAL_CLIENT_MISMATCH") | ("PROVIDER_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "CONFLICT" | "SNAPSHOT_NOT_CREATED" | "COLLABORATION_PROJECTION_CONFLICT" | "AUTOMATION_TRIGGER_DISPATCHER_UNAVAILABLE" | "DEAL_NOT_FOUND" | "DEAL_CLIENT_MISMATCH" | "PROVIDER_ERROR">;
     };
     "clients.owner.batchUpdate": {
         input: {
-            ownerUserId: (string) | (null);
+            ownerUserId: (ApiUserId) | (null);
             clientIds?: Array<string> | undefined;
             filter?: ClientsOwnerBatchUpdateInputFilter | undefined;
         } & {
@@ -1359,7 +1411,7 @@ export type ClientsContractMap = {
             matchedCount: number;
             changedClientIds: Array<string>;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("CLIENT_OWNER_NOT_MEMBER") | ("CLIENT_OWNER_FILTER_INVALID") | ("CLIENT_OWNER_BULK_TOO_LARGE") | ("CLIENT_ASSIGN_NOT_ALLOWED") | ("CLIENT_EDIT_NOT_OWNER") | ("CONFLICT") | ("PROVIDER_ERROR") | ("AUTOMATION_TRIGGER_DISPATCHER_UNAVAILABLE")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "CLIENT_OWNER_NOT_MEMBER" | "CLIENT_OWNER_FILTER_INVALID" | "CLIENT_OWNER_BULK_TOO_LARGE" | "CLIENT_ASSIGN_NOT_ALLOWED" | "CLIENT_EDIT_NOT_OWNER" | "CONFLICT" | "PROVIDER_ERROR" | "AUTOMATION_TRIGGER_DISPATCHER_UNAVAILABLE">;
     };
     "clients.owner.bulkJobs.create": {
         input: {
@@ -1369,14 +1421,14 @@ export type ClientsContractMap = {
             confirm?: true | undefined;
         };
         output: ClientsOwnerBulkJobsCreateOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("CLIENT_ASSIGN_NOT_ALLOWED") | ("CLIENT_OWNER_FILTER_INVALID") | ("CLIENT_OWNER_NOT_MEMBER")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "CLIENT_ASSIGN_NOT_ALLOWED" | "CLIENT_OWNER_FILTER_INVALID" | "CLIENT_OWNER_NOT_MEMBER">;
     };
     "clients.owner.bulkJobs.get": {
         input: {
             jobId: string;
         };
         output: ClientsOwnerBulkJobsCreateOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "clients.public.checkoutOtps.create": {
         input: {
@@ -1389,7 +1441,7 @@ export type ClientsContractMap = {
             channel: ("email") | ("sms");
             channelHint: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("VALIDATION_ERROR") | ("NO_CHANNELS_AVAILABLE")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "NO_CHANNELS_AVAILABLE">;
     };
     "clients.public.checkoutOtps.verify": {
         input: {
@@ -1413,11 +1465,11 @@ export type ClientsContractMap = {
                 }) | (null);
             };
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NO_OTP") | ("INVALID_CODE") | ("INVALID_OR_EXPIRED") | ("MAX_ATTEMPTS")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "NO_OTP" | "INVALID_CODE" | "INVALID_OR_EXPIRED" | "MAX_ATTEMPTS">;
     };
     "clients.recipients.get": {
         input: {
-            clientId: ApiClientId;
+            clientId: string;
             kind: ("email") | ("phone");
             purpose?: ("general") | ("invoice") | ("payment") | undefined;
         };
@@ -1440,7 +1492,7 @@ export type ClientsContractMap = {
                 default: boolean;
             }>;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "clients.restore": {
         input: {
@@ -1451,18 +1503,18 @@ export type ClientsContractMap = {
         output: {
             clients: Array<ClientsBatchDeleteOutputClients>;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("NOT_IN_TRASH") | ("CONFLICT")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "NOT_IN_TRASH" | "CONFLICT">;
     };
     "clients.revenueJourney.get": {
         input: {
-            clientId?: ApiClientId | undefined;
+            clientId?: string | undefined;
             offerId?: string | undefined;
             timeZone: string;
             nowAt?: string | undefined;
         };
         output: {
             id: string;
-            clientId: (ApiClientId) | (null);
+            clientId: (string) | (null);
             offerId: (string) | (null);
             stage: ("empty") | ("pre_offer") | ("offer_pending") | ("offer_accepted") | ("contract_required") | ("payment_required") | ("paid_finalized") | ("failed_recoverable") | ("stale");
             reasonCode: ("no_commercial_work") | ("offer_draft") | ("offer_awaiting_response") | ("offer_viewed") | ("offer_accepted") | ("contract_awaiting_signature") | ("contract_email_delivery_failed") | ("contract_sms_delivery_failed") | ("contract_terminal") | ("invoice_terminal") | ("payment_due") | ("payment_processing") | ("payment_requires_action") | ("payment_failed") | ("journey_complete") | ("journey_stale") | ("action_not_permitted");
@@ -1523,7 +1575,7 @@ export type ClientsContractMap = {
                 candidatesTruncated: boolean;
             };
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("VALIDATION_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "clients.status.batchUpdate": {
         input: {
@@ -1537,12 +1589,12 @@ export type ClientsContractMap = {
         output: {
             clients: Array<ClientsBatchDeleteOutputClients>;
             outcomes: Array<{
-                clientId: ApiClientId;
+                clientId: string;
                 status: "succeeded";
                 client: ClientsBatchDeleteOutputClients;
             }>;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("CONFLICT")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "CONFLICT">;
     };
     "clients.tags.batchCreate": {
         input: {
@@ -1555,7 +1607,7 @@ export type ClientsContractMap = {
             matchedCount: number;
             changedClientIds: Array<string>;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("CLIENT_EDIT_NOT_OWNER") | ("AUTOMATION_TRIGGER_DISPATCHER_UNAVAILABLE") | ("PROVIDER_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "CLIENT_EDIT_NOT_OWNER" | "AUTOMATION_TRIGGER_DISPATCHER_UNAVAILABLE" | "PROVIDER_ERROR">;
     };
     "clients.tags.batchDelete": {
         input: {
@@ -1568,7 +1620,7 @@ export type ClientsContractMap = {
             matchedCount: number;
             changedClientIds: Array<string>;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("CLIENT_EDIT_NOT_OWNER") | ("AUTOMATION_TRIGGER_DISPATCHER_UNAVAILABLE") | ("PROVIDER_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "CLIENT_EDIT_NOT_OWNER" | "AUTOMATION_TRIGGER_DISPATCHER_UNAVAILABLE" | "PROVIDER_ERROR">;
     };
     "clients.tags.bulkJobs.create": {
         input: {
@@ -1579,7 +1631,7 @@ export type ClientsContractMap = {
             confirm?: true | undefined;
         };
         output: ClientsTagsBulkJobsCreateOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("CLIENT_OWNER_FILTER_INVALID") | ("CLIENT_EDIT_NOT_OWNER") | ("INVALID_STATE")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "IDEMPOTENCY_KEY_REQUIRED" | "CLIENT_OWNER_FILTER_INVALID" | "CLIENT_EDIT_NOT_OWNER" | "INVALID_STATE">;
     };
     "clients.tags.bulkJobs.estimate": {
         input: {
@@ -1588,14 +1640,14 @@ export type ClientsContractMap = {
         output: {
             matchingCount: number;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("CLIENT_OWNER_FILTER_INVALID")>;
+        error: ApiOperationError<StandardApiErrorCode | "CLIENT_OWNER_FILTER_INVALID">;
     };
     "clients.tags.bulkJobs.get": {
         input: {
             jobId: string;
         };
         output: ClientsTagsBulkJobsCreateOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "clients.tags.color.update": {
         input: {
@@ -1611,7 +1663,7 @@ export type ClientsContractMap = {
             createdAt: string;
             updatedAt: string;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("FORBIDDEN")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
     };
     "clients.tags.delete": {
         input: {
@@ -1620,7 +1672,7 @@ export type ClientsContractMap = {
             confirm?: true | undefined;
         };
         output: Record<string, never>;
-        error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("FORBIDDEN") | ("TAG_IN_USE_BY_AUTOMATIONS") | ("TAG_BULK_LIMIT_EXCEEDED") | ("TAG_REFERENCE_CHECK_UNAVAILABLE") | ("AUTOMATION_TRIGGER_DISPATCHER_UNAVAILABLE") | ("PROVIDER_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "TAG_IN_USE_BY_AUTOMATIONS" | "TAG_BULK_LIMIT_EXCEEDED" | "TAG_REFERENCE_CHECK_UNAVAILABLE" | "AUTOMATION_TRIGGER_DISPATCHER_UNAVAILABLE" | "PROVIDER_ERROR">;
     };
     "clients.tags.list": {
         input: {
@@ -1638,7 +1690,7 @@ export type ClientsContractMap = {
             }>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
     };
     "clients.tags.merges.create": {
         input: {
@@ -1651,7 +1703,7 @@ export type ClientsContractMap = {
             id: string;
             changedClientIds: Array<string>;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("FORBIDDEN") | ("TAG_BULK_LIMIT_EXCEEDED") | ("TAG_REFERENCE_CHECK_UNAVAILABLE") | ("AUTOMATION_TRIGGER_DISPATCHER_UNAVAILABLE") | ("PROVIDER_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "TAG_BULK_LIMIT_EXCEEDED" | "TAG_REFERENCE_CHECK_UNAVAILABLE" | "AUTOMATION_TRIGGER_DISPATCHER_UNAVAILABLE" | "PROVIDER_ERROR">;
     };
     "clients.tags.name.update": {
         input: {
@@ -1667,7 +1719,7 @@ export type ClientsContractMap = {
             createdAt: string;
             updatedAt: string;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("VALIDATION_ERROR") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("FORBIDDEN") | ("TAG_NAME_TAKEN")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "TAG_NAME_TAKEN">;
     };
     "clients.tags.update": {
         input: {
@@ -1682,19 +1734,20 @@ export type ClientsContractMap = {
             createdAt: string;
             updatedAt: string;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
     };
     "clients.touchpoints.get": {
         input: {
-            clientId: ApiClientId;
+            clientId: string;
             touchpointId: string;
         };
         output: ClientsTouchpointsGetOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "clients.touchpoints.list": {
         input: {
-            clientId: ApiClientId;
+            include?: Array<("utm.content") | ("utm.source") | ("utm.medium") | ("utm.campaign") | ("utm.term") | ("utm.campaignId") | ("clickIds.fbc") | ("clickIds.oppref") | ("clickIds.gclid") | ("clickIds.gbraid") | ("clickIds.wbraid") | ("clickIds.fbclid") | ("clickIds.ttclid") | ("clickIds.ctwaClid") | ("ad.providerAccountId") | ("ad.campaignId") | ("ad.campaignName") | ("ad.adGroupId") | ("ad.adGroupName") | ("ad.adId") | ("ad.adName") | ("referrer") | ("visitorId")> | undefined;
+            clientId: string;
             orderBy?: ("occurredAt asc") | ("occurredAt desc") | undefined;
             limit?: number | undefined;
             cursor?: string | undefined;
@@ -1703,11 +1756,11 @@ export type ClientsContractMap = {
             items: Array<ClientsTouchpointsGetOutput>;
             nextCursor: (string) | (null);
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("INVALID_CURSOR")>;
+        error: ApiOperationError<StandardApiErrorCode | "INVALID_CURSOR">;
     };
     "clients.update": {
         input: {
-            clientId: ApiClientId;
+            clientId: string;
             ownerUserId?: (string) | (null) | undefined;
             email?: ((string) | (null)) | (null) | undefined;
             firstName?: string | undefined;
@@ -1746,11 +1799,11 @@ export type ClientsContractMap = {
             confirm?: true | undefined;
         };
         output: ClientsCreateOutput;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("CONFLICT") | ("VALIDATION_ERROR") | ("PROVIDER_ERROR") | ("INVALID_STATE") | ("CLIENT_CONSENT_RECORDER_REQUIRED") | ("CLIENT_OWNER_NOT_MEMBER") | ("CONFIGURATION_ERROR") | ("AUTOMATION_TRIGGER_DISPATCHER_UNAVAILABLE")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "IDEMPOTENCY_KEY_REQUIRED" | "CONFLICT" | "PROVIDER_ERROR" | "INVALID_STATE" | "CLIENT_CONSENT_RECORDER_REQUIRED" | "CLIENT_OWNER_NOT_MEMBER" | "CONFIGURATION_ERROR" | "AUTOMATION_TRIGGER_DISPATCHER_UNAVAILABLE">;
     };
     "clients.uploadLinks.shareLinks.create": {
         input: {
-            clientId: ApiClientId;
+            clientId: string;
             folderId?: (string) | (null) | undefined;
             expiresInDays?: number | undefined;
             maxFiles?: number | undefined;
@@ -1770,21 +1823,21 @@ export type ClientsContractMap = {
             createdAt: string;
             updatedAt: string;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("CONFLICT")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED" | "CONFLICT">;
     };
     "clients.uploadLinks.shareLinks.delete": {
         input: {
-            clientId: ApiClientId;
+            clientId: string;
             linkId: string;
         } & {
             confirm?: true | undefined;
         };
         output: Record<string, never>;
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
     };
     "clients.uploadLinks.shareLinks.get": {
         input: {
-            clientId: ApiClientId;
+            clientId: string;
         };
         output: {
             id: string;
@@ -1799,11 +1852,11 @@ export type ClientsContractMap = {
             createdAt: string;
             updatedAt: string;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode>;
     };
     "clients.uploadLinks.shareLinks.update": {
         input: {
-            clientId: ApiClientId;
+            clientId: string;
             folderId?: (string) | (null) | undefined;
             expiresInDays?: number | undefined;
             maxFiles?: number | undefined;
@@ -1824,15 +1877,15 @@ export type ClientsContractMap = {
             createdAt: string;
             updatedAt: string;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("NOT_FOUND") | ("CONFIRMATION_REQUIRED") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("INVALID_STATE") | ("IDEMPOTENCY_KEY_REQUIRED") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR")>;
+        error: ApiOperationError<StandardApiErrorCode | "CONFIRMATION_REQUIRED" | "INVALID_STATE" | "IDEMPOTENCY_KEY_REQUIRED">;
     };
     "clients.websiteJourney.get": {
         input: {
-            clientId: ApiClientId;
+            clientId: string;
         };
         output: {
             id: string;
-            clientId: ApiClientId;
+            clientId: string;
             eventStoreConfigured: boolean;
             firstSeenAt: (string) | (null);
             lastSeenAt: (string) | (null);
@@ -1884,11 +1937,11 @@ export type ClientsContractMap = {
             }>;
             truncated: boolean;
         };
-        error: ApiOperationError<("AUTH_ERROR") | ("FORBIDDEN") | ("VALIDATION_ERROR") | ("RATE_LIMIT") | ("IDEMPOTENCY_CONFLICT") | ("IDEMPOTENCY_IN_PROGRESS") | ("UPGRADE_REQUIRED") | ("SUBSCRIPTION_INACTIVE") | ("MOBILE_APP_UPDATE_REQUIRED") | ("WORKSPACE_NOT_PROVISIONED") | ("INTERNAL_ERROR") | ("NOT_FOUND") | ("ANALYTICS_EVENT_STORE_UNAVAILABLE")>;
+        error: ApiOperationError<StandardApiErrorCode | "ANALYTICS_EVENT_STORE_UNAVAILABLE">;
     };
 };
 export type ClientsOperationId = keyof ClientsContractMap;
-export declare const clientsOperationIds: readonly ["clients.batchDelete", "clients.capabilities.get", "clients.consent.eventBatches.create", "clients.consent.get", "clients.contactPoints.create", "clients.contactPoints.delete", "clients.contactPoints.primary.update", "clients.contactPoints.update", "clients.create", "clients.customFields.archive", "clients.customFields.list", "clients.customFields.unarchive", "clients.customFields.update", "clients.customFieldValues.update", "clients.delete", "clients.detailSummary.get", "clients.duplicates.dismissals.create", "clients.duplicates.list", "clients.duplicates.matches.list", "clients.editPolicy.get", "clients.editPolicy.update", "clients.followUps.complete", "clients.followUps.create", "clients.followUps.delete", "clients.followUps.due.list", "clients.followUps.import", "clients.followUps.list", "clients.followUps.manager.transferOwnership", "clients.followUps.occurrences.update", "clients.followUps.ownerCounts.list", "clients.followUps.restore", "clients.followUps.update", "clients.get", "clients.import.documentAttachments.create", "clients.import.jobs.get", "clients.import.reverts.create", "clients.import.rowExports.get", "clients.import.rows.get", "clients.inboundAssignment.get", "clients.inboundAssignment.update", "clients.lifecycle.blocks.create", "clients.lifecycle.blocks.delete", "clients.list", "clients.mergePreviews.get", "clients.merges.create", "clients.notes.batchGet", "clients.notes.create", "clients.notes.delete", "clients.notes.get", "clients.notes.list", "clients.notes.update", "clients.owner.batchUpdate", "clients.owner.bulkJobs.create", "clients.owner.bulkJobs.get", "clients.public.checkoutOtps.create", "clients.public.checkoutOtps.verify", "clients.recipients.get", "clients.restore", "clients.revenueJourney.get", "clients.status.batchUpdate", "clients.tags.batchCreate", "clients.tags.batchDelete", "clients.tags.bulkJobs.create", "clients.tags.bulkJobs.estimate", "clients.tags.bulkJobs.get", "clients.tags.color.update", "clients.tags.delete", "clients.tags.list", "clients.tags.merges.create", "clients.tags.name.update", "clients.tags.update", "clients.touchpoints.get", "clients.touchpoints.list", "clients.update", "clients.uploadLinks.shareLinks.create", "clients.uploadLinks.shareLinks.delete", "clients.uploadLinks.shareLinks.get", "clients.uploadLinks.shareLinks.update", "clients.websiteJourney.get"];
+export declare const clientsOperationIds: readonly ["clients.batchDelete", "clients.capabilities.get", "clients.consent.eventBatches.create", "clients.consent.get", "clients.contactPoints.create", "clients.contactPoints.delete", "clients.contactPoints.primary.update", "clients.contactPoints.update", "clients.create", "clients.customFields.archive", "clients.customFields.create", "clients.customFields.list", "clients.customFields.unarchive", "clients.customFields.update", "clients.customFieldValues.batchUpdate", "clients.customFieldValues.update", "clients.delete", "clients.detailSummary.get", "clients.duplicates.dismissals.create", "clients.duplicates.list", "clients.duplicates.matches.list", "clients.editPolicy.get", "clients.editPolicy.update", "clients.followUps.complete", "clients.followUps.create", "clients.followUps.delete", "clients.followUps.due.list", "clients.followUps.import", "clients.followUps.list", "clients.followUps.manager.transferOwnership", "clients.followUps.occurrences.update", "clients.followUps.ownerCounts.list", "clients.followUps.restore", "clients.followUps.update", "clients.get", "clients.import.documentAttachments.create", "clients.import.jobs.get", "clients.import.reverts.create", "clients.import.rowExports.get", "clients.import.rows.get", "clients.inboundAssignment.get", "clients.inboundAssignment.update", "clients.lifecycle.blocks.create", "clients.lifecycle.blocks.delete", "clients.list", "clients.mergePreviews.get", "clients.merges.create", "clients.notes.batchGet", "clients.notes.create", "clients.notes.delete", "clients.notes.get", "clients.notes.list", "clients.notes.update", "clients.owner.batchUpdate", "clients.owner.bulkJobs.create", "clients.owner.bulkJobs.get", "clients.public.checkoutOtps.create", "clients.public.checkoutOtps.verify", "clients.recipients.get", "clients.restore", "clients.revenueJourney.get", "clients.status.batchUpdate", "clients.tags.batchCreate", "clients.tags.batchDelete", "clients.tags.bulkJobs.create", "clients.tags.bulkJobs.estimate", "clients.tags.bulkJobs.get", "clients.tags.color.update", "clients.tags.delete", "clients.tags.list", "clients.tags.merges.create", "clients.tags.name.update", "clients.tags.update", "clients.touchpoints.get", "clients.touchpoints.list", "clients.update", "clients.uploadLinks.shareLinks.create", "clients.uploadLinks.shareLinks.delete", "clients.uploadLinks.shareLinks.get", "clients.uploadLinks.shareLinks.update", "clients.websiteJourney.get"];
 export declare const clientsOperationMetadata: Readonly<Record<ClientsOperationId, PublicApiOperationMetadata>>;
 /** `client.clients` and `createClientsClient()`: methods named without the `clients` prefix. */
 export interface ClientsModuleClient {
@@ -1902,7 +1955,7 @@ export interface ClientsModuleClient {
      * archived again. Always requires confirmation, and the approval preview shows the count and
      * account-scoped client display names.
      *
-     * Operation `clients.batchDelete` (mutation, beta, contract v1).
+     * Operation `clients.batchDelete` (mutation, beta, contract v2).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -1912,9 +1965,6 @@ export interface ClientsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Archive two duplicate client records
      * ```ts
@@ -1990,9 +2040,6 @@ export interface ClientsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CLIENT_EDIT_NOT_OWNER`: The account edit policy is edit_own and the caller does not own a
      *   target client. Recovery: `clients.editPolicy.get`.
      * - `CLIENT_CONSENT_EVIDENCE_ID_NOT_ALLOWED`: Staff consent changes rest on the recording staff
@@ -2087,9 +2134,6 @@ export interface ClientsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: The record changed concurrently or an active client already owns the email.
      *   Recovery: `clients.get`.
      * - `CONTACT_POINT_EMAIL_IN_USE`: Another active client owns the submitted email address. Recovery:
@@ -2151,9 +2195,6 @@ export interface ClientsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: The record changed concurrently or an active client already owns the email.
      *   Recovery: `clients.get`.
      * - `CONTACT_POINT_NOT_FOUND`: The saved address does not belong to the client. Recovery:
@@ -2197,9 +2238,6 @@ export interface ClientsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: The record changed concurrently or an active client already owns the email.
      *   Recovery: `clients.get`.
      * - `CONTACT_POINT_NOT_FOUND`: The saved address does not belong to the client. Recovery:
@@ -2246,9 +2284,6 @@ export interface ClientsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: The record changed concurrently or an active client already owns the email.
      *   Recovery: `clients.get`.
      * - `CONTACT_POINT_EMAIL_IN_USE`: Another active client owns the submitted email address. Recovery:
@@ -2290,8 +2325,9 @@ export interface ClientsModuleClient {
      * Create client.
      *
      * Inserts a new client into the account, records a creation activity, and dispatches
-     * client-created effect triggers (automations, notifications). Requires first and last name;
-     * email, phone, company, address, status, source, attribution, tag ids, and custom field values
+     * client-created effect triggers (automations, notifications). Requires at least one identifying
+     * field: a first or last name, an email, or a phone number (email-only and phone-only leads save
+     * empty names); company, address, status, source, attribution, tag ids, and custom field values
      * are optional. Requires an Idempotency-Key; Flow confirmation follows the effective
      * account/domain autonomy policy, except that an AI agent granting privacyConsent or
      * trackingConsent always needs the person’s confirmation; the consent event records the agent as
@@ -2308,9 +2344,6 @@ export interface ClientsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: The record changed concurrently or an active client already owns the email.
      *   Recovery: `clients.get`.
      * - `PROVIDER_ERROR`: The client write committed but required effect delivery remains pending; read
@@ -2340,14 +2373,14 @@ export interface ClientsModuleClient {
      *
      * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
      */
-    create(input: ClientsContractMap["clients.create"]['input'], options?: RequestOptions): Promise<ClientsContractMap["clients.create"]['output']>;
+    create(input?: ClientsContractMap["clients.create"]['input'], options?: RequestOptions): Promise<ClientsContractMap["clients.create"]['output']>;
     /**
      * Archive clients custom field.
      *
      * Marks an active custom field definition as archived without deleting existing values stored on
      * clients or deals. Restore it with clients.customFields.unarchive.
      *
-     * Operation `clients.customFields.archive` (mutation, beta, contract v2).
+     * Operation `clients.customFields.archive` (mutation, beta, contract v3).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -2357,9 +2390,6 @@ export interface ClientsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Archive a client custom field
      * ```ts
@@ -2372,6 +2402,43 @@ export interface ClientsModuleClient {
      * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
      */
     customFieldsArchive(input: ClientsContractMap["clients.customFields.archive"]['input'], options?: RequestOptions): Promise<ClientsContractMap["clients.customFields.archive"]['output']>;
+    /**
+     * Create clients custom field.
+     *
+     * Adds a single custom field definition for clients (default) or deals and returns it. Other
+     * definitions are never changed or archived, so integrations can provision their fields safely
+     * next to the account owner. A supplied fieldId is kept as the stable key. Fails with CONFLICT
+     * when the key is already used by any client or deal field (recovery:
+     * clients.customFields.unarchive for an archived field of the same target, otherwise
+     * clients.customFields.list) or when an active field of the same target has the same name.
+     * Requires the server canManageCustomFields capability.
+     *
+     * Operation `clients.customFields.create` (mutation, beta, contract v2).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     * - `CONFLICT`: A client or deal custom field already uses this key, or an active field of the same
+     *   target uses this name; an archived field of the same target can be restored instead. Recovery:
+     *   `clients.customFields.list`.
+     *
+     * @example Provision an integration field with a stable key
+     * ```ts
+     * await moreflow.clients.customFieldsCreate({
+     *   fieldId: "pitchlane_video_url",
+     *   name: "Pitchlane video URL",
+     *   type: "url"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    customFieldsCreate(input: ClientsContractMap["clients.customFields.create"]['input'], options?: RequestOptions): Promise<ClientsContractMap["clients.customFields.create"]['output']>;
     /**
      * List clients custom fields.
      *
@@ -2402,7 +2469,7 @@ export interface ClientsModuleClient {
      * Restores an archived custom field definition to the active set. Fails with CONFLICT if another
      * active field already uses the same name or key.
      *
-     * Operation `clients.customFields.unarchive` (mutation, beta, contract v2).
+     * Operation `clients.customFields.unarchive` (mutation, beta, contract v3).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -2412,9 +2479,6 @@ export interface ClientsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: An active custom field already uses this name or key. Recovery:
      *   `clients.customFields.archive`.
      *
@@ -2432,9 +2496,11 @@ export interface ClientsModuleClient {
     /**
      * Update clients custom field.
      *
-     * Replaces the complete account definition set after validating field names, types and options.
-     * Requires the server canManageCustomFields capability and preserves the existing definition
-     * identifiers. Returns the updated configuration resource.
+     * Replaces the complete account definition set after validating field names, types and options. A
+     * currency field keeps its currency unless another one is given, and one that holds amounts cannot
+     * change it (context.reason custom_field_currency_in_use). Requires the server
+     * canManageCustomFields capability and preserves the existing definition identifiers. Returns the
+     * updated configuration resource.
      *
      * Operation `clients.customFields.update` (mutation, stable, contract v1).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
@@ -2446,9 +2512,6 @@ export interface ClientsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Set one text field
      * ```ts
@@ -2466,15 +2529,17 @@ export interface ClientsModuleClient {
      */
     customFieldsUpdate(input: ClientsContractMap["clients.customFields.update"]['input'], options?: RequestOptions): Promise<ClientsContractMap["clients.customFields.update"]['output']>;
     /**
-     * Update clients custom field value.
+     * Batch update clients custom field values.
      *
-     * Writes exactly one custom-field value; other values of the client stay untouched, so concurrent
-     * edits of different fields both persist. Dropdown/select values may be given as option label
-     * (value) or optionId and are resolved against the account definition. Null or an empty value
-     * clears the field. Pass expectedVersion to fail with CONFLICT (recovery: clients.get) instead of
-     * overwriting a concurrent edit. Returns the updated client.
+     * Writes up to 100 custom-field values of one client atomically: either every value is stored or
+     * none is. Fields not named in items stay untouched. Dropdown/select values may be given as option
+     * label (value) or optionId. Null or an empty value clears the field. Values that already match
+     * are skipped; when anything changes, the client version is bumped once and one client.updated
+     * webhook and one update activity are recorded. Pass expectedVersion to fail with CONFLICT
+     * (recovery: clients.get) instead of overwriting a concurrent edit. Returns one item per request
+     * entry, in request order, plus the updated client.
      *
-     * Operation `clients.customFieldValues.update` (mutation, beta, contract v2).
+     * Operation `clients.customFieldValues.batchUpdate` (mutation, beta, contract v2).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -2484,9 +2549,60 @@ export interface ClientsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `CLIENT_EDIT_NOT_OWNER`: The account edit policy is edit_own and the caller does not own the
+     *   client. Recovery: `clients.editPolicy.get`.
+     * - `CONFLICT`: The client changed concurrently; read the latest version before retrying. Recovery:
+     *   `clients.get`.
+     * - `PROVIDER_ERROR`: The write committed but required effect delivery remains pending; read the
+     *   client before retrying. Recovery: `clients.get`.
+     * - `AUTOMATION_TRIGGER_DISPATCHER_UNAVAILABLE`: The change is saved, but this runtime has no
+     *   automation trigger dispatcher, so the automations it would start are pending; do not repeat the
+     *   write.
+     *
+     * @example Write several integration fields in one request and clear another
+     * ```ts
+     * await moreflow.clients.customFieldValuesBatchUpdate({
+     *   clientId: "9a4d7e21-3c8b-4f5a-b6d2-1e0f8c7a9b34",
+     *   items: [
+     *     {
+     *       fieldId: "pitchlane_video_url",
+     *       value: "https://pitchlane.example/v/abc123"
+     *     },
+     *     {
+     *       fieldId: "pitchlane_status",
+     *       value: "viewed"
+     *     },
+     *     {
+     *       fieldId: "pitchlane_reply",
+     *       value: null
+     *     }
+     *   ],
+     *   expectedVersion: 3
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    customFieldValuesBatchUpdate(input: ClientsContractMap["clients.customFieldValues.batchUpdate"]['input'], options?: RequestOptions): Promise<ClientsContractMap["clients.customFieldValues.batchUpdate"]['output']>;
+    /**
+     * Update clients custom field value.
+     *
+     * Writes exactly one custom-field value; other values of the client stay untouched, so concurrent
+     * edits of different fields both persist. Dropdown/select values may be given as option label
+     * (value) or optionId and are resolved against the account definition. Null or an empty value
+     * clears the field. Pass expectedVersion to fail with CONFLICT (recovery: clients.get) instead of
+     * overwriting a concurrent edit. Returns the updated client.
+     *
+     * Operation `clients.customFieldValues.update` (mutation, beta, contract v3).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
      * - `CLIENT_EDIT_NOT_OWNER`: The account edit policy is edit_own and the caller does not own the
      *   client. Recovery: `clients.editPolicy.get`.
      * - `CONFLICT`: The client changed concurrently; read the latest version before retrying. Recovery:
@@ -2527,8 +2643,6 @@ export interface ClientsModuleClient {
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: The record changed concurrently or an active client already owns the email.
      *   Recovery: `clients.get`.
      * - `PROVIDER_ERROR`: The client write committed but required effect delivery remains pending; read
@@ -2555,7 +2669,7 @@ export interface ClientsModuleClient {
      * archivedAt, permanentDeletionAt, and capabilities.clientLifecycle.canRestore/canPurge; its
      * client actions report CLIENT_INACTIVE until it is restored with clients.restore.
      *
-     * Operation `clients.detailSummary.get` (query, beta, contract v2).
+     * Operation `clients.detailSummary.get` (query, beta, contract v3).
      *
      * @example Summarize a client before a follow-up call
      * ```ts
@@ -2587,9 +2701,6 @@ export interface ClientsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CLIENT_DUPLICATE_SAME_CLIENT`: clientId and otherClientId refer to the same client. Recovery:
      *   `clients.duplicates.list`.
      * - `CLIENT_EDIT_NOT_OWNER`: The account edit policy is edit_own and the caller does not own one of
@@ -2613,17 +2724,18 @@ export interface ClientsModuleClient {
      * Lists likely duplicate clients of the account as groups, one page at a time. A group matches
      * when its clients share a normalized email (primary or any saved address), the same phone number
      * (any saved phone), or the same first and last name plus the same company. Each group carries its
-     * reason and two or more clients (id, names, primary email and phone, company, createdAt). Clients
-     * that are archived, trashed or purged never appear. Pairs recorded with
-     * clients.duplicates.dismissals.create are hidden; a client dismissed against every other member
-     * of a group is dropped from it, and a group left with fewer than two clients disappears. Page
-     * with cursor / page.nextCursor; limit defaults to 20 groups (max 50). Read-only. Time budget: the
-     * first page must return within 1500 ms on the MPU West Development data volume (about 20k
-     * clients), measured by the real-Postgres test in
+     * reason and two or more clients (id and names; via include: ['clients.email',
+     * 'clients.phoneNumber', 'clients.company', 'clients.createdAt'] also primary email, phone,
+     * company and creation time, createdAt is null otherwise). Clients that are archived, trashed or
+     * purged never appear. Pairs recorded with clients.duplicates.dismissals.create are hidden; a
+     * client dismissed against every other member of a group is dropped from it, and a group left with
+     * fewer than two clients disappears. Page with cursor / page.nextCursor; limit defaults to 20
+     * groups (max 50). Read-only. Time budget: the first page must return within 1500 ms on the MPU
+     * West Development data volume (about 20k clients), measured by the real-Postgres test in
      * backend/repositories/client-duplicates/postgres-repository.test.ts. An invalid cursor fails with
      * INVALID_CURSOR (recovery: clients.duplicates.list without cursor).
      *
-     * Operation `clients.duplicates.list` (query, beta, contract v1).
+     * Operation `clients.duplicates.list` (query, beta, contract v2).
      * Cursor-paginated: `iterate("clients.duplicates.list", input)` walks every page.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
@@ -2700,10 +2812,6 @@ export interface ClientsModuleClient {
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
      * `CONFIRMATION_REQUIRED`.
      *
-     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
-     *
      * @example Restrict editing to own clients
      * ```ts
      * await moreflow.clients.editPolicyUpdate({
@@ -2737,9 +2845,6 @@ export interface ClientsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `AUTOMATION_TRIGGER_DISPATCHER_UNAVAILABLE`: The change is saved, but this runtime has no
      *   automation trigger dispatcher, so the automations it would start are pending; do not repeat the
      *   write.
@@ -2775,9 +2880,6 @@ export interface ClientsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SOURCE_NOTE_NOT_FOUND`: The source note is deleted, foreign, or belongs to another client.
      *   Recovery: `clients.notes.list`.
      * - `DEAL_NOT_FOUND`: dealId does not name a deal of this account. Recovery: `deals.list`.
@@ -2819,9 +2921,6 @@ export interface ClientsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Remove a follow-up that was created by mistake
      * ```ts
@@ -2843,7 +2942,8 @@ export interface ClientsModuleClient {
      * follow-ups”), types, priorities and clientId. sort due (default) lists oldest due first; sort
      * priority lists high, normal, then low, each oldest due first. Days start in timeZone, defaulting
      * to the account time zone. Follow-ups of archived or deleted clients are excluded. Page with
-     * page.nextCursor; a cursor only continues the bucket it came from.
+     * page.nextCursor; a cursor only continues the bucket it came from. Use include for client or
+     * assignedToUsers.
      *
      * Operation `clients.followUps.due.list` (query, beta, contract v3).
      * Cursor-paginated: `iterate("clients.followUps.due.list", input)` walks every page.
@@ -2895,9 +2995,6 @@ export interface ClientsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `REPEAT_END_BEFORE_START`: The repeat rule ends (untilDate) before the local date of the first
      *   occurrence. Recovery: `clients.followUps.import`.
      *
@@ -2921,17 +3018,17 @@ export interface ClientsModuleClient {
      * List clients follow ups.
      *
      * Returns follow-ups the caller is allowed to see (private, assigned, or global visibility rules
-     * apply), each with resolved creator and assignee user records, per-item capabilities and its
-     * client summary (null if the client is gone). With clientId: that client’s follow-ups. dealId
-     * narrows to follow-ups linked to that deal, with or without clientId. Without clientId: the
-     * account’s follow-ups of active clients, ordered by due time. assignedToUserId narrows to one
-     * member’s follow-ups (owners and administrators may inspect any member, including their private
+     * apply), each with per-item capabilities. Request client, createdByUser, assignedToUsers and
+     * assignedToUserIds via include. With clientId: that client’s follow-ups. dealId narrows to
+     * follow-ups linked to that deal, with or without clientId. Without clientId: the account’s
+     * follow-ups of active clients, ordered by due time. assignedToUserId narrows to one member’s
+     * follow-ups (owners and administrators may inspect any member, including their private
      * follow-ups, to reassign them with clients.followUps.manager.transferOwnership; other members
-     * only their own id). status open or completed narrows by completion, followUpStartAt to
-     * follow-ups due on or after that day (UTC), followUpEndAt to follow-ups due before that instant;
-     * pass status open and followUpStartAt now for the upcoming follow-ups. includeDeleted adds
-     * soft-deleted follow-ups that can still be restored. Whether the caller may manage other members’
-     * follow-ups: clients.capabilities.get.
+     * only their own id). status deleted returns only soft-deleted follow-ups. The open and completed
+     * statuses filter by completion, followUpStartAt to follow-ups due on or after that day (UTC),
+     * followUpEndAt to follow-ups due before that instant; pass status open and followUpStartAt now
+     * for the upcoming follow-ups. includeDeleted adds soft-deleted follow-ups that can still be
+     * restored. Whether the caller may manage other members’ follow-ups: clients.capabilities.get.
      *
      * Operation `clients.followUps.list` (query, stable, contract v1).
      * Cursor-paginated: `iterate("clients.followUps.list", input)` walks every page.
@@ -2983,9 +3080,6 @@ export interface ClientsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Transfer selected client follow-ups to a colleague
      * ```ts
@@ -3023,9 +3117,6 @@ export interface ClientsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `FOLLOW_UP_NOT_REPEATING`: The follow-up has no repeat rule, so it has no occurrence to skip.
      *   Recovery: `clients.followUps.complete`.
      * - `FOLLOW_UP_ALREADY_COMPLETED`: This occurrence was already completed or skipped; the series
@@ -3087,9 +3178,6 @@ export interface ClientsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Undo an accidental removal
      * ```ts
@@ -3122,9 +3210,6 @@ export interface ClientsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `RECURRING_FOLLOW_UP_REQUIRES_COMPLETE`: A repeating open occurrence was marked completed
      *   through update; it must be completed with clients.followUps.complete so the next occurrence is
      *   created. Recovery: `clients.followUps.complete`.
@@ -3189,9 +3274,6 @@ export interface ClientsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `FIELD_MISMATCH`: The mapping.csv inside the ZIP archive has a mismatched column count.
      *   Recovery: `operations.discovery.get`.
      * - `IMPORT_ALREADY_REVERTED`: The import job has already been reverted. Recovery:
@@ -3274,7 +3356,7 @@ export interface ClientsModuleClient {
      * IMPORT_REVERT_EMAIL_IN_USE (force does not override it): change or archive that client first.
      * Repeating a finished revert returns the same result.
      *
-     * Operation `clients.import.reverts.create` (mutation, beta, contract v2).
+     * Operation `clients.import.reverts.create` (mutation, beta, contract v3).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -3284,9 +3366,9 @@ export interface ClientsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `CLIENT_EDIT_NOT_OWNER`: Under a non-open client edit policy, the revert would archive or
+     *   restore clients the caller may not edit, or a non-admin passed force: true. Recovery:
+     *   `operations.discovery.get`.
      * - `IMPORT_JOB_NOT_FINISHED`: The import job is still running. Recovery:
      *   `operations.discovery.get`.
      * - `IMPORT_NOTHING_TO_REVERT`: The import job created or updated no records to revert. Recovery:
@@ -3402,9 +3484,6 @@ export interface ClientsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `INBOUND_ASSIGNMENT_INVALID`: The mode is missing its required fixedUserId or memberUserIds, or
      *   the lead SLA settings are inconsistent (working hours end before they start, no working day,
      *   unknown time zone). Recovery: `clients.inboundAssignment.get`.
@@ -3460,7 +3539,7 @@ export interface ClientsModuleClient {
      * fails with a conflict. Blocked clients are ineligible for supported commercial email and SMS
      * delivery until clients.lifecycle.blocks.delete restores their prior eligible status.
      *
-     * Operation `clients.lifecycle.blocks.create` (mutation, beta, contract v2).
+     * Operation `clients.lifecycle.blocks.create` (mutation, beta, contract v3).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -3470,9 +3549,6 @@ export interface ClientsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CLIENT_EDIT_NOT_OWNER`: The account edit policy is edit_own and the caller does not own the
      *   client. Recovery: `clients.editPolicy.get`.
      * - `CONFLICT`: The client changed concurrently; read the latest version before retrying. Recovery:
@@ -3510,9 +3586,6 @@ export interface ClientsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: The client changed concurrently; read the latest version before retrying. Recovery:
      *   `clients.get`.
      * - `AUTOMATION_TRIGGER_DISPATCHER_UNAVAILABLE`: The unblock is saved, but this runtime has no
@@ -3541,9 +3614,13 @@ export interface ClientsModuleClient {
      * item's match carries its score and matchedFields (match is null without that include token);
      * every other combination filters by indexed substring match and returns match null. lifecycle:
      * 'trash' lists archived clients instead, oldest first, each with permanentDeletionAt (30 days
-     * after archiving); restore them with clients.restore before that date. Sales notes, files,
-     * messages, and activity history are not included; use clients.get or the dedicated note/file
-     * operations for those.
+     * after archiving) when include has permanentDeletionAt; restore them with clients.restore before
+     * that date. Rows are compact by default: owner, editCapabilities, vatId, buyerReference,
+     * recommender, birthDate, gadSource, archivedAt, address, disqualificationReasonText and utm are
+     * null, attribution is {}, billingCcEmails is [], and permanentDeletionAt, emails, phones and the
+     * campaign engagement fields are absent unless named in include. Sales notes, files, messages, and
+     * activity history are not included; use clients.get or the dedicated note/file operations for
+     * those.
      *
      * Operation `clients.list` (query, stable, contract v1).
      * Cursor-paginated: `iterate("clients.list", input)` walks every page.
@@ -3559,7 +3636,17 @@ export interface ClientsModuleClient {
      * await moreflow.clients.list({
      *   query: "autumn campaign",
      *   status: "lead",
-     *   limit: 25
+     *   limit: 25,
+     *   include: [
+     *     "owner",
+     *     "editCapabilities",
+     *     "vatId",
+     *     "emails",
+     *     "phones",
+     *     "address",
+     *     "billingCcEmails",
+     *     "engagement"
+     *   ]
      * });
      * ```
      *
@@ -3615,7 +3702,7 @@ export interface ClientsModuleClient {
      * Requires edit access to the kept client and delete access to each merged client. Always requires
      * confirmation.
      *
-     * Operation `clients.merges.create` (mutation, beta, contract v2).
+     * Operation `clients.merges.create` (mutation, beta, contract v3).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -3625,9 +3712,6 @@ export interface ClientsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CLIENT_EDIT_NOT_OWNER`: The account edit policy does not allow editing the kept client or
      *   deleting a merged client. Recovery: `clients.editPolicy.get`.
      * - `CLIENT_MERGE_SAME_CLIENT`: keepClientId is also listed in mergeClientIds. Recovery:
@@ -3700,9 +3784,6 @@ export interface ClientsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `AUTOMATION_TRIGGER_DISPATCHER_UNAVAILABLE`: The change is saved, but this runtime has no
      *   automation trigger dispatcher, so the automations it would start are pending; do not repeat the
      *   write.
@@ -3747,9 +3828,6 @@ export interface ClientsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Remove a duplicate note
      * ```ts
@@ -3786,8 +3864,9 @@ export interface ClientsModuleClient {
      * List clients notes.
      *
      * Returns a cursor-paginated page of one client's notes ordered by creation time and id, newest
-     * first. Application clients also receive the exact totalCount. Notes are previews by default; set
-     * includeContent to true to receive the full body of each note on the page.
+     * first. Application clients also receive the exact totalCount. Select contentPreview through
+     * include for a plain-text preview; set includeContent to true to receive the full body of each
+     * note on the page. Read one with clients.notes.get.
      *
      * Operation `clients.notes.list` (query, stable, contract v1).
      * Cursor-paginated: `iterate("clients.notes.list", input)` walks every page.
@@ -3827,9 +3906,6 @@ export interface ClientsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: A live editor changed the note body while this body update was applied; nothing was
      *   overwritten. Re-read the note and retry. Recovery: `clients.notes.get`.
      * - `SNAPSHOT_NOT_CREATED`: The restorable snapshot of the previous body could not be saved, so the
@@ -3877,9 +3953,6 @@ export interface ClientsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CLIENT_OWNER_NOT_MEMBER`: ownerUserId is not an active member of the account. Recovery:
      *   `users.memberships.list`.
      * - `CLIENT_OWNER_FILTER_INVALID`: An owner filter value is not an active member id, "me" or
@@ -3929,7 +4002,7 @@ export interface ClientsModuleClient {
      * the open client edit policy. Use clients.owner.batchUpdate for up to 500 explicit clients
      * instead.
      *
-     * Operation `clients.owner.bulkJobs.create` (mutation, beta, contract v1).
+     * Operation `clients.owner.bulkJobs.create` (mutation, beta, contract v2).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -3939,9 +4012,6 @@ export interface ClientsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CLIENT_ASSIGN_NOT_ALLOWED`: The caller is not an owner or admin and the account client edit
      *   policy is restricted. Recovery: `operations.discovery.get`.
      * - `CLIENT_OWNER_FILTER_INVALID`: The bulk owner filter references an invalid or unknown field.
@@ -4020,9 +4090,6 @@ export interface ClientsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `NO_CHANNELS_AVAILABLE`: No email address or phone number can receive the code. Recovery:
      *   `operations.discovery.get`.
      *
@@ -4049,8 +4116,6 @@ export interface ClientsModuleClient {
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `NO_OTP`: No code was requested under this id, or (when email is given) not for that address.
      *   Recovery: `clients.public.checkoutOtps.create`.
      * - `INVALID_CODE`: The code is wrong; context.attemptsRemaining says how many tries are left.
@@ -4112,9 +4177,6 @@ export interface ClientsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `NOT_IN_TRASH`: A requested client is active, so there is nothing to restore. Recovery:
      *   `clients.get`.
      * - `CONFLICT`: A client changed while it was being restored, or an active client already owns its
@@ -4160,7 +4222,7 @@ export interface ClientsModuleClient {
      * ownership, blocked-record rules, and status-specific disqualification reasons. The operation is
      * idempotent for the same tenant request key and returns every updated client.
      *
-     * Operation `clients.status.batchUpdate` (mutation, beta, contract v1).
+     * Operation `clients.status.batchUpdate` (mutation, beta, contract v2).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -4170,9 +4232,6 @@ export interface ClientsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: A client changed concurrently during the bulk status update. Recovery:
      *   `operations.discovery.get`.
      *
@@ -4227,9 +4286,6 @@ export interface ClientsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CLIENT_EDIT_NOT_OWNER`: The account edit policy is edit_own and the caller does not own the
      *   client; nothing changed. Recovery: `clients.editPolicy.get`.
      * - `AUTOMATION_TRIGGER_DISPATCHER_UNAVAILABLE`: The change is saved, but this runtime has no
@@ -4281,9 +4337,6 @@ export interface ClientsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CLIENT_EDIT_NOT_OWNER`: The account edit policy is edit_own and the caller does not own the
      *   client; nothing changed. Recovery: `clients.editPolicy.get`.
      * - `AUTOMATION_TRIGGER_DISPATCHER_UNAVAILABLE`: The change is saved, but this runtime has no
@@ -4338,9 +4391,6 @@ export interface ClientsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CLIENT_OWNER_FILTER_INVALID`: An owner filter value is not an active member id, "me" or
      *   "unassigned". Recovery: `users.memberships.list`.
      * - `CLIENT_EDIT_NOT_OWNER`: The account edit policy is edit_own and the filter matches clients the
@@ -4424,9 +4474,6 @@ export interface ClientsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Mark a tag as warning
      * ```ts
@@ -4456,9 +4503,6 @@ export interface ClientsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `TAG_IN_USE_BY_AUTOMATIONS`: One or more automations still reference this tag. Recovery:
      *   `automations.list`.
      * - `TAG_BULK_LIMIT_EXCEEDED`: More than 500 clients carry this tag; remove it in batches first.
@@ -4522,9 +4566,6 @@ export interface ClientsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `TAG_BULK_LIMIT_EXCEEDED`: More than 500 clients carry a source tag; remove it in batches first.
      *   Recovery: `clients.tags.batchDelete`.
      * - `TAG_REFERENCE_CHECK_UNAVAILABLE`: Automation references could not be checked in this runtime.
@@ -4565,9 +4606,6 @@ export interface ClientsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `TAG_NAME_TAKEN`: Another tag of this account already has that name. Recovery:
      *   `clients.tags.merges.create`.
      *
@@ -4606,9 +4644,6 @@ export interface ClientsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Create a tag for trade-fair leads
      * ```ts
@@ -4647,10 +4682,11 @@ export interface ClientsModuleClient {
      * Returns a cursor-paginated page of the client’s touchpoints as {items, nextCursor}, oldest first
      * by default (orderBy occurredAt desc for newest first). Each touchpoint is one inbound conversion
      * (form submission, booking, chatbot lead, ad platform lead, ...) with its acquisition channel,
-     * UTM values, ad click ids, ad platform ids and names, landing page, referrer and the source
-     * record id. The first touch is the first item of orderBy occurredAt asc and the latest the first
-     * of occurredAt desc; a deal is credited to the latest touch at or before its creation. Trashed
-     * clients stay readable. NOT_FOUND when the client does not exist in this account.
+     * landing page and source record id. Request UTM values, click identifiers, ad references and
+     * referrer via include or use clients.touchpoints.get. The first touch is the first item of
+     * orderBy occurredAt asc and the latest the first of occurredAt desc; a deal is credited to the
+     * latest touch at or before its creation. Trashed clients stay readable. NOT_FOUND when the client
+     * does not exist in this account.
      *
      * Operation `clients.touchpoints.list` (query, beta, contract v4).
      * Cursor-paginated: `iterate("clients.touchpoints.list", input)` walks every page.
@@ -4682,17 +4718,12 @@ export interface ClientsModuleClient {
     /**
      * Update client.
      *
-     * Applies a partial update to one client identified by clientId: only the supplied fields change,
-     * and status changes are validated against the pipeline lifecycle (for example a disqualification
-     * reason is required for not_qualified). Supplying email or phoneNumber replaces that kind’s
-     * primary; if the value is already a secondary address on this client, it is promoted and the
-     * former primary stays as a secondary. A genuinely new address also becomes primary. Pass
-     * expectedVersion to fail with a conflict instead of overwriting a concurrent edit. Supplying
-     * privacyConsent or trackingConsent records a staff_manual grant or withdrawal in the consent
-     * ledger, recorded by the calling user; when an AI agent supplies either, the call always needs
-     * the person’s confirmation, and the consent event records the agent as its actor kind. Records an
-     * activity, publishes an operation event, and returns the updated client. Previous values are not
-     * restored automatically, but every field can be edited again.
+     * Change only supplied fields on clientId. Use expectedVersion to prevent lost edits. Pipeline
+     * rules apply (not_qualified requires a reason). email or phoneNumber sets a new primary.
+     * Promoting a secondary keeps the former primary as secondary. privacyConsent and trackingConsent
+     * log staff_manual grants or withdrawals by the caller. Agent changes require human confirmation
+     * and record the agent as actor. Returns the updated client, logs activity and publishes an event.
+     * Undo by editing again.
      *
      * Operation `clients.update` (mutation, stable, contract v1).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
@@ -4704,9 +4735,6 @@ export interface ClientsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: The record changed concurrently or an active client already owns the email.
      *   Recovery: `clients.get`.
      * - `PROVIDER_ERROR`: The client write committed but required effect delivery remains pending; read
@@ -4753,9 +4781,6 @@ export interface ClientsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: An active client upload link already exists for this client. Recovery:
      *   `operations.discovery.get`.
      *
@@ -4795,9 +4820,6 @@ export interface ClientsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Delete upload link share link
      * ```ts
@@ -4854,9 +4876,6 @@ export interface ClientsModuleClient {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Update upload link share link
      * ```ts
@@ -4910,7 +4929,7 @@ export interface ClientsFlatMethods {
      * archived again. Always requires confirmation, and the approval preview shows the count and
      * account-scoped client display names.
      *
-     * Operation `clients.batchDelete` (mutation, beta, contract v1).
+     * Operation `clients.batchDelete` (mutation, beta, contract v2).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -4920,9 +4939,6 @@ export interface ClientsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Archive two duplicate client records
      * ```ts
@@ -4998,9 +5014,6 @@ export interface ClientsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CLIENT_EDIT_NOT_OWNER`: The account edit policy is edit_own and the caller does not own a
      *   target client. Recovery: `clients.editPolicy.get`.
      * - `CLIENT_CONSENT_EVIDENCE_ID_NOT_ALLOWED`: Staff consent changes rest on the recording staff
@@ -5095,9 +5108,6 @@ export interface ClientsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: The record changed concurrently or an active client already owns the email.
      *   Recovery: `clients.get`.
      * - `CONTACT_POINT_EMAIL_IN_USE`: Another active client owns the submitted email address. Recovery:
@@ -5159,9 +5169,6 @@ export interface ClientsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: The record changed concurrently or an active client already owns the email.
      *   Recovery: `clients.get`.
      * - `CONTACT_POINT_NOT_FOUND`: The saved address does not belong to the client. Recovery:
@@ -5205,9 +5212,6 @@ export interface ClientsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: The record changed concurrently or an active client already owns the email.
      *   Recovery: `clients.get`.
      * - `CONTACT_POINT_NOT_FOUND`: The saved address does not belong to the client. Recovery:
@@ -5254,9 +5258,6 @@ export interface ClientsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: The record changed concurrently or an active client already owns the email.
      *   Recovery: `clients.get`.
      * - `CONTACT_POINT_EMAIL_IN_USE`: Another active client owns the submitted email address. Recovery:
@@ -5298,8 +5299,9 @@ export interface ClientsFlatMethods {
      * Create client.
      *
      * Inserts a new client into the account, records a creation activity, and dispatches
-     * client-created effect triggers (automations, notifications). Requires first and last name;
-     * email, phone, company, address, status, source, attribution, tag ids, and custom field values
+     * client-created effect triggers (automations, notifications). Requires at least one identifying
+     * field: a first or last name, an email, or a phone number (email-only and phone-only leads save
+     * empty names); company, address, status, source, attribution, tag ids, and custom field values
      * are optional. Requires an Idempotency-Key; Flow confirmation follows the effective
      * account/domain autonomy policy, except that an AI agent granting privacyConsent or
      * trackingConsent always needs the person’s confirmation; the consent event records the agent as
@@ -5316,9 +5318,6 @@ export interface ClientsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: The record changed concurrently or an active client already owns the email.
      *   Recovery: `clients.get`.
      * - `PROVIDER_ERROR`: The client write committed but required effect delivery remains pending; read
@@ -5348,14 +5347,14 @@ export interface ClientsFlatMethods {
      *
      * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
      */
-    clientsCreate(input: ClientsContractMap["clients.create"]['input'], options?: RequestOptions): Promise<ClientsContractMap["clients.create"]['output']>;
+    clientsCreate(input?: ClientsContractMap["clients.create"]['input'], options?: RequestOptions): Promise<ClientsContractMap["clients.create"]['output']>;
     /**
      * Archive clients custom field.
      *
      * Marks an active custom field definition as archived without deleting existing values stored on
      * clients or deals. Restore it with clients.customFields.unarchive.
      *
-     * Operation `clients.customFields.archive` (mutation, beta, contract v2).
+     * Operation `clients.customFields.archive` (mutation, beta, contract v3).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -5365,9 +5364,6 @@ export interface ClientsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Archive a client custom field
      * ```ts
@@ -5380,6 +5376,43 @@ export interface ClientsFlatMethods {
      * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
      */
     clientsCustomFieldsArchive(input: ClientsContractMap["clients.customFields.archive"]['input'], options?: RequestOptions): Promise<ClientsContractMap["clients.customFields.archive"]['output']>;
+    /**
+     * Create clients custom field.
+     *
+     * Adds a single custom field definition for clients (default) or deals and returns it. Other
+     * definitions are never changed or archived, so integrations can provision their fields safely
+     * next to the account owner. A supplied fieldId is kept as the stable key. Fails with CONFLICT
+     * when the key is already used by any client or deal field (recovery:
+     * clients.customFields.unarchive for an archived field of the same target, otherwise
+     * clients.customFields.list) or when an active field of the same target has the same name.
+     * Requires the server canManageCustomFields capability.
+     *
+     * Operation `clients.customFields.create` (mutation, beta, contract v2).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
+     * - `CONFLICT`: A client or deal custom field already uses this key, or an active field of the same
+     *   target uses this name; an archived field of the same target can be restored instead. Recovery:
+     *   `clients.customFields.list`.
+     *
+     * @example Provision an integration field with a stable key
+     * ```ts
+     * await moreflow.clientsCustomFieldsCreate({
+     *   fieldId: "pitchlane_video_url",
+     *   name: "Pitchlane video URL",
+     *   type: "url"
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    clientsCustomFieldsCreate(input: ClientsContractMap["clients.customFields.create"]['input'], options?: RequestOptions): Promise<ClientsContractMap["clients.customFields.create"]['output']>;
     /**
      * List clients custom fields.
      *
@@ -5410,7 +5443,7 @@ export interface ClientsFlatMethods {
      * Restores an archived custom field definition to the active set. Fails with CONFLICT if another
      * active field already uses the same name or key.
      *
-     * Operation `clients.customFields.unarchive` (mutation, beta, contract v2).
+     * Operation `clients.customFields.unarchive` (mutation, beta, contract v3).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -5420,9 +5453,6 @@ export interface ClientsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: An active custom field already uses this name or key. Recovery:
      *   `clients.customFields.archive`.
      *
@@ -5440,9 +5470,11 @@ export interface ClientsFlatMethods {
     /**
      * Update clients custom field.
      *
-     * Replaces the complete account definition set after validating field names, types and options.
-     * Requires the server canManageCustomFields capability and preserves the existing definition
-     * identifiers. Returns the updated configuration resource.
+     * Replaces the complete account definition set after validating field names, types and options. A
+     * currency field keeps its currency unless another one is given, and one that holds amounts cannot
+     * change it (context.reason custom_field_currency_in_use). Requires the server
+     * canManageCustomFields capability and preserves the existing definition identifiers. Returns the
+     * updated configuration resource.
      *
      * Operation `clients.customFields.update` (mutation, stable, contract v1).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
@@ -5454,9 +5486,6 @@ export interface ClientsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Set one text field
      * ```ts
@@ -5474,15 +5503,17 @@ export interface ClientsFlatMethods {
      */
     clientsCustomFieldsUpdate(input: ClientsContractMap["clients.customFields.update"]['input'], options?: RequestOptions): Promise<ClientsContractMap["clients.customFields.update"]['output']>;
     /**
-     * Update clients custom field value.
+     * Batch update clients custom field values.
      *
-     * Writes exactly one custom-field value; other values of the client stay untouched, so concurrent
-     * edits of different fields both persist. Dropdown/select values may be given as option label
-     * (value) or optionId and are resolved against the account definition. Null or an empty value
-     * clears the field. Pass expectedVersion to fail with CONFLICT (recovery: clients.get) instead of
-     * overwriting a concurrent edit. Returns the updated client.
+     * Writes up to 100 custom-field values of one client atomically: either every value is stored or
+     * none is. Fields not named in items stay untouched. Dropdown/select values may be given as option
+     * label (value) or optionId. Null or an empty value clears the field. Values that already match
+     * are skipped; when anything changes, the client version is bumped once and one client.updated
+     * webhook and one update activity are recorded. Pass expectedVersion to fail with CONFLICT
+     * (recovery: clients.get) instead of overwriting a concurrent edit. Returns one item per request
+     * entry, in request order, plus the updated client.
      *
-     * Operation `clients.customFieldValues.update` (mutation, beta, contract v2).
+     * Operation `clients.customFieldValues.batchUpdate` (mutation, beta, contract v2).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -5492,9 +5523,60 @@ export interface ClientsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `CLIENT_EDIT_NOT_OWNER`: The account edit policy is edit_own and the caller does not own the
+     *   client. Recovery: `clients.editPolicy.get`.
+     * - `CONFLICT`: The client changed concurrently; read the latest version before retrying. Recovery:
+     *   `clients.get`.
+     * - `PROVIDER_ERROR`: The write committed but required effect delivery remains pending; read the
+     *   client before retrying. Recovery: `clients.get`.
+     * - `AUTOMATION_TRIGGER_DISPATCHER_UNAVAILABLE`: The change is saved, but this runtime has no
+     *   automation trigger dispatcher, so the automations it would start are pending; do not repeat the
+     *   write.
+     *
+     * @example Write several integration fields in one request and clear another
+     * ```ts
+     * await moreflow.clientsCustomFieldValuesBatchUpdate({
+     *   clientId: "9a4d7e21-3c8b-4f5a-b6d2-1e0f8c7a9b34",
+     *   items: [
+     *     {
+     *       fieldId: "pitchlane_video_url",
+     *       value: "https://pitchlane.example/v/abc123"
+     *     },
+     *     {
+     *       fieldId: "pitchlane_status",
+     *       value: "viewed"
+     *     },
+     *     {
+     *       fieldId: "pitchlane_reply",
+     *       value: null
+     *     }
+     *   ],
+     *   expectedVersion: 3
+     * });
+     * ```
+     *
+     * @throws {MoreflowApiError} with a typed `code`, `category` and navigational `recovery`.
+     */
+    clientsCustomFieldValuesBatchUpdate(input: ClientsContractMap["clients.customFieldValues.batchUpdate"]['input'], options?: RequestOptions): Promise<ClientsContractMap["clients.customFieldValues.batchUpdate"]['output']>;
+    /**
+     * Update clients custom field value.
+     *
+     * Writes exactly one custom-field value; other values of the client stay untouched, so concurrent
+     * edits of different fields both persist. Dropdown/select values may be given as option label
+     * (value) or optionId and are resolved against the account definition. Null or an empty value
+     * clears the field. Pass expectedVersion to fail with CONFLICT (recovery: clients.get) instead of
+     * overwriting a concurrent edit. Returns the updated client.
+     *
+     * Operation `clients.customFieldValues.update` (mutation, beta, contract v3).
+     * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
+     * set, and its retries reuse that key.
+     * Set `confirm: true` only after explicit user confirmation when a prior call returned
+     * `CONFIRMATION_REQUIRED`.
+     *
+     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
+     * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
+     *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
+     *   retries after a person approves; other callers retry with confirm: true after the user confirms.
      * - `CLIENT_EDIT_NOT_OWNER`: The account edit policy is edit_own and the caller does not own the
      *   client. Recovery: `clients.editPolicy.get`.
      * - `CONFLICT`: The client changed concurrently; read the latest version before retrying. Recovery:
@@ -5535,8 +5617,6 @@ export interface ClientsFlatMethods {
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: The record changed concurrently or an active client already owns the email.
      *   Recovery: `clients.get`.
      * - `PROVIDER_ERROR`: The client write committed but required effect delivery remains pending; read
@@ -5563,7 +5643,7 @@ export interface ClientsFlatMethods {
      * archivedAt, permanentDeletionAt, and capabilities.clientLifecycle.canRestore/canPurge; its
      * client actions report CLIENT_INACTIVE until it is restored with clients.restore.
      *
-     * Operation `clients.detailSummary.get` (query, beta, contract v2).
+     * Operation `clients.detailSummary.get` (query, beta, contract v3).
      *
      * @example Summarize a client before a follow-up call
      * ```ts
@@ -5595,9 +5675,6 @@ export interface ClientsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CLIENT_DUPLICATE_SAME_CLIENT`: clientId and otherClientId refer to the same client. Recovery:
      *   `clients.duplicates.list`.
      * - `CLIENT_EDIT_NOT_OWNER`: The account edit policy is edit_own and the caller does not own one of
@@ -5621,17 +5698,18 @@ export interface ClientsFlatMethods {
      * Lists likely duplicate clients of the account as groups, one page at a time. A group matches
      * when its clients share a normalized email (primary or any saved address), the same phone number
      * (any saved phone), or the same first and last name plus the same company. Each group carries its
-     * reason and two or more clients (id, names, primary email and phone, company, createdAt). Clients
-     * that are archived, trashed or purged never appear. Pairs recorded with
-     * clients.duplicates.dismissals.create are hidden; a client dismissed against every other member
-     * of a group is dropped from it, and a group left with fewer than two clients disappears. Page
-     * with cursor / page.nextCursor; limit defaults to 20 groups (max 50). Read-only. Time budget: the
-     * first page must return within 1500 ms on the MPU West Development data volume (about 20k
-     * clients), measured by the real-Postgres test in
+     * reason and two or more clients (id and names; via include: ['clients.email',
+     * 'clients.phoneNumber', 'clients.company', 'clients.createdAt'] also primary email, phone,
+     * company and creation time, createdAt is null otherwise). Clients that are archived, trashed or
+     * purged never appear. Pairs recorded with clients.duplicates.dismissals.create are hidden; a
+     * client dismissed against every other member of a group is dropped from it, and a group left with
+     * fewer than two clients disappears. Page with cursor / page.nextCursor; limit defaults to 20
+     * groups (max 50). Read-only. Time budget: the first page must return within 1500 ms on the MPU
+     * West Development data volume (about 20k clients), measured by the real-Postgres test in
      * backend/repositories/client-duplicates/postgres-repository.test.ts. An invalid cursor fails with
      * INVALID_CURSOR (recovery: clients.duplicates.list without cursor).
      *
-     * Operation `clients.duplicates.list` (query, beta, contract v1).
+     * Operation `clients.duplicates.list` (query, beta, contract v2).
      * Cursor-paginated: `iterate("clients.duplicates.list", input)` walks every page.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
@@ -5708,10 +5786,6 @@ export interface ClientsFlatMethods {
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
      * `CONFIRMATION_REQUIRED`.
      *
-     * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
-     *
      * @example Restrict editing to own clients
      * ```ts
      * await moreflow.clientsEditPolicyUpdate({
@@ -5745,9 +5819,6 @@ export interface ClientsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `AUTOMATION_TRIGGER_DISPATCHER_UNAVAILABLE`: The change is saved, but this runtime has no
      *   automation trigger dispatcher, so the automations it would start are pending; do not repeat the
      *   write.
@@ -5783,9 +5854,6 @@ export interface ClientsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `SOURCE_NOTE_NOT_FOUND`: The source note is deleted, foreign, or belongs to another client.
      *   Recovery: `clients.notes.list`.
      * - `DEAL_NOT_FOUND`: dealId does not name a deal of this account. Recovery: `deals.list`.
@@ -5827,9 +5895,6 @@ export interface ClientsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Remove a follow-up that was created by mistake
      * ```ts
@@ -5851,7 +5916,8 @@ export interface ClientsFlatMethods {
      * follow-ups”), types, priorities and clientId. sort due (default) lists oldest due first; sort
      * priority lists high, normal, then low, each oldest due first. Days start in timeZone, defaulting
      * to the account time zone. Follow-ups of archived or deleted clients are excluded. Page with
-     * page.nextCursor; a cursor only continues the bucket it came from.
+     * page.nextCursor; a cursor only continues the bucket it came from. Use include for client or
+     * assignedToUsers.
      *
      * Operation `clients.followUps.due.list` (query, beta, contract v3).
      * Cursor-paginated: `iterate("clients.followUps.due.list", input)` walks every page.
@@ -5903,9 +5969,6 @@ export interface ClientsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `REPEAT_END_BEFORE_START`: The repeat rule ends (untilDate) before the local date of the first
      *   occurrence. Recovery: `clients.followUps.import`.
      *
@@ -5929,17 +5992,17 @@ export interface ClientsFlatMethods {
      * List clients follow ups.
      *
      * Returns follow-ups the caller is allowed to see (private, assigned, or global visibility rules
-     * apply), each with resolved creator and assignee user records, per-item capabilities and its
-     * client summary (null if the client is gone). With clientId: that client’s follow-ups. dealId
-     * narrows to follow-ups linked to that deal, with or without clientId. Without clientId: the
-     * account’s follow-ups of active clients, ordered by due time. assignedToUserId narrows to one
-     * member’s follow-ups (owners and administrators may inspect any member, including their private
+     * apply), each with per-item capabilities. Request client, createdByUser, assignedToUsers and
+     * assignedToUserIds via include. With clientId: that client’s follow-ups. dealId narrows to
+     * follow-ups linked to that deal, with or without clientId. Without clientId: the account’s
+     * follow-ups of active clients, ordered by due time. assignedToUserId narrows to one member’s
+     * follow-ups (owners and administrators may inspect any member, including their private
      * follow-ups, to reassign them with clients.followUps.manager.transferOwnership; other members
-     * only their own id). status open or completed narrows by completion, followUpStartAt to
-     * follow-ups due on or after that day (UTC), followUpEndAt to follow-ups due before that instant;
-     * pass status open and followUpStartAt now for the upcoming follow-ups. includeDeleted adds
-     * soft-deleted follow-ups that can still be restored. Whether the caller may manage other members’
-     * follow-ups: clients.capabilities.get.
+     * only their own id). status deleted returns only soft-deleted follow-ups. The open and completed
+     * statuses filter by completion, followUpStartAt to follow-ups due on or after that day (UTC),
+     * followUpEndAt to follow-ups due before that instant; pass status open and followUpStartAt now
+     * for the upcoming follow-ups. includeDeleted adds soft-deleted follow-ups that can still be
+     * restored. Whether the caller may manage other members’ follow-ups: clients.capabilities.get.
      *
      * Operation `clients.followUps.list` (query, stable, contract v1).
      * Cursor-paginated: `iterate("clients.followUps.list", input)` walks every page.
@@ -5991,9 +6054,6 @@ export interface ClientsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Transfer selected client follow-ups to a colleague
      * ```ts
@@ -6031,9 +6091,6 @@ export interface ClientsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `FOLLOW_UP_NOT_REPEATING`: The follow-up has no repeat rule, so it has no occurrence to skip.
      *   Recovery: `clients.followUps.complete`.
      * - `FOLLOW_UP_ALREADY_COMPLETED`: This occurrence was already completed or skipped; the series
@@ -6095,9 +6152,6 @@ export interface ClientsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Undo an accidental removal
      * ```ts
@@ -6130,9 +6184,6 @@ export interface ClientsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `RECURRING_FOLLOW_UP_REQUIRES_COMPLETE`: A repeating open occurrence was marked completed
      *   through update; it must be completed with clients.followUps.complete so the next occurrence is
      *   created. Recovery: `clients.followUps.complete`.
@@ -6197,9 +6248,6 @@ export interface ClientsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `FIELD_MISMATCH`: The mapping.csv inside the ZIP archive has a mismatched column count.
      *   Recovery: `operations.discovery.get`.
      * - `IMPORT_ALREADY_REVERTED`: The import job has already been reverted. Recovery:
@@ -6282,7 +6330,7 @@ export interface ClientsFlatMethods {
      * IMPORT_REVERT_EMAIL_IN_USE (force does not override it): change or archive that client first.
      * Repeating a finished revert returns the same result.
      *
-     * Operation `clients.import.reverts.create` (mutation, beta, contract v2).
+     * Operation `clients.import.reverts.create` (mutation, beta, contract v3).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -6292,9 +6340,9 @@ export interface ClientsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
+     * - `CLIENT_EDIT_NOT_OWNER`: Under a non-open client edit policy, the revert would archive or
+     *   restore clients the caller may not edit, or a non-admin passed force: true. Recovery:
+     *   `operations.discovery.get`.
      * - `IMPORT_JOB_NOT_FINISHED`: The import job is still running. Recovery:
      *   `operations.discovery.get`.
      * - `IMPORT_NOTHING_TO_REVERT`: The import job created or updated no records to revert. Recovery:
@@ -6410,9 +6458,6 @@ export interface ClientsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `INBOUND_ASSIGNMENT_INVALID`: The mode is missing its required fixedUserId or memberUserIds, or
      *   the lead SLA settings are inconsistent (working hours end before they start, no working day,
      *   unknown time zone). Recovery: `clients.inboundAssignment.get`.
@@ -6468,7 +6513,7 @@ export interface ClientsFlatMethods {
      * fails with a conflict. Blocked clients are ineligible for supported commercial email and SMS
      * delivery until clients.lifecycle.blocks.delete restores their prior eligible status.
      *
-     * Operation `clients.lifecycle.blocks.create` (mutation, beta, contract v2).
+     * Operation `clients.lifecycle.blocks.create` (mutation, beta, contract v3).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -6478,9 +6523,6 @@ export interface ClientsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CLIENT_EDIT_NOT_OWNER`: The account edit policy is edit_own and the caller does not own the
      *   client. Recovery: `clients.editPolicy.get`.
      * - `CONFLICT`: The client changed concurrently; read the latest version before retrying. Recovery:
@@ -6518,9 +6560,6 @@ export interface ClientsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: The client changed concurrently; read the latest version before retrying. Recovery:
      *   `clients.get`.
      * - `AUTOMATION_TRIGGER_DISPATCHER_UNAVAILABLE`: The unblock is saved, but this runtime has no
@@ -6549,9 +6588,13 @@ export interface ClientsFlatMethods {
      * item's match carries its score and matchedFields (match is null without that include token);
      * every other combination filters by indexed substring match and returns match null. lifecycle:
      * 'trash' lists archived clients instead, oldest first, each with permanentDeletionAt (30 days
-     * after archiving); restore them with clients.restore before that date. Sales notes, files,
-     * messages, and activity history are not included; use clients.get or the dedicated note/file
-     * operations for those.
+     * after archiving) when include has permanentDeletionAt; restore them with clients.restore before
+     * that date. Rows are compact by default: owner, editCapabilities, vatId, buyerReference,
+     * recommender, birthDate, gadSource, archivedAt, address, disqualificationReasonText and utm are
+     * null, attribution is {}, billingCcEmails is [], and permanentDeletionAt, emails, phones and the
+     * campaign engagement fields are absent unless named in include. Sales notes, files, messages, and
+     * activity history are not included; use clients.get or the dedicated note/file operations for
+     * those.
      *
      * Operation `clients.list` (query, stable, contract v1).
      * Cursor-paginated: `iterate("clients.list", input)` walks every page.
@@ -6567,7 +6610,17 @@ export interface ClientsFlatMethods {
      * await moreflow.clientsList({
      *   query: "autumn campaign",
      *   status: "lead",
-     *   limit: 25
+     *   limit: 25,
+     *   include: [
+     *     "owner",
+     *     "editCapabilities",
+     *     "vatId",
+     *     "emails",
+     *     "phones",
+     *     "address",
+     *     "billingCcEmails",
+     *     "engagement"
+     *   ]
      * });
      * ```
      *
@@ -6623,7 +6676,7 @@ export interface ClientsFlatMethods {
      * Requires edit access to the kept client and delete access to each merged client. Always requires
      * confirmation.
      *
-     * Operation `clients.merges.create` (mutation, beta, contract v2).
+     * Operation `clients.merges.create` (mutation, beta, contract v3).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -6633,9 +6686,6 @@ export interface ClientsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CLIENT_EDIT_NOT_OWNER`: The account edit policy does not allow editing the kept client or
      *   deleting a merged client. Recovery: `clients.editPolicy.get`.
      * - `CLIENT_MERGE_SAME_CLIENT`: keepClientId is also listed in mergeClientIds. Recovery:
@@ -6708,9 +6758,6 @@ export interface ClientsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `AUTOMATION_TRIGGER_DISPATCHER_UNAVAILABLE`: The change is saved, but this runtime has no
      *   automation trigger dispatcher, so the automations it would start are pending; do not repeat the
      *   write.
@@ -6755,9 +6802,6 @@ export interface ClientsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Remove a duplicate note
      * ```ts
@@ -6794,8 +6838,9 @@ export interface ClientsFlatMethods {
      * List clients notes.
      *
      * Returns a cursor-paginated page of one client's notes ordered by creation time and id, newest
-     * first. Application clients also receive the exact totalCount. Notes are previews by default; set
-     * includeContent to true to receive the full body of each note on the page.
+     * first. Application clients also receive the exact totalCount. Select contentPreview through
+     * include for a plain-text preview; set includeContent to true to receive the full body of each
+     * note on the page. Read one with clients.notes.get.
      *
      * Operation `clients.notes.list` (query, stable, contract v1).
      * Cursor-paginated: `iterate("clients.notes.list", input)` walks every page.
@@ -6835,9 +6880,6 @@ export interface ClientsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: A live editor changed the note body while this body update was applied; nothing was
      *   overwritten. Re-read the note and retry. Recovery: `clients.notes.get`.
      * - `SNAPSHOT_NOT_CREATED`: The restorable snapshot of the previous body could not be saved, so the
@@ -6885,9 +6927,6 @@ export interface ClientsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CLIENT_OWNER_NOT_MEMBER`: ownerUserId is not an active member of the account. Recovery:
      *   `users.memberships.list`.
      * - `CLIENT_OWNER_FILTER_INVALID`: An owner filter value is not an active member id, "me" or
@@ -6937,7 +6976,7 @@ export interface ClientsFlatMethods {
      * the open client edit policy. Use clients.owner.batchUpdate for up to 500 explicit clients
      * instead.
      *
-     * Operation `clients.owner.bulkJobs.create` (mutation, beta, contract v1).
+     * Operation `clients.owner.bulkJobs.create` (mutation, beta, contract v2).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -6947,9 +6986,6 @@ export interface ClientsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CLIENT_ASSIGN_NOT_ALLOWED`: The caller is not an owner or admin and the account client edit
      *   policy is restricted. Recovery: `operations.discovery.get`.
      * - `CLIENT_OWNER_FILTER_INVALID`: The bulk owner filter references an invalid or unknown field.
@@ -7028,9 +7064,6 @@ export interface ClientsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `NO_CHANNELS_AVAILABLE`: No email address or phone number can receive the code. Recovery:
      *   `operations.discovery.get`.
      *
@@ -7057,8 +7090,6 @@ export interface ClientsFlatMethods {
      * set, and its retries reuse that key.
      *
      * Operation-specific errors (the standard ones are in `publicApiOperationMetadata`):
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `NO_OTP`: No code was requested under this id, or (when email is given) not for that address.
      *   Recovery: `clients.public.checkoutOtps.create`.
      * - `INVALID_CODE`: The code is wrong; context.attemptsRemaining says how many tries are left.
@@ -7120,9 +7151,6 @@ export interface ClientsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `NOT_IN_TRASH`: A requested client is active, so there is nothing to restore. Recovery:
      *   `clients.get`.
      * - `CONFLICT`: A client changed while it was being restored, or an active client already owns its
@@ -7168,7 +7196,7 @@ export interface ClientsFlatMethods {
      * ownership, blocked-record rules, and status-specific disqualification reasons. The operation is
      * idempotent for the same tenant request key and returns every updated client.
      *
-     * Operation `clients.status.batchUpdate` (mutation, beta, contract v1).
+     * Operation `clients.status.batchUpdate` (mutation, beta, contract v2).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
      * set, and its retries reuse that key.
      * Set `confirm: true` only after explicit user confirmation when a prior call returned
@@ -7178,9 +7206,6 @@ export interface ClientsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: A client changed concurrently during the bulk status update. Recovery:
      *   `operations.discovery.get`.
      *
@@ -7235,9 +7260,6 @@ export interface ClientsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CLIENT_EDIT_NOT_OWNER`: The account edit policy is edit_own and the caller does not own the
      *   client; nothing changed. Recovery: `clients.editPolicy.get`.
      * - `AUTOMATION_TRIGGER_DISPATCHER_UNAVAILABLE`: The change is saved, but this runtime has no
@@ -7289,9 +7311,6 @@ export interface ClientsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CLIENT_EDIT_NOT_OWNER`: The account edit policy is edit_own and the caller does not own the
      *   client; nothing changed. Recovery: `clients.editPolicy.get`.
      * - `AUTOMATION_TRIGGER_DISPATCHER_UNAVAILABLE`: The change is saved, but this runtime has no
@@ -7346,9 +7365,6 @@ export interface ClientsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CLIENT_OWNER_FILTER_INVALID`: An owner filter value is not an active member id, "me" or
      *   "unassigned". Recovery: `users.memberships.list`.
      * - `CLIENT_EDIT_NOT_OWNER`: The account edit policy is edit_own and the filter matches clients the
@@ -7432,9 +7448,6 @@ export interface ClientsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Mark a tag as warning
      * ```ts
@@ -7464,9 +7477,6 @@ export interface ClientsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `TAG_IN_USE_BY_AUTOMATIONS`: One or more automations still reference this tag. Recovery:
      *   `automations.list`.
      * - `TAG_BULK_LIMIT_EXCEEDED`: More than 500 clients carry this tag; remove it in batches first.
@@ -7530,9 +7540,6 @@ export interface ClientsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `TAG_BULK_LIMIT_EXCEEDED`: More than 500 clients carry a source tag; remove it in batches first.
      *   Recovery: `clients.tags.batchDelete`.
      * - `TAG_REFERENCE_CHECK_UNAVAILABLE`: Automation references could not be checked in this runtime.
@@ -7573,9 +7580,6 @@ export interface ClientsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `TAG_NAME_TAKEN`: Another tag of this account already has that name. Recovery:
      *   `clients.tags.merges.create`.
      *
@@ -7614,9 +7618,6 @@ export interface ClientsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Create a tag for trade-fair leads
      * ```ts
@@ -7655,10 +7656,11 @@ export interface ClientsFlatMethods {
      * Returns a cursor-paginated page of the client’s touchpoints as {items, nextCursor}, oldest first
      * by default (orderBy occurredAt desc for newest first). Each touchpoint is one inbound conversion
      * (form submission, booking, chatbot lead, ad platform lead, ...) with its acquisition channel,
-     * UTM values, ad click ids, ad platform ids and names, landing page, referrer and the source
-     * record id. The first touch is the first item of orderBy occurredAt asc and the latest the first
-     * of occurredAt desc; a deal is credited to the latest touch at or before its creation. Trashed
-     * clients stay readable. NOT_FOUND when the client does not exist in this account.
+     * landing page and source record id. Request UTM values, click identifiers, ad references and
+     * referrer via include or use clients.touchpoints.get. The first touch is the first item of
+     * orderBy occurredAt asc and the latest the first of occurredAt desc; a deal is credited to the
+     * latest touch at or before its creation. Trashed clients stay readable. NOT_FOUND when the client
+     * does not exist in this account.
      *
      * Operation `clients.touchpoints.list` (query, beta, contract v4).
      * Cursor-paginated: `iterate("clients.touchpoints.list", input)` walks every page.
@@ -7690,17 +7692,12 @@ export interface ClientsFlatMethods {
     /**
      * Update client.
      *
-     * Applies a partial update to one client identified by clientId: only the supplied fields change,
-     * and status changes are validated against the pipeline lifecycle (for example a disqualification
-     * reason is required for not_qualified). Supplying email or phoneNumber replaces that kind’s
-     * primary; if the value is already a secondary address on this client, it is promoted and the
-     * former primary stays as a secondary. A genuinely new address also becomes primary. Pass
-     * expectedVersion to fail with a conflict instead of overwriting a concurrent edit. Supplying
-     * privacyConsent or trackingConsent records a staff_manual grant or withdrawal in the consent
-     * ledger, recorded by the calling user; when an AI agent supplies either, the call always needs
-     * the person’s confirmation, and the consent event records the agent as its actor kind. Records an
-     * activity, publishes an operation event, and returns the updated client. Previous values are not
-     * restored automatically, but every field can be edited again.
+     * Change only supplied fields on clientId. Use expectedVersion to prevent lost edits. Pipeline
+     * rules apply (not_qualified requires a reason). email or phoneNumber sets a new primary.
+     * Promoting a secondary keeps the former primary as secondary. privacyConsent and trackingConsent
+     * log staff_manual grants or withdrawals by the caller. Agent changes require human confirmation
+     * and record the agent as actor. Returns the updated client, logs activity and publishes an event.
+     * Undo by editing again.
      *
      * Operation `clients.update` (mutation, stable, contract v1).
      * Idempotent: the client sends a generated `Idempotency-Key` unless `options.idempotencyKey` is
@@ -7712,9 +7709,6 @@ export interface ClientsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: The record changed concurrently or an active client already owns the email.
      *   Recovery: `clients.get`.
      * - `PROVIDER_ERROR`: The client write committed but required effect delivery remains pending; read
@@ -7761,9 +7755,6 @@ export interface ClientsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      * - `CONFLICT`: An active client upload link already exists for this client. Recovery:
      *   `operations.discovery.get`.
      *
@@ -7803,9 +7794,6 @@ export interface ClientsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Delete upload link share link
      * ```ts
@@ -7862,9 +7850,6 @@ export interface ClientsFlatMethods {
      * - `CONFIRMATION_REQUIRED`: The caller must explicitly confirm the requested side effect: an OAuth
      *   agent connection gets details.approvalId, details.reviewUrl and details.approvalToken and
      *   retries after a person approves; other callers retry with confirm: true after the user confirms.
-     *   Recovery: `operations.discovery.get`.
-     * - `IDEMPOTENCY_KEY_REQUIRED`: The call has no Idempotency-Key header; resend the same request with
-     *   a unique non-empty Idempotency-Key header (the header is the only idempotency input).
      *
      * @example Update upload link share link
      * ```ts

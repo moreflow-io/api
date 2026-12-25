@@ -4,7 +4,7 @@
  * Signed content is `webhook-id.webhook-timestamp.rawBody`, HMAC-SHA256 keyed
  * with the base64-decoded secret after `whsec_`. `webhook-signature` holds one
  * or more space-separated `v1,<base64>` values (one per active secret during a
- * rotation overlap). Web Crypto only, so it runs in Node.js 18+, Deno, Bun,
+ * rotation overlap). Web Crypto only, so it runs in Node.js, Deno, Bun,
  * and edge runtimes. Verify the raw body before parsing it as JSON.
  */
 export type WebhookHeaders = Headers | Readonly<Record<string, string | readonly string[] | undefined>>;
